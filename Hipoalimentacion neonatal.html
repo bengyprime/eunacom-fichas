@@ -511,7 +511,7 @@
             </div>
             <ul>
               <li><strong><span class="cloze">Prematuro tardío (34–36+6 sem)</span>:</strong> el clásico <em>"bebé demasiado tranquilo/somnoliento"</em>; succión débil, se cansa rápido y tiene <span class="cloze">6,5×</span> más fallas alimentarias (Tapia Cap. 8).</li>
-              <li><strong>Anomalías oromotoras:</strong> <span class="cloze">anquiloglosia</span> (frenillo sublingual corto), fisura labiopalatina, micrognatia, hipertensión o hipotonía mandibular.</li>
+              <li><strong>Anomalías oromotoras:</strong> <span class="cloze">anquiloglosia</span> (frenillo sublingual corto), fisura labiopalatina, micrognatia, hipertonía o hipotonía mandibular.</li>
               <li><strong>Hipotonía / neurológico:</strong> <span class="cloze">Síndrome de Down</span>, depresión neonatal/asfixia, cardiopatía congénita o sepsis incipiente.</li>
               <li><strong>Ictericia / Fototerapia o cuna radiante:</strong> la ictericia induce somnolencia (círculo vicioso) y la FT/calefactor ↑ pérdidas insensibles.</li>
               <li><strong>Mal acople:</strong> agarre solo del pezón (sin aréola), chupete precoz, tomas &gt;30 min ineficientes o mamadas espaciadas (&lt;8/d tras día 2).</li>
@@ -1082,7 +1082,8 @@
       cbNoElp.checked = false;
       recalcDecisor();
     });
-    [inPn, inPa, cbNoElp].forEach(el => el.addEventListener('input', recalcDecisor));
+    [inPn, inPa].forEach(el => el.addEventListener('input', recalcDecisor));
+    cbNoElp.addEventListener('change', recalcDecisor);
     document.querySelectorAll('.dec-cb').forEach(cb => cb.addEventListener('change', recalcDecisor));
 
     function getMaintRate(day) {
@@ -1241,7 +1242,10 @@
         }
         if (!noElp && na >= 150) {
           const hrs = na >= 170 ? '72–96 h' : (na >= 160 ? '48–72 h' : '48 h');
-          items.push(`<strong>Corrección segura de Na⁺ (${na} mEq/L):</strong> Reponer déficit (~${freeWater} mL agua libre) + mantención en <strong>≥${hrs}</strong>. Descenso máximo <strong>≤0,5 mEq/L/h (≤10–12 mEq/L en 24 h)</strong> → Meta 24 h: <strong>${Math.max(145, na - 12)}–${Math.max(145, na - 10)} mEq/L</strong>.`);
+          const mLow = Math.max(145, na - 12);
+          const mHigh = Math.max(145, na - 10);
+          const metaTxt = mLow === mHigh ? String(mLow) : `${mLow}–${mHigh}`;
+          items.push(`<strong>Corrección segura de Na⁺ (${na} mEq/L):</strong> Reponer déficit (~${freeWater} mL agua libre) + mantención en <strong>≥${hrs}</strong>. Descenso máximo <strong>≤0,5 mEq/L/h (≤10–12 mEq/L en 24 h)</strong> → Meta 24 h: <strong>${metaTxt} mEq/L</strong>.`);
           items.push(`<strong>Monitoreo obligatorio:</strong> ELP cada <strong>4–6 h</strong>, glicemia/HGT, GSA, BUN/Crea, diuresis horaria (meta 1–3 mL/kg/h). Si convulsiones durante rehidratación (edema cerebral) → <strong>ClNa 3% ${clna3Min}–${clna3Max} mL</strong> (2–3 mL/kg EV).`);
         } else if (noElp) {
           items.push('<strong>Laboratorio STAT obligatorio:</strong> ELP (Na⁺, K⁺, Cl⁻), BUN/Creatinina, HGT/glicemia, BT/BD y GSA antes de definir velocidad de corrección.');

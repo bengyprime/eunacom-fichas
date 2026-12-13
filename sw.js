@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-78aa8229";
+const CACHE_NAME = "eunacom-fichas-ce64beb5";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -10,15 +10,19 @@ const PRECACHE_URLS = [
   "./Atencion%20inmediata%20del%20RN.html",
   "./Bronconeumonia%20neonatal.html",
   "./Cardiopatias%20congenitas%20neonatales.html",
+  "./Convulsiones%20neonatales.html",
   "./Cuidados%20del%20RN%20en%20Puerperio.html",
   "./Encefalopatia%20hipoxico%20isquemica.html",
   "./Enfermedad%20de%20membrana%20hialina.html",
+  "./Enterocolitis%20necrotizante.html",
+  "./Estridor%20congenito.html",
   "./Hijo%20de%20madre%20diabetica.html",
   "./Hiperbilirrubinemia.html",
   "./Hipoalimentacion%20neonatal.html",
   "./Hipocalcemia%20neonatal.html",
   "./Hipoglicemia%20neonatal.html",
   "./Infecciones%20congenitas%20TORCH.html",
+  "./Malformaciones%20congenitas%20frecuentes.html",
   "./Poliglobulia%20neonatal.html",
   "./Prematurez%20extrema.html",
   "./Prematuro%20tardio.html",
