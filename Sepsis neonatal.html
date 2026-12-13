@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="NEO-16" />
+  <meta name="eunacom-area" content="Neonatología" />
+  <meta name="eunacom-subtitle" content="Manual Dr. Tapia 4ª Ed. (Cap. 24) · EOS Calculator / AAP · Compendio UC 2026" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>NEO-16 · Sepsis Neonatal (Precoz y Tardía) — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08);
+      --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08);
+      --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09);
+      --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08);
+      --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22);
+      --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #1e293b;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14);
+        --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13);
+        --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13);
+        --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13);
+        --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30);
+        --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14);
+      --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13);
+      --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13);
+      --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13);
+      --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30);
+      --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px;
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; padding: 2px 8px;
+      border-radius: 6px; border: 1px solid var(--border);
+    }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); }
+    .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); }
+    .txt-error   { color: var(--error); }
+    .txt-muted   { color: var(--muted); }
+    .txt-xs { font-size: 12px; }
+    .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; }
+    .fw-semi { font-weight: 600; }
+
+    button {
+      font-family: inherit; font-size: 12px; cursor: pointer;
+      color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary); font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .seg-group button {
+      border: none; background: transparent; padding: 4px 9px;
+      border-radius: 6px; color: var(--muted); font-weight: 600;
+    }
+    .seg-group button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+      margin-bottom: -7px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; background: transparent; border: none;
+      border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+      padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active {
+      color: var(--primary); border-bottom-color: var(--primary);
+    }
+
+    /* Layout Helpers */
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--card-border);
+      border-radius: 9px; padding: 10px 12px;
+    }
+    .box-tint {
+      border: 1px solid; border-radius: 10px; padding: 11px 13px;
+    }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Step badges */
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+
+    /* Cloze / Active Recall */
+    .cloze {
+      display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px;
+      transition: all 0.15s ease;
+    }
+    body.recall-mode .cloze:not(.revealed) {
+      background: var(--cloze-bg); color: transparent; user-select: none;
+      cursor: pointer; border: 1px dashed var(--cloze-bd);
+    }
+    body.recall-mode .cloze.revealed {
+      background: var(--tint-success-bg); color: var(--fg);
+      border: 1px solid var(--tint-success-bd); cursor: pointer;
+    }
+
+    /* Focus UC vs EUNACOM */
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    body.focus-uc .hl-uc { outline: 2px solid var(--primary); outline-offset: 1px; }
+    body.focus-eunacom .hl-eu { outline: 2px solid var(--success); outline-offset: 1px; }
+
+    /* Recall banner */
+    .recall-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px;
+    }
+    .link-btn {
+      background: none; border: none; padding: 0; text-decoration: underline;
+      font-weight: 600; color: var(--primary);
+    }
+
+    /* Inputs & Quiz */
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box {
+      margin: 0; padding: 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--card-border);
+      overflow-x: auto; font-size: 12px; white-space: pre-wrap;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+    .dose-row-active { background: var(--tint-primary-bg); }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-primary txt-primary mono">NEO-16</span>
+            <h1>Sepsis Neonatal (Precoz y Tardía)</h1>
+            <span class="pill pill-round tint-warning txt-warning">Impacto 4 · Tx Inicial / Derivar UCIN</span>
+          </div>
+          <div class="subtitle">Manual Dr. Tapia 4ª Ed. (Cap. 24, págs. 225–234) · EOS Calculator / AAP · Compendio UC 2026</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Ruta sugerida para estudiar desde 0:</strong> 🧬 Fisiología y FR → 🔍 Clínica y Dx → 💊 Tratamiento y Compl. → 🧭 Decisor y Dosis ATB → 🎯 Casos. Usa <strong>⚡ 1-Minuto</strong> para repasar antes de turno o prueba.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Corte Precoz vs Tardía</div>
+            <div class="stat-val"><span class="cloze">&lt;72 h</span> vs <span class="cloze">≥72 h</span></div>
+            <div class="txt-xs txt-muted">Vertical vs IAAS / comunitaria</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Agentes Precoz (70%)</div>
+            <div class="stat-val"><span class="cloze">SGB</span> + <span class="cloze">E. coli</span></div>
+            <div class="txt-xs txt-muted">SGB en RNT · <em>E. coli</em> en &lt;1.500 g</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Agente Tardía UCIN</div>
+            <div class="stat-val"><span class="cloze">S. epidermidis</span></div>
+            <div class="txt-xs txt-muted"><span class="cloze">40–70%</span> · exige 2 HC (ojo contam.)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Profilaxis SGB adecuada</div>
+            <div class="stat-val"><span class="cloze">PNC/Ampi ≥4 h</span></div>
+            <div class="txt-xs txt-muted">Clinda/Vanco NO equivalen AAP</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Hemograma (6–12 h)</div>
+            <div class="stat-val"><span class="cloze">I/T &gt;0,20</span></div>
+            <div class="txt-xs txt-muted">GB <span class="cloze">&lt;5.000</span> · Neut <span class="cloze">&lt;1.500</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">PCR seriada (VPN &gt;99%)</div>
+            <div class="stat-val"><span class="cloze">2 PCR &lt;10 mg/L</span></div>
+            <div class="txt-xs txt-muted">Separadas 12–24 h (1ª normal NO descarta)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Suspender ATB si HC(−)</div>
+            <div class="stat-val"><span class="cloze">36 h</span> / <span class="cloze">48 h</span></div>
+            <div class="txt-xs txt-muted">99% precoz ≤36 h · 95% SCoN ≤48 h</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Fármaco PROHIBIDO</div>
+            <div class="stat-val"><span class="cloze">Ceftriaxona</span></div>
+            <div class="txt-xs txt-muted">&lt;28 d: kernícterus + precipita Ca²⁺</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Nivel Tx: Inicial → Derivar UCIN)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Sospecha precoz y clasifica ventana:</strong> <em>"Todo RN que no se ve bien es sepsis hasta demostrar lo contrario"</em>. Separa <strong>Precoz (&lt;72 h)</strong> vs <strong>Tardía (≥72 h: UCIN vs comunitaria)</strong> y evalúa ABC + estabilidad.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Toma cultivos válidos ANTES de ATB:</strong> Gold standard = <strong>hemocultivos periféricos (<span class="cloze">≥1 mL</span> c/u)</strong> (1–2 en precoz; 2 en tardía: periférico + CVC). <strong>Urocultivo</strong> (sondeo o punción suprapúbica, NUNCA bolsa) <strong>SOLO en ≥72 h</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Decide Punción Lumbar (LCR):</strong> OBLIGATORIA en <strong>toda sepsis tardía</strong>, signos SNC/convulsiones y <strong>sepsis precoz sintomática/grave o con HC(+)</strong>. Si RN inestable → <strong>NUNCA retrasar ATB</strong> esperando la PL.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Inicia ATB EV empírico + estabiliza + deriva UCIN:</strong> Precoz: <span class="cloze">Ampicilina + Gentamicina</span> (+ <span class="cloze">Cefotaxima</span> si meningitis/shock). Tardía UCIN: <span class="only-uc"><strong>Cloxa + Amikacina</strong> (estable)</span> / <strong>Vanco + Amikacina</strong> (grave/CVC). Comunitaria: <strong>Ampi + Cefotaxima</strong> (+ <span class="cloze">Aciclovir</span> si sospecha VHS).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Stewardship 36/48 h y duración exacta:</strong> Si cultivos(−), 2 PCR &lt;10 mg/L y RN estable → <strong>suspender a las <span class="cloze">36–48 h</span></strong>. Confirmada: bacteriemia <span class="cloze">7–10 d</span> · meningitis SGB <span class="cloze">14 d</span> · meningitis BGN <span class="cloze">21 d</span>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 7 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Shock refractario a fluidos/ATB (días 3–10):</strong> pensar en <strong>cardiopatía congénita ductus-dependiente</strong> (obstructiva izquierda) → iniciar <span class="cloze">PGE1</span> en paralelo mientras se descarta sepsis.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. RN febril + convulsiones / transaminasas altas / pleocitosis Gram(−) / vesículas:</strong> sospechar <strong>Herpes Simplex (VHS)</strong> → agregar <span class="cloze">Aciclovir 20 mg/kg EV c/8 h</span> sin esperar PCR.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Ceftriaxona en &lt;28 días:</strong> estrictamente <strong>PROHIBIDA</strong> (desplaza bilirrubina + precipitados letales con calcio en pulmón/riñón) → usar siempre <strong>Cefotaxima</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Retrasar ATB por esperar Punción Lumbar:</strong> ante shock, apneas o coagulopatía, iniciar ATB EV en la 1ª hora tras hemocultivos y diferir PL hasta estabilización.</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Descartar sepsis con 1 PCR normal precoz:</strong> la PCR tarda <span class="cloze">6–12 h</span> en subir; una PCR normal a las 3 h de vida NO descarta sepsis.</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Trombocitopenia persistente + hiperglicemia en RNMBPN con CVC/ATB:</strong> pensar en <strong>candidemia invasora</strong> → hemocultivos fúngicos, fondo de ojo, eco renal/cerebral/cardíaca + antifúngico.</div>
+          <div class="subcard span-2-sm" style="background:var(--card);"><strong>7. Urocultivo por bolsa recolectora o no estudiar ITU neonatal:</strong> altísima contaminación (usar solo punción suprapúbica o sondeo vesical); toda ITU neonatal requiere ATB EV hospitalizado + eco renal + UCG.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">💎 Perlas Rápidas para Seminario UC + EUNACOM</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard"><strong>SGB precoz vs EMH (Tapia p. 226):</strong> la neumonía por SGB (90% debuta &lt;24 h) tiene Rx tórax <span class="cloze">idéntica a EMH</span> → todo RNPT con SDR recibe estudio y cobertura ATB inicial.</div>
+          <div class="subcard"><strong>SCoN en 1 solo hemocultivo periférico:</strong> si el 2º HC es(−) y clínica/PCR descienden, suele ser <span class="cloze">contaminación</span> (no prolongar vancomicina innecesaria).</div>
+          <div class="subcard"><strong>Meningitis neonatal sin signos meníngeos:</strong> <span class="cloze">NO hay rigidez de nuca</span> ni Kernig/Brudzinski; buscar irritabilidad, apneas, fiebre, letargia o fontanela tensa.</div>
+          <div class="subcard"><strong>Terapias que NO sirven (Tapia p. 225–232):</strong> <span class="cloze">IGIV</span>, <span class="cloze">G-CSF/GM-CSF</span> y probióticos NO reducen incidencia ni mortalidad por sepsis (probióticos solo previenen ECN).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Vulnerabilidad Inmunológica y Fisiopatología Accionable (Tapia p. 225)</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">A. Inmunidad Innata y Barreras</div>
+            <p>Piel y mucosas delgadas (especialmente en RNPT), bajos niveles de <strong>complemento</strong> y opsoninas, menor quimiotaxis/fagocitosis neutrofílica y <strong>reserva medular limitada</strong> → la sepsis grave agota rápido los neutrófilos (explica por qué la <span class="cloze">neutropenia</span> es más específica que la leucocitosis).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">B. Inmunidad Adaptativa e Ig</div>
+            <p>NO existe transferencia placentaria de <span class="cloze">IgM</span> (clave para opsonizar Gram negativos como <em>E. coli</em>). La transferencia activa de <span class="cloze">IgG</span> ocurre en el 3er trimestre → el RNPT <span class="cloze">&lt;32 sem</span> nace con hipogammaglobulinemia severa.</p>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">C. Tormenta Inflamatoria y Shock</div>
+            <p>Endotoxinas/ácido lipoteicoico → cascada IL-1, IL-6 y TNF-α → vasodilatación, fuga capilar, depresión miocárdica, <strong>HTPP</strong> (reapertura shunts fetales), acidosis metabólica, hipo/hiperglicemia y <strong>CID</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Clasificación y Epidemiología Exacta (Tapia Tabla 24-3, p. 227–229)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th class="txt-primary">Sepsis Precoz (&lt;72 h)</th>
+                <th class="txt-warning">Sepsis Tardía IAAS (UCIN ≥72 h)</th>
+                <th class="txt-success">Sepsis Tardía Comunitaria (&gt;72 h–28 d)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semi">Incidencia / Letalidad</td>
+                <td>0,5–1/1.000 RNV (2,5 en RNPT)<br>Letalidad ~<span class="cloze">10%</span> (SGB 5–20%)</td>
+                <td>Hasta 16/1.000 RNV · ~<span class="cloze">20%</span> de &lt;1.500 g<br>Letalidad alta en BGN (<em>Pseudomonas</em> <span class="cloze">50%</span>)</td>
+                <td>Menor letalidad (SGB tardío 2–6%), pero <span class="cloze">25–50%</span> secuelas si meningitis</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Transmisión</td>
+                <td><strong>Vertical ascendente</strong> (canal parto/RPM) o transplacentaria (<em>Listeria</em>)</td>
+                <td><strong>Nosocomial (IAAS)</strong>: manos personal, CVC/CPC, VM, NPT/ALPAR, reservorios</td>
+                <td>Colonización tardía materna/familiar, piel/cordón, urinaria o viral</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">1er Agente</td>
+                <td><strong>RNT:</strong> <span class="cloze">SGB</span> (38–43%; 73% RNT)<br><strong>&lt;1.500 g:</strong> <span class="cloze">E. coli</span> (81% RNEBPN)</td>
+                <td><span class="cloze">S. epidermidis (SCoN)</span> (40–70%; 40–50% HCUCC; larvado, fulminante 1%)</td>
+                <td><span class="cloze">SGB tardío</span> (serotipo III → <strong>30–40% meningitis</strong>) y <span class="cloze">E. coli</span> (asociado a <strong>ITU</strong>)</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Otros Agentes Clave</td>
+                <td><em>Listeria monocytogenes</em> (5%: cuadro gripal + LA meconial + listeriomas), <em>Enterococcus</em>, otros BGN</td>
+                <td><em>S. aureus</em> (10–20%; SAMS/SAMR, fulminante 4%), BGN (<em>Klebsiella, Enterobacter, Pseudomonas</em>), <strong><em>Candida</em> (~10%)</strong></td>
+                <td><em>Listeria</em> (meningitis), <em>S. aureus</em> (onfalitis/mastitis/piel), virus (<strong>Enterovirus, Parechovirus, VHS</strong>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="txt-muted"><strong>Definiciones (Tapia p. 226):</strong> <em>Sepsis confirmada</em> = clínica sistémica &lt;28 días + ≥1 hemocultivo(+). <em>Sepsis clínica</em> = hemocultivos(−) + cuadro clínico compatible + ATB &gt;5 días. <strong>SGB + <em>E. coli</em> = 70%</strong> de sepsis precoces; <em>E. coli</em> K1 posee neurotropismo (meningitis).</p>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Factores de Riesgo — Separación Estratégica (Clave de Examen)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="row-between">
+              <span class="fw-bold txt-error">A. FR Maternos Precoz — CAMBIAN CONDUCTA</span>
+              <span class="pill mono" style="background:var(--card);">Guían profilaxis / ATB</span>
+            </div>
+            <ul>
+              <li><strong>Corioamnionitis clínica:</strong> fiebre materna <span class="cloze">≥38 °C</span> + taquicardia materna/fetal, leucocitosis, útero sensible o LA fétido.</li>
+              <li><strong>RPM prolongada:</strong> <span class="cloze">≥18 horas</span> antes del parto.</li>
+              <li><strong>Colonización materna SGB(+)</strong> sin profilaxis intraparto adecuada (portación Chile ~<span class="cloze">20%</span>; 1–2% RN enferman).</li>
+              <li><strong>Bacteriuria por SGB</strong> en el embarazo actual (alta carga → profilaxis sin repetir cultivo).</li>
+              <li><strong>Hijo previo con enfermedad invasiva por SGB</strong> (profilaxis obligatoria).</li>
+              <li><strong>Prematurez <span class="cloze">&lt;37 sem</span></strong> (especialmente &lt;35 sem y parto prematuro espontáneo).</li>
+            </ul>
+            <div class="subcard stack-sm" style="background:var(--card);">
+              <p><strong>Profilaxis SGB Adecuada:</strong> <strong>Penicilina G</strong> (<span class="cloze">5 mill UI → 2,5 mill c/4 h</span>) o <strong>Ampicilina</strong> (<span class="cloze">2 g → 1 g c/4 h</span>) EV iniciada <span class="cloze">≥4 h antes del parto</span> (Cefazolina si alergia leve).</p>
+              <p><strong>Trampas:</strong> Clindamicina/Vancomicina NO equivalen en algoritmo clásico AAP sin antibiograma. <strong>Excepción:</strong> cesárea electiva sin trabajo de parto ni RPM NO requiere profilaxis.</p>
+            </div>
+          </div>
+
+          <div class="subcard stack-sm" style="border-color:var(--border);">
+            <div class="row-between">
+              <span class="fw-bold txt-primary">B. FR Sepsis Tardía / IAAS — VIGILANCIA Y BUNDLES</span>
+              <span class="pill mono" style="background:var(--card);">Prevención UCIN</span>
+            </div>
+            <ul>
+              <li><strong>Prematurez extrema y RNMBPN (&lt;1.500 g):</strong> ~20% sufre al menos 1 episodio de sepsis tardía.</li>
+              <li><strong>Accesos vasculares centrales (CVU/CPC)</strong> prolongados y punciones frecuentes.</li>
+              <li><strong>Ventilación mecánica</strong>, nutrición parenteral (ALPAR/NPT) prolongada, cirugía o ECN.</li>
+              <li><strong>ATB de amplio espectro previos</strong> (cefalosporinas 3ª/carbapenémicos) y bloqueadores H2/IBP → fuerte riesgo de <span class="cloze">candidemia</span> y BGN BLEE.</li>
+            </ul>
+            <div class="box-tint tint-success stack-sm">
+              <div class="fw-bold txt-success">Prevención IAAS — Bundles ITS/CVC (Tapia Tabla 24-2)</div>
+              <p>Higiene de manos (sin uñas acrílicas/anillos), kit y máximas barreras estériles con clorhexidina, desinfectar puerto <span class="cloze">&gt;15 seg</span> antes de acceder, minimizar puertos, <strong>evaluar retiro diario de CVC</strong> y favorecer <strong>leche materna precoz</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA Y DX ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Cuadro Clínico — "El Gran Simulador" (Sutil e Inespecífico)</div>
+        <p class="txt-muted">Un RN puede pasar de simplemente <strong>"no verse bien"</strong> a shock séptico en pocas horas. Nunca esperar fiebre alta ni signos meníngeos clásicos.</p>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Termorregulación y Estado General</div>
+            <p>• <strong>Inestabilidad térmica:</strong> <span class="cloze">hipotermia</span> (más frecuente en <strong>RNPT</strong>) o <strong>fiebre ≥38 °C</strong> (más típica en <strong>RNT</strong> y comunitaria).</p>
+            <p>• Rechazo alimentario, succión débil, llanto débil, disminución de actividad o mal incremento ponderal.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Cardiorrespiratorio</div>
+            <p>• Taquipnea, quejido, aleteo nasal, retracción, cianosis o aumento de requerimiento de O₂.</p>
+            <p>• <strong><span class="cloze">Apneas de novo</span> y bradicardias</strong> (signo cardinal en RNPT), taquicardia, llene capilar <span class="cloze">&gt;3 s</span>, piel marmórea/moteada, hipotensión.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Neurológico (y Meningitis)</div>
+            <p>• Letargia, somnolencia, hipotonía, irritabilidad paradojal, convulsiones, fontanela anterior tensa/abombada (signo tardío).</p>
+            <p>• <strong>Atípico clave:</strong> <span class="cloze">ausencia de rigidez de nuca</span>, Kernig y Brudzinski.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Digestivo, Cutáneo y Metabólico</div>
+            <p>• Residuos gástricos, distensión abdominal, vómitos, íleo séptico, <strong>ictericia</strong> (precoz o colestásica → pensar ITU/sepsis).</p>
+            <p>• Petequias/equimosis/sangrado por sitios de punción (CID), <strong>hipo o hiperglicemia</strong>, acidosis metabólica/lactato alto.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Diagnóstico Diferencial Estructurado (5 Trampas EUNACOM)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Diferencial Trampa</th>
+                <th>Pista Clínica / Laboratorio Clave</th>
+                <th>Error Mortal / Conducta Diferenciadora</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semi txt-error">Cardiopatía congénita ductus-dependiente</td>
+                <td>Colapso/shock a los <span class="cloze">3–10 días</span> refractario a fluidos/ATB, pulsos femorales débiles, gradiente SpO₂, acidosis severa.</td>
+                <td>Iniciar <span class="cloze">PGE1</span> en paralelo mientras se descarta sepsis y coordinar ecocardiograma urgente.</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">SDR no infeccioso (EMH / TTRN / SAM)</td>
+                <td>Distrés desde el nacimiento; TTRN resuelve 24–48 h. Rx de bronconeumonía por <strong>SGB = idéntica a EMH</strong>.</td>
+                <td>En todo RNPT con SDR o TTRN persistente con FR, cubrir sepsis hasta cultivos negativos a las 36 h.</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Errores Innatos del Metabolismo (EIM)</td>
+                <td>Intervalo libre 24–72 h tras iniciar alimentación → letargia, vómitos, <span class="cloze">hiperamonemia</span>, acidosis AG alto, hipoglicemia.</td>
+                <td>Pedir amonio/lactato/GSA. <strong>Galactosemia</strong> da colestasia + hipoglicemia y predispone a sepsis por <em>E. coli</em>.</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Infecciones Virales (VHS / Enterovirus)</td>
+                <td>Fiebre/shock, <span class="cloze">pleocitosis LCR con Gram(−)</span>, convulsiones, transaminasas elevadas, trombocitopenia, vesículas cutáneas.</td>
+                <td>En sospecha de VHS neonatal agregar <span class="cloze">Aciclovir EV</span> de inmediato (no esperar PCR viral).</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">ECN / Hemorragia IC / Hipoglicemia</td>
+                <td>ECN: distensión + sangre deposiciones + neumatosis. HIC en RNPT: caída brusca Hto + apnea + fontanela tensa.</td>
+                <td>Evaluar HGT inmediato, eco cerebral en RNPT y Rx abdomen si compromiso digestivo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Laboratorio de 1ª y 2ª Línea (Cortes Exactos y Pruebas que NO Sirven)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. Hemocultivos (GOLD STANDARD · Tapia p. 229)</div>
+            <p>• <strong>Volumen mínimo real:</strong> <span class="cloze">≥1 mL</span> (1–2 mL) por frasco. Sensibilidad cae a ~30–50% si madre recibió ATB intraparto.</p>
+            <p>• <strong>Precoz:</strong> <span class="only-uc">1 HC periférico (Tapia)</span> / 1–2 periféricos. <strong>97% positiviza a las 24 h y <span class="cloze">99% a las 36 h</span></strong> (SGB, <em>E. coli</em>, <em>Listeria</em>, <em>S. aureus</em>).</p>
+            <p>• <strong>Tardía:</strong> <strong>2 HC</strong> (periférico + CVC si tiene). <strong>95% SCoN positiviza a las <span class="cloze">48 h</span></strong>. Un solo HC periférico con SCoN + 2º HC(−) y clínica/PCR normales = <strong>contaminación</strong>.</p>
+            <p class="txt-muted"><strong>Criterios ITS/CVC (Tapia Tabla 24-4):</strong> punta CVC <span class="cloze">≥15 UFC</span> (semicuant.) / ≥100 UFC (cuant.), razón cuantitativa CVC:periférico <span class="cloze">≥4:1</span>, o <strong>tiempo diferencial <span class="cloze">≥2 h</span></strong> (CVC positiviza antes).</p>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">2. Hemograma + PCR Seriada + Qué NO Sirve</div>
+            <p>• <strong>Hemograma:</strong> mejor especificidad a las <span class="cloze">6–12 h</span> (Tapia: poco útil &lt;12–24 h). <strong>Leucopenia (<span class="cloze">&lt;5.000/µL</span>)</strong> y <strong>neutropenia (<span class="cloze">&lt;1.000–1.500</span>)</strong> son MÁS específicas que leucocitosis! <em>(Ojo falsos + neutropenia: preeclampsia/HTA materna, RCIU, Rh).</em></p>
+            <p>• <strong>Índice I/T (inmaduros/totales):</strong> <span class="cloze">&gt;0,20</span> sugiere sepsis (alto VPN, bajo VPP). <strong>Plaquetas &lt;100–150 mil</strong> (tardío; típico BGN y <em>Candida</em>).</p>
+            <p>• <strong>PCR seriada:</strong> puede ser <strong>normal las primeras 6–12 h</strong> (baja sensibilidad inicial). Su poder es el VPN: <strong>2 PCR <span class="cloze">&lt;10 mg/L</span> (&lt;1 mg/dL) separadas 12–24 h = VPN <span class="cloze">&gt;99%</span></strong>.</p>
+            <p class="txt-error"><strong>NO sirven:</strong> <span class="cloze">VHS</span> (inútil en RN) · 1 PCR precoz aislada para descartar · Procalcitonina tiene alza fisiológica las primeras <span class="cloze">48 h</span>.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:8px;">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">3. Punción Lumbar (LCR) — Indicaciones y Tabla 24-5</div>
+            <p><strong>OBLIGATORIA en:</strong> (1) <strong>toda sepsis tardía (≥72 h)</strong> y RN febril comunitario, (2) sospecha meningitis/convulsiones/SNC, (3) sepsis precoz <strong>sintomática grave o con HC(+)</strong>. NO de rutina en asintomático con FR. <strong>Si inestable → iniciar ATB sin esperar PL.</strong></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Grupo (Tapia Tabla 24-5)</th><th>GB /µL</th><th>Proteínas</th><th>Glucosa</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>RNT normal (0–7 d)</td><td>15,3 ± 30 <em>(&lt;20–25)</em></td><td><span class="cloze">81</span> (≤100)</td><td>46 (&gt;60% glic.)</td></tr>
+                  <tr><td>RNPT normal</td><td>9 (0–29)</td><td><span class="cloze">115</span> (≤150–200)</td><td>65 mg/dL</td></tr>
+                  <tr class="tint-error"><td class="fw-bold txt-error">Meningitis Bacteriana</td><td><span class="cloze">&gt;20–30</span> (PMN)</td><td><span class="cloze">&gt;150–170</span></td><td><span class="cloze">&lt;50%</span> glicemia</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="txt-muted">Tomar siempre <strong>glicemia simultánea</strong> antes de la PL. En &lt;1.500 g proteínas normales pueden llegar a 300 mg/dL.</p>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">4. Urocultivo, Imágenes y Focos Específicos (Tapia p. 230–233)</div>
+            <p>• <strong>Urocultivo + Orina completa:</strong> <span class="cloze">NO indicado en &lt;72 h</span> (rendimiento &lt;1%). <strong>OBLIGATORIO en ≥72 h</strong> y RN febril comunitario por <strong>punción suprapúbica o sondeo vesical</strong> (<strong>NUNCA bolsa recolectora</strong>).</p>
+            <p>• <strong>Otros:</strong> GSA + lactato, glicemia, coagulación si CID, Rx tórax si SDR, cultivo traqueal cuantitativo si intubado en tardía, histología placentaria en precoz.</p>
+            <p>• <strong>Focos clave Cap. 24:</strong> <strong>Onfalitis</strong> (<em>S. aureus</em> → Cloxa+Genta EV; riesgo tromboflebitis/sepsis) · <strong>ITU neonatal</strong> (<em>E. coli</em>, varones/RNPT, ictericia; hospitalizar EV 7 d + control urocultivo 48 h + eco/UCG) · <strong>Osteoartritis</strong> (cadera/hombro → drenaje quirúrgico precoz; Rx cambia a los <span class="cloze">7–10 d</span>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRATAMIENTO Y COMPLICACIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin:0;">1. Estabilización Inicial Paso a Paso (Nivel Tx: Inicial → Derivar UCIN)</div>
+          <span class="pill tint-error txt-error">Meta: Cultivos + ATB EV en &lt;60 min</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Soporte ABC y Hemodinámico (Antes de trasladar)</div>
+            <ul>
+              <li><strong>Termorregulación y monitorización:</strong> cuna radiante/incubadora (evitar hipotermia), monitor continuo FC/FR/SpO₂/PA, régimen cero (evitar aspiración/ECN).</li>
+              <li><strong>Vía aérea / Ventilación:</strong> O₂ titulado, CPAP precoz o intubación si apneas recurrentes, SDR grave o shock.</li>
+              <li><strong>Shock / Perfusión:</strong> acceso EV/UVC → bolo SF 0,9% <span class="cloze">10 mL/kg</span> EV (reevaluar respuesta; evitar sobrecarga en RNPT por riesgo de HIC/DAP). Si refractario → drogas vasoactivas (dopamina/adrenalina) y descartar ductus-dependiente (PGE1).</li>
+              <li><strong>Metabólico/Hematológico:</strong> corregir hipoglicemia (SG 10% 2 mL/kg + infusión), acidosis severa y CID (PFC/plaquetas si sangrado).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">⛔ Medidas y Fármacos PROHIBIDOS antes de trasladar</div>
+            <ul>
+              <li><strong>NO usar <span class="cloze">Ceftriaxona</span> en &lt;28 días:</strong> desplaza bilirrubina (kernícterus) y forma precipitados insolubles con Ca²⁺ en pulmón y riñón.</li>
+              <li><strong>NO retrasar ATB EV</strong> por esperar PL en paciente inestable o demora de laboratorio.</li>
+              <li><strong>NO infundir Vancomicina en &lt;60 min</strong> (hipotensión / síndrome hombre rojo) ni usar aminoglucósido solo.</li>
+              <li><strong>NO indicar IGIV ni G-CSF</strong> en sepsis grave (sin reducción de mortalidad, Tapia p. 232).</li>
+              <li><strong>NO alimentar por vía oral</strong> durante compromiso hemodinámico o sospecha de íleo/ECN.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Esquemas Antibióticos Empíricos de 1ª Línea (Tapia Fig. 24-2 + SOCHIPE/AAP)</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">A. Sepsis Precoz (&lt;72 h)</div>
+            <p>• <strong>Estándar:</strong> <span class="cloze">Ampicilina + Gentamicina</span> (sinergia SGB, <em>Listeria</em> y Gram−).</p>
+            <p>• <strong>Sospecha meningitis o shock séptico:</strong> <span class="cloze">Ampicilina + Cefotaxima</span> (penetración SNC óptima).</p>
+            <p class="txt-muted"><em>Nota:</em> Cefotaxima sola NO cubre <em>Listeria</em> ni <em>Enterococcus</em> (siempre asociada a Ampicilina).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">B. Tardía Nosocomial (UCIN ≥72 h)</div>
+            <p>• <span class="only-uc"><strong>Estable UC (Tapia Fig. 24-2):</strong> <span class="cloze">Cloxacilina + Amikacina</span> (+ Ampicilina si ECN; + Cefotaxima si meningitis).</span></p>
+            <p>• <strong>Grave / shock / CVC / SAMR / SCoN-R:</strong> <span class="cloze">Vancomicina + Amikacina</span> (o Gentamicina/Cefotaxima).</p>
+            <p>• <strong><em>Pseudomonas</em>:</strong> Pip-Tazo / Ceftazidima / Meropenem. <strong><em>Candida</em>:</strong> <span class="cloze">Anfotericina B</span> (1 mg/kg/d desoxicolato o 3–5 liposomal) + <strong>retiro CVC</strong>.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">C. Tardía Comunitaria (&gt;72 h–28 d)</div>
+            <p>• <span class="only-eunacom"><strong>Fiebre sin foco / EUNACOM:</strong> <span class="cloze">Ampicilina + Cefotaxima</span></span> <span class="only-uc">(Tapia Fig. 24-2: <strong>Ampicilina + Gentamicina</strong>; + Cloxa si onfalitis/piel).</span></p>
+            <p>• <strong>Sospecha VHS (SNC/diseminado):</strong> agregar <span class="cloze">Aciclovir 20 mg/kg/dosis EV c/8 h</span> ante convulsiones, vesículas, pleocitosis Gram(−) o transaminasas altas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Tabla de Dosis Exactas de Antibióticos Neonatales (Neofax / SOCHIPE / UC)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Antibiótico (EV)</th>
+                <th>Dosis Sepsis</th>
+                <th>Dosis Meningitis / Grave</th>
+                <th>Intervalo según EG y Edad Postnatal (EPN)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semi">Ampicilina</td>
+                <td><span class="cloze">50–100 mg/kg</span></td>
+                <td><span class="cloze">100 mg/kg</span> (200–300/d)</td>
+                <td>≤7 d: <strong>c/12 h</strong> · &gt;7 d (RNT): <strong>c/8 h</strong> <em>(meningitis &gt;7 d: c/6–8 h)</em></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Gentamicina (30 min)</td>
+                <td><span class="cloze">4–5 mg/kg</span></td>
+                <td>Igual <em>(valle &lt;1–2 µg/mL)</em></td>
+                <td>≤29 s: <strong>5 mg/kg c/48 h</strong> · 30–34 s: <strong>4,5 mg/kg c/36 h</strong> · ≥35 s: <strong>4 mg/kg c/24 h</strong></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Amikacina (30 min)</td>
+                <td><span class="cloze">15–18 mg/kg</span></td>
+                <td>Igual <em>(valle &lt;5 µg/mL)</em></td>
+                <td>≤29 s: <strong>18 mg/kg c/48 h</strong> · 30–34 s: <strong>18 mg/kg c/36 h</strong> · ≥35 s: <strong>15 mg/kg c/24 h</strong></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Cefotaxima</td>
+                <td><span class="cloze">50 mg/kg</span></td>
+                <td><span class="cloze">50–75 mg/kg</span></td>
+                <td>≤7 d: <strong>c/12 h</strong> · 8–28 d: <strong>c/8 h</strong> <em>(meningitis RNT &gt;7 d: c/6–8 h)</em></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Cloxacilina</td>
+                <td><span class="cloze">25–50 mg/kg</span></td>
+                <td>50 mg/kg</td>
+                <td>≤7 d: <strong>c/12 h</strong> (≤36 s) o c/8–12 h (RNT) · &gt;7 d: <strong>c/6–8 h</strong></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Vancomicina (60 min)</td>
+                <td><span class="cloze">10–15 mg/kg</span></td>
+                <td>15 mg/kg <em>(valle 10–15/20)</em></td>
+                <td>≤29 s: <strong>c/18–24 h</strong> · 30–36 s: <strong>c/12–18 h</strong> · ≥37 s: <strong>c/8–12 h</strong></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Aciclovir (60 min)</td>
+                <td><span class="cloze">20 mg/kg</span></td>
+                <td>20 mg/kg</td>
+                <td><strong>c/8 h</strong> (60 mg/kg/día) × 14 d (piel-ojo-boca) o <strong>21 d</strong> (SNC/diseminado)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">4. Duración, Stewardship, Derivación y Complicaciones</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Stewardship, Duración y Seguimiento (Nivel Seg: Derivar)</div>
+            <ul>
+              <li><strong>Suspensión segura (cultivos −, 2 PCR &lt;10 mg/L y RN bien):</strong> a las <span class="cloze">36 h</span> (precoz) o <span class="cloze">48 h</span> (tardía).</li>
+              <li><strong>Sepsis / Bacteriemia sin foco:</strong> <span class="cloze">7–10 días</span> (10 d en SGB). <strong>ITU neonatal:</strong> 7 d EV + urocultivo 48 h + eco/UCG.</li>
+              <li><strong>Meningitis SGB / Gram(+):</strong> <span class="cloze">14 días</span> (14–21 d <em>Listeria</em>). <strong>Meningitis BGN (<em>E. coli</em>):</strong> <span class="cloze">21 días</span> (repetir PL 48–72 h).</li>
+              <li><strong>Criterios de derivación y post-alta:</strong> derivar a <strong>UCIN</strong> toda sepsis sintomática, tardía, fiebre &lt;28 d o prematurez. Post-meningitis: <span class="cloze">RM cerebral</span> antes de suspender ATB (descartar abscesos/infartos, Tapia p. 232) + <strong>PEATC</strong> (audición) + neurodesarrollo.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Complicaciones (Enfermedad y Tratamiento)</div>
+            <p>• <strong>De la sepsis:</strong> shock refractario, HTPP, CID, falla renal aguda, ECN/íleo, <strong>meningitis</strong> (5–10% global; 30–40% SGB tardío; mortalidad <span class="cloze">15–30%</span>) y <strong>secuelas neurológicas</strong> (~<span class="cloze">1/3</span> meningitis; 25–50% SGB tardío: hidrocefalia, PC, epilepsia, hipoacusia NS, abscesos).</p>
+            <p>• <strong>De los ATB y CVC:</strong> aminoglucósidos/vancomicina → <span class="cloze">nefro y ototoxicidad</span> (medir niveles valle si &gt;48–72 h); ATB amplio espectro prolongado → <span class="cloze">candidemia, ECN</span>, BGN BLEE y DBP; CVC → ITS/CVC, trombosis, derrame pericárdico/pleural.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR CLÍNICO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <div class="sec-title" style="margin:0;">Decisor Interactivo de Sepsis Neonatal + Calculadora de Dosis ATB</div>
+            <div class="txt-xs txt-muted">Compara Algoritmo UC (Tapia Cap. 24) vs AAP / EOS Calculator, define PL/Urocultivo y calcula dosis en mg por peso y EG</div>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <button type="button" data-sc="eos" class="sc-btn btn-active">1. Sepsis Precoz (&lt;72 h)</button>
+          <button type="button" data-sc="los_hosp" class="sc-btn">2. Tardía Nosocomial (UCIN ≥72 h)</button>
+          <button type="button" data-sc="los_comm" class="sc-btn">3. Tardía Comunitaria (&gt;72 h–28 d)</button>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <label for="wtRange" class="txt-xs fw-semi">Peso actual del RN</label>
+              <span class="mono fw-bold txt-primary" style="font-size:15px;"><span id="wtVal">3.2</span> kg</span>
+            </div>
+            <input id="wtRange" type="range" min="0.6" max="5.0" step="0.1" value="3.2" />
+            <div class="row-between txt-xs txt-muted mono"><span>0,6 kg</span><span>1,5</span><span>2,5</span><span>3,5</span><span>5,0 kg</span></div>
+            <div class="txt-xs txt-muted">Bolo inicial SF 0,9% (10 mL/kg si shock): <strong id="bolusVal" class="mono txt-primary">32 mL</strong></div>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div>
+              <div class="txt-xs fw-semi txt-muted" style="margin-bottom:5px;">Edad gestacional (EG)</div>
+              <div class="pill-group">
+                <button type="button" data-eg="28" class="eg-btn">≤29 s</button>
+                <button type="button" data-eg="32" class="eg-btn">30–34 s</button>
+                <button type="button" data-eg="35" class="eg-btn">35–36 s</button>
+                <button type="button" data-eg="39" class="eg-btn btn-active">≥37 s</button>
+              </div>
+            </div>
+            <div id="pnaGroup" class="hidden">
+              <div class="txt-xs fw-semi txt-muted" style="margin-bottom:5px;">Edad postnatal (para intervalo ATB)</div>
+              <div class="pill-group">
+                <button type="button" data-pna="le7" class="pna-btn">≤7 días</button>
+                <button type="button" data-pna="gt7" class="pna-btn btn-active">8–28 días</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="txt-xs fw-semi txt-muted">Estado Clínico del Recién Nacido</div>
+          <div class="grid grid-3">
+            <button type="button" data-cl="asym" id="btnClAsym" class="cl-btn btn-active">Asintomático (solo FR)</button>
+            <button type="button" data-cl="sym" id="btnClSym" class="cl-btn">Signos inespecíficos / Estable</button>
+            <button type="button" data-cl="sev" id="btnClSev" class="cl-btn">Grave / Shock / Sospecha Meningitis</button>
+          </div>
+        </div>
+
+        <!-- Dynamic FR boxes -->
+        <div id="frBoxEos" class="subcard txt-xs stack-sm">
+          <div class="fw-bold txt-primary">Factores de Riesgo Maternos (Sepsis Precoz &lt;72 h)</div>
+          <div class="grid grid-2">
+            <div>
+              <label class="check-row"><input type="checkbox" id="rfChorio" class="dec-cb" checked /><span><strong>Corioamnionitis clínica</strong> (fiebre materna ≥38 °C + criterios)</span></label>
+              <label class="check-row"><input type="checkbox" id="rfRpm" class="dec-cb" /><span><strong>RPM prolongada ≥18 horas</strong></span></label>
+            </div>
+            <div>
+              <label class="check-row"><input type="checkbox" id="rfGbs" class="dec-cb" /><span><strong>SGB materno (+)</strong> o indicación profilaxis (bacteriuria / hijo previo)</span></label>
+              <label class="check-row"><input type="checkbox" id="rfIap" class="dec-cb" /><span>Recibió <strong>profilaxis adecuada</strong> (PNC/Ampi ≥4 h preparto; Clinda/Vanco NO cuenta)</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div id="frBoxHosp" class="subcard txt-xs stack-sm hidden">
+          <div class="fw-bold txt-warning">Factores de Riesgo Específicos (Tardía Nosocomial UCIN)</div>
+          <div class="grid grid-2">
+            <div>
+              <label class="check-row"><input type="checkbox" id="rfScon" class="dec-cb" /><span>SCoN resistente previo, SAMR o catéter central (CVC) con sospecha ITS</span></label>
+              <label class="check-row"><input type="checkbox" id="rfEcn" class="dec-cb" /><span>Sospecha de <strong>ECN</strong> (distensión, residuos biliosos, neumatosis)</span></label>
+            </div>
+            <div>
+              <label class="check-row"><input type="checkbox" id="rfCandida" class="dec-cb" /><span>Riesgo <strong><em>Candida</em></strong> (RNMBPN + CVC + ATB previos + plaquetas bajas/hiperglicemia)</span></label>
+              <label class="check-row"><input type="checkbox" id="rfPseudo" class="dec-cb" /><span>Sospecha <strong><em>Pseudomonas</em></strong> (colonización / shock fulminante)</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div id="frBoxComm" class="subcard txt-xs stack-sm hidden">
+          <div class="fw-bold txt-success">Banderas Clínicas (Tardía Comunitaria / RN Febril &lt;28 d)</div>
+          <div class="grid grid-2">
+            <label class="check-row"><input type="checkbox" id="rfHsv" class="dec-cb" /><span><strong>Alarma VHS:</strong> convulsiones, vesículas, pleocitosis LCR Gram(−) o transaminasas altas</span></label>
+            <label class="check-row"><input type="checkbox" id="rfOmph" class="dec-cb" /><span>Sospecha foco cutáneo / <strong>onfalitis</strong> / mastitis (<em>S. aureus</em>)</span></label>
+          </div>
+        </div>
+
+        <!-- Alerts -->
+        <div id="decRedAlert" class="box-tint tint-error txt-xs hidden">
+          <div class="fw-bold txt-error txt-sm" id="decRedTitle"></div>
+          <p id="decRedText"></p>
+        </div>
+
+        <div id="decDivAlert" class="box-tint tint-warning txt-xs hidden">
+          <div class="fw-bold txt-warning">⚖️ Divergencia Clave: Algoritmo UC (Tapia) vs AAP / EUNACOM</div>
+          <p id="decDivText"></p>
+        </div>
+
+        <!-- Study decision tiles -->
+        <div class="grid grid-4 txt-xs">
+          <div class="stat-tile">
+            <div class="txt-muted">Hemocultivos (≥1 mL)</div>
+            <div id="outHc" class="stat-val"></div>
+            <div id="outHcNote" class="txt-muted"></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Punción Lumbar (LCR)</div>
+            <div id="outPl" class="stat-val"></div>
+            <div id="outPlNote" class="txt-muted"></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Urocultivo (Sondeo/PSP)</div>
+            <div id="outUro" class="stat-val"></div>
+            <div id="outUroNote" class="txt-muted"></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Suspensión / Stewardship</div>
+            <div id="outStop" class="stat-val"></div>
+            <div id="outStopNote" class="txt-muted"></div>
+          </div>
+        </div>
+
+        <!-- UC vs EUNACOM comparison -->
+        <div class="grid grid-2 txt-xs">
+          <div class="only-uc hl-uc subcard stack-sm" style="border-color:var(--border);">
+            <div class="row-between">
+              <span class="pill tint-primary txt-primary">Algoritmo UC · Tapia Cap. 24</span>
+              <span id="ucTag" class="fw-semi txt-muted"></span>
+            </div>
+            <div id="ucBox" class="box-tint fw-semi"></div>
+            <div id="ucDetail" class="txt-muted"></div>
+          </div>
+          <div class="only-eunacom hl-eu subcard stack-sm" style="border-color:var(--border);">
+            <div class="row-between">
+              <span class="pill tint-success txt-success">AAP / EOS Calculator · EUNACOM</span>
+              <span id="euTag" class="fw-semi txt-muted"></span>
+            </div>
+            <div id="euBox" class="box-tint fw-semi"></div>
+            <div id="euDetail" class="txt-muted"></div>
+          </div>
+        </div>
+
+        <!-- Live Antibiotic Dose Table -->
+        <div class="subcard stack-sm txt-xs" style="border-color:var(--border);">
+          <div class="row-between">
+            <span class="fw-bold txt-sm">💉 Dosis Calculadas Exactas para <span id="doseHeaderMeta" class="mono txt-primary">3,2 kg · ≥37 s · ≤7 d</span></span>
+            <span class="pill tint-error txt-error">⛔ PROHIBIDA Ceftriaxona</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fármaco (EV)</th>
+                  <th>Rol en escenario actual</th>
+                  <th>Dosis por vez</th>
+                  <th>Intervalo</th>
+                  <th>Nota clave</th>
+                </tr>
+              </thead>
+              <tbody id="doseTableBody"></tbody>
+            </table>
+          </div>
+          <div id="extraDrugNote" class="box-tint tint-primary hidden"></div>
+          <div class="txt-muted"><strong>Regla de oro:</strong> si cultivos negativos a las <strong>36 h (precoz) / 48 h (tardía)</strong> + 2 PCR &lt;10 mg/L + clínica buena → <strong>SUSPENDER ATB</strong>. Si confirmado: sepsis sin foco <strong>7–10 d</strong> · meningitis SGB <strong>14 d</strong> · meningitis BGN <strong>21 d</strong>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">Mapa Consolidado de Diferencias: UC (Tapia Cap. 24) vs. EUNACOM (AAP / EOS / SOCHIPE)</div>
+          <p class="txt-muted">Usa el switch superior <strong>UC / EUNACOM</strong> para destacar el criterio del examen que estás rindiendo.</p>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">1. RN ≥35 sem ASINTOMÁTICO hijo de madre con Corioamnionitis Clínica</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia (Algoritmo CDC Fig. 24-1)</div>
+              <p>Evaluación limitada (hemocultivo + hemograma) e <strong>inicio automático de <span class="cloze">ATB empíricos</span></strong> (Ampicilina + Gentamicina), reevaluando a las 36 h para suspender si cultivos y evolución son negativos.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / AAP 2018–2025 (EOS Calculator)</div>
+              <p>En ≥34–35 s <strong>bien aparecido</strong>, aplicar <strong>Kaiser EOS Calculator</strong> o vigilancia clínica estructurada c/4 h × 36–48 h → reduce ~<span class="cloze">50%</span> el sobretratamiento ATB (ATB solo si sintomático o riesgo ≥3/1.000).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">2. Sepsis Tardía Nosocomial en RN ESTABLE (UCIN)</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia (Protocolo HCUCC Fig. 24-2)</div>
+              <p>Sin compromiso hemodinámico ni SCoN resistente previo → <span class="cloze">Cloxacilina + Amikacina</span>. Reserva <strong>Vancomicina</strong> para compromiso HD o SCoN resistente/SAMR aislado (reduce presión de resistencia).</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / Estándar UCIN con CVC</div>
+              <p>En UCIN con alta prevalencia de SCoN meticilino-resistente, portador de CVC o duda clínica de gravedad → <span class="cloze">Vancomicina + Amikacina</span> (o Gentamicina/Cefotaxima), desescalando a las 48 h según cultivo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">3. Sepsis Tardía Comunitaria / RN Febril sin Foco (&lt;28 días)</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia (Fig. 24-2)</div>
+              <p>Esquema inicial <span class="cloze">Ampicilina + Gentamicina</span> (+ Cloxacilina si sospecha <em>S. aureus</em>/onfalitis; agregar <strong>Cefotaxima</strong> si PL compatible con meningitis).</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / AAP Lactante Febril &lt;28 d</div>
+              <p>Estudio completo (HC + PL + urocultivo por sondeo/PSP) + <span class="cloze">Ampicilina + Cefotaxima</span> (o Gentamicina) + considerar <strong>Aciclovir</strong> si alarma VHS. <strong>PROHIBIDA Ceftriaxona</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">4. Tamizaje SGB, Penicilina IM al RN y Número de Hemocultivos</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia (p. 227–231)</div>
+              <p>Tamizaje SGB <span class="cloze">35–37 sem</span>. Práctica HCUCC: suele usar <strong>1 dosis de Penicilina</strong> (<span class="cloze">50.000 U</span> &gt;2 kg / 25.000 U &lt;2 kg) si profilaxis ausente/incompleta. En precoz: <strong>1 HC (1–2 mL)</strong> y suspende a <strong>36 h</strong>; en tardía: 2 HC y suspende a <strong>48 h</strong>.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / ACOG-AAP Vigente</div>
+              <p>Tamizaje SGB <span class="cloze">36 0/7 – 37 6/7 sem</span>. No se recomienda penicilina IM profiláctica al RN asintomático (observación 36–48 h o EOS Calculator). 1–2 HC (≥1 mL c/u), urocultivo <strong>solo ≥72 h</strong> y 2 PCR &lt;10 mg/L (VPN &gt;99%).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">5 Casos Clínicos Calibrados (UC + MiEUNACOM)</div>
+          <div class="txt-xs txt-muted">Si fallas alguno, genera automáticamente el comando listo para <code>eunacom_tools.py log-error</code>.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pill tint-primary txt-primary mono">Puntaje: <span id="quizScoreText">0 / 5</span></span>
+          <button id="btnResetQuiz" type="button">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="box-tint tint-warning stack-sm hidden txt-xs">
+        <div class="row-between">
+          <strong class="txt-warning">📋 Comandos listos para tu Bitácora de Errores (<code>eunacom_tools.py</code>)</strong>
+          <button id="btnCopyCli" type="button" class="btn-active">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme toggle (offline + preserves preference)
+    const rootEl = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const current = rootEl.getAttribute('data-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = current ? current === 'dark' : prefersDark;
+      rootEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => btn.addEventListener('click', () => {
+      const t = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.toggle('tab-active', b.dataset.tab === t));
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== t));
+    }));
+
+    // Focus Switch
+    const focusBtns = document.querySelectorAll('.focus-btn');
+    focusBtns.forEach(btn => btn.addEventListener('click', () => {
+      const mode = btn.dataset.focus;
+      document.body.classList.remove('focus-uc', 'focus-eunacom');
+      if (mode === 'uc') document.body.classList.add('focus-uc');
+      if (mode === 'eunacom') document.body.classList.add('focus-eunacom');
+      focusBtns.forEach(b => b.classList.toggle('btn-active', b.dataset.focus === mode));
+    }));
+
+    // Active Recall (Cloze)
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const clozes = document.querySelectorAll('.cloze');
+    let recallOn = false;
+    function updateRecall() {
+      recallStats.textContent = `${document.querySelectorAll('.cloze.revealed').length} / ${clozes.length}`;
+    }
+    clozes.forEach(el => {
+      el.title = 'Clic para destapar/ocultar en Modo Repaso Activo';
+      el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); });
+    });
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // Interactive Decisor + Antibiotic Dose Calculator
+    const decSt = { sc: 'eos', wt: 3.2, eg: 39, pna: 'le7', cl: 'asym' };
+
+    document.querySelectorAll('.sc-btn').forEach(b => b.addEventListener('click', () => {
+      decSt.sc = b.dataset.sc;
+      document.querySelectorAll('.sc-btn').forEach(x => x.classList.toggle('btn-active', x.dataset.sc === decSt.sc));
+      if (decSt.sc === 'eos') {
+        decSt.pna = 'le7';
+        document.getElementById('pnaGroup').classList.add('hidden');
+        document.getElementById('btnClAsym').classList.remove('hidden');
+      } else {
+        decSt.pna = 'gt7';
+        document.getElementById('pnaGroup').classList.remove('hidden');
+        document.querySelectorAll('.pna-btn').forEach(x => x.classList.toggle('btn-active', x.dataset.pna === decSt.pna));
+        document.getElementById('btnClAsym').classList.add('hidden');
+        if (decSt.cl === 'asym') decSt.cl = 'sym';
+      }
+      document.querySelectorAll('.cl-btn').forEach(x => x.classList.toggle('btn-active', x.dataset.cl === decSt.cl));
+      document.getElementById('frBoxEos').classList.toggle('hidden', decSt.sc !== 'eos');
+      document.getElementById('frBoxHosp').classList.toggle('hidden', decSt.sc !== 'los_hosp');
+      document.getElementById('frBoxComm').classList.toggle('hidden', decSt.sc !== 'los_comm');
+      recalcDecisor();
+    }));
+
+    document.querySelectorAll('.eg-btn').forEach(b => b.addEventListener('click', () => {
+      decSt.eg = Number(b.dataset.eg);
+      document.querySelectorAll('.eg-btn').forEach(x => x.classList.toggle('btn-active', Number(x.dataset.eg) === decSt.eg));
+      recalcDecisor();
+    }));
+
+    document.querySelectorAll('.pna-btn').forEach(b => b.addEventListener('click', () => {
+      decSt.pna = b.dataset.pna;
+      document.querySelectorAll('.pna-btn').forEach(x => x.classList.toggle('btn-active', x.dataset.pna === decSt.pna));
+      recalcDecisor();
+    }));
+
+    document.querySelectorAll('.cl-btn').forEach(b => b.addEventListener('click', () => {
+      decSt.cl = b.dataset.cl;
+      document.querySelectorAll('.cl-btn').forEach(x => x.classList.toggle('btn-active', x.dataset.cl === decSt.cl));
+      recalcDecisor();
+    }));
+
+    const wtRange = document.getElementById('wtRange');
+    wtRange.addEventListener('input', () => {
+      decSt.wt = parseFloat(wtRange.value);
+      document.getElementById('wtVal').textContent = decSt.wt.toFixed(1);
+      recalcDecisor();
+    });
+
+    document.querySelectorAll('.dec-cb').forEach(cb => cb.addEventListener('change', recalcDecisor));
+
+    function fmtMg(val) {
+      return val >= 100 ? Math.round(val).toString() : (Math.round(val * 10) / 10).toFixed(1).replace('.', ',');
+    }
+
+    function recalcDecisor() {
+      const wt = decSt.wt;
+      const eg = decSt.eg;
+      const isLe7 = decSt.sc === 'eos' ? true : (decSt.pna === 'le7');
+      const isMen = decSt.cl === 'sev';
+
+      document.getElementById('bolusVal').textContent = `${Math.round(wt * 10)} mL`;
+      const egLabel = eg <= 29 ? '≤29 s' : (eg <= 34 ? '30–34 s' : (eg <= 36 ? '35–36 s' : '≥37 s'));
+      document.getElementById('doseHeaderMeta').textContent = `${wt.toFixed(1).replace('.', ',')} kg · ${egLabel} · ${isLe7 ? '≤7 d' : '8–28 d'}`;
+
+      const chorio = document.getElementById('rfChorio').checked;
+      const rpm = document.getElementById('rfRpm').checked;
+      const gbs = document.getElementById('rfGbs').checked;
+      const iap = document.getElementById('rfIap').checked;
+      const scon = document.getElementById('rfScon').checked;
+      const ecn = document.getElementById('rfEcn').checked;
+      const candida = document.getElementById('rfCandida').checked;
+      const pseudo = document.getElementById('rfPseudo').checked;
+      const hsv = document.getElementById('rfHsv').checked;
+      const omph = document.getElementById('rfOmph').checked;
+
+      let drugStatus = {};
+      let redTitle = '', redText = '';
+      let divText = '';
+      let hcMain = '', hcNote = '', plMain = '', plNote = '', uroMain = '', uroNote = '', stopMain = '', stopNote = '';
+      let ucTag = '', ucCls = '', ucText = '', ucDet = '';
+      let euTag = '', euCls = '', euText = '', euDet = '';
+      let extraNotes = [];
+
+      if (decSt.sc === 'eos') {
+        uroMain = 'NO INDICADO';
+        uroNote = 'Rendimiento <1% en <72 h (Tapia p. 230)';
+        stopMain = '36 horas';
+        stopNote = '99% HC(+) ≤36 h + 2 PCR <10 mg/L';
+
+        if (decSt.cl === 'sev') {
+          drugStatus = { ampi: 'ACTIVO (Ambos)', cefo: 'ACTIVO (Meningitis/Shock)', genta: 'Sinergia inicial opcional' };
+          redTitle = '🚨 EMERGENCIA: Shock / Meningitis Precoz — ATB EV en <60 min';
+          redText = 'Estabiliza ABC (bolo SF ' + Math.round(wt * 10) + ' mL si shock), toma hemocultivos (≥1 mL) e inicia Ampicilina + Cefotaxima (dosis meningitis) SIN retrasar ATB por PL. PROHIBIDA Ceftriaxona.';
+          hcMain = '1–2 Periféricos';
+          hcNote = '≥1 mL cada frasco previo a ATB';
+          plMain = 'OBLIGATORIA';
+          plNote = 'Hacer apenas estable (no retrasar ATB)';
+          ucTag = 'Evaluación completa + ATB';
+          ucCls = 'tint-error txt-error';
+          ucText = 'UCIN + Ampicilina + Cefotaxima (o + Gentamicina inicial)';
+          ucDet = 'Tapia Fig. 24-2: si clínica grave o PL compatible con meningitis → Ampicilina + Cefotaxima. Reevaluar a las 36 h.';
+          euTag = 'Enfermedad clínica grave';
+          euCls = 'tint-error txt-error';
+          euText = 'UCIN + Ampicilina (100 mg/kg) + Cefotaxima (meningitis)';
+          euDet = 'Todo RN grave o con sospecha de meningitis requiere cobertura SNC (nunca Ceftriaxona en <28 d).';
+        } else if (decSt.cl === 'sym') {
+          drugStatus = { ampi: 'ACTIVO (Ambos)', genta: 'ACTIVO (Ambos)' };
+          hcMain = '1–2 Periféricos';
+          hcNote = '≥1 mL c/u + Hg (repetir 6–12 h) + PCR';
+          plMain = 'CONSIDERAR / SÍ';
+          plNote = 'Obligatoria si HC(+), lab(+) o clínica SNC';
+          ucTag = 'Sintomático (<72 h)';
+          ucCls = 'tint-warning txt-warning';
+          ucText = 'Hospitalizar + Ampicilina + Gentamicina EV';
+          ucDet = 'Tapia Fig. 24-2: Hemograma + HC(1) + PL si clínica/lab(+). Suspender a las 36 h si cultivos(−) y buena evolución.';
+          euTag = 'Clínica equívoca / sintomática';
+          euCls = 'tint-warning txt-warning';
+          euText = 'HC + Ampicilina + Gentamicina (o vigilancia estrecha si ≥35 s leve)';
+          euDet = 'EOS Calculator indica ATB empíricos ante enfermedad clínica o riesgo posterior ≥3/1.000; suspender a 36 h si HC(−).';
+        } else {
+          // Asymptomatic with maternal FR
+          plMain = 'NO DE RUTINA';
+          plNote = 'Solo si HC(+) o aparece clínica';
+          if (chorio) {
+            drugStatus = eg >= 35
+              ? { ampi: 'ACTIVO (UC / EOS ≥3)', genta: 'ACTIVO (UC / EOS ≥3)' }
+              : { ampi: 'ACTIVO (Ambos)', genta: 'ACTIVO (Ambos)' };
+            hcMain = '1 Periférico';
+            hcNote = 'UC: HC + Hg (6–12 h) · EOS: según puntaje';
+            ucTag = 'Corioamnionitis (CDC Fig. 24-1)';
+            ucCls = 'tint-warning txt-warning';
+            ucText = 'Evaluación limitada (HC + Hg) + ATB empíricos (Ampi + Genta)';
+            ucDet = 'Tapia Fig. 24-1 indica ATB empíricos en hijo de corioamnionitis y reevaluar a 36 h.';
+            if (eg >= 35) {
+              euTag = '≥35 s bien aparecido (AAP)';
+              euCls = 'tint-success txt-success';
+              euText = 'EOS Calculator / Observación clínica seriada c/4 h × 36–48 h';
+              euDet = 'Si riesgo EOS <1/1.000: signos vitales c/4 h; si 1–3/1.000: HC + observación; ATB solo si ≥3/1.000 o síntomas (reduce ~50% ATB).';
+              divText = 'RNT/RNPT tardío (≥35 s) ASINTOMÁTICO hijo de madre con corioamnionitis: Algoritmo UC clásico (Tapia Fig. 24-1) inicia Ampicilina + Gentamicina empíricos, mientras AAP / EOS Calculator permite observación seriada o HC+observación sin ATB automáticos si el riesgo calculado es <3/1.000.';
+            } else {
+              euTag = 'RNPT <35 s + Corioamnionitis';
+              euCls = 'tint-warning txt-warning';
+              euText = 'HC + ATB empíricos (Ampicilina + Gentamicina)';
+              euDet = 'Fuera de EOS Calculator (<34–35 s): en prematurez con corioamnionitis ambas guías inician ATB y suspenden a las 36 h si HC(−).';
+            }
+          } else if (!iap && (eg < 37 || rpm)) {
+            hcMain = 'Evaluación limitada';
+            hcNote = 'HC + Hg (6–12 h) según Tapia Fig. 24-1';
+            ucTag = 'Sin profilaxis ≥4 h + <37 s / RPM ≥18 h';
+            ucCls = 'tint-warning txt-warning';
+            ucText = 'Evaluación limitada (HC + Hg) + Observación 48 h (sin ATB inicial)';
+            ucDet = 'Tapia Fig. 24-1 / p. 227: sin profilaxis adecuada + <37 s o RPM ≥18 h → HC + hemograma + observación 48 h (en HCUCC a veces se indica 1 dosis PNC IM: 50.000 U >2 kg / 25.000 U <2 kg).';
+            euTag = 'AAP / EOS Calculator';
+            euCls = 'tint-primary txt-primary';
+            euText = eg >= 35 ? 'Observación clínica seriada c/4 h × 36–48 h (calcular EOS)' : 'RNPT <35 s con FR: evaluar parto espontáneo → considerar HC + ATB';
+            euDet = 'NO se recomienda penicilina IM profiláctica al RN asintomático en AAP; vigilar signos vitales 36–48 h.';
+          } else if (gbs || rpm || eg < 37) {
+            hcMain = 'NO de rutina';
+            hcNote = 'Solo si desarrolla síntomas';
+            ucTag = 'Observación 48 h (Fig. 24-1)';
+            ucCls = 'tint-success txt-success';
+            ucText = 'Observación clínica hospitalaria por 48 h (sin ATB)';
+            ucDet = iap ? 'Recibió profilaxis intraparto adecuada (PNC/Ampi ≥4 h) → observar 48 h.' : 'Sin corioamnionitis y ≥37 s con RPM <18 h → observación 48 h.';
+            euTag = 'Bajo riesgo EOS';
+            euCls = 'tint-success txt-success';
+            euText = 'Observación rutinaria / signos vitales c/4 h × 36–48 h';
+            euDet = 'Sin necesidad de exámenes ni antibióticos mientras permanezca bien aparecido.';
+          } else {
+            hcMain = 'NO indicado';
+            hcNote = 'Sin FR ni clínica';
+            stopMain = 'No aplica';
+            stopNote = 'Cuidados habituales RN sano';
+            ucTag = 'Sin FR';
+            ucCls = 'tint-success txt-success';
+            ucText = 'Cuidados de rutina del recién nacido sano';
+            ucDet = 'Educación en signos de alarma (fiebre/hipotermia, rechazo alimentario, dificultad respiratoria, letargia).';
+            euTag = 'Sin FR';
+            euCls = 'tint-success txt-success';
+            euText = 'Cuidados de rutina (sin exámenes ni ATB)';
+            euDet = 'Control neonatal habitual post-alta.';
+          }
+        }
+      } else if (decSt.sc === 'los_hosp') {
+        hcMain = '2 Hemocultivos';
+        hcNote = '1 periférico + 1 por CVC (diferencial ≥2 h)';
+        plMain = 'OBLIGATORIA';
+        plNote = isMen ? 'Diferir si inestable; NUNCA retrasar ATB' : 'Siempre en sepsis tardía si RN estable';
+        uroMain = 'OBLIGATORIO';
+        uroNote = 'Punción suprapúbica o sondeo (NUNCA bolsa)';
+        stopMain = '48 horas';
+        stopNote = '95% SCoN positiviza ≤48 h + 2 PCR <10';
+
+        if (isMen || scon) {
+          drugStatus = { vanco: 'ACTIVO (Ambos)', amika: 'ACTIVO (Ambos)' };
+          if (isMen) drugStatus.cefo = 'ACTIVO (Meningitis)';
+          ucTag = isMen ? 'Compromiso HD / Meningitis' : 'SCoN-R / SAMR / CVC';
+          ucCls = 'tint-error txt-error';
+          ucText = isMen ? 'Vancomicina + Amikacina (o Genta) + Cefotaxima' : 'Vancomicina + Amikacina (o Gentamicina)';
+          ucDet = 'Tapia Fig. 24-2: reserva Vancomicina a compromiso HD o SCoN resistente/SAMR previo. Agregar Cefotaxima si PL compatible con meningitis.';
+          euTag = 'Estándar UCIN Grave / CVC';
+          euCls = 'tint-error txt-error';
+          euText = isMen ? 'Vancomicina + Cefotaxima (+ Amikacina/Genta si shock)' : 'Vancomicina + Amikacina / Gentamicina';
+          euDet = 'Ajustar según cultivo a las 48 h. Si solo 1 HC periférico crece SCoN con 2º HC(−) y PCR normales, descartar contaminación.';
+          if (isMen) {
+            redTitle = '🚨 Sepsis Tardía Grave / Meningitis IAAS — Estabilizar + ATB EV inmediato';
+            redText = 'Infundir Vancomicina en 60 min (nunca en bolo), bolo SF ' + Math.round(wt * 10) + ' mL con cautela en RNPT, agregar Cefotaxima para cobertura SNC y evaluar retiro de CVC.';
+          }
+        } else {
+          drugStatus = { cloxa: 'ACTIVO (UC estable)', vanco: 'ACTIVO (EUNACOM/CVC)', amika: 'ACTIVO (Ambos)' };
+          ucTag = 'Estable sin SCoN-R (HCUCC)';
+          ucCls = 'tint-warning txt-warning';
+          ucText = 'Cloxacilina + Amikacina (+ Cefotaxima si PL+)';
+          ucDet = 'Protocolo UC (Tapia Fig. 24-2): en RN hospitalizado estable sin SCoN-R previo inicia Cloxacilina + Amikacina para cuidar susceptibilidad.';
+          euTag = 'UCIN Estándar Internacional';
+          euCls = 'tint-warning txt-warning';
+          euText = 'Vancomicina + Amikacina (o Gentamicina)';
+          euDet = 'En unidades con alta tasa de SCoN meticilino-resistente o portadores de CVC suele iniciarse Vancomicina empírica y desescalar a 48 h.';
+          divText = 'En sepsis tardía nosocomial ESTABLE sin SCoN resistente previo, HCUCC (Tapia Fig. 24-2) inicia Cloxacilina + Amikacina para evitar presión de Vancomicina, mientras muchas guías UCIN inician Vancomicina + Amikacina de entrada si hay CVC.';
+        }
+
+        if (ecn) {
+          drugStatus.ampi = 'ACTIVO (Sospecha ECN)';
+          extraNotes.push('<strong>Sospecha ECN (Tapia Fig. 24-2**):</strong> agregar <strong>Ampicilina</strong> (y cobertura anaerobia con Metronidazol si perforación/ECN avanzada) + régimen cero + SNG descompresiva.');
+        }
+        if (pseudo) {
+          extraNotes.push('<strong>Sospecha <em>Pseudomonas</em> (letalidad 50% en RNMBPN):</strong> cambiar/asociar antipseudomónico (<strong>Piperacilina-Tazobactam, Ceftazidima o Meropenem</strong>) según epidemiología local.');
+        }
+        if (candida) {
+          extraNotes.push('<strong>Sospecha <em>Candida</em> invasora:</strong> agregar <strong>Anfotericina B desoxicolato (' + fmtMg(wt * 1) + ' mg/día EV)</strong> o liposomal (' + fmtMg(wt * 3) + '–' + fmtMg(wt * 5) + ' mg/día) + <strong>retirar CVC precozmente</strong> + fondo de ojo y eco renal/cerebral/cardíaca.');
+        }
+      } else {
+        // Community late-onset (>72h - 28d)
+        hcMain = '2 Periféricos';
+        hcNote = '≥1 mL c/u previo a ATB';
+        plMain = 'OBLIGATORIA';
+        plNote = isMen ? 'Si inestable, diferir tras iniciar ATB EV' : 'Todo RN febril comunitario <28 d requiere PL';
+        uroMain = 'OBLIGATORIO';
+        uroNote = 'Sondeo vesical o PSP (ITU frecuente por E. coli)';
+        stopMain = '36–48 horas';
+        stopNote = 'Si HC/LCR/urocultivo(−) y clínica normal';
+
+        drugStatus = isMen
+          ? { ampi: 'ACTIVO (Ambos)', cefo: 'ACTIVO (Meningitis)' }
+          : { ampi: 'ACTIVO (Ambos)', genta: 'ACTIVO (UC)', cefo: 'ACTIVO (EUNACOM)' };
+        if (omph) drugStatus.cloxa = 'ACTIVO (Onfalitis/Piel)';
+        if (hsv) drugStatus.acicl = 'ACTIVO (Alarma VHS)';
+
+        ucTag = 'RN de su casa (Tapia Fig. 24-2)';
+        ucCls = isMen ? 'tint-error txt-error' : 'tint-warning txt-warning';
+        ucText = isMen ? 'Ampicilina + Cefotaxima (dosis meningitis)' : 'Ampicilina + Gentamicina' + (omph ? ' + Cloxacilina' : '');
+        ucDet = 'Tapia Fig. 24-2: en RN comunitario indica Ampicilina + Gentamicina (*agregar Cloxacilina si cordón/piel; ***agregar Cefotaxima si PL compatible con meningitis).';
+
+        euTag = 'AAP Lactante Febril <28 d';
+        euCls = isMen ? 'tint-error txt-error' : 'tint-warning txt-warning';
+        euText = 'Hospitalizar + Ampicilina + Cefotaxima' + (omph ? ' + Cloxacilina' : '') + (hsv ? ' + Aciclovir' : '');
+        euDet = 'Guía AAP/EUNACOM: en fiebre sin foco <28 días siempre HC + PL + urocultivo por sondeo/PSP + Ampicilina + Cefotaxima (o Genta). PROHIBIDA Ceftriaxona.';
+
+        if (!isMen) {
+          divText = 'En RN comunitario febril (>72 h–28 d) estable: Tapia Fig. 24-2 inicia Ampicilina + Gentamicina (agregando Cefotaxima solo si PL compatible con meningitis), mientras el enfoque pediátrico/EUNACOM suele preferir Ampicilina + Cefotaxima de entrada por penetración SNC.';
+        }
+        if (hsv) {
+          redTitle = '🚨 ALARMA HERPES SIMPLEX (VHS) NEONATAL — Agregar Aciclovir YA';
+          redText = 'Ante fiebre <28 d + convulsiones, vesículas, pleocitosis LCR con Gram(−) o elevación de transaminasas: iniciar Aciclovir EV ' + fmtMg(wt * 20) + ' mg c/8 h (20 mg/kg/dosis) sin esperar PCR viral.';
+        } else if (isMen) {
+          redTitle = '🚨 RN Comunitario Grave / Sospecha Meningitis — Derivar UCIN';
+          redText = 'Iniciar Ampicilina (100 mg/kg) + Cefotaxima EV (NUNCA Ceftriaxona) + bolo SF ' + Math.round(wt * 10) + ' mL si shock. Evaluar Aciclovir si pleocitosis Gram(−) o convulsiones y descartar cardiopatía ductus-dependiente (PGE1) si shock refractario.';
+        }
+        if (omph) {
+          extraNotes.push('<strong>Foco cutáneo / Onfalitis (<em>S. aureus</em>):</strong> agregar <strong>Cloxacilina EV</strong> (riesgo de tromboflebitis umbilical, peritonitis y sepsis) + aseo local clorhexidina/mupirocina.');
+        }
+      }
+
+      // Render alerts
+      const redBox = document.getElementById('decRedAlert');
+      if (redTitle) {
+        redBox.classList.remove('hidden');
+        document.getElementById('decRedTitle').textContent = redTitle;
+        document.getElementById('decRedText').textContent = redText;
+      } else { redBox.classList.add('hidden'); }
+
+      const divBox = document.getElementById('decDivAlert');
+      if (divText) {
+        divBox.classList.remove('hidden');
+        document.getElementById('decDivText').textContent = divText;
+      } else { divBox.classList.add('hidden'); }
+
+      // Render 4 study tiles
+      document.getElementById('outHc').textContent = hcMain;
+      document.getElementById('outHcNote').textContent = hcNote;
+      document.getElementById('outPl').textContent = plMain;
+      document.getElementById('outPlNote').textContent = plNote;
+      document.getElementById('outUro').textContent = uroMain;
+      document.getElementById('outUroNote').textContent = uroNote;
+      document.getElementById('outStop').textContent = stopMain;
+      document.getElementById('outStopNote').textContent = stopNote;
+
+      // Render UC vs EUNACOM cards
+      document.getElementById('ucTag').textContent = ucTag;
+      const ucBox = document.getElementById('ucBox');
+      ucBox.className = 'box-tint fw-semi ' + ucCls;
+      ucBox.textContent = ucText;
+      document.getElementById('ucDetail').textContent = ucDet;
+
+      document.getElementById('euTag').textContent = euTag;
+      const euBox = document.getElementById('euBox');
+      euBox.className = 'box-tint fw-semi ' + euCls;
+      euBox.textContent = euText;
+      document.getElementById('euDetail').textContent = euDet;
+
+      // Dose calculations (Neofax / SOCHIPE / UC)
+      const ampiInt = isLe7 ? 'c/12 h' : (isMen ? 'c/6–8 h' : 'c/8 h');
+
+      let gentaPerKg = 4, gentaInt = 'c/24 h';
+      if (eg <= 29) { gentaPerKg = isLe7 ? 5 : 4; gentaInt = isLe7 ? 'c/48 h' : 'c/36 h'; }
+      else if (eg <= 34) { gentaPerKg = isLe7 ? 4.5 : 4; gentaInt = isLe7 ? 'c/36 h' : 'c/24 h'; }
+
+      let amikaPerKg = 15, amikaInt = 'c/24 h';
+      if (eg <= 29) { amikaPerKg = isLe7 ? 18 : 15; amikaInt = isLe7 ? 'c/48 h' : 'c/36 h'; }
+      else if (eg <= 34) { amikaPerKg = isLe7 ? 18 : 15; amikaInt = isLe7 ? 'c/36 h' : 'c/24 h'; }
+
+      const cefoMax = isMen ? 75 : 50;
+      const cefoInt = isLe7 ? 'c/12 h' : (isMen ? 'c/6–8 h' : 'c/8 h');
+
+      const cloxaInt = isLe7 ? (eg >= 37 ? 'c/8–12 h' : 'c/12 h') : 'c/6–8 h';
+      const vancoInt = eg <= 29 ? 'c/18–24 h' : (eg <= 36 ? 'c/12–18 h' : 'c/8–12 h');
+
+      const drugs = [
+        {
+          key: 'ampi', name: 'Ampicilina',
+          dose: isMen ? `${fmtMg(wt * 100)} mg (100/kg)` : `${fmtMg(wt * 50)}–${fmtMg(wt * 100)} mg (50–100/kg)`,
+          iv: ampiInt,
+          note: 'Cubre SGB, Listeria y Enterococcus'
+        },
+        {
+          key: 'genta', name: 'Gentamicina',
+          dose: `${fmtMg(wt * gentaPerKg)} mg (${String(gentaPerKg).replace('.', ',')}/kg)`,
+          iv: gentaInt,
+          note: 'Infusión 30 min · valle <1–2 µg/mL si >48–72 h'
+        },
+        {
+          key: 'cefo', name: 'Cefotaxima',
+          dose: cefoMax > 50 ? `${fmtMg(wt * 50)}–${fmtMg(wt * cefoMax)} mg (50–75/kg)` : `${fmtMg(wt * 50)} mg (50/kg)`,
+          iv: cefoInt,
+          note: 'Elección en meningitis BGN (reemplaza Ceftriaxona)'
+        },
+        {
+          key: 'cloxa', name: 'Cloxacilina',
+          dose: isMen ? `${fmtMg(wt * 50)} mg (50/kg)` : `${fmtMg(wt * 25)}–${fmtMg(wt * 50)} mg (25–50/kg)`,
+          iv: cloxaInt,
+          note: '1ª línea UC tardía estable / SAMS / onfalitis'
+        },
+        {
+          key: 'amika', name: 'Amikacina',
+          dose: `${fmtMg(wt * amikaPerKg)} mg (${amikaPerKg}/kg)`,
+          iv: amikaInt,
+          note: 'Infusión 30 min · valle <5 µg/mL · BGN nosocomial'
+        },
+        {
+          key: 'vanco', name: 'Vancomicina',
+          dose: isMen ? `${fmtMg(wt * 15)} mg (15/kg)` : `${fmtMg(wt * 10)}–${fmtMg(wt * 15)} mg (10–15/kg)`,
+          iv: vancoInt,
+          note: 'Infusión lenta 60 min · SCoN-R / SAMR · valle 10–15/20'
+        }
+      ];
+
+      if (decSt.sc === 'los_comm' || hsv) {
+        drugs.push({
+          key: 'acicl', name: 'Aciclovir',
+          dose: `${fmtMg(wt * 20)} mg (20/kg)`,
+          iv: 'c/8 h',
+          note: 'Infusión 60 min + buena hidratación · VHS (14–21 d)'
+        });
+      }
+
+      const tbody = document.getElementById('doseTableBody');
+      tbody.innerHTML = drugs.map(d => {
+        const status = drugStatus[d.key];
+        const isOn = Boolean(status);
+        const badge = isOn
+          ? `<span class="pill tint-primary txt-primary">${status}</span>`
+          : '<span class="txt-muted">Referencia</span>';
+        return `<tr class="${isOn ? 'dose-row-active' : ''}">
+          <td class="fw-semi">${d.name}</td>
+          <td>${badge}</td>
+          <td class="mono fw-semi">${d.dose}</td>
+          <td class="mono">${d.iv}</td>
+          <td class="txt-muted">${d.note}</td>
+        </tr>`;
+      }).join('');
+
+      const extraBox = document.getElementById('extraDrugNote');
+      if (extraNotes.length) {
+        extraBox.classList.remove('hidden');
+        extraBox.innerHTML = extraNotes.join('<br />');
+      } else {
+        extraBox.classList.add('hidden');
+      }
+    }
+    recalcDecisor();
+
+    // Clinical Cases Quiz (5 calibrated cases)
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'RNT 39 semanas, 3.400 g, vigoroso y completamente asintomático al nacer. Madre presentó corioamnionitis clínica intraparto (fiebre 38,5 °C, taquicardia fetal, RPM 12 h) y recibió Ampicilina + Gentamicina intraparto. ¿Cuál afirmación integra correctamente el Algoritmo UC (Tapia) vs enfoque AAP / EOS Calculator?',
+        options: [
+          'Ambas guías indican observar sin exámenes ni antibióticos porque la madre recibió antibióticos intraparto.',
+          'El Algoritmo UC (Tapia Fig. 24-1) indica evaluación limitada (HC + hemograma) e inicio empírico de Ampicilina + Gentamicina con reevaluación a 36 h; en AAP (≥35 s bien aparecido) la EOS Calculator permite estratificar riesgo y manejar con observación seriada c/4 h (o HC + observación) si el riesgo es <3/1.000.',
+          'En ambas guías debe realizarse punción lumbar y urocultivo por sondeo vesical de rutina en las primeras 6 horas.',
+          'Se debe indicar una dosis única de penicilina G intramuscular y alta precoz a las 24 horas.'
+        ],
+        correct: 1,
+        explain: 'Divergencia clásica UC vs EUNACOM: Tapia Fig. 24-1 (algoritmo categórico CDC) trata empíricamente a todo hijo de corioamnionitis (HC + hemograma + Ampi/Genta y suspender a 36 h si negativo). AAP / Kaiser EOS Calculator en ≥34–35 sem bien aparecido evita sobretratamiento (~50% menos ATB) mediante estimación de riesgo/1.000 y exámenes seriados c/4 h. Tampoco se hace PL ni urocultivo de rutina en un RN precoz asintomático.',
+        errEscenario: 'RNT 39s asintomatico hijo de madre con corioamnionitis clinica',
+        errPerla: 'Corioamnionitis en RNT asintomatico: Algoritmo UC (Tapia Fig 24-1) = HC+Hg+ATB empiricos (36h); AAP/EOS Calculator >=35s = estratificar riesgo / observacion seriada'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'RNPT de 29 semanas (1.150 g) hospitalizado en UCIN, día 12 de vida con catéter percutáneo central (CPC) y NPT, presenta dos episodios autolimitados de apnea y bradicardia. Se toman 2 hemocultivos (1 periférico + 1 por CPC) y se inicia terapia empírica. A las 30 h solo el hemocultivo periférico desarrolla Staphylococcus epidermidis (SCoN); el hemocultivo del CPC es negativo a las 48 h, 2 PCR seriadas son <1 mg/dL (<10 mg/L) y el RN está estable sin nuevas apneas. ¿Cuál es la interpretación y conducta más adecuada?',
+        options: [
+          'Confirmar infección del tracto sanguíneo asociada a CVC (ITS/CVC), retirar el catéter de urgencia y completar 14 días de Vancomicina.',
+          'Considerar probable contaminación (1 solo HC periférico con SCoN + 2º HC negativo + 2 PCR negativas y clínica estable) y suspender antibióticos a las 48 h con vigilancia clínica.',
+          'Cambiar Vancomicina a Ceftriaxona EV por 10 días para cubrir mejor Gram positivos.',
+          'Agregar inmunoglobulina EV (IGIV) y G-CSF para erradicar el biofilm del catéter.'
+        ],
+        correct: 1,
+        explain: 'S. epidermidis (SCoN) es el agente #1 de sepsis tardía nosocomial (40–70%), pero también el contaminante más frecuente. Para confirmar bacteriemia real por SCoN se requieren 2 hemocultivos positivos del mismo germen (o criterios ITS/CVC: tiempo diferencial ≥2 h, razón ≥4:1 o clínica/PCR persistentemente alteradas). Con 1 HC periférico (+), 2º HC(−) a 48 h (95% de SCoN positiviza ≤48 h) y 2 PCR <1 mg/dL (VPN >99%), corresponde contaminación.',
+        errEscenario: 'RNPT 29s en UCIN con 1 solo HC periferico positivo para S. epidermidis y 2do HC + PCR negativos',
+        errPerla: 'S. epidermidis en 1 solo HC con 2do HC negativo y 2 PCR <10 mg/L + RN estable = contaminacion; no prolongar vancomicina'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'RNT de 14 días, previamente sano en domicilio, consulta en urgencia por fiebre de 38,4 °C, irritabilidad y rechazo alimentario; en box presenta una convulsión clónica focal. Exámenes iniciales muestran transaminasas elevadas (GOT/GPT ×4) y trombocitopenia leve. ¿Cuál es el estudio diagnóstico y esquema empírico inicial correcto?',
+        options: [
+          'Hemocultivo + urocultivo por bolsa recolectora; iniciar Ampicilina + Gentamicina y observar evolución neurológica antes de PL.',
+          'Hospitalizar + 2 hemocultivos + Punción Lumbar (LCR) + urocultivo por sondeo vesical o punción suprapúbica + iniciar Ampicilina + Cefotaxima + Aciclovir EV 20 mg/kg c/8 h.',
+          'Hemocultivo + Punción Lumbar; iniciar Ceftriaxona 50 mg/kg/día EV + Fenobarbital y esperar PCR viral antes de iniciar Aciclovir.',
+          'Urocultivo por sondeo vesical + PCR sérica; iniciar Amoxicilina-ácido clavulánico oral con control en 24 horas.'
+        ],
+        correct: 1,
+        explain: 'Todo RN comunitario febril (<28 días) con sepsis tardía exige hospitalización + estudio completo: 2 hemocultivos + PL + urocultivo por sondeo o punción suprapúbica (NUNCA bolsa). Esquema empírico: Ampicilina + Cefotaxima (PROHIBIDA Ceftriaxona en <28 d). Además, fiebre + convulsiones + transaminasas altas + trombocitopenia es bandera roja de Herpes Simplex (VHS) neonatal → agregar Aciclovir 20 mg/kg EV c/8 h SIN esperar PCR.',
+        errEscenario: 'RN comunitario 14 dias febril con convulsion focal y transaminasas elevadas',
+        errPerla: 'RN febril <28 d comunitario: 2 HC + PL + urocultivo por sondeo/PSP + Ampi + Cefotaxima (NO Ceftriaxona) + Aciclovir 20 mg/kg c/8h si sospecha VHS'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'RNPT de 31 semanas (1.350 g) presenta letargia, apneas e hipotermia a las 18 horas de vida. Hemocultivo y cultivo de LCR aislan Escherichia coli (LCR: 185 leucocitos/µL 90% PMN, glucosa 18 mg/dL con glicemia 78, proteínas 230 mg/dL). ¿Cuál afirmación sobre el manejo antibiótico y seguimiento es correcta?',
+        options: [
+          'Indicar Ceftriaxona 50 mg/kg EV cada 24 h por 10 días, ya que tiene excelente penetración en LCR y posología cómoda.',
+          'Indicar Cefotaxima EV (asociada inicialmente a Ampicilina hasta antibiograma) durante 21 días, con PL de control para confirmar esterilidad e imagen cerebral (RM) antes de suspender.',
+          'Mantener Ampicilina + Gentamicina durante 7 días totales, porque la sepsis precoz no requiere prolongación por compromiso meníngeo.',
+          'Indicar Cloxacilina + Amikacina por 14 días y dar alta sin estudios de neuroimagen ni audición.'
+        ],
+        correct: 1,
+        explain: 'E. coli (especialmente cepa K1) es la causa #1 de sepsis precoz y meningitis en RNPT <1.500 g. En meningitis por BGN se usa Cefotaxima (NUNCA Ceftriaxona en <28 días por kernícterus y precipitados letales con calcio) por 21 días, con PL de control a las 48–72 h para verificar esterilidad del LCR, imagen cerebral idealmente RM antes de suspender ATB (Tapia p. 232) y PEATC de seguimiento.',
+        errEscenario: 'RNPT 31s 1.350 g con sepsis precoz y meningitis por E. coli',
+        errPerla: 'Meningitis neonatal por BGN (E. coli): Cefotaxima (PROHIBIDA Ceftriaxona <28d) x 21 dias + PL control + RM cerebral antes de suspender + PEATC'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'RNT 38 semanas, hijo de madre SGB(+) que no alcanzó a recibir profilaxis intraparto y presentó RPM de 20 horas, comienza a las 4 horas de vida con quejido espiratorio y taquipnea (FR 68/min). Se toma una PCR sérica a las 3 horas de vida que resulta en 4 mg/L (0,4 mg/dL). Un colega sugiere NO iniciar antibióticos porque la PCR está normal. ¿Por qué es INCORRECTA esa conducta?',
+        options: [
+          'Porque la PCR no sirve en el período neonatal y debe reemplazarse siempre por VHS (velocidad de sedimentación).',
+          'Porque la PCR tiene baja sensibilidad en las primeras 6–12 h de vida; una PCR precoz normal NO descarta sepsis, y un RN sintomático con FR requiere hemocultivo y ATB empíricos (Ampicilina + Gentamicina) inmediatos.',
+          'Porque la profilaxis intraparto SGB solo se requiere si la RPM supera las 36 horas.',
+          'Porque debería pedirse un urocultivo por punción suprapúbica antes de decidir antibióticos en un RN de 4 horas de vida.'
+        ],
+        correct: 1,
+        explain: 'La PCR demora 6–12 horas en elevarse (al igual que el hemograma tiene mejor rendimiento a las 6–12 h). Su principal utilidad es el alto VPN (>99%) de 2 PCR negativas (<10 mg/L o <1 mg/dL) separadas por 12–24 h para suspender ATB a las 36–48 h junto a cultivos negativos. Además, VHS no sirve en RN y el urocultivo no está indicado en <72 h.',
+        errEscenario: 'RNT 4h sintomatico con FR SGB/RPM 20h y PCR precoz normal (4 mg/L)',
+        errPerla: 'PCR puede ser normal primeras 6-12 h (NO descarta sepsis); VPN >99% requiere 2 PCR <10 mg/L separadas 12-24 h + HC(-) a 36-48 h'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Neo" --subtema "Sepsis neonatal (NEO-16)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha NEO-16" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (iOS oculta la barra de Safari)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    back.href = './index.html';
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

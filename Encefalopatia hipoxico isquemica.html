@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="NEO-15" />
+  <meta name="eunacom-area" content="Neonatología" />
+  <meta name="eunacom-subtitle" content="Manual Dr. Tapia 4ª Ed. (Cap. 12) · Consenso MINSAL/SOCHIPE/NICHD · Hipotermia Terapéutica" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>NEO-15 · Encefalopatía Hipóxico-Isquémica (EHI) — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08);
+      --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08);
+      --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09);
+      --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08);
+      --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22);
+      --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #1e293b;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14);
+        --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13);
+        --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13);
+        --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13);
+        --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30);
+        --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14);
+      --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13);
+      --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13);
+      --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13);
+      --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30);
+      --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px;
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; padding: 2px 8px;
+      border-radius: 6px; border: 1px solid var(--border);
+    }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); }
+    .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); }
+    .txt-error   { color: var(--error); }
+    .txt-muted   { color: var(--muted); }
+    .txt-xs { font-size: 12px; }
+    .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; }
+    .fw-semi { font-weight: 600; }
+
+    button {
+      font-family: inherit; font-size: 12px; cursor: pointer;
+      color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary); font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .seg-group button {
+      border: none; background: transparent; padding: 4px 9px;
+      border-radius: 6px; color: var(--muted); font-weight: 600;
+    }
+    .seg-group button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+      margin-bottom: -7px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; background: transparent; border: none;
+      border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+      padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active {
+      color: var(--primary); border-bottom-color: var(--primary);
+    }
+
+    /* Layout Helpers */
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--card-border);
+      border-radius: 9px; padding: 10px 12px;
+    }
+    .box-tint {
+      border: 1px solid; border-radius: 10px; padding: 11px 13px;
+    }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Step badges */
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+
+    /* Cloze / Active Recall */
+    .cloze {
+      display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px;
+      transition: all 0.15s ease;
+    }
+    body.recall-mode .cloze:not(.revealed) {
+      background: var(--cloze-bg); color: transparent; user-select: none;
+      cursor: pointer; border: 1px dashed var(--cloze-bd);
+    }
+    body.recall-mode .cloze.revealed {
+      background: var(--tint-success-bg); color: var(--fg);
+      border: 1px solid var(--tint-success-bd); cursor: pointer;
+    }
+
+    /* Focus UC vs EUNACOM */
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    body.focus-uc .hl-uc { outline: 2px solid var(--primary); outline-offset: 1px; }
+    body.focus-eunacom .hl-eu { outline: 2px solid var(--success); outline-offset: 1px; }
+
+    /* Recall banner */
+    .recall-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px;
+    }
+    .link-btn {
+      background: none; border: none; padding: 0; text-decoration: underline;
+      font-weight: 600; color: var(--primary);
+    }
+
+    /* Inputs & Quiz */
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    input[type="number"] {
+      width: 68px; padding: 4px 6px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--fg); font-family: var(--font-mono); font-size: 12px;
+    }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box {
+      margin: 0; padding: 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--card-border);
+      overflow-x: auto; font-size: 12px; white-space: pre-wrap;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+    .sarnat-row { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    @media (min-width: 640px) {
+      .sarnat-row { grid-template-columns: 145px 1fr; align-items: center; }
+    }
+    .sarnat-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    @media (min-width: 640px) {
+      .sarnat-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .sarnat-btn { padding: 5px 6px; font-size: 11.5px; text-align: center; line-height: 1.25; }
+    .sarnat-btn.s-mod { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); color: var(--warning); font-weight: 700; }
+    .sarnat-btn.s-sev { background: var(--tint-error-bg); border-color: var(--tint-error-bd); color: var(--error); font-weight: 700; }
+    .sarnat-btn.s-mild { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); color: var(--primary); font-weight: 700; }
+    .sarnat-btn.s-norm { background: var(--tint-success-bg); border-color: var(--tint-success-bd); color: var(--success); font-weight: 700; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-primary txt-primary mono">NEO-15</span>
+            <h1>Encefalopatía Hipóxico-Isquémica (EHI)</h1>
+            <span class="pill pill-round tint-warning txt-warning">Impacto 4 · Tx Inicial + Derivar</span>
+          </div>
+          <div class="subtitle">Manual Dr. Tapia 4ª Ed. (Cap. 12, págs. 93–107) · Consenso MINSAL/SOCHIPE/NICHD · Hipotermia Terapéutica</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Ruta sugerida para estudiar desde 0:</strong> 🧬 Fisiología y FR → 🔍 Clínica y Dx → 💊 Tratamiento y Compl. → 🧭 Decisor (Sarnat + Elegibilidad HT) → 🎯 Casos. Usa <strong>⚡ 1-Minuto</strong> antes de turno, visita o prueba.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ventana de oro HT</div>
+            <div class="stat-val"><span class="cloze">&lt;6 horas</span></div>
+            <div class="txt-xs txt-muted">Fase latente · antes de FES</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta Hipotermia</div>
+            <div class="stat-val"><span class="cloze">33,5 °C × 72 h</span></div>
+            <div class="txt-xs txt-muted">Rango <span class="cloze">33–34 °C</span> central</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Recalentamiento</div>
+            <div class="stat-val"><span class="cloze">≤0,5 °C/hora</span></div>
+            <div class="txt-xs txt-muted">Durante <span class="cloze">6–8 h</span> hasta 36,5 °C</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Evidencia HT (1A)</div>
+            <div class="stat-val"><span class="cloze">NNTB = 7</span></div>
+            <div class="txt-xs txt-muted">RR <span class="cloze">0,75</span> muerte/secuela</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Gases cordón / 1ª h</div>
+            <div class="stat-val"><span class="cloze">pH ≤7,00</span></div>
+            <div class="txt-xs txt-muted">EB <span class="cloze">≤−16</span> (HT) / &lt;−12 (asfixia)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">1ª línea convulsiones</div>
+            <div class="stat-val"><span class="cloze">Fenobarbital</span></div>
+            <div class="txt-xs txt-muted">Carga <span class="cloze">20 mg/kg</span> EV lento</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">RM cerebral (DWI)</div>
+            <div class="stat-val"><span class="cloze">Días 4–10</span></div>
+            <div class="txt-xs txt-muted">Gold standard pronóstico</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Trampa clásica en HT</div>
+            <div class="stat-val"><span class="cloze">FC 80–100 lpm</span></div>
+            <div class="txt-xs txt-muted">Fisiológica · NO dar atropina</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Médico General → UCIN)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Reanima sin dañar (NRP) + Gases de cordón:</strong> Evita <span class="cloze">hiperoxia</span> (estrés oxidativo), <span class="cloze">hipocapnia</span> (vasoconstricción cerebral) e <strong>hipertermia (&gt;37,5 °C)</strong>. Toma gases de arteria umbilical ante todo evento centinela o depresión neonatal.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Identifica EHI precoz y gradúa Sarnat:</strong> Todo RN con <span class="cloze">pH &lt;7,00</span> se hospitaliza siempre. Evalúa los 6 dominios de Sarnat: <strong>Grado I (hiperalerta)</strong> = observación; <strong>Grado II (letárgico/hipotónico/miosis) y III (coma/flácido/apnea)</strong> = <strong>candidato a HT</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Activa Hipotermia Pasiva y traslado urgente (&lt;6 h):</strong> Apaga calefactor/cuna radiante, monitoriza <span class="cloze">T° rectal c/15 min</span> (meta 33,5–34 °C; evitar <span class="cloze">&lt;32,5–33 °C</span>; <strong>NUNCA gel packs/hielo</strong>) y deriva en transporte neonatal avanzado a UCIN con HT.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Estabiliza sin sobrecargar:</strong> Régimen cero, restricción hídrica <span class="cloze">40–60 mL/kg/d</span>, normoglicemia, <strong>Ampicilina + Gentamicina</strong> empíricos y <strong>Fenobarbital 20 mg/kg EV</strong> solo si hay crisis clínicas o electrográficas (NO profiláctico).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Protocolo UCIN (72 h) + Pronóstico y Seguimiento:</strong> HT corporal total <span class="cloze">33,5 °C × 72 h</span> + aEEG continuo + morfina baja dosis → recalentamiento lento <span class="cloze">≤0,5 °C/h</span> → <strong>RM con DWI (días 4–10)</strong> → neurorrehabilitación multidisciplinaria.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 7 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Perder la ventana de &lt;6 horas:</strong> Retrasar el diagnóstico o traslado cierra la fase latente y anula el efecto neuroprotector de la HT.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Hipertermia post-asfixia (&gt;37,5 °C):</strong> Aumenta dramáticamente la apoptosis neuronal y empeora muerte/secuela.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Recalentamiento rápido (&gt;0,5 °C/h):</strong> Precipita <span class="cloze">convulsiones de rebote</span>, vasodilatación/hipotensión, hipoglicemia e hiperkalemia.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Sobreenfriamiento (&lt;32 °C) con hielo/gel packs:</strong> Riesgo de arritmias, coagulopatía grave, HTPP y mayor mortalidad.</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Ignorar crisis subclínicas:</strong> Hasta <span class="cloze">50–80%</span> de las convulsiones en EHI son solo electrográficas → requiere aEEG/EEG continuo.</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Tratar bradicardia sinusal (80–100 lpm) con buena perfusión:</strong> Es fisiológica en HT (cae 10–15 lpm/°C); NO dar atropina ni suspender HT.</div>
+          <div class="subcard span-2-sm" style="background:var(--card);"><strong>7. Encefalopatía sin evento centinela ni acidemia:</strong> Descartar de inmediato <strong>sepsis/meningitis</strong>, <strong>errores congénitos del metabolismo (hiperamonemia)</strong>, hemorragia intracraneana o hipoglicemia severa.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">💎 Perlas Rápidas para Seminario UC + EUNACOM</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard"><strong>Enzimas cardíacas en asfixia (Tapia p. 97 y 101):</strong> <span class="cloze">CK, CK-MB y Troponina</span> NO tienen evidencia útil y suben por masaje cardíaco → evaluar corazón con <strong>ecocardiografía</strong>.</div>
+          <div class="subcard"><strong>Sarnat I (Leve) NO ingresa a HT estándar:</strong> Pronóstico ~100% normal; observar en Neo y reevaluar seriado en primeras 6 h por riesgo de progresión a Sarnat II.</div>
+          <div class="subcard"><strong>Hiperglicemia durante HT (Tapia p. 99):</strong> Bajar la carga de glucosa y <span class="cloze">EVITAR insulina</span> (riesgo de hipoglicemia grave que amplifica la injuria cerebral).</div>
+          <div class="subcard"><strong>Necrosis grasa subcutánea post-HT:</strong> Nódulos violáceos en dorso/hombros → controlar <span class="cloze">calcemia</span> seriada por riesgo de hipercalcemia sintomática tardía.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología Bifásica de la Injuria Neuronal (Tapia Cap. 12, Fig. 12-1, p. 95)</div>
+        <p class="txt-muted">Entender estas 4 fases explica <strong>por qué existe la ventana de 6 horas</strong>, por qué ocurren convulsiones tardías y cómo actúa la Hipotermia Terapéutica.</p>
+        <div class="grid grid-4" style="margin-top:6px;">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Fase 1 · Falla Energética Primaria (Minutos)</div>
+            <p>↓ O₂ y glucosa → metabolismo anaeróbico (acidosis láctica) y caída de <span class="cloze">ATP</span> → falla bomba <span class="cloze">Na⁺/K⁺-ATPasa</span> → entrada Na⁺, Ca²⁺ y H₂O (<strong>edema citotóxico</strong>).</p>
+            <p>Despolarización masiva → exceso de <span class="cloze">glutamato</span> sobre receptores <span class="cloze">NMDA / AMPA / VDCC</span> → entrada masiva de <strong>Ca²⁺</strong> → fosfolipasas, <strong>nNOS</strong> (NO) y radicales libres → predomina <span class="cloze">NECROSIS</span>.</p>
+          </div>
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Fase 2 · Fase Latente (0–6 horas · ORO)</div>
+            <p>Tras reperfusión se recuperan parcialmente los fosfatos de alta energía en <span class="cloze">2–3 horas</span>.</p>
+            <p><strong>ÚNICA ventana terapéutica útil:</strong> iniciar <strong>Hipotermia Terapéutica (&lt;6 h)</strong> bloquea la cascada inflamatoria, el estrés oxidativo y las caspasas antes del daño irreversible.</p>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Fase 3 · Falla Energética Secundaria (6–72 h)</div>
+            <p>Inicia a las <span class="cloze">5–6 h</span> y dura hasta <span class="cloze">48–72 h</span>. Disfunción mitocondrial progresiva, radicales libres e inflamación microglial.</p>
+            <p>Activa <span class="cloze">caspasas 3 y 9</span> (vía intrínseca mitocondrial + vía extrínseca por citoquinas) → predomina <span class="cloze">APOPTOSIS</span> neuronal retardada y crisis convulsivas.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Fase 4 · Lesión Terciaria (Semanas–Meses)</div>
+            <p>Persistencia de inflamación microglial, <strong>gliosis</strong>, alteración epigenética y falla en mielinización/sinaptogénesis.</p>
+            <p class="txt-muted"><em>Vulnerabilidad celular (Tapia p. 96):</em> <span class="cloze">Neurona &gt; oligodendroglía &gt; astrocito &gt; microglía</span>.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:8px;">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Compensación Fetal y Punto de Quiebre Hemodinámico</div>
+            <ul>
+              <li><strong>Reflejo de buceo (centralización):</strong> ante hipoxia, catecolaminas redirigen flujo a <span class="cloze">cerebro, corazón y suprarrenales</span> (sacrificando riñón, intestino, piel y pulmón).</li>
+              <li><strong>Reservas fetales:</strong> menor consumo basal, abundante <strong>glicógeno miocárdico</strong> y uso transitorio de lactato (tolera hasta <span class="cloze">90%</span> de caída del flujo placentario).</li>
+              <li><strong>Pérdida de autorregulación cerebral:</strong> al agotarse el miocardio cae la PA → el flujo cerebral se vuelve pasivamente dependiente de la PA (isquemia con hipotensión / hemorragia con hiperpresión).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">¿Cómo Protege la Hipotermia Terapéutica? (Tapia p. 101)</div>
+            <ul>
+              <li>Reduce metabolismo y flujo cerebral en <span class="cloze">~5% por cada °C</span> de enfriamiento.</li>
+              <li>Disminuye liberación de <strong>glutamato</strong>, óxido nítrico (nNOS) y excitabilidad neuronal.</li>
+              <li>Reduce permeabilidad capilar (edema), radicales libres y peroxidación lipídica.</li>
+              <li>Bloquea directamente la <strong>vía de caspasas</strong> (frena apoptosis en la FES).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Dos Tipos de Insulto Hipóxico → Dos Patrones Cerebrales en RNT</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo de Evento</th>
+                <th>Ejemplo Obstétrico</th>
+                <th>Mecanismo</th>
+                <th>Lesión Típica en RM</th>
+                <th>Secuela Predominante</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold txt-error">Aguda "casi total" (Centinela)</td>
+                <td><span class="cloze">Rotura uterina</span>, DPPNI total, prolapso de cordón</td>
+                <td>Anoxia/hipovolemia súbita: <strong>no alcanza a redistribuir</strong> flujo</td>
+                <td><span class="cloze">Ganglios basales y tálamo</span>, PLIC, corteza perirolándica, tronco</td>
+                <td><strong>PC extrapiramidal (diskinética)</strong>; CI frecuentemente preservado</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-warning">Parcial prolongada / Subaguda</td>
+                <td>Preeclampsia + RCIU, TDP prolongado con desaceleraciones</td>
+                <td><strong>Sí redistribuye</strong> hacia GB/tálamo sacrificando corteza periférica</td>
+                <td><span class="cloze">Zona limítrofe (watershed)</span> / parasagital (corteza + sust. blanca)</td>
+                <td><strong>PC espástica</strong> + mayor <strong>déficit cognitivo</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Factores de Riesgo — Separación Estratégica</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="row-between">
+              <span class="fw-bold txt-error">A. Eventos Centinela (Cambian Conducta / Criterio HT)</span>
+              <span class="pill mono" style="background:var(--card);">Gases cordón + Sarnat</span>
+            </div>
+            <ul>
+              <li><strong>Placentarios/Uterinos:</strong> <span class="cloze">DPPNI</span>, rotura uterina, placenta previa sangrante, vasa previa, embolia de LA.</li>
+              <li><strong>Cordón:</strong> <span class="cloze">prolapso de cordón</span>, circular irreductible, rotura/compresión aguda.</li>
+              <li><strong>Maternos/Parto:</strong> paro o hipotensión severa materna, bradicardia fetal sostenida / registro catastrófico, distocia de hombros o extracción traumática.</li>
+            </ul>
+            <p class="txt-muted"><em>Regla:</em> Ante evento centinela tomar <strong>gases de cordón siempre</strong>, incluso si el RN nace vigoroso (Tapia p. 98).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <span class="fw-bold txt-primary">B. FR de Vigilancia y Potenciadores de Injuria</span>
+              <span class="pill mono" style="background:var(--card);">Alto riesgo obstétrico</span>
+            </div>
+            <ul>
+              <li><strong>Corioamnionitis / fiebre materna intraparto:</strong> sinergia crítica (citoquinas activan <span class="cloze">vía extrínseca de caspasas</span> + hipertermia agrava necrosis/apoptosis).</li>
+              <li><strong>Hipoxia crónica / insuficiencia placentaria:</strong> HTA materna/preeclampsia, RCIU/PEG, diabetes gestacional descompensada, eritroblastosis fetal.</li>
+              <li><strong>Intraparto:</strong> taquisistolia uterina, embarazo postérmino (≥41 s) con LA meconial espeso, distocias de presentación.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA Y DX ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Asfixia Perinatal vs. Depresión Neonatal vs. EHI</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">4 Criterios Estrictos de Asfixia Perinatal (AAP/ACOG — Tapia p. 93)</div>
+            <p class="txt-muted">Aplicable a <strong>RN &gt;34 sem</strong> (diagnóstico retrospectivo por implicancias pronósticas/médico-legales):</p>
+            <ol>
+              <li>Acidosis metabólica severa: <span class="cloze">pH ≤7,00</span> o <span class="cloze">EB &lt;−12 mmol/L</span> en cordón o 1ª hora.</li>
+              <li><span class="cloze">Apgar a los 5 minutos ≤3</span>.</li>
+              <li><strong>EHI moderada o severa</strong> (Sarnat II–III).</li>
+              <li>Evidencia de <strong>compromiso multiorgánico (<span class="cloze">≥2 sistemas</span>)</strong>.</li>
+            </ol>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Clasificación Inicial de Depresión Neonatal (Tapia Tabla 12-2, p. 98)</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Grado</th><th>Apgar 1'</th><th>Apgar 5'</th><th>pH cordón</th><th>Síntomas</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="fw-semi txt-success">Leve</td><td>≤5–6</td><td><span class="cloze">&gt;7</span></td><td>&gt;7,11</td><td>No</td></tr>
+                  <tr><td class="fw-semi txt-warning">Moderada</td><td>&lt;3</td><td>4–7</td><td>≤7,11</td><td>±</td></tr>
+                  <tr><td class="fw-semi txt-error">Grave</td><td>&lt;3</td><td><span class="cloze">≤3</span></td><td><span class="cloze">&lt;7,00</span></td><td>Sí</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="txt-muted"><em>Nota Tapia p. 98:</em> Si no hay gases de cordón, muestra arterial en primeros <strong>15 min</strong> con <strong>EB ≤−15 mEq/L</strong> indica acidosis fetal grave.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin:0;">2. Clasificación Clínica de Sarnat y Sarnat (Tapia Tabla 12-1, p. 97)</div>
+          <span class="pill tint-warning txt-warning">Aplicable en RNT (NO en RNPT)</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parámetro</th>
+                <th class="txt-primary">Grado I (Leve) · Sin HT</th>
+                <th class="txt-warning">Grado II (Moderada) · INDICA HT</th>
+                <th class="txt-error">Grado III (Severa) · INDICA HT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semi">Conciencia</td>
+                <td><span class="cloze">Hiperalerta</span> / irritable</td>
+                <td><span class="cloze">Letárgico</span> / obnubilado</td>
+                <td><span class="cloze">Estupor o coma</span></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Actividad espontánea</td>
+                <td>Aumentada</td>
+                <td>Disminuida</td>
+                <td>Sin actividad</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Postura</td>
+                <td>Flexión</td>
+                <td>Flexión distal, extensión completa</td>
+                <td><span class="cloze">Descerebración</span></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Tono muscular</td>
+                <td><span class="cloze">Aumentado o normal</span></td>
+                <td><span class="cloze">Hipotonía</span> (focal o generalizada)</td>
+                <td><span class="cloze">Flacidez</span></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Succión / Moro</td>
+                <td>Presente / Normal (exaltado)</td>
+                <td><span class="cloze">Débil / Incompleto</span></td>
+                <td><span class="cloze">Ausente / Ausente</span></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Pupilas (Autonómico)</td>
+                <td>Reactivas (midriasis simpática)</td>
+                <td><span class="cloze">Mióticas</span> (parasimpático)</td>
+                <td>Desviadas, midriáticas/medias, <strong>no reactivas</strong></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">FC / FR</td>
+                <td>Normal o taquicardia / Normal</td>
+                <td>Normal o <span class="cloze">bradicardia</span> / <span class="cloze">Periódica</span></td>
+                <td>Variable / <span class="cloze">Apnea</span></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">EEG y Convulsiones</td>
+                <td>Normal · <span class="cloze">Raras / ausentes</span></td>
+                <td>Alterado · <span class="cloze">Frecuentes (70–80%)</span></td>
+                <td>Brote-supresión/isoeléctrico · Infrecuentes o refractarias</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Duración y Pronóstico</td>
+                <td>&lt;24 h · <span class="cloze">~100% normal (sin secuelas)</span></td>
+                <td>2–14 días · <span class="cloze">20–40% secuelas</span> (mayor beneficio HT)</td>
+                <td>Horas–sem · <span class="cloze">~50% mortalidad / &gt;80–99% secuelas</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Compromiso Multiorgánico y Diagnósticos Diferenciales Trampa</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Repercusión Sistémica Asociada (Tapia pp. 96–98)</div>
+            <ul>
+              <li><strong>Cardiovascular:</strong> isquemia miocárdica, shock cardiogénico (causa muerte &lt;24 h), soplo por <span class="cloze">regurgitación tricuspídea</span>, ECG con depresión ST / T invertida precordio izq., cardiomegalia.</li>
+              <li><strong>Renal:</strong> asfixia es la <span class="cloze">causa más frecuente de IRA neonatal</span> (NTA, oliguria, HTA, atonía vesical y <span class="cloze">SIADH</span> con hiponatremia). Medir Crea/BUN desde <strong>12–24 h</strong>.</li>
+              <li><strong>Respiratorio:</strong> HTPP (shunt D→I con gradiente pre-postductal ≥10%), SAM, inactivación de surfactante, apneas centrales.</li>
+              <li><strong>Hematológico / Hepático / GI / Metabólico:</strong> trombocitopenia, CID, ↑ GOT/GPT/amonio, ↓ TP, íleo/ECN (1–2%), hipoglicemia, hipocalcemia (↑ calcitonina), hipomagnesemia.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">5 Diagnósticos Diferenciales de Encefalopatía Neonatal</div>
+            <ul>
+              <li><strong>1. Sepsis / Meningitis neonatal:</strong> clínicamente indistinguible → siempre tomar cultivos e iniciar ATB empíricos.</li>
+              <li><strong>2. Errores Congénitos del Metabolismo (ECM):</strong> <span class="cloze">hiperamonemia</span> (ciclo urea), acidemias orgánicas, <span class="cloze">hiperglicinemia no cetósica</span> (deterioro progresivo o tras alimentación sin evento centinela).</li>
+              <li><strong>3. Hemorragia intracraneana / Stroke neonatal:</strong> crisis focales precoces en RN sin acidemia → descartar con Eco/RM.</li>
+              <li><strong>4. Metabólicos agudos:</strong> hipoglicemia severa, hipocalcemia, hipomagnesemia, hiponatremia.</li>
+              <li><strong>5. Fármacos maternos / Neuromuscular:</strong> <span class="cloze">MgSO₄</span>, opioides/anestésicos (sin acidosis grave), miopatías congénitas, malformaciones SNC.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">4. Estudio Diagnóstico y Pronóstico (1ª Línea, aEEG, Neuroimagen y Qué NO Sirve)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">A. Laboratorio de 1ª Línea y Monitorización Cerebral (aEEG)</div>
+            <ul>
+              <li><strong>1ª línea al ingreso:</strong> Gases de cordón/1ª h + lactato seriado (en HT, pCO₂ a 37 °C sobreestima en <span class="cloze">~4%</span>), glicemia seriada, ELP/Ca/Mg, hemograma + coagulación (HT prolonga TP/TTPA en <span class="cloze">+30%</span>), hemocultivos, perfil hepático y Crea/BUN (desde <strong>12–24 h</strong>), <strong>Ecocardiograma + ECG</strong>.</li>
+              <li><strong>aEEG (Hellström-Westas — Tapia Fig. 12-2, p. 105):</strong>
+                <br>• <em>Normal:</em> Continuo (sup &gt;10 µV, inf &gt;5 µV).
+                <br>• <em>Patológicos:</em> Discontinuo (inf ≤5 µV), Bajo voltaje (~5 µV), <span class="cloze">Brote/Salva-supresión</span> (inf 0–2 µV) e <span class="cloze">Inactivo/Plano</span> (sup ≤5 µV).</li>
+              <li><strong>Clave clínica:</strong> <span class="cloze">50–80%</span> de crisis son subclínicas; normalización del aEEG y ciclo sueño-vigilia antes de <span class="cloze">48–72 h</span> predice buen pronóstico. Complementar con <strong>EEG estándar</strong> si sospecha crisis focales o muy cortas (&lt;15–30 s).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">B. Neuroimagen Pronóstica + Exámenes que NO Sirven</div>
+            <ul>
+              <li><strong>Eco cerebral + Doppler (precoz):</strong> descarta hemorragia, malformación o lesión antenatal; <strong>poca sensibilidad para isquemia precoz</strong> (cambios GB/tálamo recién en días 2–4). Doppler con <span class="cloze">IR &lt;0,55</span> (&lt;60 h) = mal pronóstico.</li>
+              <li><strong>RM cerebral con difusión (DWI) + Espectroscopia (Gold Standard):</strong> óptima entre <span class="cloze">días 4–10</span> post-evento (<em>Tapia UC: día 7–15 / día 10</em>). Señal anormal en <span class="cloze">brazo posterior cápsula interna (PLIC)</span>, GB/tálamo o cociente <span class="cloze">Lactato/NAA</span> elevado (S 82%, E 95%) predice secuela motora/muerte.</li>
+            </ul>
+            <div class="box-tint tint-error" style="margin-top:6px;">
+              <strong>❌ Qué NO sirve / Falsos Negativos:</strong> (1) <strong>CK, CK-MB y Troponina</strong> sin valor ni cortes útiles (suben por masaje cardíaco); (2) <strong>Eco cerebral normal precoz</strong> NO descarta EHI; (3) <strong>Creatinina &lt;12 h</strong> refleja a la madre; (4) <strong>Sin crisis visibles</strong> NO descarta convulsiones; (5) <strong>Apgar 1'</strong> aislado NO predice secuelas.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRATAMIENTO Y COMPLICACIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin:0;">1. Estabilización Inicial y Manejo Pre-Traslado (Nivel Tx: Inicial → Derivar a Centro HT)</div>
+          <span class="pill tint-error txt-error">Meta crítica: iniciar HT &lt;6 h</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Paso a Paso antes de Trasladar (Hospital sin UCIN/HT)</div>
+            <ol>
+              <li><strong>Vía aérea y ventilación:</strong> mantener <strong>normoxemia</strong> (evitar hiperoxia) y <strong>normocapnia</strong> (evitar hipocapnia). La HT por sí sola NO obliga a intubar.</li>
+              <li><strong>Termorregulación / Hipotermia Pasiva:</strong> apagar calefactor/cuna radiante si cumple sospecha de EHI mod/sev. Control estricto <span class="cloze">T° rectal c/15 min</span> (meta 33,5–34 °C; <strong>evitar &lt;32,5–33 °C</strong>; <strong>NUNCA gel packs ni hielo</strong>). Evitar siempre hipertermia &gt;37,5 °C.</li>
+              <li><strong>Acceso venoso y Fluidos:</strong> vía venosa permeable (UCIN: catéteres umbilicales), <strong>régimen cero</strong> (riesgo ECN 1–2%), restricción hídrica inicial <span class="cloze">40–60 mL/kg/día</span> (balance c/12 h por SIADH/IRA).</li>
+              <li><strong>Metabólico:</strong> vigilar <strong>3 fases de glicemia</strong> (hipoglicemia inicial → hiperglicemia en HT → hipoglicemia al recalentar). Corregir Ca y Mg (mantener normomagnesemia).</li>
+              <li><strong>ATB y Traslado:</strong> hemocultivos + <span class="cloze">Ampicilina + Gentamicina</span> empíricos + traslado urgente en transporte neonatal avanzado a centro terciario con HT.</li>
+            </ol>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Fármacos Clave en EHI y Manejo de Convulsiones (Tapia p. 100)</div>
+            <ul>
+              <li><strong>1ª línea convulsiones:</strong> <span class="cloze">Fenobarbital</span> carga <span class="cloze">20 mg/kg EV lento</span> (15–20 min); 2ª carga 10–20 mg/kg (máx. acumulado <span class="cloze">40 mg/kg</span>). <em>Perla Tapia:</em> la HT frena CYP450 → niveles duran más; si crisis cede tras 1ª carga, observar en aEEG sin mantención rutinaria.</li>
+              <li><strong>2ª línea convulsiones:</strong> <span class="cloze">Levetiracetam</span> (40–60 mg/kg EV), Fenitoína/Fosfenitoína (20 mg/kg EV) o Midazolam (0,05–0,15 mg/kg EV).</li>
+              <li><strong>Sedación en HT:</strong> <span class="cloze">Morfina</span> infusión continua baja dosis (<span class="cloze">5–10 mcg/kg/h</span> o bolos 0,05 mg/kg) para evitar escalofríos, clonías y cortisol de estrés.</li>
+              <li><strong>Antibióticos:</strong> Ampicilina + Gentamicina (<strong>medir niveles de gentamicina</strong> por IRA; suspender a 36–48 h si cultivos y clínica negativos).</li>
+              <li><strong>¿Cuándo puede ir con su madre? (Depresión leve-moderada, Tapia p. 99):</strong> solo si a la <strong>1ª hora</strong> gases, glicemia, examen neurológico, succión y CSV son normales → CSV c/4 h. <strong>Si pH cordón &lt;7,00 → hospitalizar SIEMPRE.</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin:0;">2. Protocolo Operativo de Hipotermia Terapéutica (Única Terapia Nivel 1A)</div>
+          <span class="pill tint-success txt-success">Cochrane: RR 0,75 · NNTB 7</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Fase 1 · Enfriamiento (&lt;6 h)</div>
+            <p><strong>Hipotermia corporal total</strong> con colchón servocontrolado (ej. <em>Blanketrol</em>), preferible a enfriamiento cefálico selectivo (<em>CoolCap</em>).</p>
+            <p>Alcanzar <span class="cloze">33,5 °C</span> (rango 33–34 °C) en 30–40 min sin caer <span class="cloze">&lt;32 °C</span> ni brusquedad en pacientes con alta FiO₂ (riesgo HTPP).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Fase 2 · Mantención (72 h exactas)</div>
+            <p>T° esofágica o rectal estable en <span class="cloze">33,5 °C ± 0,5 °C</span> por <span class="cloze">72 horas</span> (cubre toda la FES) + aEEG continuo + morfina baja dosis.</p>
+            <p><strong>NO suspender precozmente por mejoría clínica.</strong> Evaluar retiro solo si HTPP grave refractaria, sangrado incontrolable o dx distinto a EHI.</p>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Fase 3 · Recalentamiento Lento</div>
+            <p>Subir a <span class="cloze">≤0,5 °C/hora</span> (Tapia: 0,2–0,5 °C/h durante <span class="cloze">6–12 h</span>, habitualmente 6–8 h) hasta <strong>36,5 °C</strong>.</p>
+            <p>Etapa de alto riesgo de <strong>convulsiones de rebote, hipotensión, hipoglicemia e hiperkalemia</strong> → vigilar aEEG, PA, HGT y ELP.</p>
+          </div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm" style="margin-top:8px;">
+          <div class="fw-bold txt-error">⛔ Medidas y Fármacos PROHIBIDOS en EHI / Hipotermia Terapéutica</div>
+          <div class="grid grid-2">
+            <ul>
+              <li><strong>Recalentamiento rápido (&gt;0,5 °C/h)</strong> o hipertermia (&gt;37,5 °C).</li>
+              <li><strong>Bolsas de hielo o gel packs directos</strong> (sobreenfriamiento &lt;32 °C).</li>
+              <li><strong>Anticonvulsivantes profilácticos</strong> de rutina (sin crisis clínicas/aEEG).</li>
+              <li><strong>Atropina o suspender HT</strong> por bradicardia sinusal fisiológica (80–100 lpm) con buena perfusión.</li>
+            </ul>
+            <ul>
+              <li><strong>Insulina en hiperglicemia durante HT</strong> (riesgo de hipoglicemia severa → bajar CG).</li>
+              <li><strong>Hiperoxia</strong> (FiO₂ 100% innecesaria) o <strong>hiperventilación/hipocapnia</strong>.</li>
+              <li><strong>Bicarbonato de rutina</strong>, corticoides o manitol para edema cerebral.</li>
+              <li><strong>Sobrecarga hídrica</strong> (agrava edema cerebral e hiponatremia por SIADH).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Complicaciones (de la HT y de la EHI) + Seguimiento a Largo Plazo</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Complicaciones Propias de la Hipotermia Terapéutica</div>
+            <ul>
+              <li><strong>Bradicardia sinusal fisiológica (<span class="cloze">80–100 lpm</span>):</strong> cae 10–15 lpm por °C; NO tratar si PA/perfusión normal.</li>
+              <li><strong>Hematológicas:</strong> <span class="cloze">trombocitopenia</span>, disfunción plaquetaria y prolongación TP/TTPA (+30%), sin ↑ demostrado de HIC.</li>
+              <li><strong>Electrolitos bifásicos:</strong> <span class="cloze">hipokalemia</span> al enfriar (shift IC) → <span class="cloze">hiperkalemia</span> al recalentar (evitar sobrecarga de K⁺ en HT).</li>
+              <li><strong>Cutánea/Metabólica:</strong> <span class="cloze">necrosis grasa subcutánea</span> (placas violáceas en dorso/hombros → vigilar <strong>hipercalcemia tardía</strong>).</li>
+              <li><strong>Otros:</strong> empeoramiento de <strong>HTPP</strong>, menor metabolismo hepático (<strong>CYP450</strong> → toxicidad fenobarbital/sedantes/aminoglucósidos), inmunodeficiencia celular transitoria.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Secuelas, Seguimiento (Nivel Seg: Derivar) y Terapias en Estudio</div>
+            <ul>
+              <li><strong>Secuelas neurológicas:</strong> parálisis cerebral (diskinética o espástica), epilepsia, déficit cognitivo/aprendizaje, trastornos conductuales, hipoacusia (<strong>PEATC</strong>) y déficit visual.</li>
+              <li><strong>Seguimiento obligatorio (Tapia p. 106):</strong> equipo <strong>multidisciplinario</strong> desde el alta de UCIN hasta la <strong>adolescencia</strong> (neurología infantil, kinesiología/neurorrehabilitación precoz, terapia ocupacional, fonoaudiología, audición/oftalmología).</li>
+              <li><strong>Terapias adyuvantes en estudio (NO estándar actual):</strong> eritropoyetina (ensayo HEAL negativo), melatonina, alopurinol, topiramato, xenón, células madre.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR CLÍNICO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <div class="sec-title" style="margin:0;">🧭 Clasificador Sarnat + Verificador de Elegibilidad para Hipotermia Terapéutica (&lt;6 h)</div>
+            <div class="txt-xs txt-muted">Determina Grado Sarnat I–III, compara UC (Tapia p. 102) vs MINSAL/NICHD y calcula plan pre-traslado por peso.</div>
+          </div>
+          <div class="pill-group">
+            <button type="button" id="presetSarnat1">Preset: Sarnat I</button>
+            <button type="button" id="presetSarnat2" class="btn-active">Preset: Sarnat II (HT)</button>
+            <button type="button" id="presetDiverge">Preset: Límite UC vs MINSAL</button>
+          </div>
+        </div>
+
+        <!-- Bloque 1: Datos basales y ventana -->
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-semi txt-muted">Edad Gestacional</div>
+            <div class="pill-group">
+              <button type="button" data-eg="34" class="eg-btn">&lt;35 s</button>
+              <button type="button" data-eg="35" class="eg-btn">35 s</button>
+              <button type="button" data-eg="36" class="eg-btn">36 s</button>
+              <button type="button" data-eg="38" class="eg-btn btn-active">≥37 s</button>
+            </div>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <label for="hrsRange" class="fw-semi txt-muted">Edad postnatal</label>
+              <span id="hrsVal" class="mono fw-bold txt-primary">2.0 h</span>
+            </div>
+            <input id="hrsRange" type="range" min="0.5" max="12" step="0.5" value="2" />
+            <div class="row-between txt-muted mono"><span>0,5 h</span><span class="txt-error fw-bold">6 h (límite)</span><span>12 h</span></div>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <label for="wtInput" class="fw-semi txt-muted">Peso RN (kg)</label>
+              <input id="wtInput" type="number" min="1.2" max="5.0" step="0.1" value="3.2" />
+            </div>
+            <div class="txt-muted">Para criterio ≥1,8–2,0 kg y cálculo de fluidos/Fenobarbital/morfina.</div>
+          </div>
+        </div>
+
+        <!-- Bloque 2: Criterio A (Acidemia / Evento) -->
+        <div class="subcard stack-sm txt-xs">
+          <div class="fw-bold txt-primary">Criterio A — Gases de Cordón / 1ª Hora y Evento Centinela</div>
+          <div class="grid grid-2">
+            <div>
+              <div class="fw-semi txt-muted" style="margin-bottom:4px;">pH arterial (cordón o &lt;1 h)</div>
+              <div class="pill-group">
+                <button type="button" data-ph="severe" class="ph-btn btn-active">≤ 7,00</button>
+                <button type="button" data-ph="border" class="ph-btn">7,01 – 7,15</button>
+                <button type="button" data-ph="normal" class="ph-btn">&gt; 7,15</button>
+                <button type="button" data-ph="none" class="ph-btn">Sin gases</button>
+              </div>
+            </div>
+            <div>
+              <div class="fw-semi txt-muted" style="margin-bottom:4px;">Exceso de Base (EB mmol/L)</div>
+              <div class="pill-group">
+                <button type="button" data-eb="le16" class="eb-btn btn-active">≤ −16</button>
+                <button type="button" data-eb="12to15" class="eb-btn">−15,9 a −12</button>
+                <button type="button" data-eb="10to11" class="eb-btn">−11,9 a −10</button>
+                <button type="button" data-eb="gt10" class="eb-btn">&gt; −10 / N/D</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-3" style="margin-top:4px;">
+            <label class="check-row"><input type="checkbox" id="chkSentinel" class="ht-chk" checked /><span>Evento centinela agudo (DPPNI, rotura uterina, prolapso)</span></label>
+            <label class="check-row"><input type="checkbox" id="chkApgar5" class="ht-chk" checked /><span>Apgar a los 5 min &lt; 5 (criterio UC Tapia)</span></label>
+            <label class="check-row"><input type="checkbox" id="chkApgar10" class="ht-chk" checked /><span>Apgar 10' ≤ 5 o VPP/reanimación ≥ 10 min (NICHD/MINSAL)</span></label>
+          </div>
+        </div>
+
+        <!-- Bloque 3: Criterio B (Los 6 dominios de Sarnat + aEEG/Convulsiones) -->
+        <div class="subcard stack-sm txt-xs">
+          <div class="row-between">
+            <span class="fw-bold txt-primary">Criterio B — Examen Neurológico de Sarnat (6 Dominios) + aEEG</span>
+            <span id="sarnatSummaryPill" class="pill mono tint-warning txt-warning">Sarnat II (Moderada) · 6/6 dom. II–III</span>
+          </div>
+          <div class="col-stack">
+            <div class="sarnat-row">
+              <div class="fw-semi">1. Conciencia</div>
+              <div class="sarnat-opts">
+                <button type="button" data-dom="0" data-lv="0" class="sarnat-btn">Normal / Alerta</button>
+                <button type="button" data-dom="0" data-lv="1" class="sarnat-btn">I: Hiperalerta</button>
+                <button type="button" data-dom="0" data-lv="2" class="sarnat-btn s-mod">II: Letárgico</button>
+                <button type="button" data-dom="0" data-lv="3" class="sarnat-btn">III: Estupor/Coma</button>
+              </div>
+            </div>
+            <div class="sarnat-row">
+              <div class="fw-semi">2. Actividad esp.</div>
+              <div class="sarnat-opts">
+                <button type="button" data-dom="1" data-lv="0" class="sarnat-btn">Normal</button>
+                <button type="button" data-dom="1" data-lv="1" class="sarnat-btn">I: Aumentada</button>
+                <button type="button" data-dom="1" data-lv="2" class="sarnat-btn s-mod">II: Disminuida</button>
+                <button type="button" data-dom="1" data-lv="3" class="sarnat-btn">III: Sin actividad</button>
+              </div>
+            </div>
+            <div class="sarnat-row">
+              <div class="fw-semi">3. Postura</div>
+              <div class="sarnat-opts">
+                <button type="button" data-dom="2" data-lv="0" class="sarnat-btn">Normal</button>
+                <button type="button" data-dom="2" data-lv="1" class="sarnat-btn">I: Flexión</button>
+                <button type="button" data-dom="2" data-lv="2" class="sarnat-btn s-mod">II: Flex. distal/Ext.</button>
+                <button type="button" data-dom="2" data-lv="3" class="sarnat-btn">III: Descerebración</button>
+              </div>
+            </div>
+            <div class="sarnat-row">
+              <div class="fw-semi">4. Tono muscular</div>
+              <div class="sarnat-opts">
+                <button type="button" data-dom="3" data-lv="0" class="sarnat-btn">Normal</button>
+                <button type="button" data-dom="3" data-lv="1" class="sarnat-btn">I: Normal / ↑</button>
+                <button type="button" data-dom="3" data-lv="2" class="sarnat-btn s-mod">II: Hipotonía</button>
+                <button type="button" data-dom="3" data-lv="3" class="sarnat-btn">III: Flacidez</button>
+              </div>
+            </div>
+            <div class="sarnat-row">
+              <div class="fw-semi">5. Reflejos (Suc/Moro)</div>
+              <div class="sarnat-opts">
+                <button type="button" data-dom="4" data-lv="0" class="sarnat-btn">Normales</button>
+                <button type="button" data-dom="4" data-lv="1" class="sarnat-btn">I: Exaltados</button>
+                <button type="button" data-dom="4" data-lv="2" class="sarnat-btn s-mod">II: Débil/Incompl.</button>
+                <button type="button" data-dom="4" data-lv="3" class="sarnat-btn">III: Ausentes</button>
+              </div>
+            </div>
+            <div class="sarnat-row">
+              <div class="fw-semi">6. Autonómico</div>
+              <div class="sarnat-opts">
+                <button type="button" data-dom="5" data-lv="0" class="sarnat-btn">Normal</button>
+                <button type="button" data-dom="5" data-lv="1" class="sarnat-btn">I: Midriasis/Taq.</button>
+                <button type="button" data-dom="5" data-lv="2" class="sarnat-btn s-mod">II: Miosis/Bradic.</button>
+                <button type="button" data-dom="5" data-lv="3" class="sarnat-btn">III: Fijas/Apnea</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--card-border);">
+            <div>
+              <div class="fw-bold txt-primary">Monitorización / Crisis</div>
+              <label class="check-row"><input type="checkbox" id="chkSeizures" class="ht-chk" /><span>Convulsiones clínicas o electrográficas (criterio directo EHI mod/sev)</span></label>
+              <label class="check-row"><input type="checkbox" id="chkAeeg" class="ht-chk" checked /><span>aEEG / EEG anormal (discontinuo bajo voltaje, brote-supresión o plano)</span></label>
+            </div>
+            <div>
+              <div class="fw-bold txt-error">Criterios de Exclusión de HT</div>
+              <label class="check-row"><input type="checkbox" id="chkExclMalf" class="ht-chk" /><span>Anomalía congénita letal / RCIU extremo</span></label>
+              <label class="check-row"><input type="checkbox" id="chkExclBleed" class="ht-chk" /><span>Sangrado activo incontrolable / HIC primaria masiva</span></label>
+              <label class="check-row"><input type="checkbox" id="chkExclHtpp" class="ht-chk" /><span>HTPP severa refractaria (exclusión relativa Tapia p. 102)</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alertas dinámicas -->
+        <div id="htWindowAlert" class="box-tint tint-error txt-xs hidden">
+          <div class="fw-bold txt-error txt-sm">⏱️ VENTANA TERAPÉUTICA CERRADA (&gt;6 horas de vida)</div>
+          <p>Pasadas las 6 horas se inicia la Falla Energética Secundaria: <strong>NO cumple criterio estándar de HT</strong>. Priorizar neuroprotección de soporte (normotermia estricta 36,5–37 °C, evitar fiebre, normocapnia/normoglicemia, aEEG y manejo de crisis).</p>
+        </div>
+
+        <div id="htDivergenceAlert" class="box-tint tint-warning txt-xs hidden">
+          <div class="fw-bold txt-warning">⚖️ ¡Aquí divergen Criterio UC (Tapia) vs Consenso MINSAL / NICHD!</div>
+          <p id="htDivergenceText"></p>
+        </div>
+
+        <!-- Veredictos lado a lado -->
+        <div class="grid grid-2">
+          <div class="only-uc hl-uc subcard stack-sm" style="border-color:var(--border);">
+            <div class="row-between">
+              <span class="pill tint-primary txt-primary">Criterio UC · Tapia p. 102</span>
+              <span id="ucHtBadge" class="txt-xs fw-semi txt-muted">EG ≥35 s</span>
+            </div>
+            <div id="ucHtDecision" class="box-tint txt-xs fw-semi"></div>
+            <div id="ucHtDetail" class="txt-xs txt-muted"></div>
+          </div>
+
+          <div class="only-eunacom hl-eu subcard stack-sm" style="border-color:var(--border);">
+            <div class="row-between">
+              <span class="pill tint-success txt-success">Consenso MINSAL / NICHD</span>
+              <span id="msHtBadge" class="txt-xs fw-semi txt-muted">EG ≥36 s (≥35 s según centro)</span>
+            </div>
+            <div id="msHtDecision" class="box-tint txt-xs fw-semi"></div>
+            <div id="msHtDetail" class="txt-xs txt-muted"></div>
+          </div>
+        </div>
+
+        <!-- Plan Operativo + Checklist pre-traslado -->
+        <div class="box-tint tint-primary stack-sm txt-xs">
+          <div class="row-between">
+            <span class="fw-bold txt-primary txt-sm">📋 Plan Operativo &amp; Checklist Pre-Traslado (calculado para <span id="planWtLabel" class="mono">3.2 kg</span>)</span>
+            <span id="planTimeLeft" class="pill mono tint-primary txt-primary">Restan 4.0 h de ventana</span>
+          </div>
+          <div class="grid grid-3">
+            <div class="stat-tile" style="background:var(--card);">
+              <div class="txt-muted">Protocolo HT</div>
+              <div id="planMetaTemp" class="stat-val mono">33,5 °C × 72 h</div>
+              <div class="txt-muted">Recalentar ≤0,5 °C/h (6–8 h)</div>
+            </div>
+            <div class="stat-tile" style="background:var(--card);">
+              <div class="txt-muted">Restricción hídrica (40–60)</div>
+              <div id="planFluids" class="stat-val mono">128–192 mL/d</div>
+              <div id="planFluidsHr" class="txt-muted mono">5.3–8.0 mL/h · Régimen 0</div>
+            </div>
+            <div class="stat-tile" style="background:var(--card);">
+              <div class="txt-muted">Fármacos si indicados</div>
+              <div id="planFeno" class="stat-val mono">Feno: 64 mg EV</div>
+              <div id="planMorph" class="txt-muted mono">Morfina: 16–32 mcg/h</div>
+            </div>
+          </div>
+          <div id="planChecklist" class="subcard" style="background:var(--card);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">Mapa Consolidado de Diferencias: UC (Tapia Cap. 12) vs. EUNACOM (MINSAL / SOCHIPE / NICHD)</div>
+          <p class="txt-muted">Usa el switch superior <strong>UC / EUNACOM</strong> para enfocar el criterio que necesites.</p>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">1. Edad Gestacional y Criterios de Ingreso a Hipotermia Terapéutica</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia 4ª Ed. (p. 102)</div>
+              <p>Obligatorios: <span class="cloze">EG ≥35 semanas</span> + EHI mod/sev + <strong>&lt;6 h</strong>. Y al menos <strong>2 de 3</strong>: (a) Apgar <span class="cloze">5' &lt;5</span>, (b) gases <span class="cloze">pH &lt;7,00 y/o BE &lt;−16</span>, (c) <span class="cloze">aEEG/EEG anormal</span> o crisis eléctricas. <em>En duda con evento centinela sin EEG → iniciar igual.</em></p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">Consenso MINSAL / SOCHIPE / NICHD</div>
+              <p>NICHD clásico: <span class="cloze">EG ≥36 semanas</span> (protocolos chilenos aceptan ≥35 s y peso ≥1.800–2.000 g) + &lt;6 h. <strong>Criterio A:</strong> pH ≤7,00 o EB ≤−16; O (pH 7,01–7,15 / EB −10 a −15,9 / sin gases) evento centinela + <span class="cloze">Apgar 10' ≤5</span> o <span class="cloze">VPP ≥10 min</span>. <strong>Criterio B:</strong> ≥3/6 dominios Sarnat II–III o convulsiones (aEEG coadyuvante, NO retrasa inicio).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">2. Momento Óptimo de RM Cerebral (DWI + Espectroscopia)</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia (p. 104)</div>
+              <p>Considera ideal realizar la RM entre los <span class="cloze">días 7 y 15</span> de vida (en HCUCC: <strong>día 10 o previo al alta</strong>) para no subestimar daño estructural, agregando DWI (útil &gt;72 h) y espectroscopia (<strong>Lactato/NAA</strong>).</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / Consenso Internacional</div>
+              <p>Señala como ventana óptima de la <strong>RM con difusión (DWI)</strong> los <span class="cloze">días 4–10</span> post-evento (inmediatamente post-recalentamiento, antes de la pseudonormalización de la difusión).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">3. Evaluación Cardíaca, Convulsiones y Manejo de Glucosa en HT</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">Perlas Explícitas UC (Tapia pp. 97–101)</div>
+              <p>• <strong>Enzimas cardíacas (CK/CK-MB/Troponina):</strong> SIN evidencia de utilidad → usar <strong>ecocardiografía</strong>.<br>• <strong>Convulsiones:</strong> tras 1ª carga de Fenobarbital 20 mg/kg, conducta conservadora sin mantención innecesaria (CYP450 lento en HT).<br>• <strong>Hiperglicemia en HT:</strong> bajar CG y <strong>EVITAR insulina</strong>.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">Reglas Clave EUNACOM / MINSAL</div>
+              <p>• <strong>Fenobarbital 20 mg/kg EV</strong> = 1ª línea; <strong>PROHIBIDO anticonvulsivantes profilácticos</strong>.<br>• <strong>Restricción hídrica:</strong> 40–60 mL/kg/d inicial.<br>• <strong>Bradicardia sinusal 80–100 lpm</strong> con buena perfusión = fisiológica (NO atropina).<br>• <strong>Recalentamiento ≤0,5 °C/h</strong> (nunca rápido).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">4. Enfriamiento Corporal Total vs. Cefálico Selectivo + Sarnat I / pH &lt;7,00</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia (pp. 99 y 101)</div>
+              <p>• <strong>Corporal total</strong> (colchón servocontrolado 33–34 °C) preferido sobre <em>CoolCap</em> (que no mostró p significativo en total y tiene menor estabilidad).<br>• <strong>Regla UC:</strong> todo RN con <span class="cloze">pH cordón &lt;7,00</span> se hospitaliza SIEMPRE aunque aparente recuperación.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / Consenso Chile</div>
+              <p>• Estándar nacional en centros terciarios: <strong>hipotermia corporal total a 33,5 °C × 72 h</strong>.<br>• <strong>Sarnat I (Leve)</strong> NO tiene indicación de HT; requiere observación estrecha y reevaluación neurológica seriada dentro de las 6 h.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">5 Casos Clínicos Calibrados (UC + MiEUNACOM)</div>
+          <div class="txt-xs txt-muted">Si fallas alguno, te genera el comando listo para registrar en <code>eunacom_tools.py</code>.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pill tint-primary txt-primary mono">Puntaje: <span id="quizScoreText">0 / 5</span></span>
+          <button id="btnResetQuiz" type="button">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="box-tint tint-warning stack-sm hidden txt-xs">
+        <div class="row-between">
+          <strong class="txt-warning">📋 Comandos listos para tu Bitácora de Errores (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button" class="btn-active">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme toggle (offline + respects system preference)
+    const rootEl = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const current = rootEl.getAttribute('data-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = current ? current === 'dark' : prefersDark;
+      rootEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => btn.addEventListener('click', () => {
+      const t = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.toggle('tab-active', b.dataset.tab === t));
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== t));
+    }));
+
+    // Focus Switch
+    const focusBtns = document.querySelectorAll('.focus-btn');
+    focusBtns.forEach(btn => btn.addEventListener('click', () => {
+      const mode = btn.dataset.focus;
+      document.body.classList.remove('focus-uc', 'focus-eunacom');
+      if (mode === 'uc') document.body.classList.add('focus-uc');
+      if (mode === 'eunacom') document.body.classList.add('focus-eunacom');
+      focusBtns.forEach(b => b.classList.toggle('btn-active', b.dataset.focus === mode));
+    }));
+
+    // Active Recall (Cloze)
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const clozes = document.querySelectorAll('.cloze');
+    let recallOn = false;
+    function updateRecall() {
+      recallStats.textContent = `${document.querySelectorAll('.cloze.revealed').length} / ${clozes.length}`;
+    }
+    clozes.forEach(el => {
+      el.title = 'Clic para destapar/ocultar en Modo Repaso Activo';
+      el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); });
+    });
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // ==================== TAB 5: SARNAT + HT ELIGIBILITY DECIDER ====================
+    const htSt = {
+      eg: 38,
+      hrs: 2.0,
+      wt: 3.2,
+      ph: 'severe',
+      eb: 'le16',
+      doms: [2, 2, 2, 2, 2, 2]
+    };
+
+    function syncSarnatButtons() {
+      document.querySelectorAll('.sarnat-btn').forEach(btn => {
+        const d = Number(btn.dataset.dom);
+        const lv = Number(btn.dataset.lv);
+        btn.classList.remove('s-norm', 's-mild', 's-mod', 's-sev');
+        if (htSt.doms[d] === lv) {
+          if (lv === 0) btn.classList.add('s-norm');
+          else if (lv === 1) btn.classList.add('s-mild');
+          else if (lv === 2) btn.classList.add('s-mod');
+          else btn.classList.add('s-sev');
+        }
+      });
+    }
+
+    function syncPillGroups() {
+      document.querySelectorAll('.eg-btn').forEach(b => b.classList.toggle('btn-active', Number(b.dataset.eg) === htSt.eg));
+      document.querySelectorAll('.ph-btn').forEach(b => b.classList.toggle('btn-active', b.dataset.ph === htSt.ph));
+      document.querySelectorAll('.eb-btn').forEach(b => b.classList.toggle('btn-active', b.dataset.eb === htSt.eb));
+      document.getElementById('hrsRange').value = htSt.hrs;
+      document.getElementById('hrsVal').textContent = `${htSt.hrs.toFixed(1)} h`;
+      document.getElementById('wtInput').value = htSt.wt.toFixed(1);
+    }
+
+    document.querySelectorAll('.eg-btn').forEach(b => b.addEventListener('click', () => {
+      htSt.eg = Number(b.dataset.eg);
+      syncPillGroups();
+      recalcHT();
+    }));
+    document.querySelectorAll('.ph-btn').forEach(b => b.addEventListener('click', () => {
+      htSt.ph = b.dataset.ph;
+      syncPillGroups();
+      recalcHT();
+    }));
+    document.querySelectorAll('.eb-btn').forEach(b => b.addEventListener('click', () => {
+      htSt.eb = b.dataset.eb;
+      syncPillGroups();
+      recalcHT();
+    }));
+    document.querySelectorAll('.sarnat-btn').forEach(b => b.addEventListener('click', () => {
+      htSt.doms[Number(b.dataset.dom)] = Number(b.dataset.lv);
+      syncSarnatButtons();
+      recalcHT();
+    }));
+    document.getElementById('hrsRange').addEventListener('input', () => {
+      htSt.hrs = parseFloat(document.getElementById('hrsRange').value) || 2.0;
+      document.getElementById('hrsVal').textContent = `${htSt.hrs.toFixed(1)} h`;
+      recalcHT();
+    });
+    document.getElementById('wtInput').addEventListener('input', () => {
+      const val = parseFloat(document.getElementById('wtInput').value);
+      htSt.wt = (val && val > 0.5 && val <= 6.5) ? val : 3.2;
+      recalcHT();
+    });
+    document.querySelectorAll('.ht-chk').forEach(cb => cb.addEventListener('change', recalcHT));
+
+    function setPresetActive(id) {
+      ['presetSarnat1', 'presetSarnat2', 'presetDiverge'].forEach(pid => {
+        document.getElementById(pid).classList.toggle('btn-active', pid === id);
+      });
+    }
+
+    document.getElementById('presetSarnat1').addEventListener('click', () => {
+      setPresetActive('presetSarnat1');
+      htSt.eg = 38; htSt.hrs = 3.0; htSt.wt = 3.3; htSt.ph = 'border'; htSt.eb = '10to11';
+      htSt.doms = [1, 1, 1, 1, 1, 1];
+      document.getElementById('chkSentinel').checked = true;
+      document.getElementById('chkApgar5').checked = false;
+      document.getElementById('chkApgar10').checked = false;
+      document.getElementById('chkSeizures').checked = false;
+      document.getElementById('chkAeeg').checked = false;
+      document.getElementById('chkExclMalf').checked = false;
+      document.getElementById('chkExclBleed').checked = false;
+      document.getElementById('chkExclHtpp').checked = false;
+      syncPillGroups(); syncSarnatButtons(); recalcHT();
+    });
+
+    document.getElementById('presetSarnat2').addEventListener('click', () => {
+      setPresetActive('presetSarnat2');
+      htSt.eg = 38; htSt.hrs = 2.0; htSt.wt = 3.2; htSt.ph = 'severe'; htSt.eb = 'le16';
+      htSt.doms = [2, 2, 2, 2, 2, 2];
+      document.getElementById('chkSentinel').checked = true;
+      document.getElementById('chkApgar5').checked = true;
+      document.getElementById('chkApgar10').checked = true;
+      document.getElementById('chkSeizures').checked = false;
+      document.getElementById('chkAeeg').checked = true;
+      document.getElementById('chkExclMalf').checked = false;
+      document.getElementById('chkExclBleed').checked = false;
+      document.getElementById('chkExclHtpp').checked = false;
+      syncPillGroups(); syncSarnatButtons(); recalcHT();
+    });
+
+    document.getElementById('presetDiverge').addEventListener('click', () => {
+      setPresetActive('presetDiverge');
+      htSt.eg = 35; htSt.hrs = 2.5; htSt.wt = 2.3; htSt.ph = 'severe'; htSt.eb = 'le16';
+      htSt.doms = [2, 2, 1, 2, 2, 1];
+      document.getElementById('chkSentinel').checked = true;
+      document.getElementById('chkApgar5').checked = true;
+      document.getElementById('chkApgar10').checked = false;
+      document.getElementById('chkSeizures').checked = false;
+      document.getElementById('chkAeeg').checked = true;
+      document.getElementById('chkExclMalf').checked = false;
+      document.getElementById('chkExclBleed').checked = false;
+      document.getElementById('chkExclHtpp').checked = false;
+      syncPillGroups(); syncSarnatButtons(); recalcHT();
+    });
+
+    function recalcHT() {
+      const sentinel = document.getElementById('chkSentinel').checked;
+      const apgar5 = document.getElementById('chkApgar5').checked;
+      const apgar10 = document.getElementById('chkApgar10').checked;
+      const seizures = document.getElementById('chkSeizures').checked;
+      const aeegAbn = document.getElementById('chkAeeg').checked;
+      const exclMalf = document.getElementById('chkExclMalf').checked;
+      const exclBleed = document.getElementById('chkExclBleed').checked;
+      const exclHtpp = document.getElementById('chkExclHtpp').checked;
+
+      // Count Sarnat domains
+      let cMild = 0, cMod = 0, cSev = 0;
+      htSt.doms.forEach(lv => {
+        if (lv === 1) cMild++;
+        else if (lv === 2) cMod++;
+        else if (lv === 3) cSev++;
+      });
+      const cModSev = cMod + cSev;
+      let sarnatGrade = 0;
+      if (seizures && cModSev < 3) {
+        sarnatGrade = cSev >= 2 ? 3 : 2;
+      } else if (cModSev >= 3) {
+        sarnatGrade = cSev >= 3 || (cSev > cMod) ? 3 : 2;
+      } else if (cModSev >= 1 && htSt.doms[0] >= 2) {
+        sarnatGrade = cSev >= 2 ? 3 : 2;
+      } else if (cMild >= 1 || cModSev >= 1) {
+        sarnatGrade = 1;
+      }
+
+      const sPill = document.getElementById('sarnatSummaryPill');
+      if (sarnatGrade === 3) {
+        sPill.className = 'pill mono tint-error txt-error';
+        sPill.textContent = `Sarnat III (Severa) · ${cModSev}/6 dom. II–III${seizures ? ' + Crisis' : ''}`;
+      } else if (sarnatGrade === 2) {
+        sPill.className = 'pill mono tint-warning txt-warning';
+        sPill.textContent = `Sarnat II (Moderada) · ${cModSev}/6 dom. II–III${seizures ? ' + Crisis' : ''}`;
+      } else if (sarnatGrade === 1) {
+        sPill.className = 'pill mono tint-primary txt-primary';
+        sPill.textContent = `Sarnat I (Leve) · ${cMild}/6 dom. I (${cModSev}/6 II–III)`;
+      } else {
+        sPill.className = 'pill mono tint-success txt-success';
+        sPill.textContent = 'Examen neurológico normal (0/6)';
+      }
+
+      const inWindow = htSt.hrs <= 6.0;
+      document.getElementById('htWindowAlert').classList.toggle('hidden', inWindow);
+
+      const hasAbsExcl = exclMalf || exclBleed;
+      const hasUcExcl = hasAbsExcl || exclHtpp;
+      const ehiModSevClinical = sarnatGrade >= 2;
+      const nichdNeuroOk = cModSev >= 3 || seizures;
+
+      // UC Tapia p. 102 logic: EG >= 35, <6h, EHI mod/sev + >=2 of (Apgar5<5, pH<7/EB<-16, aEEG/crisis)
+      const ucGasSevere = (htSt.ph === 'severe' || htSt.eb === 'le16');
+      const ucSubCount = (apgar5 ? 1 : 0) + (ucGasSevere ? 1 : 0) + ((aeegAbn || seizures) ? 1 : 0);
+      const ucEgOk = htSt.eg >= 35;
+      const ucStrictOk = ucEgOk && inWindow && ehiModSevClinical && !hasUcExcl && ucSubCount >= 2;
+      const ucFlexOk = ucEgOk && inWindow && ehiModSevClinical && !hasUcExcl && sentinel && ucSubCount === 1;
+
+      // MINSAL / NICHD logic: EG >= 36 (strict NICHD) [>=35s optional if >=1.8 kg], <6h, Crit A + Crit B
+      const nichdCritA1 = (htSt.ph === 'severe' || htSt.eb === 'le16');
+      const nichdCritA2 = ((htSt.ph === 'border' || htSt.ph === 'none' || htSt.eb === '12to15' || htSt.eb === '10to11') && sentinel && apgar10);
+      const msCritA = nichdCritA1 || nichdCritA2;
+      const msEgStrict = htSt.eg >= 36;
+      const msEgFlex35 = (htSt.eg === 35 && htSt.wt >= 1.8);
+      const msStrictOk = msEgStrict && inWindow && msCritA && nichdNeuroOk && !hasAbsExcl;
+      const msFlex35Ok = msEgFlex35 && inWindow && msCritA && nichdNeuroOk && !hasAbsExcl;
+
+      // Render UC box
+      const ucDec = document.getElementById('ucHtDecision');
+      const ucDet = document.getElementById('ucHtDetail');
+      document.getElementById('ucHtBadge').textContent = `EG ${htSt.eg === 34 ? '<35' : htSt.eg} s · Subcriterios ${ucSubCount}/3`;
+      if (!inWindow) {
+        ucDec.className = 'box-tint tint-error txt-xs fw-semi txt-error';
+        ucDec.textContent = '✗ NO ELEGIBLE — Fuera de ventana (>6 horas)';
+        ucDet.textContent = 'Tapia p. 102 excluye >6 h. Manejo de soporte en UCIN + normotermia estricta.';
+      } else if (!ucEgOk) {
+        ucDec.className = 'box-tint tint-error txt-xs fw-semi txt-error';
+        ucDec.textContent = '✗ NO ELEGIBLE — Prematuro <35 semanas';
+        ucDet.textContent = 'Exclusión explícita en Tapia p. 102 (<35 sem: sin beneficio demostrado, riesgo de HIV/mortalidad).';
+      } else if (hasUcExcl) {
+        ucDec.className = 'box-tint tint-error txt-xs fw-semi txt-error';
+        ucDec.textContent = '✗ EXCLUSIÓN ACTIVA (Tapia p. 102)';
+        ucDet.textContent = exclHtpp ? 'Tapia incluye HTPP severa como criterio de exclusión/evaluación caso a caso (p. 99 y 102).' : 'Malformación letal o coagulopatía/sangrado activo incontrolable excluyen HT.';
+      } else if (!ehiModSevClinical) {
+        ucDec.className = 'box-tint tint-primary txt-xs fw-semi txt-primary';
+        ucDec.textContent = sarnatGrade === 1 ? '👁️ Sarnat I (Leve) — NO ingresa a HT estándar' : '✓ Sin EHI moderada/severa — NO indica HT';
+        ucDet.textContent = htSt.ph === 'severe'
+          ? 'REGLA UC: pH <7,00 obliga a HOSPITALIZAR y vigilar con examen neurológico seriado (<6 h) y aEEG por riesgo de progresión a Sarnat II.'
+          : 'Observación clínica y reevaluación neurológica seriada dentro de las primeras 6 horas.';
+      } else if (ucStrictOk) {
+        ucDec.className = 'box-tint tint-success txt-xs fw-semi txt-success';
+        ucDec.textContent = '❄️ INDICAR HIPOTERMIA TERAPÉUTICA INMEDIATA';
+        ucDet.textContent = `Cumple EG ≥35 s, <6 h, EHI Sarnat ${sarnatGrade === 3 ? 'III' : 'II'} y ${ucSubCount}/3 criterios adicionales (Tapia p. 102).`;
+      } else if (ucFlexOk) {
+        ucDec.className = 'box-tint tint-warning txt-xs fw-semi txt-warning';
+        ucDec.textContent = '⚠️ CONSIDERAR INICIO DE HT (Criterio flexible UC)';
+        ucDet.textContent = 'Tapia p. 102: con evento centinela + EHI mod/sev en >35 s y criterios límite sin EEG definitivo, preferir iniciar HT precozmente y evaluar con aEEG.';
+      } else {
+        ucDec.className = 'box-tint tint-warning txt-xs fw-semi txt-warning';
+        ucDec.textContent = '⚠️ Criterios incompletos para HT (requiere ≥2/3)';
+        ucDet.textContent = 'Falta evidencia suficiente de asfixia (Apgar 5\' <5, pH <7,00/EB <−16 o aEEG). Descartar sepsis, ECM o HIC y solicitar aEEG STAT.';
+      }
+
+      // Render MINSAL / NICHD box
+      const msDec = document.getElementById('msHtDecision');
+      const msDet = document.getElementById('msHtDetail');
+      document.getElementById('msHtBadge').textContent = `Crit. A: ${msCritA ? 'Sí' : 'No'} · Crit. B: ${nichdNeuroOk ? 'Sí' : 'No'}`;
+      if (!inWindow) {
+        msDec.className = 'box-tint tint-error txt-xs fw-semi txt-error';
+        msDec.textContent = '✗ NO ELEGIBLE — Ventana >6 horas cerrada';
+        msDet.textContent = 'Soporte neuroprotector general + normotermia estricta + estudio etiológico.';
+      } else if (htSt.eg < 35) {
+        msDec.className = 'box-tint tint-error txt-xs fw-semi txt-error';
+        msDec.textContent = '✗ NO ELEGIBLE — EG <35 semanas';
+        msDet.textContent = 'Fuera de protocolos NICHD (≥36 s) y Consenso Chile (≥35–36 s).';
+      } else if (hasAbsExcl) {
+        msDec.className = 'box-tint tint-error txt-xs fw-semi txt-error';
+        msDec.textContent = '✗ EXCLUSIÓN ABSOLUTA DE HT';
+        msDet.textContent = 'Anomalía letal o sangrado activo/HIC masiva primaria contraindican enfriamiento.';
+      } else if (!nichdNeuroOk) {
+        msDec.className = 'box-tint tint-primary txt-xs fw-semi txt-primary';
+        msDec.textContent = sarnatGrade === 1 ? '👁️ Sarnat I (Leve) — NO cumple Criterio B' : '⚠️ <3/6 dominios Sarnat II–III y sin crisis';
+        msDet.textContent = 'NICHD exige ≥3 de 6 dominios en moderado/severo (o convulsiones). Reevaluar cada 1–2 h dentro de ventana <6 h + aEEG si disponible.';
+      } else if (msStrictOk) {
+        msDec.className = 'box-tint tint-success txt-xs fw-semi txt-success';
+        msDec.textContent = exclHtpp
+          ? '❄️ ELEGIBLE (Ponderar riesgo/beneficio por HTPP)'
+          : '❄️ INDICAR HIPOTERMIA TERAPÉUTICA INMEDIATA';
+        msDet.textContent = `Cumple EG ≥36 s, <6 h, Criterio A (acidemia/evento) y Criterio B (${cModSev}/6 dom. II–III${seizures ? ' + crisis' : ''}). Derivar/enfriar ya.`;
+      } else if (msFlex35Ok) {
+        msDec.className = 'box-tint tint-warning txt-xs fw-semi txt-warning';
+        msDec.textContent = '⚠️ ZONA GRIS EG 35 s (Fuera NICHD estricto · Aceptado Consenso Chile)';
+        msDet.textContent = `NICHD clásico exige ≥36 s; sin embargo, muchos centros chilenos/SOCHIPE incluyen 35 s si peso ≥1,8–2,0 kg (actual: ${htSt.wt.toFixed(1)} kg).`;
+      } else {
+        msDec.className = 'box-tint tint-warning txt-xs fw-semi txt-warning';
+        msDec.textContent = '⚠️ No cumple Criterio A de evento/acidemia';
+        msDet.textContent = 'Falta pH ≤7,00 / EB ≤−16, o bien (con pH 7,01–7,15 / sin gases) evento centinela + Apgar 10\' ≤5 o VPP ≥10 min. Descartar sepsis/ECM/HIC.';
+      }
+
+      // Divergence banner
+      const divBox = document.getElementById('htDivergenceAlert');
+      const ucSaysYes = ucStrictOk || ucFlexOk;
+      const msSaysStrictYes = msStrictOk;
+      if (inWindow && !hasAbsExcl && (ucSaysYes !== msSaysStrictYes)) {
+        divBox.classList.remove('hidden');
+        let reason = '';
+        if (htSt.eg === 35 && ucSaysYes) {
+          reason = 'En 35 semanas, Tapia UC (p. 102) incluye desde ≥35 s, mientras el protocolo NICHD clásico exige ≥36 s (en Chile algunos centros aceptan ≥35 s con peso ≥1,8–2,0 kg).';
+        } else if (exclHtpp && !ucSaysYes && msSaysStrictYes) {
+          reason = 'Tapia p. 102 lista HTPP severa como criterio de exclusión (evaluar caso a caso si requiere iNO/ECMO), mientras NICHD no la pone como exclusión absoluta automática.';
+        } else if (ucSaysYes && !msSaysStrictYes) {
+          reason = 'UC (Tapia) pondera Apgar 5\' <5 + aEEG o evento centinela flexible, mientras NICHD/MINSAL exige estrictamente ≥3/6 dominios Sarnat II–III (o crisis) + pH/EB o Apgar 10\' ≤5 / VPP ≥10 min.';
+        } else {
+          reason = 'MINSAL/NICHD ingresa por pH/EB o evento + Apgar 10\' ≤5 con ≥3/6 dominios sin exigir aEEG obligatorio, mientras Tapia p. 102 exige ≥2 de 3 subcriterios (Apgar 5\' <5, pH<7/EB<−16, aEEG).';
+        }
+        document.getElementById('htDivergenceText').textContent = reason;
+      } else {
+        divBox.classList.add('hidden');
+      }
+
+      // Plan Operativo & Calculations
+      const remHrs = Math.max(0, 6.0 - htSt.hrs);
+      const flLow = Math.round(htSt.wt * 40);
+      const flHigh = Math.round(htSt.wt * 60);
+      const fenoMg = Math.round(htSt.wt * 20);
+      const morphLow = Math.round(htSt.wt * 5);
+      const morphHigh = Math.round(htSt.wt * 10);
+
+      document.getElementById('planWtLabel').textContent = `${htSt.wt.toFixed(1)} kg`;
+      const tBadge = document.getElementById('planTimeLeft');
+      if (inWindow) {
+        tBadge.className = remHrs <= 1.5 ? 'pill mono tint-error txt-error' : 'pill mono tint-primary txt-primary';
+        tBadge.textContent = `Restan ${remHrs.toFixed(1)} h de ventana`;
+      } else {
+        tBadge.className = 'pill mono tint-error txt-error';
+        tBadge.textContent = 'Ventana <6 h expirada';
+      }
+      document.getElementById('planMetaTemp').textContent = (ucSaysYes || msSaysStrictYes || msFlex35Ok) ? '33,5 °C × 72 h' : 'Normotermia 36,5 °C';
+      document.getElementById('planFluids').textContent = `${flLow}–${flHigh} mL/d`;
+      document.getElementById('planFluidsHr').textContent = `${(flLow / 24).toFixed(1)}–${(flHigh / 24).toFixed(1)} mL/h · Régimen 0`;
+      document.getElementById('planFeno').textContent = `Feno: ${fenoMg} mg EV`;
+      document.getElementById('planMorph').textContent = `Morfina: ${morphLow}–${morphHigh} mcg/h`;
+
+      const ck = document.getElementById('planChecklist');
+      if (ucSaysYes || msSaysStrictYes || msFlex35Ok) {
+        ck.innerHTML = '<strong>Checklist Pre-Traslado Inmediato (Centro sin HT → UCIN Terciaria):</strong> ' +
+          '① Apagar calefactor (hipotermia pasiva + <strong>T° rectal c/15 min</strong>, meta 33,5–34 °C, evitar &lt;33 °C, <strong>SIN gel packs</strong>) · ' +
+          '② Normoxemia + normocapnia (evitar hiperventilación) · ' +
+          '③ Vía venosa + régimen cero + SG10% restringido (<strong>' + flLow + '–' + flHigh + ' mL/d</strong>) + HGT seriado · ' +
+          '④ Hemocultivos + Ampicilina/Gentamicina · ' +
+          '⑤ Fenobarbital <strong>' + fenoMg + ' mg EV</strong> lento SOLO si crisis · ' +
+          '⑥ Transporte neonatal avanzado urgente para iniciar enfriamiento activo antes de las <strong>6 h</strong>.';
+      } else {
+        ck.innerHTML = '<strong>Conducta sin ingreso actual a HT:</strong> ' +
+          '① Mantener <strong>normotermia estricta (36,5–37,0 °C)</strong> — prevenir fiebre &gt;37,5 °C a toda costa · ' +
+          '② Si pH &lt;7,00 o Sarnat I: hospitalizar para vigilancia estrecha y <strong>reevaluar Sarnat cada 1–2 h</strong> dentro de las primeras 6 h (si progresa a Sarnat II → activar HT!) · ' +
+          '③ Descartar diferenciales (sepsis/meningitis, hipoglicemia, ECM, HIC) · ' +
+          '④ NO usar anticonvulsivantes profilácticos.';
+      }
+    }
+
+    syncPillGroups();
+    syncSarnatButtons();
+    recalcHT();
+
+    // ==================== TAB 7: CLINICAL CASES QUIZ ====================
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_MINSAL',
+        stem: 'En un hospital secundario sin equipo de hipotermia nace un RNT de 39 semanas por cesárea de urgencia tras rotura uterina. Apgar 1–3–5, requirió VPP e intubación por 12 min. Gases de arteria umbilical: pH 6,92 y EB −17 mmol/L. A las 2 horas de vida evoluciona letárgico, con hipotonía generalizada, succión ausente, Moro incompleto, pupilas mióticas y respiración periódica. ¿Cuál es la conducta prioritaria inmediata?',
+        options: [
+          'Mantener en cuna radiante a 37,0 °C, iniciar fenobarbital profiláctico 20 mg/kg EV y reevaluar a las 12 horas para definir traslado.',
+          'Colocar bolsas de hielo y gel packs en axilas/cabeza para bajar rápidamente la temperatura a 31,5 °C y trasladar a las 8 horas cuando esté estable.',
+          'Clasificar como EHI Sarnat II elegible para HT (<6 h): apagar calefactor (hipotermia pasiva con T° rectal c/15 min evitando <33 °C, sin gel packs), estabilizar ABC/régimen cero/restricción hídrica y gestionar traslado urgente a centro terciario con HT.',
+          'Solicitar troponina I, CK-MB y una ecografía cerebral; solo derivar a hipotermia si la ecografía confirma isquemia en ganglios basales.'
+        ],
+        correct: 2,
+        explain: 'Cumple todos los criterios UC y MINSAL/NICHD para HT (≥36 s, <6 h, evento centinela + pH ≤7,00 / EB ≤−16 + Apgar 10\' ≤5 / VPP ≥10 min + EHI Sarnat II). Pre-traslado: hipotermia pasiva apagando calefactor + T° rectal c/15 min (evitar <32,5–33 °C, NUNCA gel packs/hielo), traslado urgente para enfriar <6 h. No usar fenobarbital profiláctico, ni esperar eco (baja sensibilidad precoz) ni enzimas cardíacas.',
+        errEscenario: 'RNT 39s rotura uterina pH 6.92 EB -17 Sarnat II a 2h en hospital sin HT',
+        errPerla: 'EHI Sarnat II-III <6h: hipotermia pasiva monitorizada c/15 min (sin gel packs, evitar <33 C) + traslado urgente a centro HT antes de 6h'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'RNT de 38 semanas con desaceleraciones tardías en el expulsivo, Apgar 4–7 (recuperó con 30 s de VPP), gases de cordón con pH 7,06 y EB −11 mmol/L. A las 3 horas de vida se encuentra hiperalerta, irritable, con leve hipertonía flexora, reflejo de Moro exaltado, pupilas midriáticas reactivas, FC 158 lpm, sin convulsiones y aEEG continuo normal. ¿Cuál es la conducta más adecuada?',
+        options: [
+          'Iniciar hipotermia terapéutica corporal total a 33,5 °C por 72 horas porque todo grado de EHI dentro de las 6 horas se beneficia con NNTB 7.',
+          'Clasificar como EHI Grado I (Sarnat leve): NO tiene indicación estándar de hipotermia terapéutica; mantener observación estrecha, normotermia y reevaluación neurológica seriada dentro de las primeras 6 horas por riesgo de progresión a Sarnat II.',
+          'Dar el alta inmediata a puerperio sin controles porque Sarnat I tiene 100% de buen pronóstico.',
+          'Iniciar enfriamiento cefálico selectivo (CoolCap) por 24 horas y suspender si el examen se normaliza.'
+        ],
+        correct: 1,
+        explain: 'Cuadro clásico de Sarnat Grado I (hiperalerta, tono normal/aumentado, Moro exaltado, dominio simpático con midriasis/taquicardia, sin convulsiones, aEEG normal). Pronóstico ~100% normal; NO cumple indicación estándar de HT ni en UC (Tapia) ni en MINSAL/NICHD. Sí requiere observación y reevaluación seriada en las primeras 6 h por riesgo de progresión a Sarnat II, evitando hipertermia.',
+        errEscenario: 'RNT 38s pH 7.06 a 3h hiperalerta hipertonico midriasis Moro exaltado sin crisis',
+        errPerla: 'Sarnat Grado I (leve) NO tiene indicacion estandar de HT; observar y reevaluar en primeras 6h por riesgo de progresion a Sarnat II'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'RNT de 40 semanas cursando la hora 24 de Hipotermia Terapéutica corporal total (T° esofágica estable en 33,5 °C) por EHI moderada (Sarnat II). En el monitor destaca ritmo sinusal regular a 90 lpm, PA media 46 mmHg, llene capilar 2 s, pulsos simétricos, diuresis 1,8 mL/kg/h y lactato en descenso (1,6 mmol/L). ¿Cuál es la conducta correcta frente a esta frecuencia cardíaca?',
+        options: [
+          'Suspender inmediatamente la hipotermia terapéutica y recalentar por bradicardia severa sintomática.',
+          'Administrar atropina 0,02 mg/kg EV en bolo para llevar la FC sobre 120 lpm.',
+          'Mantener la hipotermia terapéutica sin modificaciones ni cronótropos: la bradicardia sinusal de 80–100 lpm con buena perfusión es un efecto fisiológico esperado del enfriamiento.',
+          'Iniciar infusión de dopamina 10 mcg/kg/min y solicitar troponina I seriada para descartar bloqueo AV.'
+        ],
+        correct: 2,
+        explain: 'Durante la HT la FC cae 10–15 lpm por cada °C de enfriamiento y disminuye la demanda metabólica tisular (Tapia p. 100). Una bradicardia sinusal de 80–100 lpm con PA normal, buen llene capilar y lactato en descenso es FISIOLÓGICA y NO debe tratarse con atropina ni motivar suspensión de HT.',
+        errEscenario: 'RN en hora 24 de HT a 33.5 C con bradicardia sinusal 90 lpm y perfusión/PA normales',
+        errPerla: 'En HT la FC baja 10-15 lpm/C: 80-100 lpm sinusal con buena perfusion es fisiologico; NO dar atropina ni suspender HT'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'RNT de 39 semanas en hora 16 de Hipotermia Terapéutica por EHI moderada. Al examen físico está sedado con morfina en dosis bajas y NO presenta sacudidas ni movimientos anormales visibles; sin embargo, el monitor de aEEG muestra episodios repetitivos de ascenso brusco del trazado compatibles con crisis electrográficas de 90 s (confirmadas en el trazo crudo). ¿Cuál es la conducta indicada?',
+        options: [
+          'No tratar porque carecen de correlato clínico y las crisis eléctricas aisladas en EHI no agravan el pronóstico.',
+          'Administrar carga de Fenobarbital 20 mg/kg EV lento (15–20 min) como 1ª línea, monitorizando respuesta en aEEG y considerando que la HT enlentece su metabolismo hepático (CYP450).',
+          'Indicar carga inmediata de carbamazepina oral por sonda nasogástrica.',
+          'Aumentar el enfriamiento a 31,5 °C por 12 horas para suprimir la actividad eléctrica cortical.'
+        ],
+        correct: 1,
+        explain: 'Entre 50 y 80% de las convulsiones en EHI son solo electrográficas (subclínicas), especialmente bajo sedación, y aumentan la demanda metabólica/injuria secundaria. La 1ª línea es Fenobarbital carga 20 mg/kg EV lento (máx. 40 mg/kg). Recordar perla Tapia p. 100: la HT enlentece CYP450, por lo que sus niveles persisten elevados más tiempo.',
+        errEscenario: 'RN en hora 16 de HT con crisis electrograficas repetitivas en aEEG sin correlato clinico',
+        errPerla: '50-80% de convulsiones en EHI son subclinicas en aEEG; tratar con Fenobarbital 20 mg/kg EV lento (1a linea) vigilando clearance lento por CYP450 en HT'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'RNT de 38 semanas completa 72 horas de Hipotermia Terapéutica a 33,5 °C por EHI Sarnat II tras DPPNI. Respecto a la fase de recalentamiento, neuroimagen pronóstica y vigilancia de complicaciones propias de la HT, ¿cuál de las siguientes afirmaciones es INCORRECTA?',
+        options: [
+          'El recalentamiento debe ser lento (≤0,5 °C/hora durante 6–8 horas hasta 36,5 °C), vigilando convulsiones de rebote, hipotensión, hipoglicemia e hiperkalemia.',
+          'La RM cerebral con difusión (DWI) realizada entre los días 4–10 (post-recalentamiento) es el gold standard pronóstico; una lesión aguda profunda afecta típicamente ganglios basales, tálamo y PLIC.',
+          'Si el RN evolucionó favorablemente en el aEEG, conviene acelerar el recalentamiento a 1,5 °C/hora (en 2 horas) para retirar antes el colchón y reducir el riesgo de trombocitopenia.',
+          'Si aparecen nódulos o placas subcutáneas violáceas induradas en dorso/hombros semanas después (necrosis grasa subcutánea), se debe controlar calcemia por riesgo de hipercalcemia tardía.'
+        ],
+        correct: 2,
+        explain: 'INCORRECTA (C): JAMÁS se debe acelerar el recalentamiento sobre 0,5 °C/hora (tampoco suspender la HT antes de 72 h por mejoría clínica). El recalentamiento rápido precipita vasodilatación/hipotensión, hipoglicemia, hiperkalemia y convulsiones de rebote, perdiendo el beneficio neuroprotector ganado.',
+        errEscenario: 'Fase de recalentamiento post-72h HT, ventana RM DWI y necrosis grasa subcutanea',
+        errPerla: 'Recalentamiento SIEMPRE <=0.5 C/h (6-8 h); acelerar provoca convulsiones de rebote, hipotension e hiperkalemia. RM DWI optima dias 4-10; vigilar hipercalcemia en necrosis grasa subcutanea'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Neo" --subtema "Encefalopatia hipoxico isquemica (NEO-15)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha NEO-15" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (iOS oculta la barra de Safari)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    back.href = './index.html';
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

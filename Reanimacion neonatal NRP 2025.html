@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="NEO-03" />
+  <meta name="eunacom-area" content="Neonatología" />
+  <meta name="eunacom-subtitle" content="Manual Dr. Tapia 4ª Ed. (Cap. 13) · NRP 9ª Ed. (AHA/AAP 2025) · Dossier EUNACOM" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>NEO-03 · Reanimación Neonatal (NRP 9ª Ed. 2025) — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08);
+      --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08);
+      --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09);
+      --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08);
+      --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22);
+      --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #1e293b;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14);
+        --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13);
+        --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13);
+        --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13);
+        --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30);
+        --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14);
+      --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13);
+      --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13);
+      --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13);
+      --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30);
+      --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px;
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; padding: 2px 8px;
+      border-radius: 6px; border: 1px solid var(--border);
+    }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); }
+    .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); }
+    .txt-error   { color: var(--error); }
+    .txt-muted   { color: var(--muted); }
+    .txt-xs { font-size: 12px; }
+    .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; }
+    .fw-semi { font-weight: 600; }
+
+    button {
+      font-family: inherit; font-size: 12px; cursor: pointer;
+      color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary); font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .seg-group button {
+      border: none; background: transparent; padding: 4px 9px;
+      border-radius: 6px; color: var(--muted); font-weight: 600;
+    }
+    .seg-group button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+      margin-bottom: -7px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; background: transparent; border: none;
+      border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+      padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active {
+      color: var(--primary); border-bottom-color: var(--primary);
+    }
+
+    /* Layout Helpers */
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--card-border);
+      border-radius: 9px; padding: 10px 12px;
+    }
+    .box-tint {
+      border: 1px solid; border-radius: 10px; padding: 11px 13px;
+    }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Step badges */
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+
+    /* Cloze / Active Recall */
+    .cloze {
+      display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px;
+      transition: all 0.15s ease;
+    }
+    body.recall-mode .cloze:not(.revealed) {
+      background: var(--cloze-bg); color: transparent; user-select: none;
+      cursor: pointer; border: 1px dashed var(--cloze-bd);
+    }
+    body.recall-mode .cloze.revealed {
+      background: var(--tint-success-bg); color: var(--fg);
+      border: 1px solid var(--tint-success-bd); cursor: pointer;
+    }
+
+    /* Focus UC vs EUNACOM */
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    body.focus-uc .hl-uc { outline: 2px solid var(--primary); outline-offset: 1px; }
+    body.focus-eunacom .hl-eu { outline: 2px solid var(--success); outline-offset: 1px; }
+
+    /* Recall banner */
+    .recall-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px;
+    }
+    .link-btn {
+      background: none; border: none; padding: 0; text-decoration: underline;
+      font-weight: 600; color: var(--primary);
+    }
+
+    /* Inputs & Quiz */
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    input[type="number"] {
+      width: 66px; padding: 4px 6px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--fg); font-family: var(--font-mono); font-size: 12px;
+    }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box {
+      margin: 0; padding: 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--card-border);
+      overflow-x: auto; font-size: 12px; white-space: pre-wrap;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+    .sopa-tile { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .sopa-letter { font-size: 15px; font-weight: 800; color: var(--primary); font-family: var(--font-mono); }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-primary txt-primary mono">NEO-03</span>
+            <h1>Reanimación Neonatal (NRP 9ª Ed. 2025)</h1>
+            <span class="pill pill-round tint-success txt-success">Proc · Realizar</span>
+          </div>
+          <div class="subtitle">Manual Dr. Tapia 4ª Ed. (Cap. 13, págs. 109–117) · NRP 9ª Ed. (AHA/AAP 2025, vigente 2026) · Dossier EUNACOM</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Ruta sugerida para dominar el procedimiento:</strong> 🧬 Fisiología y FR → 🔍 Clínica y Dx → 💊 Tratamiento y Compl. → 🧭 Simulador NRP 2025 → 🎯 Casos. <strong>Regla de oro:</strong> la <span class="cloze">ventilación efectiva de los pulmones</span> es el paso más importante; &lt;0,1% requiere compresiones o adrenalina.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento (NRP 9ª Ed. 2025)</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Pinzamiento vigorosos</div>
+            <div class="stat-val"><span class="cloze">≥60 seg</span></div>
+            <div class="txt-xs txt-muted">Ordeño prohibido <span class="cloze">&lt;28 sem</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ventilación (NRP 9ª Ed.)</div>
+            <div class="stat-val"><span class="cloze">30–60 rpm</span></div>
+            <div class="txt-xs txt-muted">PIP <span class="cloze">25</span> · PEEP <span class="cloze">5</span> · 10 L/min</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">FiO₂ inicial (3 grupos)</div>
+            <div class="stat-val"><span class="cloze">21 / 21–30 / ≥30%</span></div>
+            <div class="txt-xs txt-muted">≥35 s · 32–34 s · <span class="cloze">&lt;32 s</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Mejor indicador VPP</div>
+            <div class="stat-val"><span class="cloze">Ascenso FC</span></div>
+            <div class="txt-xs txt-muted">MR. SOPA a los <span class="cloze">15–30 s</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Profundidad TET (9ª Ed.)</div>
+            <div class="stat-val"><span class="cloze">NTL + 1 cm</span></div>
+            <div class="txt-xs txt-muted">Alinear en <span class="cloze">encía superior</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Compresiones (FC &lt;60)</div>
+            <div class="stat-val"><span class="cloze">3:1 (120/min)</span></div>
+            <div class="txt-xs txt-muted"><span class="cloze">Solo 2 pulgares</span> · FiO₂ 100%</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Adrenalina CVU / IO</div>
+            <div class="stat-val"><span class="cloze">0,02 mg/kg</span></div>
+            <div class="txt-xs txt-muted"><span class="cloze">0,2 mL/kg</span> + flush <span class="cloze">3 mL</span> SF</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">PROHIBIDO de rutina</div>
+            <div class="stat-val"><span class="cloze">HCO₃⁻ / Naloxona</span></div>
+            <div class="txt-xs txt-muted">Técnica 2 dedos eliminada</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Minuto de Oro y Escalamiento)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Pre-nacimiento + Plan de Cordón (1er bloque 9ª Ed.):</strong> Hacer las <span class="cloze">4 preguntas prenatales</span> y chequear equipo. Al nacer: vigorosos → diferir pinzamiento <span class="cloze">≥60 s</span>; no vigorosos 35–42 s → considerar ordeño intacto (<strong>PROHIBIDO &lt;28 s</strong>). Si es término + buen tono + respira/llora → piel a piel.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Pasos iniciales (~30 s):</strong> Calor (<span class="cloze">36,5–37,5 °C</span>; en <span class="cloze">&lt;32 sem</span> envolver en <strong>bolsa polietileno sin secar</strong>), posición de olfateo, secar y estimular. <strong>NO aspirar de rutina</strong> (solo si obstrucción, boca → nariz). <em>NUNCA esperar Apgar al min 1.</em></div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Minuto de Oro (&lt;60 s) — Ventilación:</strong> Ante apnea, <em>gasping</em> o <span class="cloze">FC &lt;100 lpm</span> (auscultar 6 s × 10) → iniciar Ventilación (<span class="cloze">30–60/min</span>, PIP 25, PEEP 5, mascarilla o <strong>máscara laríngea primaria &gt;34 s</strong>) + oxímetro preductal en <span class="cloze">mano derecha (MSD)</span> + considerar ECG.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>MR. SOPA (15–30 s):</strong> Si FC no sube y el tórax no se expande → aplicar <strong>MR. SOPA</strong> (orden flexible en 9ª Ed.: Máscara, Reposición, Succión, boca abierta, Presión máx. <span class="cloze">40 RNT / 30 RNPT</span>, Vía Aérea alternativa ML/TET) hasta lograr <strong>30 s de ventilación efectiva</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Compresiones (FC &lt;60) y Medicamentos:</strong> Si FC &lt;60 tras ≥30 s VPP efectiva → TET/ML + <strong>FiO₂ 100%</strong> + ECG + compresiones <span class="cloze">3:1</span> (2 pulgares, 1/3 AP) × <span class="cloze">60 s</span> + CVU/IO. Si persiste &lt;60 → <strong>Adrenalina CVU/IO</strong> c/3–5 min + descartar <strong>neumotórax e hipovolemia</strong> (SF/GR <span class="cloze">10 mL/kg</span>).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 7 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Retrasar ventilación más allá del Minuto 1:</strong> Un RN en apnea secundaria NO responderá a estimulación táctil ni a esperar el Apgar; cada segundo sin VPP empeora la bradicardia y la injuria cerebral.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Iniciar compresiones SIN ventilación efectiva:</strong> 9 de cada 10 bradicardias refractarias se deben a falla ventilatoria → siempre confirmar expansión torácica (MR. SOPA / TET) antes de comprimir.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Meconio no vigoroso → NO intubar de rutina:</strong> La intubación/aspiración traqueal rutinaria en RN no vigoroso con LA meconial NO previene SAM y retrasa la ventilación.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Hernia Diafragmática Congénita (HDC):</strong> <span class="cloze">PROHIBIDA la VPP con bolsa-máscara</span> (distiende asas torácicas y colapsa el pulmón) → <strong>intubación inmediata + SNG aspirativa</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Ordeño del cordón en &lt;28 semanas:</strong> <span class="cloze">CONTRAINDICADO</span> por aumento significativo de hemorragia intraventricular (HIV) severa.</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Bicarbonato / Naloxona / Trendelenburg:</strong> Bicarbonato (acidosis intracelular e HIV), Naloxona (edema pulmonar/PCR/convulsiones) y Trendelenburg (↑ PIC en RNPT) están proscritos.</div>
+          <div class="subcard span-2-sm" style="background:var(--card);"><strong>7. FC &lt;60 refractaria a compresiones + adrenalina:</strong> Revisar primero desplazamiento/obstrucción TET (<em>DOPE</em>) y descartar activamente <span class="cloze">neumotórax a tensión</span> e <span class="cloze">hipovolemia aguda</span> (hemorragia obstétrica).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">💎 Perlas Rápidas para Seminario UC + EUNACOM</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard"><strong>Bolsa autoinflable (BAI) y O₂ flujo libre:</strong> Una BAI <strong>NO entrega O₂ a flujo libre por la mascarilla</strong> sin comprimirla (usar el reservorio abierto, máscara de O₂ o pieza en T a 10 L/min).</div>
+          <div class="subcard"><strong>Reanimador con pieza en T (RPT) en &lt;1.500 g (Tapia p. 113):</strong> Controla PIP y PEEP exactos → mayor tasa FC &gt;100 a los 2 min, menos intubaciones y <span class="cloze">menor incidencia de DBP</span>.</div>
+          <div class="subcard"><strong>Adrenalina por TET = solo puente:</strong> Dosis <span class="cloze">5 veces mayor</span> (0,1 mg/kg = 1 mL/kg) sin flush; apenas se logre CVU/IO, administrar dosis EV inmediata <strong>sin esperar los 3–5 min</strong>.</div>
+          <div class="subcard"><strong>SpO₂ en NRP 9ª Ed. (2025):</strong> Se suprimió la meta del minuto 1; las metas inician a los <span class="cloze">2 min (65–70%)</span> y alcanzan <span class="cloze">85–95%</span> a los 10 min en mano derecha.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Epidemiología y Transición Cardiopulmonar (Tapia Cap. 13, p. 109–110)</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Epidemiología Clave</div>
+            <ul>
+              <li><span class="cloze">5–10%</span> de los RN requiere alguna asistencia al nacer; <span class="cloze">1–10%</span> ventilación asistida (hasta <span class="cloze">80%</span> en &lt;1.500 g).</li>
+              <li>Solo <span class="cloze">&lt;0,1%</span> (1–3 / 1.000 RN) requiere compresiones o adrenalina.</li>
+              <li>Momento de la hipoxia perinatal: <span class="cloze">20%</span> anteparto · <span class="cloze">70%</span> intraparto/expulsivo · <span class="cloze">10%</span> neonatal.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Transición Normal al Nacer</div>
+            <ul>
+              <li><strong>Feto:</strong> intercambio en placenta; pulmones llenos de líquido; <span class="cloze">&lt;10%</span> del gasto cardíaco va al pulmón (alta RVP).</li>
+              <li><strong>1ª respiración + O₂:</strong> reabsorción líquido alveolar + caída rápida de RVP → ↑ flujo pulmonar y cierre funcional de <em>ductus</em> y foramen oval.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Falla de Transición y Reflejo de Buceo</div>
+            <p>La vasculatura pulmonar neonatal es hiperreactiva a <strong>hipoxia y acidosis</strong> → vasoconstricción pulmonar → persisten shunts D→I.</p>
+            <p><strong>Reflejo de buceo (<em>diving reflex</em>):</strong> vasoconstricción esplácnica/periférica para priorizar <span class="cloze">corazón, cerebro y suprarrenales</span>; al agotarse el glucógeno miocárdico cae el gasto cardíaco.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Apnea Primaria vs. Apnea Secundaria (Tapia Fig. 13-1, p. 109–110)</div>
+        <p class="txt-muted">Base fisiológica que explica por qué <strong>ventilar sin demora</strong> salva vidas: ambos cuadros pueden ocurrir <em>in útero</em> y son <strong>clínicamente indistinguibles al nacer</strong>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th class="txt-warning">Apnea Primaria (fase inicial)</th>
+                <th class="txt-error">Apnea Secundaria (hipoxia prolongada)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semi">Patrón respiratorio</td>
+                <td>Respiraciones rápidas iniciales → cese respiratorio</td>
+                <td>Respiraciones profundas jadeantes (<span class="cloze">gasping</span>) → último boqueo → apnea</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Frecuencia cardíaca</td>
+                <td>Sube brevemente y luego comienza a disminuir</td>
+                <td>Caída progresiva y sostenida (bradicardia severa)</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Presión arterial</td>
+                <td><span class="cloze">Se mantiene o sube discretamente</span></td>
+                <td><span class="cloze">Disminuye progresivamente</span> (falla miocárdica)</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Tono y reflejos</td>
+                <td>Disminución gradual</td>
+                <td>Pérdida completa (hipotonía/flacidez y arreflexia)</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Respuesta clínica</td>
+                <td>Responde a <span class="cloze">estimulación táctil y O₂</span></td>
+                <td><strong>NO responde a estimulación</strong> → solo revierte con <span class="cloze">VPP efectiva</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Preparación Pre-Nacimiento: 4 Preguntas Prenatales y Factores de Riesgo</div>
+        <div class="box-tint tint-primary">
+          <div class="fw-bold txt-primary" style="margin-bottom:4px;">Las 4 Preguntas Prenatales Obligatorias al Equipo Obstétrico (NRP 9ª Ed.)</div>
+          <div class="grid grid-4">
+            <div class="subcard" style="background:var(--card);"><strong>1.</strong> ¿<span class="cloze">Edad gestacional</span> esperada?</div>
+            <div class="subcard" style="background:var(--card);"><strong>2.</strong> ¿<span class="cloze">Líquido amniótico</span> claro?</div>
+            <div class="subcard" style="background:var(--card);"><strong>3.</strong> ¿<span class="cloze">Factores de riesgo</span> adicionales?</div>
+            <div class="subcard" style="background:var(--card);"><strong>4.</strong> ¿<span class="cloze">Plan de manejo del cordón</span> umbilical?</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:8px;">
+          <div class="box-tint tint-error stack-sm">
+            <div class="row-between">
+              <span class="fw-bold txt-error">FR de ALTO RIESGO (cambian conducta y equipo)</span>
+              <span class="pill mono" style="background:var(--card);">Equipo ≥4 personas</span>
+            </div>
+            <ul>
+              <li><strong>Prematurez <span class="cloze">&lt;32 sem</span> / &lt;1.500 g:</strong> sala ≥23–25 °C, bolsa polietileno + colchón térmico, RPT, FiO₂ inicial ≥30%, sin ordeño si &lt;28 s.</li>
+              <li><strong>Hemorragia / hipovolemia fetal:</strong> DPP, placenta previa, vasa previa, transfusión feto-materna → preparar SF 0,9% y GR O Rh(−).</li>
+              <li><strong>Emergencia obstétrica:</strong> prolapso de cordón, rotura uterina, bradicardia fetal sostenida / monitoreo categoría III.</li>
+              <li><strong>Malformación crítica prenatal:</strong> <span class="cloze">HDC</span> (intubar directo, prohibida bolsa-máscara), hidrops fetalis, gestación múltiple.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <span class="fw-bold txt-warning">FR de VIGILANCIA / Riesgo Moderado</span>
+              <span class="pill mono" style="background:var(--card);">≥2 operadores NRP</span>
+            </div>
+            <ul>
+              <li><strong>Líquido amniótico meconial</strong> (requiere ≥2 operadores presentes; NO intubar de rutina si no vigoroso).</li>
+              <li><strong>Parto:</strong> cesárea de urgencia, parto instrumentado (fórceps/vacuum), podálica, corioamnionitis, trabajo de parto prolongado.</li>
+              <li><strong>Maternos/fetales:</strong> preeclampsia/DM, RCIU, macrosomía, prematurez tardía 34–36 s, anestesia general u opioides maternos &lt;4 h.</li>
+              <li><em>Regla NRP:</em> todo parto sin FR debe contar con al menos <span class="cloze">1 operador</span> dedicado solo al RN y entrenado en pasos iniciales y VPP.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">4. Chequeo Rápido de Equipamiento Pre-Parto</div>
+        <div class="grid grid-3">
+          <div class="subcard">
+            <div class="fw-bold">Calor y Vía Aérea</div>
+            <p>Cuna radiante encendida, paños tibios, gorro, sensor T°, bolsa polietileno + colchón térmico (&lt;32 s), aspirador regulado a <span class="cloze">80–100 mmHg</span>, sondas 10–12 Fr y SOG 8 Fr.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold">Ventilación y Monitoreo</div>
+            <p>Flujómetro a <span class="cloze">10 L/min</span> + <em>blender</em> 21–100%, <strong>RPT (Neopuff)</strong> o bolsa autoinflable con reservorio, mascarillas término/pretérmino, <strong>máscara laríngea (tamaño 0–1)</strong>, oxímetro preductal y <strong>ECG 3 derivaciones</strong>.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold">Intubación y Accesos/Fármacos</div>
+            <p>Laringoscopio hojas rectas Miller (<span class="cloze">1 RNT · 0 RNPT · 00 extremo</span>) o videolaringoscopio, TET 2,5–3,5 (2,0 opcional), detector colorimétrico CO₂, cinta métrica (NTL), kit CVU (3,5–5 Fr) / IO, Adrenalina <span class="cloze">0,1 mg/mL</span> y SF 0,9%.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA Y DX ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Evaluación Inicial al Nacer y Plan de Manejo del Cordón (NRP 9ª Ed.)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Las 3 Preguntas Simultáneas al Nacer</div>
+            <ol>
+              <li>¿Gestación a <strong>término</strong>?</li>
+              <li>¿Tiene buen <strong>tono muscular</strong>?</li>
+              <li>¿<strong>Respira o llora</strong>?</li>
+            </ol>
+            <p><strong>Las 3 = SÍ:</strong> cuidados de rutina piel a piel con madre/padre. <strong>Cualquiera = NO:</strong> pasar a cuna radiante para <strong>pasos iniciales</strong>.</p>
+            <p class="txt-error fw-semi">⚠️ NUNCA esperar el puntaje de Apgar al minuto 1 para iniciar la reanimación (solo evalúa respuesta y pronóstico).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Plan de Manejo del Cordón (1er Bloque NRP 9ª Ed.)</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Escenario</th><th>Conducta NRP 9ª Ed. (2025)</th></tr></thead>
+                <tbody>
+                  <tr><td class="fw-semi">Vigoroso (RNT o RNPT)</td><td>Pinzamiento diferido <span class="cloze">≥60 segundos</span></td></tr>
+                  <tr><td class="fw-semi">No vigoroso 35–42 sem</td><td><span class="cloze">Ordeño intacto</span> (~20 cm × 3–4 veces) es alternativa razonable al pinzamiento precoz</td></tr>
+                  <tr><td class="fw-semi">No vigoroso 28–34 sem</td><td>Evidencia insuficiente para ordeño rutinario</td></tr>
+                  <tr class="txt-error"><td class="fw-semi">&lt;28 semanas</td><td><strong>Ordeño <span class="cloze">CONTRAINDICADO</span></strong> (riesgo HIV severa)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Monitorización de FC y Metas de SpO₂ Preductal (Mano Derecha)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Evaluación de FC y Esfuerzo Respiratorio</div>
+            <ul>
+              <li><strong>Auscultación precordial:</strong> contar latidos en <span class="cloze">6 segundos × 10</span> (método inicial rápido).</li>
+              <li><strong>ECG de 3 derivaciones:</strong> método <span class="cloze">más rápido y confiable</span> (considerar al iniciar VPP; <strong>obligatorio en compresiones</strong>).</li>
+              <li><strong>Qué NO sirve / falsos negativos:</strong>
+                <ul>
+                  <li><strong>Color cutáneo (cianosis):</strong> NO sirve para guiar O₂ (acrocianosis es normal).</li>
+                  <li><strong>Palpación del cordón:</strong> subestima FC y no detecta pulso si perfusión baja.</li>
+                  <li><strong>Oxímetro de pulso:</strong> tarda 1–2 min en captar y falla en shock/bradicardia severa.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <span class="fw-bold">Tabla de SpO₂ Preductal Objetivo (MSD)</span>
+              <span class="pill tint-success txt-success">NRP 9ª Ed. desde min 2</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Minuto</th><th class="only-eunacom">NRP 9ª Ed. (2025)</th><th class="only-uc">Tapia Tabla 13-1</th></tr></thead>
+                <tbody>
+                  <tr><td class="fw-semi">1 min</td><td class="only-eunacom txt-muted"><em>Suprimido en 9ª Ed.</em></td><td class="only-uc">60%–65%</td></tr>
+                  <tr><td class="fw-semi">2 min</td><td class="only-eunacom fw-bold"><span class="cloze">65%–70%</span></td><td class="only-uc">65%–70%</td></tr>
+                  <tr><td class="fw-semi">3 min</td><td class="only-eunacom fw-bold"><span class="cloze">70%–75%</span></td><td class="only-uc">70%–75%</td></tr>
+                  <tr><td class="fw-semi">4 min</td><td class="only-eunacom fw-bold"><span class="cloze">75%–80%</span></td><td class="only-uc">75%–80%</td></tr>
+                  <tr><td class="fw-semi">5 min</td><td class="only-eunacom fw-bold"><span class="cloze">80%–85%</span></td><td class="only-uc">80%–85%</td></tr>
+                  <tr><td class="fw-semi">10 min</td><td class="only-eunacom fw-bold"><span class="cloze">85%–95%</span></td><td class="only-uc">85%–95%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Diagnóstico Diferencial del RN que NO Responde a Reanimación (Trampas EUNACOM)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Diferencial Crítico</th>
+                <th>Clínica / Pista en Sala de Partos</th>
+                <th>Confirmación y Conducta Inmediata</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold txt-primary">1. Ventilación inefectiva / Falla TET (Causa #1)</td>
+                <td>FC &lt;60–100 persistente, sin expansión torácica, murmullo asimétrico o en epigastrio</td>
+                <td>Aplicar <strong>MR. SOPA</strong> y nemotecnia <strong>DOPE</strong> (Desplazado, Obstruido, Neumotórax, Equipo). Confirmar con CO₂.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">2. Neumotórax a tensión / Derrame pleural</td>
+                <td>Deterioro súbito tras VPP, hipoventilación unilateral, desplazamiento latido cardíaco</td>
+                <td><span class="cloze">Transiluminación</span> positiva / eco pulmonar → drenaje inmediato con bránula <span class="cloze">18–20 G</span> + llave 3 pasos.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">3. Hipovolemia / Shock hemorrágico</td>
+                <td>DPP, placenta/vasa previa, rotura cordón, palidez extrema, pulso filiforme, bradicardia refractaria</td>
+                <td>Expansor <span class="cloze">SF 0,9% o GR O Rh(−) 10 mL/kg</span> EV/IO en 5–10 min (pérdida 10–15% volemia).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">4. Hernia Diafragmática Congénita (HDC)</td>
+                <td>SDR severo inmediato, <span class="cloze">abdomen excavado</span>, ruidos hidroaéreos en tórax, latido desplazado</td>
+                <td><strong>NO VPP bolsa-máscara</strong> → <span class="cloze">intubación inmediata + SNG aspirativa</span> + Rx tórax.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-warning">5. Obstrucción vía aérea superior / Opioides</td>
+                <td><strong>Pierre-Robin:</strong> micrognatia + glosoptosis. <strong>Atresia coanas:</strong> cianosis que mejora al llorar. <strong>Opioides:</strong> apnea con buena FC.</td>
+                <td>Pierre-Robin: <span class="cloze">prono + TET 2,5 nasofaríngeo o ML</span>. Coanas: <span class="cloze">cánula Guedel/chupete cortado</span>. Opioides: VPP (<strong>NO naloxona</strong>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">4. Confirmación de TET y Estudio Diagnóstico Post-Reanimación</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Confirmación del TET (Primarios vs. Falsos del Detector CO₂)</div>
+            <p><strong>Indicadores primarios (Tapia p. 115 + NRP 9ª Ed.):</strong> <span class="cloze">detector colorimétrico de CO₂</span> (púrpura → amarillo) + <span class="cloze">ascenso de FC</span>. Secundarios: murmullo simétrico bilateral (ausente en estómago), expansión torácica, ↑ SpO₂, vapor en TET.</p>
+            <p class="txt-warning"><strong>⚠️ Cuándo engaña el detector de CO₂:</strong> <strong>Falso negativo</strong> en <span class="cloze">asistolia / gasto cardíaco muy bajo</span> (sin perfusión pulmonar), presiones insuficientes u obstrucción del tubo. <strong>Falso positivo</strong> si el detector se moja con <span class="cloze">adrenalina</span> o secreciones ácidas.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Exámenes de 1ª y 2ª Línea Post-Reanimación Avanzada</div>
+            <ul>
+              <li><strong>1ª línea (inmediato en UCIN):</strong> <strong>Gases arteriales de cordón / 1ª h</strong> (evalúa criterios de asfixia: <span class="cloze">pH ≤7,00</span> y/o <span class="cloze">BE &lt;−12</span>), lactato, <strong>glicemia/HGT</strong> (riesgo hipoglicemia por consumo glucógeno), control T°.</li>
+              <li><strong>2ª línea (según cuadro):</strong> <strong>Rx de tórax</strong> (posición TET, neumotórax, HDC, SAM/EMH), ELP/Ca, hemograma + hemocultivo si sospecha sepsis, examen neurológico <strong>Sarnat</strong> + aEEG si sospecha EHI (&lt;6 h para hipotermia terapéutica).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRATAMIENTO Y COMPLICACIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin:0;">1. Pasos Iniciales, Ventilación (VPP) y Pasos Correctivos MR. SOPA</div>
+          <span class="pill tint-primary txt-primary">Ventilar antes del Minuto 1</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Pasos Iniciales (~30 s) y CPAP</div>
+            <p>• <strong>Calor (36,5–37,5 °C):</strong> cuna radiante, secar y retirar paños húmedos. En <span class="cloze">&lt;32 sem</span>: <strong>NO secar</strong>, envolver directo en bolsa de polietileno + gorro + colchón térmico (sala ≥23–25 °C).</p>
+            <p>• <strong>Vía aérea y estímulo:</strong> posición de olfateo (rollo bajo hombros si necesario), estimulación suave en plantas/espalda. <strong>Sin aspiración rutinaria</strong> (solo si secreciones obstructivas: boca antes que nariz, 80–100 mmHg; evitar reflejo vagal).</p>
+            <p>• <strong>Respira espontáneo + FC ≥100 pero con SDR o cianosis persistente:</strong> oxímetro MSD, titular O₂ flujo libre (10 L/min) y considerar <span class="cloze">CPAP (PEEP 5 cmH₂O)</span>.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Parámetros de Ventilación Efectiva (NRP 9ª Ed. 2025)</div>
+            <p>• <strong>Indicación:</strong> apnea, <em>gasping</em> o <span class="cloze">FC &lt;100 lpm</span>.</p>
+            <p>• <strong>Dispositivo:</strong> RPT (Neopuff, preferido) o BAI con reservorio; mascarilla facial o <span class="cloze">máscara laríngea primaria</span> en &gt;34+0 sem / ≥2 kg.</p>
+            <p>• <strong>Seteo inicial:</strong> Frecuencia <span class="cloze">30–60/min</span> · PIP sugerida <span class="cloze">25 cmH₂O</span> (≥32 s: 25–30; &lt;32 s: 20–25) · PEEP <span class="cloze">5 cmH₂O</span> · Flujo <span class="cloze">10 L/min</span>.</p>
+            <p>• <strong>FiO₂ inicial (9ª Ed.):</strong> ≥35 s = <span class="cloze">21%</span> · 32–34 s = <span class="cloze">21–30%</span> · &lt;32 s = <span class="cloze">≥30%</span>. Insertar <strong>SOG</strong> si ventilación con máscara/CPAP se prolonga varios minutos.</p>
+          </div>
+        </div>
+
+        <div class="box-tint tint-warning stack-sm">
+          <div class="row-between">
+            <span class="fw-bold txt-warning">MR. SOPA — Si FC no sube y tórax no se expande tras 15–30 s de VPP</span>
+            <span class="pill mono" style="background:var(--card);">Orden flexible en 9ª Ed.</span>
+          </div>
+          <div class="grid grid-3">
+            <div class="sopa-tile"><span class="sopa-letter">M</span> <strong>Mascarilla:</strong> reajustar sello hermético (boca-nariz-mentón).</div>
+            <div class="sopa-tile"><span class="sopa-letter">R</span> <strong>Reposicionar:</strong> cabeza en posición neutra/olfateo.</div>
+            <div class="sopa-tile"><span class="sopa-letter">S</span> <strong>Succionar:</strong> boca y luego nariz (80–100 mmHg).</div>
+            <div class="sopa-tile"><span class="sopa-letter">O</span> <strong>Open (boca):</strong> abrir ligeramente la boca y traccionar mandíbula.</div>
+            <div class="sopa-tile"><span class="sopa-letter">P</span> <strong>Presión:</strong> subir de a <span class="cloze">5–10 cmH₂O</span> (máx. <span class="cloze">40 RNT / 30 RNPT</span>).</div>
+            <div class="sopa-tile"><span class="sopa-letter">A</span> <strong>Alternativa vía aérea:</strong> <span class="cloze">Máscara laríngea o TET</span> (preferir videolaringoscopio).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin:0;">2. Intubación Endotraqueal (Cortes NRP 9ª Ed. 2025 — Profundidad Tip-to-Gum)</div>
+          <span class="pill tint-warning txt-warning">Intento máx: 30 seg</span>
+        </div>
+        <p class="txt-muted"><strong>Indicaciones:</strong> VPP inefectiva/prolongada, antes de compresiones torácicas, puente para adrenalina, HDC, administración de surfactante u obstrucción traqueal espesa. Hojas rectas Miller: <strong>1</strong> término, <strong>0</strong> pretérmino, <strong>00</strong> extremo. Alinear marca en <span class="cloze">borde anterior de encía superior (Tip-to-Gum)</span> = <span class="cloze">NTL + 1 cm</span>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Peso estimado</th>
+                <th>EG aprox.</th>
+                <th>TET 9ª Ed. (DI mm)</th>
+                <th>Tip-to-Gum (encía sup.)</th>
+                <th class="only-uc">Ref. Tapia 8ª/7ª Ed.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>&lt;500 g</td><td>&lt;23 sem</td><td><span class="cloze">2,5 mm</span> (2,0 opc.)</td><td>5,0 – 5,5 cm</td><td class="only-uc">2,5 mm</td></tr>
+              <tr><td>500 – 600 g</td><td>23 – 24 sem</td><td>2,5 mm (2,0 opc.)</td><td>5,5 cm</td><td class="only-uc">2,5 mm (5,5 labio)</td></tr>
+              <tr><td>700 – 800 g</td><td>25 – 26 sem</td><td>2,5 mm (2,0 opc.)</td><td>6,0 cm</td><td class="only-uc">2,5 mm (6,0 labio)</td></tr>
+              <tr><td>900 – 1.000 g</td><td>27 – 29 sem</td><td>2,5 mm (≤1.200 g)</td><td><span class="cloze">6,5 cm</span></td><td class="only-uc">2,5 mm (&lt;1 kg)</td></tr>
+              <tr><td>1.100 – 1.400 g</td><td>30 – 32 sem</td><td><span class="cloze">2,5 (≤1,2) / 3,0 (&gt;1,2)</span></td><td><span class="cloze">7,0 cm</span></td><td class="only-uc">3,0 mm (1–2 kg)</td></tr>
+              <tr><td>1.500 – 1.800 g</td><td>33 – 34 sem</td><td><span class="cloze">3,0 mm</span></td><td>7,5 cm</td><td class="only-uc">3,0 mm</td></tr>
+              <tr><td>1.900 – 2.400 g</td><td>35 – 37 sem</td><td><span class="cloze">3,0 (≤2,2) / 3,5 (&gt;2,2)</span></td><td><span class="cloze">8,0 cm</span></td><td class="only-uc">3,5 mm (&gt;2 kg)</td></tr>
+              <tr><td>2.500 – 3.100 g</td><td>38 – 40 sem</td><td><span class="cloze">3,5 mm</span></td><td><span class="cloze">8,5 cm</span></td><td class="only-uc">3,5 mm (8,5 labio)</td></tr>
+              <tr><td>3.200 – 4.200 g</td><td>41 – 43 sem</td><td>3,5 mm</td><td><span class="cloze">9,0 cm</span></td><td class="only-uc">3,5 mm (9,0 labio)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Compresiones Torácicas, Adrenalina, Expansores y Medidas Prohibidas</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">A. Compresiones Torácicas (FC &lt;60 tras ≥30 s VPP efectiva)</div>
+            <ul>
+              <li><strong>Acciones simultáneas:</strong> asegurar vía aérea (<strong>TET o ML</strong>), subir <span class="cloze">FiO₂ a 100%</span>, conectar <strong>ECG</strong> y preparar <strong>CVU de emergencia</strong> (catéter 3,5–5 Fr, cortar cordón 1–2 cm, avanzar <span class="cloze">2–4 cm bajo piel</span> hasta reflujo en vena de mayor calibre) o <strong>vía IO</strong>.</li>
+              <li><strong>Técnica exclusiva (AHA 2025):</strong> <span class="cloze">2 pulgares rodeando el tórax</span> sobre 1/3 inferior del esternón, profundidad <span class="cloze">1/3 diámetro AP</span> con reexpansión completa (técnica de 2 dedos <strong>ELIMINADA</strong>).</li>
+              <li><strong>Coordinación:</strong> relación <span class="cloze">3:1</span> (<span class="cloze">90 compresiones + 30 ventilaciones</span> = 120 eventos/min; cadencia <em>"uno-y-dos-y-tres-y-ventila"</em>).</li>
+              <li><strong>Reevaluación:</strong> a los <span class="cloze">60 segundos</span> con ECG. Detener si FC ≥60 lpm.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">B. Adrenalina y Expansores (FC &lt;60 tras 60 s de 3:1 + O₂ 100%)</div>
+            <ul>
+              <li><strong>Adrenalina concentración única <span class="cloze">0,1 mg/mL (1:10.000)</span>:</strong>
+                <ul>
+                  <li><strong>CVU / IO (preferida):</strong> <span class="cloze">0,02 mg/kg (= 0,2 mL/kg)</span> (rango 0,01–0,03) en bolo rápido + <span class="cloze">flush obligatorio de 3 mL SF 0,9%</span> (todos los pesos). Repetir c/<span class="cloze">3–5 min</span>.</li>
+                  <li><strong>TET (solo puente):</strong> <span class="cloze">0,1 mg/kg (= 1,0 mL/kg)</span> (rango 0,05–0,1) <strong>sin flush</strong> + varias VPP. Dar dosis EV apenas haya vía <strong>sin esperar 3–5 min</strong>.</li>
+                </ul>
+              </li>
+              <li><strong>Expansor de volumen (hipovolemia/shock/hemorragia):</strong> <span class="cloze">SF 0,9% o GR O Rh(−)</span> a <span class="cloze">10 mL/kg</span> EV/IO en <span class="cloze">5–10 min</span> (cautela en &lt;30 sem por riesgo HIV).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm" style="border-color:var(--tint-error-bd);">
+          <div class="fw-bold txt-error">⛔ Fármacos y Maniobras PROHIBIDAS o NO Recomendadas en Reanimación Neonatal</div>
+          <div class="grid grid-2">
+            <ul>
+              <li><strong>Bicarbonato de sodio:</strong> prohibido de rutina incluso con acidosis documentada (acidosis intracelular paradójica e HIV en RNPT).</li>
+              <li><strong>Naloxona:</strong> NO usar en depresión por opioides maternos (dar VPP; riesgo edema pulmonar, PCR y convulsiones).</li>
+              <li><strong>Ringer Lactato:</strong> ya NO se recomienda como expansor (Tapia p. 116).</li>
+            </ul>
+            <ul>
+              <li><strong>Posición Trendelenburg y bolos rápidos / soluciones hipertónicas:</strong> ↑ PIC y riesgo de HIV en prematuros (Tapia p. 116).</li>
+              <li><strong>Técnica de 2 dedos</strong> en compresiones (eliminada por AHA/NRP 2025 por profundidad inadecuada).</li>
+              <li><strong>VPP bolsa-máscara en HDC</strong> y <strong>ordeño del cordón en &lt;28 sem</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">4. Situaciones Especiales, Cuidados Post-Reanimación, Ética y Complicaciones</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Situaciones Especiales y Parto Extrahospitalario</div>
+            <ul>
+              <li><strong>Neumotórax / Derrame:</strong> toracocentesis urgente bránula <strong>18–20 G</strong> + llave 3 pasos + jeringa (2° EIC LMC aire / 4°–5° EIC LMA líquido).</li>
+              <li><strong>HDC:</strong> intubación inmediata + SNG aspirativa; NO bolsa-máscara.</li>
+              <li><strong>Pierre-Robin:</strong> decúbito <strong>prono</strong> + TET 2,5 nasofaríngeo o <strong>ML</strong>.</li>
+              <li><strong>Atresia de coanas:</strong> cánula de Guedel/Mayo o chupete con punta cortada.</li>
+              <li><strong>Fuera de sala de partos:</strong> calor piel a piel + plástico/frazada; si no hay bolsa-máscara → ventilación <span class="cloze">boca a boca-nariz</span>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Cuidados Post-Reanimación y Seguimiento (Nivel Seg)</div>
+            <ul>
+              <li><strong>Hospitalización en UCIN/Intermedio:</strong> si requirió VPP prolongada, TET, compresiones o fármacos.</li>
+              <li><strong>Metas post-paro:</strong> normotermia <strong>36,5–37,5 °C</strong> (evitar hipertermia &gt;37,5 °C), evitar hiperoxia e hipocapnia, glicemia estable, balance hídrico y vigilancia de IRA/shock/convulsiones.</li>
+              <li><strong>Ventana Hipotermia Terapéutica:</strong> si ≥35 sem + EHI Sarnat II–III + criterios de asfixia → activar/derivar <span class="cloze">&lt;6 horas</span> de vida (33,5 °C × 72 h).</li>
+              <li><strong>Debriefing de equipo:</strong> evaluación estructurada post-reanimación.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Aspectos Éticos (Tapia p. 117 vs NRP 2025)</div>
+            <p>• <strong>Aceptable NO iniciar reanimación (certeza diagnóstica):</strong> EG confirmada <span class="cloze">&lt;23 sem</span>, peso <span class="cloze">&lt;400 g</span>, <strong>anencefalia</strong>, <strong>trisomía 13 o 18</strong> confirmada. Ante duda → iniciar reanimación completa (no iniciar y retirar son éticamente equivalentes).</p>
+            <p>• <strong>Cese por asistolia persistente:</strong> <span class="only-uc">Tapia p. 117: <span class="cloze">10 min</span></span> · <span class="only-eunacom">NRP 8ª/9ª Ed.: <span class="cloze">~20 min</span> tras maniobras completas</span>.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Complicaciones (Enfermedad y Procedimientos)</div>
+            <p>• <strong>Por asfixia/reanimación tardía:</strong> EHI, falla multiorgánica (IRA = causa #1 de IRA neonatal, isquemia miocárdica, HTPP, ECN, CID, hipoglicemia/hipocalcemia).</p>
+            <p>• <strong>Por procedimientos:</strong> neumotórax/barotrauma, daño oxidativo/DBP/ROP por hiperoxia, HIV por hipotermia/fluctuación PA/bolos rápidos, trauma/perforación traqueoesofágica por TET, <span class="cloze">fracturas costales y laceración hepática</span> por compresiones, trombosis/infección CVU.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR / SIMULADOR ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <div class="sec-title" style="margin:0;">Simulador Interactivo NRP 2025 + Calculadora de Equipamiento y Dosis</div>
+            <div class="txt-xs txt-muted">Selecciona peso, EG y escenario clínico en sala de partos para obtener la conducta exacta, TET Tip-to-Gum y dosis en mL</div>
+          </div>
+          <span class="pill tint-primary txt-primary mono">NRP 9ª Ed. (2025)</span>
+        </div>
+
+        <!-- Presets + Sliders Peso y EG -->
+        <div class="subcard stack-sm">
+          <div class="row-between">
+            <span class="txt-xs fw-bold">1. Perfil del Recién Nacido (presets rápidos o ajuste fino)</span>
+            <div class="pill-group">
+              <button type="button" class="nrp-preset" data-eg="25" data-wt="750">25 s · 750 g</button>
+              <button type="button" class="nrp-preset" data-eg="30" data-wt="1150">30 s · 1.150 g</button>
+              <button type="button" class="nrp-preset" data-eg="33" data-wt="1800">33 s · 1.800 g</button>
+              <button type="button" class="nrp-preset" data-eg="36" data-wt="2150">36 s · 2.150 g</button>
+              <button type="button" class="nrp-preset btn-active" data-eg="39" data-wt="3200">39 s · 3.200 g</button>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div>
+              <div class="row-between txt-xs">
+                <label for="nrpEgRange" class="fw-semi">Edad Gestacional (EG)</label>
+                <span class="mono fw-bold txt-primary"><span id="nrpEgVal">39</span> sem</span>
+              </div>
+              <input id="nrpEgRange" type="range" min="23" max="42" step="1" value="39" />
+              <div class="row-between txt-xs txt-muted mono"><span>23 s</span><span>28 s</span><span>32 s</span><span>35 s</span><span>42 s</span></div>
+            </div>
+            <div>
+              <div class="row-between txt-xs">
+                <label for="nrpWtRange" class="fw-semi">Peso Estimado</label>
+                <span class="mono fw-bold txt-primary"><span id="nrpWtVal">3.200</span> g (<span id="nrpKgVal">3.20</span> kg)</span>
+              </div>
+              <input id="nrpWtRange" type="range" min="450" max="4500" step="50" value="3200" />
+              <div class="row-between txt-xs txt-muted mono"><span>450 g</span><span>1.200 g</span><span>2.200 g</span><span>3.200 g</span><span>4.500 g</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Salida Calculadora de Equipamiento y Dosis -->
+        <div class="grid grid-4 txt-xs">
+          <div class="stat-tile">
+            <div class="txt-muted">FiO₂ inicial &amp; PIP (9ª Ed.)</div>
+            <div id="outFio2Pip" class="stat-val txt-primary mono">21% · PIP 25–30</div>
+            <div id="outThermo" class="txt-muted">Secar + paños tibios</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">TET (9ª Ed.) &amp; Tip-to-Gum</div>
+            <div id="outTet" class="stat-val txt-primary mono">3,5 mm · 9,0 cm</div>
+            <div id="outLma" class="txt-muted">Miller 1 · ML primaria OK</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Adrenalina 1:10.000 (0,1 mg/mL)</div>
+            <div id="outEpiIv" class="stat-val txt-error mono">CVU: 0,64 mL + 3 mL SF</div>
+            <div id="outEpiEt" class="txt-muted mono">TET: 3,20 mL (sin flush)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Expansor SF / GR O Rh(−)</div>
+            <div id="outVol" class="stat-val txt-warning mono">32,0 mL en 5–10 min</div>
+            <div id="outCord" class="txt-muted">Vigoroso ≥60 s · Ordeño OK</div>
+          </div>
+        </div>
+
+        <!-- Escenario en Sala de Partos -->
+        <div class="subcard stack-sm txt-xs">
+          <div class="fw-bold">2. Simulación en Sala de Partos (Minuto a Minuto)</div>
+          <div class="grid grid-3">
+            <div>
+              <div class="fw-semi txt-muted" style="margin-bottom:5px;">Minuto de vida</div>
+              <div class="pill-group">
+                <button type="button" class="nrp-min-btn" data-min="1">1'</button>
+                <button type="button" class="nrp-min-btn btn-active" data-min="2">2'</button>
+                <button type="button" class="nrp-min-btn" data-min="3">3'</button>
+                <button type="button" class="nrp-min-btn" data-min="4">4'</button>
+                <button type="button" class="nrp-min-btn" data-min="5">5'</button>
+                <button type="button" class="nrp-min-btn" data-min="10">≥10'</button>
+              </div>
+            </div>
+            <div>
+              <div class="fw-semi txt-muted" style="margin-bottom:5px;">Esfuerzo respiratorio</div>
+              <div class="pill-group">
+                <button type="button" class="nrp-resp-btn" data-resp="ok">Vigoroso</button>
+                <button type="button" class="nrp-resp-btn" data-resp="sdr">SDR / Cianosis</button>
+                <button type="button" class="nrp-resp-btn btn-active" data-resp="apnea">Apnea / Gasping</button>
+              </div>
+            </div>
+            <div>
+              <div class="fw-semi txt-muted" style="margin-bottom:5px;">Frecuencia Cardíaca (FC)</div>
+              <div class="pill-group">
+                <button type="button" class="nrp-hr-btn" data-hr="120">≥100 lpm</button>
+                <button type="button" class="nrp-hr-btn btn-active" data-hr="80">60–99 lpm</button>
+                <button type="button" class="nrp-hr-btn" data-hr="45">&lt;60 lpm</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-top:4px;">
+            <div>
+              <div class="row-between">
+                <label for="nrpSpo2Range" class="fw-semi">SpO₂ preductal actual (Mano Derecha)</label>
+                <span class="mono fw-bold txt-primary"><span id="nrpSpo2Val">62</span>% (Meta: <span id="nrpSpo2Target">65–70%</span>)</span>
+              </div>
+              <input id="nrpSpo2Range" type="range" min="45" max="100" step="1" value="62" />
+            </div>
+            <div>
+              <div class="fw-semi txt-muted">Estado del algoritmo y situaciones especiales</div>
+              <label class="check-row"><input type="checkbox" id="chkNoRise" class="nrp-chk" /><span>15–30 s de VPP y el tórax NO expande / FC no sube</span></label>
+              <label class="check-row"><input type="checkbox" id="chkVpp30" class="nrp-chk" /><span>Ya recibió ≥30 s de VPP EFECTIVA (tórax expande)</span></label>
+              <label class="check-row"><input type="checkbox" id="chkComp60" class="nrp-chk" /><span>Ya recibió 60 s de compresiones 3:1 + O₂ 100%</span></label>
+              <label class="check-row"><input type="checkbox" id="chkMeconium" class="nrp-chk" /><span>Líquido amniótico meconial espeso</span></label>
+              <label class="check-row txt-error fw-bold"><input type="checkbox" id="chkHdc" class="nrp-chk" /><span>🚨 Sospecha Hernia Diafragmática Congénita (HDC)</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resultados en vivo -->
+        <div id="nrpSpecialAlert" class="box-tint tint-error txt-xs hidden">
+          <div id="nrpSpecialTitle" class="fw-bold txt-error txt-sm"></div>
+          <p id="nrpSpecialBody"></p>
+        </div>
+
+        <div id="nrpActionBox" class="box-tint tint-warning stack-sm txt-xs">
+          <div class="row-between">
+            <span id="nrpActionTitle" class="fw-bold txt-sm">Acción inmediata NRP 9ª Ed.</span>
+            <span id="nrpActionBadge" class="pill mono" style="background:var(--card);">Minuto de Oro</span>
+          </div>
+          <p id="nrpActionBody" class="txt-sm"></p>
+          <p id="nrpActionNext" class="txt-muted"></p>
+        </div>
+
+        <div class="grid grid-2 txt-xs">
+          <div id="nrpO2Box" class="subcard stack-sm">
+            <div class="fw-bold">Titulación de Oxígeno (SpO₂ Preductal MSD)</div>
+            <p id="nrpO2Text"></p>
+          </div>
+          <div id="nrpDiffBox" class="subcard stack-sm">
+            <div class="fw-bold txt-primary">⚖️ Contraste Tapia / 8ª Ed. vs NRP 9ª Ed. (en este paciente)</div>
+            <p id="nrpDiffText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">Contraste Explícito: Manual Dr. Tapia 4ª Ed. (NRP 7ª–8ª Ed.) vs. NRP 9ª Ed. (AHA/AAP 2025 / EUNACOM 2026)</div>
+          <p class="txt-muted">El Manual Dr. Tapia 4ª Ed. (Cap. 13) se basó en AHA 2015 / NRP 7ª Ed., y muchos hospitales aún exhiben láminas de la 8ª Ed. (2020). Usa el switch superior <strong>UC / EUNACOM</strong> para enfocar tu estudio.</p>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">1. Primer Bloque del Algoritmo, Manejo del Cordón y Aspiración Inicial</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">Tapia Cap. 13 / NRP 7ª–8ª Ed.</div>
+              <p>Pinzamiento diferido <span class="cloze">30–60 s</span> en vigorosos; sin recomendación para ordeño. Los pasos iniciales incluían <strong>"aspirar secreciones si es necesario"</strong>. Terminología clásica: <strong>VPP (PPV)</strong>.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">NRP 9ª Ed. (2025 — vigente 2026)</div>
+              <p>Añade bloque inicial <strong>"Plan de Manejo del Cordón"</strong>: diferir <span class="cloze">≥60 s</span> en vigorosos; <strong>ordeño intacto razonable en 35–42 s no vigorosos</strong>; <span class="cloze">CONTRAINDICADO &lt;28 s</span>. Elimina "aspirar" de pasos iniciales rutinarios y usa término <strong>"Ventilación"</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">2. Parámetros de Ventilación (Frecuencia, PIP, FiO₂ Inicial y Metas SpO₂)</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">Tapia Cap. 13 / NRP 7ª–8ª Ed.</div>
+              <p>Frecuencia <span class="cloze">40–60/min</span> · PIP inicial 20–25 cmH₂O · FiO₂ en <strong>2 grupos</strong> (≥35 s: 21%; &lt;35 s: 21–30%) · SpO₂ iniciaba al <strong>minuto 1 (60–65%)</strong> · MR. SOPA secuencial estricto a los <strong>15 s</strong>.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">NRP 9ª Ed. (2025 — vigente 2026)</div>
+              <p>Frecuencia <span class="cloze">30–60/min</span> · PIP sugerida <strong>25</strong> (≥32 s: 25–30; &lt;32 s: 20–25) · FiO₂ en <strong>3 grupos</strong> (≥35 s: 21%; 32–34 s: 21–30%; <span class="cloze">&lt;32 s: ≥30%</span>) · SpO₂ inicia al <strong>minuto 2 (65–70%)</strong> · MR. SOPA ventana <strong>15–30 s en orden flexible</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">3. Vía Aérea Avanzada: Máscara Laríngea, Videolaringoscopia, TET y Profundidad</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">Tapia Cap. 13 / NRP 7ª–8ª Ed.</div>
+              <p>ML solo como <strong>rescate</strong>. TET: 2,5 (&lt;1 kg), 3,0 (1–2 kg), 3,5 (&gt;2 kg); TET 2,0 no recomendado. Profundidad medida al <strong>labio (Tip-to-Lip)</strong> con Peso+6 o NTL+1.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">NRP 9ª Ed. (2025 — vigente 2026)</div>
+              <p>ML aceptada como <span class="cloze">dispositivo primario (&gt;34 s)</span>; <strong>videolaringoscopia</strong> preferida si disponible. Cortes TET subidos: <span class="cloze">2,5 ≤1,2 kg</span> (2,0* &lt;800 g), <span class="cloze">3,0 hasta 2,2 kg</span>, <span class="cloze">3,5 &gt;2,2 kg</span>. Profundidad a la <span class="cloze">encía superior (Tip-to-Gum)</span> = NTL + 1 cm.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">4. Compresiones Torácicas, Adrenalina y Cese de Reanimación</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">Tapia Cap. 13 (NRP 7ª Ed.)</div>
+              <p>Compresiones: 2 pulgares preferido, pero <strong>2 dedos figuraba como alternativa</strong>. Adrenalina EV solo citaba rango 0,01–0,03 mg/kg sin flush estandarizado de 3 mL. Cese tras asistolia: <span class="cloze">10 minutos</span> (Tapia p. 117).</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">NRP 9ª Ed. (2025 — vigente 2026)</div>
+              <p>Técnica de <strong>2 dedos ELIMINADA</strong> (exclusivo 2 pulgares rodeando el tórax). Adrenalina CVU/IO estandarizada en <span class="cloze">0,02 mg/kg (0,2 mL/kg) + flush 3 mL SF</span>. Cese por asistolia persistente: razonable considerar alrededor de <span class="cloze">~20 minutos</span>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">Resumen Ejecutivo: ¿En qué SÍ coinciden 100% Tapia 4ª Ed. y NRP 9ª Ed.?</div>
+          <div class="grid grid-2">
+            <ul>
+              <li>Ventilación efectiva es el paso #1; nunca esperar Apgar al minuto 1.</li>
+              <li>NO intubar/aspirar tráquea de rutina en RN no vigoroso con LA meconial.</li>
+              <li>Indicador más sensible de VPP = ascenso de FC; confirmar TET con CO₂.</li>
+            </ul>
+            <ul>
+              <li>Compresiones 3:1 (90+30 = 120/min) con FiO₂ 100% y ECG si FC &lt;60 tras 30 s VPP efectiva.</li>
+              <li>Expansor SF 0,9% o GR O Rh(−) 10 mL/kg en 5–10 min (no Ringer Lactato).</li>
+              <li>NO usar Bicarbonato ni Naloxona de rutina; NO VPP bolsa-máscara en HDC.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">5 Casos Clínicos Calibrados (UC + EUNACOM NRP 2025)</div>
+          <div class="txt-xs txt-muted">Si fallas alguno, te genera el comando listo para registrar en <code>eunacom_tools.py</code>.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pill tint-primary txt-primary mono">Puntaje: <span id="quizScoreText">0 / 5</span></span>
+          <button id="btnResetQuiz" type="button">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="box-tint tint-warning stack-sm hidden txt-xs">
+        <div class="row-between">
+          <strong class="txt-warning">📋 Comandos listos para tu Bitácora de Errores (<code>eunacom_tools.py</code>)</strong>
+          <button id="btnCopyCli" type="button" class="btn-active">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme toggle (works offline + remembers preference)
+    const rootEl = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const current = rootEl.getAttribute('data-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = current ? current === 'dark' : prefersDark;
+      rootEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => btn.addEventListener('click', () => {
+      const t = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.toggle('tab-active', b.dataset.tab === t));
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== t));
+    }));
+
+    // Focus Switch
+    const focusBtns = document.querySelectorAll('.focus-btn');
+    focusBtns.forEach(btn => btn.addEventListener('click', () => {
+      const mode = btn.dataset.focus;
+      document.body.classList.remove('focus-uc', 'focus-eunacom');
+      if (mode === 'uc') document.body.classList.add('focus-uc');
+      if (mode === 'eunacom') document.body.classList.add('focus-eunacom');
+      focusBtns.forEach(b => b.classList.toggle('btn-active', b.dataset.focus === mode));
+    }));
+
+    // Active Recall (Cloze)
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const clozes = document.querySelectorAll('.cloze');
+    let recallOn = false;
+    function updateRecall() {
+      recallStats.textContent = `${document.querySelectorAll('.cloze.revealed').length} / ${clozes.length}`;
+    }
+    clozes.forEach(el => {
+      el.title = 'Clic para destapar/ocultar en Modo Repaso Activo';
+      el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); });
+    });
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // ==================== TAB 5: NRP 9ª ED. 2025 SIMULATOR & CALCULATOR ====================
+    const nrpState = { eg: 39, wt: 3200, min: 2, resp: 'apnea', hr: 80, spo2: 62 };
+
+    const SPO2_TARGETS = {
+      1: { lo: null, hi: null, label: 'Sin meta 9ª Ed. (Tapia: 60–65%)' },
+      2: { lo: 65, hi: 70, label: '65–70%' },
+      3: { lo: 70, hi: 75, label: '70–75%' },
+      4: { lo: 75, hi: 80, label: '75–80%' },
+      5: { lo: 80, hi: 85, label: '80–85%' },
+      10: { lo: 85, hi: 95, label: '85–95%' }
+    };
+
+    function getTipToGum(wt) {
+      if (wt < 500) return '5,0–5,5 cm';
+      if (wt <= 650) return '5,5 cm';
+      if (wt <= 850) return '6,0 cm';
+      if (wt <= 1050) return '6,5 cm';
+      if (wt <= 1450) return '7,0 cm';
+      if (wt <= 1850) return '7,5 cm';
+      if (wt <= 2450) return '8,0 cm';
+      if (wt <= 3150) return '8,5 cm';
+      return '9,0 cm';
+    }
+
+    function getTetSize9th(wt) {
+      if (wt < 800) return '2,5 mm (2,0* opc.)';
+      if (wt <= 1200) return '2,5 mm';
+      if (wt <= 2200) return '3,0 mm';
+      return '3,5 mm';
+    }
+
+    function getTetSize8th(wt) {
+      if (wt < 1000) return '2,5 mm';
+      if (wt <= 2000) return '3,0 mm';
+      return '3,5 mm';
+    }
+
+    function fmtNum(val, dec) {
+      return val.toFixed(dec).replace('.', ',');
+    }
+
+    function updateNrpSim() {
+      const eg = nrpState.eg;
+      const wt = nrpState.wt;
+      const kg = wt / 1000;
+      const min = nrpState.min;
+      const resp = nrpState.resp;
+      const hr = nrpState.hr;
+      const spo2 = nrpState.spo2;
+
+      const noRise = document.getElementById('chkNoRise').checked;
+      const vpp30 = document.getElementById('chkVpp30').checked;
+      const comp60 = document.getElementById('chkComp60').checked;
+      const meconium = document.getElementById('chkMeconium').checked;
+      const hdc = document.getElementById('chkHdc').checked;
+
+      // Update display labels
+      document.getElementById('nrpEgVal').textContent = String(eg);
+      document.getElementById('nrpWtVal').textContent = wt.toLocaleString('es-CL');
+      document.getElementById('nrpKgVal').textContent = kg.toFixed(2);
+      document.getElementById('nrpSpo2Val').textContent = String(spo2);
+      const tSpo2 = SPO2_TARGETS[min];
+      document.getElementById('nrpSpo2Target').textContent = tSpo2.label;
+
+      // 1. FiO2 & PIP + Thermoregulation
+      let fio2Txt = '21%';
+      if (eg < 32) fio2Txt = '≥30%';
+      else if (eg <= 34) fio2Txt = '21–30%';
+      const pipTxt = eg < 32 ? 'PIP 20–25' : 'PIP 25–30';
+      document.getElementById('outFio2Pip').textContent = `${fio2Txt} · ${pipTxt}`;
+      document.getElementById('outThermo').textContent = eg < 32
+        ? 'Bolsa polietileno SIN secar + colchón térmico (≥23–25 °C)'
+        : 'Secar, paños tibios y gorro (36,5–37,5 °C)';
+
+      // 2. TET, Blade, LMA
+      const tet9 = getTetSize9th(wt);
+      const tet8 = getTetSize8th(wt);
+      const depth = getTipToGum(wt);
+      const blade = eg < 28 ? 'Miller 00/0' : (eg < 37 ? 'Miller 0' : 'Miller 1');
+      const lmaOk = (eg > 34 && wt >= 2000) ? 'ML primaria OK (>34 s)' : 'ML rescate si ≥34 s / ≥1,5–2 kg';
+      document.getElementById('outTet').textContent = `${tet9} · ${depth}`;
+      document.getElementById('outLma').textContent = `${blade} · ${lmaOk}`;
+
+      // 3. Adrenaline & Volume
+      const epiIv = kg * 0.2;
+      const epiIvMg = kg * 0.02;
+      const epiEt = kg * 1.0;
+      const volMl = kg * 10;
+      document.getElementById('outEpiIv').textContent = `CVU: ${fmtNum(epiIv, 2)} mL (${fmtNum(epiIvMg, 3)} mg) + 3 mL SF`;
+      document.getElementById('outEpiEt').textContent = `TET: ${fmtNum(epiEt, 2)} mL (sin flush) · rango CVU ${fmtNum(kg * 0.1, 2)}–${fmtNum(kg * 0.3, 2)} mL`;
+      document.getElementById('outVol').textContent = `${fmtNum(volMl, 1)} mL en 5–10 min`;
+
+      // 4. Cord plan
+      if (eg < 28) {
+        document.getElementById('outCord').textContent = 'Vigoroso ≥60 s · Ordeño PROHIBIDO (<28 s)';
+      } else if (eg <= 34) {
+        document.getElementById('outCord').textContent = 'Vigoroso ≥60 s · Ordeño sin evidencia rutina';
+      } else {
+        document.getElementById('outCord').textContent = 'Vigoroso ≥60 s · Ordeño OK si no vigoroso';
+      }
+
+      // 5. Special alerts (HDC / Meconium)
+      const spBox = document.getElementById('nrpSpecialAlert');
+      const spTitle = document.getElementById('nrpSpecialTitle');
+      const spBody = document.getElementById('nrpSpecialBody');
+      if (hdc) {
+        spBox.classList.remove('hidden');
+        spTitle.textContent = '🚨 ALERTA HDC: PROHIBIDA VPP CON BOLSA-MÁSCARA';
+        spBody.textContent = `Intubación endotraqueal INMEDIATA (TET ${tet9}, Tip-to-Gum ${depth}) + instalar SNG/SOG aspirativa gruesa para descomprimir el estómago y evitar colapso pulmonar.`;
+      } else if (meconium) {
+        spBox.classList.remove('hidden');
+        spTitle.textContent = '⚠️ LA Meconial: NO intubar ni aspirar tráquea de rutina';
+        spBody.textContent = 'Requiere ≥2 operadores NRP. Si el RN nace no vigoroso, realizar pasos iniciales y pasar directo a Ventilación sin demora. Solo aspirar tráquea si hay obstrucción mecánica gruesa demostrada.';
+      } else {
+        spBox.classList.add('hidden');
+      }
+
+      // 6. Main Algorithm Decision
+      const actBox = document.getElementById('nrpActionBox');
+      const actTitle = document.getElementById('nrpActionTitle');
+      const actBadge = document.getElementById('nrpActionBadge');
+      const actBody = document.getElementById('nrpActionBody');
+      const actNext = document.getElementById('nrpActionNext');
+
+      if (hdc) {
+        actBox.className = 'box-tint tint-error stack-sm txt-xs';
+        actTitle.textContent = 'Intubación Inmediata + SNG (Hernia Diafragmática)';
+        actBadge.textContent = 'Situación Especial';
+        actBody.textContent = `Intubar con TET ${tet9} a ${depth} en encía superior (confirmar CO₂), presiones bajas (PIP máx. 25 cmH₂O para evitar neumotórax contralateral) y SNG a aspiración continua.`;
+        actNext.textContent = 'Traslado inmediato a UCIN quirúrgica + Rx tórax + monitorizar HTPP.';
+      } else if (hr < 60 && vpp30 && comp60) {
+        actBox.className = 'box-tint tint-error stack-sm txt-xs';
+        actTitle.textContent = '🚨 ADMINISTRAR ADRENALINA + DESCARTAR CAUSAS REVERSIBLES';
+        actBadge.textContent = 'FC <60 Refractaria';
+        actBody.textContent = `Mantener compresiones 3:1 (2 pulgares) + FiO₂ 100% + vía aérea asegurada. Dar Adrenalina 1:10.000 vía CVU/IO: ${fmtNum(epiIv, 2)} mL (0,02 mg/kg) + flush 3 mL SF rápido (si aún sin vía: puente TET ${fmtNum(epiEt, 2)} mL sin flush).`;
+        actNext.textContent = `Descartar activamente NEUMOTÓRAX (transiluminación/bránula 18–20 G) e HIPOVOLEMIA (SF 0,9% o GR O Rh− ${fmtNum(volMl, 1)} mL en 5–10 min). Repetir adrenalina c/3–5 min.`;
+      } else if (hr < 60 && vpp30) {
+        actBox.className = 'box-tint tint-error stack-sm txt-xs';
+        actTitle.textContent = '🚨 INICIAR COMPRESIONES TORÁCICAS 3:1 + FiO₂ 100% + VÍA AÉREA SEGURA';
+        actBadge.textContent = 'FC <60 post-VPP 30 s';
+        actBody.textContent = `Asegurar vía aérea (TET ${tet9} a ${depth} Tip-to-Gum o ML), subir FiO₂ a 100%, conectar ECG 3 derivaciones y preparar CVU/IO. Compresiones SOLO con 2 pulgares (1/3 AP), relación 3:1 (90 comp + 30 vent/min).`;
+        actNext.textContent = 'Reevaluar FC con ECG a los 60 segundos. Si persiste <60 → Adrenalina CVU/IO. Detener compresiones si FC ≥60 lpm.';
+      } else if (resp === 'apnea' || hr < 100) {
+        if (noRise) {
+          actBox.className = 'box-tint tint-warning stack-sm txt-xs';
+          actTitle.textContent = '🔧 EJECUTAR PASOS CORRECTIVOS MR. SOPA (Orden Flexible 9ª Ed.)';
+          actBadge.textContent = 'VPP Inefectiva';
+          actBody.textContent = `Antes de pensar en compresiones, lograr expansión torácica: M (sello mascarilla), R (olfateo), S (aspirar boca→nariz), O (abrir boca), P (subir PIP de a 5–10 hasta máx. ${eg < 32 ? '30' : '40'} cmH₂O), A (ML o TET ${tet9} a ${depth}).`;
+          actNext.textContent = 'Una vez lograda ventilación efectiva que mueva el tórax, ventilar 30 segundos completos y reevaluar FC.';
+        } else {
+          actBox.className = 'box-tint tint-warning stack-sm txt-xs';
+          actTitle.textContent = '💨 INICIAR VENTILACIÓN EFECTIVA (Antes del Minuto 1)';
+          actBadge.textContent = 'Minuto de Oro';
+          const extra60 = hr < 60 ? ' (Aunque FC es <60, NUNCA iniciar compresiones sin completar 30 s de VPP efectiva!).' : '';
+          actBody.textContent = `Ventilar a 30–60/min con RPT (PEEP 5, ${pipTxt} cmH₂O, flujo 10 L/min, FiO₂ inicial ${fio2Txt}). Interfaz: mascarilla facial${eg > 34 && wt >= 2000 ? ' o ML primaria' : ''}. Instalar oxímetro MSD y considerar ECG.${extra60}`;
+          actNext.textContent = 'Evaluar ascenso de FC y movimiento torácico a los 15–30 s (si no responde → MR. SOPA).';
+        }
+      } else if (resp === 'sdr') {
+        actBox.className = 'box-tint tint-primary stack-sm txt-xs';
+        actTitle.textContent = '🌬️ Posicionar Vía Aérea + Oxímetro MSD + O₂ / CPAP (PEEP 5 cmH₂O)';
+        actBadge.textContent = 'FC ≥100 con SDR';
+        actBody.textContent = `RN respira espontáneamente con FC ≥100 lpm. Despejar vía aérea solo si hay secreciones obstructivas, colocar oxímetro preductal en MSD, titular O₂ flujo libre (10 L/min) y considerar CPAP (PEEP 5 cmH₂O${eg < 32 ? ', altamente recomendado en <32 sem' : ''}).`;
+        actNext.textContent = 'Vigilar trabajo respiratorio y SpO₂; si presenta apnea o FC <100 → iniciar Ventilación inmediata.';
+      } else {
+        actBox.className = 'box-tint tint-success stack-sm txt-xs';
+        actTitle.textContent = '✓ Cuidados de Rutina + Pinzamiento Diferido ≥60 s';
+        actBadge.textContent = 'RN Vigoroso';
+        actBody.textContent = eg >= 37
+          ? 'Mantener piel a piel con madre/padre, pinzamiento diferido ≥60 s, normotermia (36,5–37,5 °C), valorar respiración/tono continuo. NO aspirar de rutina ni pasar sonda gástrica.'
+          : `RN pretérmino (${eg} sem) vigoroso: pinzamiento diferido ≥60 s, mantener normotermia estricta (${eg < 32 ? 'bolsa polietileno' : 'paños tibios'}) y vigilancia cercana de SDR/CPAP precoz.`;
+        actNext.textContent = 'Si desarrolla dificultad respiratoria o cianosis persistente → oxímetro MSD + CPAP/O₂.';
+      }
+
+      // 7. Oxygenation Box
+      const o2Text = document.getElementById('nrpO2Text');
+      if (hr < 60 && vpp30) {
+        o2Text.textContent = 'Durante compresiones torácicas la FiO₂ debe permanecer fija en 100% hasta recuperar FC ≥60 lpm; luego titular según SpO₂ preductal.';
+      } else if (min === 1) {
+        o2Text.textContent = `En NRP 9ª Ed. (2025) NO hay meta formal de SpO₂ al minuto 1 (antes 60–65% en Tapia). Iniciar con FiO₂ ${fio2Txt} y comenzar a titular desde el minuto 2 (65–70%).`;
+      } else if (spo2 < tSpo2.lo) {
+        o2Text.textContent = `SpO₂ actual ${spo2}% está BAJO la meta del min ${min} (${tSpo2.label}) → confirmar buena señal/ventilación y aumentar FiO₂ gradualmente (10–20% cada 30 s).`;
+      } else if (spo2 > tSpo2.hi) {
+        o2Text.textContent = `SpO₂ actual ${spo2}% está SOBRE la meta del min ${min} (${tSpo2.label}) → disminuir FiO₂ gradualmente si está recibiendo O₂ suplementario para evitar hiperoxia (meta: evitar daño oxidativo/ROP/DBP).`;
+      } else {
+        o2Text.textContent = `SpO₂ actual ${spo2}% está EN META para el min ${min} (${tSpo2.label}) → mantener FiO₂ actual y reevaluar cada 30 s.`;
+      }
+
+      // 8. Divergence Box (Tapia vs NRP 9th)
+      const diffs = [];
+      if (wt < 800) {
+        diffs.push('TET <800 g: Tapia no recomendaba TET 2,0 mm; NRP 9ª Ed. permite 2,0 mm como opcional junto a 2,5 mm.');
+      } else if (tet9.indexOf(tet8) !== 0) {
+        diffs.push(`Tamaño TET: con ${wt} g, Tapia/8ª Ed. indicaba ${tet8}, pero NRP 9ª Ed. subió el corte y recomienda ${tet9}.`);
+      }
+      if (eg < 32) {
+        diffs.push('FiO₂ inicial <32 sem: Tapia/8ª Ed. recomendaba 21–30%; NRP 9ª Ed. exige ≥30% (3ª categoría) y prohíbe ordeño <28 sem.');
+      }
+      if (min === 1) {
+        diffs.push('Minuto 1 SpO₂: Tapia Tabla 13-1 fijaba 60–65%; NRP 9ª Ed. suprimió la meta del minuto 1.');
+      }
+      if (eg > 34 && wt >= 2000) {
+        diffs.push('Máscara laríngea: en Tapia era solo rescate; en NRP 9ª Ed. es aceptada como interfaz primaria (>34 s).');
+      }
+      diffs.push(`Profundidad TET: NRP 9ª Ed. mide a encía superior (Tip-to-Gum = ${depth}) y amplió VPP a 30–60/min (antes 40–60).`);
+      document.getElementById('nrpDiffText').textContent = diffs.join(' · ');
+    }
+
+    document.getElementById('chkNoRise').addEventListener('change', (e) => {
+      if (e.target.checked) {
+        document.getElementById('chkVpp30').checked = false;
+        document.getElementById('chkComp60').checked = false;
+      }
+      updateNrpSim();
+    });
+    document.getElementById('chkVpp30').addEventListener('change', (e) => {
+      if (e.target.checked) {
+        document.getElementById('chkNoRise').checked = false;
+      } else {
+        document.getElementById('chkComp60').checked = false;
+      }
+      updateNrpSim();
+    });
+    document.getElementById('chkComp60').addEventListener('change', (e) => {
+      if (e.target.checked) {
+        document.getElementById('chkNoRise').checked = false;
+        document.getElementById('chkVpp30').checked = true;
+      }
+      updateNrpSim();
+    });
+
+    document.getElementById('nrpEgRange').addEventListener('input', (e) => {
+      nrpState.eg = Number(e.target.value);
+      document.querySelectorAll('.nrp-preset').forEach(b => b.classList.remove('btn-active'));
+      updateNrpSim();
+    });
+    document.getElementById('nrpWtRange').addEventListener('input', (e) => {
+      nrpState.wt = Number(e.target.value);
+      document.querySelectorAll('.nrp-preset').forEach(b => b.classList.remove('btn-active'));
+      updateNrpSim();
+    });
+    document.getElementById('nrpSpo2Range').addEventListener('input', (e) => {
+      nrpState.spo2 = Number(e.target.value);
+      updateNrpSim();
+    });
+    document.querySelectorAll('.nrp-preset').forEach(btn => btn.addEventListener('click', () => {
+      nrpState.eg = Number(btn.dataset.eg);
+      nrpState.wt = Number(btn.dataset.wt);
+      document.getElementById('nrpEgRange').value = String(nrpState.eg);
+      document.getElementById('nrpWtRange').value = String(nrpState.wt);
+      document.querySelectorAll('.nrp-preset').forEach(b => b.classList.toggle('btn-active', b === btn));
+      updateNrpSim();
+    }));
+    document.querySelectorAll('.nrp-min-btn').forEach(btn => btn.addEventListener('click', () => {
+      nrpState.min = Number(btn.dataset.min);
+      document.querySelectorAll('.nrp-min-btn').forEach(b => b.classList.toggle('btn-active', Number(b.dataset.min) === nrpState.min));
+      updateNrpSim();
+    }));
+    document.querySelectorAll('.nrp-resp-btn').forEach(btn => btn.addEventListener('click', () => {
+      nrpState.resp = btn.dataset.resp;
+      document.querySelectorAll('.nrp-resp-btn').forEach(b => b.classList.toggle('btn-active', b.dataset.resp === nrpState.resp));
+      updateNrpSim();
+    }));
+    document.querySelectorAll('.nrp-hr-btn').forEach(btn => btn.addEventListener('click', () => {
+      nrpState.hr = Number(btn.dataset.hr);
+      document.querySelectorAll('.nrp-hr-btn').forEach(b => b.classList.toggle('btn-active', Number(b.dataset.hr) === nrpState.hr));
+      updateNrpSim();
+    }));
+    document.getElementById('chkMeconium').addEventListener('change', updateNrpSim);
+    document.getElementById('chkHdc').addEventListener('change', updateNrpSim);
+    updateNrpSim();
+
+    // ==================== TAB 7: CLINICAL CASES QUIZ ====================
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Prematuro de 30 semanas con peso estimado de 1.150 g nace hipotónico y en apnea. Se prepara reanimación según NRP 9ª Edición (AHA/AAP 2025). ¿Cuál combinación de conductas es EXACTA según la 9ª edición?',
+        options: [
+          'Secar vigorosamente, realizar ordeño del cordón intacto de rutina, iniciar VPP con FiO₂ 21% a 40–60/min y preparar TET 3,0 mm.',
+          'Envolver en bolsa de polietileno sin secar, evitar ordeño rutinario, iniciar Ventilación con FiO₂ ≥30% (PIP 20–25, PEEP 5) a 30–60/min y, si requiere intubación, elegir TET 2,5 mm a 7,0 cm en encía superior (Tip-to-Gum).',
+          'Envolver en bolsa de polietileno sin secar, iniciar VPP con FiO₂ 21–30% y elegir TET 3,0 mm alineado a 7,0 cm en el labio superior.',
+          'Diferir pinzamiento 120 segundos pese a apnea, aspirar boca y nariz de rutina y ventilar con FiO₂ 100%.'
+        ],
+        correct: 1,
+        explain: 'NRP 9ª Ed. (2025): <32 sem va directo a bolsa de polietileno SIN secar, FiO₂ inicial ≥30% (nueva 3ª categoría), frecuencia 30–60/min, PIP 20–25/PEEP 5, cortes de TET subidos (2,5 mm hasta 1.200 g vs 3,0 mm en 8ª Ed.) y profundidad medida en encía superior (Tip-to-Gum = 7,0 cm para 1.100–1.400 g). Entre 28–34 s no hay evidencia para ordeño rutinario.',
+        errEscenario: 'RNPT 30 sem 1.150 g no vigoroso en apnea segun NRP 9a Ed. 2025',
+        errPerla: 'NRP 9a Ed (<32s): bolsa sin secar, FiO2 >=30%, 30-60/min, TET 2.5 mm hasta 1.200 g y profundidad Tip-to-Gum (encia superior)'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'RNT de 39 semanas con líquido amniótico meconial espeso nace flácido y en apnea. Tras llevarlo a la cuna radiante, secar, posicionar y estimular suavemente, continúa en apnea con FC 72 lpm (minuto 0:45). Se inicia ventilación con pieza en T (FiO₂ 21%, PIP 25, PEEP 5). A los 20 segundos la FC bajó a 56 lpm y NO se observa expansión torácica. ¿Cuál es el paso correcto INMEDIATO?',
+        options: [
+          'Intubar de inmediato para aspirar meconio traqueal antes de volver a ventilar.',
+          'Iniciar compresiones torácicas 3:1 y subir FiO₂ a 100% porque la FC es menor a 60 lpm.',
+          'Ejecutar pasos correctivos de ventilación (MR. SOPA) hasta lograr expansión torácica efectiva y completar 30 segundos de ventilación efectiva antes de indicar compresiones.',
+          'Administrar adrenalina 0,1 mg/kg por tubo endotraqueal.'
+        ],
+        correct: 2,
+        explain: 'Clásico de examen: (1) NO se intuba de rutina para aspirar meconio en no vigorosos; (2) NUNCA se inician compresiones si el tórax no se está expandiendo. Ante FC que no sube y ausencia de movimiento torácico tras 15–30 s de VPP, corresponde aplicar MR. SOPA (en 9ª Ed. en orden flexible) hasta lograr 30 s de ventilación efectiva.',
+        errEscenario: 'RNT meconial no vigoroso con FC 56 lpm y sin expansion toracica a los 20 s de VPP',
+        errPerla: 'Nunca iniciar compresiones sin 30 s de ventilacion efectiva que mueva el torax: primero MR. SOPA; NO aspirar traquea de rutina en meconio'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'RNT de 38 semanas y 3,0 kg, intubado (TET 3,5 mm confirmado por detector de CO₂ y buena expansión torácica), completa 30 s de ventilación efectiva pero persiste con FC 48 lpm. Se inician compresiones torácicas 3:1 con FiO₂ 100% y monitor ECG; al reevaluar a los 60 segundos la FC sigue en 42 lpm y ya cuenta con catéter venoso umbilical (CVU) permeable. ¿Cuál es la indicación EXACTA de adrenalina (concentración 0,1 mg/mL = 1:10.000)?',
+        options: [
+          '0,3 mL (0,01 mg/kg) EV lento en 5 minutos sin flush.',
+          '0,6 mL (0,02 mg/kg) en bolo rápido por CVU seguido de flush obligatorio de 3 mL de SF 0,9%, repitiendo c/3–5 min mientras FC <60 lpm.',
+          '3,0 mL (0,1 mg/kg) por CVU seguido de 1 mL de SF 0,9%.',
+          '0,6 mL por TET seguido de flush de 3 mL de SF 0,9%.'
+        ],
+        correct: 1,
+        explain: 'NRP 9ª Ed.: Adrenalina (0,1 mg/mL = 1:10.000) vía CVU/IO = 0,02 mg/kg (= 0,2 mL/kg) → en 3,0 kg son 0,6 mL en bolo rápido + flush obligatorio de 3 mL de SF 0,9% para todos los pesos. La dosis de 1,0 mL/kg (3,0 mL) es SOLO para vía TET (y sin flush). Además descartar neumotórax e hipovolemia.',
+        errEscenario: 'Calculo de dosis de adrenalina CVU en RNT 3,0 kg con FC 42 lpm tras 60 s de compresiones 3:1',
+        errPerla: 'Adrenalina 1:10.000 CVU/IO = 0.02 mg/kg (0.2 mL/kg) bolo rapido + flush obligatorio 3 mL SF; TET = 0.1 mg/kg (1 mL/kg) sin flush'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'RNT de 39 semanas sin control ecográfico completo nace cianótico con esfuerzo respiratorio inefectivo y FC 85 lpm. Al examen destaca abdomen marcadamente excavado, latido cardíaco desplazado a derecha y ausencia de murmullo pulmonar izquierdo con ruidos hidroaéreos en dicho hemitórax. ¿Cuál es la conducta inmediata correcta?',
+        options: [
+          'Iniciar VPP enérgica con mascarilla facial a PIP 35 cmH₂O y observar respuesta a los 30 segundos.',
+          'Evitar absolutamente la VPP con bolsa-máscara, proceder a intubación endotraqueal inmediata e instalar sonda naso/orogástrica aspirativa.',
+          'Realizar punción torácica izquierda inmediata con bránula 18 G por sospecha de neumotórax.',
+          'Instalar CPAP nasal a 8 cmH₂O y tomar radiografía de tórax antes de asegurar la vía aérea.'
+        ],
+        correct: 1,
+        explain: 'Cuadro clásico de Hernia Diafragmática Congénita (HDC): abdomen excavado + ruidos hidroaéreos torácicos + desplazamiento mediastínico. La VPP con bolsa-máscara o CPAP insufla el intestino herniado y colapsa aún más el pulmón hipoplásico → intubación inmediata + SNG/SOG aspirativa gruesa.',
+        errEscenario: 'RNT con SDR, abdomen excavado y ruidos hidroaereos en hemitorax izquierdo (HDC)',
+        errPerla: 'Hernia diafragmatica congenita: PROHIBIDA VPP bolsa-mascara o CPAP; intubacion endotraqueal inmediata + SNG aspirativa'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Respecto a las recomendaciones vigentes de la 9ª Edición del NRP (AHA/AAP 2025) y el Manual Dr. Tapia Cap. 13, señala la afirmación INCORRECTA:',
+        options: [
+          'La técnica de dos dedos para compresiones torácicas fue eliminada en AHA/NRP 2025; se debe utilizar exclusivamente la técnica de dos pulgares rodeando el tórax.',
+          'El ordeño del cordón umbilical intacto está contraindicado en prematuros menores de 28 semanas por riesgo de hemorragia intraventricular grave.',
+          'Ante un RN hijo de madre que recibió opioides en el trabajo de parto y nace en apnea, la primera medida específica es administrar naloxona EV antes de iniciar ventilación.',
+          'No se recomienda el uso rutinario de bicarbonato de sodio durante la reanimación neonatal, incluso ante acidosis metabólica documentada.'
+        ],
+        correct: 2,
+        explain: 'INCORRECTA (C): Ni Tapia (p. 115–116) ni NRP recomiendan naloxona en sala de partos por riesgo de edema pulmonar, PCR y convulsiones; la conducta ante depresión por opioides es soporte ventilatorio (VPP) hasta que el RN retome respiración espontánea. A, B y D son completamente correctas según NRP 9ª Ed. 2025.',
+        errEscenario: 'Conductas prohibidas y actualizaciones clave en NRP 9a Ed. 2025 (naloxona/bicarbonato/2 dedos/ordeno)',
+        errPerla: 'Depresion por opioides maternos = VPP hasta respiracion espontanea (NO naloxona); bicarbonato y tecnica 2 dedos proscritos; ordeno prohibido <28s'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Neo" --subtema "Reanimacion neonatal (NEO-03)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha NEO-03" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (iOS oculta la barra de Safari)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    back.href = './index.html';
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

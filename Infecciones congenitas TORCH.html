@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="NEO-24" />
+  <meta name="eunacom-area" content="Neonatología" />
+  <meta name="eunacom-subtitle" content="Manual Dr. Tapia 4ª Ed. (Cap. 21–23) · Normativa MINSAL Chile (Sífilis, Chagas, VIH)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>NEO-24 · Infecciones Congénitas y Perinatales (TORCH + Chagas) — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08);
+      --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08);
+      --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09);
+      --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08);
+      --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22);
+      --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #1e293b;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14);
+        --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13);
+        --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13);
+        --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13);
+        --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30);
+        --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14);
+      --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13);
+      --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13);
+      --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13);
+      --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30);
+      --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px;
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; padding: 2px 8px;
+      border-radius: 6px; border: 1px solid var(--border);
+    }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); }
+    .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); }
+    .txt-error   { color: var(--error); }
+    .txt-muted   { color: var(--muted); }
+    .txt-xs { font-size: 12px; }
+    .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; }
+    .fw-semi { font-weight: 600; }
+
+    button {
+      font-family: inherit; font-size: 12px; cursor: pointer;
+      color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary); font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .seg-group button {
+      border: none; background: transparent; padding: 4px 9px;
+      border-radius: 6px; color: var(--muted); font-weight: 600;
+    }
+    .seg-group button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+      margin-bottom: -7px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; background: transparent; border: none;
+      border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+      padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active {
+      color: var(--primary); border-bottom-color: var(--primary);
+    }
+
+    /* Layout Helpers */
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--card-border);
+      border-radius: 9px; padding: 10px 12px;
+    }
+    .box-tint {
+      border: 1px solid; border-radius: 10px; padding: 11px 13px;
+    }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Step badges */
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+
+    /* Cloze / Active Recall */
+    .cloze {
+      display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px;
+      transition: all 0.15s ease;
+    }
+    body.recall-mode .cloze:not(.revealed) {
+      background: var(--cloze-bg); color: transparent; user-select: none;
+      cursor: pointer; border: 1px dashed var(--cloze-bd);
+    }
+    body.recall-mode .cloze.revealed {
+      background: var(--tint-success-bg); color: var(--fg);
+      border: 1px solid var(--tint-success-bd); cursor: pointer;
+    }
+
+    /* Focus UC vs EUNACOM */
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    body.focus-uc .hl-uc { outline: 2px solid var(--primary); outline-offset: 1px; }
+    body.focus-eunacom .hl-eu { outline: 2px solid var(--success); outline-offset: 1px; }
+
+    /* Recall banner */
+    .recall-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px;
+    }
+    .link-btn {
+      background: none; border: none; padding: 0; text-decoration: underline;
+      font-weight: 600; color: var(--primary);
+    }
+
+    /* Inputs & Quiz */
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; margin-top: 2px; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box {
+      margin: 0; padding: 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--card-border);
+      overflow-x: auto; font-size: 12px; white-space: pre-wrap;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+
+    /* Decisor Ranking Bars */
+    .rank-bar-bg {
+      height: 7px; border-radius: 999px; background: var(--card-border);
+      overflow: hidden; margin-top: 5px;
+    }
+    .rank-bar-fill {
+      height: 100%; border-radius: 999px; background: var(--primary);
+      transition: width 0.2s ease;
+    }
+    .rank-bar-fill.fill-top { background: var(--error); }
+    .rank-bar-fill.fill-mid { background: var(--warning); }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-primary txt-primary mono">NEO-24</span>
+            <h1>Infecciones Congénitas y Perinatales (TORCH + Chagas)</h1>
+            <span class="pill pill-round tint-warning txt-warning">Impacto 3 · Dx Sospecha · Tx Inicial</span>
+          </div>
+          <div class="subtitle">Manual Dr. Tapia 4ª Ed. (Cap. 21–23, págs. 185–224) · Normativa MINSAL Chile (Sífilis, Chagas, VIH)</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Ruta sugerida para estudiar desde 0:</strong> 🧬 Fisiología y FR → 🔍 Clínica y Dx → 💊 Tratamiento y Compl. → 🧭 Decisor → 🎯 Casos. Usa <strong>⚡ 1-Minuto</strong> para repasar antes de visita médica o prueba (Nivel EUNACOM: <strong>Dx Sospecha · Tx Inicial · Seg Derivar</strong>).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">8 Cortes y Fármacos Clave de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Congénita MÁS frecuente</div>
+            <div class="stat-val"><span class="cloze">CMV (0,5–1% NV)</span></div>
+            <div class="txt-xs txt-muted"><span class="cloze">90%</span> asintomático · 1ª causa hipoacusia NS</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ventana PCR CMV orina</div>
+            <div class="stat-val"><span class="cloze">≤21 días</span> (2–3 sem)</div>
+            <div class="txt-xs txt-muted">Luego no distingue congénito de LM</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Sífilis: Tx materno válido</div>
+            <div class="stat-val"><span class="cloze">≥30 días</span> preparto</div>
+            <div class="txt-xs txt-muted">Penicilina Benzatina + pareja + caída títulos</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Sífilis: VDRL diagnóstico</div>
+            <div class="stat-val"><span class="cloze">≥4× (≥2 dil.)</span></div>
+            <div class="txt-xs txt-muted">Sangre periférica (¡NUNCA cordón!)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">VHS neonatal: Aciclovir EV</div>
+            <div class="stat-val"><span class="cloze">20 mg/kg c/8 h</span></div>
+            <div class="txt-xs txt-muted"><span class="cloze">14 d</span> SEM · <span class="cloze">21 d</span> SNC/disem. + 6 m VO</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Toxoplasma: Tx RN</div>
+            <div class="stat-val"><span class="cloze">12 meses</span></div>
+            <div class="txt-xs txt-muted">Pirimetamina + Sulfadiazina + <span class="cloze">Ác. folínico</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Chagas: Descarte MINSAL</div>
+            <div class="stat-val"><span class="cloze">IgG 9–12 meses</span></div>
+            <div class="txt-xs txt-muted">Tras PCR RN y 1–2 m · Tx <span class="cloze">60 días</span> (~100% cura)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">VIH Chile: PROHIBIDO</div>
+            <div class="stat-val"><span class="cloze">Lactancia materna</span></div>
+            <div class="txt-xs txt-muted">Diferir <span class="cloze">BCG</span> hasta CD4 &gt;1.500 + 1ª PCR(−)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (Médico General — Nivel Tx Inicial)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Audita SIEMPRE serologías maternas antes del alta:</strong> Norma 0194 Chile: ningún RN egresa sin conocer <strong>Sífilis (VDRL/RPR)</strong>, <strong>VIH</strong>, <strong>Chagas (IgG)</strong> y <strong>VHB (HBsAg)</strong>. Si faltan al parto → test rápido inmediato.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Reconoce el "Síndrome TORCH" y busca el estigma clave:</strong> PEG simétrico, hepatoesplenomegalia, colestasia, petequias ("blueberry muffin"), microcefalia o coriorretinitis → discrimina <strong>calcif. periventriculares (<span class="cloze">CMV</span>)</strong> vs <strong>difusas + hidrocefalia (<span class="cloze">Toxoplasma</span>)</strong> vs <strong>catarata + DAP (<span class="cloze">Rubéola</span>)</strong> vs <strong>pénfigo/Parrot (<span class="cloze">Sífilis</span>)</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Pide el examen confirmatorio correcto en su ventana:</strong> IgG materna cruza placenta (¡no confirma!). Pide <strong>PCR CMV orina/saliva ≤21 d</strong> · <strong>VDRL periférico</strong> (NO cordón) + PL + Rx huesos largos · <strong>PCR Chagas</strong> al nacer/1–2 m + <strong>IgG 9–12 m</strong> · <strong>PCR VIH</strong> (nunca ELISA).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>No retrases terapia empírica en urgencias vitales:</strong> Sospecha de <strong>VHS neonatal</strong> (sepsis con ALT↑ o convulsiones con pleocitosis LCR, incluso SIN vesículas) → iniciar <strong><span class="cloze">Aciclovir 20 mg/kg c/8 h EV</span></strong> STAT sin esperar PCR. Madre con sífilis mal tratada → <strong><span class="cloze">Penicilina G sódica EV</span></strong> × 10 d.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Aísla, notifica y deriva a Infectología / UCIN / seguimiento multidisciplinario:</strong> Aislamiento de contacto en VHS/Sífilis/Rubéola (excreta meses) y aéreo+contacto en Varicela. Todo TORCH requiere seguimiento <strong>auditivo (PEATC), oftalmológico y neurodesarrollo</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. RN 5–21 d con convulsiones, pleocitosis LCR o hepatitis/CID sin vesículas:</strong> Hasta <span class="cloze">30–40%</span> de VHS SNC/diseminado NO tiene lesiones cutáneas → <strong>Aciclovir EV inmediato</strong> sin esperar PCR.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Tomar VDRL en sangre de cordón o dar de alta sin revisar pareja/plazo:</strong> Cordón da falsos positivos por sangre materna; Penicilina <span class="cloze">&lt;30 días</span> preparto o eritromicina = <strong>tratamiento INADECUADO</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Pedir PCR de CMV después de los 21 días:</strong> Ya NO diferencia CMV congénito de adquirido por leche materna (pierdes ventana diagnóstica y terapéutica).</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Indicar lactancia materna o BCG al nacer en hijo de madre VIH (+):</strong> En Chile la LME está <span class="cloze">PROHIBIDA</span> (canasta GES da fórmula) y BCG se difiere por riesgo de <strong>BCGitis diseminada</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Descartar Chagas congénito con IgG al nacer o solo 1 PCR negativa:</strong> La IgG al nacer es materna; se requiere <strong>PCR al nacer + 1–2 meses</strong> y <strong>IgG negativa a los 9–12 meses</strong> para descartar.</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Madre con exantema de varicela −5 d a +2 d del parto:</strong> Letalidad neonatal <span class="cloze">30%</span> (virus sin IgG materna) → <strong>IG anti-VZV 125 UI IM urgente</strong> (no esperar lesiones).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">💎 4 Perlas Rápidas Seminario UC + EUNACOM</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard"><strong>Calcificaciones cerebrales (clásico):</strong> <span class="cloze">Periventriculares</span> = <strong>CMV</strong> · <span class="cloze">Difusas parenquimatosas + hidrocefalia</span> = <strong>Toxoplasma</strong> · Subcorticales/talámicas + artrogriposis = Zika.</div>
+          <div class="subcard"><strong>Herpes materno "invisible":</strong> <span class="cloze">60–80%</span> de las madres de RN con herpes neonatal NO tienen historia ni lesiones genitales al parto; la transmisión es <span class="cloze">57%</span> en primoinfección vs <span class="cloze">2%</span> en reactivación.</div>
+          <div class="subcard"><strong>Curación de Chagas en el RN:</strong> Nifurtimox o Benznidazol × 60 d logran curación de <span class="cloze">~95–100%</span> en &lt;1 año y <strong>NO contraindican lactancia</strong>.</div>
+          <div class="subcard"><strong>Errata famosa Tapia Tabla 21-3:</strong> La tabla imprime Aciclovir 30 mg/kg/d, pero el texto (p. 190) y guías confirman <span class="cloze">60 mg/kg/día (20 mg/kg c/8 h)</span>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Reglas de Oro de la Transmisión Vertical (Tapia Cap. 21, págs. 185–199)</div>
+        <div class="grid grid-3">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Ley Inversa de la Edad Gestacional</div>
+            <p>• <strong>1er Trimestre (menor EG):</strong> <span class="cloze">↓ tasa de transmisión</span> (ej. Toxoplasma 15%), pero <span class="cloze">↑↑ gravedad / malformaciones</span> (organogénesis; Rubéola 50% &lt;8 sem).</p>
+            <p>• <strong>3er Trimestre (mayor EG):</strong> <span class="cloze">↑ tasa de transmisión</span> (ej. Toxoplasma 60%, VHB 80–90%), pero clínica más leve o asintomática al nacer.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Inmunidad Materna: Primaria vs. Reactivación</div>
+            <p>• <strong>Solo infección primaria transmite:</strong> <span class="cloze">Toxoplasma</span> y <span class="cloze">Rubéola</span> (inmunidad previa protege casi 100%).</p>
+            <p>• <strong>También transmiten por reactivación / crónica:</strong> <strong>CMV</strong> (primaria 40% vs reactivación menor, pero es la causa más frecuente por alta seroprevalencia), <strong>Sífilis</strong>, <strong>Chagas</strong> (puede transmitirse en embarazos sucesivos!), <strong>VHS</strong> (57% primaria vs 2% reactivación) y <strong>VIH/VHB</strong>.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">¿Por qué fallan las serologías IgG en el RN?</div>
+            <p>• La <strong>IgG materna</strong> cruza activamente la placenta (3T) y persiste <span class="cloze">9–18 meses</span> (hasta 24 m en VIH) → una IgG aislada en el RN <strong>NO diagnostica</strong>.</p>
+            <p>• La <strong>IgM / IgA</strong> NO cruzan placenta, pero tienen falsos negativos (inmadurez inmune fetal) → priorizar <strong>PCR / métodos directos</strong> o comparación pareada (VDRL).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Vías de Adquisición y Fisiopatología Accionable (Tapia Tabla 21-1)</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold"><span class="txt-primary">A.</span> Transplacentaria (In Útero / Congénita)</div>
+            <p><strong>Agentes:</strong> CMV, Toxoplasma, Sífilis, Rubéola, Chagas, Parvovirus B19, VIH (30%), Zika, Varicela (&lt;20 s), VHS (5%).</p>
+            <p><strong>Explica la clínica:</strong> daño temprano inhibe mitosis → <strong>PEG simétrico</strong> (peso, talla y PC bajos; IP normal) + <strong>eritropoyesis extramedular</strong> (hepatoesplenomegalia + máculas purpúricas <em>"blueberry muffin"</em>) + tropismo SNC/ojo/oído.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold"><span class="txt-warning">B.</span> Intraparto / Canal del Parto (Perinatal)</div>
+            <p><strong>Agentes:</strong> <span class="cloze">VHS (85%)</span>, <span class="cloze">VHB (90%)</span>, <span class="cloze">VIH (70%)</span>, CMV, <em>Chlamydia</em> (40–50%), Enterovirus/Parechovirus, VPH.</p>
+            <p><strong>Explica la prevención:</strong> contacto con secreciones/sangre infectada → la <strong>cesárea electiva</strong> previene transmisión en <strong>VHS con lesiones activas</strong> y <strong>VIH con CV &gt;1.000</strong>; profilaxis posparto inmediata bloquea VHB (vacuna + IGHB &lt;12 h) y VIH (AZT).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold"><span class="txt-error">C.</span> Posnatal / Lactancia / Nosocomial</div>
+            <p><strong>Agentes:</strong> <strong>VIH</strong> (+10–15% transmisión por LM), <strong>CMV</strong> (LM en RNPT extremo da sepsis-like/trombocitopenia, NO hipoacusia), <strong>VHS</strong> (10%: besos/lesiones orales/panadizo), <strong>Varicela</strong>, <strong>TBC</strong> (aéreo/mastitis).</p>
+            <p><strong>Explica conducta LM:</strong> prohibida en VIH (Chile) y mastitis TBC; permitida en Chagas, CMV (RNT), VHB (con inmunoprofilaxis) y VHS (sin lesiones en mama).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Factores de Riesgo — Separación Estratégica (Modifican Conducta vs. Vigilancia)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="row-between">
+              <span class="fw-bold txt-error">A. FR que CAMBIAN Conducta Inmediata (Parto / Estudio / Tx)</span>
+              <span class="pill mono" style="background:var(--card);">Acción directa</span>
+            </div>
+            <ul>
+              <li><strong>Lesiones genitales herpéticas activas o pródromo al parto:</strong> indica <span class="cloze">cesárea electiva</span> (beneficio cae si RPM &gt;4 h). Si nació vaginal con primoinfección → cultivo/PCR 24–48 h y considerar Aciclovir profiláctico.</li>
+              <li><strong>Madre VDRL/RPR (+) con tx inadecuado (&lt;30 d, sin Penicilina, pareja sin tx o sin caída títulos):</strong> estudio completo RN (VDRL periférico + PL + Rx huesos largos) + <span class="cloze">Penicilina G sódica EV × 10 d</span>.</li>
+              <li><strong>Madre VIH (+) sin TAR o CV &gt;1.000 copias/mL a las 34 sem:</strong> cesárea electiva 38 sem + AZT EV intraparto + <span class="cloze">AZT + NVP</span> al RN + prohibir LM + diferir BCG.</li>
+              <li><strong>Exantema materno de varicela −5 d a +2 d del parto:</strong> <span class="cloze">IG anti-VZV 125 UI IM</span> inmediata (RN sin IgG materna).</li>
+              <li><strong>Madre HBsAg (+) o desconocida:</strong> <span class="cloze">Vacuna VHB + IGHB &lt;12 h</span> en muslos separados.</li>
+              <li><strong>Madre Chagas IgG (+):</strong> activa protocolo MINSAL de <strong>PCR al nacer + 1–2 m + IgG 9–12 m</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <span class="fw-bold txt-primary">B. FR Epidemiológicos y de Vigilancia Activa</span>
+              <span class="pill mono" style="background:var(--card);">Sospecha / Tamizaje</span>
+            </div>
+            <ul>
+              <li><strong>Exposición a preescolares / guarderías:</strong> principal fuente de primoinfección materna por <strong>CMV</strong> (saliva/orina) y <strong>Parvovirus B19</strong> (brotes primavera-invierno).</li>
+              <li><strong>Carne mal cocida, verduras sin lavar o manipulación de heces de gato/tierra:</strong> riesgo de primoinfección por <strong>Toxoplasma</strong> (en Chile 25–50% mujeres son seropositivas; el resto susceptible).</li>
+              <li><strong>Residencia/origen en zona endémica (Norte de Chile: Atacama 4,7%, Coquimbo, Arica) o madre/abuela Chagas (+):</strong> transmisión vertical transgeneracional de <strong><em>T. cruzi</em></strong>.</li>
+              <li><strong>Control prenatal ausente/tardío, ITS previas, múltiples parejas o drogadicción EV:</strong> tamizaje reforzado de <strong>Sífilis, VIH, VHB, VHC y <em>Chlamydia</em></strong>.</li>
+              <li><strong>Hallazgos obstétricos de alerta:</strong> RCIU simétrico precoz, oligo/polihidroamnios, ventriculomegalia/calcificaciones fetales, ascitis/hidrops fetal o <strong>placenta grande</strong> (sífilis/hidrops).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA Y DX ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Matriz Comparativa de los 7 Agentes Clave en Chile (Estigma · Confirmación · 1ª Línea)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Agente</th>
+                <th>Asint. al nacer</th>
+                <th>Estigmas Clásicos / Patognomónicos</th>
+                <th>Confirmación de ORO (y trampa)</th>
+                <th>Tx 1ª Línea</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold txt-primary">CMV<br><span class="txt-muted">Más frecuente</span></td>
+                <td><span class="cloze">90%</span><br><span class="txt-muted">(10–15% sordera tardía)</span></td>
+                <td><strong>Calcificaciones <span class="cloze">periventriculares</span></strong>, microcefalia, PEG simétrico, petequias/trombocitopenia, colestasia, coriorretinitis, <strong>hipoacusia NS</strong>.</td>
+                <td><strong>PCR CMV orina o saliva <span class="cloze">≤21 d</span></strong> (Tapia: ≤2 sem).<br><em>Trampa:</em> sangre seca/PKU baja S; &gt;21 d no diferencia LM.</td>
+                <td>Solo sintomáticos: <strong>Valganciclovir VO</strong> 16 mg/kg c/12 h × 6 m (o Ganciclovir EV).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-primary">Toxoplasma<br><span class="txt-muted">T. gondii</span></td>
+                <td><span class="cloze">50–80%</span><br><span class="txt-muted">(80% coriorretinitis tardía)</span></td>
+                <td><strong>Tétrada de Sabin:</strong> <span class="cloze">Hidrocefalia</span> + <strong>calcif. <span class="cloze">difusas</span></strong> + <strong>coriorretinitis</strong> + <strong>convulsiones</strong>. LCR con proteínas muy altas.</td>
+                <td><strong>IgM/IgA</strong> (baja S → neg. no descarta) + <strong>PCR</strong> sangre/LCR/LA + <strong>IgG seriada hasta 12 m</strong> + fondo de ojo + neuroimagen.</td>
+                <td>Todos los confirmados (12 m): <strong>Pirimetamina + Sulfadiazina + Ác. folínico</strong>.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">Sífilis<br><span class="txt-muted">T. pallidum</span></td>
+                <td><span class="cloze">60–70%</span></td>
+                <td><strong>Precoz (&lt;2 a):</strong> <span class="cloze">coriza hemorrágica</span>, <span class="cloze">pénfigo palmoplantar</span>, <strong>pseudoparálisis de Parrot</strong> (osteocondritis), hepatoesplenomegalia, neumonía alba.<br><strong>Tardía (&gt;2 a):</strong> Tríada Hutchinson, nariz en silla, tibias en sable.</td>
+                <td><strong>VDRL/RPR en sangre periférica</strong> (¡NUNCA cordón!): <span class="cloze">≥4× (≥2 dil.)</span> vs madre + <strong>PL (VDRL LCR)</strong> + <strong>Rx huesos largos</strong>.</td>
+                <td><strong>Penicilina G sódica EV</strong> 50.000 UI/kg/dosis × 10 d.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">Herpes (VHS)<br><span class="txt-muted">85% intraparto</span></td>
+                <td>Inicio días <span class="cloze">5–21</span></td>
+                <td><strong>1. SEM (45%):</strong> vesículas piel-ojos-boca.<br><strong>2. SNC (35%):</strong> encefalitis temporal, convulsiones, LCR pleocitosis (<span class="cloze">30–40% sin vesículas!</span>).<br><strong>3. Diseminada (25%):</strong> sepsis + <strong>hepatitis/ALT↑</strong> + CID.</td>
+                <td><strong>PCR VHS</strong> en <strong>LCR, sangre, vesículas y superficie</strong> (ojos, boca, NF, recto &gt;12–24 h).<br><em>Trampa:</em> serología NO sirve; NO esperar PCR para tratar.</td>
+                <td><strong>Aciclovir EV</strong> 20 mg/kg c/8 h × <strong>14 d (SEM)</strong> o <strong>21 d (SNC/disem.)</strong> + 6 m VO.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-warning">Rubéola<br><span class="txt-muted">Erradicada Américas</span></td>
+                <td>Variable</td>
+                <td><strong>Tríada de Gregg:</strong> <span class="cloze">Cataratas</span> + <span class="cloze">Sordera NS</span> + <span class="cloze">Cardiopatía (DAP / estenosis AP)</span> + "blueberry muffin" + microcefalia.</td>
+                <td><strong>IgM específica</strong> (ELISA captura) o <strong>RT-PCR</strong> orina/nasofaringe.</td>
+                <td><strong>Solo soporte</strong> + rehabilitación + <strong>aislamiento prolongado</strong> (meses).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-success">Chagas<br><span class="txt-muted">T. cruzi (MINSAL)</span></td>
+                <td><span class="cloze">70–90%</span></td>
+                <td>Mayoría asintomático. Si sintomático: PEG, hepatoesplenomegalia, ictericia, anemia, <strong>miocarditis</strong>, <strong>meningoencefalitis</strong>.</td>
+                <td><strong>PCR al nacer</strong> (o microstrout) → <strong>PCR 1–2 m</strong> → descarte con <strong><span class="cloze">IgG 9–12 meses</span></strong> (2 PCR+ confirman).</td>
+                <td><strong>Benznidazol</strong> o <strong>Nifurtimox</strong> × <strong>60 d</strong> (curación ~95–100%).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-warning">VIH Vertical &amp; Parvovirus B19</td>
+                <td>VIH: casi 100% asint. al nacer</td>
+                <td><strong>VIH:</strong> sin estigmas al nacer (adenopatías, candidiasis, falla medro tardía).<br><strong>Parvovirus B19:</strong> <span class="cloze">anemia aplásica fetal</span> → <strong>hidrops fetal no inmune</strong> (10–15% de todos los hidrops).</td>
+                <td><strong>VIH:</strong> <span class="cloze">3 PCR ADN proviral</span> (&lt;48 h, 1 m, 3 m) — ¡NUNCA ELISA!<br><strong>B19:</strong> IgM materna + Doppler VPS-ACM / PCR LA.</td>
+                <td><strong>VIH:</strong> AZT (± NVP) + <strong>NO LM</strong> + diferir BCG.<br><strong>B19:</strong> transfusión intrauterina.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Presentación Atípica y Diagnósticos Diferenciales Trampa EUNACOM</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Presentaciones Atípicas de Alto Riesgo (Frecuentes!)</div>
+            <ul>
+              <li><strong>RN completamente asintomático al nacer:</strong> es la norma en <strong>CMV (90%)</strong>, <strong>Chagas (70–90%)</strong>, <strong>Sífilis (60–70%)</strong>, <strong>Toxoplasma (50–80%)</strong> y <strong>VIH</strong> → sin pesquisa dirigida aparecen hipoacusia, ceguera o miocardiopatía años después.</li>
+              <li><strong>Encefalitis herpética sin piel comprometida:</strong> RN 10–19 d con fiebre/hipotermia, convulsiones focales y pleocitosis mononuclear en LCR sin ninguna vesícula.</li>
+              <li><strong>Colestasia neonatal o hipoacusia aislada:</strong> obligan a descartar CMV congénito (si ≤21 d) y sífilis además de AVB/galactosemia.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">5 Diagnósticos Diferenciales Clave de Examen</div>
+            <ul>
+              <li><strong>Enterovirus / Parechovirus neonatal (Tapia Cap. 22):</strong> gran simulador de <strong>VHS diseminado/SNC</strong> (fiebre, hepatitis con coagulopatía, miocarditis, meningoencefalitis, rash en guante/calcetín en HPeV3) → RT-PCR LCR/sangre/deposiciones.</li>
+              <li><strong>Sepsis bacteriana tardía / Meningitis (SGB, <em>E. coli</em>, <em>Listeria</em>):</strong> indistinguible de VHS diseminado o sífilis séptica → iniciar ATB empírico + Aciclovir si sospecha.</li>
+              <li><strong>Errores innatos del metabolismo (Galactosemia, Tirosinemia):</strong> ictericia colestásica + hepatomegalia + coagulopatía/sepsis <em>E. coli</em>.</li>
+              <li><strong>Varicela congénita (&lt;20 sem) vs Zika:</strong> cicatrices cutáneas dermatómicas + <span class="cloze">hipoplasia de extremidades</span> = <strong>Varicela</strong>; microcefalia severa + calcif. subcorticales + artrogriposis = <strong>Zika</strong>.</li>
+              <li><strong>Hidrops no inmune no infeccioso:</strong> cardiopatías/arritmias fetales, linfangiectasia, α-talasemia, cromosomopatías (vs Parvovirus B19, CMV, Sífilis).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Estudio Diagnóstico Dirigido (1ª y 2ª Línea) + Pruebas que NO Sirven</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Estudio Inicial (1ª Línea ante sospecha TORCH)</div>
+            <ul>
+              <li><strong>Basal sistémico:</strong> Hemograma con plaquetas (trombocitopenia, anemia), BT/BD y transaminasas (colestasia/hepatitis), coagulación si compromiso hepático.</li>
+              <li><strong>Evaluación de órgano blanco (obligatoria):</strong> <strong>Ecografía cerebral</strong> (o RM si alterada), <strong>Fondo de ojo</strong> (coriorretinitis, cataratas), <strong>Tamizaje auditivo / PEATC</strong>.</li>
+              <li><strong>Según agente sospechado:</strong> PL (citoquímico + VDRL LCR / PCR VHS / proteínas Toxoplasma), <strong>Rx huesos largos</strong> (sífilis: osteocondritis/periostitis/signo de Wimberger), ecocardiograma (Rubéola, Chagas).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">🚫 Pruebas que NO Sirven o Tienen Falsos Negativos/Positivos</div>
+            <ul>
+              <li><strong>"Panel TORCH serológico IgG/IgM" indiscriminado:</strong> bajo rendimiento; la <strong>IgG es materna</strong> y la IgM tiene falsos negativos (ej. Toxoplasma IFI S=<span class="cloze">25%</span>, CMV IgM S=<span class="cloze">70%</span>) y falsos positivos.</li>
+              <li><strong>VDRL/RPR de sangre de cordón:</strong> <span class="cloze">PROHIBIDO</span> (contaminación con sangre materna).</li>
+              <li><strong>PCR CMV en papel filtro (PKU) o después de 21 días:</strong> papel filtro detecta &lt;1/3 de casos; &gt;21 d no diferencia adquisición posnatal por LM.</li>
+              <li><strong>Serología VHS en RN o ELISA VIH en &lt;18 meses:</strong> inútiles por IgG materna (en VIH usar <strong>PCR ADN proviral</strong>; en VHS usar <strong>PCR directa</strong>).</li>
+              <li><strong>VDRL vs RPR cruzados:</strong> no son equivalentes para comparar títulos madre-RN (usar siempre la misma técnica).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRATAMIENTO Y COMPLICACIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin:0;">1. Manejo Inicial (Médico General — Nivel Tx: Inicial / Seg: Derivar)</div>
+          <span class="pill tint-warning txt-warning">Estabilizar + Iniciar urgente + Derivar a UCIN/Infectología</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Estabilización Inicial y Qué NO Hacer Antes de Trasladar</div>
+            <ul>
+              <li><strong>ABC + soporte vital:</strong> termorregulación, glicemia, O2/CPAP si dificultad respiratoria, corrección de coagulopatía/trombocitopenia severa, anticonvulsivantes si crisis.</li>
+              <li><strong>NO esperar confirmaciones demorosas</strong> para iniciar <strong>Aciclovir EV</strong> (sospecha VHS) ni <strong>Penicilina G sódica EV</strong> (sífilis probable/tx materno inadecuado) ni <strong>IG anti-VZV</strong> (varicela periparto −5 a +2 d).</li>
+              <li><strong>NO dar de alta</strong> sin verificar serología materna de sífilis/VIH/Chagas/VHB, ni administrar <strong>BCG</strong> en hijo de madre VIH(+) o con inmunodeficiencia sospechada.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Criterios de Derivación Urgente / UCIN / Especialista</div>
+            <ul>
+              <li><strong>UCIN inmediata:</strong> sospecha de VHS (cualquier forma), sífilis sintomática o neurosífilis, sepsis-like/falla hepática/CID, hidrops, miocarditis, meningoencefalitis o convulsiones.</li>
+              <li><strong>Infectología Infantil (100% de confirmados o expuestos de riesgo):</strong> definición de terapia prolongada (CMV 6 m, Toxoplasma 12 m, Chagas 60 d, profilaxis/descarte VIH, seguimiento VDRL/PL a 6 m).</li>
+              <li><strong>Equipo multidisciplinario:</strong> ORL (PEATC seriado), Oftalmología (fondo de ojo seriado), Neurología infantil y Cardiología si aplica.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Esquemas Farmacológicos Exactos por Agente (Dosis · Vía · Duración · RAM)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. CMV Congénito (Solo Sintomáticos / SNC / Auditivo)</div>
+            <p>• <strong>1ª línea VO (iniciar &lt;1 mes):</strong> <span class="cloze">Valganciclovir 16 mg/kg/dosis c/12 h</span> (32 mg/kg/d) por <span class="cloze">6 meses</span>.</p>
+            <p>• <strong>Si grave o sin vía oral:</strong> <span class="cloze">Ganciclovir EV 6 mg/kg/dosis c/12 h</span> (12 mg/kg/d) y traslape a VO.</p>
+            <p>• <strong>RAM clave y control:</strong> <span class="cloze">Neutropenia</span> (20% VGC oral, 66% GCV EV) → hemograma seriado. <strong>NO</strong> tratar asintomáticos.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">2. Sífilis Congénita (Norma MINSAL Chile)</div>
+            <p>• <strong>Confirmada / probable / madre mal tratada:</strong> <span class="cloze">Penicilina G sódica cristalina EV 50.000 UI/kg/dosis</span> c/12 h días 1–7, luego c/8 h días 8–10 = <span class="cloze">10 días</span> (Tapia: 100–150 mil UI/kg/d × 10–14 d).</p>
+            <p>• <strong>Madre bien tratada (≥30 d) + RN asintomático + VDRL ≤ materno:</strong> seguimiento VDRL o <span class="cloze">Penicilina Benzatina 50.000 UI/kg IM</span> × 1 dosis si dudoso seguimiento.</p>
+            <p>• <strong>Prohibido en embarazo:</strong> macrólidos/eritromicina NO curan al feto; doxiciclina contraindicada → alérgicas deben <strong>desensibilizarse</strong>.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">3. Herpes Simplex Neonatal (Emergencia Antiviral)</div>
+            <p>• <strong>Terapia aguda EV:</strong> <span class="cloze">Aciclovir 20 mg/kg/dosis c/8 h</span> (<span class="cloze">60 mg/kg/día</span>) por <span class="cloze">14 días</span> (SEM) o <span class="cloze">21 días</span> (SNC / diseminada).</p>
+            <p>• <strong>Criterio de suspensión en SNC:</strong> repetir <strong>PCR VHS en LCR al día 21</strong>; si sigue (+), prolongar por 7 d hasta negativizar.</p>
+            <p>• <strong>Terapia supresora posterior (TODAS las formas):</strong> Aciclovir VO <span class="cloze">300 mg/m²/dosis c/8 h × 6 meses</span>. Vigilar <strong>neutropenia</strong> y función renal. Si ocular: agregar tópico oftálmico + oftalmólogo.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">4. Toxoplasmosis Congénita (Sintomáticos y Asintomáticos)</div>
+            <p>• <strong>Esquema RN (<span class="cloze">12 meses</span>):</strong> <strong>Pirimetamina</strong> (<span class="cloze">1 mg/kg c/12 h</span> × 48 h, luego 1 mg/kg/d × 6 m, luego L-M-V) + <strong>Sulfadiazina</strong> (<span class="cloze">100 mg/kg/d</span> c/12 h) + <strong><span class="cloze">Ácido folínico</span></strong> (leucovorina 5–10 mg 3×/sem).</p>
+            <p>• <strong>Corticoides (prednisona 1 mg/kg/d):</strong> si coriorretinitis macular o proteínas LCR &gt;1 g/dL.</p>
+            <p>• <strong>Embarazo:</strong> <span class="cloze">Espiramicina 1 g c/8 h</span> para prevenir transmisión; si PCR LA (+) desde &gt;18 s → Pirimetamina + Sulfadiazina + folínico. Hemograma c/7–15 d.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">5. Chagas Congénito (Curación ~95–100% en RN)</div>
+            <p>• <strong>Benznidazol:</strong> <span class="cloze">5–7,5 mg/kg/día</span> VO c/12 h por <span class="cloze">60 días</span>.</p>
+            <p>• <strong>Nifurtimox:</strong> <span class="cloze">10–15 mg/kg/día</span> VO c/8–12 h por <span class="cloze">60 días</span> <em>(Tapia p. 201 señala 90 d)</em>.</p>
+            <p>• Inicio escalonado (días 1–5) para tolerancia; RAM: leucopenia, rash, neuropatía (raras en RN). <strong>Mantener lactancia materna</strong>.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">6. VIH Vertical, Varicela Periparto, VHB y Rubéola</div>
+            <p>• <strong>VIH (Chile GES):</strong> baño inmediato + <strong><span class="cloze">NO lactancia materna</span></strong> + diferir BCG + <strong>AZT VO 4 mg/kg c/12 h</strong> (≥35 s) × 4–6 sem (iniciar 6–12 h); sumar <strong>NVP (3 dosis)</strong> si alto riesgo/sin TAR. Vigilar <strong>anemia</strong>.</p>
+            <p>• <strong>Varicela (−5 a +2 d parto):</strong> <span class="cloze">IG anti-VZV 125 UI IM</span> STAT; si exantema → Aciclovir EV 30 mg/kg/d × 7 d.</p>
+            <p>• <strong>VHB (HBsAg+):</strong> Vacuna VHB + IGHB 0,5 mL IM &lt;12 h (LM permitida tras profilaxis). <strong>Rubéola:</strong> soporte + aislamiento.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Prevención, Aislamiento y Complicaciones (Enfermedad y Fármacos)</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Prevención y Tamizajes Chile (MINSAL / PNI)</div>
+            <ul>
+              <li><strong>Tamizaje prenatal universal:</strong> VDRL/RPR (4 momentos), VIH (ELISA 4ª gen), Chagas IgG, VHB (HBsAg).</li>
+              <li><strong>Vacunas PNI:</strong> Tres Vírica (erradicó Rubéola; prohibida en embarazo), VHB universal al nacer, BCG diferida en VIH(+).</li>
+              <li><strong>Higiene gestacional:</strong> lavado de manos tras pañales/saliva de preescolares (CMV); carne bien cocida + guantes jardinería/gatos (Toxoplasma).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Aislamiento Hospitalario y Seguimiento</div>
+            <ul>
+              <li><strong>Contacto:</strong> VHS (no separar de madre), Sífilis (lesiones húmedas primeras 24 h de Penicilina), Rubéola (excreta meses!).</li>
+              <li><strong>Aéreo + Contacto:</strong> Varicela (hasta costras; expuestos 21 d). <strong>Estándar:</strong> CMV, Toxoplasma, Chagas, VIH.</li>
+              <li><strong>Seguimiento clave:</strong> PEATC seriado hasta 6 años en CMV; fondo de ojo anual en Toxoplasma; VDRL seriado 1–12 m + <strong>PL a los 6 m</strong> si neurosífilis; IgG 9–12 m en Chagas y VHB.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Secuelas y Toxicidad Farmacológica</div>
+            <ul>
+              <li><strong>Secuelas neurológicas/sensoriales:</strong> hipoacusia NS progresiva (CMV, Rubéola, Sífilis), ceguera/coriorretinitis recurrente (Toxoplasma), parálisis cerebral/epilepsia (VHS SNC, CMV, Zika), cardiopatía/megavísceras (Chagas sin tx), cirrosis/HCC (VHB 25–30%).</li>
+              <li><strong>Toxicidad de fármacos:</strong> <strong>Neutropenia</strong> (Valganciclovir/Ganciclovir/Aciclovir), <strong>mielosupresión</strong> (Pirimetamina → rescatar con folínico!), <strong>anemia</strong>/acidosis láctica (AZT), <strong>reacción Jarisch-Herxheimer</strong> (Penicilina en sífilis).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR CLÍNICO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <div class="sec-title" style="margin:0;">🧭 Decisor Interactivo TORCH + Chagas por Hallazgos Clínicos</div>
+            <div class="txt-xs txt-muted">Marca los hallazgos del RN o antecedentes maternos para rankear el agente más probable, confirmar su examen de oro, 1ª línea y trampas de examen.</div>
+          </div>
+          <button type="button" id="btnClearDecisor">Limpiar selección</button>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="txt-xs fw-semi txt-muted">Escenarios rápidos (1 clic):</div>
+          <div class="pill-group">
+            <button type="button" class="preset-btn" data-preset="cmv">Calcif. periventricular + PEG</button>
+            <button type="button" class="preset-btn" data-preset="toxo">Hidrocefalia + Calcif. difusas</button>
+            <button type="button" class="preset-btn" data-preset="sifilis">Madre VDRL+ (tx &lt;30 d) + Parrot</button>
+            <button type="button" class="preset-btn" data-preset="vhs">RN 10 d convulsiones sin vesículas</button>
+            <button type="button" class="preset-btn" data-preset="chagas">Madre Chagas+ (RN sano)</button>
+            <button type="button" class="preset-btn" data-preset="rubeola">Cataratas + DAP</button>
+            <button type="button" class="preset-btn" data-preset="vih">Madre VIH+</button>
+            <button type="button" class="preset-btn" data-preset="b19">Hidrops no inmune</button>
+          </div>
+        </div>
+
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">1. SNC · Ocular · Auditivo</div>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="calc_periv" /><span>Calcificaciones <strong>periventriculares</strong></span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="calc_dif" /><span>Calcificaciones <strong>difusas</strong> + <strong>hidrocefalia</strong></span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="corio" /><span>Coriorretinitis</span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="cat_dap" /><span><strong>Cataratas</strong> + cardiopatía (<strong>DAP</strong> / estenosis AP)</span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="encef" /><span>Encefalitis / convulsiones días 5–21 + pleocitosis LCR</span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="peg_micro" /><span>PEG simétrico / microcefalia / hipoacusia NS</span></label>
+          </div>
+
+          <div class="subcard">
+            <div class="fw-bold txt-warning">2. Piel · Osteoarticular · Sistémico</div>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="petequias" /><span>Petequias / púrpura ("blueberry muffin") + trombocitopenia</span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="penfigo" /><span><strong>Pénfigo palmoplantar</strong> / coriza hemorrágica</span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="parrot" /><span><strong>Pseudoparálisis de Parrot</strong> / osteocondritis</span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="vesiculas" /><span>Vesículas piel-ojos-boca (SEM)</span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="sepsis_alt" /><span>Sepsis fulminante + <strong>hepatitis (ALT↑)</strong> / CID</span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="hidrops" /><span><strong>Hidrops fetal no inmune</strong> / anemia aplásica</span></label>
+          </div>
+
+          <div class="subcard">
+            <div class="fw-bold txt-error">3. Antecedentes Maternos / Chile MINSAL</div>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="mat_vdrl" /><span>Madre <strong>VDRL/RPR (+)</strong> sin tx adecuado ≥30 d o pareja sin tx</span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="mat_chagas" /><span>Madre <strong>Chagas IgG (+)</strong> (RN sano o sintomático)</span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="mat_vih" /><span>Madre <strong>VIH (+)</strong> (o sin serología al parto)</span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="mat_vvz" /><span>Exantema materno <strong>varicela −5 d a +2 d</strong> del parto</span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="mat_gato" /><span>Ingesta carne cruda / exposición heces de gato</span></label>
+            <label class="check-row"><input type="checkbox" class="dec-cb" value="rn_asint" /><span>RN asintomático con riesgo epidemiológico / materno</span></label>
+          </div>
+        </div>
+
+        <div id="decEmptyHint" class="box-tint tint-primary txt-xs">
+          <strong>Selecciona al menos 1 hallazgo o usa un escenario rápido</strong> para desplegar el diagnóstico rankeado, la prueba confirmatoria con su ventana exacta, el tratamiento de 1ª línea y las trampas a evitar.
+        </div>
+
+        <div id="decResultPanel" class="stack-sm hidden">
+          <div class="box-tint tint-error stack-sm" id="decTopBox">
+            <div class="row-between">
+              <div>
+                <span class="pill tint-error txt-error mono" id="decTopBadge">1ª SOSPECHA</span>
+                <span class="fw-bold txt-sm" id="decTopName" style="margin-left:6px;"></span>
+              </div>
+              <span class="pill mono" id="decTopUrgency" style="background:var(--card);"></span>
+            </div>
+            <p class="txt-xs" id="decTopSummary"></p>
+            <div class="grid grid-2 txt-xs">
+              <div class="subcard" style="background:var(--card);">
+                <div class="fw-bold txt-primary">🔬 Examen Confirmatorio de ORO y Ventana</div>
+                <p id="decTopTest" style="margin-top:3px;"></p>
+              </div>
+              <div class="subcard" style="background:var(--card);">
+                <div class="fw-bold txt-success">💊 Tratamiento 1ª Línea (Dosis · Duración)</div>
+                <p id="decTopTx" style="margin-top:3px;"></p>
+              </div>
+              <div class="subcard" style="background:var(--card);">
+                <div class="fw-bold txt-warning">🪤 Trampa Clásica de Examen a Evitar</div>
+                <p id="decTopTrap" style="margin-top:3px;"></p>
+              </div>
+              <div class="subcard" style="background:var(--card);">
+                <div class="fw-bold txt-error">🏥 Aislamiento · Lactancia · Seguimiento</div>
+                <p id="decTopFollow" style="margin-top:3px;"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="subcard stack-sm txt-xs">
+            <div class="fw-bold">Ranking Diferencial en Vivo (Top candidatos según selección)</div>
+            <div id="decRankList" class="stack-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">Contraste Explícito: Manual Dr. Tapia 4ª Ed. (UC) vs. Normativa MINSAL Chile / EUNACOM 2025–2026</div>
+          <p class="txt-muted">Usa el switch superior <strong>UC / EUNACOM</strong> para destacar el criterio específico del examen o seminario que estás preparando.</p>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">1. Sífilis Congénita — Norma MINSAL 0194 / Conjunta VIH-Sífilis (Ultra Preguntada)</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">Manual Dr. Tapia 4ª Ed. (Cap. 21, p. 197–198)</div>
+              <p>VDRL/RPR materno en <strong>4 momentos</strong>; tx materno adecuado = Penicilina Benzatina ≥<span class="cloze">4 semanas (30 d)</span> antes del parto + caída títulos + pareja tratada. Tabla 21-6 indica <strong>Penicilina cristalina 100–150 mil UI/kg/d EV × 10–14 d</strong> (o Procaína 50.000 UI/kg/d IM × 10 d). Repetir <strong>PL a los 6 meses</strong> si LCR alterado.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / Norma MINSAL Chile Vigente</div>
+              <p><strong>Reglas de oro de examen:</strong> (1) VDRL/RPR en <strong>sangre periférica</strong> (¡NUNCA cordón!), (2) título RN <strong>≥4× (≥2 diluciones)</strong> sobre el materno confirma, (3) ningún RN egresa sin resultado materno, (4) esquema preferido en Chile es <strong>Penicilina G sódica EV 50.000 UI/kg/dosis × 10 días</strong> (c/12 h d1–7, c/8 h d8–10).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">2. Enfermedad de Chagas Congénita — Algoritmo MINSAL Chile</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">Manual Dr. Tapia 4ª Ed. (Norma 2014, p. 200–201)</div>
+              <p>Señala pesquisa en zonas endémicas y cuestionario en no endémicas. Descarte con <strong>3 PCR negativas (RN, 2 y 9 meses)</strong> + examen directo negativo (o IFI IgG a los 9 m). Dosis: <strong>Nifurtimox 15 mg/kg/d × 90 d</strong> o <strong>Benznidazol 7,5 mg/kg/d × 60 d</strong> (inicio escalonado días 1–5).</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / Norma MINSAL Actualizada (Tamizaje Universal)</div>
+              <p>Hoy en Chile el tamizaje materno (IgG anti-<em>T. cruzi</em>) es <strong>UNIVERSAL en todo el país</strong> (desde 2018). Algoritmo RN: <strong>PCR al nacer</strong> → repetir <strong>PCR al 1er–2º mes</strong> → descarte definitivo con <strong>serología IgG a los 9–12 meses</strong>. Tratamiento estándar: <strong>Nifurtimox o Benznidazol por <span class="cloze">60 días</span></strong> (curación ~95–100%). LM permitida.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">3. CMV Congénito, Herpes Neonatal y Toxoplasmosis (Matices y Erratas Clave)</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">Manual Dr. Tapia 4ª Ed. (p. 187, 190, 200)</div>
+              <p>• <strong>CMV:</strong> recomienda PCR/cultivo orina o saliva en las <strong>primeras <span class="cloze">2 semanas</span></strong>; Valganciclovir 16 mg/kg c/12 h × 6 m.</p>
+              <p>• <strong>VHS:</strong> texto p. 190 dice correctamente <strong>60 mg/kg/día</strong> en 3 dosis (¡ojo: Tabla 21-3 tiene errata "30 mg/kg/d"!). Propone cultivo viral + PCR.</p>
+              <p>• <strong>Toxoplasma:</strong> p. 200 imprime "ácido fólico 5–10 mg 3×/sem".</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / Consenso AAP &amp; Infectología Vigente</div>
+              <p>• <strong>CMV:</strong> ventana diagnóstica aceptada hasta <strong><span class="cloze">≤21 días (3 semanas)</span></strong>; confirmar saliva positiva idealmente con orina (evitar contaminación por LM).</p>
+              <p>• <strong>VHS:</strong> <strong>Aciclovir EV 20 mg/kg/dosis c/8 h (<span class="cloze">60 mg/kg/d</span>)</strong> × 14 d (SEM) o 21 d (SNC/disem.) + supresor VO 6 m. PCR es estándar operativo.</p>
+              <p>• <strong>Toxoplasma:</strong> siempre responder <strong><span class="cloze">ácido folínico (leucovorina)</span></strong> — nunca ácido fólico simple.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">4. VIH Vertical (Cap. 23 + GES Chile) — Diferencia OMS vs. Chile</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">Norma OMS (Países de Alta Mortalidad Infantil)</div>
+              <p>En países sin acceso seguro a agua potable/fórmula, la OMS recomienda mantener LME con TAR materna (prioriza evitar diarrea/desnutrición).</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">Norma GES / MINSAL Chile (Tapia Cap. 23 + EUNACOM)</div>
+              <p>En Chile está <strong><span class="cloze">PROHIBIDA la lactancia materna</span></strong> (y nodriza) con entrega gratuita GES de fórmula e inhibición farmacológica. <strong>BCG diferida</strong> hasta <strong>CD4 &gt;1.500/mm³ + 1ª PCR VIH (−)</strong>. Descarte ISP con <strong>3 PCR</strong> (&lt;48 h, 1 m, 3 m).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">5 Casos Clínicos Calibrados (UC + MiEUNACOM Chile)</div>
+          <div class="txt-xs txt-muted">Si fallas alguno, te genera el comando listo para registrar en <code>eunacom_tools.py</code>.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pill tint-primary txt-primary mono">Puntaje: <span id="quizScoreText">0 / 5</span></span>
+          <button id="btnResetQuiz" type="button">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="box-tint tint-warning stack-sm hidden txt-xs">
+        <div class="row-between">
+          <strong class="txt-warning">📋 Comandos listos para tu Bitácora de Errores (<code>eunacom_tools.py</code>)</strong>
+          <button id="btnCopyCli" type="button" class="btn-active">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme toggle (offline + remembers preference)
+    const rootEl = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const current = rootEl.getAttribute('data-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = current ? current === 'dark' : prefersDark;
+      rootEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => btn.addEventListener('click', () => {
+      const t = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.toggle('tab-active', b.dataset.tab === t));
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== t));
+    }));
+
+    // Focus Switch (Ambos / UC / EUNACOM)
+    const focusBtns = document.querySelectorAll('.focus-btn');
+    focusBtns.forEach(btn => btn.addEventListener('click', () => {
+      const mode = btn.dataset.focus;
+      document.body.classList.remove('focus-uc', 'focus-eunacom');
+      if (mode === 'uc') document.body.classList.add('focus-uc');
+      if (mode === 'eunacom') document.body.classList.add('focus-eunacom');
+      focusBtns.forEach(b => b.classList.toggle('btn-active', b.dataset.focus === mode));
+    }));
+
+    // Active Recall (Cloze)
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const clozes = document.querySelectorAll('.cloze');
+    let recallOn = false;
+    function updateRecall() {
+      recallStats.textContent = `${document.querySelectorAll('.cloze.revealed').length} / ${clozes.length}`;
+    }
+    clozes.forEach(el => {
+      el.title = 'Clic para destapar/ocultar en Modo Repaso Activo';
+      el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); });
+    });
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // ==================== TAB 5: DECISOR TORCH + CHAGAS ====================
+    const AGENTS = [
+      {
+        id: 'cmv',
+        name: 'Citomegalovirus (CMV) Congénito',
+        urgency: 'Ventana ≤21 días · Derivar Infectología',
+        summary: 'Infección congénita más frecuente (0,5–1% NV) y 1ª causa no genética de hipoacusia neurosensorial. 90% asintomáticos al nacer; el 10% sintomático muestra calcificaciones periventriculares, microcefalia, PEG simétrico, petequias y colestasia.',
+        test: 'PCR (o cultivo shell vial) de CMV en ORINA o SALIVA dentro de los primeros ≤21 días de vida (Tapia: ≤2 semanas). Complementar con hemograma, perfil hepático, eco/RM cerebral, fondo de ojo y PEATC.',
+        tx: 'Solo si SINTOMÁTICO (compromiso SNC, auditivo o visceral): Valganciclovir VO 16 mg/kg/dosis c/12 h por 6 meses (iniciar <1 mes) o Ganciclovir EV 6 mg/kg c/12 h si grave. Vigilar NEUTROPENIA con hemogramas seriados.',
+        trap: 'NO esperar >21 días para pedir PCR (después no diferencia congénito de adquirido por leche materna). NO usar sangre seca/PKU (sensibilidad <33%) ni tratar asintomáticos.',
+        follow: 'Precauciones estándar (excreta en orina/saliva). Lactancia materna permitida en RNT. Seguimiento auditivo (PEATC) seriado hasta los 6 años por hipoacusia tardía/progresiva.',
+        weights: { calc_periv: 10, peg_micro: 5, petequias: 4, corio: 3, hidrops: 2, rn_asint: 2 }
+      },
+      {
+        id: 'toxo',
+        name: 'Toxoplasmosis Congénita (Toxoplasma gondii)',
+        urgency: 'Terapia prolongada 12 meses · Infectología',
+        summary: 'Tétrada clásica de Sabin: hidrocefalia, calcificaciones cerebrales DIFUSAS, coriorretinitis y convulsiones. 50–80% nacen asintomáticos pero hasta 80% hace coriorretinitis tardía sin tratamiento.',
+        test: 'IgM e IgA anti-Toxoplasma en RN (ojo: sensibilidad limitada, negativo NO descarta) + PCR en sangre/LCR/orina + seguimiento IgG seriado hasta 12 meses (IgG negativa al año descarta). Obligatorio: fondo de ojo, neuroimagen y PL (hiperproteinorraquia).',
+        tx: 'Tratar TODOS los confirmados (sintomáticos y asintomáticos) por 12 meses: Pirimetamina (1 mg/kg c/12 h × 48 h, luego 1 mg/kg/d) + Sulfadiazina (100 mg/kg/d c/12 h) + Ácido FOLÍNICO (leucovorina 5–10 mg 3×/sem). Agregar corticoides si compromiso macular o LCR >1 g/dL.',
+        trap: 'NO dar ácido fólico simple en vez de ácido FOLÍNICO (leucovorina). NO confundir calcificaciones difusas + hidrocefalia (Toxoplasma) con periventriculares (CMV).',
+        follow: 'Sin aislamiento especial. Lactancia materna permitida. Hemograma cada 7–15 días por mielosupresión + oftalmología y neurología cada 3 meses el 1er año.',
+        weights: { calc_dif: 10, corio: 6, mat_gato: 8, encef: 2, peg_micro: 2, petequias: 2 }
+      },
+      {
+        id: 'sifilis',
+        name: 'Sífilis Congénita (Treponema pallidum)',
+        urgency: 'Norma MINSAL 0194 · ATB EV 10 días',
+        summary: '60–70% asintomáticos al nacer. Estigmas precoces (<2 a): coriza sanguinolenta, pénfigo palmoplantar, osteocondritis/pseudoparálisis de Parrot, hepatoesplenomegalia, trombocitopenia y neumonía alba.',
+        test: 'VDRL o RPR en SANGRE PERIFÉRICA del RN (en paralelo con la madre usando la MISMA técnica; título RN ≥4× / ≥2 diluciones confirma). Si sospecha o tx materno inadecuado: hemograma, perfil hepático, PL (VDRL en LCR) y Rx huesos largos.',
+        tx: 'Penicilina G sódica cristalina EV 50.000 UI/kg/dosis c/12 h (días 1–7) y luego c/8 h (días 8–10) = 10 días completos. Si madre bien tratada (≥30 d + pareja + caída títulos) y RN sano con VDRL ≤ materno: seguimiento o Penicilina Benzatina 50.000 UI/kg IM × 1.',
+        trap: '¡NUNCA tomar VDRL en sangre de cordón (contaminación materna)! Recordar que Penicilina <30 días antes del parto, eritromicina materna o pareja sin tratar = tratamiento materno INADECUADO.',
+        follow: 'Aislamiento de contacto con secreciones húmedas las primeras 24 h de Penicilina. LM permitida (sin lesiones en mama). Seguimiento VDRL 1–12 m y repetir PL a los 6 meses si neurosífilis.',
+        weights: { mat_vdrl: 10, penfigo: 10, parrot: 10, petequias: 3, hidrops: 3, peg_micro: 2, corio: 2 }
+      },
+      {
+        id: 'vhs',
+        name: 'Herpes Simplex Neonatal (VHS-2 > VHS-1)',
+        urgency: '🚨 EMERGENCIA UCIN · Aciclovir STAT',
+        summary: '85% transmisión intraparto; 60–80% de madres sin antecedentes ni lesiones visibles. 3 cuadros (días 5–21): SEM (piel-ojos-boca), SNC (encefalitis/convulsiones, 30–40% SIN vesículas) y Diseminada (sepsis + hepatitis/ALT↑ + CID).',
+        test: 'PCR VHS (y cultivo) en LCR (PL obligatoria en las 3 formas), sangre, base de vesículas y frotis de superficie (conjuntiva, boca, nasofaringe, recto >12–24 h de vida) + ALT/AST y coagulación.',
+        tx: 'INICIAR SIN ESPERAR PCR: Aciclovir EV 20 mg/kg/dosis c/8 h (60 mg/kg/día) por 14 días (SEM con LCR normal) o 21 días (SNC/diseminada; repetir PCR LCR día 21). Luego terapia supresora VO 300 mg/m² c/8 h por 6 meses.',
+        trap: 'NO descartar VHS por ausencia de vesículas (30–40% de encefalitis no las tiene) ni pedir serología IgG/IgM en el RN. ¡Ojo con errata 30 mg/kg/d en Tapia Tabla 21-3: la dosis real es 60 mg/kg/d!',
+        follow: 'Aislamiento de CONTACTO (no separar de la madre). LM permitida si no hay lesiones en la mama. Vigilar neutropenia y nefrotoxicidad; oftalmólogo si compromiso ocular.',
+        weights: { vesiculas: 10, encef: 9, sepsis_alt: 9 }
+      },
+      {
+        id: 'rubeola',
+        name: 'Síndrome de Rubéola Congénita',
+        urgency: 'Notificación obligatoria · Aislamiento prolongado',
+        summary: 'Rara en Chile (erradicación endémica por Tres Vírica), máximo riesgo malformativo <16 semanas. Tríada de Gregg: cataratas, hipoacusia neurosensorial y cardiopatía (DAP / estenosis de arteria pulmonar) + "blueberry muffin".',
+        test: 'IgM específica anti-rubéola (ELISA de captura) y/o RT-PCR en secreciones nasofaríngeas u orina. Evaluación cardiológica (ecocardiograma), oftalmológica y auditiva (PEATC).',
+        tx: 'NO existe tratamiento antiviral específico. Manejo de soporte hemodinámico/cardiovascular y rehabilitación precoz oftalmológica, auditiva y neurológica.',
+        trap: 'NO olvidar el aislamiento estricto: estos RN excretan virus infectante por orina y vía respiratoria durante MESES (hasta 1 año). La vacuna Tres Vírica está contraindicada en el embarazo.',
+        follow: 'Aislamiento de contacto/gotitas prolongado. Seguimiento por riesgo tardío de diabetes mellitus tipo 1, tiroiditis y panencefalitis.',
+        weights: { cat_dap: 12, petequias: 4, peg_micro: 4, corio: 2 }
+      },
+      {
+        id: 'chagas',
+        name: 'Enfermedad de Chagas Congénita (Trypanosoma cruzi)',
+        urgency: 'Norma MINSAL Chile · Curación ~95–100%',
+        summary: 'Tamizaje materno universal en Chile. 70–90% de los RN son asintomáticos; los sintomáticos presentan hepatoesplenomegalia, ictericia, anemia, miocarditis o meningoencefalitis.',
+        test: 'Algoritmo MINSAL: PCR T. cruzi al nacer (o microstrout/directo) → repetir PCR al 1er–2º mes. Dos PCR(+) o directo(+) confirman. Si negativas, el descarte definitivo exige serología IgG negativa a los 9–12 meses.',
+        tx: 'Confirmado → iniciar inmediato Benznidazol (5–7,5 mg/kg/día c/12 h) o Nifurtimox (10–15 mg/kg/día c/8–12 h) por 60 días (Tapia: Nifurtimox 90 d). Tasa de curación cercana al 95–100% en <1 año.',
+        trap: 'NO pedir IgG al nacer para confirmar/descartar (traspaso materno) ni dar de alta definitiva con una sola PCR negativa al nacer sin seguimiento al 1–2 m e IgG 9–12 m.',
+        follow: 'Precauciones estándar. NO contraindicar lactancia materna en Chagas crónico (salvo grietas sangrantes). Control hemograma y tolerancia durante el tratamiento.',
+        weights: { mat_chagas: 12, rn_asint: 4, petequias: 2, peg_micro: 2, hidrops: 2 }
+      },
+      {
+        id: 'vih',
+        name: 'Exposición / Infección Vertical por VIH (GES Chile)',
+        urgency: 'PPTV GES inmediato · Prohibir LM + Diferir BCG',
+        summary: 'Sin profilaxis la transmisión es 15–35% (+10–15% por LM); con PPTV en Chile baja a <2%. Los RN infectados suelen nacer asintomáticos.',
+        test: '3 muestras de PCR VIH (ADN proviral) al ISP: <48 horas, 1 mes y 3 meses (2 positivas confirman; 3 negativas descartan). Hemograma basal, gases/lactato y recuento de linfocitos T CD4+.',
+        tx: 'Baño prolijo inmediato antes de punciones. Profilaxis ARV desde las 6–12 h: AZT VO 4 mg/kg c/12 h (≥35 s) × 4–6 sem; agregar Nevirapina (3 dosis 1ª sem) si alto riesgo (sin TAR o CV >1.000).',
+        trap: '¡NUNCA pedir ELISA VIH al RN (IgG materna persiste 18–24 m)! En Chile está PROHIBIDA la lactancia materna (canasta GES entrega fórmula) y se DEBE DIFERIR la vacuna BCG hasta CD4 >1.500 + 1ª PCR(−).',
+        follow: 'Precauciones estándar (no aislar al binomio). Control semanal/seriado de hemograma (anemia por AZT) y derivación obligatoria a policlínico de Infectología VIH infantil.',
+        weights: { mat_vih: 14, rn_asint: 3 }
+      },
+      {
+        id: 'b19',
+        name: 'Parvovirus B19 Congénito',
+        urgency: 'Alto riesgo fetal/hidrops · Manejo Medicina Fetal / UCIN',
+        summary: 'Tropismo selectivo por precursores eritroides → anemia aplásica/arregenerativa fetal → insuficiencia cardíaca de alto gasto → hidrops fetal no inmune (10–15% de los hidrops no inmunes; mayor riesgo 2º trimestre).',
+        test: 'En la madre: IgM específica / seroconversión IgG. En feto/RN: Doppler VPS-ACM, PCR ADN Parvovirus B19 en líquido amniótico o sangre de cordón, hemograma con reticulocitos muy bajos.',
+        tx: 'In útero: transfusión intrauterina de glóbulos rojos si anemia severa/hidrops. Al nacer: soporte UCIN, manejo del hidrops (drenaje efusiones, ventilación) y transfusión de GR.',
+        trap: 'No produce malformaciones congénitas mayores típicas (a diferencia de Rubéola o Varicela <20 sem); el peligro principal es la crisis aplásica e hidrops en el 2º trimestre.',
+        follow: 'Precauciones estándar en RN con hidrops. Si sobrevive al período fetal/neonatal, el pronóstico neurológico suele ser favorable.',
+        weights: { hidrops: 10 }
+      },
+      {
+        id: 'vvz',
+        name: 'Varicela Perinatal de Alto Riesgo (VVZ)',
+        urgency: '🚨 URGENCIA · IG anti-VZV 125 UI IM STAT',
+        summary: 'Cuando el exantema materno aparece entre 5 días antes y 2 días después del parto, el RN recibe viremia transplacentaria SIN anticuerpos IgG maternos → enfermedad diseminada (neumonitis, hepatitis, encefalitis) con 30% de letalidad.',
+        test: 'Diagnóstico eminentemente clínico (antecedente materno + ventana −5 a +2 d). Si lesiones dudosas en el RN: PCR o IFD de raspado de base de vesícula intacta.',
+        tx: 'Inmunoglobulina hiperinmune anti-VZV 125 UI IM dosis única lo antes posible (no esperar síntomas). Si el RN desarrolla exantema vesicular → Aciclovir EV 30 mg/kg/día dividido c/8 h por 7 días.',
+        trap: 'NO confundir con síndrome de varicela congénita (<20 sem: cicatrices cutáneas + hipoplasia de extremidades) ni retrasar la IG anti-VZV esperando que aparezcan vesículas.',
+        follow: 'Aislamiento AÉREO + CONTACTO estricto (hasta costras, o 21 días en expuestos hospitalizados).',
+        weights: { mat_vvz: 14, vesiculas: 3 }
+      }
+    ];
+
+    const PRESETS = {
+      cmv: ['calc_periv', 'peg_micro', 'petequias'],
+      toxo: ['calc_dif', 'corio', 'mat_gato'],
+      sifilis: ['mat_vdrl', 'penfigo', 'parrot'],
+      vhs: ['encef', 'sepsis_alt'],
+      chagas: ['mat_chagas', 'rn_asint'],
+      rubeola: ['cat_dap', 'petequias'],
+      vih: ['mat_vih', 'rn_asint'],
+      b19: ['hidrops']
+    };
+
+    const decCbs = document.querySelectorAll('.dec-cb');
+    function updateDecisor() {
+      const selected = [];
+      decCbs.forEach(cb => { if (cb.checked) selected.push(cb.value); });
+
+      const emptyHint = document.getElementById('decEmptyHint');
+      const resultPanel = document.getElementById('decResultPanel');
+      if (selected.length === 0) {
+        emptyHint.classList.remove('hidden');
+        resultPanel.classList.add('hidden');
+        return;
+      }
+
+      emptyHint.classList.add('hidden');
+      resultPanel.classList.remove('hidden');
+
+      const scored = AGENTS.map(ag => {
+        let sc = 0;
+        let matches = 0;
+        selected.forEach(k => {
+          if (ag.weights[k]) {
+            sc += ag.weights[k];
+            matches++;
+          }
+        });
+        return { ag: ag, score: sc, matches: matches };
+      }).filter(item => item.score > 0).sort((a, b) => b.score - a.score);
+
+      if (scored.length === 0) {
+        emptyHint.classList.remove('hidden');
+        resultPanel.classList.add('hidden');
+        return;
+      }
+
+      const top = scored[0].ag;
+      document.getElementById('decTopName').textContent = top.name;
+      document.getElementById('decTopUrgency').textContent = top.urgency;
+      document.getElementById('decTopSummary').textContent = top.summary;
+      document.getElementById('decTopTest').textContent = top.test;
+      document.getElementById('decTopTx').textContent = top.tx;
+      document.getElementById('decTopTrap').textContent = top.trap;
+      document.getElementById('decTopFollow').textContent = top.follow;
+
+      const maxScore = scored[0].score;
+      const rankBox = document.getElementById('decRankList');
+      rankBox.innerHTML = '';
+      scored.slice(0, 4).forEach((item, i) => {
+        const pct = Math.max(15, Math.round((item.score / maxScore) * 100));
+        const fillCls = i === 0 ? 'fill-top' : (i === 1 ? 'fill-mid' : '');
+        const row = document.createElement('div');
+        row.className = 'subcard';
+        row.style.background = 'var(--card)';
+        row.innerHTML = `
+          <div class="row-between">
+            <span><strong>#${i + 1} ${item.ag.name}</strong> <span class="txt-muted">(${item.matches} coincidencia${item.matches > 1 ? 's' : ''})</span></span>
+            <span class="mono fw-bold">${pct}% afinidad relativa</span>
+          </div>
+          <div class="rank-bar-bg"><div class="rank-bar-fill ${fillCls}" style="width:${pct}%"></div></div>
+        `;
+        rankBox.appendChild(row);
+      });
+    }
+
+    decCbs.forEach(cb => cb.addEventListener('change', updateDecisor));
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const list = PRESETS[btn.dataset.preset] || [];
+        decCbs.forEach(cb => { cb.checked = list.indexOf(cb.value) !== -1; });
+        updateDecisor();
+      });
+    });
+    document.getElementById('btnClearDecisor').addEventListener('click', () => {
+      decCbs.forEach(cb => { cb.checked = false; });
+      updateDecisor();
+    });
+
+    // ==================== TAB 7: 5 CASOS CLÍNICOS ====================
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'RNT de 38 semanas presenta PEG simétrico (peso, talla y perímetro cefálico <p3), petequias generalizadas, plaquetas 44.000/mm³, hepatoesplenomegalia, bilirrubina directa 2,3 mg/dL y ecografía cerebral con calcificaciones periventriculares. ¿Cuál es la conducta diagnóstica y terapéutica de 1ª línea?',
+        options: [
+          'Solicitar IgG e IgM anti-CMV en sangre al mes de vida y observar porque no existe tratamiento efectivo.',
+          'Confirmar con PCR de CMV en orina o saliva dentro de los primeros ≤21 días de vida e iniciar Valganciclovir VO 16 mg/kg/dosis c/12 h por 6 meses vigilando neutropenia.',
+          'Confirmar con PCR de CMV en muestra de sangre seca (tarjeta PKU) e iniciar Aciclovir EV por 21 días.',
+          'Solicitar PCR de CMV a los 2 meses de vida y suspender la lactancia materna de inmediato.'
+        ],
+        correct: 1,
+        explain: 'Clínica clásica de CMV congénito sintomático (calcificaciones PERIVENTRICULARES + PEG simétrico + petequias + colestasia). Diagnóstico de oro: PCR en orina/saliva ≤21 días (pasado ese plazo no distingue congénito de adquirido por LM; el papel filtro tiene S <33%). Tratamiento en sintomáticos: Valganciclovir VO 16 mg/kg c/12 h × 6 m (vigilar neutropenia).',
+        errEscenario: 'RNT con PEG simetrico, microcefalia, petequias y calcificaciones periventriculares (CMV)',
+        errPerla: 'CMV congenito: PCR en orina/saliva <=21 dias; en sintomaticos Valganciclovir VO 16 mg/kg c/12h x 6 meses (vigilar neutropenia)'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Recién nacido de 12 días es derivado por perímetro cefálico en ascenso rápido (hidrocefalia en ecografía), convulsiones, fondo de ojo con cicatrices de coriorretinitis bilateral y TC cerebral con calcificaciones intraparenquimatosas difusas. Madre sin control serológico, refiere consumo frecuente de carne mal cocida y limpieza de caja de gatos. ¿Qué diagnóstico y tratamiento corresponden?',
+        options: [
+          'Citomegalovirus congénito → Ganciclovir EV por 6 semanas.',
+          'Rubéola congénita → Inmunoglobulina hiperinmune y aislamiento por 12 meses.',
+          'Toxoplasmosis congénita → Pirimetamina + Sulfadiazina + Ácido folínico (leucovorina) por 12 meses (valorar corticoides si compromiso macular o hiperproteinorraquia).',
+          'Toxoplasmosis congénita → Espiramicina VO por 6 meses como monoterapia neonatal.'
+        ],
+        correct: 2,
+        explain: 'Tétrada de Sabin (hidrocefalia + calcificaciones DIFUSAS + coriorretinitis + convulsiones) = Toxoplasmosis congénita. La Espiramicina solo se usa en la embarazada para prevenir transmisión; en el RN (tanto sintomático como asintomático confirmado) el tratamiento es Pirimetamina + Sulfadiazina + Ácido folínico por 12 meses.',
+        errEscenario: 'RN con hidrocefalia, calcificaciones difusas, coriorretinitis y convulsiones (Tetrada de Sabin)',
+        errPerla: 'Toxoplasmosis congenita (calcif. difusas + hidrocefalia): Pirimetamina + Sulfadiazina + Acido folinico x 12 meses (Espiramicina solo previene en embarazo)'
+      },
+      {
+        id: 3, tag: 'CRITERIO_MINSAL',
+        stem: 'RN de 3 días hijo de madre con VDRL 1:16 (MHA-TP positiva) quien completó 2 dosis de Penicilina Benzatina 10 días antes del parto, sin tratamiento de su pareja sexual. Al examen presenta coriza sanguinolenta, descamación palmoplantar y ausencia de movilidad espontánea del brazo derecho con llanto al movilizarlo. Según normativa MINSAL Chile, ¿cuál es la conducta correcta?',
+        options: [
+          'Solicitar VDRL en sangre de cordón; si es menor al materno, dar alta con control ambulatorio porque la madre ya recibió penicilina.',
+          'Catalogar como tratamiento materno inadecuado (<30 d preparto y pareja sin tx) y sífilis congénita clínica → tomar VDRL en sangre periférica, hemograma, perfil hepático, PL (VDRL LCR) y Rx huesos largos, e iniciar Penicilina G sódica EV 50.000 UI/kg/dosis por 10 días.',
+          'Administrar una dosis única de Penicilina Benzatina 50.000 UI/kg IM y citar a VDRL en 3 meses.',
+          'Indicar Eritromicina VO por 14 días y realizar prueba treponémica FTA-ABS para confirmar el diagnóstico neonatal.'
+        ],
+        correct: 1,
+        explain: 'Tratamiento materno <30 días preparto y pareja no tratada = INADECUADO, y además el RN tiene clínica florida (coriza, pénfigo palmoplantar y pseudoparálisis de Parrot). Nunca usar sangre de cordón ni FTA-ABS para diagnosticar al RN: estudio completo (VDRL periférico, PL, Rx huesos largos) + Penicilina G sódica EV 10 días.',
+        errEscenario: 'RN con coriza, penfigo y pseudoparalisis de Parrot, madre VDRL+ tratada hace 10 dias',
+        errPerla: 'Sifilis MINSAL: tx materno valido exige >=30 dias preparto + pareja + caida titulos; VDRL siempre en sangre periferica (NUNCA cordon) + PL + Rx huesos largos + Penicilina G sodica EV 10 d'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'RN de término de 10 días de vida (parto vaginal sin antecedentes de herpes genital materno) consulta por fiebre de 38,5 °C, irritabilidad y convulsiones focales del hemicuerpo izquierdo. Examen cutáneo y mucoso completamente normal (sin vesículas). LCR: 90 leucocitos/mm³ (80% mononucleares), proteínas 155 mg/dL, glucosa normal y Gram sin bacterias. ¿Cuál es la acción prioritaria más correcta?',
+        options: [
+          'Descartar infección por VHS por ausencia de vesículas cutáneas y antecedentes maternos; tratar solo como meningitis bacteriana.',
+          'Solicitar serología IgM/IgG para VHS en suero y esperar resultado antes de indicar antivirales.',
+          'Sospechar encefalitis herpética neonatal, tomar PCR VHS en LCR, sangre y frotis de superficie e iniciar DE INMEDIATO Aciclovir EV 20 mg/kg/dosis c/8 h (60 mg/kg/d) por 21 días (y luego terapia supresora VO por 6 meses).',
+          'Iniciar Aciclovir EV 10 mg/kg/dosis c/8 h (30 mg/kg/d) por 14 días y suspender sin necesidad de repetir punción lumbar.'
+        ],
+        correct: 2,
+        explain: 'El 60–80% de madres de RN con herpes neonatal no tiene historia ni lesiones, y el 30–40% de las encefalitis por VHS cursa SIN vesículas cutáneas. Ante convulsiones focales + pleocitosis mononuclear en LCR a los 10 d, iniciar Aciclovir EV 20 mg/kg c/8 h (60 mg/kg/d) STAT × 21 d (repetir PCR LCR al día 21) + supresor VO × 6 meses.',
+        errEscenario: 'RN 10 dias febril con convulsiones focales y pleocitosis mononuclear en LCR sin vesiculas',
+        errPerla: 'VHS SNC: 30-40% sin vesiculas y 60-80% sin antecedente materno; iniciar Aciclovir EV 20 mg/kg c/8h (60 mg/kg/d) STAT x 21 d + repetir PCR LCR + supresor VO 6 meses'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Recién nacido de término vigoroso y completamente asintomático, hijo de madre con tamizaje prenatal positivo para Enfermedad de Chagas (IgG anti-Trypanosoma cruzi confirmada por ISP). ¿Cuál afirmación describe correctamente el algoritmo MINSAL Chile y la conducta en este RN?',
+        options: [
+          'Se debe suspender la lactancia materna de inmediato y solicitar IgG anti-T. cruzi al nacer para confirmar la infección.',
+          'Si la primera PCR al nacer resulta negativa se descarta definitivamente la transmisión vertical y no requiere más controles.',
+          'Se debe realizar PCR de T. cruzi al nacer y repetir al 1er–2º mes; si son negativas, el descarte definitivo requiere serología IgG negativa a los 9–12 meses. Si se confirma infección, tratar con Benznidazol o Nifurtimox por 60 días (curación ~95–100%) manteniendo la lactancia materna.',
+          'Solo se tratan los recién nacidos sintomáticos (miocarditis o meningoencefalitis), pues en asintomáticos los antiparasitarios no logran curación.'
+        ],
+        correct: 2,
+        explain: 'Normativa MINSAL Chile de Chagas congénito: 70–90% nacen asintomáticos. NO usar IgG al nacer (es materna); algoritmo con PCR al nacer + PCR 1–2 meses + descarte definitivo con IgG a los 9–12 meses. Si se confirma (2 PCR+ o directo+), tratar a TODOS (asintomáticos y sintomáticos) con Benznidazol o Nifurtimox × 60 d (curación ~95–100%). La lactancia NO está contraindicada.',
+        errEscenario: 'RN asintomatico hijo de madre con Chagas confirmado en tamizaje prenatal MINSAL',
+        errPerla: 'Chagas MINSAL: PCR al nacer + 1-2 m + descarte con IgG 9-12 meses; si positivo tratar con Benznidazol/Nifurtimox x 60 d (curacion ~95-100%) y mantener LM'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Neo" --subtema "TORCH (NEO-24)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha NEO-24" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (iOS oculta la barra de Safari)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    back.href = './index.html';
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

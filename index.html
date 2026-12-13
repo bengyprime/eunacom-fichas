@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>EUNACOM 2027 · Fichas Interactivas</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="EUNACOM" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --tint-primary-bg: rgba(37, 99, 235, 0.09);
+      --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.09);
+      --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #1e293b;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --tint-primary-bg: rgba(59, 130, 246, 0.15);
+        --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.14);
+        --tint-success-bd: rgba(34, 197, 94, 0.4);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --tint-primary-bg: rgba(59, 130, 246, 0.15);
+      --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.14);
+      --tint-success-bd: rgba(34, 197, 94, 0.4);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--fg);
+      font-family: var(--font-sans); font-size: 15px; line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding-top: calc(14px + env(safe-area-inset-top, 0px));
+      padding-bottom: 12px;
+    }
+    .top-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    h1 { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .actions { display: flex; align-items: center; gap: 6px; }
+    button {
+      font-family: inherit; font-size: 12.5px; cursor: pointer;
+      color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 7px 10px;
+    }
+    .search-box {
+      width: 100%; margin-top: 10px;
+      padding: 10px 13px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--fg); font-family: inherit; font-size: 15px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+    .chips {
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+      margin-top: 10px; padding-bottom: 2px;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      white-space: nowrap; font-size: 12.5px; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+    }
+    .chip.active {
+      background: var(--primary); color: var(--primary-fg); border-color: var(--primary);
+    }
+    main { padding: 14px 0 calc(32px + env(safe-area-inset-bottom, 0px)); }
+    .status-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 12px; font-size: 12px; color: var(--muted);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 600; padding: 3px 9px;
+      border-radius: 999px; border: 1px solid var(--border);
+    }
+    .badge-ok { background: var(--tint-success-bg); border-color: var(--tint-success-bd); color: var(--success); }
+    .badge-pri { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); color: var(--primary); }
+    .install-tip {
+      display: none; margin-bottom: 14px; padding: 11px 13px; border-radius: 12px;
+      background: var(--tint-primary-bg); border: 1px solid var(--tint-primary-bd);
+      font-size: 12.5px;
+    }
+    .install-tip-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .list { display: grid; gap: 10px; }
+    .sheet-card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 15px;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .sheet-card:active { transform: scale(0.99); }
+    .sheet-card:hover { border-color: var(--primary); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .card-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .code-tag {
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 6px;
+      background: var(--tint-primary-bg); border: 1px solid var(--tint-primary-bd); color: var(--primary);
+    }
+    .area-tag {
+      font-size: 11.5px; font-weight: 600; color: var(--muted);
+    }
+    .card-title { font-size: 1.05rem; font-weight: 700; margin: 2px 0; }
+    .card-sub { font-size: 12.5px; color: var(--muted); }
+    .arrow { font-size: 18px; color: var(--muted); font-weight: 600; }
+    .empty {
+      text-align: center; padding: 32px 16px; color: var(--muted); font-size: 14px;
+      border: 1px dashed var(--border); border-radius: 12px;
+    }
+    footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top-row">
+        <div>
+          <h1>🩺 EUNACOM 2027</h1>
+          <div class="sub">Fichas Interactivas · PUC + MINSAL</div>
+        </div>
+        <div class="actions">
+          <button id="btnRefresh" type="button" title="Buscar fichas nuevas">🔄</button>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+      <input id="searchInput" class="search-box" type="search" placeholder="Buscar tema (ej. Hiperbilirrubinemia, NEO-08)..." autocomplete="off" />
+      <div id="areaChips" class="chips"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="installTip" class="install-tip">
+      <div class="install-tip-row">
+        <div>
+          <strong>Instálala como App en tu iPhone:</strong> toca el botón <strong>Compartir (↑)</strong> abajo en Safari y elige <strong>"Agregar a inicio"</strong>. Funcionará a pantalla completa y sin internet.
+        </div>
+        <button id="btnCloseTip" type="button" style="padding:2px 7px;">✕</button>
+      </div>
+    </div>
+
+    <div class="status-row">
+      <span id="countLabel"></span>
+      <span id="offlineBadge" class="badge">⏳ Preparando offline...</span>
+    </div>
+
+    <div id="sheetList" class="list"></div>
+
+    <footer>Versión 78aa8229 · Actualizado 2026-12-13 01:49 · 100% anonimizado</footer>
+  </main>
+
+  <script>
+    const SHEETS = [{"file": "Apneas del recien nacido.html", "url": "Apneas%20del%20recien%20nacido.html", "title": "Apneas del recien nacido", "code": "NEO-17", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 25) · Guía AAP BRUE · Compendio UC 2026", "updated": "2026-12-12"}, {"file": "Asfixia perinatal.html", "url": "Asfixia%20perinatal.html", "title": "Asfixia perinatal", "code": "NEO-14", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 12) · Consenso ACOG/AAP · Seminario UC", "updated": "2026-12-12"}, {"file": "Atencion inmediata del RN.html", "url": "Atencion%20inmediata%20del%20RN.html", "title": "Atencion inmediata del RN", "code": "NEO-01", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 4–6) · Dossier EUNACOM Chile (PNI 2026 / NRP 2025)", "updated": "2026-12-12"}, {"file": "Bronconeumonia neonatal.html", "url": "Bronconeumonia%20neonatal.html", "title": "Bronconeumonia neonatal", "code": "NEO-13", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 26 y 31) · Compendio SDR/Sepsis UC 2026", "updated": "2026-12-12"}, {"file": "Cardiopatias congenitas neonatales.html", "url": "Cardiopatias%20congenitas%20neonatales.html", "title": "Cardiopatias congenitas neonatales", "code": "NEO-22", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 46, 49, 50) · Tamizaje Oximetría AAP 2025 · GES Chile", "updated": "2026-12-13"}, {"file": "Cuidados del RN en Puerperio.html", "url": "Cuidados%20del%20RN%20en%20Puerperio.html", "title": "Cuidados del RN en Puerperio", "code": "NEO-02", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 4, 18, 72) · PNI 2026 · Pesquisa NT N° 251 · AAP 2025", "updated": "2026-12-12"}, {"file": "Encefalopatia hipoxico isquemica.html", "url": "Encefalopatia%20hipoxico%20isquemica.html", "title": "Encefalopatia hipoxico isquemica", "code": "NEO-15", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 12) · Consenso MINSAL/SOCHIPE/NICHD · Hipotermia Terapéutica", "updated": "2026-12-12"}, {"file": "Enfermedad de membrana hialina.html", "url": "Enfermedad%20de%20membrana%20hialina.html", "title": "Enfermedad de membrana hialina", "code": "NEO-11", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 27, 38, 43) · European RDS 2022/2023 · GES Chile", "updated": "2026-12-12"}, {"file": "Hijo de madre diabetica.html", "url": "Hijo%20de%20madre%20diabetica.html", "title": "Hijo de madre diabetica", "code": "NEO-07", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 10) · Dossier EUNACOM Chile (Cap. 3)", "updated": "2026-12-12"}, {"file": "Hiperbilirrubinemia.html", "url": "Hiperbilirrubinemia.html", "title": "Hiperbilirrubinemia", "code": "NEO-08", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 57) · AAP 2022 · NASPGHAN 2025", "updated": "2026-12-12"}, {"file": "Hipoalimentacion neonatal.html", "url": "Hipoalimentacion%20neonatal.html", "title": "Hipoalimentacion neonatal", "code": "NEO-21", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 17, 18, 68) · Seminario Hidratación UC · Dossier EUNACOM", "updated": "2026-12-13"}, {"file": "Hipocalcemia neonatal.html", "url": "Hipocalcemia%20neonatal.html", "title": "Hipocalcemia neonatal", "code": "NEO-20", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 20) · Homeostasis Ca/P/Mg · Dossier/EUNACOM", "updated": "2026-12-12"}, {"file": "Hipoglicemia neonatal.html", "url": "Hipoglicemia%20neonatal.html", "title": "Hipoglicemia neonatal", "code": "NEO-06", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 19) · Dossier EUNACOM Chile (AAP / PES 2015)", "updated": "2026-12-12"}, {"file": "Infecciones congenitas TORCH.html", "url": "Infecciones%20congenitas%20TORCH.html", "title": "Infecciones congenitas TORCH", "code": "NEO-24", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 21–23) · Normativa MINSAL Chile (Sífilis, Chagas, VIH)", "updated": "2026-12-13"}, {"file": "Poliglobulia neonatal.html", "url": "Poliglobulia%20neonatal.html", "title": "Poliglobulia neonatal", "code": "NEO-05", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 60) · Dossier EUNACOM Chile (Cap. 5)", "updated": "2026-12-12"}, {"file": "Prematurez extrema.html", "url": "Prematurez%20extrema.html", "title": "Prematurez extrema", "code": "NEO-19", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 7, 34, 35, 51) · Red Neocosur UC · GES Prematurez Chile", "updated": "2026-12-12"}, {"file": "Prematuro tardio.html", "url": "Prematuro%20tardio.html", "title": "Prematuro tardio", "code": "NEO-09", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 8) · Dossier EUNACOM Chile (Cap. 3) · Compendio UC", "updated": "2026-12-12"}, {"file": "Reanimacion neonatal NRP 2025.html", "url": "Reanimacion%20neonatal%20NRP%202025.html", "title": "Reanimacion neonatal NRP 2025", "code": "NEO-03", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 13) · NRP 9ª Ed. (AHA/AAP 2025) · Dossier EUNACOM", "updated": "2026-12-12"}, {"file": "Recien nacido PEG y GEG.html", "url": "Recien%20nacido%20PEG%20y%20GEG.html", "title": "Recien nacido PEG y GEG", "code": "NEO-18", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 3 y 11) · Curvas Alarcón-Pittaluga Chile · Dossier EUNACOM", "updated": "2026-12-12"}, {"file": "Sepsis neonatal.html", "url": "Sepsis%20neonatal.html", "title": "Sepsis neonatal", "code": "NEO-16", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 24) · EOS Calculator / AAP · Compendio UC 2026", "updated": "2026-12-12"}, {"file": "Sindrome aspirativo meconial.html", "url": "Sindrome%20aspirativo%20meconial.html", "title": "Sindrome aspirativo meconial", "code": "NEO-12", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 29, 30, 33) · NRP 9ª Ed. 2025 · Compendio SDR UC", "updated": "2026-12-12"}, {"file": "Taquipnea transitoria del RN.html", "url": "Taquipnea%20transitoria%20del%20RN.html", "title": "Taquipnea transitoria del RN", "code": "NEO-10", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 26 y 28) · Compendio SDR UC 2026", "updated": "2026-12-12"}, {"file": "Termorregulacion neonatal.html", "url": "Termorregulacion%20neonatal.html", "title": "Termorregulacion neonatal", "code": "NEO-04", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 9) · Dossier EUNACOM Chile (Cap. 2) · OMS", "updated": "2026-12-12"}, {"file": "Trisomia 21.html", "url": "Trisomia%2021.html", "title": "Trisomia 21", "code": "NEO-23", "area": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 14) · AAP 2022 · Compendio UC 2026 · MINSAL Chile", "updated": "2026-12-13"}];
+    let activeArea = 'Todas';
+
+    // Tema persistente
+    const rootEl = document.documentElement;
+    try {
+      const saved = localStorage.getItem('eunacom-theme');
+      if (saved === 'light' || saved === 'dark') rootEl.setAttribute('data-theme', saved);
+    } catch (e) {}
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const cur = rootEl.getAttribute('data-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const next = (cur ? cur === 'dark' : prefersDark) ? 'light' : 'dark';
+      rootEl.setAttribute('data-theme', next);
+      try { localStorage.setItem('eunacom-theme', next); } catch (e) {}
+    });
+
+    // Tip de instalación solo en iPhone Safari cuando aún no está instalada
+    (function () {
+      const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+      let dismissed = false;
+      try { dismissed = localStorage.getItem('eunacom-tip-closed') === '1'; } catch (e) {}
+      if (isIos && !isStandalone && !dismissed) {
+        document.getElementById('installTip').style.display = 'block';
+      }
+      document.getElementById('btnCloseTip').addEventListener('click', () => {
+        document.getElementById('installTip').style.display = 'none';
+        try { localStorage.setItem('eunacom-tip-closed', '1'); } catch (e) {}
+      });
+    })();
+
+    // Filtros por área
+    const areas = ['Todas', ...Array.from(new Set(SHEETS.map(s => s.area))).sort()];
+    const chipBox = document.getElementById('areaChips');
+    function renderChips() {
+      chipBox.innerHTML = areas.map(a =>
+        `<button type="button" class="chip ${a === activeArea ? 'active' : ''}" data-area="${a}">${a}</button>`
+      ).join('');
+      chipBox.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+        activeArea = b.dataset.area;
+        renderChips();
+        renderList();
+      }));
+    }
+
+    function norm(s) {
+      return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function renderList() {
+      const q = norm(document.getElementById('searchInput').value.trim());
+      const filtered = SHEETS.filter(s => {
+        if (activeArea !== 'Todas' && s.area !== activeArea) return false;
+        if (!q) return true;
+        return norm(s.title + ' ' + s.code + ' ' + s.area + ' ' + s.subtitle).includes(q);
+      });
+      document.getElementById('countLabel').textContent =
+        `${filtered.length} ${filtered.length === 1 ? 'ficha disponible' : 'fichas disponibles'}`;
+      const listEl = document.getElementById('sheetList');
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="empty">No hay fichas que coincidan con tu búsqueda.</div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(s => `
+        <a class="sheet-card" href="./${s.url}">
+          <div class="card-top">
+            <div class="card-badges">
+              ${s.code ? `<span class="code-tag">${s.code}</span>` : ''}
+              <span class="area-tag">${s.area} · ${s.updated}</span>
+            </div>
+            <span class="arrow">›</span>
+          </div>
+          <div class="card-title">${s.title}</div>
+          <div class="card-sub">${s.subtitle}</div>
+        </a>
+      `).join('');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderList);
+    renderChips();
+    renderList();
+
+    // Service Worker para funcionamiento 100% offline en iPhone
+    const badge = document.getElementById('offlineBadge');
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').then(reg => {
+        if (reg.active) {
+          badge.textContent = '✓ Listo sin conexión';
+          badge.className = 'badge badge-ok';
+        }
+        navigator.serviceWorker.ready.then(() => {
+          badge.textContent = '✓ Listo sin conexión';
+          badge.className = 'badge badge-ok';
+        });
+      }).catch(() => {
+        badge.textContent = 'Modo web activo';
+      });
+    } else {
+      badge.textContent = 'Vista local';
+      badge.className = 'badge badge-pri';
+    }
+
+    document.getElementById('btnRefresh').addEventListener('click', async () => {
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg) await reg.update();
+        }
+      } catch (e) {}
+      location.reload();
+    });
+  </script>
+</body>
+</html>

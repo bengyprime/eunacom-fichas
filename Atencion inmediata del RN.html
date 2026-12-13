@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="NEO-01" />
+  <meta name="eunacom-area" content="Neonatología" />
+  <meta name="eunacom-subtitle" content="Manual Dr. Tapia 4ª Ed. (Cap. 4–6) · Dossier EUNACOM Chile (PNI 2026 / NRP 2025)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>NEO-01 · Atención Inmediata del Recién Nacido (AIRN) — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08);
+      --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08);
+      --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09);
+      --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08);
+      --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22);
+      --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #1e293b;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14);
+        --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13);
+        --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13);
+        --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13);
+        --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30);
+        --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14);
+      --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13);
+      --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13);
+      --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13);
+      --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30);
+      --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px;
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; padding: 2px 8px;
+      border-radius: 6px; border: 1px solid var(--border);
+    }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); }
+    .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); }
+    .txt-error   { color: var(--error); }
+    .txt-muted   { color: var(--muted); }
+    .txt-xs { font-size: 12px; }
+    .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; }
+    .fw-semi { font-weight: 600; }
+
+    button {
+      font-family: inherit; font-size: 12px; cursor: pointer;
+      color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary); font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .seg-group button {
+      border: none; background: transparent; padding: 4px 9px;
+      border-radius: 6px; color: var(--muted); font-weight: 600;
+    }
+    .seg-group button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+      margin-bottom: -7px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; background: transparent; border: none;
+      border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+      padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active {
+      color: var(--primary); border-bottom-color: var(--primary);
+    }
+
+    /* Layout Helpers */
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--card-border);
+      border-radius: 9px; padding: 10px 12px;
+    }
+    .box-tint {
+      border: 1px solid; border-radius: 10px; padding: 11px 13px;
+    }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Step badges */
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+
+    /* Cloze / Active Recall */
+    .cloze {
+      display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px;
+      transition: all 0.15s ease;
+    }
+    body.recall-mode .cloze:not(.revealed) {
+      background: var(--cloze-bg); color: transparent; user-select: none;
+      cursor: pointer; border: 1px dashed var(--cloze-bd);
+    }
+    body.recall-mode .cloze.revealed {
+      background: var(--tint-success-bg); color: var(--fg);
+      border: 1px solid var(--tint-success-bd); cursor: pointer;
+    }
+
+    /* Focus UC vs EUNACOM */
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    body.focus-uc .hl-uc { outline: 2px solid var(--primary); outline-offset: 1px; }
+    body.focus-eunacom .hl-eu { outline: 2px solid var(--success); outline-offset: 1px; }
+
+    /* Recall banner */
+    .recall-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px;
+    }
+    .link-btn {
+      background: none; border: none; padding: 0; text-decoration: underline;
+      font-weight: 600; color: var(--primary);
+    }
+
+    /* Inputs & Quiz */
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    input[type="number"] {
+      width: 72px; padding: 4px 6px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--fg); font-family: var(--font-mono); font-size: 12px;
+    }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box {
+      margin: 0; padding: 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--card-border);
+      overflow-x: auto; font-size: 12px; white-space: pre-wrap;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+    .apgar-row {
+      display: grid; grid-template-columns: 1fr; gap: 6px;
+      padding: 8px 10px; border-radius: 9px; border: 1px solid var(--card-border); background: var(--bg);
+    }
+    @media (min-width: 640px) {
+      .apgar-row { grid-template-columns: 150px 1fr; align-items: center; }
+    }
+    .apgar-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .apgar-btn { text-align: left; padding: 6px 8px; font-size: 11.5px; line-height: 1.3; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-primary txt-primary mono">NEO-01</span>
+            <h1>Atención Inmediata del Recién Nacido (AIRN)</h1>
+            <span class="pill pill-round tint-success txt-success">Proc · Realizar (Dx/Tx/Seg)</span>
+          </div>
+          <div class="subtitle">Manual Dr. Tapia 4ª Ed. (Cap. 4–6, págs. 45–62; Cap. 9) · Dossier EUNACOM Chile (PNI 2026 / NRP 2025 / PNA NT 251)</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Ruta sugerida para estudiar desde 0:</strong> 🧬 Fisiología y FR → 🔍 Clínica y Dx → 💊 Tratamiento y Compl. → 🧭 Decisor → 🎯 Casos. Usa <strong>⚡ 1-Minuto</strong> antes de turno en maternidad, seminario UC o prueba EUNACOM.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">T° Sala de Partos</div>
+            <div class="stat-val"><span class="cloze">24–26 °C</span></div>
+            <div class="txt-xs txt-muted">Local AI: <span class="cloze">27–28 °C</span> (sin corrientes)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Clampeo diferido</div>
+            <div class="stat-val"><span class="cloze">≥60 seg</span></div>
+            <div class="txt-xs txt-muted">NRP 25 · Puerp. <span class="cloze">2–3 min</span> · 3 vasos</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">NO secar → Bolsa poliet.</div>
+            <div class="stat-val"><span class="cloze">&lt;32–33 s / &lt;1.500 g</span></div>
+            <div class="txt-xs txt-muted">Directo húmedo + gorro</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Vitamina K IM (muslo)</div>
+            <div class="stat-val"><span class="cloze">1,0 / 0,5 mg</span></div>
+            <div class="txt-xs txt-muted">&gt;2 kg / &lt;2 kg (<span class="cloze">0,3 mg</span> &lt;1 kg)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Apgar normal (1' y 5')</div>
+            <div class="stat-val"><span class="cloze">7–10 pts</span></div>
+            <div class="txt-xs txt-muted">Si &lt;7 a 5': c/5' hasta <span class="cloze">20 min</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Eliminación normal</div>
+            <div class="stat-val"><span class="cloze">&lt;48 horas</span></div>
+            <div class="txt-xs txt-muted">Orina <span class="cloze">100%</span> · Meconio <span class="cloze">99%</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Baja de peso fisiológica</div>
+            <div class="stat-val"><span class="cloze">≤10%</span></div>
+            <div class="txt-xs txt-muted">Alerta <span class="cloze">&gt;7%</span> LME · recup. d 7–10</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">PROHIBIDO de rutina</div>
+            <div class="stat-val"><span class="cloze">Aspirar / Sonda</span></div>
+            <div class="txt-xs txt-muted">Riesgo vagal, bradicardia y trauma</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Sala de Partos — Realizar)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Anticipación prenatal y ambiente:</strong> Haz las 4 preguntas previas (<em>EG esperada, líquido amniótico claro, FR adicionales, plan de manejo del cordón</em>), chequea equipo de reanimación y asegura sala a <span class="cloze">24–26 °C</span> (unidad AI <span class="cloze">27–28 °C</span>).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Evaluación rápida al nacer (0–30 s):</strong> ¿Término? ¿Buen tono? ¿Respira o llora? Si alguno es NO → pasos iniciales / reanimación. <strong>NUNCA esperes el Apgar al 1'</strong> para iniciar VPP.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Manejo térmico + clampeo del cordón:</strong> Vigoroso ≥32–33 s → secar, retirar paño húmedo, gorro, <strong>apego piel a piel 1–2 h</strong> + 1ª mamada &lt;1 h + clampeo diferido <span class="cloze">≥60 s</span> (verificar <strong>2 arterias + 1 vena</strong>). Si <span class="cloze">&lt;32–33 s o &lt;1.500 g</span> → <strong>NO secar</strong>, directo a bolsa de polietileno + gorro.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Examen inmediato, antropometría y brazalete (post-apego en vigoroso):</strong> Apgar 1' y 5', identificación madre-hijo con lectura en voz alta, EG (eco &lt;12 s &gt; Ballard/Capurro), curvas <strong>Alarcón-Pittaluga</strong> y descarte de malformaciones mayores / trauma obstétrico.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Profilaxis, PNI 2026 y vigilancia transición:</strong> Vit K IM (protegida de luz), profilaxis ocular, muestra cordón (Grupo/Rh/Coombs), <strong>VHB &lt;24 h</strong> (HBsAg+: VHB+IGHB &lt;12 h), <strong>BCG ≥2 kg</strong> sin CI, <strong>Nirsevimab</strong> (campaña) y supervisión visual continua (evitar colapso neonatal).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 7 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Esperar Apgar al 1' para reanimar:</strong> FC <span class="cloze">&lt;100 lpm</span>, apnea o gasping exigen VPP inmediata; Apgar solo evalúa respuesta y evolución.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Secar a un RNPT &lt;32–33 s o &lt;1.500 g:</strong> Pierde <span class="cloze">0,3 °C/min</span> por evaporación → directo húmedo a bolsa de polietileno (baja hipotermia, HIV y ROP).</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Colapso postnatal súbito (Tapia p. 47):</strong> <span class="cloze">1/3</span> ocurre en primeras <span class="cloze">2 h</span> con <span class="cloze">50%</span> mortalidad; evitar prono sin vigilancia, 1ª lactancia sola y celulares.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Abdomen excavado + distrés respiratorio:</strong> Sospechar <span class="cloze">hernia diafragmática congénita</span> → NO ventilar con bolsa-máscara; intubar + SNG.</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Masa cefálica que cruza suturas + shock:</strong> <span class="cloze">Hemorragia subgaleal</span> (subaponeurótica) → anemia aguda, shock hipovolémico y CID (urgencia vital).</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Sin orina o meconio a las 48 h / vómito bilioso:</strong> Malformación nefrourológica u obstrucción digestiva (ano imperforado, Hirschsprung, íleo meconial/FQ, atresia).</div>
+          <div class="subcard span-2-sm" style="background:var(--card);"><strong>7. Fiebre ≥38,0 °C (&lt;28 d), baja peso &gt;10% o alta sin serología materna:</strong> Descartar <strong>sepsis</strong> y <strong>deshidratación hipernatrémica</strong> (corregir Na ≤10–12 mEq/L/24 h); por <strong>NGT 0194</strong> ningún RN egresa sin conocer <strong>VDRL/RPR y VIH maternos</strong>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">💎 Perlas Rápidas para Seminario UC + EUNACOM</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard"><strong>Arteria umbilical única (2 vasos):</strong> Hallazgo al ligar el cordón → obliga a descartar <span class="cloze">malformaciones renales y cardíacas</span>.</div>
+          <div class="subcard"><strong>Retardo caída cordón &gt;2 semanas (Tapia p. 48):</strong> Causa más frecuente = <span class="cloze">exceso de aseo</span>. Descartar 3 patologías: <span class="cloze">hipotiroidismo, uraco persistente y LAD</span>.</div>
+          <div class="subcard"><strong>Uso precoz de sustitutos en UC (Tapia p. 47):</strong> Disminuyó la LME al mes de <span class="cloze">74% a 60%</span>. Priorizar apego y 1ª mamada en la 1ª hora.</div>
+          <div class="subcard"><strong>Erb-Duchenne vs Klumpke:</strong> En <strong>Erb (C5–C6)</strong> la prensión palmar está <span class="cloze">intacta</span> (Moro abolido); en <strong>Klumpke (C8–T1)</strong> falta prensión palmar y tiene peor pronóstico.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiología de la Transición Cardiorrespiratoria (Fetal → Extrauterina)</div>
+        <div class="grid grid-4">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">A. Circulación Fetal</div>
+            <p><strong>RVP muy alta</strong> (vasoconstricción hipóxica + líquido alveolar) y <strong>RVS baja</strong> (placenta). Flujo pulmonar <span class="cloze">&lt;10%</span> del GC. Tres cortocircuitos: <em>ductus venoso, foramen oval y ductus arterioso</em>.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">B. Clearance Líquido Pulmonar</div>
+            <p>Trabajo de parto y catecolaminas activan <span class="cloze">canales epiteliales de Na⁺ (ENaC)</span> que reabsorben el líquido alveolar; la 1ª respiración expande los alvéolos. Cesárea sin TP → menos ENaC → <strong>TTRN</strong>.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">C. Caída RVP y ↑ RVS</div>
+            <p>El O₂ alveolar desploma la <strong>RVP</strong> (aumenta masivamente el flujo pulmonar). Pinzar el cordón excluye la placenta → <strong>↑ RVS</strong> → presión AI &gt; AD → cierre funcional del <span class="cloze">foramen oval</span>.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">D. Ductus y Saturación</div>
+            <p>↑ PaO₂ + caída de PGE₂ cierran el <strong>ductus arterioso</strong>: funcional <span class="cloze">24–96 h</span>, anatómico <span class="cloze">2–3 sem</span>. Los RNT nacen cianóticos y logran SpO₂ <span class="cloze">&gt;80% a los 5 min</span> (Tapia Fig. 5-1; preductal &gt; postductal).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Períodos de Transición de Desmond (Tapia Fig. 4-1, págs. 46–47) + Colapso Postnatal Súbito</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <span class="fw-bold txt-primary">1er Período de Reactividad</span>
+              <span class="pill mono">0–30 min</span>
+            </div>
+            <ul>
+              <li>Descarga simpática: alerta, llanto, ruidos cardíacos fuertes.</li>
+              <li>FC sube hasta <span class="cloze">180 lpm</span> (primeros 3 min); FR <span class="cloze">60–80 rpm</span> irregular, discreto aleteo/retracción y estertores húmedos.</li>
+              <li>Presencia de <strong>mucus oral</strong>; sin ruidos intestinales; <strong>T° cutánea siempre desciende</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <span class="fw-bold txt-success">Período de Sueño / Reposo</span>
+              <span class="pill mono">2 a 6 horas</span>
+            </div>
+            <ul>
+              <li>Menor reactividad; tiende a dormirse tranquilo.</li>
+              <li>FC baja a <span class="cloze">120–140 lpm</span>; FR <span class="cloze">&lt;60 rpm</span> (sin llanto).</li>
+              <li>Desaparece el mucus; comienzan los <strong>ruidos intestinales</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <span class="fw-bold txt-warning">2º Período de Reactividad</span>
+              <span class="pill mono">~4–6 a 10–12 h</span>
+            </div>
+            <ul>
+              <li>Despierta con buena respuesta; actividad variable (arcadas/vómito ocasional).</li>
+              <li>Reaparece <strong>mucus/secreciones</strong> y labilidad de FC ante estímulos.</li>
+              <li><strong>Clásico UC:</strong> el paso de <span class="cloze">meconio</span> puede gatillar <strong>bradicardia o taquicardia transitoria</strong>.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="txt-muted"><em>Nota Tapia p. 47:</em> Anestesia, calmantes o tranquilizantes maternos alteran estos períodos. Supervisar signos vitales cada 30–60 min en transición.</p>
+
+        <div class="box-tint tint-error stack-sm" style="margin-top:6px;">
+          <div class="fw-bold txt-error">🚨 Colapso Postnatal Súbito / Colapso Neonatal (Pregunta Clásica UC — Tapia p. 47)</div>
+          <div class="grid grid-2">
+            <p><strong>Epidemiología y gravedad:</strong> Incidencia <span class="cloze">2,6–133 / 100.000</span> partos. <strong>Un tercio</strong> ocurre en las primeras <span class="cloze">2 horas de vida</span>; mortalidad <span class="cloze">50%</span> y la mitad de sobrevivientes queda con secuelas neurológicas severas.</p>
+            <p><strong>FR y prevención:</strong> <span class="cloze">Apego en prono</span> (obstrucción nariz/boca contra pecho), <strong>madres primigestas</strong>, <strong>1ª lactancia no supervisada</strong> y <strong>distractores (celulares)</strong>. Protocolo UC: <strong>supervisión visual continua</strong> verificando vía aérea libre, color y tono.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Termorregulación Neonatal (Tapia Cap. 9, págs. 75–81)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Fisiología y Consecuencias del Frío</div>
+            <p>• Alta relación superficie/masa, piel fina y termogénesis química <strong>sin escalofríos</strong> por <span class="cloze">grasa parda</span> (noradrenalina → UCP-1; escasa en prematuros).</p>
+            <p>• <strong>Estrés por frío:</strong> vasoconstricción periférica y pulmonar + ↑ consumo O₂ y glucosa → <span class="cloze">hipoglicemia, acidosis metabólica e HTPP</span>.</p>
+            <p>• <strong>4 mecanismos de pérdida:</strong> <strong>Evaporación</strong> (la más rápida al nacer: <span class="cloze">0,3 °C/min</span> si húmedo), <strong>Conducción</strong> (superficie fría), <strong>Convección</strong> (aire/gases fríos) y <strong>Radiación</strong> (paredes frías).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Ambiente Térmico Neutral (Tapia Tabla 9-1) y Equipos</div>
+            <ul>
+              <li><code>&lt;1.200 g</code>: <span class="cloze">34,0 °C</span> · <code>1.200–1.500 g</code>: <span class="cloze">33,5 °C</span></li>
+              <li><code>1.501–2.500 g</code>: <span class="cloze">32,0–32,5 °C</span> · <code>&gt;2.500 g</code>: <span class="cloze">31,3–31,9 °C</span></li>
+            </ul>
+            <p>• <strong>Calefactor radiante:</strong> útil en reanimación/procedimientos pero <strong>aumenta pérdidas insensibles</strong> → pasar a <strong>incubadora de doble pared</strong> apenas se estabilice. Nunca usar cúpula de plástico rígido bajo calefactor (bloquea energía radiante; usar plástico flexible).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">4. Factores de Riesgo — Separación Estratégica</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">A. FR que CAMBIAN CONDUCTA inmediata en Sala de Partos</div>
+            <ul>
+              <li><strong>Prematurez &lt;32–33 s o &lt;1.500 g:</strong> <span class="cloze">NO secar</span> → directo a bolsa polietileno + gorro + colchón térmico.</li>
+              <li><strong>DPPNI, metrorragia severa, SFA con RN deprimido, circular irreductible, RCIU Doppler alterado, malformaciones abiertas (gastrosquisis/onfalocele/MMC), anestesia general:</strong> <span class="cloze">clampeo precoz (&lt;30 s)</span> + gases de cordón.</li>
+              <li><strong>Madre HBsAg (+) o desconocida:</strong> VHB + <span class="cloze">IGHB 0,5 mL IM</span> en muslo contralateral antes de <span class="cloze">12 h</span>.</li>
+              <li><strong>Peso &lt;2.000 g:</strong> Vit K <span class="cloze">0,5 mg</span> (0,3 mg si &lt;1 kg) y diferir BCG; <strong>VIH(+) o biológicos maternos:</strong> contraindicación BCG al nacer.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">B. FR que exigen VIGILANCIA / Transición Dirigida (Tapia p. 45)</div>
+            <ul>
+              <li><strong>HMD, PEG (IP &lt;2,2), GEG, prematuro tardío:</strong> HGT seriado y Hto (riesgo hipoglicemia y poliglobulia).</li>
+              <li><strong>Macrosomía / distocia de hombros / IMC materno &gt;30:</strong> buscar fractura clavícula, Erb-Duchenne y hematoma subgaleal/cefalohematoma.</li>
+              <li><strong>Riesgo infeccioso / sangrado preparto:</strong> observación estrecha ± hemograma/Hto según protocolo.</li>
+              <li><strong>Primigesta, cesárea, prematuro tardío:</strong> refuerzo LME y vigilancia de baja ponderal &gt;7% e ictericia.</li>
+              <li><strong>FR GES Displasia de Caderas (DLC):</strong> sexo femenino, presentación podálica, AF 1er grado, deformidades pie/tortícolis.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA Y DX ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Puntaje de Apgar (Tapia Tabla 5-1, p. 53) y Edad Gestacional (Cap. 5)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parámetro</th>
+                <th class="txt-error">0 puntos</th>
+                <th class="txt-warning">1 punto</th>
+                <th class="txt-success">2 puntos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="fw-semi">Frecuencia cardíaca</td><td>Ausente</td><td><span class="cloze">&lt;100 lpm</span></td><td><span class="cloze">&gt;100 lpm</span></td></tr>
+              <tr><td class="fw-semi">Esfuerzo respiratorio</td><td>Ausente</td><td>Débil, irregular</td><td>Llanto vigoroso</td></tr>
+              <tr><td class="fw-semi">Tono muscular</td><td>Flacidez total</td><td>Cierta flexión</td><td>Movimientos activos</td></tr>
+              <tr><td class="fw-semi">Irritabilidad refleja</td><td>No hay respuesta</td><td>Reacción discreta (muecas)</td><td>Llanto</td></tr>
+              <tr><td class="fw-semi">Color</td><td>Cianosis total</td><td>Cuerpo rosado, cianosis distal</td><td>Rosado</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-2" style="margin-top:8px;">
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Interpretación y Limitaciones del Apgar</div>
+            <p>• Se evalúa al <strong>1' y 5'</strong> (normal <span class="cloze">7–10</span>; Tapia: 8–10 óptimo). Si a los 5' es <strong>&lt;7</strong>, repetir cada <strong>5 min hasta los 20 min</strong>.</p>
+            <p>• <strong>Limitaciones:</strong> <strong>NO guía el inicio de la reanimación</strong>; bajo valor pronóstico aislado al 1'; en <strong>prematuros de muy bajo peso</strong> tono y reflejos son menores por inmadurez. La persistencia baja &gt;5' y la curva de recuperación predicen mejor el pronóstico.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Evaluación de Edad Gestacional (Tapia Cap. 5)</div>
+            <p>• <strong>Gold standard obstétrico:</strong> <span class="cloze">Ecografía precoz &lt;12 sem</span> (error ±3 días; manda sobre el examen físico si es confiable).</p>
+            <p>• <strong>Postnatal (óptimo &lt;48 h, precisión ±2 sem / ±9 d):</strong> <strong>Ballard expandido</strong> (6 signos neuromusculares + 6 físicos, útil incluso en extremos 20–44 s y enfermos), <strong>Capurro</strong> (estándar maternidades chilenas), <strong>Usher</strong> (5 signos físicos, poco afectado por RCIU salvo nódulo mamario) y <strong>Dubowitz</strong> (realizar &gt;24 h; no apto en extremos).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Antropometría Chilena — Curvas Alarcón-Pittaluga (2010) e Índice Ponderal</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Clasificación y Fórmula del Índice Ponderal (IP)</div>
+            <p>• <strong>Adecuación PN/EG:</strong> <span class="cloze">PEG severo &lt;p3</span> · <span class="cloze">PEG &lt;p10</span> · <strong>AEG p10–p90</strong> · <span class="cloze">GEG &gt;p90</span>.</p>
+            <p>• <strong>IP = <span class="cloze">(Peso en g × 100) / (Talla en cm)³</span></strong> → separa <strong>PEG armónico/simétrico</strong> (IP ≥p10) vs <strong>PEG disarmónico/asimétrico</strong> por insuficiencia placentaria tardía (IP &lt;p10; corte práctico Tapia Cap. 19: <span class="cloze">IP &lt;2,2</span> = alto riesgo de <strong>hipoglicemia y poliglobulia</strong>).</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>EG (s)</th><th>p10 (g)</th><th>p50 (g)</th><th>p90 (g)</th><th>IP p10–p90</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono fw-semi">35</td><td>2.226</td><td>2.629</td><td>3.064</td><td>2,25–2,86</td></tr>
+                <tr><td class="mono fw-semi">37</td><td>2.596</td><td>3.036</td><td>3.529</td><td>2,33–2,92</td></tr>
+                <tr><td class="mono fw-semi">38</td><td>2.760</td><td>3.218</td><td>3.734</td><td>2,37–2,95</td></tr>
+                <tr><td class="mono fw-semi">39</td><td>2.904</td><td>3.378</td><td>3.913</td><td>2,41–2,98</td></tr>
+                <tr><td class="mono fw-semi">40</td><td>3.024</td><td>3.514</td><td>4.061</td><td>2,45–3,01</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Examen Físico en 4 Instancias: Hallazgos Normales vs. Malformaciones/Patología</div>
+        <p class="txt-muted">4 evaluaciones obligatorias (Tapia p. 45): (1) Inmediata al nacer, (2) Transición (&lt;12 h), (3) Puerperio diario (6–24 h+) y (4) Examen médico completo previo al alta. Signos vitales normales: FC <span class="cloze">100–180</span> (reposo hasta 70 normal), FR <span class="cloze">40–60</span> (pausas periódicas ≤3–5 s normales), T° axilar <span class="cloze">36,5–37,4 °C</span>.</p>
+        <div class="grid grid-3" style="margin-top:6px;">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. Cráneo, Cara y Vía Aérea</div>
+            <p>• Fontanela anterior <span class="cloze">1–4 cm</span>; posterior <span class="cloze">&lt;1 cm</span> (si grande: hipotiroidismo o HIC). Sutura escamosa nunca separada.</p>
+            <p>• <strong>Rojo pupilar bilateral</strong> obligatorio (descartar catarata/retinoblastoma). Hemorragias subconjuntivales = benignas.</p>
+            <p>• <strong>Nariz/boca:</strong> RN respirador nasal → si distrés, descartar <strong>atresia de coanas</strong>; palpar paladar (perlas de Ebstein = normales); retirar dientes natales solo si sueltos.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">2. Tórax, Cardiovascular y Abdomen</div>
+            <p>• Palpar <strong>clavículas</strong> (fractura en macrosómicos). Soplo sistólico funcional puede oírse &lt;24 h; si persiste &gt;24 h estudiar.</p>
+            <p>• Palpar <strong>pulsos femorales</strong> (coartación aórtica) + <strong>SpO₂ pre/postductal</strong> (<span class="only-uc">UC agrega PA 4 extremidades</span>).</p>
+            <p>• Hígado normal hasta 2–3 cm BRC. <strong>Abdomen excavado + distrés = hernia diafragmática</strong>. Verificar <strong>ano permeable</strong>, 3 vasos en cordón y testículos descendidos en RNT.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">3. Caderas (GES DLC), Piel y Neuro</div>
+            <p>• <strong>Ortolani</strong> (abduce + empuja anterior → <em>reduce</em> cadera luxada) y <strong>Barlow</strong> (aduce + presiona posterior → <em>luxa</em> cadera inestable); abducción <span class="cloze">&lt;60°</span> es anormal (asimetría de pliegues poco sensible).</p>
+            <p>• <strong>Benignos frecuentes:</strong> acrocianosis, eritema tóxico (2º–3º d, eosinófilos), mancha mongólica, milium, hipertrofia mamaria/leche (~5º d, <strong>no exprimir</strong>), pseudomenstruación, uratos anaranjados.</p>
+            <p>• Tono flexor simétrico y reflejos arcaicos (Moro, prensión, búsqueda, succión, marcha).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">4. Diagnóstico Diferencial de Trauma Obstétrico (Tapia Cap. 6, págs. 59–62)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lesión Craneal</th>
+                <th>Plano Anatómico</th>
+                <th>¿Cruza Suturas?</th>
+                <th>Evolución y Riesgos Críticos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semi txt-success">Bolsa serosanguínea (Caput)</td>
+                <td>Edema subcutáneo cuero cabelludo</td>
+                <td><span class="cloze">SÍ cruza</span></td>
+                <td>Presente al nacer; desaparece en <span class="cloze">24–48 h</span>. Sin complicaciones ni tx.</td>
+              </tr>
+              <tr>
+                <td class="fw-semi txt-warning">Cefalohematoma</td>
+                <td>Hemorragia <span class="cloze">subperióstica</span> (2% RN, parietal)</td>
+                <td><span class="cloze">NO cruza</span></td>
+                <td>Aparece/crece en horas; reabsorbe en semanas–meses. <strong>5% fx lineal</strong> (sin tx); ↑ riesgo <strong>hiperbilirrubinemia</strong>. <strong>NUNCA puncionar.</strong></td>
+              </tr>
+              <tr>
+                <td class="fw-semi txt-error">Hemorragia subgaleal</td>
+                <td>Subaponeurótica (epicráneo)</td>
+                <td><span class="cloze">SÍ cruza</span> (fluctuante)</td>
+                <td><strong>URGENCIA VITAL:</strong> gran volumen de sangre → <span class="cloze">anemia aguda, shock hipovolémico y CID</span> + ictericia.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-3" style="margin-top:8px;">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Parálisis de Erb-Duchenne (<span class="cloze">C5–C6</span>)</div>
+            <p>Más común (plexo braquial 0,1–0,2%; principal FR: <strong>IMC materno &gt;30</strong>). Brazo en <strong>aducción + rotación interna</strong>, codo extendido, antebrazo pronado y muñeca flectada. <strong>Moro abolido</strong>, <span class="cloze">prensión palmar intacta</span>. 1/4 asocia parálisis frénica. Resuelve &lt;1 año (persiste solo 5–8%).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Parálisis de Klumpke (<span class="cloze">C8–T1</span>)</div>
+            <p>Muy rara (porción inferior del plexo). Compromete musculatura intrínseca de la mano: <span class="cloze">falta prensión palmar</span> (puede asociar síndrome de Horner). <strong>Peor pronóstico:</strong> solo ~<span class="cloze">40%</span> resuelve antes del año.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Fx Clavícula, Facial y Máscara Equimótica</div>
+            <p>• <strong>Fx clavícula (0,4–2%):</strong> macrosomía, distocia hombros, &gt;37 s. Crepitación o tallo verde (dolor + Moro asimétrico; callo tardío). Manejo suave, sin inmovilización rígida.</p>
+            <p>• <strong>Parálisis facial periférica:</strong> ojo abierto + frente lisa (parche + lágrimas; resuelve ~2 sem; descartar Möbius). <strong>Máscara equimótica</strong> (circular de cordón): color violáceo + petequias faciales, benigna (no confundir con cianosis).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">5. Tamizajes Neonatales y Qué Exámenes SÍ / NO Pedir</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Tamizajes Obligatorios en Chile (2025–2026)</div>
+            <ul>
+              <li><strong>Pesquisa Neonatal Ampliada (PNA — NT N° 251):</strong> <span class="cloze">26 patologías</span> (6 fluorometría: TSH, PKU, HSC, FQ, biotinidasa, galactosemia + 20 masas). <strong>RN sano:</strong> M1 <span class="cloze">40–48 h</span> (≥24 h enteral); M2 <span class="cloze">15 d</span> si &lt;37 s o &lt;2.500 g; M3 28 d en Down. <strong>Hospitalizado:</strong> M0 al ingreso (pre-ALPAR/transfusión).</li>
+              <li><strong>Oximetría CCC (AAP 2025, 24–48 h, FiO₂ 21%):</strong> Mano derecha + pie. <strong>Aprobado:</strong> <span class="cloze">≥95% en AMBAS y Δ ≤3%</span>. <strong>Fallo inmediato:</strong> <span class="cloze">&lt;90%</span>. <strong>Repetir en 1 h (solo 1 vez):</strong> 90–94% o Δ ≥4%.</li>
+              <li><strong>Tamizaje Auditivo (GES 59 y 77):</strong> Previo al alta (obligatorio GES 59 en <span class="cloze">&lt;32 s o &lt;1.500 g</span>); diagnóstico &lt;3 m, intervención &lt;6 m.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Laboratorio 1ª Línea vs. Pruebas que NO Sirven de Rutina</div>
+            <ul>
+              <li><strong>SÍ de rutina en sala:</strong> Muestra de cordón para <strong>Grupo sanguíneo, Rh y Coombs directo</strong> (Tapia p. 46).</li>
+              <li><strong>Solo si indicación específica:</strong> Gases de cordón (RN deprimido/DPPNI/asfixia), HGT/Hto (HMD, PEG, GEG, prematuro), neuroimagen en cefalohematoma solo si síntomas neurológicos o hundimiento, eco abdominal si masa/shock (hematoma hepático/suprarrenal).</li>
+              <li><strong>NO hacer de rutina:</strong> aspiración nasofaríngea/gástrica, sonda esofágica/rectal, ni HGT/hemograma a un RNT AEG sano vigoroso. En PNA, <strong>prohibido</strong> aplicar &gt;1 gota por círculo o usar capilares.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRATAMIENTO Y COMPLICACIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Protocolo de Recepción Térmica, Clampeo y Manejo de Alteraciones Térmicas</div>
+        <div class="grid grid-3">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">A. Vigoroso ≥32–33 s (Estándar)</div>
+            <p>• Secar con paño precalentado, retirar paño húmedo, colocar gorro.</p>
+            <p>• <strong>Apego piel a piel</strong> sobre tórax materno <span class="cloze">1–2 horas</span> + 1ª mamada dentro de la <strong>1ª hora</strong>.</p>
+            <p>• <strong>Clampeo diferido:</strong> <span class="cloze">≥60 s</span> (NRP 25) / 2–3 min puerperio. Ligar a 2–4 cm, verificar 3 vasos.</p>
+            <p>• Postergar antropometría, Vit K y examen completo hasta fin del apego.</p>
+          </div>
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">B. RNPT &lt;32–33 s o &lt;1.500 g</div>
+            <p>• <strong>NO secar el cuerpo</strong> → introducir húmedo directo en <span class="cloze">bolsa de polietileno</span> (cuerpo y cabeza, solo cara libre).</p>
+            <p>• Agregar <strong>gorro</strong> + <strong>colchón térmico</strong> bajo calefactor radiante (pasa luego a incubadora doble pared).</p>
+            <p>• Beneficio comprobado (Tapia p. 79): menor hipotermia, menor uso de dopamina, menos <strong>HIV y ROP</strong>.</p>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">C. Hipotermia / Hipertermia</div>
+            <p>• <strong>Hipotermia leve (36,0–36,4 °C):</strong> piel a piel + gorro + lactancia + <strong>HGT</strong>.</p>
+            <p>• <strong>Moderada (32,0–35,9 °C):</strong> incubadora con recalentamiento lento a <span class="cloze">1,0–1,5 °C/h</span> (aire 1–1,5 °C sobre T° axilar, control c/15 min) + HGT + gases + descartar sepsis.</p>
+            <p>• <strong>Hipertermia (&gt;37,5 °C) / Fiebre (≥38,0 °C):</strong> descartar sobreabrigo, <strong>deshidratación hipernatrémica</strong> y <strong>sepsis</strong> (hospitalizar todo &lt;28 d febril).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Profilaxis Inmediata e Inmunizaciones PNI 2026 (Dosis, Vías y Contraindicaciones)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Intervención</th>
+                <th>Dosis y Vía Exacta (Chile)</th>
+                <th>Momento, Precauciones y Contraindicaciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semi">Vitamina K (EHRN)</td>
+                <td>&gt;2.000 g: <span class="cloze">1,0 mg IM</span> · &lt;2.000 g: <span class="cloze">0,5 mg IM</span> (San José: <span class="cloze">0,3 mg</span> si &lt;1.000 g). Tercio medio muslo anterolateral.</td>
+                <td>Post-apego / 1ª mamada. <strong>Mantener protegida de la luz</strong> (se fotoinactiva).</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Profilaxis ocular</td>
+                <td>Aseo SF 0,9% (medial → lateral) + <span class="cloze">eritromicina ungüento 0,5%</span> o cloranfenicol colirio 0,5% (1 vez c/ojo).</td>
+                <td>Previene oftalmía gonocócica. Vigente en Guías ITS MINSAL, NGT 0194 y REM 2025–2026.</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Vacuna Hepatitis B (PNI)</td>
+                <td>Monovalente pediátrica <span class="cloze">10 mcg (0,5 mL) IM</span>, muslo derecho.</td>
+                <td>HBsAg(−): <span class="cloze">&lt;24 h</span>. HBsAg(+) o desconocida: <strong>VHB + IGHB 0,5 mL IM</strong> (muslo contralateral) <span class="cloze">&lt;12 h</span>. En &lt;2 kg SÍ se pone y recibe <strong>4 dosis</strong> 1er año. Serología a <strong>9–12 m</strong> (nunca &lt;9 m).</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Vacuna BCG (PNI)</td>
+                <td><span class="cloze">0,05–0,1 mL ID</span>, deltoides izquierdo (sin antiséptico).</td>
+                <td>Previo al alta si <span class="cloze">≥2.000 g</span>. <strong>4 Contraindicaciones:</strong> (1) &lt;2.000 g, (2) IDP, (3) madre <strong>VIH(+)</strong> hasta CD4 &gt;1.500 y 1ª PCR (−), (4) madre con <span class="cloze">terapia biológica</span> (anti-TNF-α / anti-CD20: IgG duran 6–12 m).</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Nirsevimab (VRS 2026)</td>
+                <td>&lt;5 kg: <span class="cloze">50 mg (0,5 mL) IM</span> (émbolo morado) · ≥5 kg: <span class="cloze">100 mg (1 mL) IM</span> (celeste), muslo izq.</td>
+                <td>Inmunidad pasiva inmediata en temporada (mar–sep) y alto riesgo 2ª temporada (&lt;32 s/&lt;1.500 g, cardiopatías). Coadministrable con VHB y BCG. <em>(PNI 2026: prematuros por <strong>edad cronológica</strong>; <strong>PCV20</strong> desde sept 2026).</em></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Cordón e Identificación</td>
+                <td>Ligar a 2–4 cm · Aseo <span class="only-uc">alcohol 70%</span> / <span class="only-eunacom">seco OMS</span> · Brazalete madre-hijo.</td>
+                <td>Colocar brazalete en presencia de padres con lectura de confirmación. Cordón cae en <span class="cloze">7–10 días</span>; vigilar eritema/pus (onfalitis).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Manejo de Trauma Obstétrico y Conductas PROHIBIDAS</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Manejo Específico del Trauma de Parto (Tapia Cap. 6)</div>
+            <ul>
+              <li><strong>Plexo braquial (Erb / Klumpke):</strong> Rx hombro/brazo (descartar fx) y tórax (parálisis frénica). Movimientos pasivos suaves <strong>pospuestos <span class="cloze">7–10 días</span></strong> hasta ceder edema nervioso + férula + kinesiología precoz. Si no mejora a los <span class="cloze">3–4 meses</span> → exploración quirúrgica (Fig. 6-1).</li>
+              <li><strong>Subgaleal:</strong> UCI + reposición rápida volumen/GR + estudio y corrección coagulación.</li>
+              <li><strong>Fx clavícula:</strong> pronóstico excelente; movilizar suavemente, sin inmovilización rígida habitual.</li>
+              <li><strong>Fx cráneo deprimida (&gt;2 cm o sintomática):</strong> neurocirugía + TC cerebral. <strong>Tortícolis ECM:</strong> fisioterapia (cirugía si &gt;6 m sin mejoría).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">⛔ Conductas PROHIBIDAS en AIRN y Puerperio</div>
+            <ul>
+              <li><strong>NUNCA</strong> esperar Apgar al 1' para iniciar VPP ni ventilar con bolsa-máscara si sospechas hernia diafragmática.</li>
+              <li><strong>NUNCA</strong> aspirar nariz/estómago ni pasar sonda esofágica o rectal de rutina en RN sano.</li>
+              <li><strong>NUNCA</strong> secar a un &lt;32–33 s / &lt;1.500 g antes de introducirlo a bolsa de polietileno.</li>
+              <li><strong>NUNCA</strong> puncionar un cefalohematoma ni exprimir nódulos mamarios neonatales.</li>
+              <li><strong>NUNCA</strong> administrar BCG en &lt;2.000 g, VIH sin descarte o hijo de madre en terapia biológica.</li>
+              <li><strong>NUNCA</strong> recalentar rápido hipotermia moderada (&gt;1,5 °C/h) ni corregir hipernatremia &gt;10–12 mEq/L/24 h.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">4. Checklist de Alta Segura, Seguimiento (Nivel Seg: Realizar) y Complicaciones</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Checklist Obligatorio de Alta (Tapia p. 49 + NGT 0194)</div>
+            <ul>
+              <li><strong>Estadía mínima:</strong> <span class="cloze">≥48 h</span> parto vaginal · <span class="cloze">3–4 días</span> cesárea.</li>
+              <li><strong>Estabilidad ≥12 h:</strong> examen médico normal firmado, FC 100–160 (reposo hasta 70), FR &lt;60, T° 36,5–37,4 °C.</li>
+              <li><strong>Alimentación y eliminación:</strong> ≥2 mamadas efectivas, baja peso ≤10% (alerta &gt;7%), diuresis y meconio presentes.</li>
+              <li><strong>Serologías y preventivos:</strong> <strong>VDRL/RPR y VIH maternos conocidos</strong> (obligatorio NGT 0194), estratificación ictericia/sepsis, VHB, BCG, Nirsevimab, PNA, auditivo y CCC.</li>
+              <li><strong>Prevención SMSL:</strong> dormir en <span class="cloze">decúbito supino</span>, cuna propia en pieza padres (sin colecho inseguro), sin sobreabrigo, ambiente <strong>100% libre de humo</strong>, LME.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Seguimiento Post-Alta y Complicaciones</div>
+            <ul>
+              <li><strong>Control ambulatorio:</strong> a más tardar al <span class="cloze">día 7</span> (7–10 d APS), o en <span class="cloze">24–48 h</span> si alta precoz (&lt;48 h), baja peso &gt;7% o RN de riesgo/prematuro tardío.</li>
+              <li><strong>GES Caderas (DLC):</strong> si examen alterado o FR → ortopedista + <strong>eco caderas 2–6 sem</strong>. Tamizaje universal Chile: <span class="cloze">Rx pelvis AP a los 3 meses</span>.</li>
+              <li><strong>Complicaciones de transición/puerperio:</strong> colapso neonatal, hipotermia (hipoglicemia/HTPP), deshidratación hipernatrémica, onfalitis, sepsis, ictericia severa.</li>
+              <li><strong>Complicaciones de procedimientos:</strong> bradicardia vagal/laringoespasmo por aspiración, fotoinactivación de Vit K, BCGitis diseminada (biológicos/IDP), absceso mamario o infección de cefalohematoma puncionado.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR CLÍNICO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <div class="sec-title" style="margin:0;">Herramienta Clínica Interactiva AIRN</div>
+            <div class="txt-xs txt-muted">Alterna entre la Calculadora de Apgar y el Decisor Paso a Paso en Sala de Partos</div>
+          </div>
+          <div class="seg-group">
+            <button type="button" id="modeApgar" class="btn-active">🧮 Calculadora Apgar</button>
+            <button type="button" id="modeAirn">🏥 Decisor Sala de Partos</button>
+          </div>
+        </div>
+
+        <!-- PANEL A: CALCULADORA APGAR -->
+        <div id="calcApgarPanel" class="stack-sm">
+          <div class="row-between">
+            <div class="txt-xs fw-semi txt-muted">Minuto de evaluación:</div>
+            <div class="pill-group">
+              <button type="button" data-min="1" class="apg-min-btn btn-active">1 minuto</button>
+              <button type="button" data-min="5" class="apg-min-btn">5 minutos</button>
+              <button type="button" data-min="10" class="apg-min-btn">≥10 minutos</button>
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <div class="apgar-row">
+              <div class="fw-bold txt-xs">1. Frecuencia Cardíaca</div>
+              <div class="apgar-opts">
+                <button type="button" data-p="fc" data-v="0" class="apgar-btn"><strong>0:</strong> Ausente</button>
+                <button type="button" data-p="fc" data-v="1" class="apgar-btn"><strong>1:</strong> &lt;100 lpm</button>
+                <button type="button" data-p="fc" data-v="2" class="apgar-btn btn-active"><strong>2:</strong> &gt;100 lpm</button>
+              </div>
+            </div>
+            <div class="apgar-row">
+              <div class="fw-bold txt-xs">2. Esfuerzo Respiratorio</div>
+              <div class="apgar-opts">
+                <button type="button" data-p="resp" data-v="0" class="apgar-btn"><strong>0:</strong> Ausente</button>
+                <button type="button" data-p="resp" data-v="1" class="apgar-btn"><strong>1:</strong> Débil / irregular</button>
+                <button type="button" data-p="resp" data-v="2" class="apgar-btn btn-active"><strong>2:</strong> Llanto vigoroso</button>
+              </div>
+            </div>
+            <div class="apgar-row">
+              <div class="fw-bold txt-xs">3. Tono Muscular</div>
+              <div class="apgar-opts">
+                <button type="button" data-p="tono" data-v="0" class="apgar-btn"><strong>0:</strong> Flacidez total</button>
+                <button type="button" data-p="tono" data-v="1" class="apgar-btn"><strong>1:</strong> Cierta flexión</button>
+                <button type="button" data-p="tono" data-v="2" class="apgar-btn btn-active"><strong>2:</strong> Movimientos activos</button>
+              </div>
+            </div>
+            <div class="apgar-row">
+              <div class="fw-bold txt-xs">4. Irritabilidad Refleja</div>
+              <div class="apgar-opts">
+                <button type="button" data-p="refl" data-v="0" class="apgar-btn"><strong>0:</strong> Sin respuesta</button>
+                <button type="button" data-p="refl" data-v="1" class="apgar-btn"><strong>1:</strong> Muecas discretas</button>
+                <button type="button" data-p="refl" data-v="2" class="apgar-btn btn-active"><strong>2:</strong> Llanto vigoroso</button>
+              </div>
+            </div>
+            <div class="apgar-row">
+              <div class="fw-bold txt-xs">5. Color</div>
+              <div class="apgar-opts">
+                <button type="button" data-p="col" data-v="0" class="apgar-btn"><strong>0:</strong> Cianosis total</button>
+                <button type="button" data-p="col" data-v="1" class="apgar-btn btn-active"><strong>1:</strong> Acrocianosis</button>
+                <button type="button" data-p="col" data-v="2" class="apgar-btn"><strong>2:</strong> Rosado total</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div id="apgarScoreBox" class="box-tint tint-success stack-sm">
+              <div class="row-between">
+                <span class="fw-bold txt-sm">Puntaje Total Apgar</span>
+                <span id="apgarTotalNum" class="mono fw-bold" style="font-size:22px;">9 / 10</span>
+              </div>
+              <div id="apgarInterpret" class="txt-xs fw-semi"></div>
+              <div id="apgarAction" class="txt-xs"></div>
+            </div>
+            <div class="box-tint tint-error stack-sm txt-xs">
+              <div class="fw-bold txt-error">⚠️ Regla de Oro NRP / Tapia</div>
+              <p><strong>NUNCA esperes el puntaje de Apgar al 1' para iniciar reanimación.</strong> Si hay apnea, gasping o FC &lt;100 lpm, inicia VPP de inmediato en el primer minuto.</p>
+              <p id="apgarVppAlert" class="fw-semi"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL B: DECISOR AIRN SALA DE PARTOS -->
+        <div id="calcAirnPanel" class="stack-sm hidden txt-xs">
+          <div class="grid grid-2">
+            <div>
+              <div class="fw-semi txt-muted" style="margin-bottom:5px;">Edad Gestacional al nacer</div>
+              <div class="pill-group">
+                <button type="button" data-aeg="lt32" class="airn-eg-btn">&lt;32 sem</button>
+                <button type="button" data-aeg="32_34" class="airn-eg-btn">32–34 sem</button>
+                <button type="button" data-aeg="35_36" class="airn-eg-btn">35–36 sem</button>
+                <button type="button" data-aeg="ge37" class="airn-eg-btn btn-active">≥37 sem</button>
+              </div>
+            </div>
+            <div>
+              <div class="fw-semi txt-muted" style="margin-bottom:5px;">Vitalidad / Escenario Obstétrico</div>
+              <div class="pill-group">
+                <button type="button" data-vig="vig" class="airn-vig-btn btn-active">Vigoroso</button>
+                <button type="button" data-vig="dep" class="airn-vig-btn">Deprimido / Apnea</button>
+                <button type="button" data-vig="esp" class="airn-vig-btn">DPPNI / Malform. abierta</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <div class="row-between" style="margin-bottom:6px;">
+              <label for="airnWeightRange" class="fw-semi">Peso de nacimiento</label>
+              <span class="mono fw-bold txt-primary" style="font-size:15px;"><span id="airnWeightVal">3.200</span> g</span>
+            </div>
+            <input id="airnWeightRange" type="range" min="600" max="4500" step="50" value="3200" />
+            <div class="row-between txt-muted mono"><span>600 g</span><span>1.000 g</span><span>1.500 g</span><span>2.000 g</span><span>3.000 g</span><span>4.500 g</span></div>
+          </div>
+
+          <div class="subcard">
+            <div class="fw-bold txt-muted">Antecedentes maternos y contexto epidemiológico (PNI 2026)</div>
+            <div class="grid grid-2">
+              <label class="check-row"><input type="checkbox" id="chkHbsag" class="airn-chk" /><span>Madre HBsAg (+) o estado desconocido</span></label>
+              <label class="check-row"><input type="checkbox" id="chkVih" class="airn-chk" /><span>Madre VIH (+) (sin descarte PCR/CD4 aún)</span></label>
+              <label class="check-row"><input type="checkbox" id="chkBio" class="airn-chk" /><span>Madre en terapia biológica (anti-TNF-α / anti-CD20)</span></label>
+              <label class="check-row"><input type="checkbox" id="chkVrs" class="airn-chk" checked /><span>Temporada Campaña VRS (Nirsevimab 2026)</span></label>
+            </div>
+          </div>
+
+          <div id="airnDangerBox" class="box-tint tint-error hidden">
+            <div class="fw-bold txt-error" id="airnDangerTitle"></div>
+            <p id="airnDangerText"></p>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="subcard stack-sm" style="border-color:var(--border);">
+              <div class="fw-bold txt-primary">1. Recepción Térmica y Destino</div>
+              <div id="outThermo" class="fw-semi"></div>
+              <div id="outDest" class="txt-muted"></div>
+            </div>
+            <div class="subcard stack-sm" style="border-color:var(--border);">
+              <div class="fw-bold txt-primary">2. Clampeo de Cordón Umbilical</div>
+              <div id="outCord" class="fw-semi"></div>
+              <div id="outCordNote" class="txt-muted"></div>
+            </div>
+            <div class="subcard stack-sm" style="border-color:var(--border);">
+              <div class="fw-bold txt-success">3. Profilaxis Inmediata (Vit K + Ocular)</div>
+              <div id="outVitK" class="fw-semi"></div>
+              <div id="outOcular" class="txt-muted"></div>
+            </div>
+            <div class="subcard stack-sm" style="border-color:var(--border);">
+              <div class="fw-bold txt-success">4. PNI 2026 (VHB · BCG · Nirsevimab) y PNA</div>
+              <div id="outPni" class="stack-sm"></div>
+            </div>
+          </div>
+
+          <div id="airnDivergeBox" class="box-tint tint-warning hidden">
+            <div class="fw-bold txt-warning">⚖️ Matiz UC (Tapia 4ª Ed.) vs. Actualización 2025–2026</div>
+            <p id="airnDivergeText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">Mapa Consolidado de Divergencias: Tapia 4ª Ed. (UC) vs. Actualizaciones Chile 2025–2026 (EUNACOM)</div>
+          <p class="txt-muted">Usa el switch superior <strong>UC / EUNACOM</strong> para enfocar el criterio que necesites repasar.</p>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">1. Tiempo de Clampeo Diferido del Cordón (RN vigoroso)</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">Manual Dr. Tapia 4ª Ed. (Cap. 5, p. 52)</div>
+              <p>Recomienda retrasar el clampeo <span class="cloze">1 a 2 minutos</span> en RN vigorosos de bajo riesgo (menor anemia del lactante); ligadura precoz si nace deprimido o con dificultad respiratoria importante.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">NRP 9ª Ed. (2025) + Guías Puerperio Chile</div>
+              <p>NRP 2025 fija un mínimo de <span class="cloze">≥60 segundos</span> (subió desde 30–60 s clásico); guías chilenas de puerperio proponen <span class="cloze">2 a 3 minutos</span> o cese de latidos sin exprimir de rutina.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">2. Corte de Bolsa de Polietileno (Sin Secar) en Prematuros</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">Manual Dr. Tapia 4ª Ed. (Cap. 9, p. 79)</div>
+              <p>Indica envolver sin secar en bolsa de polietileno + gorro + colchón térmico a los RNPT <span class="cloze">&lt;29 semanas o &lt;1.500 g</span> (Cap. 7 extiende a &lt;32–33 s).</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">NRP 2025 / Práctica Clínica Chile</div>
+              <p>Estándar operativo actual en <span class="cloze">&lt;32–33 semanas o &lt;1.500 g</span>: <strong>NO secar el cuerpo</strong>, directo húmedo a bolsa de polietileno cubriendo cuerpo y cabeza (cara libre) + gorro.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">3. Profilaxis Ocular y Cuidado del Cordón Umbilical</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">Manual Dr. Tapia 4ª Ed. (Cap. 4, págs. 46 y 48)</div>
+              <p>• <strong>Ocular:</strong> de hacerse, usar antibiótico apropiado como <span class="cloze">eritromicina ungüento</span>.<br>• <strong>Cordón:</strong> aseo con <span class="cloze">alcohol 70%</span> u otro antiséptico (advirtiendo que el exceso de aseo es la 1ª causa de caída &gt;2 semanas).</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">MINSAL / OMS / EUNACOM 2025–2026</div>
+              <p>• <strong>Ocular:</strong> Manual 2013 propuso solo SF 0,9%, pero <strong>Guías ITS 2015–16, NGT 0194 y REM 2025–26</strong> mantienen profilaxis antibiótica (eritromicina/cloranfenicol 0,5%).<br>• <strong>Cordón:</strong> OMS promueve <span class="cloze">cuidado seco limpio</span> en entornos hospitalarios de baja infección.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">4. Inmunizaciones PNI y Pesquisa Neonatal</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">Manual Dr. Tapia 4ª Ed. (2018, p. 48)</div>
+              <p>• Describe <strong>BCG</strong> universal y tamizaje público de <strong>2 patologías</strong> (PKU + hipotiroidismo congénito), con ampliado opcional en INTA.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">PNI Chile 2026 + PNA NT N° 251 (2025)</div>
+              <p>• PNI universal al nacer: <strong>VHB &lt;24 h</strong> + <strong>BCG (≥2 kg; CI en biológicos maternos)</strong> + <strong>Nirsevimab VRS</strong> (50 mg &lt;5 kg) + <strong>PCV20</strong> (desde sept 2026).<br>• <strong>PNA NT N° 251:</strong> amplía tamizaje público a <span class="cloze">26 patologías</span> (M1 40–48 h; M2 15 d si &lt;37 s o &lt;2.500 g).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">5. Screening de Cardiopatías Congénitas Críticas (CCC) y Presión Arterial</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">HCUCC / Tapia (p. 48) y AAP 2011</div>
+              <p>• SpO₂ &gt;95% y Δ ≤3% post-24 h (protocolo 2011 aceptaba ≥95% en una extremidad y <strong>2 repeticiones</strong>).<br>• En <strong>HCUCC</strong> se mantiene la toma rutinaria de <span class="cloze">PA en las 4 extremidades</span>.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">Algoritmo AAP 2025 (Dossier EUNACOM)</div>
+              <p>• <strong>Aprobado</strong> exige <span class="cloze">≥95% en AMBAS extremidades</span> y Δ ≤3% (24–48 h).<br>• <strong>Solo 1 repetición</strong> a la hora si 90–94% o Δ ≥4%; &lt;90% = fallo inmediato → ecocardiograma.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">5 Casos Clínicos Calibrados (UC + MiEUNACOM)</div>
+          <div class="txt-xs txt-muted">Si fallas alguno, te genera el comando listo para registrar en <code>eunacom_tools.py</code>.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pill tint-primary txt-primary mono">Puntaje: <span id="quizScoreText">0 / 5</span></span>
+          <button id="btnResetQuiz" type="button">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="box-tint tint-warning stack-sm hidden txt-xs">
+        <div class="row-between">
+          <strong class="txt-warning">📋 Comandos listos para tu Bitácora de Errores (eunacom_tools.py)</strong>
+          <button id="btnCopyCli" type="button" class="btn-active">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme toggle
+    const rootEl = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const current = rootEl.getAttribute('data-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = current ? current === 'dark' : prefersDark;
+      rootEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => btn.addEventListener('click', () => {
+      const t = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.toggle('tab-active', b.dataset.tab === t));
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== t));
+    }));
+
+    // Focus Switch
+    const focusBtns = document.querySelectorAll('.focus-btn');
+    focusBtns.forEach(btn => btn.addEventListener('click', () => {
+      const mode = btn.dataset.focus;
+      document.body.classList.remove('focus-uc', 'focus-eunacom');
+      if (mode === 'uc') document.body.classList.add('focus-uc');
+      if (mode === 'eunacom') document.body.classList.add('focus-eunacom');
+      focusBtns.forEach(b => b.classList.toggle('btn-active', b.dataset.focus === mode));
+    }));
+
+    // Active Recall (Cloze)
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const clozes = document.querySelectorAll('.cloze');
+    let recallOn = false;
+    function updateRecall() {
+      recallStats.textContent = `${document.querySelectorAll('.cloze.revealed').length} / ${clozes.length}`;
+    }
+    clozes.forEach(el => {
+      el.title = 'Clic para destapar/ocultar en Modo Repaso Activo';
+      el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); });
+    });
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // Decisor Mode Switch
+    const modeApgarBtn = document.getElementById('modeApgar');
+    const modeAirnBtn = document.getElementById('modeAirn');
+    const calcApgarPanel = document.getElementById('calcApgarPanel');
+    const calcAirnPanel = document.getElementById('calcAirnPanel');
+
+    modeApgarBtn.addEventListener('click', () => {
+      calcApgarPanel.classList.remove('hidden');
+      calcAirnPanel.classList.add('hidden');
+      modeApgarBtn.classList.add('btn-active');
+      modeAirnBtn.classList.remove('btn-active');
+    });
+    modeAirnBtn.addEventListener('click', () => {
+      calcApgarPanel.classList.add('hidden');
+      calcAirnPanel.classList.remove('hidden');
+      modeAirnBtn.classList.add('btn-active');
+      modeApgarBtn.classList.remove('btn-active');
+    });
+
+    // TOOL A: Apgar Interactive Calculator
+    const apgSt = { min: 1, fc: 2, resp: 2, tono: 2, refl: 2, col: 1 };
+    function recalcApgar() {
+      const total = apgSt.fc + apgSt.resp + apgSt.tono + apgSt.refl + apgSt.col;
+      const box = document.getElementById('apgarScoreBox');
+      const numEl = document.getElementById('apgarTotalNum');
+      const intEl = document.getElementById('apgarInterpret');
+      const actEl = document.getElementById('apgarAction');
+      const vppEl = document.getElementById('apgarVppAlert');
+
+      numEl.textContent = `${total} / 10`;
+      if (total >= 7) {
+        box.className = 'box-tint tint-success stack-sm';
+        numEl.className = 'mono fw-bold txt-success';
+        intEl.textContent = total >= 8
+          ? `Adaptación neonatal óptima (${apgSt.min} min).`
+          : `Adaptación normal (${apgSt.min} min; 7–10 normal; acrocianosis transitoria es fisiológica).`;
+        actEl.textContent = apgSt.min === 1
+          ? 'Mantener apego piel a piel, vigilancia térmica y reevaluar a los 5 minutos.'
+          : 'Transición favorable; completar cuidados de rutina y supervisión visual continua.';
+      } else if (total >= 4) {
+        box.className = 'box-tint tint-warning stack-sm';
+        numEl.className = 'mono fw-bold txt-warning';
+        intEl.textContent = `Depresión neonatal moderada (${apgSt.min} min).`;
+        actEl.textContent = apgSt.min === 1
+          ? 'Evaluar necesidad de pasos iniciales / CPAP / VPP según respiración y FC. Bajo valor pronóstico aislado al 1\'.'
+          : 'Apgar <7 a los ≥5 min → continuar reanimación/estabilización y repetir puntaje cada 5 minutos hasta los 20 min.';
+      } else {
+        box.className = 'box-tint tint-error stack-sm';
+        numEl.className = 'mono fw-bold txt-error';
+        intEl.textContent = `Depresión neonatal severa (${apgSt.min} min).`;
+        actEl.textContent = apgSt.min === 1
+          ? 'Reanimación activa inmediata (NRP), gases de cordón y evaluación seriada; la recuperación progresiva define el pronóstico.'
+          : 'Persistencia ≤3 a los ≥5 min se correlaciona con alto riesgo neurológico/asfixia → UCIN, repetir Apgar c/5 min hasta 20 min y evaluar hipotermia terapéutica.';
+      }
+
+      if (apgSt.fc < 2 || apgSt.resp === 0) {
+        vppEl.textContent = '🚨 Con FC <100 lpm o apnea (0 pts en respiración), el RN requiere VPP INMEDIATA sin esperar el conteo de Apgar.';
+      } else if (apgSt.resp === 1) {
+        vppEl.textContent = '⚠️ Respiración débil/irregular: despejar vía aérea solo si obstrucción, estimular y evaluar VPP/CPAP + oximetría preductal.';
+      } else {
+        vppEl.textContent = '✓ FC >100 y llanto vigoroso: no requiere VPP. Recordar que en prematuros de muy bajo peso tono y reflejos puntúan menos por inmadurez.';
+      }
+    }
+
+    document.querySelectorAll('.apgar-btn').forEach(btn => btn.addEventListener('click', () => {
+      const p = btn.dataset.p;
+      const v = Number(btn.dataset.v);
+      apgSt[p] = v;
+      document.querySelectorAll(`.apgar-btn[data-p="${p}"]`).forEach(x => x.classList.toggle('btn-active', Number(x.dataset.v) === v));
+      recalcApgar();
+    }));
+    document.querySelectorAll('.apg-min-btn').forEach(btn => btn.addEventListener('click', () => {
+      apgSt.min = Number(btn.dataset.min);
+      document.querySelectorAll('.apg-min-btn').forEach(x => x.classList.toggle('btn-active', Number(x.dataset.min) === apgSt.min));
+      recalcApgar();
+    }));
+    recalcApgar();
+
+    // TOOL B: AIRN Sala de Partos Decision Helper
+    const airnSt = { eg: 'ge37', vig: 'vig', weight: 3200 };
+    const weightRange = document.getElementById('airnWeightRange');
+    const weightVal = document.getElementById('airnWeightVal');
+
+    function formatGrams(g) {
+      return g.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function recalcAirn() {
+      const isPremBag = airnSt.eg === 'lt32' || airnSt.weight < 1500;
+      const isPreterm = airnSt.eg !== 'ge37';
+      const isVig = airnSt.vig === 'vig';
+      const hbsag = document.getElementById('chkHbsag').checked;
+      const vih = document.getElementById('chkVih').checked;
+      const bio = document.getElementById('chkBio').checked;
+      const vrs = document.getElementById('chkVrs').checked;
+
+      // Danger box
+      const dBox = document.getElementById('airnDangerBox');
+      const dTitle = document.getElementById('airnDangerTitle');
+      const dText = document.getElementById('airnDangerText');
+      if (airnSt.vig === 'dep') {
+        dBox.classList.remove('hidden');
+        dTitle.textContent = '🚨 RN DEPRIMIDO / APNEA — ACTIVAR REANIMACIÓN NRP INMEDIATA';
+        dText.textContent = 'Llevar a cuna radiante, despejar vía aérea solo si obstrucción, estimular y monitorizar FC/SpO2. Iniciar VPP dentro del primer minuto sin esperar Apgar. NO hacer aspiración ni sonda rutinaria.';
+      } else if (airnSt.vig === 'esp') {
+        dBox.classList.remove('hidden');
+        dTitle.textContent = '🚨 ESCENARIO OBSTÉTRICO / MALFORMACIÓN DE ALTO RIESGO';
+        dText.textContent = 'Clampeo precoz (<30 s) + gases de cordón. Si gastrosquisis/onfalocele: envolver en bolsa estéril tibia; si sospecha hernia diafragmática (abdomen excavado + distrés): NO ventilar con bolsa-máscara, intubar + SNG.';
+      } else if (isPremBag) {
+        dBox.classList.remove('hidden');
+        dTitle.textContent = '🔥 ALERTA TÉRMICA CRÍTICA (<32 sem o <1.500 g): ¡NO SECAR EL CUERPO!';
+        dText.textContent = 'Introducir húmedo directo en bolsa de polietileno (cuerpo y cabeza, cara descubierta) + gorro + colchón térmico bajo calefactor radiante. Reduce hipotermia, hipotensión, HIV y ROP.';
+      } else {
+        dBox.classList.add('hidden');
+      }
+
+      // 1. Thermo & destination
+      const outThermo = document.getElementById('outThermo');
+      const outDest = document.getElementById('outDest');
+      if (isPremBag) {
+        outThermo.textContent = 'NO secar → Bolsa de polietileno inmediata + gorro + colchón térmico bajo calefactor radiante.';
+        outDest.textContent = 'Estabilización en cuna radiante y traslado precoz a UCIN en incubadora de doble pared (evitar pérdidas insensibles del radiante).';
+      } else if (isVig && (airnSt.eg === 'ge37' || airnSt.eg === '35_36') && airnSt.weight >= 2000) {
+        outThermo.textContent = 'Secar con compresa precalentada, retirar paño húmedo, colocar gorro y APEGO PIEL A PIEL 1–2 horas.';
+        outDest.textContent = airnSt.eg === '35_36'
+          ? 'Puerperio con vigilancia estrecha de prematuro tardío (HGT, termorregulación, lactancia, ictericia) y supervisión visual continua (evitar colapso neonatal).'
+          : 'Alojamiento conjunto + 1ª mamada dentro de la 1ª hora + supervisión visual continua (prevenir colapso postnatal súbito).';
+      } else {
+        outThermo.textContent = 'Secar con paño tibio, retirar húmedo, gorro y evaluar en cuna radiante precalentada (sala 24–26 °C / AI 27–28 °C).';
+        outDest.textContent = 'Estabilización cardiorrespiratoria en sala de atención inmediata; definir paso a transición dirigida o UTI/UCIN según evolución.';
+      }
+
+      // 2. Cord clamping
+      const outCord = document.getElementById('outCord');
+      const outCordNote = document.getElementById('outCordNote');
+      if (isVig) {
+        outCord.textContent = 'Clampeo DIFERIDO: ≥60 segundos (NRP 2025) · 2–3 min en guías puerperio / 1–2 min en Tapia.';
+        outCordNote.textContent = 'Ligar a 2–4 cm, verificar hemostasia y 3 vasos (2 arterias + 1 vena). Tomar muestra de cordón para Grupo, Rh y Coombs directo.';
+      } else {
+        outCord.textContent = 'Clampeo PRECOZ (<30 segundos) con doble pinzamiento para toma de GASES DE CORDÓN.';
+        outCordNote.textContent = 'Prioriza reanimación inmediata o interrupción de hemorragia/hipoxia; verificar igual 3 vasos + Grupo/Rh/Coombs.';
+      }
+
+      // 3. Vit K & Ocular
+      const outVitK = document.getElementById('outVitK');
+      const outOcular = document.getElementById('outOcular');
+      let vitText = '';
+      if (airnSt.weight >= 2000) {
+        vitText = 'Vitamina K: 1,0 mg IM (tercio medio cara anterolateral muslo).';
+      } else if (airnSt.weight >= 1000) {
+        vitText = 'Vitamina K: 0,5 mg IM (peso <2.000 g; tercio medio muslo).';
+      } else {
+        vitText = 'Vitamina K: 0,5 mg IM estándar (<2.000 g) · Manual San José precisa 0,3 mg IM en <1.000 g.';
+      }
+      outVitK.textContent = vitText;
+      outOcular.textContent = `${isVig && !isPremBag ? 'Postergar hasta completar apego/1ª mamada. ' : 'Administrar al estabilizar. '}Proteger Vit K de la luz. Ocular: SF 0,9% + eritromicina ungüento 0,5% (o cloranfenicol 0,5%) + brazalete confirmado con padres.`;
+
+      // 4. PNI 2026 & PNA
+      const pniLines = [];
+      if (hbsag) {
+        pniLines.push('<div class="txt-error fw-semi">• VHB URGENTE (&lt;12 h): Vacuna VHB 10 mcg IM (muslo der.) + IGHB 0,5 mL IM (muslo izq.). Control serológico 9–12 m.' + (airnSt.weight < 2000 ? ' Por &lt;2 kg recibirá 4 dosis 1er año.' : '') + '</div>');
+      } else {
+        pniLines.push('<div>• <strong>VHB (&lt;24 h):</strong> 10 mcg (0,5 mL) IM muslo derecho.' + (airnSt.weight < 2000 ? ' <em>(&lt;2 kg: SÍ se administra y completará 4 dosis 1er año).</em>' : '') + '</div>');
+      }
+
+      const bcgReasons = [];
+      if (airnSt.weight < 2000) bcgReasons.push('peso <2.000 g (diferir hasta ≥2.000 g)');
+      if (vih) bcgReasons.push('madre VIH(+) (diferir hasta CD4 >1.500 y 1ª PCR negativa)');
+      if (bio) bcgReasons.push('terapia biológica materna (IgG persisten 6–12 m → Infectología Infantil)');
+
+      if (bcgReasons.length) {
+        pniLines.push(`<div class="txt-error fw-semi">• BCG CONTRAINDICADA / DIFERIDA al nacer: ${bcgReasons.join(' + ')}.</div>`);
+      } else {
+        pniLines.push('<div>• <strong>BCG (previo al alta):</strong> 0,05–0,1 mL ID deltoides izquierdo (sin antiséptico).</div>');
+      }
+
+      if (vrs) {
+        pniLines.push(`<div>• <strong>Nirsevimab (VRS 2026):</strong> ${airnSt.weight < 5000 ? '50 mg (0,5 mL, émbolo morado)' : '100 mg (1 mL, celeste)'} IM muslo izquierdo previo al alta.</div>`);
+      } else {
+        pniLines.push('<div class="txt-muted">• Nirsevimab: fuera de campaña activa (evaluar criterios 2ª temporada si alto riesgo).</div>');
+      }
+
+      const needM2 = isPreterm || airnSt.weight < 2500;
+      const needM0 = !isVig || isPremBag || airnSt.eg === '32_34';
+      pniLines.push(`<div>• <strong>PNA (26 patologías, NT 251):</strong> ${needM0 ? 'M0 al ingreso UTI/UCI (pre-ALPAR/transfusión) + M1 48–72 h + M2 28 d/alta.' : (needM2 ? 'M1 a las 40–48 h + <strong>M2 obligatoria a los 15 días</strong> (&lt;37 s o &lt;2.500 g).' : 'M1 única a las 40–48 h de vida (≥24 h enteral).')}</div>`);
+
+      document.getElementById('outPni').innerHTML = pniLines.join('');
+
+      // Divergence note
+      const divBox = document.getElementById('airnDivergeBox');
+      const divTxt = document.getElementById('airnDivergeText');
+      if (isPremBag) {
+        divBox.classList.remove('hidden');
+        divTxt.textContent = 'Tapia Cap. 9 p. 79 cita bolsa de polietileno en <29 sem / <1.500 g; el estándar NRP 2025 y la práctica clínica chilena actual lo aplican en todo <32–33 sem o <1.500 g.';
+      } else if (bio) {
+        divBox.classList.remove('hidden');
+        divTxt.textContent = 'Contraindicación de BCG en hijos de madres con fármacos biológicos (anti-TNF-α / anti-CD20) es actualización infectológica Chile 2024–2026 (no detallada en Tapia 2018).';
+      } else if (isVig) {
+        divBox.classList.remove('hidden');
+        divTxt.textContent = 'Clampeo diferido: Tapia 4ª Ed. indica 1–2 min; NRP 9ª Ed. (2025) establece mínimo ≥60 s y las guías chilenas de puerperio 2–3 min o cese de latidos.';
+      } else {
+        divBox.classList.add('hidden');
+      }
+    }
+
+    document.querySelectorAll('.airn-eg-btn').forEach(btn => btn.addEventListener('click', () => {
+      airnSt.eg = btn.dataset.aeg;
+      document.querySelectorAll('.airn-eg-btn').forEach(x => x.classList.toggle('btn-active', x.dataset.aeg === airnSt.eg));
+      if (airnSt.eg === 'lt32' && airnSt.weight > 1800) { airnSt.weight = 1350; weightRange.value = 1350; weightVal.textContent = formatGrams(1350); }
+      if (airnSt.eg === 'ge37' && airnSt.weight < 2000) { airnSt.weight = 3200; weightRange.value = 3200; weightVal.textContent = formatGrams(3200); }
+      recalcAirn();
+    }));
+    document.querySelectorAll('.airn-vig-btn').forEach(btn => btn.addEventListener('click', () => {
+      airnSt.vig = btn.dataset.vig;
+      document.querySelectorAll('.airn-vig-btn').forEach(x => x.classList.toggle('btn-active', x.dataset.vig === airnSt.vig));
+      recalcAirn();
+    }));
+    weightRange.addEventListener('input', () => {
+      airnSt.weight = Number(weightRange.value);
+      weightVal.textContent = formatGrams(airnSt.weight);
+      recalcAirn();
+    });
+    document.querySelectorAll('.airn-chk').forEach(cb => cb.addEventListener('change', recalcAirn));
+    recalcAirn();
+
+    // Clinical Cases Quiz (5 calibrated cases)
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Recibes en sala de partos a un recién nacido prematuro de 31 semanas y peso estimado 1.380 g, nacido por cesárea de urgencia, con esfuerzo respiratorio débil. ¿Cuál es la conducta térmica inmediata correcta al recibirlo?',
+        options: [
+          'Secar vigorosamente cabeza y tronco con compresa tibia, retirar el paño húmedo y luego colocarlo sobre el tórax materno.',
+          'NO secar el cuerpo; introducirlo húmedo directamente en una bolsa de polietileno cubriendo cuerpo y cabeza (cara libre) + gorro + colchón térmico bajo calefactor radiante.',
+          'Secarlo con paño precalentado, aspirar secreciones gástricas y colocarlo bajo una cúpula de plástico rígido sobre calefactor radiante.',
+          'Esperar la puntuación de Apgar al minuto para decidir si requiere medidas de termorregulación adicionales.'
+        ],
+        correct: 1,
+        explain: 'En todo RNPT <32–33 semanas o <1.500 g NO se seca el cuerpo: se envuelve húmedo directo en bolsa de polietileno + gorro + colchón térmico bajo calefactor radiante (baja hipotermia, hipotensión, HIV y ROP). Además, nunca usar cúpula rígida bajo calefactor radiante.',
+        errEscenario: 'Recepcion termica en sala de partos de RNPT 31 semanas 1.380 g',
+        errPerla: 'En <32-33 sem o <1.500 g NO secar: directo humedo a bolsa de polietileno + gorro + colchon termico'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'RN de término de 39 semanas, 3.300 g, parto vaginal sin incidentes en abril de 2026 (temporada campaña VRS). Nace llorando vigoroso con buen tono, madre sana HBsAg(−), VDRL(−) y VIH(−). ¿Qué secuencia refleja correctamente la AIRN + PNI 2026 en Chile?',
+        options: [
+          'Pinzamiento precoz (<30 s), aspiración nasofaríngea de rutina, paso de sonda esofágica/rectal, Vit K 0,5 mg IM y luego apego.',
+          'Secado tibio + apego piel a piel inmediato 1–2 h con 1ª mamada <1 h, clampeo diferido ≥60 s (verificar 3 vasos), postergar antropometría y Vit K 1,0 mg IM post-apego, sin aspiración/sonda rutinaria; VHB <24 h, BCG y Nirsevimab 50 mg IM antes del alta.',
+          'Secado tibio + clampeo diferido ≥60 s, Vit K 1,0 mg VO inmediata, omitir VHB hasta los 2 meses y administrar BCG 0,1 mL IM.',
+          'Apego piel a piel solo 15 minutos para poder realizar antropometría, profilaxis ocular y tamizaje PNA antes de las 6 horas de vida.'
+        ],
+        correct: 1,
+        explain: 'En RNT vigoroso: secado + apego piel a piel 1–2 h + 1ª mamada <1 h, clampeo diferido ≥60 s (NRP 2025; 2–3 min puerperio), sin aspiración ni sonda rutinaria, Vit K 1,0 mg IM (>2 kg) post-apego protegida de luz, VHB <24 h, BCG ID ≥2 kg y Nirsevimab 50 mg IM (<5 kg). PNA se toma a las 40–48 h.',
+        errEscenario: 'AIRN de RNT 39s 3.300 g vigoroso + profilaxis PNI 2026',
+        errPerla: 'RNT vigoroso: apego 1-2 h, clampeo >=60 s, sin aspiracion/sonda rutina, Vit K 1 mg IM post-apego, VHB <24 h + BCG + Nirsevimab 50 mg'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'RN GEG de 4.250 g nacido tras parto vaginal difícil con fórceps presenta a las 6 horas de vida un aumento de volumen cefálico difuso, fluctuante y progresivo que sobrepasa las líneas de sutura, acompañado de palidez marcada, FC 188 lpm y llene capilar de 4 segundos. ¿Cuál es el diagnóstico más probable y la conducta prioritaria?',
+        options: [
+          'Bolsa serosanguínea (caput succedaneum) extensa: tranquilizar a los padres porque resuelve espontáneamente en 24–48 h.',
+          'Cefalohematoma subperióstico gigante: realizar punción evacuadora urgente para prevenir hiperbilirrubinemia.',
+          'Hemorragia subgaleal (subaponeurótica): urgencia vital con reposición rápida de volumen/sangre, vigilancia hemodinámica en UCIN y estudio de coagulación.',
+          'Fractura lineal parietal aislada: indicar antibióticos profilácticos y neurocirugía inmediata.'
+        ],
+        correct: 2,
+        explain: 'Masa fluctuante progresiva que CRUZA suturas + signos de shock hipovolémico/anemia aguda = hemorragia subgaleal (subaponeurótica). El caput también cruza suturas pero es edema benigno sin shock; el cefalohematoma respeta suturas y NUNCA se punciona.',
+        errEscenario: 'RN GEG post-forceps con masa cefalica fluctuante que cruza suturas y signos de shock',
+        errPerla: 'Hemorragia subgaleal cruza suturas y causa anemia aguda/shock/CID (urgencia vital); cefalohematoma respeta suturas y nunca se punciona'
+      },
+      {
+        id: 4, tag: 'CRITERIO_MINSAL',
+        stem: 'RN de término de 38 semanas, AEG de 2.950 g, asintomático. Su madre padece enfermedad de Crohn y recibió infliximab (anti-TNF-α) durante todo el embarazo; serologías maternas VDRL, VIH y HBsAg negativas. ¿Cuál es la conducta correcta respecto a inmunizaciones al nacer en Chile (PNI 2026)?',
+        options: [
+          'Administrar BCG y vacuna Hepatitis B normalmente porque el peso es ≥2.000 g y la madre es VIH negativa.',
+          'Contraindicar tanto BCG como vacuna Hepatitis B y Nirsevimab hasta cumplir los 12 meses.',
+          'Administrar vacuna Hepatitis B (<24 h) y Nirsevimab si corresponde, pero NO administrar BCG al nacer por exposición a terapia biológica materna (IgG persisten 6–12 meses) y derivar a Infectología Infantil.',
+          'Administrar BCG a mitad de dosis (0,025 mL) en deltoides izquierdo bajo profilaxis con isoniazida.'
+        ],
+        correct: 2,
+        explain: 'Los biológicos anti-TNF-α (infliximab/adalimumab) y anti-CD20 (rituximab) cruzan la placenta y persisten 6–12 meses en el lactante: contraindican categóricamente vacunas vivas como BCG al nacer (riesgo de BCGitis diseminada). Las vacunas inactivadas (VHB) y anticuerpos monoclonales (Nirsevimab) SÍ se administran.',
+        errEscenario: 'RNT 2.950 g hijo de madre tratada con infliximab (anti-TNF-a) en embarazo',
+        errPerla: 'Terapia biologica materna (anti-TNF/anti-CD20) contraindica BCG al nacer (IgG duran 6-12 m); VHB inactivada y Nirsevimab SI se aplican'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'RNT de 39 semanas, primigesta, en apego piel a piel tras parto vaginal normal. Al revisar el protocolo de transición neonatal y prevención del colapso postnatal súbito (Manual Tapia Cap. 4), ¿cuál de las siguientes afirmaciones es INCORRECTA?',
+        options: [
+          'El primer período de reactividad de Desmond dura entre 2 y 6 horas y se caracteriza por somnolencia con FC 120–140 lpm y FR <60 rpm.',
+          'Un tercio de los colapsos neonatales ocurren en las primeras 2 horas de vida, con una mortalidad cercana al 50%.',
+          'Son factores de riesgo de colapso neonatal el apego en prono, madre primigesta, primera lactancia no supervisada y uso de distractores como celulares.',
+          'Durante el segundo período de reactividad de Desmond reaparecen secreciones orales y el paso de meconio puede producir bradicardia o taquicardia transitoria.'
+        ],
+        correct: 0,
+        explain: 'INCORRECTA: las características descritas (2–6 h, sueño/reposo, FC 120–140 lpm, FR <60 rpm) corresponden al PERÍODO DE SUEÑO/REPOSO de Desmond, NO al 1er período de reactividad (que dura 15–30 min con taquicardia hasta 180 lpm, FR 60–80 rpm, mucus y descenso de T° cutánea).',
+        errEscenario: 'Diferenciacion de periodos de reactividad de Desmond y prevencion de colapso neonatal',
+        errPerla: 'Desmond: 1er periodo (15-30 min, FC hasta 180, FR 60-80), Sueno (2-6 h, FC 120-140, FR <60), 2o periodo (meconio -> bradi/taquicardia)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid);
+        const oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+
+    function updateScore() {
+      let sc = 0;
+      const wrongs = [];
+      CASES.forEach(c => {
+        if (answers[c.id] === c.correct) sc++;
+        else if (answers[c.id] !== undefined) wrongs.push(c);
+      });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Neo" --subtema "Atencion inmediata del RN (NEO-01)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha NEO-01" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else {
+        exp.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('btnResetQuiz').addEventListener('click', () => {
+      answers = {};
+      updateScore();
+      renderQuiz();
+    });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli');
+        b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (iOS oculta la barra de Safari)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    back.href = './index.html';
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

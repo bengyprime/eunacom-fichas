@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="NEO-19" />
+  <meta name="eunacom-area" content="Neonatología" />
+  <meta name="eunacom-subtitle" content="Manual Dr. Tapia 4ª Ed. (Cap. 7, 34, 35, 51) · Red Neocosur UC · GES Prematurez Chile" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>NEO-19 · Prematurez Extrema (RNMBPN &lt;1.500 g / &lt;32 sem) — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08);
+      --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08);
+      --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09);
+      --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08);
+      --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22);
+      --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #1e293b;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14);
+        --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13);
+        --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13);
+        --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13);
+        --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30);
+        --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14);
+      --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13);
+      --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13);
+      --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13);
+      --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30);
+      --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px;
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; padding: 2px 8px;
+      border-radius: 6px; border: 1px solid var(--border);
+    }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); }
+    .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); }
+    .txt-error   { color: var(--error); }
+    .txt-muted   { color: var(--muted); }
+    .txt-xs { font-size: 12px; }
+    .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; }
+    .fw-semi { font-weight: 600; }
+
+    button {
+      font-family: inherit; font-size: 12px; cursor: pointer;
+      color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary); font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .seg-group button {
+      border: none; background: transparent; padding: 4px 9px;
+      border-radius: 6px; color: var(--muted); font-weight: 600;
+    }
+    .seg-group button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+      margin-bottom: -7px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; background: transparent; border: none;
+      border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+      padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active {
+      color: var(--primary); border-bottom-color: var(--primary);
+    }
+
+    /* Layout Helpers */
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--card-border);
+      border-radius: 9px; padding: 10px 12px;
+    }
+    .box-tint {
+      border: 1px solid; border-radius: 10px; padding: 11px 13px;
+    }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Step badges */
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+
+    /* Cloze / Active Recall */
+    .cloze {
+      display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px;
+      transition: all 0.15s ease;
+    }
+    body.recall-mode .cloze:not(.revealed) {
+      background: var(--cloze-bg); color: transparent; user-select: none;
+      cursor: pointer; border: 1px dashed var(--cloze-bd);
+    }
+    body.recall-mode .cloze.revealed {
+      background: var(--tint-success-bg); color: var(--fg);
+      border: 1px solid var(--tint-success-bd); cursor: pointer;
+    }
+
+    /* Focus UC vs EUNACOM */
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    body.focus-uc .hl-uc { outline: 2px solid var(--primary); outline-offset: 1px; }
+    body.focus-eunacom .hl-eu { outline: 2px solid var(--success); outline-offset: 1px; }
+
+    /* Recall banner */
+    .recall-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px;
+    }
+    .link-btn {
+      background: none; border: none; padding: 0; text-decoration: underline;
+      font-weight: 600; color: var(--primary);
+    }
+
+    /* Inputs & Quiz */
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    input[type="number"] {
+      width: 72px; padding: 4px 6px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--fg); font-family: var(--font-mono); font-size: 12px;
+    }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box {
+      margin: 0; padding: 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--card-border);
+      overflow-x: auto; font-size: 12px; white-space: pre-wrap;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-primary txt-primary mono">NEO-19</span>
+            <h1>Prematurez Extrema (RNMBPN &lt;1.500 g / &lt;32 sem)</h1>
+            <span class="pill pill-round tint-success txt-success">Impacto 4 · Tx Inicial · Derivar</span>
+          </div>
+          <div class="subtitle">Manual Dr. Tapia 4ª Ed. (Cap. 7, 34, 35, 51) · Red Neocosur UC · GES Prematurez Chile · PNI 2026</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Ruta sugerida para estudiar desde 0:</strong> 🧬 Fisiología y FR → 🔍 Clínica y Dx (6 Complicaciones) → 💊 Tratamiento, Vacunas y Seguimiento → 🧭 Decisor → 🎯 Casos. Usa <strong>⚡ 1-Minuto</strong> antes de visita UC o prueba EUNACOM.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">RNMBPN (&lt;1.500 g) Chile</div>
+            <div class="stat-val"><span class="cloze">1,1–1,5%</span> nacimientos</div>
+            <div class="txt-xs txt-muted">Causa <span class="cloze">&gt;50%</span> mortalidad neo</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Neuroprotección fetal</div>
+            <div class="stat-val"><span class="cloze">MgSO₄ &lt;32 s</span></div>
+            <div class="txt-xs txt-muted">↓ parálisis cerebral (UC: <span class="cloze">4 g</span>)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Hora Dorada (&lt;32 s)</div>
+            <div class="stat-val"><span class="cloze">NO secar</span> · Bolsa</div>
+            <div class="txt-xs txt-muted">FiO₂ <span class="cloze">≥30%</span> · SpO₂ <span class="cloze">90–94%</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">HIV (matriz germinal)</div>
+            <div class="stat-val"><span class="cloze">80–90% &lt;72 h</span></div>
+            <div class="txt-xs txt-muted">Eco: d <span class="cloze">3–7</span>, 14–28 y 36–40 s</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Tamizaje ROP (GES)</div>
+            <div class="stat-val"><span class="cloze">&lt;32 s o &lt;1.500 g</span></div>
+            <div class="txt-xs txt-muted">1er FO: <span class="cloze">4–6 sem</span> o 31–32 s EGC</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">DBP (NIH / GES)</div>
+            <div class="stat-val"><span class="cloze">O₂ ≥28 días</span></div>
+            <div class="txt-xs txt-muted">Severidad a las <span class="cloze">36 s EGC</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Vacunas PNI 2026</div>
+            <div class="stat-val"><span class="cloze">Edad cronológica</span></div>
+            <div class="txt-xs txt-muted">BCG <span class="cloze">≥2.000 g</span> · PCV20 <span class="cloze">3+1</span></div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">PROHIBIDO (&lt;28 s)</div>
+            <div class="stat-val"><span class="cloze">Ordeño cordón</span></div>
+            <div class="txt-xs txt-muted">↑ HIV severa · No <span class="cloze">bicarbonato</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Prenatal → Hora Dorada → Seguimiento GES)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Tríada Prenatal de Oro (#1 en sobrevida):</strong> <span class="cloze">Traslado materno in útero</span> a centro terciario con UCIN + <strong>Betametasona <span class="cloze">12 mg IM c/24 h × 2</span></strong> (24–34 s: ↓ mortalidad, EMH, HIV y ECN) + <strong>Sulfato de Magnesio &lt;32 s</strong> (neuroprotección) + ATB en RPM pretérmino.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Hora Dorada en Sala de Partos (&lt;32 s / &lt;1.500 g):</strong> Clampeo diferido <span class="cloze">≥30–60 s</span> si vigoroso (<strong>NO ordeño &lt;28 s</strong>); <strong>NO secar → bolsa de polietileno + gorro + colchón térmico</strong> (meta 36,5–37,5 °C); <strong>CPAP nasal precoz <span class="cloze">5–6 cmH₂O</span></strong> + FiO₂ <span class="cloze">≥30%</span> (SpO₂ 90–94%); surfactante rescate precoz (LISA/INSURE) + <strong>Cafeína precoz</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Fluidos, Piel y Nutrición Día 1:</strong> Incubadora alta humedad <span class="cloze">70–85%</span> (sin electrodos adhesivos &lt;1.000 g); aporte hídrico inicial <span class="cloze">60–80 mL/kg/d</span> (meta baja 10–15%; 0 ELP día 1); <strong>CG 4–6 mg/kg/min + NPT precoz día 1</strong> + estímulo enteral trófico con <strong>Leche Materna</strong> (fortificar al llegar a ~100 mL/kg/d).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Tamizaje Obligatorio de las 6 Complicaciones:</strong> Eco cerebral (HIV/LMPV), Fondo de ojo <strong>ROP GES</strong> (4–6 sem o 31–32 s EGC, lo + tardío), <strong>DBP GES</strong> (O₂ ≥28 d; clasificar 36 s EGC), DAP, vigilancia ECN, laboratorio <strong>EMOP</strong> (P bajo + FA alta, Ca normal) y <strong>PEATC automatizado</strong> pre-alta (<strong>GES Hipoacusia</strong>).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Alta y Derivación a Policlínico GES Prematuro (Nivel_Seg: Derivar):</strong> Control multidisciplinario hasta los <span class="cloze">7 años</span>; evaluar crecimiento y neurodesarrollo por <strong>Edad Corregida</strong> hasta los <span class="cloze">2 años</span> (3 a en &lt;28 s); vacunas PNI por <strong>Edad Cronológica</strong> + <strong>Hierro 2–4 mg/kg/d</strong> + <strong>Vit D 400–800 UI/d</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 7 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Amenaza de parto &lt;32 s sin UCIN:</strong> El <strong>traslado materno <em>in útero</em></strong> es muy superior al traslado neonatal (salvo parto inminente o emergencia obstétrica).</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Ordeño de cordón en &lt;28 s o bicarbonato EV:</strong> Cambios bruscos de PA/volemia/osmolaridad rompen matriz germinal → <strong>HIV severa G-III/IV</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Hiperoxia (SpO₂ ≥95%) o fluctuaciones bruscas O₂:</strong> Detienen vasculogénesis retiniana (Fase 1 ROP) + estrés oxidativo → <strong>ceguera por ROP y DBP</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. ↑ rápido PC (&gt;1–2 cm/sem) + fontanela abombada + apneas en HIV:</strong> <strong>Hidrocefalia posthemorrágica</strong> (índice Levene &gt;p97) → eco y neurocirugía urgente.</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Residuos biliosos + distensión abdominal + trombocitopenia/acidosis:</strong> <strong>ECN</strong> → régimen cero inmediato, SNG abierta, Rx abdomen AP + tangencial y ATB EV.</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Tamizar audición solo con EOA en &lt;32 s / &lt;1.500 g:</strong> Error grave (no detecta <span class="cloze">neuropatía auditiva</span>) → obligatorio <strong>PEATC automatizado (GES)</strong>.</div>
+          <div class="subcard span-2-sm" style="background:var(--card);"><strong>7. Vacunar por Edad Corregida o poner BCG en &lt;2.000 g:</strong> Vacunas PNI SIEMPRE por <strong>Edad Cronológica</strong>; solo <strong>BCG</strong> espera <span class="cloze">≥2.000 g</span> (y VHB requiere 4 dosis si &lt;2.000 g).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">💎 Perlas Rápidas para Seminario UC + EUNACOM</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard"><strong>EMOP trampa clásica:</strong> <strong>Fósforo bajo (&lt;4,5)</strong> + <strong>FA altas (&gt;500–800 UI/L)</strong> con <strong>Calcio sérico <span class="cloze">NORMAL</span></strong> (y 25(OH)D normal).</div>
+          <div class="subcard"><strong>Dexametasona precoz (&lt;7 d):</strong> <span class="cloze">PROHIBIDA</span> de rutina para prevenir DBP por riesgo de <strong>parálisis cerebral</strong> y perforación GI.</div>
+          <div class="subcard"><strong>Eritropoyetina (EPO) en UC:</strong> HCUCC <span class="cloze">NO usa EPO rutinaria</span> (EPO precoz &lt;8 d aumenta <strong>ROP etapa ≥3</strong>).</div>
+          <div class="subcard"><strong>Prematuro Tardío (34–36+6 s):</strong> 70% de los prematuros; <strong>7× más morbilidad</strong> (15× apneas, 7,4× hipoglicemia, 5× ictericia); 80% reingresos en 1ros 5 d.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Clasificación Oficial y Epidemiología (Chile / Red Neocosur UC)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Clasificación por Edad Gestacional (OMS)</div>
+            <ul>
+              <li><strong>Prematuro extremo:</strong> <span class="cloze">&lt;28 semanas</span> (máxima morbimortalidad).</li>
+              <li><strong>Muy prematuro:</strong> <span class="cloze">28 a 31+6 semanas</span> (junto a &lt;28 s = población GES).</li>
+              <li><strong>Prematuro moderado:</strong> 32 a 33+6 semanas.</li>
+              <li><strong>Prematuro tardío:</strong> <span class="cloze">34 a 36+6 semanas</span> (~<strong>70%</strong> del total de prematuros; Chile tasa global prematurez ~7,7–8,5%).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Clasificación por Peso al Nacer (Tapia Cap. 7, p. 63)</div>
+            <ul>
+              <li><strong>Bajo peso al nacer (BPN):</strong> &lt;2.500 g.</li>
+              <li><strong>Muy bajo peso (RNMBPN):</strong> <span class="cloze">&lt;1.500 g</span> (~1,1–1,5% de nacimientos en Chile, pero causa <strong>&gt;50% mortalidad neonatal</strong> y ~1/3 mortalidad infantil).</li>
+              <li><strong>Extremo bajo peso (RNEBPN):</strong> <span class="cloze">&lt;1.000 g</span>.</li>
+              <li><strong>Sobrevida HCUCC (Tabla 7-1, n=511):</strong> Global <span class="cloze">86,3%</span> en &lt;1.500 g (mortalidad 57,1% en 501–600 g → 3,3–8% sobre 1.200 g).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:8px;">
+          <table>
+            <thead>
+              <tr>
+                <th>EG (Red Neocosur UC · Tabla 7-2)</th>
+                <th>DBP</th>
+                <th>ROP</th>
+                <th>ECN</th>
+                <th>HIV G-III / IV</th>
+                <th>LMPV</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semi">24 – 24+6 sem</td>
+                <td>64%</td>
+                <td>79%</td>
+                <td>25%</td>
+                <td>24%</td>
+                <td>9%</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">26 – 26+6 sem</td>
+                <td>47%</td>
+                <td>57%</td>
+                <td>14%</td>
+                <td>13%</td>
+                <td>6%</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">28 – 28+6 sem</td>
+                <td>25%</td>
+                <td>29%</td>
+                <td>9%</td>
+                <td>7%</td>
+                <td>7%</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">30 – 31+6 sem</td>
+                <td>10–12%</td>
+                <td>18%</td>
+                <td>9%</td>
+                <td>3–4%</td>
+                <td>2–3%</td>
+              </tr>
+              <tr style="background:var(--tint-primary-bg);">
+                <td class="fw-bold">TOTAL &lt;1.500 g (Global)</td>
+                <td class="fw-bold"><span class="cloze">25%</span></td>
+                <td class="fw-bold"><span class="cloze">31%</span></td>
+                <td class="fw-bold"><span class="cloze">11%</span></td>
+                <td class="fw-bold"><span class="cloze">7%</span></td>
+                <td class="fw-bold"><span class="cloze">5%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Fisiopatología Accionable (¿Por qué falla cada órgano y cómo actúa el manejo?)</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. Pulmón (EMH → Nueva DBP)</div>
+            <p>Alvéolos aparecen recién a las <span class="cloze">32 sem</span>. Pulmón canalicular/sacular + déficit surfactante + caja blanda → colapso y necesidad de VM/O₂.</p>
+            <p><strong>Nueva DBP (Cap. 34):</strong> volutrauma, atelectrauma, hiperoxia (ROS) e inflamación detienen alveolarización y angiogénesis (↓ VEGF) → alvéolos simplificados y riesgo de <strong>HTP crónica</strong>.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">2. Cerebro (HIV y LMPV)</div>
+            <p><strong>Matriz germinal subependimaria</strong> (cabeza núcleo caudado / Monro, involuciona a 34–36 s): capilares frágiles sin pericitos + <strong>flujo cerebral presión-pasivo</strong> (sin autorregulación).</p>
+            <p>Alzas bruscas de PA/volemia/pCO₂ → <strong>HIV</strong>. Hipoxia-isquemia, hipocapnia (<span class="cloze">&lt;40 mmHg</span>) o inflamación (corioamnionitis) → necrosis sustancia blanca (<strong>LMPV</strong>).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">3. Retina (ROP Bifásica · Fig. 35-1)</div>
+            <p>Vasos retinianos crecen desde papila (14 s) a ora serrata (~término). <strong>Fase 1 (hiperoxia + ↓ IGF-1):</strong> inhibe <span class="cloze">VEGF</span> → detiene vascularización dejando retina periférica avascular.</p>
+            <p><strong>Fase 2 (~30–34 s EGC):</strong> hipoxia retinal dispara <strong>↑↑ VEGF</strong> → neovascularización anómala hacia vítreo → tracción y desprendimiento.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">4. Piel y Termorregulación</div>
+            <p>Estrato córneo inmaduro (madura recién a las <span class="cloze">2 semanas</span> de vida en &lt;1.000 g) + alta superficie/peso + escasa grasa parda → hipotermia y pérdidas insensibles extremas (hipernatremia).</p>
+            <p><strong>Acción:</strong> bolsa plástica sin secar + incubadora <strong>alta humedad 70–85%</strong> (primeros 7–10 d) + cero adhesivos en &lt;1.000 g.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">5. Ductus (DAP) e Intestino (ECN)</div>
+            <p>Tejido ductal inmaduro poco sensible al O₂ y muy sensible a PGE₂ → shunt I→D causa <strong>hiperflujo/edema pulmonar</strong> (DBP) y <strong>robo diastólico</strong> mesentérico/renal/cerebral.</p>
+            <p>Isquemia + disbiosis + fórmula láctea → <strong>ECN</strong> (la <strong>leche materna</strong> aporta IgA, oligosacáridos y factores tróficos protectores).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">6. Hueso (EMOP) y Anemia</div>
+            <p>El <span class="cloze">80%</span> del depósito fetal de <strong>Ca, P y Hierro</strong> ocurre en el <strong>3er trimestre</strong> (137 mg/kg/d Ca y 75 mg/kg/d P).</p>
+            <p>En anemia del prematuro (nadir <span class="cloze">6–8 sem</span>) suman: flebotomías UCI, bajos depósitos Fe, respuesta EPO inmadura, crecimiento rápido y vida media GR <strong>60–80 d</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Factores de Riesgo — Separación Estratégica</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">A. FR que CAMBIAN conducta inmediata / activan protocolos y GES</div>
+            <ul>
+              <li><strong>EG &lt;32 s o Peso &lt;1.500 g:</strong> activa traslado <em>in útero</em>, <strong>MgSO₄ neuroprotector</strong>, bolsa plástica sin secar, CPAP precoz, FiO₂ ≥30%, tamizajes seriados y <strong>Garantías GES</strong> (SDR, ROP, DBP, Hipoacusia).</li>
+              <li><strong>EG &lt;28 s:</strong> <strong>PROHÍBE ordeño de cordón</strong>; máximo riesgo de HIV III–IV (13–45%), DBP (38–64%) y ROP (43–79%).</li>
+              <li><strong>Sin corticoides antenatales, hipotermia, fluctuaciones PA/pCO₂, bicarbonato o VM agresiva:</strong> disparan HIV, LMPV y DBP.</li>
+              <li><strong>NPT prolongada, furosemida o corticoides sistémicos:</strong> disparan <strong>EMOP</strong> (hasta 50% en &lt;1.000 g) y <strong>nefrocalcinosis (~20%)</strong>.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">B. FR de vigilancia reforzada + Trampa del Prematuro Tardío</div>
+            <ul>
+              <li><strong>PEG/RCIU con Doppler alterado:</strong> alto riesgo de ECN (UC difiere enteral 48–72 h, solo LM; evitar indometacina profiláctica) y <strong>síndrome de realimentación</strong> (hipofosfemia 1ª semana).</li>
+              <li><strong>RNPT 1.500–2.000 g con O₂/curso inestable:</strong> entra a <strong>tamizaje ROP</strong>.</li>
+              <li><strong>Prematuro Tardío (34–36+6 s · Cap. 8):</strong> 70% de los prematuros; NO es un RNT pequeño → riesgos vs RNT: apneas <span class="cloze">15×</span>, SDR <strong>9×</strong>, ECN <strong>7,5×</strong>, hipoglicemia <strong>7,4×</strong>, ictericia <strong>5×</strong>; exigir baja &lt;7% al alta y control en <strong>24–48 h</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA Y DX ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Hemorragia Intraventricular (HIV · Papile) y LMPV (Tapia Cap. 51)</div>
+        <div class="grid grid-2">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Papile (Tabla 51-4)</th>
+                  <th>Hallazgo Eco Transfontanelar</th>
+                  <th>Pronóstico / Secuela</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="fw-bold">Grado I</td>
+                  <td>Hemorragia <span class="cloze">matriz germinal</span> (subependimaria, cabeza caudado)</td>
+                  <td>Mortalidad ~0% · dilatación &lt;10%</td>
+                </tr>
+                <tr>
+                  <td class="fw-bold">Grado II</td>
+                  <td>Intraventricular (<span class="cloze">&lt;50%</span>) <strong>SIN dilatación</strong> ventricular</td>
+                  <td>Mortalidad ~0% · vigilancia eco</td>
+                </tr>
+                <tr>
+                  <td class="fw-bold txt-warning">Grado III</td>
+                  <td>Intraventricular (<span class="cloze">&gt;50% / 2/3</span>) <strong>CON dilatación aguda</strong></td>
+                  <td>Mortalidad 5–15% · hidrocefalia 15–25%</td>
+                </tr>
+                <tr style="background:var(--tint-error-bg);">
+                  <td class="fw-bold txt-error">Grado IV (PVHI)</td>
+                  <td><span class="cloze">Infarto hemorrágico periventricular</span> parenquimatoso ("dedos de guante")</td>
+                  <td>Mortalidad <span class="cloze">50–65%</span> · hidrocefalia 65–100% + PC</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Clínica, Calendario Eco y LMPV</div>
+            <p>• <strong>Clínica:</strong> <span class="cloze">70% son asintomáticas</span> (solo eco); 80–90% ocurren <strong>&lt;72 h</strong> (peak día 2–5). Forma catastrófica: coma, apneas, convulsiones, fontanela tensa, ↓ Hto, acidosis.</p>
+            <p>• <strong>Calendario Eco cerebral (&lt;32 s / &lt;1.500 g):</strong> días <span class="cloze">3–7</span> (HCUCC: 5º–7º d o antes si clínica) → día <span class="cloze">14–28</span> (3ª–5ª sem: pesquisa <strong>LMPV quística</strong>) → <span class="cloze">36–40 s EGC</span> (+ <strong>RM cerebral 40 s EGC</strong> si eco/neuro alterados).</p>
+            <p>• <strong>Hidrocefalia posthemorrágica (Tabla 51-5):</strong> medir PC e <strong>Índice de Levene (&gt;p97 o +4 mm)</strong>, ancho cuerno anterior (&gt;6 mm) y distancia tálamo-occipital (&gt;25 mm, más precoz en EBPN).</p>
+            <p>• <strong>LMPV:</strong> necrosis sustancia blanca periventricular (quistes en 3ª semana) → fuertemente ligada a <strong>parálisis cerebral espástica</strong> (88% si quistes bilaterales &gt;5 cm) y déficit visual.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin:0;">2. Retinopatía del Prematuro (ROP — Garantía GES Chile · Cap. 35)</div>
+          <span class="pill tint-primary txt-primary">1er FO: 4–6 sem vida o 31–32 s EGC (lo + tardío)</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Zonas (Localización · Fig. 35-2)</div>
+            <p>• <strong>Zona I (peor pronóstico):</strong> círculo posterior centrado en papila (radio = 2× papila–fóvea).</p>
+            <p>• <strong>Zona II:</strong> desde Zona I hasta ora serrata nasal.</p>
+            <p>• <strong>Zona III:</strong> creciente temporal periférica.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Etapas (1 a 5) y Enfermedad Plus (+)</div>
+            <p>• <strong>E1:</strong> línea demarcación · <strong>E2:</strong> lomo (<em>ridge</em>) · <strong>E3:</strong> <span class="cloze">proliferación fibrovascular extrarretinal</span>.</p>
+            <p>• <strong>E4:</strong> desprendimiento subtotal (4A sin / 4B con mácula) · <strong>E5:</strong> desprendimiento total.</p>
+            <p>• <strong>Enfermedad Plus (+):</strong> <span class="cloze">dilatación venosa y tortuosidad arteriolar</span> en polo posterior (urgencia).</p>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Tamizaje GES y ROP Tipo 1 (Tratar &lt;72 h)</div>
+            <p>• <strong>Tamizaje obligatorio:</strong> todo <span class="cloze">&lt;32 s o &lt;1.500 g</span> (+ 1.500–2.000 g con O₂/curso inestable); controles c/2 sem (c/1 sem si preumbral).</p>
+            <p>• <strong>ROP Tipo 1 (ETROP → tratar):</strong> Zona I cualquier etapa con Plus (+), Zona I etapa 3 sin Plus, o Zona II etapa 2–3 con Plus (+).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin:0;">3. Displasia Broncopulmonar (DBP — Garantía GES Chile · Cap. 34)</div>
+          <span class="pill tint-success txt-success">Base: O₂ &gt;21% por ≥28 días de vida</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Severidad NIH / GES (Tabla 34-1)</th>
+                  <th>En &lt;32 sem (evaluar a las <span class="cloze">36 s EGC</span>)</th>
+                  <th>En ≥32 sem (a los 56 d o alta)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="fw-bold txt-success">DBP Leve</td>
+                  <td>Aire ambiental (<span class="cloze">FiO₂ 21%</span>)</td>
+                  <td>Aire ambiental</td>
+                </tr>
+                <tr>
+                  <td class="fw-bold txt-warning">DBP Moderada</td>
+                  <td>Requiere <span class="cloze">FiO₂ &lt;30%</span></td>
+                  <td>Requiere FiO₂ &lt;30%</td>
+                </tr>
+                <tr style="background:var(--tint-error-bg);">
+                  <td class="fw-bold txt-error">DBP Severa</td>
+                  <td><span class="cloze">FiO₂ ≥30%</span> y/o presión positiva (<span class="cloze">CPAP/VM</span>)</td>
+                  <td>FiO₂ ≥30% y/o CPAP/VM</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Clínica, Imágenes y Estudio Complementario</div>
+            <p>• <strong>Nueva DBP vs Clásica:</strong> Actual (&lt;1.000 g post-surfactante) cursa con inicio respiratorio leve seguido de dependencia progresiva de O₂; Rx con infiltrados intersticiales difusos (vs patrón en esponja/atelectasias/enfisema de la clásica).</p>
+            <p>• <strong>Estudio clave:</strong> Saturación continua (Test de Walsh 36 s: retirar O₂ 30 min si &lt;30% → ver si mantiene SpO₂ ≥90%), GSA (hipercapnia compensada) y <strong>Ecocardiograma</strong> en DBP mod–sev para pesquisar <span class="cloze">Hipertensión Pulmonar (16–25%)</span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">4. Otras Complicaciones Clave (DAP, Apnea, ECN, EMOP) y Diagnóstico Diferencial</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Ductus Arterioso Persistente (hsDAP)</div>
+            <p>• <strong>Clínica:</strong> soplo sistólico/continuo infraclavicular izq., <strong>precordio hiperdinámico</strong>, <span class="cloze">pulsos saltones</span>, presión diferencial amplia (diastólica baja), empeoramiento respiratorio/apneas.</p>
+            <p>• <strong>Confirmación (Ecocardio):</strong> ductus <span class="cloze">&gt;1,5–2 mm</span>, relación <strong>AI/Ao &gt;1,4–1,5</strong>, flujo diastólico reverso en aorta descendente.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Apnea de la Prematurez (Cap. 25) vs Secundaria</div>
+            <p>• <strong>Definición:</strong> pausa <span class="cloze">&gt;20 s</span>, o &lt;20 s con bradicardia (<span class="cloze">&lt;100 lpm</span>) o desaturación (&lt;80–85%).</p>
+            <p>• <strong>Dx diferencial obligatorio:</strong> SIEMPRE descartar <strong>apnea secundaria</strong> (sepsis, hipoglicemia, HIV, DAP, ECN, anemia, hipotermia) antes de etiquetar como primaria.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Enfermedad Metabólica Ósea (EMOP · Cap. 20)</div>
+            <p>• <strong>Tamizaje (4–6 sem; UC: 15, 30, 60 d):</strong> <span class="cloze">Fósforo &lt;4,5 mg/dL</span> (signo más precoz; normal 5–8) + <span class="cloze">FA &gt;500–800 UI/L</span> + <strong>Calcio NORMAL</strong> + 25(OH)D normal + PTH ↑.</p>
+            <p>• <strong>Diferencial trampa:</strong> Raquitismo carencial (25(OH)D baja), déficit de Zinc (<strong>FA BAJAS</strong> + dermatitis periorificial + diarrea). Si diuréticos → eco renal (<strong>nefrocalcinosis ~20%</strong>).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Enterocolitis Necrotizante (ECN · ver NEO-26)</div>
+            <p>• <strong>Clínica:</strong> intolerancia, residuos biliosos, distensión/eritema abdominal, sangre fecal, apneas/letargia.</p>
+            <p>• <strong>Estudio:</strong> Rx abdomen AP + tangencial seriada (<span class="cloze">neumatosis intestinal</span> = Bell IIA → gas portal IIB → <span class="cloze">neumoperitoneo</span> IIIB); trombocitopenia + acidosis + hiponatremia = signos ominosos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">5. Pauta de Laboratorio 1ª/2ª Línea (Tapia Anexo 7-1) y Pruebas que NO Sirven</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Estudio Seriado Obligatorio (&lt;1.500 g)</div>
+            <ul>
+              <li><strong>Ingreso:</strong> Hemograma + plaquetas, HGT c/6 h, GSA/ELP, Rx tórax (si SDR), hemocultivo (salvo cesárea electiva materna).</li>
+              <li><strong>Primeros 5 días:</strong> ELP c/24 h, BUN/Crea día 3, bilirrubina c/12–24 h, Eco cerebral días 5–7 (o antes si clínica).</li>
+              <li><strong>1er mes → pre-alta:</strong> Ca/P/FA/BUN (15, 30, 60 d y mensual), repetir <strong>TSH + T4L al mes</strong> (hipotiroidismo tardío del RNPT), 1er FO (4–6 sem), Hto/retis c/15 d, <strong>PEATC automatizado pre-alta</strong>.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Pruebas que NO sirven / Falsos Negativos Clásicos</div>
+            <ul>
+              <li><strong>EOA aislada en &lt;32 s / &lt;1.500 g:</strong> <span class="cloze">FALSO NEGATIVO</span> en neuropatía auditiva → obligatorio <strong>PEATC automatizado (GES)</strong>.</li>
+              <li><strong>Calcemia aislada para EMOP:</strong> suele ser <strong>normal</strong> pese a osteopenia grave (pedir siempre P + FA).</li>
+              <li><strong>Coagulación de rutina al nacer (Tapia p. 67):</strong> sin valores normales confiables en &lt;1.500 g; pedir solo si sangrado o inestabilidad.</li>
+              <li><strong>Cortisol plasmático para decidir hidrocortisona:</strong> no recomendado (sin rangos normales definidos en RN).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRATAMIENTO Y COMPLICACIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin:0;">1. Estabilización Inicial — "Hora Dorada" (Nivel_Tx: Inicial · Derivación UCIN)</div>
+          <span class="pill tint-primary txt-primary">Prioridad #1: Traslado materno in útero</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">A. Prenatal + Sala de Partos (&lt;32 s / &lt;1.500 g)</div>
+            <ul>
+              <li><strong>Prenatal:</strong> Traslado <em>in útero</em> + <strong>Betametasona <span class="cloze">12 mg IM c/24 h × 2</span></strong> (24–34 s) + <strong>Sulfato de Mg &lt;32 s</strong> (neuroprotección) + ATB en RPM pretérmino.</li>
+              <li><strong>Cordón:</strong> Clampeo diferido <span class="cloze">≥30–60 s</span> (Tapia 30–120 s) si vigoroso. <strong>NO ordeño en &lt;28 s</strong>.</li>
+              <li><strong>Termorregulación:</strong> Sala a <span class="cloze">24 °C</span> + <strong>NO secar → bolsa de polietileno + gorro + colchón térmico</strong> (meta <span class="cloze">36,5–37,5 °C</span>; &lt;1.000 g: 36,8–37,3 °C) → incubadora <strong>alta humedad 70–85%</strong> primeros 7–10 d.</li>
+              <li><strong>Respiratorio:</strong> <strong>CPAP nasal precoz <span class="cloze">5–6 cmH₂O</span></strong> (pieza en T), <strong>FiO₂ inicial <span class="cloze">≥30%</span></strong> (NRP 2025), titular a <strong>SpO₂ <span class="cloze">90–94%</span></strong> (Tapia: 90–95%); surfactante rescate precoz si FiO₂ &gt;30% (UC &gt;35%) vía <strong>LISA/INSURE</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">B. Fluidos, Hemodinamia, ATB y Criterios de Traslado</div>
+            <ul>
+              <li><strong>Fluidos y NPT día 1:</strong> Restricción hídrica relativa <span class="cloze">60–80 mL/kg/d</span> (meta baja 10–15%; <strong>0 mEq/kg ELP día 1</strong>, diferir hasta día 3 en &lt;1.000 g); <strong>CG 4–6 mg/kg/min + NPT precoz</strong> (AA 2–3,5 g/kg/d, lípidos 1–3 g/kg/d).</li>
+              <li><strong>Hemodinamia (Tabla 7-3):</strong> Meta PAM mínima ≈ <span class="cloze">EG en semanas</span>. Si hipotensión: bolo SF <strong>10 mL/kg</strong> → dobutamina (1ª 24 h) / dopamina → si refractaria: <strong>Hidrocortisona 2 mg/kg carga</strong> + 1 mg/kg c/8–12 h.</li>
+              <li><strong>Profilaxis e infección:</strong> Vitamina K <span class="cloze">0,5 mg IM/IV</span> (&lt;2.000 g). Hemocultivo + ATB empíricos (Ampicilina + Gentamicina) salvo cesárea electiva materna sin infección; suspender precoz si cultivos (−).</li>
+              <li><strong>Derivación urgente UCIN Nivel III:</strong> Todo &lt;32 s o &lt;1.500 g. Si nace fuera de centro terciario: estabilizar temperatura (bolsa), CPAP/SpO₂, vía venosa/CG y trasladar en incubadora servocontrolada.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm">
+          <div class="fw-bold txt-error">⛔ Medidas y Fármacos PROHIBIDOS en Prematurez Extrema (Antes y Durante UCIN)</div>
+          <div class="grid grid-3">
+            <div>• <strong>Ordeño de cordón en &lt;28 s:</strong> ↑ HIV severa G-III/IV.</div>
+            <div>• <strong>Bicarbonato de sodio EV:</strong> ↑ osmolaridad → ↑ HIV.</div>
+            <div>• <strong>Dexametasona precoz (&lt;7 d):</strong> ↑ parálisis cerebral y perforación GI.</div>
+            <div>• <strong>Hiperoxia (SpO₂ ≥95%) / pCO₂ &lt;40 o &gt;60:</strong> ROP, DBP, LMPV y HIV.</div>
+            <div>• <strong>Electrodos adhesivos (&lt;1.000 g) y Ca periférico:</strong> desgarro cutáneo / necrosis.</div>
+            <div>• <strong>EPO precoz (&lt;8 d) de rutina:</strong> ↑ ROP etapa ≥3 (HCUCC no usa EPO rutinaria).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Manejo Específico de las 6 Complicaciones (Dosis Exactas y Criterios)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold">1. Apnea de la Prematurez</div>
+            <p>• <strong>Citrato de Cafeína:</strong> carga <span class="cloze">20 mg/kg</span> EV/VO → mantención <span class="cloze">5–10 mg/kg/día</span> c/24 h (además ↓ DBP y facilita extubación). Mantener hasta <strong>34–36 s EGC</strong> y ≥5–7 d sin apneas. Apoyo: CPAP/VNNI.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">2. HIV e Hidrocefalia Posthemorrágica</div>
+            <p>• Prevención (corticoides antenatales, perfusión estable, sin fluctuaciones PA/pCO₂). Si hidrocefalia progresiva: drenaje transitorio (<span class="cloze">reservorio Ommaya</span> / subgaleal) → <strong>DVP definitiva</strong> a los ~2–2,5 kg. Acetazolamida y fibrinolíticos NO recomendados.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">3. ROP Tipo 1 (GES — tratar en &lt;72 h)</div>
+            <p>• <strong>Fotocoagulación láser</strong> (estándar) o <strong>anti-VEGF intravítreo</strong> (<span class="cloze">Bevacizumab / Ranibizumab</span>: mejor en <strong>Zona I / Plus</strong>, pero obliga seguimiento largo por reactivación tardía). E4–E5: cerclaje/vitrectomía.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">4. Displasia Broncopulmonar (DBP · GES)</div>
+            <p>• Prevención: CPAP precoz, LISA, cafeína, Vit A (5.000 UI IM ×3/sem ×4 sem, no disponible en Chile). Manejo: nutrición <span class="cloze">130–150 kcal/kg/d</span>, diuréticos solo agudo (furosemida 1 mg/kg c/12 h ×1–2 d), <strong>Dexametasona baja dosis (DART <span class="cloze">0,89 mg/kg</span> en 10 d)</strong> solo si dependiente VM &gt;1–2 sem, <strong>O₂ domiciliario GES</strong> (&gt;36 s EGC, FiO₂ ≤30–35%).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">5. Ductus Arterioso Persistente (hsDAP)</div>
+            <p>• Restricción hídrica cauta + cierre farmacológico: <strong>Paracetamol <span class="cloze">15 mg/kg c/6 h × 3–5 d</span></strong> EV/VO o <strong>Ibuprofeno <span class="cloze">10–5–5 mg/kg</span></strong> c/24 h (3 dosis). <strong>Contraindicaciones AINEs:</strong> ECN, hemorragia activa, falla renal, trombocitopenia. Falla/CI → cierre quirúrgico o percutáneo.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">6. ECN y EMOP</div>
+            <p>• <strong>ECN:</strong> régimen cero + SNG + ALPAR + <strong>Ampicilina + Gentamicina</strong> (+ <span class="cloze">Metronidazol</span> en Bell IIB–III) × 7–14 d; cirugía si neumoperitoneo (ver NEO-26).</p>
+            <p>• <strong>EMOP:</strong> <span class="cloze">fortificante de LM</span> (o +40 mg Ca / +30 mg P por 100 mL LM), Ca:P 1,7:1 en NPT, <strong>Vit D 400–800 UI/d</strong> y <strong>kinesioterapia pasiva diaria</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Nutrición, Suplementación Obligatoria, Vacunas PNI 2026 y Seguimiento (Nivel_Seg: Derivar)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">A. Leche Materna, Fortificación y Suplementos</div>
+            <ul>
+              <li><strong>Enteral trófica precoz (10–20 mL/kg/d) con LM propia / calostro:</strong> medida #1 anti-ECN (si madre CMV+ en &lt;27 s: congelar −20 °C ×72 h o pasteurizar). Meta crecimiento: <span class="cloze">15–20 g/kg/día</span>.</li>
+              <li><strong>Fortificación LM (&lt;1.500 g):</strong> iniciar a <span class="cloze">50–100 mL/kg/d</span> (habitual 100), 1/2 fuerza ×2 d → completa; titular proteína con <strong>BUN meta 8–15 mg/dL</strong>.</li>
+              <li><strong>Hierro profiláctico:</strong> <span class="cloze">2–4 mg/kg/d</span> (máx 15 mg/d) desde <strong>2–4 sem</strong> (al tolerar &gt;100 mL/kg/d) todo el 1er año (retardar si politransfundido; <strong>NO mezclar con Zinc</strong>; 1 gota Sulfato Ferroso = <span class="cloze">1 mg</span> vs Maltofer = <span class="cloze">2,5 mg</span>).</li>
+              <li><strong>Vitamina D y Zinc:</strong> Vit D <span class="cloze">400–800 UI/d</span> (base post-alta <strong>400 UI/d</strong> hasta 1 año EC, incluso con fórmula). <strong>Zinc 1 mg/kg/d</strong> si LME predominante (desde 2 m en MBPN; NO con fórmula).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">B. Vacunas PNI 2026 y Policlínico GES Prematuro</div>
+            <ul>
+              <li><strong>Regla de oro PNI 2026:</strong> Vacunar SIEMPRE por <span class="cloze">Edad Cronológica</span> (NUNCA edad corregida).</li>
+              <li><strong>Excepciones por peso:</strong> <strong>BCG</strong> diferir hasta <span class="cloze">≥2.000 g</span>. <strong>VHB</strong> al nacer, pero si <strong>&lt;2.000 g</strong> dar esquema de <span class="cloze">4 dosis</span> (0–2–4–6 m; si madre HBsAg+ añadir IgHB &lt;12 h).</li>
+              <li><strong>Refuerzos del prematuro:</strong> <strong>PCV20 esquema <span class="cloze">3+1</span></strong> (2–4–6–12 m) + <strong>Nirsevimab</strong> (anti-VRS en 1ª temporada y <span class="cloze">2ª temporada</span> si &lt;32 s / &lt;1.500 g o DBP).</li>
+              <li><strong>Policlínico Seguimiento GES (&lt;32 s / &lt;1.500 g):</strong> hasta los <strong>7 años</strong>; crecimiento y neurodesarrollo por <strong>Edad Corregida hasta 2 años</strong> (3 a en &lt;28 s) + oftalmología + broncopulmonar + <strong>PEATC auditivo GES</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR CLÍNICO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <div class="sec-title" style="margin:0;">Tablero Interactivo: Screening, Manejo y Seguimiento del Prematuro Extremo</div>
+            <div class="txt-xs txt-muted">Calcula EGC, riesgos Neocosur, Garantías GES Chile, calendario de tamizajes hoy, vacunas PNI 2026 y dosis exactas</div>
+          </div>
+          <div class="pill-group">
+            <button type="button" data-preset="d1" class="preset-btn">Día 1 (Hora Dorada)</button>
+            <button type="button" data-preset="d5" class="preset-btn">Día 5 (Eco HIV)</button>
+            <button type="button" data-preset="d35" class="preset-btn btn-active">Sem 5 (ROP/EMOP)</button>
+            <button type="button" data-preset="d60" class="preset-btn">Mes 2 (Vacunas/DBP)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <label for="inpEg" class="fw-semi">Edad Gestacional al nacer</label>
+              <span class="mono fw-bold txt-primary"><span id="valEg">27</span> semanas (<span id="lblEgClass">Prematuro extremo</span>)</span>
+            </div>
+            <input id="inpEg" type="range" min="24" max="31" step="1" value="27" />
+            <div class="row-between txt-muted mono"><span>24 s</span><span>26 s</span><span>28 s</span><span>30 s</span><span>31 s</span></div>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <label for="inpBirthW" class="fw-semi">Peso de nacimiento</label>
+              <span class="mono fw-bold txt-primary"><span id="valBirthW">950</span> g (<span id="lblBwClass">RNEBPN &lt;1.000 g</span>)</span>
+            </div>
+            <input id="inpBirthW" type="range" min="500" max="1700" step="50" value="950" />
+            <div class="row-between txt-muted mono"><span>500 g</span><span>1.000 g</span><span>1.500 g</span><span>1.700 g</span></div>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <label for="inpDays" class="fw-semi">Edad postnatal hoy (cronológica)</label>
+              <span class="mono fw-bold txt-primary"><span id="valDays">35</span> días (<span id="valWeeks">5,0 sem</span>)</span>
+            </div>
+            <input id="inpDays" type="range" min="0" max="180" step="1" value="35" />
+            <div class="row-between txt-muted mono"><span>Día 0</span><span>28 d</span><span>60 d (2m)</span><span>120 d (4m)</span><span>180 d (6m)</span></div>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <label for="inpCurrW" class="fw-semi">Peso actual hoy</label>
+              <span class="mono fw-bold txt-primary"><span id="valCurrW">1.450</span> g</span>
+            </div>
+            <input id="inpCurrW" type="range" min="500" max="5000" step="50" value="1450" />
+            <div class="row-between txt-muted mono"><span>500 g</span><span>1.500 g</span><span>2.000 g (BCG)</span><span>3.500 g</span><span>5.000 g</span></div>
+          </div>
+        </div>
+
+        <div class="subcard txt-xs">
+          <div class="grid grid-3">
+            <label class="check-row" style="margin:0;"><input id="chkO2" type="checkbox" checked /><span>Recibe O₂ / CPAP / VMI hoy</span></label>
+            <label class="check-row" style="margin:0;"><input id="chkLme" type="checkbox" checked /><span>Leche materna exclusiva/predominante (&gt;80%)</span></label>
+            <label class="check-row" style="margin:0;"><input id="chkFio30" type="checkbox" /><span>Requiere FiO₂ ≥30% o presión positiva (CPAP/VM)</span></label>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs txt-muted">EGC / Edad Corregida hoy</div>
+            <div id="outEgc" class="stat-val txt-primary mono">32+0 sem EGC</div>
+            <div id="outEgcNote" class="txt-xs txt-muted">Usar EC para crecimiento/DSM</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Riesgo Red Neocosur (EG)</div>
+            <div id="outNeoRisk" class="stat-val mono">ROP 43% · DBP 38%</div>
+            <div id="outNeoRiskSub" class="txt-xs txt-muted">ECN 13% · HIV III-IV 11% · LMPV 6%</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs txt-muted">Garantías GES Chile</div>
+            <div id="outGes" class="stat-val txt-success">4 Garantías Activas</div>
+            <div id="outGesList" class="txt-xs txt-muted">SDR · ROP · DBP · Hipoacusia</div>
+          </div>
+          <div id="bcgTile" class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs txt-muted">Estado BCG (≥2.000 g)</div>
+            <div id="outBcg" class="stat-val txt-warning">⏳ Diferir BCG</div>
+            <div id="outBcgSub" class="txt-xs txt-muted">Faltan 550 g para ≥2.000 g</div>
+          </div>
+        </div>
+
+        <!-- Dynamic Critical Alert -->
+        <div id="decAlertBox" class="box-tint tint-error txt-xs hidden">
+          <div id="decAlertTitle" class="fw-bold txt-error txt-sm"></div>
+          <p id="decAlertBody" style="margin-top:3px;"></p>
+        </div>
+
+        <!-- Screening Today + Vaccines/Doses -->
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm" style="border-color:var(--border);">
+            <div class="fw-bold txt-sm">📋 Calendario de Screening HOY</div>
+            <div id="scrEco" class="subcard" style="background:var(--card);"></div>
+            <div id="scrRop" class="subcard" style="background:var(--card);"></div>
+            <div id="scrDbp" class="subcard" style="background:var(--card);"></div>
+            <div id="scrEmop" class="subcard" style="background:var(--card);"></div>
+            <div id="scrAudit" class="subcard" style="background:var(--card);"></div>
+          </div>
+
+          <div class="subcard stack-sm" style="border-color:var(--border);">
+            <div class="fw-bold txt-sm">💉 Vacunas PNI 2026 y Dosis Exactas (Peso Actual)</div>
+            <div id="outVac" class="subcard" style="background:var(--card);"></div>
+            <div id="outCaff" class="subcard" style="background:var(--card);"></div>
+            <div id="outIron" class="subcard" style="background:var(--card);"></div>
+            <div id="outVitD" class="subcard" style="background:var(--card);"></div>
+            <div id="outNutr" class="subcard" style="background:var(--card);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">Contraste Explícito: Manual Dr. Tapia 4ª Ed. (PUC / Neocosur) vs. EUNACOM / GES Chile / PNI 2026 / NRP 2025</div>
+          <p class="txt-muted">Usa el switch superior <strong>UC / EUNACOM</strong> para destacar el enfoque de tu examen.</p>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">1. Reanimación Inicial (&lt;32 s): FiO₂, Ordeño de Cordón, SpO₂ y Surfactante</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia Cap. 7 (p. 65–69)</div>
+              <p>FiO₂ inicial <strong>21–30%</strong> (≥30% en más inmaduros), clampeo tardío 30–120 s, meta SpO₂ <span class="cloze">90–95%</span> y rescate precoz con surfactante en HCUCC cuando <strong>FiO₂ &gt;0,35</strong>.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / NRP 2025</div>
+              <p>FiO₂ inicial <span class="cloze">≥30%</span> en &lt;32 s, clampeo diferido ≥30–60 s, <strong>PROHIBIDO ordeño de cordón en &lt;28 s</strong> (↑ HIV severa), meta SpO₂ estricta <span class="cloze">90–94%</span> y surfactante precoz si <strong>FiO₂ &gt;0,30</strong> (LISA/INSURE).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">2. Neuroprotección con MgSO₄ e Indometacina Profiláctica HIV</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia Cap. 7 y 51 (HCUCC)</div>
+              <p>MgSO₄ antenatal en &lt;32 s frecuentemente en <span class="cloze">carga única de 4 g sin mantención</span>. Indometacina profiláctica selectiva en &lt;1.000 g (SDR, varón, sin corticoide) si riesgo HIV ≥17% en <strong>Score Neocosur</strong> (evitar en PEG).</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / Guías Internacionales</div>
+              <p>MgSO₄ estándar: carga <strong>4 g EV + mantención 1 g/h</strong> en parto inminente &lt;32 s (↓ parálisis cerebral). Indometacina profiláctica <strong>NO es uso rutinario universal</strong> (no mejora neurodesarrollo a largo plazo).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">3. Cierre Farmacológico del DAP Hemodinámicamente Significativo</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia Cap. 7 (p. 67)</div>
+              <p>Restricción hídrica y tratamiento precoz en &lt;28 s si eco día 1 sin constricción (&gt;2 mm) o sintomático; clásicamente indometacina o ibuprofeno.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / Actualización 2025–2026</div>
+              <p>Manejo conservador inicial; si hsDAP refractario: <span class="cloze">Paracetamol 15 mg/kg c/6 h × 3–5 d</span> (menor nefrotoxicidad/sangrado/ECN) o <strong>Ibuprofeno 10–5–5 mg/kg</strong> (evitar si ECN/falla renal/sangrado).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">4. Tamizaje ROP, DBP y Hipoacusia (Garantías GES Chile)</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Anexo 7-1 (Tapia p. 70)</div>
+              <p>Eco cerebral <strong>5º–7º día</strong> → 3ª–4ª sem → RM 40 s si alterada; 1er FO al mes (4–6 sem); Ca/P/FA/BUN a los <strong>15, 30 y 60 días</strong>; TSH/T4L al mes; PEAAT pre-alta.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / Garantías GES Chile</div>
+              <p>Todo <strong>&lt;32 s o &lt;1.500 g</strong> cubierto por GES: <strong>SDR</strong>, <strong>ROP</strong> (FO a <strong>4–6 sem o 31–32 s EGC</strong>, lo + tardío; tratar en &lt;72 h), <strong>DBP</strong> (O₂ ≥28 d, severidad 36 s EGC + O₂ domiciliario) e <strong>Hipoacusia</strong> (<span class="cloze">PEATC obligatorio</span>, NUNCA solo EOA).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">5. Hierro, Eritropoyetina (EPO), Vitamina D y Vacunas PNI 2026</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia Caps. 17, 59, 79</div>
+              <p><strong>NO usa EPO rutinaria</strong>. Hierro intrahospitalario 2–4 mg/kg/d desde 2 sem (&gt;100 mL/kg/d); post-alta MBPN LME <strong>2–3 mg/kg/d + Zinc 1 mg/kg/d</strong> desde 2 m; Vit D 400–1.000 UI/d (base 400 UI/d).</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / MINSAL / PNI 2026</div>
+              <p>Vacunas SIEMPRE por <strong>Edad Cronológica</strong>; <strong>BCG ≥2.000 g</strong>; VHB 4 dosis si &lt;2.000 g; <span class="cloze">PCV20 3+1</span> (2–4–6–12 m) + <strong>Nirsevimab</strong> (1ª y 2ª temporada si &lt;32 s / DBP). Crecimiento/DSM por <strong>Edad Corregida</strong> hasta 2 años.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">5 Casos Clínicos Calibrados (UC + MiEUNACOM + GES Chile)</div>
+          <div class="txt-xs txt-muted">Si fallas alguno, genera el comando listo para registrar en <code>eunacom_tools.py</code>.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pill tint-primary txt-primary mono">Puntaje: <span id="quizScoreText">0 / 5</span></span>
+          <button id="btnResetQuiz" type="button">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="box-tint tint-warning stack-sm hidden txt-xs">
+        <div class="row-between">
+          <strong class="txt-warning">📋 Comandos listos para tu Bitácora de Errores (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button" class="btn-active">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme toggle (offline)
+    const rootEl = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const current = rootEl.getAttribute('data-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = current ? current === 'dark' : prefersDark;
+      rootEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => btn.addEventListener('click', () => {
+      const t = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.toggle('tab-active', b.dataset.tab === t));
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== t));
+    }));
+
+    // Focus Switch
+    const focusBtns = document.querySelectorAll('.focus-btn');
+    focusBtns.forEach(btn => btn.addEventListener('click', () => {
+      const mode = btn.dataset.focus;
+      document.body.classList.remove('focus-uc', 'focus-eunacom');
+      if (mode === 'uc') document.body.classList.add('focus-uc');
+      if (mode === 'eunacom') document.body.classList.add('focus-eunacom');
+      focusBtns.forEach(b => b.classList.toggle('btn-active', b.dataset.focus === mode));
+    }));
+
+    // Active Recall (Cloze)
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const clozes = document.querySelectorAll('.cloze');
+    let recallOn = false;
+    function updateRecall() {
+      recallStats.textContent = `${document.querySelectorAll('.cloze.revealed').length} / ${clozes.length}`;
+    }
+    clozes.forEach(el => {
+      el.title = 'Clic para destapar/ocultar en Modo Repaso Activo';
+      el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); });
+    });
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // ==================== TAB 5: DECISOR INTERACTIVO RNMBPN ====================
+    // Red Neocosur UC (Tapia Tabla 7-2, p. 64)
+    const NEOCOSUR = {
+      24: { dbp: 64, ecn: 25, lmpv: 9, rop: 79, hiv: 24 },
+      25: { dbp: 61, ecn: 20, lmpv: 8, rop: 71, hiv: 18 },
+      26: { dbp: 47, ecn: 14, lmpv: 6, rop: 57, hiv: 13 },
+      27: { dbp: 38, ecn: 13, lmpv: 6, rop: 43, hiv: 11 },
+      28: { dbp: 25, ecn: 9,  lmpv: 7, rop: 29, hiv: 7  },
+      29: { dbp: 21, ecn: 10, lmpv: 4, rop: 22, hiv: 6  },
+      30: { dbp: 12, ecn: 9,  lmpv: 3, rop: 18, hiv: 4  },
+      31: { dbp: 10, ecn: 9,  lmpv: 2, rop: 18, hiv: 3  }
+    };
+
+    const inpEg = document.getElementById('inpEg');
+    const inpBirthW = document.getElementById('inpBirthW');
+    const inpDays = document.getElementById('inpDays');
+    const inpCurrW = document.getElementById('inpCurrW');
+    const chkO2 = document.getElementById('chkO2');
+    const chkLme = document.getElementById('chkLme');
+    const chkFio30 = document.getElementById('chkFio30');
+
+    function fmtNum(n) {
+      return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function recalcPretermBoard() {
+      const eg = parseInt(inpEg.value, 10);
+      const bw = parseInt(inpBirthW.value, 10);
+      const days = parseInt(inpDays.value, 10);
+      const cw = parseInt(inpCurrW.value, 10);
+      const onO2 = chkO2.checked;
+      const isLme = chkLme.checked;
+      const highO2 = chkFio30.checked;
+      const kg = cw / 1000;
+
+      // Update slider value labels
+      document.getElementById('valEg').textContent = eg;
+      document.getElementById('lblEgClass').textContent = eg < 28 ? 'Prematuro extremo' : 'Muy prematuro';
+      document.getElementById('valBirthW').textContent = fmtNum(bw);
+      let bwLabel = 'BPN 1.500–2.499 g';
+      if (bw < 1000) bwLabel = 'RNEBPN <1.000 g';
+      else if (bw < 1500) bwLabel = 'RNMBPN <1.500 g';
+      document.getElementById('lblBwClass').textContent = bwLabel;
+      document.getElementById('valDays').textContent = days;
+      document.getElementById('valWeeks').textContent = (days / 7).toFixed(1).replace('.', ',') + ' sem';
+      document.getElementById('valCurrW').textContent = fmtNum(cw);
+
+      // EGC calculation
+      const totalGestDays = eg * 7 + days;
+      const egcW = Math.floor(totalGestDays / 7);
+      const egcRemD = totalGestDays % 7;
+      const egcFloat = totalGestDays / 7;
+      if (egcW < 40) {
+        document.getElementById('outEgc').textContent = `${egcW}+${egcRemD} sem EGC`;
+        document.getElementById('outEgcNote').textContent = `Faltan ${Math.max(0, 280 - totalGestDays)} d para fecha probable parto (40 s)`;
+      } else {
+        const postTermDays = totalGestDays - 280;
+        const postTermW = (postTermDays / 7).toFixed(1).replace('.', ',');
+        const postTermM = (postTermDays / 30.4).toFixed(1).replace('.', ',');
+        document.getElementById('outEgc').textContent = `${postTermM} m EC (${postTermW} s)`;
+        document.getElementById('outEgcNote').textContent = `Edad corregida post-término · usar hasta ${eg < 28 ? '3 años (<28 s)' : '2 años'}`;
+      }
+
+      // Neocosur Risk
+      const nr = NEOCOSUR[eg] || NEOCOSUR[28];
+      document.getElementById('outNeoRisk').textContent = `ROP ${nr.rop}% · DBP ${nr.dbp}%`;
+      document.getElementById('outNeoRiskSub').textContent = `ECN ${nr.ecn}% · HIV III-IV ${nr.hiv}% · LMPV ${nr.lmpv}%`;
+
+      // GES Guarantees (all <32 s or <1500 g qualify for the full premature package)
+      document.getElementById('outGes').textContent = '4 Garantías GES';
+      document.getElementById('outGesList').textContent = 'SDR · ROP · DBP · Hipoacusia (PEATC)';
+
+      // BCG status
+      const bcgTile = document.getElementById('bcgTile');
+      if (cw >= 2000) {
+        bcgTile.className = 'stat-tile tint-success';
+        bcgTile.style.borderColor = 'var(--tint-success-bd)';
+        document.getElementById('outBcg').className = 'stat-val txt-success';
+        document.getElementById('outBcg').textContent = '✓ Apto para BCG';
+        document.getElementById('outBcgSub').textContent = 'Peso ≥2.000 g cumplido (administrar si aún no recibida)';
+      } else {
+        bcgTile.className = 'stat-tile tint-warning';
+        bcgTile.style.borderColor = 'var(--tint-warning-bd)';
+        document.getElementById('outBcg').className = 'stat-val txt-warning';
+        document.getElementById('outBcg').textContent = '⏳ Diferir BCG';
+        document.getElementById('outBcgSub').textContent = `Faltan ${fmtNum(2000 - cw)} g para alcanzar ≥2.000 g`;
+      }
+
+      // Dynamic Critical Alert Box
+      const alertBox = document.getElementById('decAlertBox');
+      const alertTitle = document.getElementById('decAlertTitle');
+      const alertBody = document.getElementById('decAlertBody');
+      if (days <= 1) {
+        alertBox.className = 'box-tint tint-error txt-xs';
+        alertTitle.className = 'fw-bold txt-error txt-sm';
+        alertTitle.textContent = eg < 28
+          ? '🚨 HORA DORADA (<28 SEM): PROHIBIDO ORDEÑO DE CORDÓN (↑ HIV SEVERA)'
+          : '🚨 HORA DORADA (<32 SEM): ESTABILIZACIÓN CRÍTICA INICIAL';
+        alertBody.textContent = 'NO secar → bolsa polietileno + gorro + sala 24 °C (meta 36,5–37,5 °C). Clampeo diferido ≥30–60 s si vigoroso. CPAP 5–6 cmH₂O + FiO₂ ≥30% (SpO₂ 90–94%). NPT día 1 (60–80 mL/kg/d, 0 ELP) + humedad 70–85%. Evitar bicarbonato y adhesivos (<1.000 g).';
+      } else if (days >= 28 && onO2 && egcFloat >= 36) {
+        alertBox.className = 'box-tint tint-warning txt-xs';
+        alertTitle.className = 'fw-bold txt-warning txt-sm';
+        alertTitle.textContent = highO2
+          ? '⚠️ DBP SEVERA CONFIRMADA A LAS ≥36 SEM EGC (GES CHILE)'
+          : '⚠️ DBP MODERADA CONFIRMADA A LAS ≥36 SEM EGC (GES CHILE)';
+        alertBody.textContent = 'Cumple O₂ ≥28 días + requerimiento actual a ≥36 s EGC. Indicar Ecocardiograma (descartar HTP 16–25%), nutrición hipercalórica 130–150 kcal/kg/d, plan de O₂ domiciliario GES (si FiO₂ ≤30–35%) y asegurar Nirsevimab 1ª y 2ª temporada.';
+      } else if (days >= 28 && onO2 && egcFloat < 36) {
+        alertBox.className = 'box-tint tint-primary txt-xs';
+        alertTitle.className = 'fw-bold txt-primary txt-sm';
+        alertTitle.textContent = 'ℹ️ Criterio base DBP cumplido (≥28 días de O₂) — Clasificar a las 36 s EGC';
+        alertBody.textContent = `Faltan ${Math.max(1, Math.round((36 - egcFloat) * 7))} días para llegar a 36 semanas EGC y definir severidad (Leve/Moderada/Severa). Mantener SpO₂ 90–94%, evitar sobreaporte hídrico y optimizar calorías.`;
+      } else {
+        alertBox.className = 'box-tint tint-error txt-xs hidden';
+      }
+
+      // 1. Eco cerebral
+      let ecoHtml = '';
+      if (days < 3) ecoHtml = '<strong>🧠 Eco cerebral (HIV/LMPV):</strong> <span class="txt-muted">PRÓXIMA (días 3–7; HCUCC 5º–7º d).</span> Hacer antes si inestabilidad, apneas o caída de Hto.';
+      else if (days <= 7) ecoHtml = '<strong>🧠 Eco cerebral (HIV/LMPV):</strong> <span class="txt-error fw-bold">¡TOCA HOY! (Ventana 1ª eco: días 3–7)</span> — 80–90% de HIV ocurren &lt;72 h. Clasificar Papile I–IV.';
+      else if (days < 14) ecoHtml = '<strong>🧠 Eco cerebral (HIV/LMPV):</strong> 1ª eco ya debería estar hecha. <strong>Siguiente control: días 14–28</strong> (semanal si HIV previa).';
+      else if (days <= 28) ecoHtml = '<strong>🧠 Eco cerebral (HIV/LMPV):</strong> <span class="txt-warning fw-bold">¡TOCA CONTROL! (Ventana 2ª eco: días 14–28)</span> — Pesquisa quistes de <strong>LMPV</strong> y dilatación ventricular (Levene &gt;p97).';
+      else if (egcFloat < 36) ecoHtml = `<strong>🧠 Eco cerebral (HIV/LMPV):</strong> Control término pendiente al cumplir <strong>36–40 s EGC</strong> (en ~${Math.round((36 - egcFloat) * 7)} d).`;
+      else if (egcFloat <= 41) ecoHtml = '<strong>🧠 Eco cerebral (HIV/LMPV):</strong> <span class="txt-primary fw-bold">¡VENTANA TÉRMINO (36–40 s EGC)!</span> — Eco final pre-alta (+ RM cerebral si eco previa alterada o examen neurológico anormal).';
+      else ecoHtml = '<strong>🧠 Eco cerebral:</strong> Screening neonatal completado; seguimiento neurodesarrollo por <strong>Edad Corregida</strong>.';
+      document.getElementById('scrEco').innerHTML = ecoHtml;
+
+      // 2. ROP Screening (GES): start at MAX(28 days postnatal, days to reach 31 weeks EGC)
+      const daysTo31Egc = Math.max(0, (31 - eg) * 7);
+      const ropStartDay = Math.max(28, daysTo31Egc);
+      const ropStartW = Math.round(ropStartDay / 7);
+      const ropStartEgc = eg + ropStartW;
+      let ropHtml = '';
+      if (days < ropStartDay) {
+        ropHtml = `<strong>👁️ Fondo de Ojo ROP (GES):</strong> Programar 1er examen al <strong>día ${ropStartDay} (${ropStartW} sem vida = ${ropStartEgc} s EGC)</strong> — regla: 4–6 sem o 31–32 s EGC, lo más tardío (faltan ${ropStartDay - days} d).`;
+      } else if (egcFloat <= 42) {
+        ropHtml = `<strong>👁️ Fondo de Ojo ROP (GES):</strong> <span class="txt-error fw-bold">¡EN VENTANA ACTIVA!</span> (Inició a las ${ropStartW} sem / ${ropStartEgc} s EGC). Controles c/2 sem (c/1 sem si preumbral) hasta vascularización completa. Si <strong>Tipo 1 → tratar &lt;72 h</strong>.`;
+      } else {
+        ropHtml = '<strong>👁️ Fondo de Ojo ROP (GES):</strong> Confirmar retina madura/alta oftalmológica; mantener seguimiento visual a largo plazo (miopía/estrabismo).';
+      }
+      document.getElementById('scrRop').innerHTML = ropHtml;
+
+      // 3. DBP Screening
+      const daysTo36Egc = Math.max(0, (36 - eg) * 7);
+      let dbpHtml = '';
+      if (days < 28) {
+        dbpHtml = `<strong>🫁 Evaluación DBP (GES):</strong> Día ${days}/28 de ventana base. Prevención activa (CPAP, cafeína, SpO₂ 90–94%, evitar sobrehidratación). Severidad se clasifica al día ${daysTo36Egc} (36 s EGC).`;
+      } else if (egcFloat < 36) {
+        dbpHtml = onO2
+          ? `<strong>🫁 Evaluación DBP (GES):</strong> <span class="txt-warning fw-bold">≥28 d con O₂</span> → definir severidad en ${Math.max(1, daysTo36Egc - days)} d (al cumplir <strong>36 s EGC</strong>).`
+          : '<strong>🫁 Evaluación DBP (GES):</strong> Sin O₂ hoy (si estuvo ≥28 d con O₂ sería DBP leve a las 36 s EGC).';
+      } else {
+        if (!onO2) dbpHtml = '<strong>🫁 Evaluación DBP (GES):</strong> A ≥36 s EGC en aire ambiental → <strong>sin DBP</strong> (o <strong>DBP Leve</strong> si requirió O₂ ≥28 días previos).';
+        else dbpHtml = highO2
+          ? '<strong>🫁 Evaluación DBP (GES):</strong> <span class="txt-error fw-bold">DBP SEVERA</span> (FiO₂ ≥30% o CPAP/VM a ≥36 s EGC) → Ecocardio (HTP) + manejo multidisciplinario.'
+          : '<strong>🫁 Evaluación DBP (GES):</strong> <span class="txt-warning fw-bold">DBP MODERADA</span> (FiO₂ &lt;30% a ≥36 s EGC) → Test Walsh / plan O₂ domiciliario GES + Ecocardio.';
+      }
+      document.getElementById('scrDbp').innerHTML = dbpHtml;
+
+      // 4. EMOP
+      let emopHtml = '';
+      if (days < 14) emopHtml = '<strong>🦴 Tamizaje EMOP (Ca/P/FA/BUN):</strong> 1er control HCUCC al <strong>día 15</strong> (y día 30 / 4–6 sem). En 1ª sem vigilar hipofosfemia por síndrome de realimentación.';
+      else if (days <= 65) emopHtml = '<strong>🦴 Tamizaje EMOP (Ca/P/FA/BUN):</strong> <span class="txt-primary fw-bold">¡ACTIVO!</span> (Controles d 15, 30, 60 y mensual). Buscar <strong>P &lt;4,5 mg/dL</strong> + <strong>FA &gt;500–800 UI/L</strong> (Ca suele ser NORMAL). Eco renal si furosemida.';
+      else emopHtml = '<strong>🦴 Tamizaje EMOP:</strong> Control mensual mientras hospitalizado / hasta normalizar FA y curva ponderal; mantener Vit D y aportes de Ca/P.';
+      document.getElementById('scrEmop').innerHTML = emopHtml;
+
+      // 5. Auditivo GES
+      let audHtml = '';
+      if (egcFloat < 34) audHtml = '<strong>👂 Auditivo (GES Hipoacusia):</strong> Programar <strong>PEATC automatizado</strong> al acercarse al alta (≥34–35 s EGC). <strong>NO usar solo EOA</strong>.';
+      else audHtml = '<strong>👂 Auditivo (GES Hipoacusia):</strong> <span class="txt-success fw-bold">¡OBLIGATORIO PRE-ALTA!</span> Realizar <strong>PEATC automatizado</strong> (detecta neuropatía auditiva; EOA aislada da falsos negativos).';
+      document.getElementById('scrAudit').innerHTML = audHtml;
+
+      // Vaccines PNI 2026 (strictly by CHRONOLOGICAL age!)
+      let vacText = '';
+      if (days < 60) {
+        const vhbNote = bw < 2000 ? '<strong>VHB al nacer</strong> (como &lt;2.000 g → esquema <strong>4 dosis</strong>: 0–2–4–6 m)' : 'VHB al nacer';
+        vacText = `<strong>💉 Vacunas PNI 2026 (Edad Cronológica: ${days} d):</strong> ${vhbNote} + <strong>Nirsevimab</strong> (VRS). Próximo hito al <strong>día 60 (2 meses cronológicos)</strong>: Hexavalente + <strong>PCV20 (1ª de 3+1)</strong> + MenB.`;
+      } else if (days < 120) {
+        vacText = `<strong>💉 Vacunas PNI 2026 (≥2 meses cronológicos · ${days} d):</strong> <span class="txt-success fw-bold">¡APLICAR HOY!</span> <strong>Hexavalente + PCV20 (1ª dosis esquema 3+1) + MenB</strong> (NUNCA postergar por edad corregida) + Nirsevimab en temporada.`;
+      } else if (days < 180) {
+        vacText = `<strong>💉 Vacunas PNI 2026 (≥4 meses cronológicos · ${days} d):</strong> <span class="txt-success fw-bold">¡APLICAR 2ª DOSIS!</span> <strong>Hexavalente + PCV20 (2ª de 3+1) + MenB</strong>. Próxima a los 6 m cronológicos.`;
+      } else {
+        vacText = `<strong>💉 Vacunas PNI 2026 (6 meses cronológicos · ${days} d):</strong> <span class="txt-primary fw-bold">¡DOSIS REFORZADA DE PREMATURO!</span> <strong>Hexavalente + 3ª dosis PCV20 (esquema 3+1 exclusivo prematuro)</strong> + Influenza si temporada.`;
+      }
+      document.getElementById('outVac').innerHTML = vacText;
+
+      // Caffeine
+      const caffLoad = Math.round(20 * kg);
+      const caffLow = (5 * kg).toFixed(1).replace('.', ',');
+      const caffHigh = (10 * kg).toFixed(1).replace('.', ',');
+      if (egcFloat < 36) {
+        document.getElementById('outCaff').innerHTML = `<strong>☕ Citrato de Cafeína:</strong> Carga <strong>${caffLoad} mg</strong> EV/VO → mantención <strong>${caffLow}–${caffHigh} mg/día</strong> c/24 h (mantener hasta 34–36 s EGC y ≥5–7 d sin apneas).`;
+      } else {
+        document.getElementById('outCaff').innerHTML = '<strong>☕ Citrato de Cafeína:</strong> EGC ≥36 s → evaluar <strong>suspensión</strong> si lleva ≥5–7 días libre de apneas (observar 5–7 d post-suspensión por vida media larga).';
+      }
+
+      // Iron
+      const feMin = Math.min(15, +(2 * kg).toFixed(1));
+      const feMax = Math.min(15, +(4 * kg).toFixed(1));
+      const sfDrops = `${Math.round(feMin)}–${Math.round(feMax)}`;
+      const maltDrops = `${Math.max(1, Math.round(feMin / 2.5))}–${Math.max(1, Math.round(feMax / 2.5))}`;
+      if (days < 14) {
+        document.getElementById('outIron').innerHTML = '<strong>🩸 Hierro profiláctico:</strong> Iniciar desde las <strong>2–4 semanas</strong> (al tolerar &gt;100 mL/kg/d enteral). Retardar si politransfundido.';
+      } else {
+        const postNote = !isLme ? ' (con fórmula predominante post-alta: 1 mg/kg/d)' : '';
+        document.getElementById('outIron').innerHTML = `<strong>🩸 Hierro elemental (2–4 mg/kg/d, máx 15):</strong> <strong>${String(feMin).replace('.', ',')}–${String(feMax).replace('.', ',')} mg/d</strong> = <strong>${sfDrops} gotas Sulfato Ferroso</strong> (1 mg/gota) ó <strong>${maltDrops} gotas Maltofer</strong> (2,5 mg/gota)${postNote}. Alejado del Zinc.`;
+      }
+
+      // Vit D & Zinc
+      const znMg = (1 * kg).toFixed(1).replace('.', ',');
+      const znText = isLme
+        ? (days >= 60 ? ` + <strong>Zinc ${znMg} mg/d</strong> (1 mg/kg/d en LME desde 2 m, alejado del hierro)` : ' + programar <strong>Zinc 1 mg/kg/d</strong> a los 2 m si sigue LME')
+        : ' (sin Zinc extra por fórmula fortificada)';
+      document.getElementById('outVitD').innerHTML = `<strong>☀️ Vitamina D y Zinc:</strong> <strong>Vit D 400–800 UI/d</strong> (post-alta base <strong>400 UI/d</strong> = 20 gotas Abecidin ACD hasta 1 año EC)${znText}.`;
+
+      // Nutrition / Fortification
+      if (days <= 2) {
+        document.getElementById('outNutr').innerHTML = '<strong>🍼 Nutrición Día 0–2:</strong> NPT precoz (AA 2–3,5 g/kg/d) + <strong>estímulo enteral trófico 10–20 mL/kg/d</strong> idealmente con <strong>calostro/LM propia</strong> (en PEG/Doppler alterado UC difiere 48–72 h).';
+      } else if (isLme && bw < 1500 && egcFloat < 40) {
+        document.getElementById('outNutr').innerHTML = `<strong>🍼 Fortificación LM (&lt;1.500 g):</strong> Fortificar al alcanzar <strong>~100 mL/kg/d</strong> (1/2 fuerza ×2 d → completa; controlar BUN meta 8–15 mg/dL). Meta incremento: <strong>15–20 g/kg/d</strong> (~${Math.round(15 * kg)}–${Math.round(20 * kg)} g/d).`;
+      } else {
+        document.getElementById('outNutr').innerHTML = `<strong>🍼 Nutrición y Crecimiento:</strong> Meta ponderal <strong>15–20 g/kg/d</strong> (~${Math.round(15 * kg)}–${Math.round(20 * kg)} g/d) en fase intrahospitalaria. Evaluar curvas de crecimiento por <strong>Edad Corregida</strong>.`;
+      }
+    }
+
+    [inpEg, inpBirthW, inpDays, inpCurrW].forEach(el => el.addEventListener('input', recalcPretermBoard));
+    [chkO2, chkLme, chkFio30].forEach(el => el.addEventListener('change', recalcPretermBoard));
+
+    const PRESETS = {
+      d1:  { eg: 26, bw: 800,  days: 0,  cw: 800,  o2: true,  lme: true, fio30: true  },
+      d5:  { eg: 27, bw: 950,  days: 5,  cw: 860,  o2: true,  lme: true, fio30: false },
+      d35: { eg: 27, bw: 950,  days: 35, cw: 1450, o2: true,  lme: true, fio30: false },
+      d60: { eg: 28, bw: 1100, days: 60, cw: 2150, o2: true,  lme: true, fio30: false }
+    };
+    document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
+      const p = PRESETS[btn.dataset.preset];
+      if (!p) return;
+      inpEg.value = p.eg;
+      inpBirthW.value = p.bw;
+      inpDays.value = p.days;
+      inpCurrW.value = p.cw;
+      chkO2.checked = p.o2;
+      chkLme.checked = p.lme;
+      chkFio30.checked = p.fio30;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('btn-active', b === btn));
+      recalcPretermBoard();
+    }));
+    recalcPretermBoard();
+
+    // ==================== TAB 7: CASOS CLÍNICOS ====================
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_MINSAL',
+        stem: 'RN prematuro nacido a las 28 semanas con peso de nacimiento 1.050 g (madre HBsAg negativa). Hoy cumple exactamente 2 meses de edad cronológica (36+4 semanas de EGC), está estable en cuidados intermedios y pesa 1.920 g. ¿Cuál es la indicación correcta de vacunación PNI 2026 hoy?',
+        options: [
+          'Postergar todas las vacunas hasta cumplir 2 meses de edad corregida (4 meses cronológicos).',
+          'Administrar hoy Hexavalente + PCV20 (1ª dosis de esquema reforzado 3+1) + MenB según edad cronológica, y diferir BCG hasta alcanzar ≥2.000 g.',
+          'Administrar hoy BCG + Hexavalente + PCV20 en esquema estándar 2+1.',
+          'Administrar solo BCG hoy y postergar Hexavalente hasta que alcance ≥2.500 g.'
+        ],
+        correct: 1,
+        explain: 'Regla de oro PNI 2026: las vacunas se aplican SIEMPRE por EDAD CRONOLÓGICA (nunca corregida). La única diferida por peso es BCG (esperar ≥2.000 g). Además, los prematuros reciben PCV20 reforzada 3+1 (2–4–6–12 m), VHB en 4 dosis si <2.000 g al nacer y Nirsevimab.',
+        errEscenario: 'Prematuro 28s con 2 meses cronologicos y peso actual 1.920 g: indicacion vacunas PNI 2026',
+        errPerla: 'Vacunas PNI siempre por edad cronologica (PCV20 3+1); solo BCG espera >=2.000 g (y VHB 4 dosis si <2.000 g)'
+      },
+      {
+        id: 2, tag: 'CRITERIO_MINSAL',
+        stem: 'Prematuro extremo nacido a las 26 semanas (peso 820 g) manejado con CPAP y O₂ (SpO₂ meta 90–94%). Hoy cumple 3 semanas de vida (29 s EGC). ¿Cuándo corresponde su primer fondo de ojo de tamizaje ROP (GES Chile) y cuál es la conducta si desarrolla ROP Zona I con enfermedad Plus (+)?',
+        options: [
+          'A los 7 días de vida; si Zona I con Plus, observar semanalmente con propranolol oral.',
+          'A las 5–6 semanas de vida (al alcanzar 31–32 semanas de EGC, lo más tardío respecto a las 4 semanas de vida); si Zona I con Plus (ROP Tipo 1), tratar en <72 h con anti-VEGF intravítreo o fotocoagulación láser.',
+          'Al cumplir las 36 semanas de EGC junto con la evaluación de DBP; el tratamiento de elección es crioterapia.',
+          'A las 4 semanas exactas de vida (30 s EGC) siempre; en Zona I Plus se espera progresión a etapa 4 antes de intervenir.'
+        ],
+        correct: 1,
+        explain: 'Norma GES ROP (<32 s o <1.500 g): iniciar fondo de ojo a las 4–6 semanas de vida o 31–32 semanas de EGC (lo que ocurra más tarde: en un 26 s, a las 4 sem tiene 30 s EGC, por lo que inicia a las 5–6 sem = 31–32 s EGC). Zona I con Plus = ROP Tipo 1 → tratar en <72 h (anti-VEGF intravítreo tiene menor recurrencia en Zona I que láser).',
+        errEscenario: 'RNPT 26s: momento de 1er fondo de ojo ROP GES y manejo de Zona I con enfermedad Plus',
+        errPerla: 'ROP GES (<32s o <1500g): 1er FO a 4-6 sem o 31-32 s EGC (lo + tardio); Tipo 1 (Zona I Plus) tratar <72 h (anti-VEGF/laser)'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Gestante de 26+3 semanas en trabajo de parto pretérmino (3 cm, feto reactivo) en hospital de mediana complejidad sin UCIN. Paralelamente, un RNPT de 26 s tiene eco cerebral al 5º día con inundación ventricular con dilatación aguda Y lesión parenquimatosa periventricular en "dedos de guante". ¿Cuál afirmación es correcta?',
+        options: [
+          'Atender el parto localmente, realizar ordeño de cordón umbilical para prevenir anemia y clasificar la eco como Papile Grado III.',
+          'Indicar traslado materno in útero + Betametasona + Sulfato de Mg (<32 s); al nacer PROHIBIR ordeño de cordón (<28 s); la eco corresponde a Papile Grado IV (infarto hemorrágico periventricular) con alto riesgo de hidrocefalia.',
+          'Administrar bicarbonato profiláctico al nacer para estabilizar flujo cerebral y clasificar la eco como Papile Grado II.',
+          'Iniciar dexametasona EV desde el día 1 de vida para prevenir HIV y clasificar la eco como LMPV quística.'
+        ],
+        correct: 1,
+        explain: 'El traslado materno in útero + corticoides antenatales + MgSO₄ (<32 s neuroprotección) es la tríada prenatal de mayor impacto. En <28 s está PROHIBIDO el ordeño de cordón (↑ HIV severa). Dilatación ventricular + infarto hemorrágico periventricular parenquimatoso = Papile Grado IV (mortalidad 50–65%, hidrocefalia 65–100%).',
+        errEscenario: 'Prevencion prenatal/sala partos en 26 sem y clasificacion eco cerebral Papile IV',
+        errPerla: 'Traslado in utero + Betametasona + MgSO4 (<32s); PROHIBIDO ordeno <28s; Papile IV = infarto hemorragico periventricular parenquimatoso'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Prematuro de 27 semanas (peso al nacer 920 g), 5 semanas de vida, con antecedente de NPT por 18 días y furosemida por edema pulmonar; hoy recibe leche materna exclusiva sin fortificar. Laboratorio: Calcio 9,4 mg/dL (normal), Fósforo 3,1 mg/dL (bajo), Fosfatasas Alcalinas 940 UI/L (altas), 25(OH)D normal. ¿Cuál es el diagnóstico y conducta de 1ª línea?',
+        options: [
+          'Raquitismo carencial por déficit de Vitamina D; administrar megadosis de Vitamina D 50.000 UI y calcio IV.',
+          'Déficit severo de Zinc; suspender hierro y suplementar Zinc a 5 mg/kg/día.',
+          'Enfermedad Metabólica Ósea del Prematuro (EMOP); iniciar fortificante de leche materna (Ca y P), Vit D 400–800 UI/d, minimizar furosemida y agregar kinesioterapia pasiva.',
+          'Hiperparatiroidismo primario neonatal; suspender lactancia materna y administrar bifosfonatos.'
+        ],
+        correct: 2,
+        explain: 'Perfil clásico de EMOP: Fósforo bajo (<4,5 mg/dL, signo más precoz) + Fosfatasas Alcalinas altas (>500–800 UI/L) + Calcio y 25(OH)D NORMALES (déficit de acreción Ca/P del 3er trimestre agravado por NPT/furosemida/LM sin fortificar). Manejo: fortificante de LM + Vit D 400–800 UI/d + KNT pasiva. (En déficit de Zinc las FA están BAJAS).',
+        errEscenario: 'RNPT 27s 5 sem vida LM sin fortificar + furosemida: Ca normal, P 3.1 mg/dL, FA 940 UI/L',
+        errPerla: 'EMOP: Fosforo bajo (<4.5) + FA altas (>500-800) con Calcio NORMAL; tratar con fortificante LM (Ca+P) y KNT pasiva, NO megadosis Vit D'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Prematuro nacido a las 29 semanas (peso 1.150 g) requirió CPAP y luego O₂ por naricera desde el nacimiento. Hoy cumple 36 semanas de EGC (7 semanas de vida) y mantiene requerimiento estable de FiO₂ 25% para saturar 92–94%. Se planifica alta con O₂ domiciliario GES. ¿Cómo se clasifica su DBP y qué examen auditivo es OBLIGATORIO antes del alta?',
+        options: [
+          'DBP Leve (FiO₂ <30%) + Emisiones Otoacústicas (EOA) aisladas son suficientes para el alta.',
+          'DBP Moderada (O₂ ≥28 días y FiO₂ <30% a las 36 semanas EGC) + PEATC automatizado obligatorio (GES Hipoacusia; NO basta solo EOA).',
+          'DBP Severa (por superar 28 días de O₂) + la severidad definitiva recién se clasifica a los 56 días de vida.',
+          'Aún no cumple criterio de DBP hasta las 40 semanas EGC; tamizaje auditivo a los 6 meses.'
+        ],
+        correct: 1,
+        explain: 'Definición NIH/GES de DBP en <32 sem: O₂ >21% por ≥28 días, clasificando severidad a las 36 semanas EGC → Leve (sin O₂), Moderada (FiO₂ <30%), Severa (FiO₂ ≥30% o CPAP/VM). En todo <32 s o <1.500 g el tamizaje auditivo GES exige PEATC automatizado (EOA aislada pierde la neuropatía auditiva).',
+        errEscenario: 'RNPT 29s con O2 desde nacer, a las 36s EGC requiere FiO2 25%: clasificacion DBP y tamizaje auditivo GES',
+        errPerla: 'DBP (<32s): O2 >=28 d, evaluar 36s EGC (Mod <30%, Sev >=30% o CPAP/VM); tamizaje auditivo GES exige PEATC automatizado (no EOA sola)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Neo" --subtema "Prematurez extrema (NEO-19)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha NEO-19" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (iOS oculta la barra de Safari)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    back.href = './index.html';
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

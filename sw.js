@@ -1,0 +1,64 @@
+const CACHE_NAME = "eunacom-fichas-78aa8229";
+const PRECACHE_URLS = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon-180.png",
+  "./icon-512.png",
+  "./Apneas%20del%20recien%20nacido.html",
+  "./Asfixia%20perinatal.html",
+  "./Atencion%20inmediata%20del%20RN.html",
+  "./Bronconeumonia%20neonatal.html",
+  "./Cardiopatias%20congenitas%20neonatales.html",
+  "./Cuidados%20del%20RN%20en%20Puerperio.html",
+  "./Encefalopatia%20hipoxico%20isquemica.html",
+  "./Enfermedad%20de%20membrana%20hialina.html",
+  "./Hijo%20de%20madre%20diabetica.html",
+  "./Hiperbilirrubinemia.html",
+  "./Hipoalimentacion%20neonatal.html",
+  "./Hipocalcemia%20neonatal.html",
+  "./Hipoglicemia%20neonatal.html",
+  "./Infecciones%20congenitas%20TORCH.html",
+  "./Poliglobulia%20neonatal.html",
+  "./Prematurez%20extrema.html",
+  "./Prematuro%20tardio.html",
+  "./Reanimacion%20neonatal%20NRP%202025.html",
+  "./Recien%20nacido%20PEG%20y%20GEG.html",
+  "./Sepsis%20neonatal.html",
+  "./Sindrome%20aspirativo%20meconial.html",
+  "./Taquipnea%20transitoria%20del%20RN.html",
+  "./Termorregulacion%20neonatal.html",
+  "./Trisomia%2021.html"
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+// Network-first con respaldo inmediato en caché (siempre actualizado con señal, 100% offline sin señal)
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    fetch(event.request)
+      .then(resp => {
+        if (resp && resp.status === 200 && resp.type === 'basic') {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+        }
+        return resp;
+      })
+      .catch(() => caches.match(event.request).then(hit => hit || caches.match('./index.html')))
+  );
+});

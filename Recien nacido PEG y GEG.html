@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="NEO-18" />
+  <meta name="eunacom-area" content="Neonatología" />
+  <meta name="eunacom-subtitle" content="Manual Dr. Tapia 4ª Ed. (Cap. 3 y 11) · Curvas Alarcón-Pittaluga Chile · Dossier EUNACOM" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>NEO-18 · Recién Nacido PEG (RCIU) y GEG — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08);
+      --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08);
+      --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09);
+      --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08);
+      --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22);
+      --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #1e293b;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14);
+        --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13);
+        --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13);
+        --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13);
+        --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30);
+        --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14);
+      --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13);
+      --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13);
+      --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13);
+      --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30);
+      --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px;
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; padding: 2px 8px;
+      border-radius: 6px; border: 1px solid var(--border);
+    }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); }
+    .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); }
+    .txt-error   { color: var(--error); }
+    .txt-muted   { color: var(--muted); }
+    .txt-xs { font-size: 12px; }
+    .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; }
+    .fw-semi { font-weight: 600; }
+
+    button {
+      font-family: inherit; font-size: 12px; cursor: pointer;
+      color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary); font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .seg-group button {
+      border: none; background: transparent; padding: 4px 9px;
+      border-radius: 6px; color: var(--muted); font-weight: 600;
+    }
+    .seg-group button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+      margin-bottom: -7px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; background: transparent; border: none;
+      border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+      padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active {
+      color: var(--primary); border-bottom-color: var(--primary);
+    }
+
+    /* Layout Helpers */
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--card-border);
+      border-radius: 9px; padding: 10px 12px;
+    }
+    .box-tint {
+      border: 1px solid; border-radius: 10px; padding: 11px 13px;
+    }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Step badges */
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+
+    /* Cloze / Active Recall */
+    .cloze {
+      display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px;
+      transition: all 0.15s ease;
+    }
+    body.recall-mode .cloze:not(.revealed) {
+      background: var(--cloze-bg); color: transparent; user-select: none;
+      cursor: pointer; border: 1px dashed var(--cloze-bd);
+    }
+    body.recall-mode .cloze.revealed {
+      background: var(--tint-success-bg); color: var(--fg);
+      border: 1px solid var(--tint-success-bd); cursor: pointer;
+    }
+
+    /* Focus UC vs EUNACOM */
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    body.focus-uc .hl-uc { outline: 2px solid var(--primary); outline-offset: 1px; }
+    body.focus-eunacom .hl-eu { outline: 2px solid var(--success); outline-offset: 1px; }
+
+    /* Recall banner */
+    .recall-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px;
+    }
+    .link-btn {
+      background: none; border: none; padding: 0; text-decoration: underline;
+      font-weight: 600; color: var(--primary);
+    }
+
+    /* Inputs & Quiz */
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    input[type="number"] {
+      width: 82px; padding: 5px 7px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--fg); font-family: var(--font-mono); font-size: 12.5px;
+    }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box {
+      margin: 0; padding: 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--card-border);
+      overflow-x: auto; font-size: 12px; white-space: pre-wrap;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+    .metric-big { font-size: 18px; font-weight: 700; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-primary txt-primary mono">NEO-18</span>
+            <h1>Recién Nacido PEG (RCIU) y GEG</h1>
+            <span class="pill pill-round tint-warning txt-warning">Impacto 4 · Dx Específico · Tx Inicial · Seg Derivar</span>
+          </div>
+          <div class="subtitle">Manual Dr. Tapia 4ª Ed. (Cap. 3 y 11; apoyo Cap. 6, 10, 19, 21, 60) · Curvas Alarcón-Pittaluga Chile · Dossier EUNACOM</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Ruta sugerida para estudiar desde 0:</strong> 🧬 Fisiología y FR → 🔍 Clínica y Dx → 💊 Tratamiento y Compl. → 🧭 Decisor (curvas Alarcón-Pittaluga + IP) → 🎯 Casos. Usa <strong>⚡ 1-Minuto</strong> antes de visita médica o prueba.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">PEG / PEG severo</div>
+            <div class="stat-val"><span class="cloze">&lt;p10</span> / <span class="cloze">&lt;p3</span></div>
+            <div class="txt-xs txt-muted">Alarcón-Pittaluga 2010</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">GEG vs Macrosomía</div>
+            <div class="stat-val"><span class="cloze">&gt;p90</span> vs <span class="cloze">≥4.000 g</span></div>
+            <div class="txt-xs txt-muted">Macrosomía indep. de EG</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Índice Ponderal (Rohrer)</div>
+            <div class="stat-val"><span class="cloze">P(g)×100 / T(cm)³</span></div>
+            <div class="txt-xs txt-muted">Asimétrico: <span class="cloze">&lt;p10 (&lt;2,2–2,37)</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ventana PCR CMV orina</div>
+            <div class="stat-val"><span class="cloze">&lt;21 días</span></div>
+            <div class="txt-xs txt-muted">Tapia UC: ideal <span class="cloze">&lt;14 días</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Tamizaje HGT seriado</div>
+            <div class="stat-val">PEG <span class="cloze">24 h</span> · GEG <span class="cloze">12 h</span></div>
+            <div class="txt-xs txt-muted">Meta glicemia <span class="cloze">≥45 mg/dL</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Poliglobulia (Hto venoso)</div>
+            <div class="stat-val"><span class="cloze">≥65%</span></div>
+            <div class="txt-xs txt-muted">Peak <span class="cloze">2 h</span> · NUNCA capilar</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Discordancia gemelar</div>
+            <div class="stat-val"><span class="cloze">≥20%</span> PN</div>
+            <div class="txt-xs txt-muted">&gt;30%: mortalidad <span class="cloze">11×</span></div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">BCG contraindicada si</div>
+            <div class="stat-val"><span class="cloze">&lt;2.000 g</span></div>
+            <div class="txt-xs txt-muted">Vit K <span class="cloze">0,5 mg</span> · VHB sí (4 dosis)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Atención Inmediata → Puerperio)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Anticipa reanimación, cordón y temperatura:</strong> RCIU severo (Doppler alterado) y distocia de hombros → riesgo asfixia/SAM. <strong>Pinzamiento precoz (<span class="cloze">&lt;30 s</span>) + gases</strong> si RCIU severo Doppler alterado o SFA. Ambiente térmico neutro estricto (el PEG se enfría rápido y sobrecalienta fácil).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Clasifica con Curvas Chilenas Alarcón-Pittaluga + Índice Ponderal:</strong> Define PEG severo (&lt;p3), PEG (&lt;p10), AEG (p10–p90), GEG (&gt;p90) y macrosomía (≥4.000 g). Calcula <strong>IP + evalúa talla y CC</strong> para separar <strong>PEG simétrico</strong> (CC &lt;p10, IP normal) vs <strong>asimétrico</strong> (CC normal, IP bajo).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Busca etiología y lesiones al examen físico:</strong> En <strong>PEG</strong> descarta microcefalia, petequias, hepatoesplenomegalia, dismorfias y revisa placenta. En <strong>GEG</strong> palpa <span class="cloze">clavículas</span>, evalúa simetría de Moro (<strong>Erb-Duchenne C5–C6</strong>), cefalohematoma/subgaleal y estigmas de <strong>HMD</strong> o <strong>Beckwith-Wiedemann</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Activa tamizajes metabólicos e infecciosos de 1ª línea:</strong> Alimentación precoz (<span class="cloze">&lt;1 h</span>) + <strong>HGT seriado</strong> (PEG 24 h / GEG 12 h) + <strong>Hto venoso 2–6 h</strong> (si FR/plétora). Si <strong>PEG &lt;p3, simétrico o estigmas TORCH</strong> → <span class="cloze">PCR CMV en orina &lt;21 días</span> (ideal &lt;14 d).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Define hospitalización vs puerperio y derivación:</strong> Hospitalizar si <strong>&lt;34 s o &lt;2.000 g</strong>, Doppler AU ausente/reverso (SG EV ≥4 mg/kg/min + diferir enteral 24–48 h por riesgo <span class="cloze">ECN</span>), hipoglicemia refractaria o poliglobulia sintomática. Planifica seguimiento de <em>catch-up</em> y evita ganancia ponderal excesiva (<strong>Barker</strong>).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 7 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. PEG severo (&lt;p3) o simétrico sin PCR CMV antes del día 21:</strong> Pasadas las <span class="cloze">3 semanas</span> (Tapia: 2 sem) la PCR ya NO diferencia CMV congénito de adquirido → se pierde ventana de <strong>valganciclovir</strong> y pesquisa de hipoacusia.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Alimentar precoz y rápido a RCIU con Doppler AU ausente/reverso:</strong> Hipoperfusión mesentérica fetal → altísimo riesgo de <span class="cloze">enterocolitis necrotizante (ECN)</span>. Hospitalizar + SG EV + diferir enteral 24–48 h.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Diagnosticar poliglobulia con Hto capilar:</strong> El Hto capilar sobreestima por estasis periférica; SIEMPRE confirmar con <span class="cloze">Hto venoso central</span> antes de indicar eritroféresis.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. GEG + macroglosia + onfalocele + hipoglicemia severa:</strong> Sospechar <span class="cloze">Sd. Beckwith-Wiedemann</span> (requiere alta CG, genética y tamizaje de <strong>Wilms/hepatoblastoma</strong> cada 3 meses).</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. GEG con Moro asimétrico post-distocia de hombros:</strong> Descartar <strong>fractura clavicular</strong>, <strong>Erb-Duchenne (C5–C6)</strong> y lesión de <span class="cloze">nervio frénico</span> (5% asociado → pedir Rx tórax si distrés).</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Dar BCG a PEG &lt;2.000 g o no repetir PNA en &lt;2.500 g:</strong> Diferir BCG hasta ≥2.000 g; ajustar Vit K a 0,5 mg; repetir tamizaje metabólico (PNA M2) a los <span class="cloze">15 días</span> en &lt;2.500 g o &lt;37 s.</div>
+          <div class="subcard span-2-sm" style="background:var(--card);"><strong>7. Promover "engorda acelerada" en PEG:</strong> Un <em>catch-up</em> ponderal excesivamente rápido dispara riesgo adulto de <strong>obesidad, DM2, HTA y enfermedad cardiovascular</strong> (Hipótesis de Barker).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">💎 Perlas Rápidas para Seminario UC + EUNACOM</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard"><strong>No todo PEG es RCIU, ni todo RCIU es PEG:</strong> <span class="cloze">50–70%</span> de PEG son constitucionales (Doppler normal). Un feto genéticamente p80 que cae a p20 tiene RCIU siendo AEG.</div>
+          <div class="subcard"><strong>GEG con fenotipo HMD sin diagnóstico materno:</strong> Aspecto "jugador de fútbol americano" (CH − CC <span class="cloze">&gt;7 cm</span>) → pedir <span class="cloze">HbA1c materna</span> (Tapia Cap. 10 p. 85).</div>
+          <div class="subcard"><strong>Paradoja pulmonar del RCIU (Tapia p. 42–43):</strong> En RNT/tardío el cortisol madura pulmón (↓ EMH); en MBPN <span class="cloze">&lt;30 sem</span> el RCIU <strong>aumenta</strong> SDR, DBP, ECN, HIV y sepsis.</div>
+          <div class="subcard"><strong>Erb-Duchenne vs Klumpke:</strong> Erb (C5–C6, más frecuente) mantiene <span class="cloze">prensión palmar intacta</span>; Klumpke (C8–T1, peor pronóstico) pierde prensión y puede cursar con <strong>Horner</strong>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología del Crecimiento Fetal, RCIU y Macrosomía</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">A. 3 Fases del Crecimiento Fetal</div>
+            <ul>
+              <li><strong>Hiperplasia precoz (1er–2º trim):</strong> multiplicación celular; una noxa aquí reduce peso, talla y CC → <span class="cloze">PEG simétrico</span>.</li>
+              <li><strong>Mixta (2º trim):</strong> hiperplasia + hipertrofia.</li>
+              <li><strong>Hipertrofia tardía (3er trim):</strong> depósito de grasa y glucógeno; noxa aquí baja el peso preservando CC → <span class="cloze">PEG asimétrico</span>.</li>
+            </ul>
+            <p class="txt-muted">La curva de crecimiento es sigmoidea: rápido crecimiento rectilíneo entre <strong>28 y 35 sem</strong> y aplanamiento &gt;40 sem.</p>
+          </div>
+
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">B. Disfunción Placentaria y <em>Brain Sparing</em> (Tapia p. 40–41)</div>
+            <p>Menor perfusión vellosa → hipoxemia, hipoglicemia, ↓ <span class="cloze">insulina, IGF-1/2 y tiroxina</span> + ↑ glucagón, cortisol y catecolaminas.</p>
+            <p>Vasoconstricción α-adrenérgica redistribuye gasto cardíaco a <strong>cerebro (vasodilatación ACM), miocardio y suprarrenales</strong>, sacrificando <strong>intestino (→ ECN), riñón (→ oligoamnios)</strong>, pulmón y piel.</p>
+            <p><strong>Progresión Doppler ominosa:</strong> ↑ IP art. umbilical → flujo diastólico <span class="cloze">ausente → reverso</span> → alteración onda "a" <em>ductus venoso</em> → falla cardíaca / muerte fetal.</p>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">C. Fisiopatología del GEG / HMD (Hipótesis Pedersen, Cap. 10)</div>
+            <p>Glucosa cruza placenta por difusión simple → <span class="cloze">hiperinsulinismo fetal</span> (hormona anabólica clave; no cruza placenta) → macrosomía visceral y adiposa (CH − CC &gt;7 cm).</p>
+            <p>Hiperglicemia + ↑ consumo O₂ → hipoxemia relativa → ↑ <span class="cloze">eritropoyetina</span> → <strong>poliglobulia</strong>.</p>
+            <p>Insulina antagoniza cortisol en neumocito II → <strong>↓ surfactante (↑ EMH)</strong>. Al clampear cordón cae aporte glucosa con insulina alta → <strong>hipoglicemia precoz</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Embarazo Múltiple: RCIU Selectivo, Discordancia y STFF (Tapia Cap. 11, p. 87–91)</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Aplanamiento y Discordancia</div>
+            <p>Crecimiento similar a único hasta <span class="cloze">32 sem</span> en mellizos y <span class="cloze">29 sem</span> en trillizos (se grafican con curva de feto único).</p>
+            <p><strong>Discordancia:</strong> diferencia <span class="cloze">≥20%</span> en PN (15% EM; ↑ morbimortalidad 40–80%). Si <span class="cloze">&gt;30%</span> → mortalidad perinatal <strong>11 veces mayor</strong>.</p>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">STFF (Exclusivo Monocoriales · 15%)</div>
+            <p>Anastomosis <strong>arteriovenosas profundas</strong> unidireccionales (sin tratamiento mortalidad hasta <span class="cloze">80%</span>):</p>
+            <ul>
+              <li><strong>Donante:</strong> RCIU/PEG, oligoamnios (<em>stuck twin</em>), hipovolemia, anemia, secuencia Potter.</li>
+              <li><strong>Receptor:</strong> GEG, polihidroamnios, hipervolemia, <strong>poliglobulia</strong>, hipertrofia cardíaca, hidrops.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold">Vigilancia, Manejo Fetal y Muerte de 1 Gemelo</div>
+            <p>Eco cada <span class="cloze">2–3 semanas</span> en monocoriales; tratamiento prenatal de elección: <strong>coagulación láser fetoscópica</strong>.</p>
+            <p>Si muere un gemelo monocorial &gt;20 sem → paso súbito/CID al sobreviviente (microcefalia, hidroencefalia, atresia intestinal, aplasia cutis). Al nacer medir siempre <strong>Hto central y glicemia</strong> en concordantes/discordantes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Factores de Riesgo — Separación Estratégica (Conducta vs Vigilancia)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="row-between">
+              <span class="fw-bold txt-error">A. FR que CAMBIAN CONDUCTA Inmediata</span>
+              <span class="pill mono" style="background:var(--card);">Acción Directa</span>
+            </div>
+            <ul>
+              <li><strong>Doppler AU flujo diastólico ausente o reverso:</strong> pinzamiento precoz (&lt;30 s) + gases + hospitalizar + SG EV ≥4 mg/kg/min + <strong>diferir alimentación 24–48 h</strong> (riesgo ECN).</li>
+              <li><strong>PEG severo (&lt;p3), PEG simétrico o estigmas TORCH:</strong> activar <span class="cloze">PCR CMV en orina &lt;21 d</span> + estudio infeccioso/genético.</li>
+              <li><strong>PN &lt;2.000 g o EG &lt;34 sem:</strong> hospitalización preventiva (Tapia p. 43/85), diferir BCG, Vit K 0,5 mg, PNA M2 día 15.</li>
+              <li><strong>HMD insulinorrequirente o EPF &gt;4.000–4.500 g:</strong> evaluar cesárea electiva; postparto HGT seriado + Hto central 2 h + calcemia 8–24–48 h.</li>
+              <li><strong>Gemelar monocorial / discordancia ≥20%:</strong> Hto central + HGT obligatorio a ambos gemelos al nacer.</li>
+            </ul>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <span class="fw-bold txt-primary">B. FR Etiológicos (Guían Estudio y Vigilancia)</span>
+              <span class="pill mono" style="background:var(--card);">Tapia Tabla 3-2</span>
+            </div>
+            <p><strong>PEG Maternos:</strong> <span class="cloze">HTA / preeclampsia (25–30% de RCIU)</span>, <span class="cloze">tabaquismo (↑ 3,5×)</span>, alcohol/cocaína/heroína, DM con vasculopatía (clases D-E-F-R), colagenopatías, SAF/trombofilias, cardiopatía/hipoxia, desnutrición, altura, <strong>fármacos</strong> (antineoplásicos, <span class="cloze">propranolol, fenitoína</span>, anticoagulantes).</p>
+            <p><strong>PEG Placentarios:</strong> infartos múltiples, vellositis, inserción anormal, DPPNI, mosaicismo cromosómico (T16/20/9), embarazo múltiple. <em>(25% de placentas en RCIU son normales).</em></p>
+            <p><strong>PEG Fetales:</strong> <span class="cloze">cromosomopatías (7–20%: T18, T13, T21, Turner)</span>, TORCH (<strong>CMV, rubéola</strong>, toxoplasma, sífilis, Chagas, Zika), síndromes genéticos y ECM.</p>
+            <p><strong>GEG:</strong> <strong>HMD</strong> (principal patológica; 2× más frecuente si IMC &gt;25), obesidad/ganancia excesiva, padres grandes, postérmino, multiparidad, <strong>Beckwith-Wiedemann</strong>, Sotos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA Y DX ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Clasificación Antropométrica (Tapia Tabla 3-1 + Curvas Chilenas Alarcón-Pittaluga 2010)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary" style="margin-bottom:4px;">Por Peso Absoluto (Independiente de EG)</div>
+            <ul>
+              <li><strong>Macrosómico:</strong> <span class="cloze">≥4.000 g</span></li>
+              <li><strong>Normal:</strong> 3.000 – 3.999 g · <strong>Peso insuficiente:</strong> 2.500 – 2.999 g</li>
+              <li><strong>BPN:</strong> <span class="cloze">&lt;2.500 g</span> (6% Chile) · <strong>MBPN:</strong> <span class="cloze">&lt;1.500 g</span> (1%) · <strong>EBPN:</strong> <span class="cloze">&lt;1.000 g</span> (0,4%)</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-primary" style="margin-bottom:4px;">Por Adecuación a Edad Gestacional (Alarcón-Pittaluga)</div>
+            <ul>
+              <li><strong>PEG severo:</strong> <span class="cloze">&lt;p3</span> (o &lt;−2 DE) · <strong>PEG:</strong> <span class="cloze">&lt;p10</span></li>
+              <li><strong>AEG:</strong> p10 – p90 · <strong>GEG:</strong> <span class="cloze">&gt;p90</span></li>
+              <li><strong>PEG constitucional vs RCIU:</strong> Constitucional (~50–70%) = padres pequeños, crecimiento lineal, Doppler e IP normales. RCIU = falla del potencial genético (puede ocurrir incluso en AEG).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">2. Clasificación Crucial del PEG: Simétrico vs. Asimétrico (Índice Ponderal de Rohrer)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th class="txt-error">PEG Simétrico / Armónico (<span class="cloze">20–30%</span>)</th>
+                <th class="txt-warning">PEG Asimétrico / Disarmónico (<span class="cloze">70–80%</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semi">Momento de la noxa</td>
+                <td><span class="cloze">Precoz (1er–2º trimestre)</span> · Fase de <strong>hiperplasia</strong></td>
+                <td><span class="cloze">Tardía (3er trimestre)</span> · Fase de <strong>hipertrofia</strong></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Antropometría</td>
+                <td>Peso &lt;p10, Talla &lt;p10 y <span class="cloze">CC &lt;p10 (microcefalia)</span></td>
+                <td>Peso &lt;p10; Talla y <span class="cloze">CC preservadas (<em>brain sparing</em>)</span></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Índice Ponderal (IP)</td>
+                <td><span class="cloze">Normal (≥p10 · &gt;2,2–2,37)</span></td>
+                <td><span class="cloze">Bajo (&lt;p10 · &lt;2,2–2,37; Tapia Cap. 3: &lt;2,5 RNT)</span></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Causas principales</td>
+                <td><strong>TORCH (CMV!)</strong>, <span class="cloze">cromosomopatías (T18, T13, T21, Turner)</span>, síndromes genéticos, alcohol/drogas/teratógenos precoces</td>
+                <td><span class="cloze">Insuficiencia placentaria</span>: HTA/preeclampsia, gemelar monocorial, colagenopatías, desnutrición materna tardía</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Riesgo agudo neonatal</td>
+                <td>Menor morbilidad metabólica aislada; predominan malformaciones y daño orgánico viral/genético</td>
+                <td><strong>Alto riesgo metabólico y agudo:</strong> <span class="cloze">hipoglicemia, poliglobulia, hipotermia, asfixia, ECN</span></td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Pronóstico y largo plazo</td>
+                <td>Peor pronóstico neurológico y <strong>menor <em>catch-up</em></strong> de talla; mayor riesgo adulto de <span class="cloze">HTA</span> (Tapia p. 44)</td>
+                <td>Mejor potencial de <strong><em>catch-up</em></strong> y neurodesarrollo; mayor riesgo adulto de <span class="cloze">resistencia insulínica / DM2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="txt-muted" style="margin-top:6px;"><em>Matiz docente Tapia p. 42:</em> La proporcionalidad se confunde con la <strong>severidad</strong>; una insuficiencia placentaria muy precoz y severa también compromete talla y CC (falso simétrico).</p>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">3. Diagnóstico Diferencial Estructurado (Trampas Frecuentes EUNACOM)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">A. PEG Simétrico: CMV vs Otros TORCH vs Cromosomopatías</div>
+            <p>• <strong>CMV congénito (más frecuente, 0,5–2% RN):</strong> microcefalia, <span class="cloze">calcificaciones periventriculares</span>, petequias/trombocitopenia, hepatoesplenomegalia, coriorretinitis, <strong>hipoacusia NS</strong> (25% de sorderas infantiles).</p>
+            <p>• <strong>Toxoplasma:</strong> tríada Sabin (hidrocefalia, calcificaciones difusas, coriorretinitis). <strong>Sífilis:</strong> rinitis sanguinolenta, penfigoide palmoplantar, osteocondritis (pseudoparálisis Parrot).</p>
+            <p>• <strong>Cromosomopatías (7–20% RCIU):</strong> T18 (mano trisómica, pie mecedora, micrognatia), T13 (holoprosencefalia, polidactilia, labio/paladar), Turner (linfedema manos/pies, cuello alado).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">B. GEG Patológico: HMD vs Beckwith-Wiedemann vs Sotos</div>
+            <p>• <strong>HMD:</strong> aspecto "jugador fútbol americano" (<span class="cloze">CH − CC &gt;7 cm</span>), plétora, hipoglicemia precoz (primeras 6–48 h), hipocalcemia (50%), miocardiopatía hipertrófica septal (25–75%), sd. regresión caudal (200–600×).</p>
+            <p>• <strong>Sd. Beckwith-Wiedemann (11p15):</strong> <span class="cloze">onfalocele + macroglosia + visceromegalia</span> + fositas auriculares + hemihiperplasia + <strong>hipoglicemia hiperinsulinémica severa</strong> + riesgo <span class="cloze">Wilms y hepatoblastoma</span>.</p>
+            <p>• <strong>Sd. Sotos:</strong> gigantismo cerebral (macrocefalia marcada, frente prominente, edad ósea avanzada, hipotonía).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">C. Trauma Obstétrico del GEG (Moro Asimétrico — Tapia Cap. 6)</div>
+            <p>• <strong>Parálisis Erb-Duchenne (<span class="cloze">C5–C6</span>, más frecuente):</strong> aducción + rotación interna, codo extendido, pronación, muñeca flexionada ("propina de mesero"); Moro abolido, <span class="cloze">prensión palmar intacta</span>; 5% asocia lesión frénica.</p>
+            <p>• <strong>Parálisis Klumpke (<span class="cloze">C8–T1</span>, rara):</strong> mano en garra, SIN prensión palmar, puede asociar <strong>Sd. Horner</strong>; peor pronóstico (solo ~40% resuelve &lt;1 año vs 92–95% Erb).</p>
+            <p>• <strong>Fractura clavícula (<span class="cloze">0,4–2%</span>):</strong> crepitación, dolor a movilización, pseudoparálisis, callo óseo en 7–10 días; pronóstico excelente sin inmovilización rígida.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">D. Lesiones Craneales y Abdominales en GEG / Parto Difícil</div>
+            <p>• <strong>Cefalohematoma (2%):</strong> subperióstico, <span class="cloze">NO cruza suturas</span>, 5% fx lineal asociada, ↑ ictericia, benigno.</p>
+            <p>• <strong>Hemorragia subgaleal:</strong> bajo aponeurosis, <span class="cloze">cruza suturas</span>, fluctuante → <strong>emergencia por anemia aguda y shock hipovolémico</strong>.</p>
+            <p>• <strong>Hematoma subcapsular hepático:</strong> palidez brusca, distensión abdominal, hepatomegalia y shock a las 24–72 h → eco abdominal + manejo shock.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">4. Estudio Diagnóstico (1ª y 2ª Línea) y Pruebas que NO Sirven</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Estudio de 1ª Línea (PEG y GEG)</div>
+            <ul>
+              <li><strong>Tamizaje HGT seriado:</strong> <strong>PEG por <span class="cloze">24 h</span></strong> · <strong>GEG por <span class="cloze">12 h</span></strong> (HMD hospitalizado 24–48 h). <em>Ojo:</em> cinta subestima 10–15% y varía con Hto → confirmar valores bajos con <strong>glicemia plasmática</strong> (Tapia p. 169).</li>
+              <li><strong>Hematocrito venoso central (2–6 h):</strong> en todo PEG con FR/IP bajo, HMD, GEG pletórico o gemelar discordante (peak fisiológico 2 h; si &gt;65% repetir/evaluar síntomas).</li>
+              <li><strong>PCR CMV en orina (o saliva) &lt;21 días (UC: &lt;14 d):</strong> obligatoria en <strong>PEG severo (&lt;p3)</strong>, simétrico/microcefalia, petequias, hepatoesplenomegalia o trombocitopenia.</li>
+              <li><strong>Anatomía patológica de placenta:</strong> si causa de RCIU no es evidente (Tapia p. 42).</li>
+              <li><strong>En GEG dirigido:</strong> calcemia (8–24–48 h en HMD insulinodep.; si refractaria medir Mg), <strong>HbA1c materna</strong> si sospecha HMD no dx, Rx hombro/tórax si parálisis braquial (descartar fx y parálisis frénica).</li>
+            </ul>
+          </div>
+          <div class="stack-sm">
+            <div class="subcard stack-sm">
+              <div class="fw-bold txt-primary">Estudio de 2ª Línea (Según Sospecha)</div>
+              <ul>
+                <li><strong>Si CMV (+) o sospecha TORCH:</strong> hemograma + plaquetas, perfil hepático + BT/BD, <strong>eco cerebral</strong>, <strong>fondo de ojo</strong> y <strong>PEATC</strong> (evaluación auditiva); estudio dirigido sífilis (VDRL/RPR), toxoplasma, Chagas según epidemiología.</li>
+                <li><strong>Si dismorfias / malformaciones / BWS:</strong> cariograma / microarray + genética clínica; en HMD sintomático → <strong>ecocardiograma</strong> (miocardiopatía hipertrófica septal / CC).</li>
+                <li><strong>Si hipoglicemia persistente (CG &gt;12 mg/kg/min o &gt;7 d):</strong> muestra crítica en hipoglicemia (insulina, péptido C, cortisol, GH, cetonas, AGL, lactato, acilcarnitinas).</li>
+              </ul>
+            </div>
+            <div class="box-tint tint-error stack-sm">
+              <div class="fw-bold txt-error">⚠️ Pruebas que NO Sirven o Inducen Error</div>
+              <ul>
+                <li><strong>Hto capilar:</strong> <span class="cloze">falsamente elevado</span> por estasis periférica (NO define poliglobulia).</li>
+                <li><strong>PCR CMV después de los 21 días:</strong> NO distingue infección congénita de adquirida (parto/LM).</li>
+                <li><strong>IgG CMV o papel filtro (Guthrie) para CMV:</strong> IgG refleja traspaso materno; sangre seca pierde <span class="cloze">&gt;2/3 de casos</span> (Tapia p. 187). IgM CMV tiene baja sensibilidad (~70%).</li>
+                <li><strong>Panel TORCH indiscriminado a todo PEG:</strong> NO indicado si PEG asimétrico/constitucional sin clínica ni sospecha placentaria (Tapia p. 42).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRATAMIENTO Y COMPLICACIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin:0;">1. Manejo Inicial Calibrado a Médico General (Nivel Tx: Inicial)</div>
+          <span class="pill tint-warning txt-warning">Estabilizar + Detectar + Derivar</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">A. Sala de Partos, Termorregulación y Alimentación</div>
+            <ul>
+              <li><strong>Reanimación y cordón:</strong> equipo preparado en RCIU severo / distocia de hombros. Pinzamiento precoz (<span class="cloze">&lt;30 s</span>) + gases si RCIU severo Doppler alterado o depresión.</li>
+              <li><strong>Termorregulación:</strong> piel a piel + gorro en RNT vigoroso; bolsa de polietileno sin secar en &lt;32–33 s / &lt;1.500 g. Si hipotermia moderada (32–35,9 °C): incubadora con recalentamiento <span class="cloze">1,0–1,5 °C/h</span>.</li>
+              <li><strong>Alimentación precoz:</strong> pecho en <span class="cloze">&lt;1 h</span> en PEG/GEG estable (≥34 s y ≥2.000 g).</li>
+              <li><strong>Excepción ECN (Tapia p. 43):</strong> en RNPT <strong>&lt;34 s, &lt;2.000 g o Doppler AU ausente/reverso</strong> → <strong>hospitalizar</strong>, SG EV <span class="cloze">≥4 mg/kg/min</span> y <strong>diferir enteral 24–48 h</strong> (progresión lenta <span class="cloze">10–15 mL/kg/d</span> con LM).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">B. Manejo Inicial de Hipoglicemia y Poliglobulia</div>
+            <ul>
+              <li><strong>Hipoglicemia asintomática:</strong> alimentar y controlar en 1 h. Si persiste &lt;25 (&lt;4 h) o &lt;35 (4–24 h) → iniciar SG 10% EV.</li>
+              <li><strong>Hipoglicemia sintomática o severa (&lt;25 mg/dL):</strong> <span class="cloze">bolo SG 10% 2 mL/kg</span> (200 mg/kg) EV + infusión <span class="cloze">CG 4–8 mg/kg/min</span> (meta ≥45 mg/dL; &gt;60 si &gt;48 h). En HMD titular mínimo eficaz (evita rebote insulínico). Emergencia refractaria: glucagón 0,5 mg EV/SC.</li>
+              <li><strong>Poliglobulia (Hto venoso ≥65%, Tapia Cap. 60):</strong> primero descartar deshidratación (hidratar y controlar Hto). <strong>Eritroféresis parcial</strong> con <span class="cloze">SF 0,9%</span> (vena periférica) si <strong>sintomático &gt;65%</strong> o <strong>asintomático &gt;70%</strong> → meta Hto <span class="cloze">55%</span>: <code>Vol = Volemia × (Hto − 55) / Hto</code>.</li>
+              <li><strong>CMV congénito sintomático (Infectología):</strong> iniciar &lt;1 mes <span class="cloze">valganciclovir VO 16 mg/kg/dosis c/12 h</span> por <span class="cloze">6 meses</span> (o ganciclovir EV 6 mg/kg c/12 h); vigilar neutropenia.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Manejo del Trauma Obstétrico (GEG) y Medidas PROHIBIDAS</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Trauma Obstétrico (Tapia Cap. 6, p. 61–62)</div>
+            <ul>
+              <li><strong>Fractura clavícula:</strong> manejo conservador (movilización suave, analgesia). NO requiere inmovilización rígida; callo palpable en 7–10 días.</li>
+              <li><strong>Parálisis braquial (Erb / Klumpke):</strong> Rx hombro/tórax (descartar fx y parálisis frénica) + derivar precoz a <strong>neurorehabilitación / kinesiterapia</strong>. Iniciar movilización pasiva tras <span class="cloze">7–10 días</span> (cuando cede edema neural) + férula postural; evaluar cirugía si sin mejoría a los <span class="cloze">3–4 meses</span>.</li>
+              <li><strong>Lesión frénica:</strong> decúbito sobre lado afectado, O₂/CPAP o VM si bilateral; considerar plicatura si sin mejoría &gt;1 mes.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">🚫 Qué NO Hacer (Errores Críticos de Examen)</div>
+            <ul>
+              <li><strong>NO administrar BCG en PN &lt;2.000 g</strong> (diferir hasta alcanzar 2.000 g). <em>Nota:</em> Vit K = <span class="cloze">0,5 mg IM</span> (&lt;2.000 g); VHB SÍ se aplica (&lt;24 h) y recibe 4 dosis el 1er año.</li>
+              <li><strong>NO dar agua libre ni SG 5% vía oral</strong> ante hipoglicemia o baja de peso; NO suspender lactancia materna.</li>
+              <li><strong>NO iniciar eritroféresis</strong> con Hto capilar ni en RN deshidratado sin hidratar antes; si se usa vía umbilical dejar ayuno 12–24 h (ECN).</li>
+              <li><strong>NO retrasar hospitalización/derivación</strong> en RCIU &lt;2.000 g, Doppler reverso, sospecha BWS o hemorragia subgaleal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Criterios de Hospitalización, Derivación y Seguimiento (Nivel Seg: Derivar)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Criterios de Hospitalización / UCIN Inmediata</div>
+            <ul>
+              <li>EG <span class="cloze">&lt;34 sem</span> o peso de nacimiento <span class="cloze">&lt;2.000 g</span> (Tapia Cap. 3 y 10).</li>
+              <li>RCIU severo con <strong>Doppler AU ausente/reverso</strong> o asfixia/SAM/distrés.</li>
+              <li>Hipoglicemia sintomática, severa (&lt;25) o refractaria a alimentación enteral.</li>
+              <li>Poliglobulia sintomática (Hto &gt;65%) o Hto venoso &gt;70%.</li>
+              <li>Sospecha CMV sintomático, malformaciones graves, BWS o hemorragia subgaleal/shock.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Seguimiento Post-Alta, Prevención y Derivaciones</div>
+            <ul>
+              <li><strong>Tamizajes PNI/PNA Chile:</strong> si &lt;2.500 g o &lt;37 s → <strong>PNA M2 a los 15 días</strong> (NT 251); audición GES 59/77; control peso/ictericia 24–48 h si riesgo.</li>
+              <li><strong>Crecimiento <em>catch-up</em>:</strong> 85–90% recupera talla/peso en primeros 2 años. Si talla sigue <span class="cloze">&lt;−2 DE a los 2–4 años</span> (Tapia p. 44: &gt;3 años) → derivar <strong>Endocrinología</strong> (evaluar <span class="cloze">hormona de crecimiento GH</span>).</li>
+              <li><strong>Prevención metabólica (Barker):</strong> fomentar LME y evitar sobrealimentación / <em>catch-up</em> ponderal brusco (ideal recuperación lenta a p30 primeros meses y p50 a los 7 años).</li>
+              <li><strong>Derivaciones dirigidas:</strong> <strong>Infectología + ORL</strong> hasta 6 años en CMV (hipoacusia tardía); <strong>Genética + Onco-tamizaje</strong> (eco abdominal + <span class="cloze">AFP c/3 meses</span>) en Beckwith-Wiedemann; <strong>Neurorehabilitación</strong> en Erb-Duchenne o microcefalia.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">4. Complicaciones Agudas y a Largo Plazo (Hipótesis de Barker)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Del PEG / RCIU (Tapia Tablas 3-3 y 3-4)</div>
+            <p><strong>Agudas:</strong> mortinato (20% son PEG), asfixia/SAM (Apgar &lt;5 y pH &lt;7 es <strong>el doble</strong>), hipotermia, hipoglicemia (o hiperglicemia en MBPN &lt;30 s), poliglobulia (<span class="cloze">15%</span> vs 2% AEG), hipocalcemia, trombocitopenia/neutropenia, <strong>ECN</strong>, HTPP, hemorragia pulmonar, disfunción linfocitos T (1er año).</p>
+            <p><strong>Largo plazo (Hipótesis de Barker — programación epigenética):</strong> talla baja, TDAH/trastornos aprendizaje, y en adulto <span class="cloze">síndrome metabólico, HTA, DM2, obesidad, dislipidemia y ECV</span> (simétrico → más HTA por menor nefrogénesis; asimétrico → más DM2).</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Del GEG / Macrosómico y de los Tratamientos</div>
+            <p><strong>Agudas GEG:</strong> trauma obstétrico (distocia hombros <span class="cloze">16%</span> en HMD &gt;4 kg vs 4% no HMD, fx clavícula, Erb-Duchenne, cefalohematoma/subgaleal, hematoma hepático), asfixia, hipoglicemia (27–50% HMD), poliglobulia (5–30%), hipocalcemia (50% HMD insulinodep.), hiperbilirrubinemia, miocardiopatía hipertrófica.</p>
+            <p><strong>Largo plazo GEG (HMD):</strong> mayor riesgo de obesidad infantil/adulta y síndrome metabólico. <strong>De tratamientos:</strong> ECN tras eritroféresis umbilical; hipoglicemia de rebote por bolos excesivos en HMD; neutropenia por valganciclovir (20%).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR CLÍNICO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <div class="sec-title" style="margin:0;">Evaluador Interactivo PEG / GEG + Índice Ponderal y Plan de Screening</div>
+            <div class="txt-xs txt-muted">Clasifica contra <strong>Curvas Chilenas Alarcón-Pittaluga (2010)</strong>, calcula IP de Rohrer y genera conducta automática</div>
+          </div>
+          <button type="button" id="btnToggleRefTable">📊 Ver tabla Alarcón-Pittaluga</button>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="txt-xs fw-semi txt-muted">Escenarios rápidos de prueba (1 clic):</div>
+          <div class="pill-group">
+            <button type="button" id="presetAsim" class="preset-btn">PEG Asimétrico (38s · 2.550 g)</button>
+            <button type="button" id="presetSim" class="preset-btn">PEG Simétrico &lt;p3 (38s · 2.150 g)</button>
+            <button type="button" id="presetGeg" class="preset-btn">GEG / HMD (39s · 4.350 g)</button>
+            <button type="button" id="presetAeg" class="preset-btn">AEG Sano (39s · 3.350 g)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="txt-xs fw-semi txt-muted">1. Edad gestacional (semanas)</div>
+            <div class="pill-group">
+              <button type="button" data-eg="34" class="eg-btn">34 s</button>
+              <button type="button" data-eg="35" class="eg-btn">35 s</button>
+              <button type="button" data-eg="36" class="eg-btn">36 s</button>
+              <button type="button" data-eg="37" class="eg-btn">37 s</button>
+              <button type="button" data-eg="38" class="eg-btn btn-active">38 s</button>
+              <button type="button" data-eg="39" class="eg-btn">39 s</button>
+              <button type="button" data-eg="40" class="eg-btn">40 s</button>
+              <button type="button" data-eg="41" class="eg-btn">41 s</button>
+              <button type="button" data-eg="42" class="eg-btn">42 s</button>
+            </div>
+            <div class="row-between" style="margin-top:6px;">
+              <span class="txt-xs fw-semi txt-muted">Sexo (ajuste UC/Juez ≥38 s):</span>
+              <div class="seg-group">
+                <button type="button" id="sexM" class="btn-active">Masculino</button>
+                <button type="button" id="sexF">Femenino</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="txt-xs fw-semi txt-muted">2. Antropometría al nacer</div>
+            <div class="grid grid-3 txt-xs">
+              <label class="col-stack">
+                <span class="fw-semi">Peso (g)</span>
+                <input id="inPeso" type="number" min="800" max="6000" step="10" value="2550" />
+              </label>
+              <label class="col-stack">
+                <span class="fw-semi">Talla (cm)</span>
+                <input id="inTalla" type="number" min="34" max="60" step="0.5" value="49.0" />
+              </label>
+              <label class="col-stack">
+                <span class="fw-semi">CC (cm)</span>
+                <input id="inCc" type="number" min="24" max="42" step="0.5" value="34.0" />
+              </label>
+            </div>
+            <div id="refCutoffsLine" class="txt-xs txt-muted mono">Ref 38 s: p3 2.536 · p10 2.760 · p90 3.734 g | Talla 47,2–51,7 | CC 32,9–35,9 | IP 2,37–2,95</div>
+          </div>
+        </div>
+
+        <div class="subcard txt-xs">
+          <div class="fw-bold txt-muted" style="margin-bottom:4px;">3. Factores clínicos asociados (modifican conducta y screening)</div>
+          <div class="grid grid-2">
+            <div>
+              <label class="check-row"><input type="checkbox" id="ckDoppler" class="dec-ck" /><span>Doppler AU alterado (flujo diastólico ausente o reverso)</span></label>
+              <label class="check-row"><input type="checkbox" id="ckTorch" class="dec-ck" /><span>Estigmas TORCH / dismorfias / petequias / hepatoesplenomegalia</span></label>
+              <label class="check-row"><input type="checkbox" id="ckTwin" class="dec-ck" /><span>Gemelar monocorial o discordancia ≥20%</span></label>
+            </div>
+            <div>
+              <label class="check-row"><input type="checkbox" id="ckHmd" class="dec-ck" /><span>Hijo de madre diabética (HMD / DG / DPG)</span></label>
+              <label class="check-row"><input type="checkbox" id="ckTrauma" class="dec-ck" /><span>Distocia de hombros / Moro asimétrico / plétora</span></label>
+              <label class="check-row"><input type="checkbox" id="ckBws" class="dec-ck" /><span>Macroglosia / onfalocele / visceromegalia (sospecha BWS)</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Summary -->
+        <div class="grid grid-3">
+          <div id="boxWeightClass" class="box-tint tint-warning stack-sm">
+            <div class="txt-xs fw-semi txt-muted">Clasificación Peso / EG</div>
+            <div id="outWeightBadge" class="metric-big txt-warning">PEG (&lt;p10)</div>
+            <div id="outWeightSub" class="txt-xs"></div>
+          </div>
+          <div id="boxIpClass" class="box-tint tint-primary stack-sm">
+            <div class="txt-xs fw-semi txt-muted">Índice Ponderal (Rohrer) y Simetría</div>
+            <div id="outIpVal" class="metric-big mono txt-primary">IP 2,17</div>
+            <div id="outSymSub" class="txt-xs"></div>
+          </div>
+          <div id="boxSiteCare" class="box-tint tint-success stack-sm">
+            <div class="txt-xs fw-semi txt-muted">Lugar de Cuidado y Riesgo</div>
+            <div id="outCareTitle" class="metric-big txt-success">Puerperio Vigilado</div>
+            <div id="outCareSub" class="txt-xs"></div>
+          </div>
+        </div>
+
+        <div id="alertUrgent" class="box-tint tint-error txt-xs hidden stack-sm">
+          <div class="fw-bold txt-error txt-sm">🚨 Alertas Críticas Activas</div>
+          <ul id="urgentList" style="margin:0;"></ul>
+        </div>
+
+        <div id="boxSexNote" class="box-tint tint-primary txt-xs hidden">
+          <strong>⚖️ Matiz UC (Juez) vs MINSAL (Alarcón-Pittaluga unisex):</strong> <span id="sexNoteText"></span>
+        </div>
+
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">🔬 Plan de Exámenes y Screening Automático</div>
+            <ul id="planExamsList"></ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">💊 Manejo Inicial, Preventivos PNI y Derivación</div>
+            <ul id="planTxList"></ul>
+          </div>
+        </div>
+
+        <div id="refTableCard" class="subcard hidden stack-sm txt-xs">
+          <div class="fw-bold">Referencia Curvas Alarcón-Pittaluga 2010 (Rev Chil Pediatr — ambos sexos)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>EG</th><th>p3 (g)</th><th>p10 (g)</th><th>p50 (g)</th><th>p90 (g)</th><th>Talla p10–90</th><th>CC p10–90</th><th>IP p10–90</th>
+                </tr>
+              </thead>
+              <tbody id="refTableBody" class="mono"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">Mapa Consolidado de Diferencias: UC (Tapia 4ª Ed.) vs. EUNACOM / MINSAL / Guías Vigentes</div>
+          <p class="txt-muted">Usa el switch superior <strong>UC / EUNACOM</strong> para destacar el criterio del examen que estás rindiendo.</p>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">1. Curvas de Crecimiento Intrauterino</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia (Cap. 3 p. 38–39 &amp; Cap. 80)</div>
+              <p>Históricamente emplea <strong>Curvas de Juez y cols.</strong> con <span class="cloze">corrección por sexo, paridad y talla materna</span> en ≥38 s (Fig. 3-1). Señala proyección hacia estándares internacionales <strong>Intergrowth-21st</strong> (usados también para crecimiento postnatal de prematuros, Cap. 80).</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / MINSAL / SOCHIPE (Chile)</div>
+              <p>Estándar oficial poblacional en Chile: <strong>Curvas Alarcón-Pittaluga (2010)</strong> unisex (p3, p10, p50, p90 de peso, talla, CC e IP). En RNPT en seguimiento postnatal intrahospitalario se usan <strong>Fenton / Intergrowth-21st</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">2. Screening de CMV Congénito y TORCH en el PEG</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia (Cap. 3 p. 42 &amp; Cap. 21 p. 186–187)</div>
+              <p>NO indica serología TORCH rutinaria en todo PEG sin sospecha clínica/placentaria. Si existe sospecha (PEG severo/simétrico/estigmas), exige <strong>PCR o cultivo <em>shell vial</em> de CMV en orina o saliva en las primeras <span class="cloze">2 semanas</span></strong>.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / Consenso Infectología</div>
+              <p>Indica screening dirigido con <strong>PCR CMV en orina (o saliva) dentro de los primeros <span class="cloze">21 días</span> (2–3 semanas)</strong> a todo <strong>PEG severo (&lt;p3)</strong>, PEG simétrico/microcefalia o estigmas clínicos; &gt;21 días ya NO distingue congénito de adquirido.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">3. Calendario de Tamizaje de Hipoglicemia (HGT) en PEG vs GEG</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia (Cap. 3 p. 43, Cap. 10 p. 85, Cap. 19)</div>
+              <p>En PEG con IP &lt;p10: HGT y Hto a las <strong>2 h</strong> y controles periódicos hasta lactancia establecida (~día 3); IP <span class="cloze">&lt;2,2</span> predice alto riesgo. En HMD hospitalizado: cinta a <strong>30', 1, 4, 8, 12, 24, 36 y 48 h</strong> + Ca a 8, 24 y 48 h.</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / AAP (Protocolo Tamizaje)</div>
+              <p>Regla práctica de examen: tamizaje HGT seriado por <span class="cloze">12 horas en GEG / HMD</span> y por <span class="cloze">24 horas en PEG / RNPT tardío</span> (alimentación &lt;1 h, primer control a los 30 min post-toma, luego pre-alimentación; meta ≥45 mg/dL).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="fw-bold txt-sm">4. Indicación de Cesárea Electiva en GEG / Macrosomía y Manejo de Poliglobulia</div>
+          <div class="grid grid-2">
+            <div class="only-uc hl-uc box-tint tint-primary">
+              <div class="fw-bold txt-primary" style="margin-bottom:4px;">UC / Tapia (Cap. 10 p. 84 &amp; Cap. 60 p. 523)</div>
+              <p><strong>Cesárea en DG (UC):</strong> EPF <span class="cloze">&gt;4.000 g</span> (vs &gt;4.500 g en no diabética). <strong>Poliglobulia:</strong> uso cada vez más restrictivo de eritroféresis (reservada a sintomáticos &gt;65% o seleccionados &gt;70% por Cochrane y riesgo ECN).</p>
+            </div>
+            <div class="only-eunacom hl-eu box-tint tint-success">
+              <div class="fw-bold txt-success" style="margin-bottom:4px;">EUNACOM / Guías Internacionales (ACOG / MINSAL)</div>
+              <p><strong>Cesárea electiva:</strong> ACOG pide EPF <span class="cloze">&gt;4.500 g en DM</span> y <span class="cloze">&gt;5.000 g en no DM</span> (MINSAL Chile habitual: &gt;4.000–4.500 g en DM y &gt;4.500 g en no DM). <strong>Poliglobulia clásica:</strong> Hto venoso ≥65% sintomático o &gt;70% asintomático → eritroféresis con SF 0,9% a Hto 55%.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">5 Casos Clínicos Calibrados (UC + MiEUNACOM)</div>
+          <div class="txt-xs txt-muted">Si fallas alguno, te genera el comando listo para registrar en <code>eunacom_tools.py</code>.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pill tint-primary txt-primary mono">Puntaje: <span id="quizScoreText">0 / 5</span></span>
+          <button id="btnResetQuiz" type="button">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="box-tint tint-warning stack-sm hidden txt-xs">
+        <div class="row-between">
+          <strong class="txt-warning">📋 Comandos listos para tu Bitácora de Errores (<code>eunacom_tools.py</code>)</strong>
+          <button id="btnCopyCli" type="button" class="btn-active">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme toggle (works offline)
+    const rootEl = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const current = rootEl.getAttribute('data-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = current ? current === 'dark' : prefersDark;
+      rootEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => btn.addEventListener('click', () => {
+      const t = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.toggle('tab-active', b.dataset.tab === t));
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== t));
+    }));
+
+    // Focus Switch
+    const focusBtns = document.querySelectorAll('.focus-btn');
+    focusBtns.forEach(btn => btn.addEventListener('click', () => {
+      const mode = btn.dataset.focus;
+      document.body.classList.remove('focus-uc', 'focus-eunacom');
+      if (mode === 'uc') document.body.classList.add('focus-uc');
+      if (mode === 'eunacom') document.body.classList.add('focus-eunacom');
+      focusBtns.forEach(b => b.classList.toggle('btn-active', b.dataset.focus === mode));
+    }));
+
+    // Active Recall (Cloze)
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const clozes = document.querySelectorAll('.cloze');
+    let recallOn = false;
+    function updateRecall() {
+      recallStats.textContent = `${document.querySelectorAll('.cloze.revealed').length} / ${clozes.length}`;
+    }
+    clozes.forEach(el => {
+      el.title = 'Clic para destapar/ocultar en Modo Repaso Activo';
+      el.addEventListener('click', () => {
+        if (!recallOn) return;
+        el.classList.toggle('revealed');
+        updateRecall();
+      });
+    });
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) {
+        clozes.forEach(c => c.classList.remove('revealed'));
+        updateRecall();
+      }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // ==================== TAB 5: DECISOR ALARCÓN-PITTALUGA + IP ====================
+    // Curvas Alarcón-Pittaluga 2010 (Rev Chil Pediatr 2010; ambos sexos)
+    const AP_REF = {
+      34: { p3: 1830, p10: 2028, p50: 2411, p90: 2813, t10: 43.0, t90: 48.0, cc10: 30.5, cc90: 33.9, ip10: 2.20, ip90: 2.83 },
+      35: { p3: 2016, p10: 2226, p50: 2629, p90: 3064, t10: 44.2, t90: 49.1, cc10: 31.2, cc90: 34.5, ip10: 2.25, ip90: 2.86 },
+      36: { p3: 2198, p10: 2416, p50: 2839, p90: 3304, t10: 45.4, t90: 50.1, cc10: 31.9, cc90: 35.0, ip10: 2.29, ip90: 2.89 },
+      37: { p3: 2373, p10: 2596, p50: 3036, p90: 3529, t10: 46.3, t90: 51.0, cc10: 32.4, cc90: 35.5, ip10: 2.33, ip90: 2.92 },
+      38: { p3: 2536, p10: 2760, p50: 3218, p90: 3734, t10: 47.2, t90: 51.7, cc10: 32.9, cc90: 35.9, ip10: 2.37, ip90: 2.95 },
+      39: { p3: 2682, p10: 2904, p50: 3378, p90: 3913, t10: 47.9, t90: 52.4, cc10: 33.2, cc90: 36.2, ip10: 2.41, ip90: 2.98 },
+      40: { p3: 2810, p10: 3024, p50: 3514, p90: 4061, t10: 48.4, t90: 52.8, cc10: 33.4, cc90: 36.5, ip10: 2.45, ip90: 3.01 },
+      41: { p3: 2913, p10: 3115, p50: 3620, p90: 4173, t10: 48.7, t90: 53.1, cc10: 33.6, cc90: 36.8, ip10: 2.50, ip90: 3.04 },
+      42: { p3: 2982, p10: 3175, p50: 3692, p90: 4250, t10: 48.9, t90: 53.3, cc10: 33.7, cc90: 37.0, ip10: 2.52, ip90: 3.06 }
+    };
+
+    // Populate reference table
+    const refTbody = document.getElementById('refTableBody');
+    Object.keys(AP_REF).forEach(eg => {
+      const r = AP_REF[eg];
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><strong>${eg} s</strong></td><td>${r.p3}</td><td>${r.p10}</td><td>${r.p50}</td><td>${r.p90}</td><td>${r.t10.toFixed(1)}–${r.t90.toFixed(1)}</td><td>${r.cc10.toFixed(1)}–${r.cc90.toFixed(1)}</td><td>${r.ip10.toFixed(2)}–${r.ip90.toFixed(2)}</td>`;
+      refTbody.appendChild(tr);
+    });
+    document.getElementById('btnToggleRefTable').addEventListener('click', () => {
+      const card = document.getElementById('refTableCard');
+      card.classList.toggle('hidden');
+      document.getElementById('btnToggleRefTable').textContent = card.classList.contains('hidden')
+        ? '📊 Ver tabla Alarcón-Pittaluga'
+        : '📊 Ocultar tabla';
+    });
+
+    let decSt = { eg: 38, sex: 'M' };
+    const inPeso = document.getElementById('inPeso');
+    const inTalla = document.getElementById('inTalla');
+    const inCc = document.getElementById('inCc');
+
+    function setEg(val) {
+      decSt.eg = val;
+      document.querySelectorAll('.eg-btn').forEach(b => b.classList.toggle('btn-active', Number(b.dataset.eg) === val));
+      evalAnthropometry();
+    }
+    document.querySelectorAll('.eg-btn').forEach(b => b.addEventListener('click', () => setEg(Number(b.dataset.eg))));
+    document.getElementById('sexM').addEventListener('click', () => {
+      decSt.sex = 'M';
+      document.getElementById('sexM').classList.add('btn-active');
+      document.getElementById('sexF').classList.remove('btn-active');
+      evalAnthropometry();
+    });
+    document.getElementById('sexF').addEventListener('click', () => {
+      decSt.sex = 'F';
+      document.getElementById('sexF').classList.add('btn-active');
+      document.getElementById('sexM').classList.remove('btn-active');
+      evalAnthropometry();
+    });
+
+    [inPeso, inTalla, inCc].forEach(el => el.addEventListener('input', evalAnthropometry));
+    document.querySelectorAll('.dec-ck').forEach(el => el.addEventListener('change', evalAnthropometry));
+
+    function applyPreset(eg, peso, talla, cc, checks) {
+      inPeso.value = peso;
+      inTalla.value = talla;
+      inCc.value = cc;
+      document.getElementById('ckDoppler').checked = !!checks.doppler;
+      document.getElementById('ckTorch').checked = !!checks.torch;
+      document.getElementById('ckTwin').checked = !!checks.twin;
+      document.getElementById('ckHmd').checked = !!checks.hmd;
+      document.getElementById('ckTrauma').checked = !!checks.trauma;
+      document.getElementById('ckBws').checked = !!checks.bws;
+      setEg(eg);
+    }
+    document.getElementById('presetAsim').addEventListener('click', () => applyPreset(38, 2550, 49.0, 34.0, { doppler: false }));
+    document.getElementById('presetSim').addEventListener('click', () => applyPreset(38, 2150, 44.5, 30.5, { torch: true }));
+    document.getElementById('presetGeg').addEventListener('click', () => applyPreset(39, 4350, 51.5, 35.2, { hmd: true, trauma: true }));
+    document.getElementById('presetAeg').addEventListener('click', () => applyPreset(39, 3350, 50.0, 34.5, {}));
+
+    function evalAnthropometry() {
+      const ref = AP_REF[decSt.eg];
+      const peso = Math.max(500, parseFloat(inPeso.value) || 0);
+      const talla = Math.max(30, parseFloat(inTalla.value) || 45);
+      const cc = Math.max(20, parseFloat(inCc.value) || 33);
+
+      const ckDoppler = document.getElementById('ckDoppler').checked;
+      const ckTorch = document.getElementById('ckTorch').checked;
+      const ckTwin = document.getElementById('ckTwin').checked;
+      const ckHmd = document.getElementById('ckHmd').checked;
+      const ckTrauma = document.getElementById('ckTrauma').checked;
+      const ckBws = document.getElementById('ckBws').checked;
+
+      document.getElementById('refCutoffsLine').textContent =
+        `Ref ${decSt.eg} s: p3 ${ref.p3} · p10 ${ref.p10} · p90 ${ref.p90} g | Talla ${ref.t10.toFixed(1)}–${ref.t90.toFixed(1)} cm | CC ${ref.cc10.toFixed(1)}–${ref.cc90.toFixed(1)} cm | IP ${ref.ip10.toFixed(2)}–${ref.ip90.toFixed(2)}`;
+
+      // 1. Weight classification (Alarcon-Pittaluga)
+      let wCat = 'AEG';
+      let wClass = 'tint-success';
+      let wTxt = 'txt-success';
+      let wTitle = 'AEG (p10–p90)';
+      if (peso < ref.p3) {
+        wCat = 'PEG_SEV'; wClass = 'tint-error'; wTxt = 'txt-error'; wTitle = 'PEG SEVERO (<p3)';
+      } else if (peso < ref.p10) {
+        wCat = 'PEG'; wClass = 'tint-warning'; wTxt = 'txt-warning'; wTitle = 'PEG (<p10)';
+      } else if (peso > ref.p90) {
+        wCat = 'GEG'; wClass = 'tint-warning'; wTxt = 'txt-warning'; wTitle = 'GEG (>p90)';
+      }
+
+      const isMacro = peso >= 4000;
+      const isBpn = peso < 2500;
+      const isLt2000 = peso < 2000;
+      const isPeg = (wCat === 'PEG' || wCat === 'PEG_SEV');
+      const isGeg = (wCat === 'GEG' || isMacro);
+
+      const wTags = [];
+      if (isMacro) wTags.push('Macrosómico (≥4.000 g)');
+      if (peso < 1500) wTags.push('MBPN (<1.500 g)');
+      else if (isLt2000) wTags.push('Peso <2.000 g');
+      else if (isBpn) wTags.push('BPN (<2.500 g)');
+      if (decSt.eg < 37) wTags.push('Prematuro tardío');
+
+      document.getElementById('boxWeightClass').className = `box-tint ${wClass} stack-sm`;
+      document.getElementById('outWeightBadge').className = `metric-big ${wTxt}`;
+      document.getElementById('outWeightBadge').textContent = wTitle;
+      document.getElementById('outWeightSub').textContent = wTags.length ? wTags.join(' · ') : `Peso dentro de p10–p90 (p50 = ${ref.p50} g)`;
+
+      // Sex adjustment note (UC Juez vs MINSAL unisex >= 38 s)
+      const sexNoteBox = document.getElementById('boxSexNote');
+      if (decSt.eg >= 38) {
+        const adjP10 = decSt.sex === 'M' ? ref.p10 + 55 : ref.p10 - 55;
+        const adjP90 = decSt.sex === 'M' ? ref.p90 + 55 : ref.p90 - 55;
+        let adjCat = 'AEG';
+        if (peso < adjP10) adjCat = 'PEG';
+        else if (peso > adjP90) adjCat = 'GEG';
+        const baseSimple = isPeg ? 'PEG' : (wCat === 'GEG' ? 'GEG' : 'AEG');
+        if (adjCat !== baseSimple) {
+          sexNoteBox.classList.remove('hidden');
+          document.getElementById('sexNoteText').textContent =
+            `Alarcón-Pittaluga 2010 es unisex (${baseSimple}). Al aplicar corrección UC por sexo (${decSt.sex === 'M' ? 'Masculino +55 g' : 'Femenino −55 g'}, Fig. 3-1 Juez), este RN clasificaría como ${adjCat} (p10 ajustado ~${adjP10} g, p90 ~${adjP90} g).`;
+        } else {
+          sexNoteBox.classList.add('hidden');
+        }
+      } else {
+        sexNoteBox.classList.add('hidden');
+      }
+
+      // 2. Ponderal Index & Symmetry
+      const ip = (peso * 100) / (talla * talla * talla);
+      const ipLow = ip < ref.ip10;
+      const ipHigh = ip > ref.ip90;
+      const tallaLow = talla < ref.t10;
+      const ccLow = cc < ref.cc10;
+
+      let symTitle = 'Proporcionado (IP normal)';
+      let symDetail = '';
+      let ipBoxCls = 'tint-primary';
+      let ipTxtCls = 'txt-primary';
+      let isSymPeg = false;
+      let isAsymPeg = false;
+
+      if (isPeg) {
+        if (ccLow && !ipLow) {
+          isSymPeg = true;
+          symTitle = 'PEG SIMÉTRICO / Armónico';
+          ipBoxCls = 'tint-error'; ipTxtCls = 'txt-error';
+          symDetail = `CC <p10 (${cc.toFixed(1)} < ${ref.cc10.toFixed(1)} cm) e IP normal (≥${ref.ip10.toFixed(2)}). Noxa precoz: descartar CMV/TORCH y genética.`;
+        } else if (ccLow && ipLow) {
+          isSymPeg = true; isAsymPeg = true;
+          symTitle = 'PEG Mixto / Severo (CC <p10 + IP bajo)';
+          ipBoxCls = 'tint-error'; ipTxtCls = 'txt-error';
+          symDetail = `Compromiso global + emaciación (IP <${ref.ip10.toFixed(2)}). Descartar CMV/genética Y alto riesgo metabólico agudo.`;
+        } else if (ipLow || !tallaLow) {
+          isAsymPeg = true;
+          symTitle = 'PEG ASIMÉTRICO / Disarmónico';
+          ipBoxCls = 'tint-warning'; ipTxtCls = 'txt-warning';
+          symDetail = `CC preservada (brain sparing) e IP ${ipLow ? 'bajo (<' + ref.ip10.toFixed(2) + ')' : 'en límite'}. Sugiere insuficiencia placentaria tardía → alto riesgo hipoglicemia/poliglobulia.`;
+        } else {
+          symTitle = 'PEG Armónico sin microcefalia (evaluar constitucional)';
+          ipBoxCls = 'tint-primary'; ipTxtCls = 'txt-primary';
+          symDetail = `Talla <p10, CC ≥p10 e IP normal. Si padres bajos y Doppler normal orienta a PEG constitucional; si <p3 igual estudiar CMV.`;
+        }
+      } else if (isGeg) {
+        if (ip > 3.1 || ipHigh) {
+          symTitle = 'GEG Desproporcionado (IP elevado)';
+          ipBoxCls = 'tint-warning'; ipTxtCls = 'txt-warning';
+          symDetail = `IP ${ip.toFixed(2)} > ${ip > 3.1 ? '3,1 (Tapia Cap. 3)' : 'p90'}: mayor riesgo de hipoglicemia, poliglobulia y distocia de hombros (descartar HMD).`;
+        } else {
+          symTitle = 'GEG Proporcionado (IP normal)';
+          ipBoxCls = 'tint-primary'; ipTxtCls = 'txt-primary';
+          symDetail = `IP dentro de rango normal (${ref.ip10.toFixed(2)}–${ref.ip90.toFixed(2)}). Igual requiere tamizaje HGT 12 h y descartar trauma obstétrico.`;
+        }
+      } else {
+        if (ipLow) {
+          symTitle = 'AEG Emaciado (IP <p10 — vigilar RCIU relativo)';
+          ipBoxCls = 'tint-warning'; ipTxtCls = 'txt-warning';
+          symDetail = `Aunque el peso es AEG, IP <${ref.ip10.toFixed(2)} sugiere pérdida de tejido blando tardía (vigilar HGT y signos de RCIU).`;
+        } else {
+          symTitle = 'AEG Proporcionado';
+          ipBoxCls = 'tint-success'; ipTxtCls = 'txt-success';
+          symDetail = `Talla, CC e IP dentro de rangos normales para ${decSt.eg} semanas.`;
+        }
+      }
+
+      document.getElementById('boxIpClass').className = `box-tint ${ipBoxCls} stack-sm`;
+      document.getElementById('outIpVal').className = `metric-big mono ${ipTxtCls}`;
+      document.getElementById('outIpVal').textContent = `IP ${ip.toFixed(2)}`;
+      document.getElementById('outSymSub').innerHTML = `<strong>${symTitle}.</strong> ${symDetail}`;
+
+      // 3. Site of care & alerts
+      const needsHosp = isLt2000 || ckDoppler || ckBws || (ckHmd && decSt.eg < 35);
+      const needsCmv = (wCat === 'PEG_SEV') || isSymPeg || ccLow || ckTorch;
+      const urgents = [];
+
+      if (needsCmv) {
+        urgents.push('<strong>VENTANA PCR CMV EN ORINA (&lt;21 días; ideal &lt;14 d UC):</strong> Obligatoria por PEG severo (&lt;p3), simétrico/microcefalia o estigmas TORCH. Pasado día 21 NO diferencia congénito de adquirido.');
+      }
+      if (ckDoppler) {
+        urgents.push('<strong>ALTO RIESGO DE ECN (Doppler AU ausente/reverso):</strong> Pinzamiento precoz (&lt;30 s) + hospitalizar + SG EV ≥4 mg/kg/min + diferir alimentación enteral 24–48 h.');
+      }
+      if (ckBws) {
+        urgents.push('<strong>SOSPECHA BECKWITH-WIEDEMANN:</strong> Riesgo de hipoglicemia hiperinsulinémica severa (preparar vía EV/alta CG) + derivar Genética/Endocrino + tamizaje eco abdominal y AFP cada 3 meses (Wilms/hepatoblastoma).');
+      }
+      if (isLt2000) {
+        urgents.push('<strong>PESO &lt;2.000 g:</strong> Hospitalizar (Tapia p. 43/85) · CONTRAINDICADA BCG (diferir hasta ≥2.000 g) · Vit K 0,5 mg IM · VHB SÍ (recibirá 4 dosis el 1er año).');
+      }
+      if (ckTrauma) {
+        urgents.push('<strong>TRAUMA OBSTÉTRICO / PLÉTORA:</strong> Evaluar clavículas, simetría de Moro y prensión palmar (Erb-Duchenne C5–C6 vs Klumpke C8–T1). Si parálisis braquial pedir Rx hombro/tórax (descartar lesión frénica).');
+      }
+
+      if (needsHosp) {
+        document.getElementById('boxSiteCare').className = 'box-tint tint-error stack-sm';
+        document.getElementById('outCareTitle').className = 'metric-big txt-error';
+        document.getElementById('outCareTitle').textContent = 'Hospitalizar / UCIN';
+        document.getElementById('outCareSub').textContent = 'Requiere monitoreo continuo, acceso EV (SG ≥4 mg/kg/min) y evaluación especializada.';
+      } else if (isPeg || isGeg || ckHmd || ckTwin || ckTorch || ipLow) {
+        document.getElementById('boxSiteCare').className = 'box-tint tint-warning stack-sm';
+        document.getElementById('outCareTitle').className = 'metric-big txt-warning';
+        document.getElementById('outCareTitle').textContent = 'Puerperio con Protocolo';
+        document.getElementById('outCareSub').textContent = 'Alojamiento conjunto supervisado + tamizaje metabólico/térmico seriado y plan de estudio.';
+      } else {
+        document.getElementById('boxSiteCare').className = 'box-tint tint-success stack-sm';
+        document.getElementById('outCareTitle').className = 'metric-big txt-success';
+        document.getElementById('outCareTitle').textContent = 'Puerperio Habitual';
+        document.getElementById('outCareSub').textContent = 'Apego precoz 1–2 h, pinzamiento diferido ≥60 s, preventivos PNI y tamizajes estándar.';
+      }
+
+      const alertBox = document.getElementById('alertUrgent');
+      if (urgents.length) {
+        alertBox.classList.remove('hidden');
+        document.getElementById('urgentList').innerHTML = urgents.map(u => `<li>${u}</li>`).join('');
+      } else {
+        alertBox.classList.add('hidden');
+      }
+
+      // 4. Exams list
+      const exams = [];
+      if (isPeg || decSt.eg < 37 || ipLow) {
+        exams.push('<strong>Tamizaje HGT seriado por 24 horas:</strong> alimentar &lt;1 h, primer HGT a los 30 min post-toma (o 1–2 h) y luego pre-alimentación c/2–3 h (meta ≥45 mg/dL; confirmar valores bajos en plasma).');
+      } else if (isGeg || ckHmd) {
+        exams.push(`<strong>Tamizaje HGT seriado por ${ckHmd ? '12–24 h (hasta 48 h si HMD hospitalizado/insulinodep.)' : '12 horas'}:</strong> primera toma &lt;1 h + HGT pre-alimentación (meta ≥45 mg/dL).`);
+      } else {
+        exams.push('<strong>HGT:</strong> no requiere tamizaje de rutina en RNT AEG sano sin FR (solo ante clínica).');
+      }
+
+      if (isPeg || isGeg || ckHmd || ckTwin || ckTrauma || ip < 2.2 || ip > 3.1) {
+        exams.push('<strong>Hematocrito venoso central (2–6 h de vida):</strong> NUNCA usar capilar. Si Hto ≥65% evaluar síntomas e hidratación; si sintomático &gt;65% o asintomático &gt;70% → eritroféresis con SF 0,9%.');
+      }
+      if (needsCmv) {
+        exams.push('<strong>PCR CMV en orina (o saliva) &lt;21 d (ideal &lt;14 d UC)</strong> + hemograma/plaquetas, perfil hepático, BT/BD, eco cerebral, fondo de ojo y PEATC. Considerar cariograma/genética si dismorfias y biopsia placentaria.');
+      }
+      if (ckHmd) {
+        exams.push('<strong>HMD:</strong> calcemia a las 8, 24 y 48 h (si refractaria pedir magnesemia). Ecocardiograma solo si soplo/distrés/IC (miocardiopatía hipertrófica septal).');
+      } else if (isGeg) {
+        exams.push('<strong>Si fenotipo HMD (CH − CC &gt;7 cm) sin diagnóstico materno:</strong> solicitar <strong>HbA1c materna</strong> (Tapia Cap. 10).');
+      }
+      if (ckTrauma) {
+        exams.push('<strong>Si sospecha lesión plexo braquial:</strong> Rx de hombro/húmero y tórax (descartar fractura y elevación diafragmática por parálisis frénica).');
+      }
+      if (isBpn || decSt.eg < 37) {
+        exams.push('<strong>Pesquisa Neonatal Ampliada (PNA — NT 251):</strong> M1 a las 40–48 h + <strong>M2 obligatoria a los 15 días</strong> (por &lt;2.500 g o &lt;37 s).');
+      } else {
+        exams.push('<strong>Tamizajes universales:</strong> PNA (40–48 h), Oximetría CCC (24–48 h, ≥95% ambas y Δ ≤3%) y tamizaje auditivo.');
+      }
+      document.getElementById('planExamsList').innerHTML = exams.map(x => `<li>${x}</li>`).join('');
+
+      // 5. Treatment & follow-up list
+      const txs = [];
+      if (ckDoppler || isLt2000) {
+        txs.push('<strong>Vía venosa + SG 10% EV (CG ≥4 mg/kg/min)</strong> y diferir inicio enteral 24–48 h (progresión 10–15 mL/kg/d LM) para prevenir ECN.');
+      } else {
+        txs.push('<strong>Alimentación precoz (&lt;1 h) con lactancia materna:</strong> evitar agua libre o SG 5% oral; control térmico estrecho (36,5–37,4 °C).');
+      }
+      txs.push('<strong>Si hipoglicemia sintomática o &lt;25 mg/dL:</strong> bolo SG 10% 2 mL/kg EV + infusión 4–8 mg/kg/min (si requiere &gt;12 mg/kg/min tomar muestra crítica y derivar endocrino).');
+      if (isLt2000) {
+        txs.push('<strong>Preventivos PNI (&lt;2.000 g):</strong> Vit K <strong>0,5 mg IM</strong> · <strong>DIFERIR BCG</strong> hasta ≥2.000 g · Vacuna VHB SÍ (&lt;24 h; esquema de 4 dosis el 1er año).');
+      } else {
+        txs.push('<strong>Preventivos PNI (≥2.000 g):</strong> Vit K 1,0 mg IM, VHB (&lt;24 h), BCG previo al alta (si sin CI) y Nirsevimab en campaña.');
+      }
+      if (isPeg) {
+        txs.push('<strong>Seguimiento PEG:</strong> vigilar <em>catch-up</em> sin sobrealimentación (Hipótesis de Barker). Si talla &lt;−2 DE a los 2–4 años → derivar a <strong>Endocrinología Infantil (GH)</strong>. Si CMV (+) → valganciclovir &lt;1 mes + ORL hasta 6 años.');
+      }
+      if (isGeg || ckTrauma) {
+        txs.push('<strong>Seguimiento GEG/Trauma:</strong> fractura clavicular = manejo conservador; parálisis braquial = derivar precoz a <strong>neurorehabilitación / kinesiterapia</strong> (movilización pasiva desde día 7–10).');
+      }
+      document.getElementById('planTxList').innerHTML = txs.map(x => `<li>${x}</li>`).join('');
+    }
+    evalAnthropometry();
+
+    // ==================== TAB 7: CLINICAL CASES QUIZ ====================
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Recién nacido de 38 semanas de EG, sexo masculino, peso de nacimiento 2.180 g (<p3 Alarcón-Pittaluga), talla 44,5 cm (<p10), CC 30,5 cm (<p10) e Índice Ponderal de 2,47 (normal). Al examen presenta petequias generalizadas y hepatoesplenomegalia; la ecografía cerebral muestra calcificaciones periventriculares. ¿Cuál es el examen de primera línea y su ventana crítica obligatoria?',
+        options: [
+          'Serología IgG e IgM anti-CMV en sangre periférica al mes de vida.',
+          'PCR de CMV en orina (o saliva) dentro de las primeras 2–3 semanas (<21 días) de vida.',
+          'PCR de CMV en gota de sangre seca del papel filtro (PNA) tomada al 3er día.',
+          'Panel TORCH serológico completo a los 30 días de vida antes de derivar a Infectología.'
+        ],
+        correct: 1,
+        explain: 'PEG severo (<p3) simétrico (CC <p10, IP normal) + petequias + hepatoesplenomegalia + calcificaciones periventriculares = CMV congénito sintomático clásico. El estándar es PCR (o cultivo) de CMV en orina o saliva antes de los 21 días (Tapia Cap. 21: <14 días); después de ese plazo ya no distingue infección congénita de adquirida. IgG refleja traspaso materno y el papel filtro pierde >2/3 de casos. Si se confirma sintomático, iniciar valganciclovir VO <1 mes por 6 meses.',
+        errEscenario: 'RN 38s PEG severo <p3 simetrico con microcefalia, petequias y calcificaciones periventriculares',
+        errPerla: 'En PEG <p3 o simetrico con sospecha de CMV: PCR CMV en orina/saliva <21 dias (ideal <14 d UC); pasado dia 21 no diferencia congenita de adquirida'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'RN de 38 semanas, hijo de madre con preeclampsia severa y Doppler prenatal con flujo diastólico reverso en arteria umbilical. Peso 2.480 g (<p3), talla 49,0 cm (normal), CC 34,2 cm (normal), IP = 2,11 (<p10). Nace con Apgar 6–8 y a las 2 h de vida se aprecia pletórico y tembloroso. ¿Qué clasificación fisiopatológica corresponde y qué tríada aguda debes priorizar?',
+        options: [
+          'PEG simétrico por noxa precoz — priorizar cariograma, fondo de ojo y hormona de crecimiento.',
+          'PEG constitucional — alta precoz a las 24 h con lactancia exclusiva a libre demanda.',
+          'PEG asimétrico por insuficiencia placentaria tardía (brain sparing) — priorizar hipoglicemia (HGT 24 h), poliglobulia (Hto venoso central) y riesgo de ECN (hospitalizar y cautela enteral).',
+          'AEG con poliglobulia transitoria — confirmar con Hto capilar y alimentar con fórmula precoz agresiva.'
+        ],
+        correct: 2,
+        explain: 'Peso <p3 con talla y CC conservadas (brain sparing) e IP bajo (2,11 < p10 de 2,37) + preeclampsia/Doppler reverso = PEG asimétrico severo. Sus riesgos agudos críticos son hipoglicemia (sin reservas glucógeno → HGT 24 h / SG EV), poliglobulia por hipoxia crónica (Hto venoso central, nunca capilar) y ECN por hipoperfusión mesentérica fetal (diferir enteral 24–48 h y progresar lento).',
+        errEscenario: 'RN 38s preeclampsia + Doppler AU reverso, peso 2480g, talla 49cm, CC 34.2cm, IP 2.11',
+        errPerla: 'PEG asimetrico (CC normal, IP <p10) por insuficiencia placentaria: alto riesgo de hipoglicemia, poliglobulia (Hto venoso) y ECN si Doppler AU ausente/reverso'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'RNT de 39 semanas, peso 4.450 g (GEG y macrosómico), hijo de madre con diabetes gestacional. Parto vaginal dificultoso con distocia de hombros. Al examen presenta reflejo de Moro asimétrico: extremidad superior derecha en aducción, rotación interna, codo extendido, pronación y muñeca flexionada, con prensión palmar conservada y crepitación en tercio medio de clavícula derecha. ¿Cuál es el diagnóstico y conducta inicial correcta?',
+        options: [
+          'Parálisis de Klumpke (C8–T1) + luxación de hombro — vendaje en 8 estricto por 4 semanas.',
+          'Parálisis de Erb-Duchenne (C5–C6) + fractura de clavícula — tamizaje HGT (12–24 h) y Hto venoso, manejo conservador de la clavícula, Rx hombro/tórax (descartar lesión frénica) y derivación precoz a neurorehabilitación/kinesiterapia.',
+          'Parálisis facial periférica + fractura humeral — cirugía reconstructiva inmediata del plexo braquial en la primera semana.',
+          'Lesión medular cervical alta — inmovilización rígida de brazo y suspender lactancia por 48 horas.'
+        ],
+        correct: 1,
+        explain: 'Posición en "propina de mesero" (aducción, rotación interna, codo extendido, pronación) + Moro abolido + prensión palmar INTACTA = Erb-Duchenne (C5–C6), la más frecuente en GEG con distocia de hombros. Asocia fractura clavicular (manejo conservador sin inmovilización rígida) y en 5% lesión del nervio frénico (Rx tórax). Además, como GEG/HMD requiere HGT seriado y Hto venoso.',
+        errEscenario: 'GEG 4450g HMD post-distocia de hombros con Moro asimetrico, prension palmar intacta y crepitacion clavicular',
+        errPerla: 'Erb-Duchenne (C5-C6) mantiene prension palmar intacta (Klumpke C8-T1 la pierde); fx clavicula = manejo conservador; pedir Rx hombro/torax (5% lesion frenica) + HGT/Hto'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'RN de 38 semanas, peso 4.320 g (>p90), hijo de madre sana sin diabetes (HbA1c materna normal). Al examen destaca macroglosia prominente, pequeño onfalocele, fositas en ambos lóbulos auriculares y hepatomegalia. A las 6 h de vida presenta hipoglicemia sintomática severa (22 mg/dL) que requiere infusión EV continua de 14 mg/kg/min para sostener normoglicemia. ¿Cuál es el diagnóstico más probable y qué vigilancia oncológica obligatoria exige?',
+        options: [
+          'Hijo de madre diabética no diagnosticada — repetir curva de tolerancia oral a la glucosa materna y alta a las 48 h.',
+          'Síndrome de Sotos — resonancia cerebral y control anual de talla.',
+          'Síndrome de Beckwith-Wiedemann con hipoglicemia hiperinsulinémica severa — derivar a genética/endocrinología y vigilar tumor de Wilms y hepatoblastoma con ecografía abdominal y α-fetoproteína (AFP) cada 3 meses.',
+          'Hipotiroidismo congénito severo — iniciar levotiroxina inmediata y controlar TSH en 2 semanas.'
+        ],
+        correct: 2,
+        explain: 'GEG + macroglosia + onfalocele + visceromegalia + fositas auriculares + hipoglicemia hiperinsulinémica persistente/severa (CG >12 mg/kg/min) es patognomónico de Síndrome de Beckwith-Wiedemann (11p15). Además de estabilizar glicemia y derivar a endocrinología/genética, exige tamizaje trimestral con ecografía abdominal y AFP por alto riesgo de tumor de Wilms y hepatoblastoma.',
+        errEscenario: 'GEG 4320g madre no diabetica con macroglosia, onfalocele, visceromegalia e hipoglicemia severa CG 14 mg/kg/min',
+        errPerla: 'Beckwith-Wiedemann: GEG + macroglosia + onfalocele + visceromegalia + hipoglicemia hiperinsulinemica severa; tamizaje obligado eco abdominal + AFP c/3m (Wilms/hepatoblastoma)'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Analiza dos escenarios perinatales: (A) Gestante de 39 semanas con diabetes gestacional y estimación ecográfica de peso fetal (EPF) de 4.250 g; (B) RNT de 39 semanas de 2.820 g (<p10 Alarcón-Pittaluga), talla 48 cm, CC 33,5 cm, IP 2,55 (normal), padres de talla baja y Doppler normal todo el embarazo. ¿Cuál afirmación es CORRECTA?',
+        options: [
+          'En (A) tanto UC como ACOG contraindican la cesárea electiva bajo 5.000 g; en (B) corresponde a RCIU simétrico y exige valganciclovir empírico.',
+          'En (A) la unidad UC (Tapia Cap. 10) fija cesárea electiva desde EPF >4.000 g en DG (vs >4.500 g en guías internacionales); (B) corresponde a un PEG constitucional de bajo riesgo, a diferencia del RCIU donde se debe evitar un catch-up ponderal rápido (Hipótesis de Barker).',
+          'En (A) la vía de parto nunca depende de la EPF en diabetes gestacional; en (B) todo PEG requiere alimentación hipercalórica agresiva para alcanzar p50 antes de los 3 meses.',
+          'En (A) el umbral de cesárea es >3.800 g en todas las gestantes; en (B) todo PEG <p10 tiene igual mortalidad perinatal independiente del Doppler.'
+        ],
+        correct: 1,
+        explain: 'Divergencia real UC vs guías internacionales (Tapia Cap. 10 p. 84): en diabetes gestacional, UC fija cesárea electiva desde EPF >4.000 g, mientras la mayoría de guías internacionales (ACOG) usa >4.500 g en DM (>5.000 g en no DM). En (B), un PEG leve (<p10 pero >p3) con padres pequeños, IP y Doppler normales es PEG constitucional (~50–70% de PEG). En RCIU verdadero, evitar catch-up ponderal acelerado reduce DM2/HTA/ECV adulta (Barker).',
+        errEscenario: 'Umbral cesarea en DG macrosomica (UC vs ACOG) y diferenciacion PEG constitucional vs RCIU / hipotesis de Barker',
+        errPerla: 'Cesarea en DG: UC (Tapia Cap 10) >4.000 g vs guias internacionales/ACOG >4.500 g; PEG constitucional tiene Doppler e IP normales; en RCIU evitar catch-up rapido (Barker)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => {
+        if (answers[c.id] === c.correct) sc++;
+        else if (answers[c.id] !== undefined) wrongs.push(c);
+      });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Neo" --subtema "Recien nacido PEG - GEG (NEO-18)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha NEO-18" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else {
+        exp.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli');
+        b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (iOS oculta la barra de Safari)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    back.href = './index.html';
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
