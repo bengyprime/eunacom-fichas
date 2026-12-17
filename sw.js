@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-a36cfa96";
+const CACHE_NAME = "eunacom-fichas-4a231db5";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
