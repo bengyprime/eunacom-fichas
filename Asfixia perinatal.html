@@ -1538,11 +1538,13 @@
     }
   } catch (e) {}
 
-  // Inyectar botón "← Fichas" para navegar en modo App (iOS oculta la barra de Safari)
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
   if (!document.getElementById('pwa-back-home')) {
     var back = document.createElement('a');
     back.id = 'pwa-back-home';
-    back.href = './index.html';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
     back.textContent = '← Fichas';
     back.style.cssText =
       'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
