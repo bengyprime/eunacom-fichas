@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-07" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. · MINSAL NT 0224 / GES 68-69 / DS 7/2019 · NASPGHAN PALF 2022–2024 · CDC 2023" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-07 · Hepatitis Viral Pediátrica — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">HOSP-07 · Imp 6</span>
+            <h1>Hepatitis Viral Pediátrica (VHA, VHB, VHC, VHD, VHE)</h1>
+            <span class="pill pill-round tint-success txt-success">Esp / Comp / Comp</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. · MINSAL NT 0224 / GES 68-69 / DS 7/2019 · NASPGHAN PALF 2022–2024 · CDC 2023</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Virus y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Serología</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo, PALF y Prev.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Serología y PALF</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs MINSAL/GES</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave:</strong> <strong>VHA</strong> es la causa más frecuente de hepatitis viral aguda en niños en Chile (autolimitada, <strong>nunca cronifica</strong>, fulminante &lt;1%). Lo que define urgencia hospitalaria es descartar <strong>Falla Hepática Aguda Pediátrica (PALF: INR ≥1,5 con encefalopatía o ≥2,0 sin ella, sin respuesta a Vit K)</strong>, notificar <strong>ENO dentro de 24 h (Epivigila)</strong> y bloquear transmisión (PPE VHA ≤14 d; TV VHB &lt;12 h).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Criterio PALF (no corrige Vit K)</div>
+            <div class="stat-val"><span class="cloze">INR ≥1,5</span> + Encef</div>
+            <div class="txt-xs txt-muted">O <span class="cloze">INR ≥2,0</span> sin encefalopatía</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Máximo contagio VHA</div>
+            <div class="stat-val"><span class="cloze">−14 d a +7 d</span></div>
+            <div class="txt-xs txt-muted">Desde ictericia · Aislamiento <span class="cloze">7 d</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Profilaxis contactos VHA</div>
+            <div class="stat-val"><span class="cloze">≤14 días</span></div>
+            <div class="txt-xs txt-muted">Vacuna ≥12 m · IG si <span class="cloze">&lt;12 m</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">RN madre HBsAg (+)</div>
+            <div class="stat-val"><span class="cloze">Vac + IGHB &lt;12 h</span></div>
+            <div class="txt-xs txt-muted">Cronicidad RN sin prof.: <span class="cloze">&gt;90%</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Tenofovir materno VHB</div>
+            <div class="stat-val"><span class="cloze">&gt;200.000 UI/mL</span></div>
+            <div class="txt-xs txt-muted">Desde sem <span class="cloze">24–28</span> (NT 0224)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Estudio hijo madre VHC+</div>
+            <div class="stat-val"><span class="cloze">ARN-VHC 2–6 m</span></div>
+            <div class="txt-xs txt-muted">CDC 2023 · DAA curativos <span class="cloze">≥3 años</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">ENO (DS N° 7/2019)</div>
+            <div class="stat-val"><span class="cloze">Diaria (&lt;24 h)</span></div>
+            <div class="txt-xs txt-muted">VHA/B/C/E · GES <span class="cloze">N° 68</span> (B) y <span class="cloze">69</span> (C)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Trampa Mortal en PALF</div>
+            <div class="stat-val"><span class="cloze">↓ ALT + ↑ INR</span></div>
+            <div class="txt-xs txt-muted">Es <strong>necrosis masiva</strong> (NO mejoría)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Descarta gravedad / PALF en el primer contacto:</strong> Pide pruebas hepáticas + <span class="cloze">TP/INR</span> + <span class="cloze">glicemia</span> + busca encefalopatía (irritabilidad, inversión sueño, somnolencia). Si <strong>INR ≥1,5 con encefalopatía</strong> o <strong>INR ≥2,0 sin ella</strong> (tras Vit K) → <strong>UPC + derivación inmediata a centro de trasplante hepático</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Solicita el panel serológico de 1ª línea:</strong> <span class="cloze">IgM anti-VHA</span> + <span class="cloze">HBsAg</span> + <span class="cloze">Anti-HBc IgM</span> + <span class="cloze">Anti-VHC</span> (± ARN-VHC). En RN febril con transaminasas altas → descartar <strong>VHS</strong> (Aciclovir EV inmediato); en niños mayores con serología negativa → descartar <strong>paracetamol, VEB/CMV, autoinmune y Wilson</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Manejo agudo no complicado = SOPORTE:</strong> Hidratación, dieta normal a tolerancia (<strong>NO dieta sin grasas estricta ni reposo en cama</strong>), suspender hepatotóxicos. <strong>NO dar corticoides ni antivirales</strong> en VHA ni VHB aguda no fulminante.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Activa Salud Pública (ENO + Aislamiento + Profilaxis contactos):</strong> Notifica <strong>ENO &lt;24 h (Epivigila)</strong>. En VHA: exclusión escolar <span class="cloze">7 días post-ictericia</span> + profilaxis contactos estrechos (<span class="cloze">≤14 d</span>: <strong>Vacuna VHA</strong> en ≥12 m sanos; <strong>IG IM</strong> en &lt;12 m, inmunocomprometidos o hepatopatía crónica).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Cronicidad, GES y Transmisión Vertical:</strong> Si <strong>HBsAg (+) &gt;6 m</strong> → <strong>GES N° 68</strong> (Entecavir/Tenofovir según fase). Si <strong>ARN-VHC (+)</strong> → <strong>GES N° 69</strong> (AAD pangenotípicos ≥3 a, curación &gt;95%). En RN de madre HBsAg+ → <strong>Vacuna + IGHB 0,5 mL IM &lt;12 h</strong> (lactancia permitida!) + control serológico a los 9–12 m.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 7 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Caída brusca de transaminasas + alza de INR/bilirrubina:</strong> NO indica recuperación; traduce <span class="cloze">pérdida masiva de masa hepatocitaria</span> (PALF inminente) → UPC y trasplante.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. NO corregir INR con plasma fresco (PFC) profiláctico en PALF:</strong> el PFC borra el principal marcador de gravedad y criterio de lista de trasplante → reservar solo para sangrado activo o procedimiento invasivo.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Recién nacido con hepatitis / transaminasas altas + fiebre o sepsis:</strong> pensar siempre en <span class="cloze">VHS diseminado</span> (Manual UC pp. 147, 388) → iniciar <strong>Aciclovir EV empírico</strong> de inmediato.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Período ventana del VHB:</strong> HBsAg ya negativizó y Anti-HBs aún no aparece → el <strong>único marcador positivo</strong> es <span class="cloze">Anti-HBc IgM</span> (pedirlo siempre en hepatitis aguda!).</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. NO contraindicar lactancia materna por VHB (ni por VHC):</strong> en madre HBsAg+, la lactancia es segura una vez administrada <strong>Vacuna + IGHB al RN</strong>; en VHC, también es segura salvo pezones agrietados/sangrantes.</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. NO usar Anti-VHC en &lt;18 meses para diagnosticar transmisión vertical:</strong> la IgG materna cruza placenta hasta 18 m → pedir <span class="cloze">ARN-VHC (PCR) a los 2–6 meses</span> (CDC 2023).</div>
+          <div class="subcard span-2-sm" style="background:var(--card);"><strong>7. Embarazada en 3er trimestre con hepatitis aguda seronegativa A/B/C:</strong> sospechar <span class="cloze">Virus Hepatitis E (VHE)</span> por altísima mortalidad materna/fetal (15–25%).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">💎 Perlas Rápidas UC + EUNACOM</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard"><strong>Solo Anti-HBs (+) con HBsAg (−) y Anti-HBc (−):</strong> patrón exclusivo de <span class="cloze">inmunidad por vacunación</span> (título protector ≥10 mUI/mL).</div>
+          <div class="subcard"><strong>VHA en &lt;6 años:</strong> <span class="cloze">&gt;70%</span> cursa anictérica/asintomática → en brotes de salas cuna los niños contagian a los adultos del hogar.</div>
+          <div class="subcard"><strong>Caso aislado de VHA en colegio/jardín:</strong> <strong>NO</strong> se cierra el establecimiento ni se vacuna masivamente; solo higiene + notificación. Ante <strong>brote (≥2 casos)</strong> interviene SEREMI.</div>
+          <div class="subcard"><strong>VHA bifásica o colestásica prolongada:</strong> hasta 10–15% presenta recaída en 4–12 sem o colestasis prolongada → sigue siendo autolimitada (<strong>VHA nunca cronifica</strong>).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VIRUS Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología Accionable y Comparativa de los 5 Virus Hepatotropos</div>
+        <div class="subcard" style="margin-bottom:4px;">
+          <strong>Mecanismo común:</strong> La necrosis hepatocelular es mediada sobre todo por <strong>linfocitos T CD8+ citotóxicos</strong> contra hepatocitos infectados → liberación masiva de <strong>ALT &gt; AST</strong> (&gt;10× LSN), colestasis intrahepática (BD ↑, coluria, acolia) y, en necrosis masiva, falla de síntesis (<strong>INR ↑</strong>, hipoglicemia, amonio ↑ → edema cerebral).
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Virus</th>
+                <th>Genoma / Vía</th>
+                <th>Incubación</th>
+                <th>Riesgo Cronicidad</th>
+                <th>Riesgo Fulminante / Perlas Clave</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>VHA</strong></td>
+                <td>ARN (Picornavirus)<br><strong>Fecal-oral</strong></td>
+                <td><span class="cloze">15–50 d</span> (~28 d)</td>
+                <td><span class="cloze">0% (NUNCA)</span></td>
+                <td>Fulminante &lt;1% (mayor en adultos/hepatopatía previa). Causa #1 en niños en Chile. Formas colestásica/bifásica/colecistitis acalculosa. Vacuna PNI <strong>18 m</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>VHB</strong></td>
+                <td><strong>ADN</strong> (Hepadnavirus)<br>Vertical, parenteral, sexual</td>
+                <td><span class="cloze">45–180 d</span> (~90 d)</td>
+                <td>RN: <span class="cloze">&gt;90%</span><br>1–5 a: 25–50%<br>Adulto: &lt;5%</td>
+                <td>Transmisión vertical hasta ~80–90% sin profilaxis (UC p. 147). Riesgo de cirrosis y <strong>carcinoma hepatocelular</strong> precoz. Pródromo tipo enf. del suero (artralgias/urticaria). Vacuna PNI <strong>RN + 2-4-6-18 m</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>VHC</strong></td>
+                <td>ARN (Flavivirus)<br>Vertical (~5–6%), parenteral</td>
+                <td>14–180 d (~45 d)</td>
+                <td><span class="cloze">60–80%</span></td>
+                <td>Aguda suele ser asintomática; rara vez fulminante. <strong>SIN vacuna</strong>, pero <strong>curable &gt;95%</strong> con AAD orales desde los <strong>3 años</strong>. Transmisión vertical sube a 10–15% si madre VIH+.</td>
+              </tr>
+              <tr>
+                <td><strong>VHD</strong></td>
+                <td>ARN defectuoso<br>Parenteral / sexual</td>
+                <td>21–45 d</td>
+                <td>Coinf: &lt;5%<br>Sobreinf: <span class="cloze">&gt;80%</span></td>
+                <td>Requiere obligatoriamente <strong>HBsAg (+)</strong>. Sobreinfección sobre portador crónico VHB tiene <strong>mayor riesgo de hepatitis fulminante y cirrosis acelerada</strong>. Prevenido por vacuna VHB.</td>
+              </tr>
+              <tr>
+                <td><strong>VHE</strong></td>
+                <td>ARN (Hepevirus)<br>Fecal-oral (agua/cerdo)</td>
+                <td>15–60 d (~40 d)</td>
+                <td>0% en sanos<br>(sí en traspl.)</td>
+                <td>Curso similar a VHA en niños sanos, pero <strong>mortalidad 15–25% en embarazadas 3er trimestre</strong>. Diagnóstico: IgM anti-VHE / ARN-VHE.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo: Conducta Inmediata vs Vigilancia</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">FR que EXIGEN ACCIÓN INMEDIATA</div>
+            <ul>
+              <li><strong>RN hijo de madre HBsAg (+):</strong> Vacuna VHB + IGHB 0,5 mL IM en <span class="cloze">&lt;12 h</span> (sitios distintos).</li>
+              <li><strong>Embarazada HBsAg (+) con ADN-VHB &gt;200.000 UI/mL:</strong> iniciar <span class="cloze">Tenofovir (TDF)</span> desde sem 24–28.</li>
+              <li><strong>Contacto estrecho de VHA ≤14 días:</strong> Vacuna VHA (≥12 m) o IG IM (&lt;12 m / inmunosuprimido / hepatopatía crónica).</li>
+              <li><strong>Lactante hijo de madre VHC (+):</strong> programar <span class="cloze">ARN-VHC a los 2–6 meses</span> (CDC 2023).</li>
+              <li><strong>Hepatopatía crónica previa / inmunosupresión:</strong> alto riesgo de descompensación aguda ante VHA o VHB → vacunar preventivamente e indicar IG en exposición.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">FR Epidemiológicos / Brechas de Vacunación (UC p. 34)</div>
+            <ul>
+              <li><strong>Cohortes sin vacuna PNI:</strong> VHA ingresó al PNI en <strong>2018</strong> (18 m); VHB ingresó en <strong>2005</strong> (2-4-6-18 m) y dosis RN en <strong>2019</strong> → revisar siempre en adolescentes (UC p. 34: vacuna combinada A+B: 2 dosis &lt;15 a, 3 dosis ≥15 a).</li>
+              <li><strong>Asistencia a sala cuna/jardín infantil</strong>, manipulación de alimentos, viajes a zonas endémicas sin vacuna.</li>
+              <li><strong>Adolescentes:</strong> actividad sexual sin protección, consumo drogas EV, tatuajes/piercings no seguros → tamizaje VHB/VHC/VIH.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA Y SEROLOGÍA ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Cuadro Clínico, Formas Atípicas y Diagnóstico Diferencial</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Fases Clínicas Clásicas (VHA)</div>
+            <ol>
+              <li><strong>Pródromo anictérico (3–7 d):</strong> fiebre, CEG, anorexia intensa, náuseas/vómitos, dolor HD, hepatomegalia blanda sensible. <em>(En VHB: artralgias/urticaria).</em></li>
+              <li><strong>Fase ictérica (1–3 sem):</strong> aparece <strong>coluria</strong> → <strong>acolia/hipocolia</strong> → <strong>ictericia</strong> escleral/cutánea; característicamente la fiebre suele caer al aparecer ictericia.</li>
+              <li><strong>Convalecencia (2–6 sem):</strong> resolución progresiva de ictericia y transaminasas.</li>
+            </ol>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Presentaciones Atípicas (10–15% VHA)</div>
+            <ul>
+              <li><strong>Anictérica / subclínica:</strong> &gt;70% en &lt;6 años (solo CEG o diarrea leve).</li>
+              <li><strong>Colestásica prolongada:</strong> ictericia + prurito + FA/GGT altas por 2–6 meses (benigna, autolimitada).</li>
+              <li><strong>Bifásica / recidivante:</strong> rebote clínico/enzimático 4–12 sem después (NO es cronicidad).</li>
+              <li><strong>Colecistitis acalculosa aguda:</strong> dolor HD intenso + engrosamiento pared vesicular en eco (manejo conservador, no cirugía).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Diagnósticos Diferenciales Clave</div>
+            <ul>
+              <li><strong>Virus no hepatotropos:</strong> <strong>VEB</strong> (faringitis, adenopatías, esplenomegalia), <strong>CMV</strong>, <strong>VHS</strong> (RN grave!), Enterovirus, Adenovirus.</li>
+              <li><strong>Fármacos / tóxicos:</strong> <span class="cloze">Paracetamol</span> (pedir niveles/anamnesis dosis repetidas!), anticonvulsivantes, isoniazida, hierbas.</li>
+              <li><strong>Autoinmune / Metabólicas:</strong> Hepatitis autoinmune (ANA/ASMA/LKM1/IgG ↑), <strong>Enfermedad de Wilson</strong> (&gt;3–5 a: ceruloplasmina ↓, hemólisis Coombs−, FA baja).</li>
+              <li><strong>Quirúrgicas/Biliares:</strong> atresia vía biliar (RN colestasia), quiste colédoco, colelitiasis.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Tabla Maestra de Interpretación Serológica (VHA, VHB y VHC)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Escenario Serológico</th>
+                <th>HBsAg</th>
+                <th>Anti-HBc IgM</th>
+                <th>Anti-HBc Total</th>
+                <th>Anti-HBs</th>
+                <th>Interpretación y Conducta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>VHB Aguda clásica</strong></td>
+                <td><span class="cloze">(+)</span></td>
+                <td><span class="cloze">(+)</span></td>
+                <td>(+)</td>
+                <td>(−)</td>
+                <td>Infección aguda activa → soporte, vigilar INR, ENO &lt;24 h, profilaxis contactos sexuales/hogar.</td>
+              </tr>
+              <tr>
+                <td><strong>VHB Aguda (Período Ventana)</strong></td>
+                <td><span class="cloze">(−)</span></td>
+                <td><span class="cloze">(+)</span></td>
+                <td>(+)</td>
+                <td><span class="cloze">(−)</span></td>
+                <td>HBsAg ya cayó y Anti-HBs aún no aparece → <strong>solo Anti-HBc IgM confirma aguda!</strong></td>
+              </tr>
+              <tr>
+                <td><strong>VHB Crónica (&gt;6 meses)</strong></td>
+                <td><span class="cloze">(+)</span></td>
+                <td>(−)</td>
+                <td><span class="cloze">(+)</span></td>
+                <td>(−)</td>
+                <td>Infección crónica → <strong>GES N° 68</strong>, estudiar HBeAg/Anti-HBe/ADN-VHB/ALT/fibrosis.</td>
+              </tr>
+              <tr>
+                <td><strong>Inmunidad por Infección Pasada</strong></td>
+                <td>(−)</td>
+                <td>(−)</td>
+                <td><span class="cloze">(+)</span></td>
+                <td><span class="cloze">(+)</span></td>
+                <td>Infección resuelta con inmunidad natural (ojo riesgo reactivación solo si inmunosupresión potente).</td>
+              </tr>
+              <tr>
+                <td><strong>Inmunidad por Vacuna</strong></td>
+                <td>(−)</td>
+                <td>(−)</td>
+                <td><span class="cloze">(−)</span></td>
+                <td><span class="cloze">(+)</span></td>
+                <td><strong>Único marcador positivo = Anti-HBs (≥10 mUI/mL)</strong> → protegido.</td>
+              </tr>
+              <tr>
+                <td><strong>Susceptible</strong></td>
+                <td>(−)</td>
+                <td>(−)</td>
+                <td>(−)</td>
+                <td>(−)</td>
+                <td>Sin infección ni inmunidad → <strong>indicar vacunación</strong> (PNI / catch-up).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <strong>VHA:</strong> <span class="cloze">IgM anti-VHA (+)</span> = aguda (persiste 3–6 m) · <span class="cloze">IgG anti-VHA (+)</span> + IgM (−) = inmunidad pasada o post-vacuna.
+          </div>
+          <div class="subcard">
+            <strong>VHC:</strong> <span class="cloze">Anti-VHC (+)</span> = tamizaje → confirmar siempre con <span class="cloze">ARN-VHC (PCR)</span>. En hijos de madre VHC+: <strong>ARN-VHC a los 2–6 meses</strong> (CDC 2023; NO esperar 18 m).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO, PALF Y PREV. ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Manejo de Hepatitis Viral Aguda vs Falla Hepática Aguda Pediátrica (PALF)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Hepatitis Aguda No Complicada (Manejo Ambulatorio)</div>
+            <ul>
+              <li><strong>Soporte y nutrición:</strong> hidratación oral libre + dieta habitual fraccionada según tolerancia (<strong>NO dieta hipograsa restrictiva</strong> ni reposo absoluto).</li>
+              <li><strong>Suspender hepatotóxicos:</strong> evitar paracetamol en dosis repetidas/altas, AINEs, hierbas medicinales y alcohol.</li>
+              <li><strong>Seguimiento ambulatorio:</strong> control clínico + <strong>INR y pruebas hepáticas</strong> en 48–72 h (o antes si aparecen signos de alarma).</li>
+              <li><strong>NO indicar:</strong> corticoides, antivirales (en VHA/VHB aguda no fulminante) ni "hepatoprotectores".</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Criterios de Hospitalización y PALF (NASPGHAN/ESPGHAN 2022–2024)</div>
+            <ul>
+              <li><strong>Definición PALF</strong> (sin hepatopatía crónica previa, tras dar <strong>Vitamina K EV/IM</strong>):
+                <ul>
+                  <li><span class="cloze">INR ≥1,5</span> (o TP ≥15 s) <strong>CON encefalopatía hepática</strong>, O</li>
+                  <li><span class="cloze">INR ≥2,0</span> (o TP ≥20 s) <strong>SIN encefalopatía hepática</strong>.</li>
+                </ul>
+              </li>
+              <li><strong>Otras causas de hospitalización:</strong> vómitos incoercibles/deshidratación, <strong>hipoglicemia</strong>, sangrado, compromiso de conciencia o riesgo social.</li>
+              <li><strong>Manejo inicial PALF (UPC + Derivación precoz a centro de trasplante):</strong> Vit K EV, infusión continua de glucosa (HGT c/2–4 h), neuroprotección (cabeza 30°, evitar hiponatremia), amonio seriado, <strong>NO dar PFC profiláctico</strong>, Aciclovir si sospecha VHS, NAC si paracetamol/indeterminada.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Manejo de Hepatitis Crónicas en Chile (GES N° 68 y GES N° 69)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">GES N° 68 — Hepatitis B Crónica (HBsAg+ &gt;6 m)</div>
+            <ul>
+              <li><strong>Garantía GES:</strong> confirmación, evaluación especialista y tratamiento en ≤30 días (copago 0% FONASA).</li>
+              <li><strong>1ª línea antiviral (alta barrera genética):</strong> <span class="cloze">Entecavir</span> o <span class="cloze">Tenofovir (TDF/TAF)</span> (desplazaron a lamivudina por resistencia).</li>
+              <li><strong>Indicación pediátrica (especialista):</strong> fase inmunoactiva (ALT elevada persistente + ADN-VHB alto), fibrosis/cirrosis o historia familiar CHC. Vigilar AFP + eco hepática.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">GES N° 69 — Hepatitis C Crónica (ARN-VHC +)</div>
+            <ul>
+              <li><strong>Garantía GES:</strong> confirmación ≤45 d, evaluación pretratamiento ≤30 d, inicio tratamiento ≤30 d.</li>
+              <li><strong>1ª línea curativa (AAD pangenotípicos orales, desde ≥3 años):</strong> <span class="cloze">Sofosbuvir / Velpatasvir</span> o <span class="cloze">Glecaprevir / Pibrentasvir</span> por 8–12 sem → curación (<strong>SVR12 &gt;95%</strong>).</li>
+              <li>En <strong>&lt;3 años</strong> se observa y controla con especialista (alta tasa de clearance espontáneo y progresión lenta) hasta edad de AAD.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Prevención, PNI Chile, Profilaxis Post-Exposición y Vigilancia ENO</div>
+        <div class="grid grid-3">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">PNI Chile &amp; Aislamiento VHA</div>
+            <ul>
+              <li><strong>Vacuna VHA (PNI 2018):</strong> dosis única a los <span class="cloze">18 meses</span>.</li>
+              <li><strong>Vacuna VHB (PNI):</strong> dosis <span class="cloze">RN (&lt;12 h)</span> + <strong>Hexavalente 2, 4, 6 y 18 m</strong>.</li>
+              <li><strong>Aislamiento VHA:</strong> contacto/entérico + lavado de manos con agua y jabón + <strong>exclusión escolar 7 días post-ictericia</strong>.</li>
+              <li><strong>ENO (DS N° 7/2019):</strong> notificación <span class="cloze">dentro de 24 h (diaria)</span> en Epivigila para VHA, VHB, VHC y VHE.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Profilaxis Post-Exposición VHA (≤14 días)</div>
+            <ul>
+              <li><strong>≥12 meses sanos susceptibles:</strong> <span class="cloze">Vacuna VHA dosis única</span> (elección MINSAL y CDC/AAP: bloquea brote y deja inmunidad activa).</li>
+              <li><strong>&lt;12 meses, inmunocomprometidos, hepatopatía crónica o contraindicación vacuna:</strong> <span class="cloze">Inmunoglobulina estándar IM</span> (CDC/Red Book 2024: <strong>0,1 mL/kg</strong>; protocolos clásicos MINSAL: 0,02 mL/kg).</li>
+              <li><strong>&gt;14 días post-contacto:</strong> fuera de ventana útil de PPE (solo vacunar para prevención futura).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Transmisión Vertical VHB (NT MINSAL 0224)</div>
+            <ul>
+              <li><strong>Tamizaje universal HBsAg</strong> en 1er control prenatal (o parto si sin control).</li>
+              <li><strong>Madre HBsAg+ con ADN-VHB &gt;200.000 UI/mL:</strong> <span class="cloze">Tenofovir (TDF)</span> desde sem 24–28.</li>
+              <li><strong>RN (&lt;12 h vida):</strong> <span class="cloze">Vacuna VHB (10 mcg) + IGHB (0,5 mL IM)</span> en sitios distintos.</li>
+              <li><strong>Lactancia permitida</strong> tras profilaxis · Control serológico del lactante (HBsAg + Anti-HBs) a los <span class="cloze">9–12 meses</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR SEROLOGÍA & PALF ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">🧬 1. Interpretador Interactivo de Serología Viral (VHA / VHB / VHC)</div>
+        <div class="grid grid-4">
+          <div class="subcard">
+            <label class="fw-semi">VHA</label>
+            <label class="check-row"><input id="sHavIgm" type="checkbox" class="s-in" /> <span>IgM anti-VHA (+)</span></label>
+            <label class="check-row"><input id="sHavIgg" type="checkbox" class="s-in" /> <span>IgG anti-VHA (+)</span></label>
+          </div>
+          <div class="subcard">
+            <label class="fw-semi">VHB (Antígeno / Core)</label>
+            <label class="check-row"><input id="sHbsag" type="checkbox" class="s-in" /> <span>HBsAg (+)</span></label>
+            <label class="check-row"><input id="sHbcIgm" type="checkbox" class="s-in" checked /> <span>Anti-HBc IgM (+)</span></label>
+            <label class="check-row"><input id="sHbcTot" type="checkbox" class="s-in" checked /> <span>Anti-HBc Total (+)</span></label>
+          </div>
+          <div class="subcard">
+            <label class="fw-semi">VHB (Superficie / Tiempo)</label>
+            <label class="check-row"><input id="sAntihbs" type="checkbox" class="s-in" /> <span>Anti-HBs (+) ≥10</span></label>
+            <label class="check-row"><input id="sGt6m" type="checkbox" class="s-in" /> <span>Persiste &gt;6 meses</span></label>
+          </div>
+          <div class="subcard">
+            <label class="fw-semi">VHC</label>
+            <label class="check-row"><input id="sAntiHcv" type="checkbox" class="s-in" /> <span>Anti-VHC (+)</span></label>
+            <label class="check-row"><input id="sRnaHcv" type="checkbox" class="s-in" /> <span>ARN-VHC PCR (+)</span></label>
+            <label class="check-row"><input id="sLt18m" type="checkbox" class="s-in" /> <span>Lactante &lt;18 meses</span></label>
+          </div>
+        </div>
+        <div id="serOut" class="box-tint tint-primary stack-sm"></div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">🚨 2. Evaluador de Alarma PALF &amp; Profilaxis Post-Exposición (VHA / VHB)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Evaluador PALF (Tras Vitamina K EV/IM)</div>
+            <label class="fw-semi">INR actual (post-Vit K)</label>
+            <input id="pInr" type="number" step="0.1" min="0.8" max="10" value="1.6" class="p-in" />
+            <label class="check-row"><input id="pEncef" type="checkbox" class="p-in" checked /> <span>Encefalopatía hepática (irritabilidad, somnolencia, inversión sueño, confusión)</span></label>
+            <label class="check-row"><input id="pHipo" type="checkbox" class="p-in" /> <span>Hipoglicemia / vómitos incoercibles / sangrado / caída brusca de ALT</span></label>
+            <div id="palfOut" class="box-tint tint-error" style="margin-top:6px;"></div>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Decisor de Profilaxis Post-Exposición</div>
+            <label class="fw-semi">Escenario de exposición</label>
+            <select id="pepScen" class="pep-in">
+              <option value="vha_child">Contacto estrecho VHA: sano ≥12 meses (≤14 d)</option>
+              <option value="vha_lt12">Contacto estrecho VHA: lactante &lt;12 meses (≤14 d)</option>
+              <option value="vha_risk">Contacto estrecho VHA: inmunocomprometido o hepatopatía crónica (≤14 d)</option>
+              <option value="vha_late">Contacto estrecho VHA: &gt;14 días desde exposición</option>
+              <option value="vhb_rn">RN hijo de madre HBsAg (+) al nacer</option>
+              <option value="vhc_rn">RN hijo de madre VHC (+) al nacer</option>
+            </select>
+            <label class="fw-semi">Peso del paciente (kg, si aplica IG)</label>
+            <input id="pepW" type="number" step="0.5" min="2" max="70" value="8" class="pep-in" />
+            <div id="pepOut" class="box-tint tint-success" style="margin-top:6px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS MINSAL/GES ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC vs Norma MINSAL / GES / Internacional 2023–2026</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tema Clave</th>
+                <th class="only-uc">Manual Pediatría UC 3ª Ed.</th>
+                <th class="only-eunacom">Norma MINSAL Chile Vigente / Internacional (EUNACOM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tamizaje HBsAg en Embarazadas</strong></td>
+                <td class="only-uc">En p. 147 el Manual UC señala todavía que <em>"en Chile no se realiza tamizaje de portación de hepatitis B en el embarazo"</em> (dato desactualizado).</td>
+                <td class="only-eunacom"><strong>Norma Técnica MINSAL N° 0224 (vigente):</strong> <strong>Tamizaje universal obligatorio con HBsAg</strong> en el 1er control prenatal (o parto si sin control) + <strong>Tenofovir</strong> materno sem 24–28 si ADN-VHB &gt;200.000 UI/mL + <strong>Vacuna + IGHB &lt;12 h</strong> al RN.</td>
+              </tr>
+              <tr>
+                <td><strong>Dosis de Inmunoglobulina (IG) en PPE de VHA</strong></td>
+                <td class="only-uc">Protocolos clásicos MINSAL/clínicos citan <strong>0,02 mL/kg IM</strong> (dosis histórica de gammaglobulina estándar ≤14 d).</td>
+                <td class="only-eunacom"><strong>CDC &amp; AAP Red Book 2024:</strong> actualizaron la dosis de IGIM a <strong>0,1 mL/kg IM</strong> por caída en los títulos anti-VHA de los donantes. En ≥12 m sanos, <strong>ambos prefieren Vacuna VHA</strong> como 1ª línea.</td>
+              </tr>
+              <tr>
+                <td><strong>Estudio del RN hijo de madre VHC (+)</strong></td>
+                <td class="only-uc">Enfoque clásico: esperar hasta los <strong>18 meses</strong> para solicitar <strong>Anti-VHC</strong> (para evitar falsos positivos por IgG materna).</td>
+                <td class="only-eunacom"><strong>CDC (Nov 2023) + AASLD/NASPGHAN:</strong> solicitar <strong>ARN-VHC (PCR) a los 2–6 meses</strong> de vida (en controles sanos), reduciendo la pérdida de seguimiento (&gt;50%). Si positivo → derivar y tratar con AAD desde los <strong>3 años</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Tipo de Notificación ENO (DS N° 7/2019)</strong></td>
+                <td class="only-uc">Trampa habitual de prueba: confundir VHA con notificación inmediata por ser contagiosa.</td>
+                <td class="only-eunacom"><strong>DS N° 7/2019 (Art. 1° letra b):</strong> Hepatitis A, B, C y E son <strong>ENO dentro de 24 horas (reporte diario en Epivigila)</strong>, a diferencia de MBA/meningococcemia (inmediata).</td>
+              </tr>
+              <tr>
+                <td><strong>Cobertura GES Hepatitis Crónicas</strong></td>
+                <td class="only-uc">El médico general debe identificar HBsAg+ crónico / Anti-VHC+ y activar derivación oportuna.</td>
+                <td class="only-eunacom"><strong>GES N° 68 (VHB crónica):</strong> Entecavir/Tenofovir (evaluación/tx ≤30 d). <strong>GES N° 69 (VHC crónica):</strong> confirmación ≤45 d, evaluación ≤30 d, AAD pangenotípicos Sofosbuvir/Velpatasvir ≤30 d.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">📚 Evidencia Reciente Integrada (PubMed 2021–2024)</div>
+        <ul>
+          <li><strong>Squires et al. (NASPGHAN Position Paper, <em>JPGN</em> 2022, PMID 34347674) &amp; ESPGHAN/NASPGHAN (PMID 35410966) &amp; ISPGHAN Consensus (<em>Hepatol Int</em> 2024, PMID 39212863):</strong> Consolidan criterios PALF (INR ≥1,5 con encefalopatía o ≥2,0 sin ella tras Vit K), manejo de edema cerebral, contraindicación de PFC profiláctico y criterios tempranos de traslado a trasplante.</li>
+          <li><strong>Langan &amp; Goodbred (<em>Am Fam Physician</em> 2021, PMID 34652109):</strong> Síntesis clínica VHA: máxima infectividad −14 d a +7 d desde ictericia, vacuna post-exposición como 1ª línea en ≥12 m dentro de 14 días.</li>
+          <li><strong>Podda et al. (<em>World J Gastroenterol</em> 2018, PMID 30487697):</strong> Colecistitis acalculosa aguda pediátrica (50–70% de colecistitis en niños) ocurre con frecuencia asociada a VHA y VEB y se resuelve con manejo médico conservador.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (Impacto 6 · UC + EUNACOM)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">↻ Reiniciar casos</button>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error">📋 Comandos listos para tu Bitácora de Errores (CLI)</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Theme toggle
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme) root.setAttribute('data-theme', savedTheme);
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const cur = root.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('eunacom-theme', next);
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('tab-active'));
+      tabPanels.forEach(p => p.classList.add('hidden'));
+      btn.classList.add('tab-active');
+      document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }));
+
+    // Focus
+    document.querySelectorAll('.focus-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+      btn.classList.add('btn-active');
+      document.body.classList.remove('focus-uc', 'focus-eunacom');
+      if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+      if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+    }));
+
+    // Active Recall
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(c => c.addEventListener('click', () => {
+      if (!recallOn) return;
+      c.classList.toggle('revealed');
+      updateRecall();
+    }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // 1. Serology Interpreter
+    function calcSer() {
+      const havM = document.getElementById('sHavIgm').checked;
+      const havG = document.getElementById('sHavIgg').checked;
+      const hbsag = document.getElementById('sHbsag').checked;
+      const hbcM = document.getElementById('sHbcIgm').checked;
+      const hbcT = document.getElementById('sHbcTot').checked;
+      const antiHbs = document.getElementById('sAntihbs').checked;
+      const gt6m = document.getElementById('sGt6m').checked;
+      const antiHcv = document.getElementById('sAntiHcv').checked;
+      const rnaHcv = document.getElementById('sRnaHcv').checked;
+      const lt18m = document.getElementById('sLt18m').checked;
+      const out = document.getElementById('serOut');
+
+      const lines = [];
+      let sev = 'tint-primary';
+
+      if (havM) {
+        sev = 'tint-warning';
+        lines.push('<li><strong>VHA Aguda confirmada (IgM+):</strong> manejo de soporte, vigilar TP/INR, aislamiento escolar <strong>7 d post-ictericia</strong>, <strong>ENO &lt;24 h (Epivigila)</strong> y PPE contactos estrechos ≤14 d.</li>');
+      } else if (havG) {
+        lines.push('<li><strong>VHA Inmunidad (IgG+ / IgM−):</strong> infección pasada resuelta o inmunidad por vacuna (PNI 18 m). No requiere profilaxis.</li>');
+      }
+
+      if (hbsag && hbcM && !gt6m) {
+        sev = 'tint-error';
+        lines.push('<li><strong>VHB Aguda clásica (HBsAg+ / Anti-HBc IgM+):</strong> soporte, vigilar PALF/INR, <strong>ENO &lt;24 h</strong> y profilaxis de contactos estrechos/sexuales. Control HBsAg a los 6 meses.</li>');
+      } else if (!hbsag && hbcM && !antiHbs) {
+        sev = 'tint-error';
+        lines.push('<li><strong>VHB Aguda en PERÍODO VENTANA (HBsAg− / Anti-HBc IgM+ / Anti-HBs−):</strong> ¡trampa clásica EUNACOM! Confirma infección aguda por VHB aunque HBsAg ya negativizó. Notificar ENO &lt;24 h.</li>');
+      } else if (hbsag && (gt6m || (!hbcM && hbcT))) {
+        sev = 'tint-error';
+        lines.push('<li><strong>VHB Crónica (HBsAg+ persistente &gt;6 m o IgM−/Total+):</strong> activar <strong>GES N° 68</strong> + <strong>ENO &lt;24 h</strong> + estudiar HBeAg, Anti-HBe, ADN-VHB, ALT y fibrosis (Entecavir/Tenofovir según fase).</li>');
+      } else if (!hbsag && !hbcM && hbcT && antiHbs) {
+        lines.push('<li><strong>VHB Inmunidad por Infección Pasada resuelta (Anti-HBc Total+ / Anti-HBs+):</strong> curado. Precaución solo ante quimioterapia/inmunosupresión potente (riesgo reactivación).</li>');
+      } else if (!hbsag && !hbcM && !hbcT && antiHbs) {
+        lines.push('<li><strong>VHB Inmunidad por VACUNA (solo Anti-HBs+ ≥10 mUI/mL):</strong> protegido, sin infección previa.</li>');
+      } else if (!hbsag && !hbcM && !hbcT && !antiHbs && !havM && !antiHcv && !rnaHcv) {
+        sev = 'tint-success';
+        lines.push('<li><strong>Panel serológico completamente negativo:</strong> paciente susceptible (revisar vacunas VHA/VHB PNI). Si cursa con hepatitis aguda, estudiar <strong>VEB, CMV, VHS (RN), paracetamol, VHE, autoinmune o Wilson</strong>.</li>');
+      } else if (hbsag && !hbcM && !hbcT) {
+        lines.push('<li><strong>HBsAg (+) aislado (sin Anti-HBc):</strong> posible infección VHB hiperaguda precoz, falso positivo o vacuna VHB reciente (&lt;2 sem) → repetir y pedir ADN-VHB.</li>');
+      }
+
+      if (rnaHcv) {
+        sev = 'tint-error';
+        lines.push('<li><strong>VHC Infección Activa confirmada (ARN-VHC PCR +):</strong> notificar <strong>ENO &lt;24 h</strong> + activar <strong>GES N° 69</strong>. Tratamiento curativo con AAD pangenotípicos (Sofosbuvir/Velpatasvir o Glecaprevir/Pibrentasvir) desde los <strong>≥3 años</strong> (SVR12 &gt;95%).</li>');
+      } else if (antiHcv && lt18m) {
+        sev = 'tint-warning';
+        lines.push('<li><strong>Anti-VHC (+) en lactante &lt;18 meses (ARN− o pendiente):</strong> puede ser paso pasivo de <strong>IgG materna</strong>. Según <strong>CDC 2023</strong>, el diagnóstico se realiza con <strong>ARN-VHC (PCR) entre los 2 y 6 meses</strong>.</li>');
+      } else if (antiHcv) {
+        sev = 'tint-warning';
+        lines.push('<li><strong>Anti-VHC (+) con ARN-VHC (−/pendiente):</strong> si aún no se pide PCR, solicitar <strong>ARN-VHC</strong> obligatoriamente. Si ARN-VHC resulta negativo confirmado → infección pasada resuelta o falso positivo.</li>');
+      }
+
+      out.className = `box-tint ${sev} stack-sm`;
+      out.innerHTML = `<div class="fw-bold">Interpretación Serológica Integrada</div><ul>${lines.join('')}</ul>`;
+    }
+    document.querySelectorAll('.s-in').forEach(el => el.addEventListener('change', calcSer));
+    calcSer();
+
+    // 2. PALF & PEP Evaluator
+    function calcPalf() {
+      const inr = parseFloat(document.getElementById('pInr').value) || 1.0;
+      const encef = document.getElementById('pEncef').checked;
+      const hipo = document.getElementById('pHipo').checked;
+      const out = document.getElementById('palfOut');
+      const isPalf = (inr >= 1.5 && encef) || inr >= 2.0;
+      if (isPalf) {
+        out.className = 'box-tint tint-error stack-sm';
+        out.innerHTML = `<div class="fw-bold txt-error">🚨 CUMPLE CRITERIO DE FALLA HEPÁTICA AGUDA PEDIÁTRICA (PALF)</div>
+          <div>INR ${inr.toFixed(1)} ${encef ? 'CON encefalopatía (≥1,5)' : 'SIN encefalopatía (≥2,0)'} sin respuesta a Vit K → <strong>UPC INMEDIATA + contactar centro de trasplante hepático pediátrico</strong>. NO dar PFC profiláctico; asegurar glucosa continua y neuroprotección.</div>`;
+      } else if (hipo || inr >= 1.3 || encef) {
+        out.className = 'box-tint tint-warning stack-sm';
+        out.innerHTML = `<div class="fw-bold txt-warning">🏥 HOSPITALIZAR + MONITORIZACIÓN ESTRECHA (Alarma hepática)</div>
+          <div>Administrar <strong>Vitamina K EV/IM</strong>, controlar INR/glicemia seriada y estado neurológico c/4–6 h.</div>`;
+      } else {
+        out.className = 'box-tint tint-success stack-sm';
+        out.innerHTML = `<div class="fw-bold txt-success">✓ Sin criterios de PALF (INR ${inr.toFixed(1)}, sin encefalopatía)</div>
+          <div>Si tolera vía oral y tiene red de apoyo: manejo ambulatorio de soporte + control clínico y de INR en 48–72 h + educar banderas rojas.</div>`;
+      }
+    }
+    document.querySelectorAll('.p-in').forEach(el => el.addEventListener('input', calcPalf));
+    document.querySelectorAll('.p-in').forEach(el => el.addEventListener('change', calcPalf));
+    calcPalf();
+
+    function calcPep() {
+      const sc = document.getElementById('pepScen').value;
+      const w = Math.max(2, Math.min(70, parseFloat(document.getElementById('pepW').value) || 8));
+      const ig01 = (w * 0.1).toFixed(2);
+      const ig002 = (w * 0.02).toFixed(2);
+      const out = document.getElementById('pepOut');
+      if (sc === 'vha_child') {
+        out.className = 'box-tint tint-success';
+        out.innerHTML = `<strong>✓ 1ª línea: Vacuna VHA dosis única IM</strong> (dentro de ≤14 d). Confiere bloqueo del brote e inmunidad activa duradera.`;
+      } else if (sc === 'vha_lt12') {
+        out.className = 'box-tint tint-warning';
+        out.innerHTML = `<strong>💉 Inmunoglobulina estándar IM (≤14 d):</strong> Vacuna VHA no autorizada en &lt;12 m. Dosis CDC/Red Book 2024: <strong>${ig01} mL</strong> (0,1 mL/kg) · <em>Ref. clásica MINSAL: ${ig002} mL (0,02 mL/kg)</em>.`;
+      } else if (sc === 'vha_risk') {
+        out.className = 'box-tint tint-warning';
+        out.innerHTML = `<strong>💉 Inmunoglobulina estándar IM (0,1 mL/kg = ${ig01} mL) + Vacuna VHA</strong> (si ≥12 m y sin contraindicación, en sitio anatómico distinto) dentro de ≤14 d.`;
+      } else if (sc === 'vha_late') {
+        out.className = 'box-tint tint-primary';
+        out.innerHTML = `<strong>✗ Fuera de ventana PPE (&gt;14 días):</strong> No es efectiva para prevenir este contagio; vigilar síntomas y vacunar si ≥12 m para protección futura.`;
+      } else if (sc === 'vhb_rn') {
+        out.className = 'box-tint tint-error';
+        out.innerHTML = `<strong>🚨 INMEDIATO (&lt;12 h de vida, NT MINSAL 0224):</strong> <strong>Vacuna VHB (10 mcg IM) + IGHB (0,5 mL IM)</strong> en muslos distintos. <strong>Lactancia permitida</strong> tras profilaxis. Completar Hexavalente (2-4-6-18 m) y controlar <strong>HBsAg + Anti-HBs a los 9–12 meses</strong>.`;
+      } else {
+        out.className = 'box-tint tint-primary';
+        out.innerHTML = `<strong>🧬 RN hijo de madre VHC (+):</strong> NO existe vacuna ni IG. <strong>Lactancia permitida</strong> (salvo grietas sangrantes). Solicitar <strong>ARN-VHC (PCR) a los 2–6 meses</strong> (CDC 2023; NO Anti-VHC en &lt;18 m). Si (+), derivar a hepatología (AAD desde ≥3 años).`;
+      }
+    }
+    document.querySelectorAll('.pep-in').forEach(el => el.addEventListener('input', calcPep));
+    document.querySelectorAll('.pep-in').forEach(el => el.addEventListener('change', calcPep));
+    calcPep();
+
+    // 5 Clinical Cases
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Escolar de 7 años con diagnóstico confirmado de Hepatitis A (IgM anti-VHA+) hace 5 días reconsulta por vómitos, irritabilidad marcada e inversión del ciclo sueño-vigilia. Laboratorio: ALT bajó de 1.800 a 420 U/L, bilirrubina total subió de 6 a 14 mg/dL, glicemia 58 mg/dL e INR 2,1 que persiste en 2,0 tras administrar Vitamina K EV. ¿Cuál es la interpretación y conducta INMEDIATA?',
+        options: [
+          'El descenso de la ALT indica franca mejoría de la hepatitis; mantener en domicilio con lactulosa y dieta estricta sin grasas.',
+          'Cumple criterios de Falla Hepática Aguda Pediátrica (PALF); hospitalizar en UPC, corregir hipoglicemia, NO dar PFC profiláctico y activar derivación inmediata a centro de trasplante hepático pediátrico.',
+          'Administrar plasma fresco congelado (PFC) hasta normalizar el INR <1,2 y corticoides en pulsos.',
+          'Iniciar Tenofovir oral porque una VHA que empeora significa coinfección crónica.'
+        ],
+        correct: 1,
+        explain: 'NASPGHAN/ESPGHAN 2022–2024: INR ≥1,5 con encefalopatía (o ≥2,0 sin ella) que NO corrige con Vit K define PALF. La caída rápida de ALT acompañada de alza de bilirrubina e INR traduce necrosis masiva (NO mejoría). Requiere UPC inmediata, glucosa continua, derivación precoz a trasplante y evitar PFC profiláctico (salvo sangrado/procedimiento).',
+        errEscenario: 'Escolar 7a con VHA que evoluciona con caida rapida de ALT, alza bilirrubina, irritabilidad, glicemia 58 e INR 2,0 post-Vit K',
+        errPerla: 'PALF = INR >=1,5 con encefalopatia o >=2,0 sin ella tras Vit K; caida brusca de ALT + alza INR = necrosis masiva -> UPC + derivacion trasplante (NO PFC profilactico)'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Adolescente de 16 años consulta por 2 semanas de astenia, coluria e ictericia con ALT 1.250 U/L. Se solicita panel serológico que resulta: IgM anti-VHA (−), HBsAg (−), Anti-HBc IgM (+), Anti-HBs (−), Anti-VHC (−). ¿Cuál es el diagnóstico más probable?',
+        options: [
+          'Inmunidad adquirida por vacuna contra la Hepatitis B.',
+          'Hepatitis B aguda en período ventana.',
+          'Hepatitis B crónica en fase inactiva.',
+          'Descarta completamente infección por virus Hepatitis B.'
+        ],
+        correct: 1,
+        explain: 'El período ventana de la Hepatitis B aguda ocurre cuando el HBsAg ya se volvió indetectable pero aún no aparecen títulos detectables de Anti-HBs. El único marcador positivo en esta fase es el Anti-HBc IgM (+). Por ello siempre debe pedirse HBsAg + Anti-HBc IgM en toda hepatitis aguda.',
+        errEscenario: 'Adolescente con hepatitis aguda: HBsAg (-), Anti-HBc IgM (+), Anti-HBs (-)',
+        errPerla: 'HBsAg (-) + Anti-HBc IgM (+) + Anti-HBs (-) = Hepatitis B aguda en periodo ventana (solo Anti-HBs+ aislado = vacuna)'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Se diagnostica Hepatitis A aguda (IgM+) en un niño de 4 años que inició ictericia ayer. En su hogar viven: (1) su hermano de 8 años sano sin vacuna VHA, (2) su hermana lactante de 7 meses sana y (3) su madre vacunada con 2 dosis de VHA hace 3 años. ¿Cuál es la indicación correcta de profilaxis post-exposición y vigilancia en Chile?',
+        options: [
+          'Cerrar el jardín infantil del niño, dar notificación ENO inmediata y administrar inmunoglobulina a toda la familia.',
+          'Notificar ENO dentro de 24 h (Epivigila), exclusión escolar 7 días post-ictericia; dar Vacuna VHA dosis única al hermano de 8 años, Inmunoglobulina estándar IM a la lactante de 7 meses (≤14 d) y nada a la madre ya inmunizada.',
+          'Vacunar contra VHA a la lactante de 7 meses y no hacer nada con el hermano de 8 años.',
+          'No requiere notificación ENO ni medidas en contactos porque es autolimitada.'
+        ],
+        correct: 1,
+        explain: 'DS N° 7/2019 + MINSAL/CDC: VHA es ENO dentro de 24 h (diaria), exclusión escolar 7 d post-ictericia (caso aislado no cierra colegio). PPE (≤14 d): ≥12 m sanos susceptibles → Vacuna VHA (elección); <12 m → Inmunoglobulina estándar IM (0,1 mL/kg CDC / 0,02 mL/kg ref. clásica MINSAL); inmunizados previos no requieren PPE.',
+        errEscenario: 'Manejo de contactos domiciliarios (8a no vacunado, 7m y madre vacunada) y notificacion de caso de VHA',
+        errPerla: 'VHA = ENO diaria (<24h), aislamiento 7d post-ictericia; PPE <=14d: Vacuna VHA en >=12m sanos e Inmunoglobulina IM en <12m/inmunocomprometidos'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Recién nacido de término hijo de madre diagnosticada en el primer control prenatal con HBsAg positivo (Norma Técnica MINSAL N° 0224). La madre recibió Tenofovir desde las 28 semanas por carga viral >200.000 UI/mL y pregunta si podrá amamantar. ¿Cuál es la conducta correcta al nacimiento y en el seguimiento del lactante?',
+        options: [
+          'Contraindicar lactancia materna de forma definitiva y administrar solo la vacuna VHB del PNI a los 2 meses.',
+          'Administrar dentro de las primeras 12 horas de vida Vacuna VHB (10 mcg IM) + Inmunoglobulina específica anti-VHB (0,5 mL IM) en muslos distintos, PERMITIR la lactancia materna, completar Hexavalente (2-4-6-18 m) y controlar HBsAg + Anti-HBs a los 9–12 meses.',
+          'Administrar IGHB sola al nacer y diferir la vacuna VHB hasta el mes de vida para no interferir con la inmunidad pasiva.',
+          'Realizar cesárea electiva obligatoria y dar Entecavir al recién nacido por 6 meses.'
+        ],
+        correct: 1,
+        explain: 'Norma Técnica MINSAL N° 0224: el RN hijo de madre HBsAg+ debe recibir Vacuna VHB + IGHB 0,5 mL IM en sitios anatómicos distintos dentro de las primeras 12 h de vida (reduce transmisión >90–95%). La lactancia materna NO está contraindicada tras la inmunoprofilaxis. Se confirma éxito serológico (HBsAg + Anti-HBs) a los 9–12 meses.',
+        errEscenario: 'Manejo de RN hijo de madre HBsAg (+) segun Norma Tecnica MINSAL 0224 y lactancia materna',
+        errPerla: 'RN madre HBsAg+ (<12h): Vacuna VHB + IGHB 0,5 mL IM en sitios distintos + LACTANCIA PERMITIDA + control HBsAg/Anti-HBs a los 9-12 meses'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Respecto a la Hepatitis C perinatal y pediátrica (CDC 2023 + GES N° 69 Chile), señale la afirmación CORRECTA:',
+        options: [
+          'Todo recién nacido hijo de madre VHC positiva debe recibir inmunoglobulina específica y vacuna anti-VHC al nacer.',
+          'El examen de elección para descartar o confirmar transmisión vertical es el ARN-VHC (PCR) realizado entre los 2 y 6 meses de vida, y si se confirma infección crónica existe tratamiento oral curativo (AAD) desde los 3 años.',
+          'Un Anti-VHC positivo a los 4 meses de vida confirma infección crónica perinatal por VHC.',
+          'La Hepatitis C crónica en Chile no cuenta con cobertura GES ni terapias libres de interferón.'
+        ],
+        correct: 1,
+        explain: 'CDC (Nov 2023) + AASLD/NASPGHAN + GES N° 69: no existe vacuna ni IG para VHC; el Anti-VHC en <18 m puede ser IgG materna (falso positivo), por lo que la guía vigente recomienda ARN-VHC (PCR) a los 2–6 meses. Desde los ≥3 años se trata con AAD pangenotípicos orales (Sofosbuvir/Velpatasvir o Glecaprevir/Pibrentasvir, curación >95%) cubiertos por GES N° 69.',
+        errEscenario: 'Diagnostico perinatal y tratamiento de Hepatitis C pediatrica (CDC 2023 + GES 69)',
+        errPerla: 'Hijo madre VHC+: ARN-VHC (PCR) a los 2-6 meses (NO Anti-VHC <18m); sin vacuna/IG; lactancia permitida; AAD curativos >=3a (GES N 69)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi; updateScore(); renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Hepatitis viral (HOSP-07)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-07" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
