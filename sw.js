@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-258351fc";
+const CACHE_NAME = "eunacom-fichas-5c023dc6";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -19,6 +19,9 @@ const PRECACHE_URLS = [
   "./Trastornos%20hidroelectroliticos.html",
   "./Equilibrio%20acido%20base.html",
   "./Sindrome%20febril%20prolongado.html",
+  "./Crisis%20bronquial%20obstructiva.html",
+  "./Obstruccion%20via%20aerea%20superior.html",
+  "./Paro%20cardiorrespiratorio.html",
   "./Atencion%20inmediata%20del%20RN.html",
   "./Cuidados%20del%20RN%20en%20Puerperio.html",
   "./Reanimacion%20neonatal%20NRP%202025.html",
