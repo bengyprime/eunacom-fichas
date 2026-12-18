@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-10" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. · DS N° 7/2019 ENO/ISP · Lancet 2025 Fiebre Entérica · Red Book / CDC 2024–2025 (XDR)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-10 · Infecciones por Salmonella — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">HOSP-10 · Imp 6</span>
+            <h1>Infecciones por Salmonella (No Tífica vs Fiebre Tifoidea/Paratifoidea)</h1>
+            <span class="pill pill-round tint-success txt-success">Esp / Comp / Comp</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. · DS N° 7/2019 ENO/ISP · Lancet 2025 Fiebre Entérica · Red Book / CDC 2024–2025 (XDR)</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Microbiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Cuadros y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 ATB, XDR y Vacunas</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Clínico</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave:</strong> Separa siempre dos entidades opuestas: <strong>1) <em>Salmonella</em> no tífica (SNT):</strong> gastroenteritis zoonótica habitualmente autolimitada donde <strong>NO se dan antibióticos</strong> en niños sanos ≥3 m (prolongan estado de portador), <strong>EXCEPTO</strong> en grupos de alto riesgo invasivo (<strong>&lt;3 meses</strong>, inmunosupresión, drepanocitosis/asplenia, sepsis). <strong>2) Fiebre Tifoidea (<em>S. Typhi/Paratyphi</em>):</strong> reservorio 100% humano, bacteriemia sistémica que <strong>SIEMPRE requiere ATB</strong> y <strong>ENO &lt;24 h</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Edad corte ATB obligatorio SNT</div>
+            <div class="stat-val"><span class="cloze">&lt;3 meses</span></div>
+            <div class="txt-xs txt-muted">Alto riesgo <span class="cloze">bacteriemia / meningitis</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Reservorio S. Typhi vs SNT</div>
+            <div class="stat-val"><span class="cloze">Solo humano</span> vs Zoonosis</div>
+            <div class="txt-xs txt-muted">SNT: <span class="cloze">huevos, aves, reptiles</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Dx Tifoidea 1ª sem vs 3ª sem</div>
+            <div class="stat-val"><span class="cloze">Hemocultivo</span> / <span class="cloze">Copro</span></div>
+            <div class="txt-xs txt-muted">Mejor S global: <span class="cloze">Mielocultivo</span></div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Reacción de Widal</div>
+            <div class="stat-val"><span class="cloze">NO recomendada</span></div>
+            <div class="txt-xs txt-muted">Baja S/E (UC p. 400 + Lancet 2025)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Complicaciones graves Tifoidea</div>
+            <div class="stat-val"><span class="cloze">2ª–3ª semana</span></div>
+            <div class="txt-xs txt-muted"><span class="cloze">Hemorragia y perforación</span> ileal</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Tx Tifoidea UC (sensible)</div>
+            <div class="stat-val"><span class="cloze">Ceftriaxona / Cipro</span></div>
+            <div class="txt-xs txt-muted"><span class="cloze">14 días</span> · XDR: <span class="cloze">Azitro / Meropenem</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Osteomielitis por Salmonella</div>
+            <div class="stat-val"><span class="cloze">Anemia falciforme</span></div>
+            <div class="txt-xs txt-muted">Cubrir S. aureus + Salmonella (UC p. 515)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">ENO Chile (DS N° 7/2019)</div>
+            <div class="stat-val">Tifoidea <span class="cloze">&lt;24 h</span> · ETA <span class="cloze">Inm.</span></div>
+            <div class="txt-xs txt-muted">Toda cepa Salmonella → <span class="cloze">ISP</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Distingue el síndrome clínico:</strong> ¿Diarrea aguda febril post-alimentos/huevos (<strong>SNT</strong>) o fiebre prolongada escalonada &gt;5–7 d + cefalea + viaje a zona endémica (<strong>Fiebre Entérica / Tifoidea</strong>)?</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>En GEA por SNT, verifica primero si tiene FR de invasión:</strong> Niño sano ≥3 m sin signos de alarma → <strong>SOLO hidratación (SRO) y <span class="cloze">NO dar antibióticos</span></strong> (prolongan portación fecal).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Si SNT en grupo de alto riesgo (<span class="cloze">&lt;3 m</span>, inmunosup., falciforme/asplenia, sepsis):</strong> Hospitalizar + <span class="cloze">hemocultivos</span> (+ <span class="cloze">punción lumbar</span> si &lt;3 m o signos meníngeos) + <strong>Cefotaxima EV</strong> (si &lt;28 d) o <strong>Ceftriaxona EV</strong> (≥28 d).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Si sospecha Fiebre Tifoidea:</strong> Solicitar <span class="cloze">hemocultivos seriados</span> (1ª sem), coprocultivo (3ª sem) o mielocultivo (<strong>NUNCA Widal</strong>) e iniciar ATB dirigido según origen geográfico: <strong>Ceftriaxona</strong> (sensible), <strong>Azitromicina</strong> (no complicada / resistencia FQ) o <strong>Meropenem</strong> (grave / sospecha <strong>XDR Pakistán–Asia Sur</strong>).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Activa vigilancia epidemiológica y previene complicaciones:</strong> Notifica <strong>Fiebre Tifoidea (&lt;24 h)</strong> o <strong>Brote ETA (inmediata)</strong> + envío cepas al <strong>ISP</strong>; vigila dolor abdominal/sangrado en sem 2–3 de tifoidea y educa cocción segura de huevos/aves.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 7 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Dar ATB en GEA por SNT a un niño sano ≥3 m:</strong> No acorta la diarrea, <strong>induce estado de portador prolongado</strong> (Manual UC p. 346) y aumenta el riesgo de recaída clínica y resistencia.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Dar de alta sin ATB EV a un lactante &lt;3 meses con SNT:</strong> Incluso con diarrea aparentemente leve tienen alto riesgo de <span class="cloze">bacteriemia oculta y meningitis por Gram (−)</span> → evaluar estudio séptico completo y ATB EV.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Usar Ceftriaxona en neonato &lt;28 días:</strong> Contraindicada por desplazamiento de bilirrubina (kernícterus) y precipitación con calcio EV → usar siempre <span class="cloze">Cefotaxima</span> en &lt;28 d.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Pedir Reacción de Widal para diagnosticar Tifoidea:</strong> Obsoleta por altísimos falsos positivos/negativos → el diagnóstico es <strong>microbiológico</strong> (hemocultivo / mielocultivo / coprocultivo).</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Ignorar <em>S. Typhi</em> XDR en viajeros de Pakistán / Sur de Asia:</strong> Resistente a ampicilina, TMP-SMX, cloranfenicol, <strong>ciprofloxacino y ceftriaxona</strong> → tratar con <span class="cloze">Azitromicina</span> (leve) o <span class="cloze">Meropenem</span> (grave).</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Perforación intestinal en 2ª–3ª semana de Tifoidea:</strong> Alza súbita de dolor en FID, defensa peritoneal, taquicardia o neumoperitoneo por necrosis de <span class="cloze">placas de Peyer</span> → emergencia quirúrgica.</div>
+          <div class="subcard span-2-sm" style="background:var(--card);"><strong>7. Osteomielitis en Anemia de Células Falciformes:</strong> No cubrir solo <em>S. aureus</em>; en drepanocitosis la <span class="cloze"><em>Salmonella</em> spp.</span> es causa clásica de osteomielitis multifocal (Manual UC p. 515) → asociar Cefalosporina 3ª generación.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MICROBIOLOGÍA Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm txt-xs">
+        <div class="sec-title">Patogenia comparada: SNT (Enteritis) vs Fiebre Tifoidea (Sistémica)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">1. <em>Salmonella</em> No Tífica (SNT: <em>Enteritidis, Typhimurium</em>)</div>
+            <ul>
+              <li>Bacilo Gram (−) móvil, anaerobio facultativo (&gt;2.500 serotipos).</li>
+              <li><strong>Transmisión zoonótica:</strong> <span class="cloze">huevos crudos / mayonesa casera</span>, pollo/aves mal cocidas, leche no pasteurizada y <strong>reptiles/tortugas mascotas</strong>.</li>
+              <li><strong>Incubación corta:</strong> <span class="cloze">6–72 horas</span>.</li>
+              <li>Invade epitelio del íleon distal y colon → respuesta inflamatoria neutrofílica intensa que suele contenerla localmente (autolimitada en 3–7 d).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">2. Fiebre Entérica (<em>S. Typhi</em> y <em>S. Paratyphi A, B, C</em>)</div>
+            <ul>
+              <li><strong>Reservorio exclusivamente humano</strong> (fecal-oral por agua/alimentos contaminados o portadores crónicos vesiculares). En Chile hoy es infrecuente y predomina en <span class="cloze">viajeros</span> (UC p. 400).</li>
+              <li><strong>Incubación larga:</strong> <span class="cloze">7–21 días</span>.</li>
+              <li>Posee <strong>cápsula polisacárida Vi</strong> que evade complemento y fagocitosis → atraviesa <span class="cloze">células M de placas de Peyer</span> → sobrevive en macrófagos → bacteriemia primaria → sistema reticuloendotelial (hígado, bazo, médula ósea, vesícula) → bacteriemia secundaria persistente.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm txt-xs">
+        <div class="sec-title">Factores de Riesgo en SNT: ¿Quién SÍ debe recibir antibióticos obligatoriamente?</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error">
+            <div class="fw-bold txt-error">FR que OBLIGAN a tratar SNT (Alto riesgo de bacteriemia/infección focal)</div>
+            <ul>
+              <li><strong>Edad <span class="cloze">&lt;3 meses</span></strong> (especialmente neonatos; riesgo meningitis Gram −).</li>
+              <li><strong>Inmunodeficiencias:</strong> VIH, defectos celulares/fagocitos (Manual UC p. 227 cita <em>S. Typhi</em> y <em>Salmonella</em>), quimioterapia, trasplante, corticoides crónicos o anti-TNF.</li>
+              <li><strong>Hemoglobinopatías (<span class="cloze">anemia de células falciformes</span>)</strong> y <strong>asplenia</strong> anatómica o funcional.</li>
+              <li>Enfermedad inflamatoria intestinal (EII), desnutrición severa, prótesis valvulares/vasculares u osteoarticulares.</li>
+              <li>Cuadro clínico de <strong>sepsis, aspecto tóxico, bacteriemia o infección focal</strong> (meningitis, osteomielitis, artritis séptica).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning">
+            <div class="fw-bold txt-warning">FR que aumentan susceptibilidad digestiva (sin obligar ATB si sano)</div>
+            <ul>
+              <li><strong>Hipoclorhidria / uso de IBP o antiácidos:</strong> <em>Salmonella</em> es sensible al ácido gástrico (requiere inóculo alto de ~10<sup>5</sup>–10<sup>6</sup> vs 10–100 de <em>Shigella</em>); con IBP basta menor inóculo.</li>
+              <li>Uso reciente de antibióticos (altera microbiota competitiva).</li>
+              <li>Consumo de preparaciones caseras con huevo crudo en verano (brotes familiares de ETA).</li>
+              <li>Contacto doméstico con reptiles, iguanas, tortugas o pollitos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CUADROS CLÍNICOS Y DX ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Los 4 Síndromes Clínicos de <em>Salmonella</em> en Pediatría</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Síndrome</th><th>Agente típico</th><th>Presentación clínica clave</th><th>Estudio diagnóstico</th><th>¿ATB?</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Gastroenteritis aguda (GEA)</strong></td>
+                <td><em>S. Enteritidis, S. Typhimurium</em> (SNT)</td>
+                <td>Fiebre, náuseas/vómitos, cólico y diarrea acuosa o disentérica (3–7 d).</td>
+                <td>Coprocultivo o PCR múltiple (solo si cumple criterios UC).</td>
+                <td><strong class="txt-error"><span class="cloze">NO</span></strong> en sano ≥3 m</td>
+              </tr>
+              <tr class="tint-warning">
+                <td><strong>2. Bacteriemia e Infección Focal</strong></td>
+                <td>SNT en &lt;3 m, falciforme o inmunosup.</td>
+                <td>Fiebre persistente, sepsis, <strong>meningitis (&lt;3 m)</strong>, <strong>osteomielitis/artritis</strong> (falciforme).</td>
+                <td><strong>Hemocultivos</strong> + <strong>LCR</strong> (si &lt;3 m/meníngeo) + cultivo focal/eco/RM.</td>
+                <td><strong class="txt-success"><span class="cloze">SÍ (EV)</span></strong></td>
+              </tr>
+              <tr class="tint-error">
+                <td><strong>3. Fiebre Tifoidea / Paratifoidea</strong></td>
+                <td><em>S. Typhi</em>, <em>S. Paratyphi A/B/C</em></td>
+                <td>Fiebre escalonada &gt;7 d, cefalea, <strong>diarrea (lactantes) / constipación (mayores)</strong>, bradicardia relativa, roséolas, hepatoesplenomegalia.</td>
+                <td><strong>Hemocultivo (1ª sem)</strong> · <strong>Coprocultivo (3ª sem)</strong> · <strong>Mielocultivo</strong> (máx S). <strong>NO Widal</strong>.</td>
+                <td><strong class="txt-success"><span class="cloze">SIEMPRE</span></strong></td>
+              </tr>
+              <tr>
+                <td><strong>4. Portador crónico</strong></td>
+                <td><em>S. Typhi</em> (&gt;1 año en heces)</td>
+                <td>Asintomático (reservorio en <strong>vesícula biliar</strong>; raro en niños, clásico en adultos con colelitiasis).</td>
+                <td>Coprocultivos seriados de seguimiento.</td>
+                <td>Solo casos seleccionados / manipuladores</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">Clínica de Fiebre Tifoidea en Pediatría (Manual UC p. 400 + Lancet 2025)</div>
+          <ul>
+            <li><strong>Fiebre prolongada en escalera:</strong> asciende progresivamente en 3–7 días hasta 39–40 °C sostenida (causa clásica de <strong>SFP en viajeros</strong>).</li>
+            <li><strong>Tránsito intestinal según edad (perla UC):</strong> <span class="cloze">diarrea en lactantes</span> vs <span class="cloze">constipación en niños mayores y adolescentes</span>.</li>
+            <li><strong>Signos clásicos al examen físico:</strong> <span class="cloze">bradicardia relativa</span> (disociación pulso-temperatura), <span class="cloze">roséolas tíficas</span> (máculas rosadas blanqueables en cara anterior del tórax/abdomen), lengua saburral, abdomen distendido y sensible difuso, <strong>hepatoesplenomegalia</strong>.</li>
+            <li><strong>Laboratorio inespecífico orientador:</strong> hemograma con <span class="cloze">leucopenia relativa y eosinopenia</span> (o normal en lactantes), leve alza de transaminasas (AST/ALT 2–3×) y PCR elevada.</li>
+            <li><strong>Diferenciales clave en SFP:</strong> Mononucleosis (VEB — 1ª causa viral en Chile), Enfermedad por Arañazo de Gato (<em>Bartonella</em> — 1ª bacteriana en Chile), tuberculosis, malaria (viajeros), leucemia y AIJ sistémica.</li>
+          </ul>
+        </div>
+
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">Rendimiento cronológico de exámenes en Fiebre Entérica</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Examen</th><th>Mejor ventana</th><th>Sensibilidad y rol</th></tr>
+              </thead>
+              <tbody>
+                <tr class="tint-success">
+                  <td><strong>Mielocultivo</strong></td>
+                  <td>Cualquier semana</td>
+                  <td><span class="cloze">80–95%</span> · <strong>Gold standard</strong>; permanece positivo incluso tras inicio de ATB previos.</td>
+                </tr>
+                <tr class="tint-primary">
+                  <td><strong>Hemocultivo</strong></td>
+                  <td><span class="cloze">1ª semana</span></td>
+                  <td><span class="cloze">40–80%</span> · 1ª línea no invasiva; repetir si fiebre persiste (rendimiento cae con ATB previos).</td>
+                </tr>
+                <tr>
+                  <td><strong>Coprocultivo</strong></td>
+                  <td><span class="cloze">3ª semana</span></td>
+                  <td>~30–60% · Complementario; detecta excreción intestinal tardía y portadores.</td>
+                </tr>
+                <tr class="tint-error">
+                  <td><strong>Reacción de Widal</strong></td>
+                  <td><strong>Nunca</strong></td>
+                  <td><strong>NO recomendada (UC p. 400 / Lancet 2025):</strong> falsos positivos por vacunas/reacciones cruzadas y baja sensibilidad.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRATAMIENTO, XDR Y VACUNAS ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm txt-xs">
+        <div class="sec-title">Esquemas Antimicrobianos Pediátricos (Manual UC p. 400 &amp; 744 + Red Book / CDC / Lancet 2025)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Escenario Clínico</th><th>Terapia de Elección y Dosis</th><th>Alternativa / Escalamiento</th><th>Duración y Seguimiento</th></tr>
+            </thead>
+            <tbody>
+              <tr class="tint-warning">
+                <td><strong>GEA por SNT en niño sano ≥3 m</strong></td>
+                <td><strong class="txt-error"><span class="cloze">NO ANTIBIÓTICOS</span></strong> · Solo SRO (Planes A/B/C) + realimentación precoz.</td>
+                <td>Reevaluar si fiebre persiste &gt;5 d o deterioro clínico (descartar bacteriemia).</td>
+                <td>Autolimitada 3–7 d. Dar ATB prolonga excreción fecal.</td>
+              </tr>
+              <tr>
+                <td><strong>SNT en &lt;3 m o Huésped de Alto Riesgo / Bacteriemia</strong></td>
+                <td><strong>&lt;28 d:</strong> <span class="cloze">Cefotaxima 150–200 mg/kg/d</span> EV c/6–8 h.<br><strong>≥28 d:</strong> <span class="cloze">Ceftriaxona 50–75 mg/kg/d</span> EV c/24 h.</td>
+                <td>Si <strong>meningitis:</strong> dosis meníngea (Cefotaxima <span class="cloze">300 mg/kg/d</span> o Ceftriaxona <span class="cloze">100 mg/kg/d</span>).</td>
+                <td>GEA &lt;3 m HC(−): <strong>7–10 d</strong> · Bacteriemia: <strong>10–14 d</strong> · Meningitis: <span class="cloze">≥4 sem</span> · Osteomielitis: <span class="cloze">4–6 sem</span>.</td>
+              </tr>
+              <tr class="tint-primary">
+                <td><strong>Fiebre Tifoidea (cepa sensible / Latinoamérica)</strong></td>
+                <td><strong>Ceftriaxona</strong> <span class="cloze">50–75 mg/kg/d</span> EV (máx 2 g/d) o <strong>Ciprofloxacino</strong> <span class="cloze">20–30 mg/kg/d</span> VO c/12 h (UC p. 400).</td>
+                <td><strong>Azitromicina</strong> <span class="cloze">10–20 mg/kg/d</span> VO (máx 1 g/d) × 7 d en fiebre entérica no complicada.</td>
+                <td><strong>14 días</strong> (Ceftriaxona/Cipro UC) o <strong>7 d</strong> (Azitromicina) según antibiograma. Defervescencia demora <strong>4–6 días</strong> (no cambiar ATB antes si estable!).</td>
+              </tr>
+              <tr class="tint-error">
+                <td><strong>Fiebre Tifoidea XDR (Viaje a Pakistán / Sur de Asia)</strong></td>
+                <td><strong>No complicada:</strong> <span class="cloze">Azitromicina 20 mg/kg/d</span> VO (máx 1 g/d) × 7 d.<br><strong>Grave/complicada:</strong> <span class="cloze">Meropenem 60–120 mg/kg/d</span> EV c/8 h.</td>
+                <td>En <strong>Tifoidea grave con shock, delirio o coma:</strong> añadir <span class="cloze">Dexametasona</span> (3 mg/kg carga → 1 mg/kg c/6 h × 48 h).</td>
+                <td>Ajustar estrictamente a antibiograma ISP (vigilar resistencia emergente a azitromicina).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">Complicaciones de la Fiebre Tifoidea y SNT</div>
+          <ul>
+            <li><strong>Intestinales (2ª–3ª semana de Tifoidea no tratada):</strong> <span class="cloze">hemorragia digestiva</span> (1–10%) y <span class="cloze">perforación ileal</span> (1–3%) por ulceración necrótica de placas de Peyer → cirugía urgente + cobertura polimicrobiana.</li>
+            <li><strong>Sistémicas de Tifoidea:</strong> encefalopatía tífica (delirio, estupor, coma), miocarditis, shock séptico, colecistitis alitiásica, hepatitis, <strong>glomerulonefritis aguda</strong> (Manual UC p. 465).</li>
+            <li><strong>Focales de SNT:</strong> meningitis neonatal/lactante menor (alta morbimortalidad y recaída si &lt;4 sem de tratamiento), <strong>osteomielitis / artritis séptica</strong> (clásica en drepanocitosis), abscesos esplénicos o endovasculares.</li>
+            <li><strong>Recaída tifoidea:</strong> 5–10% a las 2–3 semanas post-tratamiento (suele ser más leve y sensible al mismo ATB).</li>
+          </ul>
+        </div>
+
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">Prevención, Vacunas Tifoideas y Normativa Chile (DS N° 7/2019)</div>
+          <div class="box-tint tint-warning stack-sm">
+            <div><strong>Vigilancia Epidemiológica en Chile:</strong></div>
+            <ul>
+              <li><strong>Fiebre Tifoidea y Paratifoidea:</strong> <span class="cloze">ENO dentro de 24 h (diaria)</span> en Epivigila.</li>
+              <li><strong>Brotes de ETA por <em>Salmonella</em>:</strong> <span class="cloze">ENO INMEDIATA</span> a SEREMI de Salud.</li>
+              <li><strong>Laboratorio (Art. 5° DS N° 7):</strong> envío obligatorio semanal de toda cepa de <em>Salmonella</em> spp. al <span class="cloze">ISP</span> (serotipificación + vigilancia AMR).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold">Vacunas contra Fiebre Tifoidea (Viajeros a zonas endémicas · No PNI)</div>
+            <ul>
+              <li><strong>Polisacárida Vi parenteral (IM):</strong> respuesta <span class="cloze">T-independiente</span> → solo autorizada en <span class="cloze">≥2 años</span> (Manual UC p. 371), refuerzo c/2–3 años.</li>
+              <li><strong>Viva atenuada oral (Ty21a):</strong> desde <span class="cloze">≥6 años</span> (contraindicada en inmunocomprometidos).</li>
+              <li><strong>Conjugada Vi (TCV — OMS / Lancet 2025 / UC p. 372):</strong> respuesta <span class="cloze">T-dependiente</span> → inmunogénica desde los <span class="cloze">6 meses</span>, mayor eficacia y memoria.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR CLÍNICO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Clínico: ¿ATB SÍ o NO en Salmonella? + Esquema y Dosis</div>
+        <div class="grid grid-3 txt-xs">
+          <div>
+            <label class="fw-semi">Síndrome clínico</label>
+            <select id="sSyn" class="s-in">
+              <option value="snt" selected>Gastroenteritis por Salmonella no tífica (SNT)</option>
+              <option value="typhi">Sospecha / Confirmación Fiebre Tifoidea (S. Typhi/Paratyphi)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi">Grupo etario</label>
+            <select id="sAge" class="s-in">
+              <option value="neo">&lt;28 días (Neonato)</option>
+              <option value="lt3m">1 a &lt;3 meses (Lactante menor)</option>
+              <option value="gt3m" selected>≥3 meses (Lactante mayor / Niño)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi">Peso (kg)</label>
+            <input type="number" id="sWeight" class="s-in" min="2.5" max="70" step="0.5" value="18" />
+          </div>
+        </div>
+
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold">Factores de riesgo de enfermedad invasiva</div>
+            <label class="check-row"><input type="checkbox" id="sImmuno" class="s-in" /> Inmunosupresión / VIH / Quimioterapia / EII</label>
+            <label class="check-row"><input type="checkbox" id="sSickle" class="s-in" /> Anemia de células falciformes o asplenia</label>
+            <label class="check-row"><input type="checkbox" id="sSepsis" class="s-in" /> Aspecto tóxico / Sepsis / Bacteriemia / Foco (meningitis/osteomielitis)</label>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold">Modificadores de Fiebre Tifoidea / Epidemiología</div>
+            <label class="check-row"><input type="checkbox" id="sXdr" class="s-in" /> Viaje a Pakistán / Sur de Asia (riesgo <em>S. Typhi</em> XDR)</label>
+            <label class="check-row"><input type="checkbox" id="sEncef" class="s-in" /> Tifoidea grave con shock, delirio o coma</label>
+            <label class="check-row"><input type="checkbox" id="sEta" class="s-in" /> Brote familiar / alimentario (≥2 afectados)</label>
+          </div>
+        </div>
+
+        <div id="salmOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contrastes Críticos: Manual Pediatría UC 3ª Ed. vs Guías EUNACOM / CDC / Lancet 2025</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Aspecto</th><th class="only-uc">Criterio Manual Pediatría UC 3ª Ed. (2024)</th><th class="only-eunacom">EUNACOM / Guías Internacionales 2024–2025</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ATB empírico en Fiebre Tifoidea</strong></td>
+                <td class="only-uc">Indica <strong>Ceftriaxona o Ciprofloxacino por 14 días</strong> según susceptibilidad (p. 400).</td>
+                <td class="only-eunacom"><strong><em>Lancet</em> 2025 (PMID <code>40914181</code>) + CDC:</strong> evitar ciprofloxacino empírico en viajeros desde <strong>Sur de Asia</strong> (alta resistencia FQ) y sospechar cepa <strong>XDR</strong> (resistente a Ceftriaxona y Cipro) → <strong>Azitromicina</strong> (no grave) o <strong>Meropenem</strong> (grave).</td>
+              </tr>
+              <tr>
+                <td><strong>SNT en &lt;3 meses</strong></td>
+                <td class="only-uc">Recalca NO tratar SNT en niños previamente sanos por inducción de portación (p. 346) y hospitalizar/tratar EV en graves o inmunosuprimidos.</td>
+                <td class="only-eunacom"><strong>AAP Red Book / EUNACOM enfatizan corte estricto <span class="cloze">&lt;3 meses</span>:</strong> tratar SIEMPRE (hospitalizar + hemocultivos ± PL + <strong>Cefotaxima</strong> en &lt;28 d o <strong>Ceftriaxona</strong> en 1–3 m) por alto riesgo de bacteriemia/meningitis.</td>
+              </tr>
+              <tr>
+                <td><strong>Vacunas Tifoidea (&lt;2 años)</strong></td>
+                <td class="only-uc">Explica inmunología clave (p. 371–372): polisacárida Vi es <strong>T-independiente</strong> (no sirve en &lt;2 a) vs conjugada Vi <strong>T-dependiente</strong> (usable desde lactantes).</td>
+                <td class="only-eunacom"><strong>OMS / <em>Lancet</em> 2025:</strong> priorizan la <strong>vacuna conjugada Vi (TCV)</strong> desde los 6 meses en áreas endémicas; en Chile no está en el PNI (uso en medicina del viajero).</td>
+              </tr>
+              <tr>
+                <td><strong>ENO Chile (DS N° 7/2019)</strong></td>
+                <td class="only-uc">Recuerda que las ETA son enfermedades de notificación obligatoria (p. 341).</td>
+                <td class="only-eunacom"><strong>Distinción exacta EUNACOM:</strong> <strong>Fiebre Tifoidea/Paratifoidea</strong> = ENO <span class="cloze">&lt;24 h (diaria)</span> · <strong>Brote de ETA</strong> = ENO <span class="cloze">INMEDIATA</span> · Toda cepa de <em>Salmonella</em> aislada en laboratorio se envía al <strong>ISP</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Reacción de Widal</strong></td>
+                <td class="only-uc">Tajante (p. 400): <em>"No se recomiendan estudios serológicos"</em>; confirmar por hemocultivo/coprocultivo/mielocultivo.</td>
+                <td class="only-eunacom">100% alineado con <em>Lancet</em> 2025 y EUNACOM: <strong>Widal está descartada</strong> por falsos positivos/negativos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (Impacto 6 · UC + EUNACOM)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong> · Los errores generan comandos automáticos para tu bitácora.</div>
+        </div>
+        <button id="btnResetQuiz" type="button">↺ Reiniciar casos</button>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error">📋 Comandos listos para registrar tus errores en la bitácora</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const darkNow = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', darkNow ? 'light' : 'dark');
+    });
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    tabs.forEach(btn => btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('tab-active'));
+      panels.forEach(p => p.classList.add('hidden'));
+      btn.classList.add('tab-active');
+      document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }));
+
+    const focusBtns = document.querySelectorAll('.focus-btn');
+    focusBtns.forEach(btn => btn.addEventListener('click', () => {
+      focusBtns.forEach(b => b.classList.remove('btn-active'));
+      btn.classList.add('btn-active');
+      document.body.classList.remove('focus-uc', 'focus-eunacom');
+      if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+      if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+    }));
+
+    const clozes = document.querySelectorAll('.cloze');
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    function updateRecallStats() {
+      const rev = document.querySelectorAll('.cloze.revealed').length;
+      document.getElementById('recallStats').textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(c => c.addEventListener('click', () => {
+      if (!document.body.classList.contains('recall-mode')) return;
+      c.classList.toggle('revealed');
+      updateRecallStats();
+    }));
+    btnRecall.addEventListener('click', () => {
+      const on = document.body.classList.toggle('recall-mode');
+      btnRecall.classList.toggle('btn-active', on);
+      recallBanner.classList.toggle('hidden', !on);
+      if (on) { clozes.forEach(c => c.classList.remove('revealed')); updateRecallStats(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecallStats(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecallStats(); });
+    updateRecallStats();
+
+    function calcSalm() {
+      const syn = document.getElementById('sSyn').value;
+      const age = document.getElementById('sAge').value;
+      const w = Math.max(2.5, Math.min(70, parseFloat(document.getElementById('sWeight').value) || 18));
+      const immuno = document.getElementById('sImmuno').checked;
+      const sickle = document.getElementById('sSickle').checked;
+      const sepsis = document.getElementById('sSepsis').checked;
+      const xdr = document.getElementById('sXdr').checked;
+      const encef = document.getElementById('sEncef').checked;
+      const eta = document.getElementById('sEta').checked;
+      const out = document.getElementById('salmOut');
+
+      const cefotax = Math.min(12000, Math.round(w * 150));
+      const cefotax8 = Math.round(cefotax / 3);
+      const ceftria = Math.min(2000, Math.round(w * 75));
+      const azitro20 = Math.min(1000, Math.round(w * 20));
+      const mero = Math.min(6000, Math.round(w * 60));
+      const mero8 = Math.round(mero / 3);
+      const cipro = Math.min(1500, Math.round(w * 25));
+      const cipro12 = Math.round(cipro / 2);
+
+      const lines = [];
+      let sev = 'tint-success';
+      let title = '';
+
+      if (syn === 'snt') {
+        const highRisk = (age === 'neo' || age === 'lt3m' || immuno || sickle || sepsis);
+        if (!highRisk) {
+          sev = 'tint-success';
+          title = '✓ NO INDICAR ANTIBIÓTICOS — GEA por Salmonella no tífica en niño sano ≥3 m';
+          lines.push('<li><strong>Conducta:</strong> Hidratación oral (Planes A/B/C) + realimentación normal precoz. <strong>NO dar antibióticos</strong> (no acortan síntomas e inducen estado de portador prolongado/recaídas).</li>');
+          lines.push('<li><strong>Signos de reconsulta:</strong> fiebre persistente &gt;5 d, deterioro general, dolor óseo/articular o signos meníngeos (descartar bacteriemia).</li>');
+        } else {
+          sev = 'tint-error';
+          title = '🚨 INDICACIÓN OBLIGATORIA DE ANTIBIÓTICO EN SNT (Grupo de Alto Riesgo Invasivo)';
+          if (age === 'neo') {
+            lines.push(`<li><strong>Neonato (&lt;28 d) — Hospitalizar + Estudio séptico (HC + LCR):</strong> iniciar <strong>Cefotaxima ${cefotax8} mg EV c/8 h</strong> (${cefotax} mg/d = 150 mg/kg/d; subir a 300 mg/kg/d si meningitis). <strong>NO usar Ceftriaxona en &lt;28 d</strong>.</li>`);
+          } else {
+            lines.push(`<li><strong>Estudio y hospitalización:</strong> Tomar <strong>2 Hemocultivos</strong>` + (age === 'lt3m' || sepsis ? ' + <strong>evaluar Punción Lumbar (LCR)</strong>' : '') + `. Iniciar <strong>Ceftriaxona ${ceftria} mg EV c/24 h</strong> (50–75 mg/kg/d; 100 mg/kg/d si meningitis).</li>`);
+          }
+          if (sickle) {
+            lines.push('<li><strong>Alerta Drepanocitosis / Asplenia:</strong> vigilar dolor óseo/articular (alto riesgo de <strong>osteomielitis por <em>Salmonella</em></strong> → requiere 4–6 sem de terapia si se confirma).</li>');
+          }
+          lines.push('<li><strong>Duración orientativa:</strong> GEA en &lt;3 m sin bacteriemia 7–10 d · Bacteriemia 10–14 d · Meningitis ≥4 semanas. Ajustar a antibiograma ISP.</li>');
+        }
+      } else {
+        sev = 'tint-error';
+        title = '🚨 FIEBRE TIFOIDEA / PARATIFOIDEA — SIEMPRE TRATAR + ENO <24 H';
+        lines.push('<li><strong>Estudio microbiológico previo a ATB:</strong> <strong>2 Hemocultivos</strong> (mejor rendimiento 1ª sem) + Coprocultivo (3ª sem) ± <strong>Mielocultivo</strong> si sospecha alta con HC negativos/ATB previos. <strong>NUNCA pedir Reacción de Widal</strong>.</li>');
+        if (xdr) {
+          if (sepsis || encef || age === 'neo') {
+            lines.push(`<li><strong>Esquema XDR Grave/Complicado (CDC/OMS):</strong> <strong>Meropenem ${mero8} mg EV c/8 h</strong> (${mero} mg/d = 60 mg/kg/d; hasta 120 mg/kg/d en graves) por 10–14 d. <em>NO usar Ciprofloxacino ni Ceftriaxona empíricos</em>.</li>`);
+          } else {
+            lines.push(`<li><strong>Esquema XDR No Complicado (CDC/OMS):</strong> <strong>Azitromicina ${azitro20} mg VO c/24 h × 7 días</strong> (20 mg/kg/d, máx 1 g/d). Reevaluar a las 72–96 h y ajustar a antibiograma ISP.</li>`);
+          }
+        } else {
+          lines.push(`<li><strong>Esquema UC / Cepas sensibles (${w} kg):</strong> <strong>Ceftriaxona ${ceftria} mg EV c/24 h</strong> (50–75 mg/kg/d) o <strong>Ciprofloxacino ${cipro12} mg VO c/12 h</strong> (si sensible) por <strong>14 días</strong>. Alternativa VO no complicada: <strong>Azitromicina ${azitro20} mg/d × 7 d</strong>.</li>`);
+        }
+        if (encef) {
+          const dexLoad = Math.round(w * 3);
+          const dexMaint = Math.round(w * 1);
+          lines.push(`<li><strong>Tifoidea grave con shock/delirio/coma:</strong> asociar <strong>Dexametasona EV</strong> (${dexLoad} mg carga [3 mg/kg], luego ${dexMaint} mg c/6 h × 48 h) en UPC.</li>`);
+        }
+        lines.push('<li><strong>Salud Pública (DS N° 7/2019):</strong> Notificación <strong>ENO dentro de 24 h (diaria)</strong> en Epivigila + envío de cepa al ISP. Recordar que la fiebre tarda 4–6 días en ceder con ATB efectivo.</li>');
+      }
+
+      if (eta) {
+        lines.push('<li><strong>📢 Brote ETA (≥2 afectados):</strong> Notificación <strong>ENO INMEDIATA</strong> a SEREMI de Salud + envío de aislamientos de <em>Salmonella</em> spp. al ISP.</li>');
+      }
+
+      out.className = `box-tint ${sev} stack-sm txt-xs`;
+      out.innerHTML = `<div class="fw-bold txt-sm">${title}</div><ul>${lines.join('')}</ul>`;
+    }
+    document.querySelectorAll('.s-in').forEach(el => { el.addEventListener('input', calcSalm); el.addEventListener('change', calcSalm); });
+    calcSalm();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Escolar de 7 años previamente sano consulta por 3 días de diarrea acuosa febril (38,4 °C) sin sangre, iniciada 24 h después de comer mayonesa casera en una reunión familiar donde 4 parientes presentaron síntomas similares. Está hidratado, afebril hoy y con excelente estado general. El laboratorio informa coprocultivo positivo para Salmonella Enteritidis. ¿Cuál es la conducta clínica y epidemiológica correcta?',
+        options: [
+          'Iniciar ciprofloxacino oral por 7 días para erradicar rápidamente la bacteria y evitar contagio familiar.',
+          'Indicar amoxicilina oral por 10 días y pedir reacción de Widal a toda la familia.',
+          'NO indicar antibióticos (mantener hidratación oral y dieta normal), realizar notificación ENO INMEDIATA por tratarse de un brote de ETA (DS N° 7/2019) y verificar envío de la cepa al ISP.',
+          'Hospitalizar para ceftriaxona EV por 14 días.'
+        ],
+        correct: 2,
+        explain: 'Manual UC (p. 346) + DS N° 7/2019: en niños sanos ≥3 meses con GEA no complicada por Salmonella no tífica NO se dan antibióticos porque prolongan la excreción fecal (estado de portador) y no acortan el cuadro. Al haber ≥2 personas afectadas por un alimento común, corresponde notificar Brote de ETA en forma INMEDIATA y enviar cepa al ISP.',
+        errEscenario: 'Escolar 7a sano con GEA por S. Enteritidis tras mayonesa casera con 4 familiares afectados',
+        errPerla: 'GEA por Salmonella no tifica en sano >=3m = NO dar ATB (prolonga portacion); brote ETA (>=2 casos) = ENO INMEDIATA + cepa al ISP'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Lactante de 7 semanas de vida (peso 4,8 kg) consulta por 24 horas de fiebre 38,5 °C y diarrea mucosa con estrías de sangre. En casa tienen una tortuga de mascota. Aunque luce relativamente reactivo, la PCR múltiple en deposiciones resulta positiva para Salmonella spp. ¿Cuál es la conducta obligatoria?',
+        options: [
+          'Enviar a domicilio con SRO y sin antibióticos para evitar prolongar el estado de portador.',
+          'Hospitalizar, realizar estudio séptico (hemocultivos y evaluar punción lumbar por edad <3 meses febril) e iniciar antibiótico EV empírico (Ceftriaxona o Cefotaxima) ajustando según cultivos.',
+          'Indicar azitromicina oral por 3 días en casa y control en 1 semana.',
+          'Dar loperamida en gotas y suspender la lactancia materna.'
+        ],
+        correct: 1,
+        explain: 'Los lactantes <3 meses con infección por Salmonella no tífica (contacto clásico con reptiles/tortugas) tienen altísimo riesgo de bacteriemia oculta y meningitis por Gram negativos. Por ello SIEMPRE requieren hospitalización, hemocultivos (± PL) y antibiótico EV (Cefotaxima en <28 d; Ceftriaxona o Cefotaxima en 1–3 m).',
+        errEscenario: 'Lactante de 7 semanas febril con Salmonella spp. en deposiciones y tortuga mascota',
+        errPerla: 'Salmonella no tifica en <3 meses SIEMPRE se hospitaliza y trata con ATB EV + hemocultivos (± PL) por alto riesgo de bacteriemia y meningitis'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Adolescente de 15 años regresa hace 10 días de un viaje a Pakistán y consulta por 8 días de fiebre progresiva hasta 39,8 °C, cefalea intensa, constipación y compromiso general. Al examen: FC 72 lpm pese a T° 39,5 °C (bradicardia relativa), lengua saburral, máculas rosadas en cara anterior del tórax (roséolas) y esplenomegalia. Hemograma con leucopenia y eosinopenia. ¿Cuál es el mejor plan diagnóstico y terapéutico empírico inicial?',
+        options: [
+          'Solicitar Reacción de Widal y esperar resultado antes de tratar; si es positiva, dar ciprofloxacino oral.',
+          'Tomar hemocultivos seriados (NO pedir Widal), notificar ENO <24 h, y dada la procedencia de Pakistán (alta prevalencia de S. Typhi XDR resistente a ciprofloxacino y ceftriaxona), iniciar Azitromicina (si estable) o Meropenem EV (si grave/complicado) ajustando por antibiograma ISP.',
+          'Pedir solo coprocultivo (máxima sensibilidad en la 1ª semana) e iniciar amoxicilina oral.',
+          'Descartar fiebre tifoidea porque el paciente presenta constipación en vez de diarrea.'
+        ],
+        correct: 1,
+        explain: 'Clínica de libro de Fiebre Tifoidea (en mayores da constipación, bradicardia relativa, roséolas, esplenomegalia, eosinopenia). El diagnóstico en 1ª semana es con hemocultivo (NO Widal). Manual UC indica Ceftriaxona/Cipro en cepas sensibles, pero CDC y Lancet 2025 alertan que en viajeros de Pakistán/Sur de Asia predomina S. Typhi XDR (resistente a FQ y Ceftriaxona) → Azitromicina (no grave) o Meropenem (grave).',
+        errEscenario: 'Adolescente viajero de Pakistan con 8d fiebre, bradicardia relativa, roseolas y constipacion: Dx y terapia XDR',
+        errPerla: 'Fiebre tifoidea: Hemocultivo 1a sem (NO Widal) + ENO <24h; en viajero de Pakistan sospechar XDR (resistente a Cipro y Ceftriaxona) -> Azitromicina o Meropenem'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Niño de 6 años con antecedente de anemia de células falciformes consulta por 4 días de fiebre 39 °C, claudicación y dolor localizado e intenso en la metáfisis distal del fémur izquierdo. PCR 140 mg/L. Además de Staphylococcus aureus, ¿qué otro patógeno es obligatorio cubrir en la terapia antibiótica empírica inicial?',
+        options: [
+          'Enterobius vermicularis.',
+          'Salmonella spp. (asociando una cefalosporina de 3ª generación como Ceftriaxona o Cefotaxima EV).',
+          'Clostridioides difficile.',
+          'Shigella sonnei.'
+        ],
+        correct: 1,
+        explain: 'Manual de Pediatría UC (p. 515, Osteomielitis): los pacientes con anemia de células falciformes tienen asplenia funcional e infartos óseos microvasculares que predisponen clásicamente a osteomielitis por S. aureus Y Salmonella spp., por lo que el esquema empírico EV siempre debe cubrir ambos.',
+        errEscenario: 'Nino 6a con anemia de celulas falciformes y osteomielitis aguda femoral: patogeno clave a cubrir',
+        errPerla: 'Osteomielitis en anemia falciforme: cubrir siempre S. aureus Y Salmonella spp. (Cefalosporina 3a generacion EV)'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Escolar de 9 años hospitalizado en día 15 de evolución de una fiebre tifoidea no diagnosticada previamente presenta bruscamente dolor abdominal muy intenso en fosa ilíaca derecha, palidez, taquicardia 145 lpm, rigidez abdominal en tabla y rectorragia. ¿Cuál es la complicación más probable y su base fisiopatológica?',
+        options: [
+          'Síndrome Hemolítico Urémico por toxina Shiga.',
+          'Perforación intestinal y/o hemorragia digestiva por ulceración necrótica de las placas de Peyer del íleon terminal (complicación clásica de la 2ª–3ª semana).',
+          'Apendicitis parasitaria por Giardia lamblia.',
+          'Efecto adverso esperable de la vacunación con polisacárido Vi.'
+        ],
+        correct: 1,
+        explain: 'Manual UC (p. 400) + Lancet 2025: sin tratamiento oportuno, en la 2ª–3ª semana de evolución la necrosis de las placas de Peyer hiperplásicas en el íleon terminal provoca hemorragia digestiva y perforación intestinal (abdomen en tabla, neumoperitoneo), principales causas de mortalidad en fiebre tifoidea.',
+        errEscenario: 'Escolar en dia 15 de fiebre tifoidea no tratada con dolor brusco FID, abdomen en tabla y rectorragia',
+        errPerla: 'Complicaciones letales de Fiebre Tifoidea en 2a-3a semana = hemorragia digestiva y perforacion ileal (necrosis placas de Peyer)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi; updateScore(); renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Infecciones por Salmonella (HOSP-10)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-10" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

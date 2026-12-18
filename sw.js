@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-96d15065";
+const CACHE_NAME = "eunacom-fichas-b0e5772f";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -12,6 +12,10 @@ const PRECACHE_URLS = [
   "./Sindrome%20febril%20agudo%20sin%20foco.html",
   "./Meningitis%20bacteriana.html",
   "./Hepatitis%20viral.html",
+  "./Deshidratacion.html",
+  "./Sindrome%20disenterico.html",
+  "./Infecciones%20por%20Salmonella.html",
+  "./Enteroparasitosis.html",
   "./Atencion%20inmediata%20del%20RN.html",
   "./Cuidados%20del%20RN%20en%20Puerperio.html",
   "./Reanimacion%20neonatal%20NRP%202025.html",
