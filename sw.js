@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-7c114a89";
+const CACHE_NAME = "eunacom-fichas-a26700a0";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -7,6 +7,8 @@ const PRECACHE_URLS = [
   "./icon-512.png",
   "./Asma%20bronquial.html",
   "./Bronquiolitis.html",
+  "./Neumonia%20y%20complicaciones.html",
+  "./Coqueluche.html",
   "./Atencion%20inmediata%20del%20RN.html",
   "./Cuidados%20del%20RN%20en%20Puerperio.html",
   "./Reanimacion%20neonatal%20NRP%202025.html",
