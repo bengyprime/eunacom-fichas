@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-30" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 371–386, 403–410, 744) · MINSAL DS 7/2019 · PNI 2026 · NICE NG240 2024" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-30 · Meningococcemia — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-30 · Imp 4</span>
+            <h1>Meningococcemia y Púrpura Fulminante</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (pp. 371–386, 403–410, 744) · MINSAL DS 7/2019 · PNI 2026 · NICE NG240 (2024)</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Prev.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor / Profilaxis</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs NICE/MINSAL</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Emergencia infectológica tiempo-dependiente (UC pp. 385–386):</strong> Todo niño <strong>febril con exantema petequial/purpúrico</strong> (que no blanquea a la vitropresión) es una <strong>meningococcemia hasta demostrar lo contrario</strong>. Puede evolucionar en horas a <strong>púrpura fulminante</strong>, CID y shock séptico refractario (mortalidad <strong>30–50%</strong>). Iniciar <strong>Ceftriaxona EV/IM en &lt;1 hora</strong> <strong>SIN retrasar por punción lumbar ni confirmación</strong> + <strong>aislamiento de gotitas 24 h</strong> + <strong>ENO INMEDIATA (DS N° 7/2019)</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">8 Números y Datos de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Agente causal</div>
+            <div class="stat-val"><span class="cloze">Diplococo Gram (−)</span></div>
+            <div class="txt-xs txt-muted"><em>N. meningitidis</em> intracelular</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Serogrupos Chile (UC)</div>
+            <div class="stat-val txt-error"><span class="cloze">B y W</span></div>
+            <div class="txt-xs txt-muted"><span class="cloze">W</span> = más sepsis/diarrea/mortalidad</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Inicio maculopapular</div>
+            <div class="stat-val txt-warning"><span class="cloze">13–20%</span></div>
+            <div class="txt-xs txt-muted">Luego petequias/púrpura en horas</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">ATB 1ª línea inmediata</div>
+            <div class="stat-val txt-primary"><span class="cloze">Ceftriaxona 100 mg/kg/d</span></div>
+            <div class="txt-xs txt-muted">Máx <span class="cloze">4 g/d</span> (&lt;1 m: Cefotaxima)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Mortalidad Púrpura Fulm.</div>
+            <div class="stat-val txt-error"><span class="cloze">30–50%</span></div>
+            <div class="txt-xs txt-muted">Con FMO, CID e isquemia distal</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Aislamiento respiratorio</div>
+            <div class="stat-val"><span class="cloze">Gotitas 24 h</span></div>
+            <div class="txt-xs txt-muted">Post-inicio de ATB efectivo</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ventana casos secundarios</div>
+            <div class="stat-val txt-warning"><span class="cloze">&lt;72 h</span> (prof. &lt;24 h)</div>
+            <div class="txt-xs txt-muted">Rifampicina / Ceftriax. / Cipro</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Vacunas PNI Chile 2026</div>
+            <div class="stat-val txt-success"><span class="cloze">MenB 2-4-18m · ACWY 12m</span></div>
+            <div class="txt-xs txt-muted">Cohorte MenB desde mayo 2023</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (Primeros 60 Minutos)</div>
+        <div class="step-item"><div class="step-num">1</div><div class="txt-xs"><strong>Sospechar y aislar (Min 0):</strong> Fiebre + petequias/púrpura no blanqueable o shock/mialgias/diarrea con CEG → <strong>precaución de gotitas</strong>, box de reanimación, monitorización continua y O₂ alto flujo.</div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="txt-xs"><strong>Acceso vascular + muestras SIN retrasar ATB:</strong> 2 VVP (o <strong>acceso intraóseo</strong> precoz si shock). Tomar <strong>hemocultivo + sangre EDTA para PCR ISP</strong>, hemograma, coagulación/fibrinógeno, GSV/lactato, HGT, Ca²⁺/K⁺.</div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="txt-xs"><strong>Antibiótico inmediato (&lt;1 h):</strong> <span class="cloze">Ceftriaxona 50–100 mg/kg</span> EV (o IM si no hay VVP / traslado demorado) · <span class="cloze">Cefotaxima</span> en &lt;1 mes. <strong>NUNCA postergar por PL</strong> (PL contraindicada en shock/CID/púrpura progresiva).</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="txt-xs"><strong>Reanimar shock y buscar complicaciones:</strong> Bolos <span class="cloze">SF 0,9% o RL 10–20 mL/kg</span> reevaluando congestión/hepatomegalia + <strong>vasoactivos precoces</strong> (Adrenalina/Noradrenalina) + corregir hipoglicemia/hipocalcemia + <strong>Hidrocortisona</strong> si shock refractario.</div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="txt-xs"><strong>Salud Pública y UPC:</strong> Trasladar a <strong>UCIP</strong> · <strong>Notificación inmediata SEREMI (DS N° 7)</strong> ante la sola sospecha · Iniciar <strong>quimioprofilaxis</strong> a todos los contactos estrechos (&lt;24 h).</div></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error">🚨 Banderas Rojas — "No te puedes equivocar"</div>
+          <ul>
+            <li><strong>Ausencia de signos meníngeos NO descarta EMI:</strong> la meningococcemia pura sin meningitis es la forma más fulminante y de mayor mortalidad.</li>
+            <li><strong>Trampa del exantema precoz (UC p. 385):</strong> <span class="cloze">13–20%</span> inicia como rash maculopapular inespecífico → reevaluar piel completa cada hora y marcar bordes de lesiones.</li>
+            <li><strong>Tríada precoz de sepsis meningocócica antes de las petequias:</strong> <span class="cloze">dolor intenso de piernas/mialgias, manos/pies fríos y piel moteada/pálida</span> (preceden al rash en 4–8 h).</li>
+            <li><strong>Diarrea + shock febril:</strong> presentación clásica del <span class="cloze">serogrupo W</span> en Chile (no confundir con GEA banal!).</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning">🎯 Perlas Anti-Trampa EUNACOM / UC</div>
+          <ul>
+            <li><strong>¿Hacer PL en niño con púrpura fulminante y shock?</strong> <span class="cloze">NO — contraindicación absoluta</span> (riesgo herniación + hematoma epidural por CID + retraso fatal de ATB).</li>
+            <li><strong>Embarazada contacto estrecho:</strong> PROHIBIDO rifampicina y ciprofloxacino → elección es <span class="cloze">Ceftriaxona 250 mg IM dosis única</span>.</li>
+            <li><strong>EMI recurrente o serogrupo raro (Y/W/no tipificable):</strong> estudiar obligatoriamente <span class="cloze">déficit de complemento terminal (C5–C9 / CH50)</span> y descartar asplenia.</li>
+            <li><strong>Leucopenia en hemograma</strong> + <strong>ausencia de meningitis</strong> + <strong>púrpura rápida</strong> = predictores de altísima mortalidad (score pronóstico grave).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Fisiopatología Accionable: de Colonización a Púrpura Fulminante</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. Invasión Vascular y Tormenta de Endotoxina</div>
+            <ul>
+              <li><strong>Microbiología:</strong> <em>Neisseria meningitidis</em>, diplococo Gram (−) intracelular encapsulado (&gt;12 serogrupos; patógenos invasivos principales: <span class="cloze">A, B, C, W, X, Y</span>).</li>
+              <li><strong>Transmisión:</strong> persona a persona por <span class="cloze">gotitas respiratorias</span> desde portadores nasofaríngeos asintomáticos (pico de portación en adolescentes/adultos jóvenes). Incubación: <span class="cloze">2–10 días</span> (media 3–4 d).</li>
+              <li><strong>Virulencia:</strong> cápsula polisacárida evade opsonofagocitosis; <strong>pili tipo IV</strong> adhieren la bacteria al endotelio microvascular; liberación masiva de <strong>lipooligosacárido (LOS / endotoxina)</strong> gatilla TNF-α, IL-1, IL-6 e IL-12.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">2. Púrpura Fulminante, Miocardiopatía y Waterhouse-Friderichsen</div>
+            <ul>
+              <li><strong>Trombosis microvascular dérmica (PMID 28334263 / 17170624):</strong> la adhesión endotelial + endotoxina agota anticoagulantes naturales (<span class="cloze">Proteína C, Proteína S y Antitrombina III</span>) → CID + trombosis de vasos dérmicos → <strong>infarto hemorrágico cutáneo y necrosis acral</strong>.</li>
+              <li><strong>Fuga capilar masiva + Shock mixto:</strong> pérdida de volumen intravascular + depresión miocárdica directa (injuria miocárdica con <strong>troponina I elevada en ~23%</strong>, PMID 11497141) → riesgo de edema pulmonar si se sobrehidrata sin monitorización.</li>
+              <li><strong>Síndrome de Waterhouse-Friderichsen:</strong> trombosis y <span class="cloze">hemorragia suprarrenal bilateral</span> → insuficiencia suprarrenal aguda y shock refractario a catecolaminas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Epidemiología en Chile y Factores de Riesgo (Separados por Conducta)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">FR que Cambian Conducta / Estudio Inmunológico</div>
+            <ul>
+              <li><strong>Déficit de complemento terminal (<span class="cloze">C5–C9</span>) o properdina:</strong> riesgo 1.000–10.000× mayor de EMI y episodios recurrentes → pedir <span class="cloze">CH50 y AH50</span> tras recuperación.</li>
+              <li><strong>Asplenia anatómica o funcional</strong> (drepanocitosis, esplenectomía): alto riesgo de sepsis fulminante por encapsulados (requiere esquema vacunal especial gratuito MINSAL).</li>
+              <li><strong>Terapia inhibidora de C5 (<span class="cloze">Eculizumab / Ravulizumab</span>):</strong> requiere vacunación MenACWY + MenB previa y quimioprofilaxis según protocolo.</li>
+              <li><strong>Contacto estrecho con caso índice (&lt;7 días):</strong> obliga a <span class="cloze">quimioprofilaxis inmediata</span> y vigilancia estrecha de fiebre por 14 días.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Epidemiología Chile (UC p. 385) y FR de Vigilancia</div>
+            <ul>
+              <li><strong>Serogrupos predominantes en Chile:</strong> <span class="cloze">B y W</span>. El <strong>serogrupo W</strong> (clon hipervirulento ST-11) cursa más como <strong>meningococcemia fulminante</strong>, da <strong>diarrea/síntomas GI</strong> y tiene <strong>mayor letalidad</strong>; el <strong>serogrupo B</strong> predomina como meningitis.</li>
+              <li><strong>Distribución etaria actual:</strong> tras vacunación universal al año (MenACWY) y reciente MenB, los casos se concentran en <span class="cloze">&lt;1 año</span> (esquema incompleto) y adultos/adolescentes.</li>
+              <li><strong>Otros FR de exposición:</strong> hacinamiento (salas cuna, dormitorios universitarios, recintos militares), tabaquismo pasivo, infección viral respiratoria reciente (ej. Influenza), viaje al "cinturón de la meningitis" (África subsahariana).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA Y DX ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Espectro Clínico y Evolución Horaria de la Meningococcemia</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Fase Prodrómica (0–8 h · Trampa)</div>
+            <ul>
+              <li>Fiebre alta brusca, gran CEG, cefalea, vómitos, irritabilidad/letargo.</li>
+              <li><strong>Síntomas GI frecuentes (Serogrupo W):</strong> <span class="cloze">diarrea y dolor abdominal</span> simulando GEA.</li>
+              <li><strong>Signos precoces de sepsis:</strong> dolor intenso de extremidades, frialdad distal, llene capilar lento, piel moteada.</li>
+              <li>Exantema inicial maculopapular blanqueable en <span class="cloze">13–20%</span>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Fase Purpúrica / Shock (8–24 h)</div>
+            <ul>
+              <li><strong>Lesiones clásicas:</strong> <span class="cloze">petequias (&lt;2 mm) y púrpura (&gt;2 mm) estrelladas</span> que NO desaparecen a la vitropresión (test del vaso), predominio en extremidades y tronco.</li>
+              <li><strong>Púrpura fulminante:</strong> equimosis coalescentes, bulas hemorrágicas, necrosis cutánea simétrica distal.</li>
+              <li>Shock séptico (taquicardia, hipotensión = signo tardío en niños!), oliguria, acidosis láctica, CID.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Compromiso Meníngeo vs Mixto</div>
+            <ul>
+              <li><strong>Meningitis sola (~50%):</strong> cefalea, rigidez de nuca, fotofobia, vómitos, Kernig/Brudzinski; suele tener mejor pronóstico que sepsis pura.</li>
+              <li><strong>Meningococcemia pura (~10–20%):</strong> SIN signos meníngeos, progresión hiperaguda a shock y FMO (peor pronóstico).</li>
+              <li><strong>Mixta (~30–40%):</strong> shock/púrpura + compromiso meníngeo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Diagnóstico Diferencial del Exantema Petequial / Purpúrico Febril</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Entidad</th><th>Aspecto General y Fiebre</th><th>Distribución / Morfología Cutánea</th><th>Claves de Laboratorio / Conducta</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold txt-error">Meningococcemia</td>
+                <td><span class="cloze">Aspecto tóxico</span>, fiebre alta, letargo/shock, progresión en horas</td>
+                <td>Petequias → púrpura estrellada/equimosis rápida en extremidades/tronco (no blanquea)</td>
+                <td>Leucocitosis o <span class="cloze">leucopenia</span>, trombocitopenia, CID, PCR/PCT altas → <strong>Ceftriaxona YA</strong></td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Púrpura de Schönlein-Henoch (IgA)</td>
+                <td>Buen estado general, afebril o febrícula</td>
+                <td><span class="cloze">Púrpura palpable simétrica</span> en EEII y glúteos; artralgias + dolor abdominal</td>
+                <td><span class="cloze">Plaquetas normales o altas</span>, coagulación normal; controlar orina y PA</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">PTI (Trombocitopenia inmune)</td>
+                <td>Niño sano, afebril, post-viral (1–4 sem)</td>
+                <td>Petequias y equimosis mucocutáneas sin compromiso sistémico</td>
+                <td><span class="cloze">Trombocitopenia aislada</span>; resto del hemograma y coagulación normales</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Enterovirus / Parvovirus B19</td>
+                <td>Buen aspecto, perfusión normal, fiebre moderada</td>
+                <td>Petequias puntiformes estables o distribución "guante y calcetín" (Parvo B19)</td>
+                <td>PCR/PCT bajas, coagulación normal; observar y reevaluar evolución de lesiones</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Petequias mecánicas (tos/vómitos)</td>
+                <td>Buen aspecto, sin CEG ni shock</td>
+                <td>Estrictamente <span class="cloze">sobre la línea intermamilar (cara/cuello)</span>, no progresan</td>
+                <td>No progresan bajo observación; vigilar igualmente si fiebre alta o compromiso</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Otras sepsis / Leucemia / Rickettsia</td>
+                <td>Tóxico (neumococo, <em>S. aureus</em>, GAS) o subagudo (leucemia)</td>
+                <td>Púrpura + palidez/visceromegalia (LLA) o antecedente garrapata/viaje</td>
+                <td>Hemograma con frotis (blastos), HC; cubrir sepsis empíricamente si aspecto tóxico</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Estudio Diagnóstico (1ª y 2ª Línea) y Regla de Oro de la Punción Lumbar</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Laboratorio Inicial + Confirmación Microbiológica</div>
+            <ul>
+              <li><strong>Microbiología (antes de ATB solo si NO retrasa):</strong> <span class="cloze">1–2 hemocultivos aeróbicos</span> + <strong>sangre total en tubo EDTA para PCR <em>N. meningitidis</em></strong> (envío al <strong>ISP</strong> para confirmación y serogrupo; sigue positiva aun tras iniciar ATB!).</li>
+              <li><strong>Biopsia/raspado de lesión purpúrica (2ª línea en PF):</strong> PCR en piel tiene sensibilidad de <span class="cloze">100% vs 58,8%</span> en sangre (PMID 17503017) y permite genogrupificar incluso con cultivos negativizados por ATB.</li>
+              <li><strong>Gravedad y órganos blanco:</strong> hemograma (buscar <span class="cloze">leucopenia</span> y trombocitopenia), <strong>coagulación completa</strong> (TP, TTPK, fibrinógeno, dímero D → CID), GSV + lactato, glicemia, ELP (Ca²⁺ iónico, K⁺, Mg²⁺, Na⁺), creatinina, perfil hepático, <strong>troponina I</strong> si shock.</li>
+              <li><strong>Lo que NO sirve para descartar EMI:</strong> PCR/leucocitos normales en las primeras horas (cuadro hiperagudo) o ausencia de rigidez de nuca.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">⚠️ Contraindicaciones de Punción Lumbar en Meningococcemia</div>
+            <ul>
+              <li><strong>NO realizar PL en fase aguda si presenta cualquiera de:</strong>
+                <ul>
+                  <li><span class="cloze">Shock séptico o inestabilidad hemodinámica</span>.</li>
+                  <li><span class="cloze">Púrpura rápidamente progresiva o coagulopatía/CID</span> (plaquetas &lt;50.000 o TP/TTPK prolongados).</li>
+                  <li>Coma (GCS ≤8 o caída rápida), signos de HIC/papiledema, focalidad neurológica o crisis convulsivas activas/prolongadas.</li>
+                  <li>Insuficiencia respiratoria grave o infección cutánea en sitio de punción.</li>
+                </ul>
+              </li>
+              <li><strong>Conducta:</strong> iniciar <strong>Ceftriaxona inmediata</strong> tras hemocultivos y sangre para PCR; diferir la PL hasta estabilización (o confirmar por HC/PCR sangre/piel).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRATAMIENTO Y PREV. ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Manejo Inicial Calibrado a Nivel_Tx = Inicial + Derivación Urgente a UCIP</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. Antibioticoterapia Empírica Inmediata (&lt;1 hora)</div>
+            <ul>
+              <li><strong>Elección (UC pp. 386, 408, 744 y NICE NG240):</strong> <span class="cloze">Ceftriaxona EV 100 mg/kg/día</span> (50 mg/kg c/12 h o 100 mg/kg c/24 h; máx <span class="cloze">4 g/día</span>). Si no hay VVP o traslado se demora: <strong>Ceftriaxona IM</strong> (o Penicilina G IM según NICE prehospitalario).</li>
+              <li><strong>Menores de 1 mes (o infusión de Ca²⁺):</strong> <span class="cloze">Cefotaxima 200–300 mg/kg/día</span> c/6–8 h (evita precipitación cálcica y espesamiento biliar; asociar Ampicilina en &lt;2 m si duda de meningitis).</li>
+              <li><strong>Alergia grave (anafilaxia) a β-lactámicos:</strong> <span class="cloze">Meropenem 40 mg/kg c/8 h</span> (máx 2 g/dosis) o Cloranfenicol según protocolo infectología.</li>
+              <li><strong>Duración confirmada de EMI (UC Tabla 6 p. 408):</strong> <span class="cloze">5 a 7 días</span> EV (si se usó penicilina como terapia dirigida y el paciente no recibió ceftriaxona, dar erradicación de portación al alta con rifampicina/cipro; con ceftriaxona NO se requiere pues ya erradica portación!).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">2. Soporte de Shock Séptico, CID y Púrpura Fulminante</div>
+            <ul>
+              <li><strong>Vía aérea y O₂:</strong> O₂ 100% no reinhalación; umbral bajo de IOT en shock refractario/FMO/agotamiento (ketamina/fentanilo, evitar etomidato por supresión suprarrenal).</li>
+              <li><strong>Fluidos cautelosos (NICE NG240 / SSC):</strong> bolos de <span class="cloze">SF 0,9% o RL 10–20 mL/kg</span> reevaluando perfusión, crépitos y hepatomegalia (alto riesgo de edema pulmonar por fuga capilar + disfunción miocárdica).</li>
+              <li><strong>Vasoactivos precoces:</strong> iniciar por VVP/IO si persiste hipoperfusión tras 40 mL/kg → <span class="cloze">Adrenalina</span> (shock frío) o <span class="cloze">Noradrenalina</span> (shock caliente).</li>
+              <li><strong>Trastornos metabólicos y suprarrenales:</strong> corregir <span class="cloze">hipoglicemia, hipocalcemia e hipokalemia</span>; en shock refractario a catecolaminas administrar <span class="cloze">Hidrocortisona 2 mg/kg EV</span> bolo (sospecha Waterhouse-Friderichsen).</li>
+              <li><strong>Coagulopatía y extremidades:</strong> transfundir PFC/crioprecipitado/plaquetas si sangrado activo. <strong>NO realizar amputaciones ni fasciotomías precipitadas en fase aguda</strong> (PMID 21966303: esperar demarcación definitiva salvo sd. compartimental real).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Salud Pública Chile (DS N° 7/2019), Quimioprofilaxis y Vacunación PNI 2026</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Notificación, Aislamiento y Quién Recibe Quimioprofilaxis</div>
+            <ul>
+              <li><strong>Notificación Obligatoria (DS N° 7):</strong> <span class="cloze">INMEDIATA</span> por vía más expedita a SEREMI de Salud ante la <strong>sola sospecha clínica</strong> + envío muestra/cepa a ISP.</li>
+              <li><strong>Aislamiento:</strong> precauciones de <span class="cloze">gotitas</span> (mascarilla quirúrgica + protección ocular) hasta completar <span class="cloze">24 horas</span> de antibiótico efectivo.</li>
+              <li><strong>Contactos estrechos (UC pp. 386, 409):</strong> convivientes bajo mismo techo en los <span class="cloze">7 días previos</span>, contacto cercano <span class="cloze">&gt;8 horas</span> (o transporte prolongado), compañeros/educadores de <strong>sala cuna/jardín infantil</strong>, y personal de salud con exposición directa a secreciones respiratorias (IOT, aspiración, RCP) sin EPP.</li>
+              <li><strong>Momento ideal:</strong> administrar en <span class="cloze">&lt;24 horas</span> (la mayoría de casos secundarios ocurren en <span class="cloze">&lt;72 h</span>; útil hasta 14 días).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Esquemas de Quimioprofilaxis (UC p. 409) y Vacunas PNI 2026</div>
+            <ul>
+              <li><strong>Rifampicina VO (elección pediátrica Chile):</strong> <span class="cloze">10 mg/kg/dosis c/12 h × 2 días</span> (20 mg/kg/d, máx 600 mg/dosis; &lt;1 mes: 5 mg/kg c/12 h × 2 d). <em>Contraindicada en embarazo</em>; tiñe orina/lágrimas naranja e interfiere con ACO.</li>
+              <li><strong>Ceftriaxona IM dosis única (elección en embarazadas):</strong> <span class="cloze">125 mg IM</span> (&lt;12 años UC / &lt;15 años Red Book) o <span class="cloze">250 mg IM</span> (≥12–15 años y adultos).</li>
+              <li><strong>Ciprofloxacino VO dosis única:</strong> <span class="cloze">20 mg/kg</span> (máx <span class="cloze">500 mg</span>) × 1 vez (1ª línea en NICE NG240 todas las edades; en Chile usado sobre todo en adultos no embarazadas).</li>
+              <li><strong>Vacunación PNI Chile 2026:</strong> <span class="cloze">MenB (Bexsero®) 2, 4 y 18 meses</span> + <span class="cloze">MenACWY (Nimenrix®) 12 meses</span> + gratuito en grupos de riesgo (asplenia, déficit complemento).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Complicaciones, Secuelas y Seguimiento Post-Alta</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard"><strong>Complicaciones Agudas:</strong> Shock séptico refractario, CID, púrpura fulminante con necrosis acral/digital, injuria miocárdica, LRA, Waterhouse-Friderichsen, edema pulmonar, artritis reactiva/séptica o pericarditis tardía (inmunomediada día 4–10).</div>
+          <div class="subcard"><strong>Secuelas a Largo Plazo (~15–20%):</strong> <span class="cloze">Hipoacusia neurosensorial</span> (si meningitis asociada → audiometría/PEATC obligatoria), amputaciones/cicatrices extensas, déficit neurocognitivo, epilepsia, daño renal crónico.</div>
+          <div class="subcard"><strong>Estudio Inmunológico Post-Recuperación:</strong> En EMI recurrente, antecedentes familiares o serogrupo inusual → solicitar <span class="cloze">CH50, AH50</span> (descartar déficit C5–C9) y revisar vacunación MenB + MenACWY.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR / ALGORITMO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <div class="sec-title" style="margin:0;">🧭 Decisor Interactivo — Urgencia Meningococcemia y Quimioprofilaxis</div>
+            <div class="txt-xs txt-muted">Calcula dosis inmediatas UC/MINSAL, semáforo de PL y profilaxis de contactos.</div>
+          </div>
+          <div class="seg-group">
+            <button type="button" id="btnModeUrg" class="btn-active">A. Urgencia / ATB</button>
+            <button type="button" id="btnModeProf">B. Quimioprofilaxis</button>
+          </div>
+        </div>
+
+        <!-- PANEL A: URGENCIA -->
+        <div id="panelUrg" class="stack-sm">
+          <div class="grid grid-4 txt-xs">
+            <div>
+              <label class="fw-semi" for="mcKg">Peso (kg)</label>
+              <input id="mcKg" type="number" min="2" max="85" step="0.5" value="12" />
+            </div>
+            <div>
+              <label class="fw-semi" for="mcAgeM">Edad (meses)</label>
+              <input id="mcAgeM" type="number" min="0" max="216" step="1" value="10" />
+            </div>
+            <div>
+              <label class="fw-semi" for="mcAccess">Acceso vascular</label>
+              <select id="mcAccess">
+                <option value="iv" selected>VVP / IO disponible</option>
+                <option value="noiv">Sin VVP (traslado / difícil)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi" for="mcAllergy">Alergia grave β-lactámicos</label>
+              <select id="mcAllergy">
+                <option value="no" selected>No</option>
+                <option value="yes">Sí (Anafilaxia previa)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-2 txt-xs">
+            <div class="subcard">
+              <div class="fw-semi txt-error">Signos de Gravedad / Contraindicación PL</div>
+              <label class="check-row"><input type="checkbox" id="mcShock" checked /> <span>Shock séptico / hipoperfusión / hipotensión</span></label>
+              <label class="check-row"><input type="checkbox" id="mcPurpura" checked /> <span>Púrpura progresiva / sospecha CID</span></label>
+              <label class="check-row"><input type="checkbox" id="mcCns" /> <span>Coma, focalidad o signos de HIC</span></label>
+            </div>
+            <div class="subcard">
+              <div class="fw-semi txt-warning">Escenario Clínico Adicional</div>
+              <label class="check-row"><input type="checkbox" id="mcRefract" /> <span>Shock refractario a fluidos y catecolaminas</span></label>
+              <label class="check-row"><input type="checkbox" id="mcMening" /> <span>Signos meníngeos francos (duda MBA neumococo)</span></label>
+              <label class="check-row"><input type="checkbox" id="mcRecurrent" /> <span>2° episodio EMI o serogrupo raro (estudiar complemento)</span></label>
+            </div>
+          </div>
+          <div id="urgTiles" class="grid grid-4 txt-xs"></div>
+          <div id="urgPlan" class="box-tint tint-error stack-sm txt-xs"></div>
+        </div>
+
+        <!-- PANEL B: QUIMIOPROFILAXIS -->
+        <div id="panelProf" class="stack-sm hidden">
+          <div class="grid grid-4 txt-xs">
+            <div>
+              <label class="fw-semi" for="prAgeY">Edad del contacto (años)</label>
+              <input id="prAgeY" type="number" min="0" max="80" step="0.5" value="4" />
+            </div>
+            <div>
+              <label class="fw-semi" for="prKg">Peso del contacto (kg)</label>
+              <input id="prKg" type="number" min="2" max="100" step="0.5" value="16" />
+            </div>
+            <div>
+              <label class="fw-semi" for="prType">Tipo de exposición</label>
+              <select id="prType">
+                <option value="home" selected>Conviviente / mismo techo (≥7 d)</option>
+                <option value="daycare">Sala cuna / jardín infantil</option>
+                <option value="hcw">Personal salud (IOT/secreciones sin EPP)</option>
+                <option value="casual">Contacto casual breve (&lt;8 h, sin secreciones)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi" for="prGuide">Criterio de referencia</label>
+              <select id="prGuide">
+                <option value="chile" selected>UC / MINSAL Chile</option>
+                <option value="nice">NICE NG240 (2024)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-2 txt-xs">
+            <label class="check-row subcard"><input type="checkbox" id="prPreg" /> <span>Contacto embarazada o en lactancia</span></label>
+            <label class="check-row subcard"><input type="checkbox" id="prNeo" /> <span>Recién nacido (&lt;1 mes de vida)</span></label>
+          </div>
+          <div id="profPlan" class="box-tint tint-primary stack-sm txt-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Manual Pediatría UC vs MINSAL Chile / NICE NG240 (2024)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Punto Clínico</th><th class="only-uc">Criterio Manual UC / MINSAL Chile</th><th class="only-eunacom">Actualización NICE NG240 (2024) / Evidencia</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">ATB Prehospitalario si traslado demora</td>
+                <td class="only-uc">UC p. 386: sospecha en SU → hemocultivos e inicio inmediato de <strong>Ceftriaxona EV</strong> (o IM si sin acceso) sin esperar confirmación bacteriológica.</td>
+                <td class="only-eunacom"><strong>NICE NG240 (2024):</strong> si hay retraso en traslado hospitalario ante sospecha de meningococcemia, administrar de inmediato <span class="cloze">Bencilpenicilina IM/EV o Ceftriaxona IM/EV</span> en atención primaria/ambulancia.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Dexametasona en Meningococcemia</td>
+                <td class="only-uc">UC p. 408: dexametasona reduce hipoacusia sobre todo en <em>H. influenzae</em> b; individualizar en MBA de etiología no aclarada antes/con 1ª dosis ATB.</td>
+                <td class="only-eunacom"><strong>NICE NG240 (2024):</strong> <span class="cloze">NO administrar dexametasona en meningococcemia sin meningitis</span> (no mejora sobrevida; en shock refractario a catecolaminas usar <strong>hidrocortisona</strong> a dosis de estrés).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">1ª Línea Quimioprofilaxis en Niños</td>
+                <td class="only-uc">UC p. 409 / MINSAL: <span class="cloze">Rifampicina VO 20 mg/kg/día c/12 h × 2 días</span> se prefiere en niños; Ceftriaxona IM en embarazadas (125 mg &lt;12a, 250 mg ≥12a); Ciprofloxacino 20 mg/kg máx 500 mg DU.</td>
+                <td class="only-eunacom"><strong>NICE NG240 (2024):</strong> recomienda <span class="cloze">Ciprofloxacino VO dosis única como 1ª línea en todas las edades</span> (&lt;1a: 30 mg/kg máx 125 mg; 1–4a: 125 mg; 5–11a: 250 mg; ≥12a: 500 mg) por mayor adherencia y erradicación inmediata.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Vacunación MenB en PNI Chile</td>
+                <td class="only-uc">UC pp. 373, 409 (escrito al inicio 2023–2024): menciona incorporación de Bexsero® a los 2 y 4 meses (julio 2023) y MenACWY a los 12 meses.</td>
+                <td class="only-eunacom"><strong>PNI Chile 2025–2026 vigente:</strong> esquema completo de <span class="cloze">MenB = 2, 4 y refuerzo a los 18 meses</span> (para cohorte nacida desde 1 mayo 2023) + <span class="cloze">MenACWY a los 12 meses</span>.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Confirmación en Púrpura Fulminante con ATB previos</td>
+                <td class="only-uc">UC pp. 386, 407: hemocultivos, LCR (si sin contraindicación) y envío de muestra al <strong>ISP</strong> para PCR múltiple bacteriana.</td>
+                <td class="only-eunacom"><strong>Biopsia/raspado cutáneo de lesión purpúrica (PMID 17503017):</strong> PCR en piel alcanza <span class="cloze">100% de sensibilidad vs 58,8%</span> en sangre y mantiene positividad tras inicio de antibióticos.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Manejo Quirúrgico de Necrosis Acral</td>
+                <td class="only-uc">Manejo en UCIP con equipo multidisciplinario (cirugía infantil/traumatología/quemados).</td>
+                <td class="only-eunacom"><strong>Evidencia ortopédica pediátrica (PMID 21966303):</strong> <span class="cloze">NO realizar amputaciones ni fasciotomías precoces de rutina</span> en fase aguda (empeoran perfusión); esperar demarcación tras estabilización (media ~4 sem).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin:0;">🎯 Casos Clínicos UC + EUNACOM (Calibrados a Impacto 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong> · Los errores generan automáticamente tu comando <code>log-error</code>.</div>
+        </div>
+        <button id="btnResetQuiz" type="button">🔄 Reiniciar casos</button>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="card box-tint tint-warning stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-warning">📝 Comandos listos para registrar errores en tu Bitácora</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => {
+      if (!recallOn) return;
+      el.classList.toggle('revealed');
+      updateRecall();
+    }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // Decisor switches
+    const btnModeUrg = document.getElementById('btnModeUrg');
+    const btnModeProf = document.getElementById('btnModeProf');
+    const panelUrg = document.getElementById('panelUrg');
+    const panelProf = document.getElementById('panelProf');
+    btnModeUrg.addEventListener('click', () => {
+      btnModeUrg.classList.add('btn-active'); btnModeProf.classList.remove('btn-active');
+      panelUrg.classList.remove('hidden'); panelProf.classList.add('hidden');
+    });
+    btnModeProf.addEventListener('click', () => {
+      btnModeProf.classList.add('btn-active'); btnModeUrg.classList.remove('btn-active');
+      panelProf.classList.remove('hidden'); panelUrg.classList.add('hidden');
+    });
+
+    function calcUrg() {
+      const kg = Math.max(2, Math.min(85, parseFloat(document.getElementById('mcKg').value) || 12));
+      const ageM = Math.max(0, Math.min(216, parseInt(document.getElementById('mcAgeM').value, 10) || 10));
+      const acc = document.getElementById('mcAccess').value;
+      const allergy = document.getElementById('mcAllergy').value;
+      const shock = document.getElementById('mcShock').checked;
+      const purpura = document.getElementById('mcPurpura').checked;
+      const cns = document.getElementById('mcCns').checked;
+      const refract = document.getElementById('mcRefract').checked;
+      const mening = document.getElementById('mcMening').checked;
+      const recurrent = document.getElementById('mcRecurrent').checked;
+
+      const ctxDose = Math.min(2000, Math.round(kg * 50));
+      const ctxDay = Math.min(4000, Math.round(kg * 100));
+      const cfotaxDose = Math.min(2000, Math.round(kg * 50));
+      const meroDose = Math.min(2000, Math.round(kg * 40));
+      const vancoDose = Math.min(1000, Math.round(kg * 15));
+      const bolus10 = Math.round(kg * 10);
+      const bolus20 = Math.round(kg * 20);
+      const hydro = Math.min(100, Math.round(kg * 2));
+
+      let abxTitle = `Ceftriaxona ${ctxDose} mg c/12h`;
+      let abxSub = `(${ctxDay} mg/día · máx 4 g/d) ${acc === 'noiv' ? '→ DAR IM YA' : 'EV'}`;
+      if (allergy === 'yes') {
+        abxTitle = `Meropenem ${meroDose} mg c/8h`;
+        abxSub = '40 mg/kg/dosis EV (máx 2 g/dosis)';
+      } else if (ageM < 1) {
+        abxTitle = `Cefotaxima ${cfotaxDose} mg c/6–8h`;
+        abxSub = 'Preferir en <1 mes (+ Ampicilina si duda MBA)';
+      }
+
+      const plBlocked = shock || purpura || cns;
+      const plText = plBlocked ? 'CONTRAINDICADA AHORA' : 'Evaluar tras estabilizar';
+      const plCls = plBlocked ? 'txt-error' : 'txt-success';
+
+      document.getElementById('urgTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">ATB Inmediato (&lt;1 h)</div><div class="stat-val txt-primary">${abxTitle}</div><div class="txt-muted">${abxSub}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Punción Lumbar</div><div class="stat-val ${plCls}">${plText}</div><div class="txt-muted">${plBlocked ? 'NUNCA retrasar ATB ni arriesgar herniación/CID' : 'Si sin contraindicaciones'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Bolo Cristaloides</div><div class="stat-val ${shock ? 'txt-error' : 'txt-warning'}">${shock ? `${bolus10}–${bolus20} mL` : 'Mantención isotónica'}</div><div class="txt-muted">${shock ? '10–20 mL/kg SF/RL reevaluando congestión' : 'Vigilar SIADH si meningitis'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Aislamiento / DS 7</div><div class="stat-val txt-warning">Gotitas 24 h</div><div class="txt-muted">ENO INMEDIATA SEREMI + PCR ISP</div></div>
+      `;
+
+      const steps = [];
+      steps.push(`<strong>1. Aislamiento y Muestras (Min 0):</strong> Precaución de <strong>gotitas</strong> (hasta 24 h de ATB efectivo). Tomar hemocultivo + sangre total EDTA para <strong>PCR ISP</strong> + hemograma, coagulación/fibrinógeno, GSV/lactato, HGT y Ca²⁺ iónico.`);
+      if (acc === 'noiv') {
+        steps.push(`<strong>2. Sin VVP — NO demorar:</strong> Administrar <strong>${allergy === 'yes' ? 'acceso IO urgente para Meropenem' : `Ceftriaxona ${ctxDose} mg IM inmediata`}</strong> mientras se instala VVP o <strong>acceso intraóseo (IO)</strong>.`);
+      } else {
+        steps.push(`<strong>2. Antibiótico EV (&lt;1 h):</strong> <strong>${abxTitle}</strong> (${abxSub}).${mening ? ` Como hay signos meníngeos y duda de <em>S. pneumoniae</em> resistente, agregar <strong>Vancomicina ${vancoDose} mg EV c/6 h</strong> (60 mg/kg/día) hasta resultado microbiológico.` : ''}`);
+      }
+      if (plBlocked) {
+        steps.push(`<strong>3. Punción Lumbar DIFERIDA:</strong> Contraindicada en fase aguda por ${[shock && 'shock', purpura && 'púrpura/CID', cns && 'coma/HIC/focalidad'].filter(Boolean).join(' + ')}. Confirmar vía HC, PCR sangre o biopsia/raspado de piel (sensibilidad PCR 100%).`);
+      } else {
+        steps.push(`<strong>3. Punción Lumbar:</strong> Sin contraindicaciones marcadas → puede realizarse si el paciente está hemodinámicamente estable y SIN retrasar el antibiótico.`);
+      }
+      if (shock || refract) {
+        steps.push(`<strong>4. Reanimación Hemodinámica:</strong> Bolos de SF 0,9% o RL <strong>${bolus10}–${bolus20} mL (10–20 mL/kg)</strong> reevaluando perfusión, crépitos y hepatomegalia. Inicio precoz de <strong>Adrenalina</strong> (shock frío) o <strong>Noradrenalina</strong> (shock caliente).${refract ? ` <strong>SHOCK REFRACTARIO:</strong> administrar <strong>Hidrocortisona ${hydro} mg EV bolo (2 mg/kg)</strong> por sospecha de hemorragia suprarrenal (Waterhouse-Friderichsen) y solicitar troponina/eco cardíaca.` : ''}`);
+      }
+      if (recurrent) {
+        steps.push(`<strong>5. Alerta Inmunológica:</strong> Episodio recurrente o serogrupo raro → programar <strong>CH50 y AH50</strong> tras recuperación para descartar <strong>déficit de complemento terminal (C5–C9)</strong> y confirmar esquema MenB + MenACWY.`);
+      } else {
+        steps.push(`<strong>5. Traslado y Salud Pública:</strong> Derivar urgente a <strong>UCIP</strong>, realizar <strong>notificación inmediata SEREMI (DS N° 7)</strong> y activar quimioprofilaxis a todos los contactos estrechos en &lt;24 h.`);
+      }
+
+      const plan = document.getElementById('urgPlan');
+      plan.className = `box-tint ${shock || purpura || refract ? 'tint-error' : 'tint-warning'} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 PLAN DE ACCIÓN INMEDIATO (${kg} kg · ${ageM} meses)</div><ul>${steps.map(s => `<li>${s}</li>`).join('')}</ul>`;
+    }
+
+    function calcProf() {
+      const ageY = Math.max(0, Math.min(80, parseFloat(document.getElementById('prAgeY').value) || 4));
+      const kg = Math.max(2, Math.min(100, parseFloat(document.getElementById('prKg').value) || 16));
+      const typ = document.getElementById('prType').value;
+      const guide = document.getElementById('prGuide').value;
+      const preg = document.getElementById('prPreg').checked;
+      const neo = document.getElementById('prNeo').checked;
+
+      const plan = document.getElementById('profPlan');
+      if (typ === 'casual') {
+        plan.className = 'box-tint tint-success stack-sm txt-xs';
+        plan.innerHTML = `
+          <div class="fw-bold txt-sm">✅ NO REQUIERE QUIMIOPROFILAXIS (Contacto Casual de Bajo Riesgo)</div>
+          <ul>
+            <li>El contacto breve (&lt;8 h) sin convivencia ni exposición directa a secreciones respiratorias NO tiene indicación de antibióticos profilácticos.</li>
+            <li><strong>Conducta:</strong> Tranquilizar a la familia y educar signos de alarma (fiebre brusca, cefalea intensa, petequias/púrpura) durante los próximos 14 días.</li>
+          </ul>`;
+        return;
+      }
+
+      const bullets = [];
+      let title = '🚨 CONTACTO ESTRECHO — INDICAR QUIMIOPROFILAXIS INMEDIATA (<24 h)';
+      const rifDose = Math.min(600, Math.round(kg * (neo ? 5 : 10)));
+      const ciproChile = Math.min(500, Math.round(kg * 20));
+      let ciproNice = '500 mg';
+      if (ageY < 1) ciproNice = `${Math.min(125, Math.round(kg * 30))} mg (30 mg/kg, máx 125 mg)`;
+      else if (ageY < 5) ciproNice = '125 mg';
+      else if (ageY < 12) ciproNice = '250 mg';
+      const ctxIm = ageY < 12 ? '125 mg IM' : '250 mg IM';
+
+      if (preg) {
+        bullets.push(`<strong>1ª Línea obligatoria en embarazo/lactancia:</strong> <strong>Ceftriaxona 250 mg IM dosis única</strong> (segura y 100% eficaz para erradicar portación).`);
+        bullets.push(`<strong>Evitar:</strong> Rifampicina (teratogenicidad/hemorragia neonatal) y Ciprofloxacino (evitar en embarazo).`);
+      } else if (guide === 'chile') {
+        if (ageY < 18) {
+          bullets.push(`<strong>1ª Línea Pediátrica (UC p. 409 / MINSAL):</strong> <strong>Rifampicina VO ${rifDose} mg c/12 h por 2 días</strong> (${neo ? '5 mg/kg/dosis en <1 mes' : '10 mg/kg/dosis, máx 600 mg/dosis'}). Avisar coloración anaranjada de orina/lágrimas.`);
+          bullets.push(`<strong>Alternativa dosis única (si mala tolerancia/adherencia):</strong> <strong>Ceftriaxona ${ctxIm} DU</strong> o <strong>Ciprofloxacino ${ciproChile} mg VO DU</strong> (20 mg/kg, máx 500 mg).`);
+        } else {
+          bullets.push(`<strong>1ª Línea Adulto (MINSAL/UC):</strong> <strong>Ciprofloxacino 500 mg VO dosis única</strong> o <strong>Rifampicina 600 mg VO c/12 h × 2 días</strong> (interfiere con anticonceptivos orales!) o <strong>Ceftriaxona 250 mg IM DU</strong>.`);
+        }
+      } else {
+        bullets.push(`<strong>1ª Línea NICE NG240 (2024 — todas las edades):</strong> <strong>Ciprofloxacino VO ${ciproNice} dosis única</strong> (se puede triturar comprimido si falta suspensión para no retrasar).`);
+        bullets.push(`<strong>Alternativas NICE:</strong> Rifampicina VO ${rifDose} mg c/12 h × 2 días (si sospecha resistencia a quinolonas) o Ceftriaxona ${ctxIm} DU.`);
+      }
+      bullets.push(`<strong>Vigilancia activa:</strong> aunque reciba profilaxis, consultar de inmediato en Urgencia si aparece fiebre, cefalea o exantema petequial en los siguientes 14 días (mayor riesgo &lt;72 h).`);
+
+      plan.className = 'box-tint tint-warning stack-sm txt-xs';
+      plan.innerHTML = `<div class="fw-bold txt-sm">${title}</div><ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul>`;
+    }
+
+    ['mcKg','mcAgeM','mcAccess','mcAllergy','mcShock','mcPurpura','mcCns','mcRefract','mcMening','mcRecurrent'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcUrg);
+      document.getElementById(id).addEventListener('change', calcUrg);
+    });
+    ['prAgeY','prKg','prType','prGuide','prPreg','prNeo'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcProf);
+      document.getElementById(id).addEventListener('change', calcProf);
+    });
+    calcUrg();
+    calcProf();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Lactante de 9 meses (9 kg), con calendario PNI incompleto, consulta en Urgencia por fiebre de 39,5 °C desde hace 6 horas, decaimiento extremo y 3 episodios de diarrea acuosa. Al examen está pálido, extremidades frías, llene capilar de 4 segundos, FC 185 lpm, PA 68/40 mmHg, sin rigidez de nuca, y aparecen 12 lesiones purpúricas estrelladas en piernas y tronco que no desaparecen a la vitropresión. ¿Cuál es la conducta INMEDIATA más correcta?',
+        options: [
+          'Realizar punción lumbar diagnóstica inmediata antes de administrar antibióticos para no alterar el cultivo de LCR.',
+          'Observar en sala de rehidratación oral con SRO por sospecha de gastroenteritis viral con petequias inespecíficas.',
+          'Instalar aislamiento de gotitas, asegurar VVP/IO, tomar hemocultivo y sangre para PCR ISP, administrar Ceftriaxona EV inmediata (100 mg/kg/día) SIN realizar punción lumbar, reanimar el shock con cristaloides y notificar de inmediato a SEREMI (DS N° 7).',
+          'Solicitar radiografía de abdomen y esperar resultados de hemograma y PCR antes de iniciar antibióticos.'
+        ],
+        correct: 2,
+        explain: 'Meningococcemia fulminante (probable serogrupo W en Chile, que suele cursar con diarrea y sin signos meníngeos; UC p. 385). La PL está CONTRAINDICADA por shock y púrpura progresiva. NUNCA retrasar Ceftriaxona (<1 h), aislar por gotitas 24 h y notificar de inmediato (DS N° 7).',
+        errEscenario: 'Lactante 9m con fiebre, diarrea, shock y purpura no blanqueable sin rigidez de nuca',
+        errPerla: 'Meningococcemia con shock/purpura: NO hacer PL (contraindicada), iniciar Ceftriaxona inmediata + gotitas 24h + reanimar shock + ENO inmediata DS 7'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Preescolar de 4 años consulta por lesiones purpúricas palpables y simétricas en ambas piernas y glúteos de 24 horas de evolución, acompañadas de dolor en ambos tobillos y dolor abdominal cólico leve. Está afebril, de excelente aspecto general, hemodinámicamente estable, con plaquetas de 360.000/mm³ y TP/TTPK normales. ¿Cuál es el diagnóstico más probable?',
+        options: [
+          'Púrpura de Schönlein-Henoch (vasculitis por IgA).',
+          'Meningococcemia en fase de púrpura fulminante.',
+          'Púrpura trombocitopénico inmune (PTI) agudo.',
+          'Leucemia linfoblástica aguda con coagulación intravascular diseminada.'
+        ],
+        correct: 0,
+        explain: 'Púrpura palpable simétrica en EEII/glúteos + artralgias + dolor abdominal en niño afebril de buen aspecto con plaquetas y coagulación normales = Púrpura de Schönlein-Henoch (UC p. 379). No confundir con meningococcemia (tóxico/febril) ni PTI (trombocitopenia aislada).',
+        errEscenario: 'Preescolar 4a afebril de buen aspecto con purpura palpable simetrica en EEII/gluteos, artralgias y plaquetas 360.000',
+        errPerla: 'Purpura palpable simetrica EEII/gluteos + buen estado general + plaquetas normales = Purpura de Schonlein-Henoch (no meningococcemia ni PTI)'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Se confirma meningococcemia por Neisseria meningitidis en un lactante de 11 meses. Su madre está embarazada de 24 semanas y convive con él. ¿Qué esquema de quimioprofilaxis post-exposición es el de elección para la madre según el Manual UC (p. 409) y normas MINSAL?',
+        options: [
+          'Rifampicina 600 mg VO cada 12 horas por 2 días.',
+          'Ceftriaxona 250 mg IM en dosis única.',
+          'Ciprofloxacino 500 mg VO en dosis única.',
+          'No requiere quimioprofilaxis porque el caso índice ya inició antibióticos.'
+        ],
+        correct: 1,
+        explain: 'En embarazadas contactos estrechos, tanto Rifampicina como Ciprofloxacino deben evitarse; el fármaco de elección absoluto es Ceftriaxona 250 mg IM en dosis única (UC p. 409 / MINSAL / NICE NG240), idealmente en <24 horas.',
+        errEscenario: 'Madre embarazada de 24 semanas conviviente de lactante con meningococcemia confirmada',
+        errPerla: 'Quimioprofilaxis meningococica en embarazada: eleccion = Ceftriaxona 250 mg IM dosis unica (evitar rifampicina y ciprofloxacino)'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Escolar de 7 años con meningococcemia fulminante ingresa a UCIP en shock séptico con púrpura extensa. Recibió Ceftriaxona EV en los primeros 20 minutos, 60 mL/kg de cristaloides isotónicos y se encuentra con infusión ascendente de adrenalina y noradrenalina, persistiendo hipotenso (PA 64/36 mmHg) y con hipoglicemia refractaria. ¿Qué complicación fisiopatológica debes sospechar y qué fármaco agregar?',
+        options: [
+          'Síndrome de secreción inapropiada de ADH (SIADH): restringir fluidos a 50% y administrar furosemida.',
+          'Reacción anafiláctica a ceftriaxona: suspender antibiótico e indicar clorfenamina.',
+          'Síndrome de Waterhouse-Friderichsen (hemorragia suprarrenal bilateral): administrar Hidrocortisona EV en dosis de estrés (2 mg/kg bolo) y evaluar función miocárdica.',
+          'Hematoma subdural agudo: realizar punción lumbar descompresiva.'
+        ],
+        correct: 2,
+        explain: 'El shock séptico meningocócico refractario a fluidos y catecolaminas acompañado de hipoglicemia obliga a sospechar insuficiencia suprarrenal aguda por hemorragia suprarrenal bilateral (Síndrome de Waterhouse-Friderichsen) → administrar Hidrocortisona EV (2 mg/kg bolo) y evaluar disfunción miocárdica (troponina/eco).',
+        errEscenario: 'Escolar 7a con meningococcemia en shock refractario a fluidos y catecolaminas con hipoglicemia',
+        errPerla: 'Shock meningococico refractario a catecolaminas: sospechar Waterhouse-Friderichsen (hemorragia suprarrenal) -> agregar Hidrocortisona EV 2 mg/kg'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Adolescente de 14 años consulta por su SEGUNDO episodio en 3 años de enfermedad meningocócica invasora (ambas veces por serogrupos poco habituales). Superada la fase aguda en UCIP con Ceftriaxona por 7 días, ¿qué estudio inmunológico es obligatorio solicitar y qué medida preventiva corresponde?',
+        options: [
+          'Test del sudor y radiografía de tórax para descartar fibrosis quística.',
+          'Solo repetir hemocultivos a los 30 días sin necesidad de estudio inmunológico.',
+          'Biopsia de médula ósea para descartar aplasia medular.',
+          'Estudio de vía clásica y alternativa del complemento (CH50 y AH50) para descartar déficit de complemento terminal (C5–C9), además de asegurar vacunación MenACWY + MenB gratuita por programa de condiciones especiales MINSAL.'
+        ],
+        correct: 3,
+        explain: 'La EMI recurrente o causada por serogrupos inusuales es la manifestación clásica del déficit del complejo de ataque a membrana del complemento (C5–C9) o properdina (UC p. 403). Obliga a solicitar CH50/AH50 y asegurar esquema vacunal MenACWY + MenB gratuito del PNI para condiciones especiales.',
+        errEscenario: 'Adolescente 14a con segundo episodio de enfermedad meningococica invasora por serogrupo inusual',
+        errPerla: 'EMI recurrente o serogrupo raro: estudiar obligatoriamente deficit de complemento terminal C5-C9 (CH50/AH50) y vacunar MenACWY + MenB'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Meningococcemia (HOSP-30)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-30" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

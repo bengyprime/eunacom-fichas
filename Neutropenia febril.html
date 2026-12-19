@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-34" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 316, 326–334, 744–745) · PINDA Chile / Santolaya · Lehrnbecher JCO 2023 · GES N° 14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-34 · Neutropenia Febril — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-34 · Imp 4</span>
+            <h1>Neutropenia Febril Pediátrica</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (pp. 316, 326–334, 744–745) · PINDA Chile / Santolaya · Lehrnbecher JCO 2023 · GES N° 14</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y Riesgo PINDA</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica, Focos y Estudio</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 ATB &lt;1 h y Escalamiento</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor RAN / Santolaya</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ PINDA vs JCO 2023</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Emergencia oncológica absoluta (PINDA / GES N° 14):</strong> Todo niño con cáncer/quimioterapia que consulta con <strong>fiebre</strong> (PINDA: <strong>≥38,5 °C</strong> única o dos ≥38,0 °C en ≥1 h; IDSA: ≥38,3 °C) y <strong>RAN &lt;500/mm³</strong> (o &lt;1.000 con caída esperada &lt;500) requiere <strong>hemocultivos periférico + CVC</strong> e inicio de <strong>ATB EV antipseudomónico en &lt;60 minutos</strong> (<strong>NUNCA esperar resultado del hemograma si está inestable</strong>). <strong>PROHIBIDO tacto rectal, termómetro rectal, enemas y supositorios.</strong>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">8 Números y Cortes de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Definición Neutropenia</div>
+            <div class="stat-val txt-error"><span class="cloze">RAN &lt;500/mm³</span></div>
+            <div class="txt-xs txt-muted">O &lt;1.000 cayendo &lt;500 en 24–48 h</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Fiebre (PINDA vs IDSA)</div>
+            <div class="stat-val txt-warning"><span class="cloze">≥38,5 °C</span> / <span class="cloze">≥38,3 °C</span></div>
+            <div class="txt-xs txt-muted">O dos ≥38,0 °C separadas ≥1 h</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ventana ATB (Hora Dorada)</div>
+            <div class="stat-val txt-error"><span class="cloze">&lt; 60 minutos</span></div>
+            <div class="txt-xs txt-muted">Antipseudomónico EV inmediato</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">PCR Alto Riesgo (Santolaya)</div>
+            <div class="stat-val txt-primary"><span class="cloze">≥ 90 mg/L</span></div>
+            <div class="txt-xs txt-muted">RR <span class="cloze">4,2</span> de IBI (criterio mayor)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Combinado Santolaya</div>
+            <div class="stat-val txt-warning"><span class="cloze">Plaq ≤50.000 + QT ≤7d</span></div>
+            <div class="txt-xs txt-muted">Ambos simultáneos = Alto Riesgo</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Bacteriemias PINDA Chile</div>
+            <div class="stat-val"><span class="cloze">G(+) 56% · G(−) 42%</span></div>
+            <div class="txt-xs txt-muted"><em>E. coli</em> 20%, <em>P. aerug.</em> 9%, SCoN 25%</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">IFI en NFAR persistente</div>
+            <div class="stat-val txt-error"><span class="cloze">14,6% (día ≥4)</span></div>
+            <div class="txt-xs txt-muted">PINDA Chile 2024 → TC + GM + AF</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Cobertura Chile</div>
+            <div class="stat-val txt-success"><span class="cloze">GES N° 14 (&lt;15a)</span></div>
+            <div class="txt-xs txt-muted">Cubre manejo NF · Red PINDA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (Primera Hora en Urgencia)</div>
+        <div class="step-item"><div class="step-num">1</div><div class="txt-xs"><strong>Triage inmediato (Min 0–10):</strong> Aislar protectoramente, evaluar ABC y signos de shock (PA, llene capilar, lactato). Examen físico dirigido a <strong>sitios ocultos</strong>: boca (mucositis), CVC/bolsillo, piel (ectima gangrenoso), abdomen FID (tiflitis) e <strong>inspección visual perianal SIN tacto rectal</strong>.</div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="txt-xs"><strong>Acceso y cultivos (Min 10–30):</strong> Tomar <strong>hemocultivos periférico + de CADA lumen del CVC</strong>, hemograma con recuento diferencial/plaquetas, <strong>PCR cuantitativa</strong>, creatinina, ELP, pruebas hepáticas y GSV/lactato. <em>Rx tórax solo si síntomas respiratorios.</em></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="txt-xs"><strong>Antibiótico antipseudomónico EV (&lt;60 min):</strong> <span class="cloze">Cefepime</span> o <span class="cloze">Piperacilina-tazobactam</span> (o <span class="cloze">Meropenem</span> si shock/BLEE; en PINDA clásico NFAR: Ceftazidima/Cefepime + Amikacina ± Cloxacilina). <strong>NO agregar Vancomicina de rutina</strong> salvo shock, sospecha CVC, mucositis grave o SAMR.</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="txt-xs"><strong>Estratificar Riesgo (Criterios de Santolaya / PINDA):</strong> ¿PCR ≥90, hipotensión, recaída leucemia/LMA, o [plaquetas ≤50.000 + QT ≤7 días], o foco grave? → <strong>NF Alto Riesgo (NFAR)</strong> = hospitalizar y derivar a centro PINDA.</div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="txt-xs"><strong>Reevaluación 48–96 h:</strong> Si <strong>Bajo Riesgo (NFBR)</strong> estable, afebril y HC negativos a 24–48 h → paso a VO / alta supervisada (Santolaya 2004 / Lehrnbecher 2023). Si <strong>NFAR con fiebre persistente día ≥4</strong> → buscar <strong>IFI</strong> (TC tórax + galactomanano + antifúngico).</div></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error">🚨 Banderas Rojas — "No te puedes equivocar"</div>
+          <ul>
+            <li><strong>¡Sin neutrófilos NO hay pus ni piuria ni condensación florida!</strong> La ausencia de signos locales o un sedimento de orina sin leucocitos NO descarta sepsis grave.</li>
+            <li><strong>PROHIBIDO por vía rectal:</strong> <span class="cloze">tacto rectal, termómetro rectal, enemas y supositorios</span> (rompen mucosa frágil → bacteriemia por Gram (−) y anaerobios).</li>
+            <li><strong>Dolor en fosa ilíaca derecha (FID) + fiebre + diarrea:</strong> sospechar <span class="cloze">Tiflitis / Enterocolitis neutropénica</span> → agregar cobertura anaerobia (Metronidazol o Pip-Tazo/Meropenem) + eco/TC abdomen + cirugía!</li>
+            <li><strong>Lesión cutánea necrótica negruzca con halo eritematoso:</strong> <span class="cloze">Ectima gangrenoso</span> = sepsis por <strong><em>Pseudomonas aeruginosa</em></strong>!</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning">🎯 Perlas Anti-Trampa EUNACOM / UC</div>
+          <ul>
+            <li><strong>Diferenciar Neutropenia Post-Viral Benigna (UC p. 316):</strong> niño previamente sano con cuadro viral, excelente estado general y RAN 400 aislado (sin bicitopenia ni blastos) → NO es NF oncológica; se observa y controla hemograma hasta resolución.</li>
+            <li><strong>Mucositis grave (grado III–IV) o altas dosis de citarabina:</strong> alto riesgo de sepsis fulminante por <span class="cloze">Streptococcus grupo viridans</span> → agregar <strong>Vancomicina</strong>!</li>
+            <li><strong>AINEs (ibuprofeno/ketorolaco) y AAS:</strong> <span class="cloze">EVITAR</span> (enmascaran fiebre, agravan sangrado por trombocitopenia y dañan riñón/mucosa).</li>
+            <li><strong>40% de los niños con cáncer en Chile son seronegativos a Varicela (PMID 23412026):</strong> ante exposición a varicela → profilaxis urgente (IGVZ/Aciclovir) por alta letalidad!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y RIESGO PINDA ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Fisiopatología, Tipos de Neutropenia (UC p. 316) y Microbiología Chile</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Fórmula del RAN y Clasificación de Neutropenia</div>
+            <ul>
+              <li><strong>Fórmula:</strong> <code class="mono">RAN = GB × (% Segmentados + % Baciliformes) / 100</code>.</li>
+              <li><strong>Grados (UC p. 316):</strong> Leve <span class="cloze">1.000–1.500</span> · Moderada <span class="cloze">500–1.000</span> · Grave <span class="cloze">&lt;500/mm³</span> · Profunda <span class="cloze">&lt;100/mm³</span> (máximo riesgo de bacteriemia e IFI).</li>
+              <li><strong>3 contextos distintos:</strong>
+                <ol>
+                  <li><em>Oncológica post-QT (Foco de esta ficha):</em> nadir 7–14 d + mucositis + CVC → emergencia vital.</li>
+                  <li><em>Infecciosa post-viral benigna (UC p. 316):</em> más frecuente en niño sano, excelente estado general, dura días a 2 sem → observar.</li>
+                  <li><em>Congénita severa (ej. <strong>Sd. de Kostmann</strong>, AR):</em> &lt;500 crónica precoz con infecciones graves y riesgo LMA → hematólogo/TPH.</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Microbiología de Bacteriemias e IFI en Chile (PINDA)</div>
+            <ul>
+              <li><strong>Bacteriemias PINDA (PMID 22689029, 839 NFAR, 181 HC+):</strong>
+                <ul>
+                  <li><strong>Gram positivos (<span class="cloze">56%</span>):</strong> <em>Staphylococcus</em> coagulasa (−) (<span class="cloze">25%</span>, 77% R oxacilina — CVC), <em>Streptococcus</em> grupo viridans (<span class="cloze">14%</span> — mucositis), <em>S. aureus</em> (<span class="cloze">13%</span>).</li>
+                  <li><strong>Gram negativos (<span class="cloze">42%</span>):</strong> <span class="cloze">E. coli (20%)</span>, <span class="cloze">Pseudomonas aeruginosa (9%)</span>, <em>Klebsiella</em>, <em>Enterobacter</em> → causan la mayor mortalidad temprana si el ATB inicial no los cubre!</li>
+                  <li><strong>Levaduras (2%):</strong> <em>Candida spp.</em></li>
+                </ul>
+              </li>
+              <li><strong>Infección Fúngica Invasora (PINDA 2024, PMID 39132817):</strong> en NFAR persistente (día ≥4), la IFI subió a <span class="cloze">14,6%</span> (<em>Aspergillus, Candida, Mucorales</em>; mortalidad ~10% vs 1,6%).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Estratificación de Riesgo PINDA Chile — Criterios de Santolaya (JCO 2001 · PMID 11454890)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">🔴 Neutropenia Febril de ALTO RIESGO (NFAR)</div>
+            <p>Basta <strong>1 Criterio Mayor Individual</strong> O el <strong>Criterio Combinado</strong> (ambos):</p>
+            <ul>
+              <li><strong>Mayor 1:</strong> <span class="cloze">PCR cuantitativa ≥ 90 mg/L</span> (RR <strong>4,2</strong>).</li>
+              <li><strong>Mayor 2:</strong> <span class="cloze">Hipotensión arterial</span> / inestabilidad hemodinámica (RR <strong>2,7</strong>).</li>
+              <li><strong>Mayor 3:</strong> <span class="cloze">Recaída de leucemia</span> (o LMA / inducción intensiva / TPH) (RR <strong>1,8</strong>).</li>
+              <li><strong>Combinado (AMBOS):</strong> <span class="cloze">Plaquetas ≤ 50.000/mm³</span> (RR 1,7) <strong>+</strong> <span class="cloze">Quimioterapia reciente ≤ 7 días</span> (RR 1,3).</li>
+              <li><strong>Adicionales clínicos PINDA/SOCHINF:</strong> mucositis grado III–IV, tiflitis/abdomen agudo, infección sitio CVC, infiltrado pulmonar/hipoxemia, compromiso neurológico, RAN &lt;100 esperado &gt;7 días.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">🟢 Neutropenia Febril de BAJO RIESGO (NFBR)</div>
+            <ul>
+              <li><strong>Definición:</strong> NO cumple ningún criterio de alto riesgo, clínicamente estable, sin foco infeccioso grave, con red de apoyo familiar y acceso rápido a urgencia.</li>
+              <li><strong>Evidencia PINDA Chile (Santolaya JCO 2004, PMID 15365075):</strong> representó el <span class="cloze">41%</span> de los episodios. Tras <strong>24–36 horas</strong> de observación hospitalaria estable y cultivos negativos, el manejo ambulatorio/oral tuvo <span class="cloze">95% de éxito</span> (igual al 94% hospitalizado) y redujo significativamente costos.</li>
+              <li><strong>Novedad Lehrnbecher JCO 2023 (PMID 36689694):</strong> en NFBR clínicamente bien y afebril con HC negativos a las <span class="cloze">48 horas</span>, se puede considerar suspender ATB <strong>aun sin recuperación medular</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA, FOCOS Y ESTUDIO ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Examen Físico Dirigido a Focos Ocultos y Síndromes Específicos</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Sitio / Síndrome</th><th>Hallazgo Clave (Atenuado por Neutropenia!)</th><th>Patógeno Principal</th><th>Implicancia Terapéutica</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Boca / Orofaringe</td>
+                <td>Mucositis grado III–IV, úlceras necróticas, dolor al tragar</td>
+                <td><span class="cloze">S. viridans</span>, anaerobios, VHS, <em>Candida</em></td>
+                <td>Agregar <strong>Vancomicina</strong> (si mucositis severa/citarabina) ± Aciclovir/anaerobios</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Catéter Venoso Central (CVC)</td>
+                <td>Eritema/dolor en sitio salida o túnel, escalofríos al usar catéter</td>
+                <td><span class="cloze">SCoN (25%)</span>, <em>S. aureus</em>, BGN, <em>Candida</em></td>
+                <td>Agregar <strong>Vancomicina</strong>; retiro si túnel/bolsillo, <em>S. aureus</em>, <em>Pseudomonas</em> o <em>Candida</em></td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">Abdomen (FID) — Tiflitis</td>
+                <td>Dolor FID, distensión, diarrea/sangre, fiebre (pared cecal &gt;3 mm en eco/TC)</td>
+                <td><span class="cloze">Polimicrobiana: BGN + anaerobios</span> (<em>C. septicum</em>)</td>
+                <td>Régimen cero + SNG + cobertura <span class="cloze">anaerobia</span> (Pip-Tazo/Meropenem o + Metronidazol) + Cirugía</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Región Perianal</td>
+                <td><strong>SOLO INSPECCIÓN VISUAL:</strong> fisura, dolor, eritema (sin pus!)</td>
+                <td>BGN + anaerobios</td>
+                <td><strong class="txt-error">PROHIBIDO tacto rectal</strong> · Cubrir anaerobios</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">Piel — Ectima Gangrenoso</td>
+                <td>Pápula/bula hemorrágica → <span class="cloze">úlcera necrótica negra con halo rojo</span></td>
+                <td><span class="cloze">Pseudomonas aeruginosa</span> (clásico)</td>
+                <td>Antipseudomónico inmediato + evaluar doble cobertura si shock</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Pulmón / Senos Paranasales</td>
+                <td>Hipoxemia, taquipnea (Rx inicial puede ser normal!); dolor facial/escara nasal</td>
+                <td>Bacterias, virus, <em>P. jirovecii</em>, <span class="cloze">Aspergillus / Mucor</span></td>
+                <td>TC tórax alta resolución (signo del halo/nódulos) si fiebre ≥4 d o hipoxemia</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Estudio Diagnóstico Obligatorio de 1ª Línea vs Estudios Selectivos</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1ª Línea al Ingreso (Sin Retrasar ATB &gt;60 min)</div>
+            <ul>
+              <li><strong>Hemocultivos (2 sets):</strong> <span class="cloze">1 periférico + muestra de cada lumen del CVC</span> (tiempo diferencial de positividad &gt;2 h antes en CVC confirma bacteriemia asociada a catéter).</li>
+              <li><strong>Hemograma completo con frotis:</strong> calcular <strong>RAN</strong> y verificar <strong>plaquetas ≤50.000</strong> (Santolaya).</li>
+              <li><strong>PCR cuantitativa:</strong> corte <span class="cloze">≥90 mg/L</span> (estratificación PINDA + seguimiento a 48–72 h).</li>
+              <li><strong>Química general:</strong> creatinina, BUN, ELP, pruebas hepáticas; <strong>GSV + lactato</strong> y coagulación si compromiso hemodinámico.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Exámenes Selectivos (NO Rutinarios)</div>
+            <ul>
+              <li><strong>Rx de tórax (Lehrnbecher 2023):</strong> <span class="cloze">NO pedir de rutina</span> en niño sin síntomas respiratorios (rendimiento mínimo); SÍ ante tos, taquipnea, desaturación o crépitos.</li>
+              <li><strong>Orina completa / Urocultivo:</strong> solo muestra limpia si síntomas urinarios o lactante sin foco (<strong>evitar sondeo</strong>; recordar ausencia de piuria por neutropenia!).</li>
+              <li><strong>Día ≥4 de fiebre persistente (NFAR):</strong> <strong>TC de tórax</strong>, <strong>galactomanano sérico</strong>, ecografía abdominal (microabscesos hepatoesplénicos), nuevos HC y evaluación oftalmológica/ORL.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ATB <1 H Y ESCALAMIENTO ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Antibioticoterapia Empírica Inicial (&lt;60 min) y Cuándo Ampliar Cobertura</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. Esquema Base Antipseudomónico EV (Hora Dorada)</div>
+            <ul>
+              <li><strong>Monoterapia Antipseudomónica (Lehrnbecher JCO 2023, PMID 36689694):</strong>
+                <ul>
+                  <li><span class="cloze">Cefepime 150 mg/kg/día EV c/8 h</span> (máx 6 g/d) <strong>O</strong></li>
+                  <li><span class="cloze">Piperacilina-tazobactam 300 mg/kg/día EV c/6–8 h</span> (máx 16 g/d, UC p. 745 — añade excelente cobertura anaerobia!) <strong>O</strong></li>
+                  <li><span class="cloze">Meropenem 60 mg/kg/día EV c/8 h</span> (20 mg/kg/dosis; 40 mg/kg si SNC — reservar para <strong>shock séptico o colonización BLEE</strong>).</li>
+                </ul>
+              </li>
+              <li><strong>Esquema clásico PINDA/SOCHINF Chile (NFAR):</strong> <span class="cloze">Ceftazidima (150 mg/kg/d c/8 h) o Cefepime + Amikacina (15 mg/kg/d c/24 h)</span> (± Cloxacilina o Vancomicina según foco/gravedad; en pacientes estables se prioriza monoterapia antipseudomónica para reducir nefrotoxicidad).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">2. Cuándo Agregar 2° Agente (NO de Rutina!)</div>
+            <ul>
+              <li><strong>Agregar Vancomicina (<span class="cloze">60 mg/kg/día c/6 h</span>, máx 4 g/d):</strong>
+                <ol>
+                  <li><strong>Inestabilidad hemodinámica / shock séptico</strong>.</li>
+                  <li><strong>Sospecha infección de CVC</strong> (túnel/bolsillo/escalofríos al usar).</li>
+                  <li><strong>Mucositis grave (grado III–IV)</strong> o quimioterapia con altas dosis de citarabina (<em>S. viridans</em>).</li>
+                  <li>Infección severa de piel/partes blandas o colonización previa por <strong>SAMR</strong>.</li>
+                </ol>
+              </li>
+              <li><strong>Agregar cobertura Anaerobia (Metronidazol 30–40 mg/kg/d o cambiar a Pip-Tazo/Meropenem):</strong> <span class="cloze">tiflitis/abdomen agudo</span>, infección perianal o mucositis necrotizante.</li>
+              <li><strong>Agregar Antifúngico empírico/anticipado (día ≥4–5 fiebre en NFAR):</strong> <span class="cloze">Anfotericina B liposomal 3–5 mg/kg/d</span> (UC p. 745) o <strong>Caspofungina / Anidulafungina</strong> (o Voriconazol si sospecha <em>Aspergillus</em>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Medidas de Soporte, Prohibiciones, GES N° 14 y Derivación PINDA</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">🚫 Medidas Prohibidas</div>
+            <ul>
+              <li><strong>Tacto rectal, termómetro rectal, enemas y supositorios.</strong></li>
+              <li><strong>AINEs / AAS</strong> (hemorragia por trombocitopenia, nefrotoxicidad y enmascaran fiebre).</li>
+              <li><strong>Retrasar ATB</strong> esperando hemograma en paciente séptico.</li>
+              <li><strong>Vacunas vivas atenuadas</strong> durante quimioterapia (BCG, tres vírica, varicela, rotavirus).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Soporte y Retiro de CVC</div>
+            <ul>
+              <li><strong>Fluidos/shock:</strong> bolos cristaloides 10–20 mL/kg + vasoactivos precoces (UCIP).</li>
+              <li><strong>Transfusiones (irradiadas y filtradas):</strong> plaquetas si &lt;10.000 (o &lt;20.000 con fiebre/sepsis o &lt;50.000 con sangrado).</li>
+              <li><strong>Retiro obligatorio de CVC:</strong> infección de túnel/bolsillo, shock refractario, bacteriemia por <span class="cloze">S. aureus, Pseudomonas, Candida</span> o micobacterias, o HC (+) persistentes &gt;48–72 h.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">GES N° 14 y Red PINDA Chile</div>
+            <ul>
+              <li><strong>GES N° 14 (Cáncer &lt;15 años, UC p. 328):</strong> garantiza cobertura integral (copago <strong>0% FONASA</strong>) incluyendo complicaciones críticas como <strong>Neutropenia Febril</strong>.</li>
+              <li>Estabilizar y administrar <strong>1ª dosis ATB EV en &lt;60 min</strong> en el SU inicial → coordinar traslado prioritario al <strong>centro oncológico PINDA</strong> tratante.</li>
+              <li><strong>Dieta neutropénica estricta:</strong> estudios recientes (PMID 38261984) no demuestran reducción de infecciones (priorizar higiene segura de alimentos).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR / ALGORITMO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Calculadora de RAN + Estratificador PINDA Chile (Santolaya) + Plan Hora Dorada</div>
+        <div class="grid grid-4 txt-xs">
+          <div>
+            <label class="fw-semi" for="fnWbc">Leucocitos totales (/mm³)</label>
+            <input id="fnWbc" type="number" min="50" max="50000" step="100" value="1200" />
+          </div>
+          <div>
+            <label class="fw-semi" for="fnSeg">% Segmentados + Bacilif.</label>
+            <input id="fnSeg" type="number" min="0" max="100" step="1" value="20" />
+          </div>
+          <div>
+            <label class="fw-semi" for="fnKg">Peso (kg)</label>
+            <input id="fnKg" type="number" min="3" max="85" step="0.5" value="22" />
+          </div>
+          <div>
+            <label class="fw-semi" for="fnTemp">Temp. axilar máx (°C)</label>
+            <input id="fnTemp" type="number" min="36" max="42" step="0.1" value="38.7" />
+          </div>
+        </div>
+        <div class="grid grid-4 txt-xs">
+          <div>
+            <label class="fw-semi" for="fnCrp">PCR cuantitativa (mg/L)</label>
+            <input id="fnCrp" type="number" min="0" max="500" step="5" value="110" />
+          </div>
+          <div>
+            <label class="fw-semi" for="fnPlt">Plaquetas (/mm³)</label>
+            <input id="fnPlt" type="number" min="1000" max="600000" step="5000" value="40000" />
+          </div>
+          <div>
+            <label class="fw-semi" for="fnQtDays">Días desde fin última QT</label>
+            <input id="fnQtDays" type="number" min="0" max="60" step="1" value="6" />
+          </div>
+          <div>
+            <label class="fw-semi" for="fnFevDays">Días de fiebre persistente</label>
+            <input id="fnFevDays" type="number" min="0" max="20" step="1" value="1" />
+          </div>
+        </div>
+
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard">
+            <div class="fw-semi txt-error">Criterios Mayores / Clínicos de Alto Riesgo</div>
+            <label class="check-row"><input type="checkbox" id="fnHypo" /> <span>Hipotensión arterial / shock / inestabilidad hemodinámica</span></label>
+            <label class="check-row"><input type="checkbox" id="fnRelapse" /> <span>Recaída de leucemia o LMA / inducción alta intensidad / TPH</span></label>
+            <label class="check-row"><input type="checkbox" id="fnMuco" /> <span>Mucositis grave (grado III–IV) o altas dosis citarabina</span></label>
+          </div>
+          <div class="subcard">
+            <div class="fw-semi txt-warning">Focos que Modifican el Esquema Empírico</div>
+            <label class="check-row"><input type="checkbox" id="fnCvc" /> <span>Sospecha infección de CVC (eritema/túnel/escalofríos) o SAMR</span></label>
+            <label class="check-row"><input type="checkbox" id="fnAbd" /> <span>Dolor FID / diarrea / sospecha tiflitis o lesión perianal</span></label>
+            <label class="check-row"><input type="checkbox" id="fnResp" /> <span>Síntomas respiratorios / hipoxemia / infiltrado</span></label>
+          </div>
+        </div>
+
+        <div id="fnTiles" class="grid grid-4 txt-xs"></div>
+        <div id="fnPlan" class="box-tint tint-error stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PINDA VS JCO 2023 ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Consenso PINDA / SOCHINF Chile vs Guía Internacional JCO 2023</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tema Clínico</th><th class="only-uc">PINDA / SOCHINF Chile (Santolaya) &amp; Manual UC</th><th class="only-eunacom">Guía Internacional JCO 2023 (Lehrnbecher · PMID 36689694)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Definición de Fiebre</td>
+                <td class="only-uc">PINDA/SLIPE Chile: temperatura axilar única <span class="cloze">≥38,5 °C</span> o dos registros ≥38,0 °C separados ≥1 h.</td>
+                <td class="only-eunacom">IDSA / Consenso Internacional: temperatura única <span class="cloze">≥38,3 °C</span> o ≥38,0 °C sostenida ≥1 h.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Estratificación de Riesgo</td>
+                <td class="only-uc"><strong>Score validado de Santolaya (PMID 11454890):</strong> 1 mayor (<span class="cloze">PCR ≥90, hipotensión, recaída leucemia/LMA</span>) o combinado (<span class="cloze">plaquetas ≤50.000 + QT ≤7 d</span>) → NFAR.</td>
+                <td class="only-eunacom">Recomienda adoptar una <strong>regla validada localmente</strong> (reconociendo explícitamente el modelo chileno de Santolaya como una de las mejores validadas del mundo).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">ATB Empírico Inicial en NFAR</td>
+                <td class="only-uc">Históricamente terapia combinada (<strong>Ceftazidima/Cefepime + Amikacina ± Cloxacilina</strong>), migrando progresivamente a monoterapia antipseudomónica en estables y combinada en shock/BLEE.</td>
+                <td class="only-eunacom"><strong>Monoterapia con β-lactámico antipseudomónico</strong> (<span class="cloze">Cefepime, Pip-Tazo o Meropenem</span>); reservar 2° agente Gram (−) o glicopéptido solo si shock, sospecha CVC, mucositis grave o resistencia local alta.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Tiempo a Antibiótico (TTA &lt;60 min)</td>
+                <td class="only-uc">Estándar operativo PINDA/SU Chile: administrar 1ª dosis EV en <span class="cloze">&lt;60 minutos</span> como meta de seguridad oncológica.</td>
+                <td class="only-eunacom"><strong>Lehrnbecher 2023 + DGPI/GPOH 2023 (PMID 37751768):</strong> TTA <strong>&lt;60 min es vital e indiscutible en inestables/sepsis</strong>; en niños estables bien evaluados la evidencia de TTA &lt;60 min vs &lt;3 h muestra menos impacto en mortalidad, aunque sigue recomendándose inicio precoz.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Suspensión ATB en Bajo Riesgo</td>
+                <td class="only-uc">PINDA (PMID 15365075): tras <strong>24–36 h</strong> hospitalizado estable con HC (−), paso seguro a manejo ambulatorio/oral (95% éxito).</td>
+                <td class="only-eunacom"><strong>Novedad 2023 (PMID 36689694):</strong> en NFBR clínicamente bien y afebril con HC negativos a las <span class="cloze">48 h</span>, considerar suspender ATB <strong>aunque aún no exista recuperación medular</strong>.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Manejo Antifúngico (Día ≥4)</td>
+                <td class="only-uc">PINDA 2024 (PMID 39132817): incidencia de IFI subió a <span class="cloze">14,6%</span> en NFAR persistente → búsqueda activa (TC tórax + galactomanano) y terapia oportuna.</td>
+                <td class="only-eunacom"><strong>Novedad 2023:</strong> avala estrategia <strong>antifúngica anticipada (pre-emptive)</strong> guiada por TC y biomarcadores (como alternativa a empírica universal) en NFAR sin profilaxis antimoho.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin:0;">🎯 Casos Clínicos UC + EUNACOM (Calibrados a Impacto 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong> · Los errores generan automáticamente tu comando <code>log-error</code>.</div>
+        </div>
+        <button id="btnResetQuiz" type="button">🔄 Reiniciar casos</button>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="card box-tint tint-warning stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-warning">📝 Comandos listos para registrar errores en tu Bitácora</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function calcFn() {
+      const wbc = Math.max(50, parseInt(document.getElementById('fnWbc').value, 10) || 1200);
+      const seg = Math.max(0, Math.min(100, parseFloat(document.getElementById('fnSeg').value) || 0));
+      const kg = Math.max(3, Math.min(85, parseFloat(document.getElementById('fnKg').value) || 22));
+      const temp = parseFloat(document.getElementById('fnTemp').value) || 38.7;
+      const crp = Math.max(0, parseFloat(document.getElementById('fnCrp').value) || 0);
+      const plt = Math.max(1000, parseInt(document.getElementById('fnPlt').value, 10) || 40000);
+      const qtD = Math.max(0, parseInt(document.getElementById('fnQtDays').value, 10) || 6);
+      const fevD = Math.max(0, parseInt(document.getElementById('fnFevDays').value, 10) || 1);
+
+      const hypo = document.getElementById('fnHypo').checked;
+      const relapse = document.getElementById('fnRelapse').checked;
+      const muco = document.getElementById('fnMuco').checked;
+      const cvc = document.getElementById('fnCvc').checked;
+      const abd = document.getElementById('fnAbd').checked;
+      const resp = document.getElementById('fnResp').checked;
+
+      const ran = Math.round(wbc * seg / 100);
+      const isNeutro = ran < 500;
+      const isFever = temp >= 38.0;
+
+      const hrReasons = [];
+      if (crp >= 90) hrReasons.push(`PCR ${crp} mg/L (≥90, RR 4,2)`);
+      if (hypo) hrReasons.push('Hipotensión / inestabilidad (RR 2,7)');
+      if (relapse) hrReasons.push('Recaída leucemia / LMA / TPH (RR 1,8)');
+      if (plt <= 50000 && qtD <= 7) hrReasons.push(`Combinado: Plaq ${plt.toLocaleString()} (≤50.000) + QT hace ${qtD} d (≤7 d)`);
+      if (muco) hrReasons.push('Mucositis grave (III–IV)');
+      if (cvc) hrReasons.push('Sospecha infección CVC');
+      if (abd) hrReasons.push('Sospecha tiflitis / foco perianal');
+      if (resp) hrReasons.push('Compromiso respiratorio / hipoxemia');
+      if (ran < 100) hrReasons.push(`Neutropenia profunda (RAN ${ran} <100)`);
+
+      const isHR = hrReasons.length > 0;
+      const needVanco = hypo || cvc || muco;
+      const needAnaer = abd;
+      const needIfi = isHR && fevD >= 4;
+
+      const cefep = Math.min(2000, Math.round(kg * 50)); // c/8h (150 mg/kg/d)
+      const piptaz = Math.min(4000, Math.round(kg * 100)); // c/8h (300 mg/kg/d)
+      const mero = Math.min(2000, Math.round(kg * 20)); // c/8h
+      const vanco = Math.min(1000, Math.round(kg * 15)); // c/6h
+      const amika = Math.round(kg * 15); // c/24h
+      const metro = Math.min(500, Math.round(kg * 10)); // c/8h
+      const anfoLo = Math.round(kg * 3);
+      const anfoHi = Math.round(kg * 5);
+
+      document.getElementById('fnTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">RAN Calculado</div><div class="stat-val ${ran < 100 ? 'txt-error' : (ran < 500 ? 'txt-warning' : 'txt-success')}">${ran} /mm³</div><div class="txt-muted">${ran < 100 ? 'Profunda (<100)' : (ran < 500 ? 'Grave (<500)' : (ran < 1000 ? 'Moderada (<1.000)' : '≥1.000 (ver tendencia)'))}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Riesgo PINDA (Santolaya)</div><div class="stat-val ${isHR ? 'txt-error' : 'txt-success'}">${isHR ? 'ALTO RIESGO (NFAR)' : 'BAJO RIESGO (NFBR)'}</div><div class="txt-muted">${isHR ? `${hrReasons.length} criterio(s) presente(s)` : '0 criterios de alto riesgo'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">ATB Base (&lt;60 min)</div><div class="stat-val txt-primary">${hypo ? `Meropenem ${mero} mg` : (needAnaer ? `Pip-Tazo ${piptaz} mg` : `Cefepime ${cefep} mg`)}</div><div class="txt-muted">${hypo ? 'c/8h (shock/BLEE)' : (needAnaer ? 'c/8h (cubre anaerobios)' : 'c/8h (150 mg/kg/d)')}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Agregados / IFI</div><div class="stat-val ${(needVanco || needIfi) ? 'txt-error' : 'txt-success'}">${needVanco ? '+ VANCOMICINA' : 'Sin Vanco inicial'}</div><div class="txt-muted">${needIfi ? '⚠️ Día ≥4: buscar IFI + Antifúngico' : (needAnaer ? '+ Cobertura anaerobia' : 'Sin antifúngico inicial')}</div></div>
+      `;
+
+      const lines = [];
+      if (!isNeutro) {
+        lines.push(`<strong>Nota RAN (${ran}/mm³):</strong> si bien actualmente es ≥500, si el paciente recibió QT reciente (día ${qtD}) y se espera caída a &lt;500 en 24–48 h, manejar como <strong>Neutropenia Febril</strong>. (Si es niño sano post-viral sin cáncer → NO aplica este protocolo; observar, UC p. 316).`);
+      }
+      if (!isFever) {
+        lines.push(`<strong>Temperatura ${temp.toFixed(1)} °C:</strong> recordar criterio PINDA ≥38,5 °C única o dos ≥38,0 °C en ≥1 h (IDSA ≥38,3 °C). Si luce séptico/hipotérmico en nadir, tratar igual de urgente!`);
+      }
+      if (isHR) {
+        lines.push(`<strong>🔴 NF ALTO RIESGO (NFAR) por:</strong> ${hrReasons.join(' · ')}. Hospitalizar y coordinar con centro oncológico <strong>PINDA (GES N° 14)</strong>.`);
+      } else {
+        lines.push('<strong>🟢 NF BAJO RIESGO (NFBR):</strong> cumple 0 criterios de Santolaya. Iniciar ATB EV/observación 24–36 h; si permanece estable, afebril y con HC negativos → elegible para paso a VO/ambulatorio (PINDA) o suspensión a las 48 h (Lehrnbecher 2023).');
+      }
+
+      lines.push('<strong>1. Cultivos Previos sin Demorar (&lt;60 min):</strong> tomar <strong>HC periférico + de CADA lumen del CVC</strong> + PCR + función renal/hepática. ' + (resp ? '<strong>Solicitar Rx de tórax</strong> (y PCR viral) por clínica respiratoria.' : 'NO pedir Rx de tórax rutinaria (asintomático respiratorio).'));
+
+      if (hypo) {
+        lines.push(`<strong>2. Shock Séptico — ATB Inmediato:</strong> <strong>Meropenem ${mero} mg EV c/8 h</strong> + <strong>Amikacina ${amika} mg EV c/24 h</strong> + <strong>Vancomicina ${vanco} mg EV c/6 h</strong> + bolos cristaloides 10–20 mL/kg + vasoactivos/UCIP.`);
+      } else if (needAnaer) {
+        lines.push(`<strong>2. Tiflitis / Perianal — ATB + Anaerobios:</strong> <strong>Piperacilina-tazobactam ${piptaz} mg EV c/8 h</strong> (o Cefepime ${cefep} mg c/8h + <strong>Metronidazol ${metro} mg EV c/8 h</strong>)${needVanco ? ` + <strong>Vancomicina ${vanco} mg EV c/6 h</strong>` : ''}. Régimen cero + eco/TC abdomen + evaluación cirugía.`);
+      } else {
+        lines.push(`<strong>2. ATB Antipseudomónico (&lt;60 min):</strong> <strong>Cefepime ${cefep} mg EV c/8 h</strong> (o Piperacilina-tazobactam ${piptaz} mg c/8 h; en protocolo clásico PINDA NFAR: Ceftazidima/Cefepime + Amikacina ${amika} mg c/24 h)${needVanco ? ` + <strong>Vancomicina ${vanco} mg EV c/6 h</strong> (indicado por ${[cvc && 'CVC/SAMR', muco && 'mucositis grave'].filter(Boolean).join(' + ')})` : ' — <strong>NO agregar Vancomicina de rutina</strong>'}.`);
+      }
+
+      if (needIfi) {
+        lines.push(`<strong>3. 🚨 Fiebre Persistente Día ${fevD} en NFAR (Riesgo IFI 14,6% PINDA 2024):</strong> solicitar <strong>TC de tórax + galactomanano sérico</strong> + eco abdominal e iniciar <strong>Anfotericina B liposomal 3–5 mg/kg/d (${anfoLo}–${anfoHi} mg EV c/24 h)</strong> o equinocandina según infectología.`);
+      }
+      lines.push('<strong>Seguridad obligatoria:</strong> <strong>PROHIBIDO tacto rectal, termómetro rectal, enemas, supositorios y AINEs</strong>. Inspección visual perianal solamente.');
+
+      const plan = document.getElementById('fnPlan');
+      plan.className = `box-tint ${isHR || hypo ? 'tint-error' : 'tint-success'} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 PLAN HORA DORADA NEUTROPENIA FEBRIL (${kg} kg · RAN ${ran})</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['fnWbc','fnSeg','fnKg','fnTemp','fnCrp','fnPlt','fnQtDays','fnFevDays','fnHypo','fnRelapse','fnMuco','fnCvc','fnAbd','fnResp'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcFn);
+      document.getElementById(id).addEventListener('change', calcFn);
+    });
+    calcFn();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Niño de 6 años con Leucemia Linfoblástica Aguda (LLA) en tratamiento en red PINDA (terminó ciclo de quimioterapia hace 9 días, portador de Port-a-Cath) consulta en Urgencia por fiebre axilar de 38,8 °C hace 2 horas. Está hemodinámicamente estable, sin mucositis ni foco clínico aparente. Hemograma: GB 900/mm³ (segmentados 18%, baciliformes 2%), plaquetas 120.000/mm³, PCR 112 mg/L. ¿Cuál es su RAN, clasificación de riesgo PINDA (Santolaya) y conducta inmediata?',
+        options: [
+          'RAN 180/mm³ · Neutropenia Febril de ALTO RIESGO (por PCR ≥90 mg/L, RR 4,2): tomar hemocultivos periférico y de CVC, e iniciar ATB antipseudomónico EV en <60 minutos (ej. Cefepime o Pip-Tazo; esquema PINDA) y hospitalizar.',
+          'RAN 180/mm³ · Neutropenia Febril de BAJO RIESGO porque está hemodinámicamente estable y con plaquetas >50.000: dar alta con amoxicilina-clavulánico oral.',
+          'RAN 900/mm³ · No cumple criterio de neutropenia: observar con ibuprofeno oral.',
+          'RAN 180/mm³ · Realizar tacto rectal para descartar absceso perianal y esperar 24 horas el resultado del urocultivo antes de dar antibióticos.'
+        ],
+        correct: 0,
+        explain: 'RAN = 900 × 20% = 180/mm³ (<500). Según los criterios chilenos de Santolaya/PINDA (PMID 11454890), basta UNA PCR ≥90 mg/L (RR 4,2) para clasificar como NF de ALTO RIESGO (NFAR) → hemocultivos periférico + CVC + ATB antipseudomónico EV en <60 min + hospitalización. Nunca dar AINEs ni hacer tacto rectal.',
+        errEscenario: 'Nino 6a con LLA post-QT con fiebre 38,8 C, GB 900 (20% neut = RAN 180), plaquetas 120.000 y PCR 112 mg/L',
+        errPerla: 'RAN = GB x (%seg+%bac)/100; PCR >=90 mg/L por si sola define NF Alto Riesgo (Santolaya/PINDA) -> HC periferico + CVC + ATB antipseudomonico EV <60 min'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Escolar de 9 años con Leucemia Mieloide Aguda (LMA) y RAN de 60/mm³ ingresa febril (39,0 °C) refiriendo dolor progresivo en la fosa ilíaca derecha (FID), náuseas y 4 deposiciones diarreicas sanguinolentas. Al examen el abdomen está distendido y sensible en FID. ¿Qué complicación grave debes sospechar y qué ajuste antibiótico/de conducta es indispensable?',
+        options: [
+          'Gastroenteritis viral leve: hidratación oral y paracetamol en supositorio.',
+          'Estreñimiento por vincristina: realizar tacto rectal y enema evacuante.',
+          'Enterocolitis neutropénica (Tiflitis): indicar régimen cero, hidratación EV, ampliar cobertura empírica contra ANAEROBIOS (Piperacilina-tazobactam o Meropenem, o agregar Metronidazol a Cefepime), solicitar eco/TC de abdomen y evaluación quirúrgica precoz.',
+          'Apendicitis simple: apendicectomía ambulatoria sin antibióticos antipseudomónicos.'
+        ],
+        correct: 2,
+        explain: 'Fiebre + dolor en FID + diarrea/distensión en neutropenia profunda = Tiflitis / Enterocolitis neutropénica (inflamación necrotizante del ciego con altísima letalidad por perforación/sepsis polimicrobiana incluyendo Clostridium septicum). Requiere cobertura anaerobia obligatoria + antipseudomónica, régimen cero, imagen (eco/TC) y vigilancia quirúrgica. Jamás supositorios ni tacto rectal.',
+        errEscenario: 'Escolar 9a con LMA y RAN 60 con fiebre, dolor en FID y diarrea sanguinolenta',
+        errPerla: 'Fiebre + dolor FID + diarrea en neutropenia profunda = Tiflitis -> cobertura antipseudomonica + anaerobios (Pip-Tazo/Meropenem o + Metronidazol), regimen cero, imagen y cirugia'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Niña de 5 años con neuroblastoma y neutropenia febril (RAN 120/mm³) consulta a las 2 horas de fiebre de 38,9 °C. Presenta mucositis oral extensa grado IV tras altas dosis de quimioterapia y discreto eritema doloroso en el túnel subcutáneo de su catéter Port-a-Cath, aunque con PA normal. Además de tu β-lactámico antipseudomónico EV, ¿qué fármaco debes agregar desde el inicio y por qué?',
+        options: [
+          'Anfotericina B liposomal desde la hora 0.',
+          'Vancomicina EV (60 mg/kg/día c/6 h) por cumplir 2 indicaciones formales: sospecha de infección del CVC (SCoN/S. aureus) y mucositis grave grado IV (riesgo de sepsis fulminante por Streptococcus grupo viridans).',
+          'Azitromicina oral para cubrir atípicos.',
+          'Ninguno adicional: la vancomicina nunca está indicada en el inicio de la neutropenia febril.'
+        ],
+        correct: 1,
+        explain: 'Aunque Vancomicina NO se agrega de rutina en toda NF, tiene indicaciones precisas al ingreso (Lehrnbecher 2023 / PINDA): (1) shock/inestabilidad, (2) sospecha infección CVC, (3) mucositis grave grado III–IV o altas dosis citarabina (S. viridans), (4) infección cutánea extensa o colonización SAMR.',
+        errEscenario: 'Nina 5a con NF (RAN 120), mucositis grado IV y eritema doloroso en tunel del cateter CVC',
+        errPerla: 'Indicaciones de agregar Vancomicina al ingreso en NF: shock, infeccion CVC, mucositis grave (S. viridans), piel severa o SAMR'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Adolescente de 12 años en recaída de LLA con NF de alto riesgo lleva 5 días hospitalizado recibiendo Cefepime + Vancomicina EV con hemocultivos iniciales negativos, persistiendo con fiebre diaria >38,5 °C y RAN de 40/mm³. Según el estudio PINDA Chile 2024 (PMID 39132817) y la guía JCO 2023 (PMID 36689694), ¿cuál es el paso diagnóstico y terapéutico más importante ahora?',
+        options: [
+          'Dar de alta con antibióticos orales porque los hemocultivos iniciales están negativos.',
+          'Mantener exactamente igual sin nuevos exámenes hasta que suban los neutrófilos.',
+          'Cambiar cefepime por cefadroxilo oral.',
+          'Sospechar Infección Fúngica Invasora (incidencia 14,6% en NFAR persistente en Chile): solicitar TC de tórax + galactomanano sérico + eco abdominal e iniciar terapia antifúngica empírica/anticipada (Anfotericina B liposomal o equinocandina).'
+        ],
+        correct: 3,
+        explain: 'La persistencia de fiebre ≥4–5 días en NFAR con RAN profundo tiene una incidencia de 14,6% de Infección Fúngica Invasora en la red PINDA Chile (Mycoses 2024, PMID 39132817) y exige búsqueda activa (TC tórax, galactomanano, eco abdominal) + inicio de antifúngico activo contra hongos filamentosos/levaduras (Anfotericina B liposomal o equinocandina; Lehrnbecher JCO 2023).',
+        errEscenario: 'Adolescente 12a con NFAR persistente al dia 5 de ATB amplio con RAN 40 y HC negativos',
+        errPerla: 'NFAR con fiebre persistente >=4-5 dias (riesgo IFI 14,6% en Chile): pedir TC torax + galactomanano + eco abdominal e iniciar antifungico (Anfotericina B liposomal / equinocandina)'
+      },
+      {
+        id: 5, tag: 'CONFUNDI_DX',
+        stem: 'Lactante de 15 meses, previamente sano, sin antecedentes oncológicos ni drogas, consulta por 3 días de fiebre moderada y coriza (panel viral positivo para VRS/rinovirus). Está activo, sonriente y con examen físico normal. Un hemograma solicitado muestra hemoglobina normal, plaquetas 290.000/mm³, GB 4.200/mm³ con RAN de 420/mm³ y frotis sin blastos. Según el Manual UC (p. 316), ¿cuál es la conducta correcta?',
+        options: [
+          'Hospitalizar de inmediato en aislamiento con Cefepime + Vancomicina EV por neutropenia febril grave.',
+          'Reconocer neutropenia aguda post-viral benigna en niño sano de excelente aspecto general: prima el cuadro clínico sobre el recuento aislado → manejo ambulatorio con signos de alarma y control de hemograma posterior hasta certificar resolución (derivar a hematólogo solo si persiste o aparecen citopenias/infecciones graves).',
+          'Iniciar factor estimulante de colonias (G-CSF) subcutáneo diario y biopsia de médula ósea urgente.',
+          'Activar inmediatamente GES N° 14 por sospecha de leucemia aguda.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 316: la causa más frecuente de neutropenia en pediatría general es infecciosa viral benigna. En un niño previamente sano, de excelente aspecto general y sin otras citopenias/blastos ni signos de alarma (dolor óseo/visceromegalia), prima el estado clínico sobre el RAN → observación ambulatoria y control hasta resolución (NO activar protocolo oncológico de NF!).',
+        errEscenario: 'Lactante 15m sano con cuadro viral de buen aspecto general, Hb y plaquetas normales, sin blastos y RAN 420',
+        errPerla: 'Neutropenia aguda post-viral aislada en nino sano de buen aspecto (UC p. 316): prima la clinica sobre el RAN -> observar y controlar hasta resolucion (NO es NF oncologica)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Neutropenia febril (HOSP-34)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-34" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

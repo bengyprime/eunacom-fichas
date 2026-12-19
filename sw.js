@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-29afe431";
+const CACHE_NAME = "eunacom-fichas-f726d5b1";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -34,6 +34,11 @@ const PRECACHE_URLS = [
   "./Compromiso%20de%20conciencia.html",
   "./Hipertension%20endocraneana.html",
   "./Muerte%20subita%20y%20BRUE.html",
+  "./Meningococcemia.html",
+  "./Meningoencefalitis.html",
+  "./Celulitis%20periorbitaria.html",
+  "./Infecciones%20osteoarticulares.html",
+  "./Neutropenia%20febril.html",
   "./Atencion%20inmediata%20del%20RN.html",
   "./Cuidados%20del%20RN%20en%20Puerperio.html",
   "./Reanimacion%20neonatal%20NRP%202025.html",

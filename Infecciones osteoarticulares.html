@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-33" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Dr. Cañete / Dr. Hodgson, pp. 507–518, 744) · PIDS/IDSA 2021 OAH &amp; 2023 ABA · Kocher/Caird" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-33 · Infecciones Osteoarticulares — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-33 · Imp 4</span>
+            <h1>Infecciones Osteoarticulares (Artritis Séptica y Osteomielitis)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dr. Cañete / Dr. Hodgson, pp. 507–518, 744) · PIDS/IDSA 2021 OAH &amp; 2023 ABA · Kocher/Caird</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y Etiol.</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica, Kocher y RM</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Cirugía</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Kocher / ATB</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs PIDS/IDSA</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Urgencia traumatológica absoluta (UC pp. 512–518):</strong> La <strong>Artritis Séptica (AS)</strong> destruye el cartílago articular en forma irreversible a las <strong>48 horas</strong> (y amenaza necrosis de cabeza femoral) → requiere <strong>artrocentesis + aseo quirúrgico urgente + ATB EV</strong>. En toda cojera/dolor de rodilla recordar: <strong>"la cadera llora por la rodilla"</strong>. Cubrir siempre <strong><em>S. aureus</em> (Cefazolina)</strong> y entre <strong>6 meses y 4 años agregar Ceftriaxona para <em>Kingella kingae</em></strong> (UC p. 513).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">8 Números y Cortes de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Agentes #1 y #2 (UC)</div>
+            <div class="stat-val txt-primary"><span class="cloze">S. aureus (80–90%)</span></div>
+            <div class="txt-xs txt-muted">6m–4a: <span class="cloze">Kingella kingae</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Daño cartílago en AS</div>
+            <div class="stat-val txt-error"><span class="cloze">≤48 horas</span></div>
+            <div class="txt-xs txt-muted">Exige aseo quirúrgico urgente</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Líquido sinovial AS</div>
+            <div class="stat-val txt-error"><span class="cloze">&gt;50.000 GB · &gt;80% PMN</span></div>
+            <div class="txt-xs txt-muted">Inocular en <span class="cloze">frasco HC pediátrico</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">PCR (sensibilidad OM/AS)</div>
+            <div class="stat-val txt-success"><span class="cloze">97% (24–48 h)</span></div>
+            <div class="txt-xs txt-muted">Corte Caird: <span class="cloze">&gt;2 mg/dL (20 mg/L)</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Rx simple positiva recién</div>
+            <div class="stat-val txt-warning"><span class="cloze">7–10 d OM · 10–20 d AS</span></div>
+            <div class="txt-xs txt-muted">Inicial solo descarta Fx/tumor</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Vasos transfisiarios</div>
+            <div class="stat-val"><span class="cloze">&lt;18 meses</span></div>
+            <div class="txt-xs txt-muted">OM disemina a epífisis/articulación</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">ATB Empírico UC (6m–4a)</div>
+            <div class="stat-val txt-primary"><span class="cloze">Cefazolina + Ceftriaxona</span></div>
+            <div class="txt-xs txt-muted">Vanco/Clinda NO cubren <em>Kingella</em></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Duración Total ATB</div>
+            <div class="stat-val txt-warning"><span class="cloze">4–6 sem UC</span></div>
+            <div class="txt-xs txt-muted">PIDS no compl.: <span class="cloze">2–3s AS · 3–4s OM</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (Niño con Claudicación / Dolor Óseo-Articular)</div>
+        <div class="step-item"><div class="step-num">1</div><div class="txt-xs"><strong>Focalizar el sitio exacto (UC p. 507):</strong> observar marcha, palpar huesos largos buscando <span class="cloze">"one finger pain"</span> metafisiario, examinar columna (espondilodiscitis) y <strong>SIEMPRE las caderas</strong> (<em>roll test</em>, rotación interna, abducción).</div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="txt-xs"><strong>Laboratorio + Rx inicial:</strong> pedir <strong>Hemograma (ver frotis/descartar leucemia!), PCR, VHS y 2 hemocultivos</strong> + <strong>Rx 2 proyecciones</strong> (descarta fractura/tumor/Perthes/epifisiolisis; normal en fase precoz de AS/OM).</div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="txt-xs"><strong>Si sospecha Artritis Séptica (Kocher/Caird ≥2–3 o derrame articular):</strong> solicitar <strong>Ecografía articular</strong> (cadera) + derivar urgente a Traumatología para <strong>artrocentesis (antes de ATB!)</strong> con tubo heparinizado + cultivo + <strong>frasco HC pediátrico</strong> + PCR → <strong>aseo quirúrgico urgente</strong>.</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="txt-xs"><strong>Si sospecha Osteomielitis Aguda:</strong> solicitar <strong>Resonancia Magnética con gadolinio</strong> (gold standard: detecta osteítis sin absceso, evita cirugía y descarta AS concomitante en 40%!). Iniciar ATB EV tras hemocultivos.</div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="txt-xs"><strong>Switch a VO y Seguimiento:</strong> tras 3–7 días EV, si lleva <strong>≥24 h afebril</strong>, dolor en franca remisión y <strong>PCR normal/en descenso</strong> → cambiar a VO (<span class="cloze">Cefadroxilo</span> / Cefalexina) y seguimiento traumatológico clínico-radiográfico.</div></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error">🚨 Banderas Rojas — "No te puedes equivocar"</div>
+          <ul>
+            <li><strong>Rx normal en urgencia NO descarta AS ni OM:</strong> los cambios óseos demoran 7–20 días!</li>
+            <li><strong><em>Kingella kingae</em> (6 m–4 a):</strong> cursa <strong>afebril o febrícula, PCR normal/baja, Kocher bajo</strong> y antecedente de IRA alta/estomatitis — es <span class="cloze">RESISTENTE a Vancomicina y Clindamicina</span>!</li>
+            <li><strong>Dolor desproporcionado + toxicidad + progresión horaria:</strong> descartar <span class="cloze">Fascitis Necrotizante</span> (UC p. 517: debridamiento inmediato + PNC + Clindamicina ± Vancomicina).</li>
+            <li><strong>Dolor óseo nocturno / bicitopenia / falla a ATB:</strong> descartar <span class="cloze">Leucemia o tumor óseo</span> antes de dar corticoides!</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning">🎯 Perlas Anti-Trampa EUNACOM / UC</div>
+          <ul>
+            <li><strong>40% de las OM cercanas a articulación</strong> (metáfisis intracapsular: cadera, hombro, codo, tobillo) tienen <strong>Artritis Séptica adyacente</strong> (UC p. 513).</li>
+            <li><strong>OM precoz (&lt;48 h) sin absceso en RM:</strong> se trata <span class="cloze">solo con antibióticos</span> sin cirugía (UC p. 516). Cirugía solo si absceso, AS asociada o falla a 24–48 h.</li>
+            <li><strong>Movilización post-aseo en AS (UC p. 514):</strong> inmovilización breve solo antálgica y luego <span class="cloze">movilización precoz</span> (el cartílago necesita movimiento para nutrirse y evitar anquilosis).</li>
+            <li><strong>¿Usar frasco de hemocultivo para líquido sinovial?</strong> <span class="cloze">SÍ (obligatorio)</span>: aumenta dramáticamente el aislamiento de <em>Kingella kingae</em> (PMID 25567222 / UC p. 513).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y ETIOL. ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Fisiopatología Osteoarticular Pediátrica (Anatomía por Edad)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">1. Artritis Séptica: Daño Cartilaginoso &lt;48 h</div>
+            <ul>
+              <li>Llegada vía <strong>hematógena</strong> (principal), contigüidad (OM adyacente) o inoculación directa.</li>
+              <li>Las bacterias, sus toxinas y las enzimas proteolíticas de los neutrófilos producen <span class="cloze">destrucción irreversible del cartílago en 48 h</span> (UC p. 512).</li>
+              <li>En la <strong>cadera</strong>, el derrame purulento a presión colapsa los vasos retinaculares intracapsulares → <span class="cloze">necrosis avascular de la cabeza femoral</span> si no se drena de urgencia.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">2. Osteomielitis Aguda: Metáfisis y Vasos Transfisiarios</div>
+            <ul>
+              <li><strong>Metáfisis de huesos largos (fémur distal, tibia proximal, fémur/húmero proximal):</strong> asas vasculares lentas + trauma local (30–50%) favorecen adherencia de <em>S. aureus</em>.</li>
+              <li><strong>Fases:</strong> <span class="cloze">osteítis</span> (sin pus ni necrosis → curable solo con ATB) → necrosis y absceso intramedular → <span class="cloze">absceso subperióstico</span> (desgarra periostio = dolor intenso) o ruptura articular si metáfisis intracapsular.</li>
+              <li><strong>Regla de los 18 meses (UC p. 514):</strong> <span class="cloze">&lt;18 meses</span> existen <strong>vasos transfisiarios</strong> que llevan la infección directo a fisis, epífisis y articulación; <span class="cloze">&gt;18 meses</span> se cierran y la fisis actúa como <strong>barrera fisiaria</strong>.</li>
+              <li><strong>OM Crónica:</strong> hueso muerto (<span class="cloze">secuestro</span>) rodeado de hueso reactivo (<span class="cloze">involucro</span>) + biofilm → requiere cirugía para erradicar.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Microbiología por Edad y Población de Riesgo (UC p. 515)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Grupo Etario / Huésped</th><th>Patógenos Clave</th><th>Perla Clínica y Terapéutica</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Neonatos (&lt;3 meses)</td>
+                <td><span class="cloze">S. agalactiae (SGB)</span>, <em>S. aureus</em>, BGN, <em>Candida</em></td>
+                <td>Cuadro de sepsis/pseudoparálisis; frecuente compromiso <span class="cloze">multifocal y osteoartritis</span> simultánea</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-primary">Lactantes y Preescolares (6 m–4 años)</td>
+                <td><span class="cloze">S. aureus</span> + <span class="cloze">Kingella kingae</span></td>
+                <td><em>K. kingae</em>: IRA alta previa (82%), curso larvado/afebril, rodilla/epífisis/espondilodiscitis; <strong>R a Vanco/Clinda</strong>, S a cefalosporinas</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Escolares (&gt;4 años)</td>
+                <td><span class="cloze">S. aureus (80–90%)</span>, <em>S. pyogenes</em></td>
+                <td>Considerar <strong>SAMR-AC</strong> (leucocidina PVL → abscesos/TVP/sepsis grave) si cuadro agresivo o FR</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Adolescente sexualmente activo</td>
+                <td><em>S. aureus</em> + <span class="cloze">Neisseria gonorrhoeae</span></td>
+                <td>Artritis/tenosinovitis + pústulas cutáneas; cubrir con <strong>Ceftriaxona</strong></td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Drepanocitosis / Herida zapatilla</td>
+                <td>Drepanocitosis: <span class="cloze">Salmonella</span> + <em>S. aureus</em> · Pie/zapatilla: <span class="cloze">Pseudomonas</span></td>
+                <td>Incluir cobertura Gram (−)/antipseudomónica (ceftazidima/ciprofloxacino) según escenario</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Subaguda / Crónica / TBC</td>
+                <td><em>K. kingae</em>, <em>S. aureus</em>, <span class="cloze">M. tuberculosis</span></td>
+                <td><strong>Mal de Pott</strong> (50% TBC osteoarticular en columna → descartar compresión medular, UC p. 517)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA, KOCHER Y RM ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Clínica y Criterios de Kocher / Caird (Artritis Séptica vs Sinovitis Transitoria de Cadera)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Criterios de Kocher + Caird Modificado (UC p. 513 · PMID 16757758)</div>
+            <ol>
+              <li><strong>Fiebre:</strong> temperatura <span class="cloze">&gt;38,5 °C</span> (mejor predictor clínico).</li>
+              <li><strong>Incapacidad para cargar peso</strong> (<em>non-weight bearing</em>).</li>
+              <li><strong>VHS elevada:</strong> <span class="cloze">&gt;40 mm/h</span>.</li>
+              <li><strong>Leucocitosis:</strong> <span class="cloze">&gt;12.000 céls/mm³</span>.</li>
+              <li><strong>+ Criterio Caird (5° criterio): PCR <span class="cloze">&gt;2,0 mg/dL (&gt;20 mg/L)</span></strong> — predictor independiente más robusto (PMID 16757758)!</li>
+            </ol>
+            <p class="txt-muted"><strong>Riesgo de AS de cadera:</strong> Kocher clásico (4 criterios): 1 = 3%, 2 = 40%, 3 = 93%, 4 = 99%. Caird (5 criterios): 3 = <strong>83%</strong>, 4 = <strong>93%</strong>, 5 = <strong>98%</strong>. <em>Ojo: K. kingae puede dar Kocher bajo!</em></p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Diferencial Rápido de Claudicación Pediátrica (UC pp. 508–510)</div>
+            <ul>
+              <li><strong>Sinovitis transitoria de cadera:</strong> 3–8 años, post-IRA viral, <span class="cloze">afebril, buen aspecto</span>, PCR/VHS normales, cede con AINEs y reposo en 3–7 días.</li>
+              <li><strong>Enfermedad de Perthes:</strong> 4–10 años (H:M 4:1), inicio insidioso semanas/meses, afebril, limitación abducción/rotación interna; Rx pelvis AP + Lowenstein.</li>
+              <li><strong>Epifisiolisis (SCFE):</strong> 9–16 años, sobrepeso/obesidad (&gt;p95), <span class="cloze">signo de Drehmann</span> (al flexionar cadera rota externo), <span class="cloze">signo de Steel</span> en Rx; si inestable → cirugía &lt;24 h (47% NAV!).</li>
+              <li><strong>OM Subaguda / Espondilodiscitis (<em>K. kingae</em>):</strong> &gt;7 días, dolor progresivo o rechazo a sentarse, afebril, PCR normal/leve → pedir <strong>RM</strong> (UC p. 516).</li>
+              <li><strong>Neoplasias (Leucemia / Sarcoma Ewing):</strong> dolor nocturno, fiebre prolongada, citopenias/blastos, baja de peso.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Estudio Diagnóstico: Laboratorio, Artrocentesis e Imágenes (UC pp. 513–516)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. Laboratorio y Microbiología</div>
+            <ul>
+              <li><strong>PCR:</strong> se eleva en <span class="cloze">24–48 h</span> (Sensibilidad <span class="cloze">97%</span>); excelente para monitorizar respuesta terapéutica.</li>
+              <li><strong>VHS:</strong> sube a los <span class="cloze">5–7 días</span> y demora semanas en bajar.</li>
+              <li><strong>Hemograma:</strong> leucocitosis solo en 40–50% de OM (siempre revisar frotis para descartar leucemia).</li>
+              <li><strong>Rendimiento cultivos (UC p. 515):</strong> HC <span class="cloze">30–50%</span>; cultivo local 60%; cultivo + biopsia 90%; <strong>PCR bacteriana &gt;98%</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">2. Artrocentesis (Confirmatoria AS)</div>
+            <ul>
+              <li>Tomar <strong>SIEMPRE antes de ATB</strong> (salvo shock séptico).</li>
+              <li><strong>Líquido sinovial AS:</strong> <span class="cloze">&gt;50.000 leucocitos/mm³</span> y <span class="cloze">&gt;80% PMN</span> (normal &lt;200, &lt;25% PMN).</li>
+              <li><strong>3 tubos obligatorios (UC p. 513):</strong> (1) heparinizado (citoquímico/cristales), (2) tapa amarilla (Gram/cultivo/TBC), (3) <span class="cloze">frasco de hemocultivo pediátrico</span> (clave para <em>K. kingae</em>) + PCR.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">3. Imágenes (Rx → Eco → RM)</div>
+            <ul>
+              <li><strong>Radiografía (siempre inicial):</strong> descarta Fx/tumor/Perthes/epifisiolisis; en OM es (+) recién a los <span class="cloze">7–10 días</span> y en AS a los <span class="cloze">10–20 días</span>.</li>
+              <li><strong>Ecografía:</strong> ideal en <strong>cadera</strong> para detectar derrame y guiar punción (NO distingue pus de sinovitis!).</li>
+              <li><strong>RM con gadolinio:</strong> <span class="cloze">Gold standard no invasivo</span> (detecta osteítis precoz, absceso, AS adyacente en 40% e isquemia epifisiaria).</li>
+              <li><strong>Cintigrama:</strong> solo si foco no localizado o multifocal (baja especificidad en hueso en crecimiento).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRATAMIENTO Y CIRUGÍA ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Manejo Médico-Quirúrgico Calibrado (Nivel_Tx = Inicial + Derivar a Traumatología)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. Esquema Antibiótico Empírico EV (Post-Cultivos)</div>
+            <ul>
+              <li><strong>Elección estándar UC (pp. 513, 516, 744):</strong>
+                <ul>
+                  <li><strong>Todas las edades (cubre SAMS / <em>S. pyogenes</em>):</strong> <span class="cloze">Cefazolina 100–150 mg/kg/día EV c/8 h</span> (máx 6 g/d) o Cloxacilina 150–200 mg/kg/día c/6 h.</li>
+                  <li><strong>Edad 6 meses – 4 años (agregar cobertura <em>Kingella kingae</em>):</strong> asociar <span class="cloze">Ceftriaxona 50–100 mg/kg/día EV</span> (UC) o ajustar tras PCR/cultivo.</li>
+                </ul>
+              </li>
+              <li><strong>Sospecha SAMR-AC (grave, séptico, absceso extenso, falla β-lactámico):</strong> <span class="cloze">Clindamicina 30–40 mg/kg/día EV c/6–8 h</span> (si resistencia local &lt;10–15%) o <span class="cloze">Vancomicina 60 mg/kg/día EV c/6 h</span>. <strong>⚠️ En 6 m–4 a agregar Ceftriaxona/Cefazolina</strong> porque ni Vancomicina ni Clindamicina cubren <em>K. kingae</em>!</li>
+              <li><strong>Neonatos (&lt;3 m):</strong> Cloxacilina/Vancomicina + Cefotaxima (cubre SGB, <em>S. aureus</em>, BGN).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">2. Cuándo Operar (Urgencia Traumatológica)</div>
+            <ul>
+              <li><strong>Artritis Séptica:</strong> <span class="cloze">aseo quirúrgico urgente</span> (evacuación, lavado y drenaje 24–48 h — imprescindible en <strong>cadera y hombro</strong> antes de 48 h para preservar cartílago y cabeza femoral).</li>
+              <li><strong>Osteomielitis Aguda SIN absceso (&lt;48 h en RM):</strong> manejo <span class="cloze">solo médico con ATB</span> (sin cirugía!).</li>
+              <li><strong>Osteomielitis CON indicación quirúrgica (UC p. 516):</strong>
+                <ol>
+                  <li>Presencia de <span class="cloze">absceso subperióstico/intramedular</span> o aspiración de pus.</li>
+                  <li><span class="cloze">Artritis séptica adyacente</span>.</li>
+                  <li><strong>Falla clínica o de PCR tras 24–48 h</strong> de ATB EV adecuado.</li>
+                </ol>
+              </li>
+              <li><strong>Movilización post-AS (UC p. 514):</strong> inmovilización breve solo por dolor → luego <strong>movilización precoz</strong> para nutrir cartílago y evitar rigidez/adherencias.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Transición a Vía Oral (Switch VO), Duración, Dexametasona y Secuelas</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Criterios de Switch VO y Alta</div>
+            <ul>
+              <li>Tras <strong>3–7 días EV</strong> (protocolos abreviados 3–4 d en buena evolución, UC p. 514):</li>
+              <li><span class="cloze">≥24–48 h afebril</span> + franca baja del dolor/derrame.</li>
+              <li>Buena tolerancia oral y adherencia familiar.</li>
+              <li><span class="cloze">PCR normal o en franco descenso</span> (&gt;50% caída).</li>
+              <li>Fármaco VO típico UC: <span class="cloze">Cefadroxilo 30–50 mg/kg/d c/12 h</span> (o Cefalexina / Amoxi-clavulánico para <em>Kingella</em> / Clinda si SAMR).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Duración y Coadyuvantes</div>
+            <ul>
+              <li><strong>Manual UC (pp. 514, 516):</strong> <span class="cloze">4–6 semanas</span> totales en AS y OM (6 sem en OM subaguda).</li>
+              <li><strong>PIDS/IDSA 2021–2023 (casos NO complicados):</strong> AS <span class="cloze">2–3 semanas</span> (PMID 37941444); OM <span class="cloze">3–4 semanas</span> (PMID 34350458).</li>
+              <li><strong>Dexametasona en AS (0,15 mg/kg c/6h × 4d):</strong> acorta fiebre/dolor en RCTs (PMID 21307717), pero NO usar antes de descartar leucemia ni de rutina sin indicación especialista (riesgo rebote febril).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Secuelas y Seguimiento</div>
+            <ul>
+              <li><strong>Secuelas graves (UC p. 516):</strong> <span class="cloze">necrosis avascular epifisiaria</span>, lesión del cartílago de crecimiento (<strong>discrepancia de longitud / desejes</strong>), luxación patológica, anquilosis/rigidez y OM crónica.</li>
+              <li><strong>Complicación aguda por SAMR-PVL:</strong> <span class="cloze">trombosis venosa profunda (TVP)</span> y embolias sépticas pulmonares!</li>
+              <li>Control clínico y radiográfico traumatológico seriado hasta asegurar crecimiento fisiario normal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR / ALGORITMO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <div class="sec-title" style="margin:0;">🧭 Decisor Interactivo — Criterios de Kocher/Caird y Esquema ATB / Cirugía</div>
+            <div class="txt-xs txt-muted">Calcula probabilidad de artritis séptica de cadera y define antibiótico empírico + duración.</div>
+          </div>
+          <div class="seg-group">
+            <button type="button" id="btnModeKoch" class="btn-active">A. Kocher / Caird (Cadera)</button>
+            <button type="button" id="btnModeOai">B. ATB y Cirugía (AS / OM)</button>
+          </div>
+        </div>
+
+        <!-- PANEL A: KOCHER / CAIRD -->
+        <div id="panelKoch" class="stack-sm">
+          <div class="grid grid-2 txt-xs">
+            <div class="subcard">
+              <div class="fw-semi txt-warning">4 Criterios Clásicos de Kocher (1999)</div>
+              <label class="check-row"><input type="checkbox" id="koFever" checked /> <span>Fiebre &gt;38,5 °C</span></label>
+              <label class="check-row"><input type="checkbox" id="koWeight" checked /> <span>Incapacidad de cargar peso (<em>non-weight bearing</em>)</span></label>
+              <label class="check-row"><input type="checkbox" id="koEsr" /> <span>VHS &gt;40 mm/h</span></label>
+              <label class="check-row"><input type="checkbox" id="koWbc" /> <span>Leucocitos &gt;12.000 /mm³</span></label>
+            </div>
+            <div class="subcard">
+              <div class="fw-semi txt-primary">5° Criterio (Caird 2006) + Alertas</div>
+              <label class="check-row"><input type="checkbox" id="koCrp" checked /> <span><strong>PCR &gt;2,0 mg/dL (&gt;20 mg/L)</strong> (predictor más potente)</span></label>
+              <label class="check-row"><input type="checkbox" id="koKing" /> <span>Edad 6 meses – 4 años (riesgo <em>Kingella kingae</em> larvada)</span></label>
+              <label class="check-row"><input type="checkbox" id="koEff" /> <span>Ecografía de cadera muestra derrame articular</span></label>
+            </div>
+          </div>
+          <div id="koTiles" class="grid grid-4 txt-xs"></div>
+          <div id="koPlan" class="box-tint tint-warning stack-sm txt-xs"></div>
+        </div>
+
+        <!-- PANEL B: ATB Y CIRUGÍA -->
+        <div id="panelOai" class="stack-sm hidden">
+          <div class="grid grid-4 txt-xs">
+            <div>
+              <label class="fw-semi" for="oaKg">Peso (kg)</label>
+              <input id="oaKg" type="number" min="2" max="85" step="0.5" value="15" />
+            </div>
+            <div>
+              <label class="fw-semi" for="oaAgeM">Edad (meses)</label>
+              <input id="oaAgeM" type="number" min="0" max="216" step="1" value="24" />
+            </div>
+            <div>
+              <label class="fw-semi" for="oaType">Cuadro principal</label>
+              <select id="oaType">
+                <option value="as" selected>Artritis Séptica (AS)</option>
+                <option value="om_noabs">Osteomielitis precoz SIN absceso en RM</option>
+                <option value="om_abs">Osteomielitis CON absceso / falla 48 h</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi" for="oaSpec">Escenario especial</label>
+              <select id="oaSpec">
+                <option value="none" selected>Sano habitual</option>
+                <option value="mrsa">Sospecha SAMR-AC / sepsis grave</option>
+                <option value="sickle">Drepanocitosis (riesgo Salmonella)</option>
+                <option value="shoe">Herida punzante pie / zapatilla (Pseudomonas)</option>
+              </select>
+            </div>
+          </div>
+          <div id="oaPlan" class="box-tint tint-primary stack-sm txt-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS PIDS/IDSA ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Manual Pediatría UC vs Guías PIDS/IDSA (2021 OAH &amp; 2023 ABA)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tema</th><th class="only-uc">Manual Pediatría UC 3ª Ed. (pp. 512–518)</th><th class="only-eunacom">Guías PIDS / IDSA 2021 (PMID 34350458) y 2023 (PMID 37941444)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Duración Total de ATB (No Complicada)</td>
+                <td class="only-uc">UC pp. 514, 516: completar <span class="cloze">4 a 6 semanas</span> totales (EV inicial + VO con cefadroxilo) tanto en artritis séptica como en osteomielitis aguda.</td>
+                <td class="only-eunacom"><strong>PIDS/IDSA 2021–2023:</strong> acorta duración en evolución favorable no complicada → <span class="cloze">Artritis séptica: 2–3 semanas</span> · <span class="cloze">Osteomielitis: 3–4 semanas</span> (4–6 sem solo si complicada/absceso/SAMR).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Cobertura Empírica de <em>Kingella kingae</em></td>
+                <td class="only-uc">UC pp. 513, 516: entre <strong>6 meses y 4 años</strong> agrega <span class="cloze">Ceftriaxona</span> a Cefazolina para cubrir <em>K. kingae</em>.</td>
+                <td class="only-eunacom"><strong>PIDS/IDSA 2023 / Yagupsky (PMID 25567222):</strong> recuerda que <strong>Cefazolina sola</strong> suele tener buena actividad contra <em>K. kingae</em> (la gran trampa mortal es usar <strong>Clindamicina o Vancomicina en monoterapia</strong>, que son inactivas!).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Duración de Fase EV antes de Switch VO</td>
+                <td class="only-uc">UC p. 514: clásicamente 1 semana EV, mencionando protocolos abreviados de <span class="cloze">3–4 días EV</span> con buen resultado si afebril ≥24 h y PCR normal/en descenso.</td>
+                <td class="only-eunacom"><strong>PIDS/IDSA 2021–2023:</strong> recomienda <strong>transición precoz a VO</strong> apenas mejora clínicamente (afebril, menos dolor, buena tolerancia) y la PCR desciende, evitando accesos PICC prolongados innecesarios.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Cobertura Empírica de SAMR-AC</td>
+                <td class="only-uc">UC pp. 513, 515: en Chile prevalencia de SAMR-AC es baja → 1ª línea <strong>Cefazolina</strong> (anti-SAMS), escalando si infección severa/nosocomial o FR.</td>
+                <td class="only-eunacom"><strong>PIDS/IDSA:</strong> si prevalencia local de SAMR ≥10–15% o paciente grave/séptico, cubrir SAMR desde el ingreso (Clindamicina si resistencia local baja o Vancomicina).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Dexametasona en Artritis Séptica</td>
+                <td class="only-uc">No figura en el protocolo estándar del capítulo de Traumatología UC.</td>
+                <td class="only-eunacom"><strong>RCTs (PMID 21307717 / 26347429) &amp; PIDS 2023:</strong> dexametasona 0,15 mg/kg c/6h × 4d acorta fiebre y dolor, pero uso controversial/individualizado (riesgo rebote febril y nunca dar antes de descartar neoplasia).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin:0;">🎯 Casos Clínicos UC + EUNACOM (Calibrados a Impacto 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong> · Los errores generan automáticamente tu comando <code>log-error</code>.</div>
+        </div>
+        <button id="btnResetQuiz" type="button">🔄 Reiniciar casos</button>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="card box-tint tint-warning stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-warning">📝 Comandos listos para registrar errores en tu Bitácora</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeKoch = document.getElementById('btnModeKoch');
+    const btnModeOai = document.getElementById('btnModeOai');
+    const panelKoch = document.getElementById('panelKoch');
+    const panelOai = document.getElementById('panelOai');
+    btnModeKoch.addEventListener('click', () => {
+      btnModeKoch.classList.add('btn-active'); btnModeOai.classList.remove('btn-active');
+      panelKoch.classList.remove('hidden'); panelOai.classList.add('hidden');
+    });
+    btnModeOai.addEventListener('click', () => {
+      btnModeOai.classList.add('btn-active'); btnModeKoch.classList.remove('btn-active');
+      panelOai.classList.remove('hidden'); panelKoch.classList.add('hidden');
+    });
+
+    function calcKoch() {
+      const f = document.getElementById('koFever').checked ? 1 : 0;
+      const w = document.getElementById('koWeight').checked ? 1 : 0;
+      const e = document.getElementById('koEsr').checked ? 1 : 0;
+      const b = document.getElementById('koWbc').checked ? 1 : 0;
+      const c = document.getElementById('koCrp').checked ? 1 : 0;
+      const king = document.getElementById('koKing').checked;
+      const eff = document.getElementById('koEff').checked;
+
+      const k4 = f + w + e + b;
+      const c5 = k4 + c;
+      const probK = ['<0,2%', '3%', '40%', '93%', '99%'][k4];
+      const probC = ['<1%', '~10%', '~40%', '83%', '93%', '98%'][c5];
+
+      let risk = 'BAJO (Sinovitis Transitoria)', rCls = 'txt-success', boxCls = 'tint-success';
+      if (c5 >= 3 || k4 >= 3 || (c5 >= 2 && eff)) { risk = 'ALTO — ARTRITIS SÉPTICA'; rCls = 'txt-error'; boxCls = 'tint-error'; }
+      else if (c5 === 2 || k4 === 2 || c === 1 || eff) { risk = 'INTERMEDIO — ESTUDIAR'; rCls = 'txt-warning'; boxCls = 'tint-warning'; }
+
+      document.getElementById('koTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Kocher Clásico</div><div class="stat-val ${k4 >= 3 ? 'txt-error' : (k4 >= 2 ? 'txt-warning' : 'txt-success')}">${k4} / 4</div><div class="txt-muted">Prob. AS: ${probK}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Caird Modificado (+PCR)</div><div class="stat-val ${c5 >= 3 ? 'txt-error' : (c5 >= 2 ? 'txt-warning' : 'txt-success')}">${c5} / 5</div><div class="txt-muted">Prob. AS: ${probC}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Categoría Riesgo</div><div class="stat-val ${rCls}">${risk}</div><div class="txt-muted">${c ? 'PCR >2 mg/dL = predictor mayor' : 'PCR normal reduce prob. S. aureus'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Artrocentesis / Trauma</div><div class="stat-val ${c5 >= 2 || eff ? 'txt-error' : 'txt-success'}">${c5 >= 3 || (c5 >= 2 && eff) ? 'URGENTE YA' : (c5 >= 2 || c ? 'Eco → evaluar punción' : 'Observar / AINEs')}</div><div class="txt-muted">Antes de iniciar ATB</div></div>
+      `;
+
+      const lines = [];
+      if (c5 >= 3 || (c5 >= 2 && eff)) {
+        lines.push('<strong>🚨 ALTA PROBABILIDAD DE ARTRITIS SÉPTICA DE CADERA:</strong> Urgencia traumatológica. Derivar de inmediato para <strong>artrocentesis guiada por eco</strong> (tubo heparinizado + cultivo + <strong>frasco HC pediátrico</strong> + PCR) y <strong>aseo quirúrgico urgente (&lt;48 h)</strong>.');
+        lines.push('<strong>Antibióticos EV:</strong> tomar 2 hemocultivos e iniciar esquema empírico apenas se realice artrocentesis (sin retrasar si el niño está séptico).');
+      } else if (c5 === 2 || c === 1 || eff) {
+        lines.push('<strong>🟠 RIESGO INTERMEDIO:</strong> realizar <strong>Ecografía de cadera</strong> + Rx pelvis (descartar Perthes/epifisiolisis/fractura). Si hay derrame con clínica/PCR alterada → evaluar artrocentesis diagnóstica con Traumatología; si se sospecha OM subyacente → <strong>RM con gadolinio</strong>.');
+      } else {
+        lines.push('<strong>✅ BAJO RIESGO (Compatible con Sinovitis Transitoria):</strong> Rx pelvis si duda diagnóstica, reposo relativo + <strong>AINEs</strong> y <strong>control clínico obligatorio en 24–48 h</strong>. Si aparece fiebre, empeora el dolor o no cede en 5–7 días → reevaluar urgente.');
+      }
+      if (king) {
+        lines.push('<strong>⚠️ ALERTA EDAD 6 MESES – 4 AÑOS (<em>Kingella kingae</em>):</strong> <em>K. kingae</em> puede cursar afebril y con Kocher/PCR bajos → no confiarse si hay derrame articular persistente o cojera progresiva; inocular líquido en frasco de hemocultivo y cubrir con β-lactámico (nunca Vancomicina/Clindamicina sola!).');
+      }
+
+      const plan = document.getElementById('koPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 CONDUCTA SEGÚN KOCHER (${k4}/4) Y CAIRD (${c5}/5)</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcOa() {
+      const kg = Math.max(2, Math.min(85, parseFloat(document.getElementById('oaKg').value) || 15));
+      const ageM = Math.max(0, Math.min(216, parseInt(document.getElementById('oaAgeM').value, 10) || 24));
+      const typ = document.getElementById('oaType').value;
+      const spec = document.getElementById('oaSpec').value;
+
+      const cfz = Math.min(2000, Math.round(kg * 50)); // 150 mg/kg/d c/8h
+      const ctx = Math.min(2000, Math.round(kg * 50)); // 50-100 mg/kg/d
+      const vanco = Math.min(1000, Math.round(kg * 15));
+      const clinda = Math.min(900, Math.round(kg * 10));
+      const cftaz = Math.min(2000, Math.round(kg * 50));
+      const cfd = Math.min(1000, Math.round(kg * 25));
+
+      const items = [];
+      if (ageM < 3) {
+        items.push(`<strong>ATB Empírico Neonato/Lactante &lt;3 meses:</strong> <strong>Cloxacilina</strong> (o Vancomicina ${vanco} mg c/6h si nosocomial/SAMR) + <strong>Cefotaxima</strong> (cubre SGB, <em>S. aureus</em> y BGN). Descartar compromiso multifocal y osteoartritis simultánea.`);
+      } else {
+        let abx = `<strong>Cefazolina ${cfz} mg EV c/8 h</strong> (150 mg/kg/día, máx 6 g/d)`;
+        if (spec === 'mrsa') {
+          abx = `<strong>Vancomicina ${vanco} mg EV c/6 h</strong> (60 mg/kg/d) o <strong>Clindamicina ${clinda} mg EV c/8 h</strong> (30–40 mg/kg/d)`;
+        }
+        if (ageM >= 6 && ageM <= 48) {
+          abx += ` + <strong>Ceftriaxona ${ctx} mg EV c/24 h</strong> (cobertura <em>Kingella kingae</em> según Manual UC pp. 513, 516 — imprescindible sobre todo si se eligió Vanco/Clinda!)`;
+        }
+        if (spec === 'sickle') {
+          abx += ` + <strong>Ceftriaxona ${ctx} mg EV c/12–24 h</strong> (cobertura obligatoria de <em>Salmonella spp.</em> en drepanocitosis)`;
+        }
+        if (spec === 'shoe') {
+          abx += ` + <strong>Ceftazidima ${cftaz} mg EV c/8 h</strong> (150 mg/kg/d) para cobertura de <em>Pseudomonas aeruginosa</em>`;
+        }
+        items.push(`<strong>ATB Empírico EV (post-hemocultivos / artrocentesis):</strong> ${abx}.`);
+      }
+
+      if (typ === 'as') {
+        items.push('<strong>Conducta Quirúrgica (Artritis Séptica):</strong> <strong>Aseo quirúrgico urgente</strong> (evacuación, lavado y drenaje 24–48 h) + movilización articular precoz al ceder el dolor. Buscar OM adyacente con RM si mala respuesta (coexiste hasta en 40%!).');
+        items.push(`<strong>Switch VO y Duración:</strong> tras ≥24 h afebril y PCR en descenso (3–7 d EV) → pasar a VO (ej. <strong>Cefadroxilo ${cfd} mg VO c/12 h</strong>). Duración total: <strong>4–6 semanas (UC)</strong> · <strong>2–3 semanas (PIDS/IDSA 2023 si no complicada)</strong>.`);
+      } else if (typ === 'om_noabs') {
+        items.push('<strong>Conducta Quirúrgica (OM precoz sin absceso en RM):</strong> <strong>Manejo MÉDICO exclusivo con ATB</strong> (no requiere cirugía inicial; controlar clínica y PCR a las 24–48 h).');
+        items.push(`<strong>Switch VO y Duración:</strong> pasar a VO (<strong>Cefadroxilo ${cfd} mg VO c/12 h</strong>) al estar afebril ≥24 h, sin dolor y PCR en descenso. Duración total: <strong>4–6 semanas (UC)</strong> · <strong>3–4 semanas (PIDS/IDSA 2021 si no complicada)</strong>.`);
+      } else {
+        items.push('<strong>Conducta Quirúrgica (OM con absceso / falla 48 h):</strong> <strong>Drenaje quirúrgico urgente</strong> (ventana cortical + curetaje + lavado + biopsia/cultivo óseo) y drenaje.');
+        items.push(`<strong>Switch VO y Duración:</strong> ~7 días EV (según respuesta y PCR) → VO hasta completar <strong>4–6 semanas</strong> (tanto UC como PIDS/IDSA en OM complicada).`);
+      }
+
+      const plan = document.getElementById('oaPlan');
+      plan.className = `box-tint ${typ === 'om_noabs' ? 'tint-primary' : 'tint-error'} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">💊 PLAN EMPÍRICO Y QUIRÚRGICO (${kg} kg · ${ageM} meses)</div><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+    }
+
+    ['koFever','koWeight','koEsr','koWbc','koCrp','koKing','koEff'].forEach(id => {
+      document.getElementById(id).addEventListener('change', calcKoch);
+    });
+    ['oaKg','oaAgeM','oaType','oaSpec'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcOa);
+      document.getElementById(id).addEventListener('change', calcOa);
+    });
+    calcKoch();
+    calcOa();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Preescolar de 3 años consulta por 24 horas de fiebre de 39,1 °C y rechazo absoluto a apoyar la pierna derecha. Al examen se queja de dolor en la rodilla derecha, pero la rodilla no tiene derrame ni dolor local; al movilizar la cadera derecha presenta dolor intenso con rotación interna y flexión fija. Laboratorio: leucocitos 16.400/mm³, VHS 54 mm/h, PCR 8,2 mg/dL (82 mg/L). Radiografía de pelvis normal. ¿Cuál es la conducta inmediata correcta?',
+        options: [
+          'Descartar artritis séptica porque la radiografía de pelvis es normal y dar ibuprofeno ambulatorio por sinovitis transitoria.',
+          'Cumple 5/5 criterios de Kocher/Caird (probabilidad 98% de Artritis Séptica de cadera): derivar urgente a Traumatología para ecografía, artrocentesis diagnóstica (antes de ATB) con frasco de hemocultivo pediátrico, aseo quirúrgico urgente e inicio de Cefazolina + Ceftriaxona EV.',
+          'Solicitar cintigrama óseo ambulatorio en 2 semanas y reposo en cama.',
+          'Iniciar vancomicina en monoterapia oral por 10 días.'
+        ],
+        correct: 1,
+        explain: 'Clásico "la cadera llora por la rodilla" (UC p. 507) con 5/5 criterios de Kocher/Caird (probabilidad 98% de AS, PMID 16757758). La Rx es normal los primeros 10–20 días! Exige artrocentesis + aseo quirúrgico urgente (<48 h para evitar necrosis de cabeza femoral) + Cefazolina + Ceftriaxona (6m–4a cubre S. aureus y K. kingae).',
+        errEscenario: 'Preescolar 3a con fiebre 39,1 C, no carga peso, dolor referido a rodilla con cadera irritable, 5/5 Kocher/Caird y Rx normal',
+        errPerla: 'La cadera llora por la rodilla + Rx normal NO descarta AS: 5/5 Kocher/Caird -> artrocentesis + aseo urgente + Cefazolina + Ceftriaxona (6m-4a)'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Lactante de 18 meses consulta por 10 días de cojera progresiva y leve aumento de volumen en la rodilla izquierda tras un cuadro respiratorio alto con aftas bucales. Está afebril, de buen aspecto general, leucocitos 9.800/mm³ y PCR 1,6 mg/dL (16 mg/L). La artrocentesis muestra 62.000 leucocitos/mm³ (85% PMN) con Gram negativo. ¿Qué microorganismo debes sospechar prioritariamente y qué error antibiótico sería FATAL evitar?',
+        options: [
+          'Pseudomonas aeruginosa — evitar ceftazidima.',
+          'Haemophilus influenzae tipo b — dar solo amoxicilina.',
+          'Kingella kingae (típico 6m–4a post-IRA, curso larvado/afebril con PCR leve) — EVITAR monoterapia con Vancomicina o Clindamicina (es resistente!), inocular en frasco de hemocultivo/pedir PCR y cubrir con β-lactámico (Cefazolina/Ceftriaxona).',
+          'Neisseria gonorrhoeae — iniciar doxiciclina oral.'
+        ],
+        correct: 2,
+        explain: 'Kingella kingae (UC pp. 512, 515–516; PMID 25567222 / 26869328) es el 2° agente en 6m–4a, precedido de IRA alta/estomatitis, de curso larvado con fiebre/PCR bajas. Es intrínsecamente resistente a Vancomicina y Clindamicina, pero sensible a β-lactámicos; crece mejor inoculando líquido en frasco de hemocultivo o por PCR.',
+        errEscenario: 'Lactante 18m afebril post-IRA con artritis septica de rodilla (62.000 GB), PCR leve y Gram negativo',
+        errPerla: 'Kingella kingae (6m-4a, post-IRA, curso larvado, PCR baja): inocular en frasco HC + PCR; RESISTENTE a Vancomicina y Clindamicina -> cubrir con beta-lactamico'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Escolar de 7 años consulta por 36 horas de fiebre 38,9 °C y dolor puntual muy localizado en la metáfisis distal del fémur izquierdo ("one finger pain"), sin derrame de rodilla. PCR 9,5 mg/dL (95 mg/L), hemograma sin blastos, radiografía de fémur normal. La RM con gadolinio realizada a las 12 horas confirma edema óseo metafisiario (osteítis aguda) SIN absceso subperióstico ni compromiso articular. ¿Cuál es el manejo correcto?',
+        options: [
+          'Tratamiento médico exclusivo con ATB EV (Cefazolina) tras hemocultivos, SIN cirugía inicial, monitorizando clínica y PCR a las 24–48 h para posterior paso a VO.',
+          'Cirugía urgente obligatoria con ventana cortical y cemento con gentamicina pese a no existir absceso.',
+          'Suspender estudio por radiografía normal y dar alta con paracetamol.',
+          'Iniciar tratamiento empírico antituberculoso por 6 meses.'
+        ],
+        correct: 0,
+        explain: 'Manual UC p. 516: uno de los mayores aportes de la RM precoz es detectar la OM en etapa de osteítis (sin absceso ni AS asociada), lo que permite manejo 100% médico con antibióticos sin necesidad de cirugía (cirugía se reserva si hay absceso, AS asociada o falla a 24–48 h).',
+        errEscenario: 'Escolar 7a con osteomielitis aguda precoz (36h) confirmada por RM en fase de osteitis sin absceso',
+        errPerla: 'OM aguda precoz (<48h) sin absceso ni AS en RM: tratamiento medico exclusivo con ATB EV -> switch VO (no operar de rutina)'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Adolescente de 13 años con obesidad (IMC >p97) consulta por 2 semanas de dolor en el muslo y rodilla izquierda que hoy empeoró bruscamente tras tropezar, impidiéndole completamente cargar peso. Está afebril, con PCR 0,2 mg/dL y hemograma normal. Al intentar flexionar su cadera izquierda, el muslo rota espontáneamente hacia externo y abducción (signo de Drehmann). ¿Cuál es el diagnóstico y conducta?',
+        options: [
+          'Sinovitis transitoria de cadera: ibuprofeno y control en 1 semana.',
+          'Artritis séptica de cadera: aseo quirúrgico y ceftriaxona EV.',
+          'Enfermedad de Osgood-Schlatter: kinesioterapia y reposo deportivo.',
+          'Epifisiolisis de cadera INESTABLE (incapaz de cargar peso): solicitar Rx pelvis AP + Lowenstein, descarga absoluta inmediata y fijación quirúrgica URGENTE (<24 h) por riesgo de hasta 47% de necrosis avascular.'
+        ],
+        correct: 3,
+        explain: 'Manual UC pp. 509–510: adolescente obeso + dolor referido a rodilla + signo de Drehmann + afebril/PCR normal = Epifisiolisis (SCFE). Como NO puede cargar peso es INESTABLE (clasificación de Loder), con riesgo de hasta 47% de necrosis avascular → fijación quirúrgica urgente <24 h!',
+        errEscenario: 'Adolescente 13a obeso afebril con PCR normal, incapacidad aguda de cargar peso y signo de Drehmann positivo',
+        errPerla: 'Adolescente obeso afebril + Drehmann + incapacidad de cargar peso = Epifisiolisis INESTABLE -> Rx AP/Lowenstein + cirugia urgente <24h (47% NAV)'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Niño de 6 años con osteomielitis aguda hematógena no complicada de tibia proximal por S. aureus multisensible (MSSA), sin absceso. Lleva 4 días de Cefazolina EV con excelente respuesta: lleva 48 horas afebril, deambula sin dolor y su PCR bajó de 110 mg/L a 12 mg/L. Respecto al paso a vía oral y duración total del tratamiento, ¿cuál afirmación resume correctamente el criterio UC vs PIDS/IDSA 2021?',
+        options: [
+          'Debe permanecer hospitalizado con antibióticos EV por un mínimo obligatorio de 4 semanas mediante catéter PICC.',
+          'No se puede pasar a vía oral hasta que la VHS se normalice por completo.',
+          'Cumple criterios para transición precoz a antibiótico oral (ej. Cefadroxilo/Cefalexina): el Manual UC (p. 516) indica completar 4–6 semanas totales, mientras la guía PIDS/IDSA 2021 (PMID 34350458) avala 3–4 semanas totales en OAH no complicada con buena respuesta.',
+          'Como ya está afebril y sin dolor, se puede suspender hoy mismo todo antibiótico.'
+        ],
+        correct: 2,
+        explain: 'Afebril ≥24–48 h + sin dolor + PCR en franco descenso permite switch precoz a VO sin esperar normalización de VHS (que demora semanas!). Contraste clave: UC pp. 514–516 recomienda 4–6 semanas totales, mientras PIDS/IDSA 2021 (PMID 34350458) recomienda 3–4 semanas en OAH no complicada (y 2–3 sem en AS no complicada, PMID 37941444).',
+        errEscenario: 'Nino 6a con OAH no complicada por MSSA tras 4 dias EV afebril, sin dolor y PCR en descenso (110 -> 12)',
+        errPerla: 'Switch precoz a VO cuando afebril >=24-48h + baja dolor + PCR en descenso (no esperar VHS): duracion total 4-6 sem (UC) vs 3-4 sem OAH / 2-3 sem AS no complicada (PIDS/IDSA)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Infecciones osteoarticulares (HOSP-33)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-33" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
