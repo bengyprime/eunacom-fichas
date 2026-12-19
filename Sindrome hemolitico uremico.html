@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-37" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Dra. M. S. Peredo pp. 469–473) · DS N° 7 / ISP Chile · ECULISHU JASN 2023 · Expansión 2024" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-37 · Síndrome Hemolítico Urémico (SHU) — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-37 · Imp 4</span>
+            <h1>Síndrome Hemolítico Urémico (SHU)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dra. M. Soledad Peredo pp. 469–473) · DS N° 7/2019 &amp; ISP Chile · ECULISHU JASN 2023 · Expansión 2024</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 STEC, Gb3 y MAT</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica, Lab y Extrarrenal</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Soporte, Prevención y ENO</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor MAT / SHU</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC / MINSAL vs 2023–24</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Microangiopatía Trombótica (MAT) — Principal causa de LRA ambulatoria pediátrica en Chile (UC pp. 469–473):</strong> Tríada de <strong>(1) Anemia hemolítica microangiopática Coombs (−) con esquistocitos + LDH muy alta</strong>, <strong>(2) Trombocitopenia</strong> y <strong>(3) Lesión renal aguda</strong>, típicamente en <strong>&lt;5 años</strong> (~2 años) tras <strong>diarrea disentérica por <em>E. coli</em> STEC (O157:H7)</strong>. <strong>NO dar antibióticos ni antidiarreicos en disentería STEC</strong>; <strong>EVITAR transfundir plaquetas</strong> salvo sangrado grave/procedimiento; <strong>ENO &lt;24 h (DS N° 7)</strong>!
+      </div>
+
+      <div class="card">
+        <div class="sec-title">8 Números y Cortes de Alto Rendimiento (Epidemiología Chile + UC)</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Incidencia Chile (&lt;5a)</div>
+            <div class="stat-val txt-primary"><span class="cloze">4,2 / 100.000</span></div>
+            <div class="txt-xs txt-muted">Promedio ~2a · 58% prim-verano</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Riesgo SHU post-STEC</div>
+            <div class="stat-val txt-warning"><span class="cloze">~15%</span> de STEC</div>
+            <div class="txt-xs txt-muted">92% diarrea previa (2/3 disent.)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Receptor Toxina Stx</div>
+            <div class="stat-val txt-primary"><span class="cloze">Gb3-Cer</span></div>
+            <div class="txt-xs txt-muted">Endotelio glomerular / podocito</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Anuria / TRR en Chile</div>
+            <div class="stat-val txt-error"><span class="cloze">40%</span> (PD #1)</div>
+            <div class="txt-xs txt-muted">Mortalidad Chile: <span class="cloze">2,9%</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Secuela Renal (ERC)</div>
+            <div class="stat-val txt-warning"><span class="cloze">10%</span> (VFG &lt;90)</div>
+            <div class="txt-xs txt-muted">Seguimiento nefrol. PERMANENTE</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Coprocultivo Especial</div>
+            <div class="stat-val txt-primary"><span class="cloze">MacConkey sorbitol</span></div>
+            <div class="txt-xs txt-muted">O FilmArray GI (Stx1 / Stx2)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Notificación Chile (DS 7)</div>
+            <div class="stat-val txt-error"><span class="cloze">ENO &lt; 24 horas</span></div>
+            <div class="txt-xs txt-muted">Envío cepas al ISP + cocción &gt;70°C</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Retorno a Jardín Infantil</div>
+            <div class="stat-val txt-warning"><span class="cloze">2 coprocultivos (−)</span></div>
+            <div class="txt-xs txt-muted">Excreción fecal dura &gt;3 semanas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (Sospecha → Centro con Diálisis Pediátrica)</div>
+        <div class="step-item"><div class="step-num">1</div><div class="txt-xs"><strong>Reconocer la tríada MAT tras diarrea:</strong> Niño &lt;5 años con gran <strong>decaimiento, palidez intensa, petequias y oliguria/anuria</strong> 5–10 días después de una diarrea (2/3 disentérica). Pedir de inmediato <strong>hemograma + frotis (esquistocitos)</strong>, <strong>LDH</strong>, reticulocitos, Coombs, Cr/BUN/ELP/GSV/P/ácido úrico y orina completa.</div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="txt-xs"><strong>Estudio etiológico y diferenciales MAT:</strong> Pedir <strong>coprocultivo en agar MacConkey sorbitol</strong> (avisar al lab!) o <strong>FilmArray GI</strong>; si sin pródromo disentérico o atípico → solicitar actividad <span class="cloze">ADAMTS13</span> (descartar PTT) y estudio complemento (<strong>SHU atípico</strong>). Pedir <strong>Eco renal Doppler</strong>.</div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="txt-xs"><strong>Buscar activamente compromiso extrarrenal:</strong> <strong>SNC</strong> (convulsiones, sopor, ACV — causa #1 de muerte!), <strong>GI</strong> (perforación colónica, invaginación, prolapso rectal), <strong>páncreas</strong> (pancreatitis/glicemia) y <strong>corazón</strong> (miocardiopatía).</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="txt-xs"><strong>Estabilizar y derivar a centro con TRR pediátrica:</strong> Si fase prodrómica/inicial <em>sin sobrecarga</em> → <strong>expansión isotónica con SF</strong> (reduce hemoconcentración/SNC). Si ya oligúrico/hipervolémico → restricción hídrica + control HTA/K⁺/acidosis + <strong>diálisis precoz (DP #1)</strong>. <strong>NO dar antibióticos, AINEs ni plaquetas profilácticas!</strong></div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="txt-xs"><strong>Notificación y seguimiento de por vida:</strong> Realizar <strong>ENO &lt;24 h (DS N° 7)</strong>, retirar del jardín hasta <strong>2 coprocultivos negativos sucesivos</strong> y mantener control nefrológico a largo plazo (PA, Cr, proteinuria/microalbuminuria, eco).</div></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error">🚨 Banderas Rojas — "No te puedes equivocar"</div>
+          <ul>
+            <li><strong>Antibióticos y antidiarreicos (loperamida) en disentería por STEC:</strong> <span class="cloze">CONTRAINDICADOS</span> (aumentan liberación de Stx y riesgo de SHU; ver <code>HOSP-09</code>).</li>
+            <li><strong>Transfusión de plaquetas en SHU:</strong> <span class="cloze">EVITAR</span> (alimentan la trombosis microvascular y empeoran daño renal/SNC!); solo ante sangrado activo grave o procedimiento invasivo (catéter diálisis).</li>
+            <li><strong>Compromiso neurológico (convulsión, sopor, focalidad):</strong> mayor predictor de mortalidad → traslado inmediato a UCIP, descartar hiponatremia/HTA/uremia/ACV y discutir <strong>Eculizumab compasivo</strong> con Nefrología.</li>
+            <li><strong>Hematocrito paradójicamente "normal/alto" al inicio de STEC:</strong> <span class="cloze">hemoconcentración</span> = predictor de SHU grave y oliguria!</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning">🎯 Perlas Anti-Trampa EUNACOM / UC</div>
+          <ul>
+            <li><strong>Coombs directo en SHU-STEC:</strong> <span class="cloze">NEGATIVO</span> (hemólisis mecánica microangiopática). <em>Excepción:</em> en SHU por <strong><em>S. pneumoniae</em></strong> (neuraminidasa expone antígeno T) el Coombs es <strong>(+)</strong> y se debe <strong>evitar plasma fresco congelado</strong>!</li>
+            <li><strong>Pruebas de coagulación (TP / TTPK / fibrinógeno):</strong> suelen ser <span class="cloze">NORMALES</span> en SHU (diferencia clave frente a <strong>CID</strong>, donde TP/TTPK se prolongan y baja fibrinógeno!).</li>
+            <li><strong>Eculizumab (anti-C5):</strong> es 1ª línea en <strong>SHU atípico</strong>, pero en <strong>SHU-STEC</strong> el ensayo RCT <em>ECULISHU</em> (<em>JASN</em> 2023, PMID 37303085) NO demostró beneficio en falla renal aguda precoz (uso solo compasivo en SNC grave, UC p. 472).</li>
+            <li><strong>Cocción segura preventiva (UC p. 471):</strong> cocinar carnes sobre <span class="cloze">70 °C</span> (sin partes rosadas en carne molida), leche pasteurizada y evitar contaminación cruzada.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: STEC, Gb3 Y MAT ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Fisiopatología del SHU por STEC (UC pp. 469–470)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. Contagio, Incubación y Toxina Shiga</div>
+            <ul>
+              <li><strong>Agentes:</strong> <em>E. coli</em> productora de Shiga-toxina (<span class="cloze">Stx1 o Stx2</span> — Stx2 más virulenta), serotipo clásico <span class="cloze">O157:H7</span> (y otros no-O157); también <em>Shigella dysenteriae</em> tipo 1 y algunas <em>Salmonellas</em>.</li>
+              <li><strong>Reservorio y transmisión:</strong> intestino de <strong>ganado bovino y porcino</strong> → carne mal cocida, leche sin pasteurizar, vegetales/agua contaminados, piscinas mal cloradas y contagio <strong>persona a persona</strong> en salas cuna.</li>
+              <li><strong>Cronología:</strong> ingesta → <span class="cloze">3–4 días</span> → diarrea acuosa que en <strong>2/3</strong> evoluciona a <strong>disentería</strong> (sin fiebre alta) → ~85% resuelve; <span class="cloze">~15%</span> desarrolla SHU (usualmente días 5–10).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">2. Daño Endotelial, Receptor Gb3-Cer y Complemento</div>
+            <ul>
+              <li>Daño citotóxico en enterocito + capilar intestinal → sangrado (colitis hemorrágica) y paso de Stx a sangre unida a neutrófilos/monocitos/plaquetas.</li>
+              <li>Unión al receptor específico <span class="cloze">Gb3-Cer</span> en endotelio glomerular, podocitos y microvasculatura sistémica → daño endotelial + activación de coagulación + <strong>activación de la vía alterna del complemento</strong> (mecanismo independiente de Gb3-Cer, UC p. 470).</li>
+              <li><strong>Microtrombos de fibrina y plaquetas</strong> → (1) consumo plaquetario (<strong>trombocitopenia</strong>), (2) fragmentación mecánica de GR (<strong>esquistocitos</strong> / anemia hemolítica), (3) isquemia glomerular (<strong>LRA</strong>) y daño multiorgánico.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Clasificación Moderna de las Microangiopatías Trombóticas (MAT) — UC p. 469</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tipo de MAT</th><th>Mecanismo / Etiología</th><th>Clave Diagnóstica</th><th>Terapia Específica</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="txt-error">SHU-STEC ("Típico", ~90%)</strong></td>
+                <td>Infección por <em>E. coli</em> Stx1/Stx2 (O157:H7 u otros)</td>
+                <td>Pródromo diarreico/disentérico en &lt;5a; coprocultivo MacConkey-sorbitol / FilmArray (+); ADAMTS13 normal.</td>
+                <td><strong>Soporte + TRR</strong> (expansión precoz si no sobrecargado). Eculizumab solo compasivo en SNC grave.</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-primary">SHU Atípico (SHUa)</strong></td>
+                <td>Mutaciones vía alterna complemento (<span class="cloze">Factor H, I, B, MCP</span>) o Ac anti-FH</td>
+                <td>Sin disentería STEC; recurrente, familiar, pos-infección viral inespecífica, C3 a veces bajo; ADAMTS13 &gt;10%.</td>
+                <td><span class="cloze">Eculizumab</span> (o Ravulizumab) anti-C5 de 1ª línea! (Vacunar contra meningococo!).</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-warning">SHU por <em>S. pneumoniae</em></strong></td>
+                <td>Neuraminidasa expone antígeno T en GR/endotelio</td>
+                <td>Neumonía/empiema o meningitis neumocócica grave; <strong>Coombs directo (+)</strong>!</td>
+                <td>ATB anti-neumococo + soporte + GR lavados. <strong>EVITAR plasma fresco congelado!</strong></td>
+              </tr>
+              <tr>
+                <td><strong class="txt-error">PTT (Púrpura Tromb. Trombocitop.)</strong></td>
+                <td>Déficit severo de <span class="cloze">ADAMTS13 (&lt;10%)</span> (congénito o autoinmune)</td>
+                <td>Trombocitopenia muy severa (&lt;30.000) + predominio neurológico (fiebre/SNC), LRA más leve; raro en lactantes.</td>
+                <td><strong>Plasmaféresis urgente</strong> + corticoides / caplacizumab / rituximab (o plasma en congénito).</td>
+              </tr>
+              <tr>
+                <td><strong>SHU Secundario / Metabólico</strong></td>
+                <td>TPH, drogas (CNI), autoinmune, <span class="cloze">déficit cobalamina C</span>, <code>DGKE</code></td>
+                <td>Contexto de base o neonato/lactante con homocisteína muy alta / aciduria metilmalónica (CblC).</td>
+                <td>Tratar causa base; hidroxicobalamina IM en CblC.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA, LAB Y EXTRARRENAL ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Presentación Clínica, Compromiso Extrarrenal y Laboratorio (UC p. 471)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Cuadro Clínico Clásico (Estudio Multicéntrico Chile)</div>
+            <ul>
+              <li><strong>Edad y estacionalidad:</strong> 0–8 años (promedio <span class="cloze">~2 años</span>); <span class="cloze">58%</span> en meses cálidos (primavera–verano).</li>
+              <li><strong>Pródromo:</strong> <span class="cloze">92%</span> diarrea previa (<strong>2/3 disentérica</strong>). Al remitir la diarrea (días 5–10) aparece súbitamente:</li>
+              <li><strong>Síntomas cardinales:</strong> <strong>gran decaimiento y palidez</strong> (anemia brusca), <strong>petequias/equimosis</strong> (trombocitopenia), <strong>oliguria o anuria franca</strong>, edema, <strong>HTA (44,6% al ingreso)</strong> y convulsiones.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">⚠️ Compromiso Extrarrenal — ¡Buscar Dirigidamente!</div>
+            <ul>
+              <li><strong>SNC (principal causa de mortalidad):</strong> convulsiones, compromiso de conciencia, hemiparesia/ACV, ceguera cortical, edema cerebral.</li>
+              <li><strong>Gastrointestinal:</strong> colitis isquémica grave, <span class="cloze">perforación intestinal, intususcepción, prolapso rectal</span>, necrosis colónica (requiere cirugía!).</li>
+              <li><strong>Páncreas y Corazón:</strong> <span class="cloze">pancreatitis aguda</span> (pedir amilasa/lipasa), <strong>hiperglicemia/DM transitoria</strong>, miocardiopatía / arritmias / sobrecarga.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Batería Diagnóstica Completa y Diferencial frente a CID (UC p. 471)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Laboratorio e Imágenes de 1ª Línea</div>
+            <ul>
+              <li><strong>Hemograma + Frotis de sangre periférica:</strong> anemia normocítica con <span class="cloze">esquistocitos</span> + <strong>trombocitopenia (&lt;150.000)</strong> + reticulocitos altos + leucocitosis (factor de mal pronóstico!).</li>
+              <li><strong>Marcadores de hemólisis:</strong> <span class="cloze">LDH muy elevada</span> (marcador de gravedad y actividad!), haptoglobina indetectable, bilirrubina indirecta ↑, <strong>Coombs directo (−)</strong>.</li>
+              <li><strong>Función renal y medio interno:</strong> Cr, BUN, <strong>ELP (hiperK⁺, hipoNa⁺)</strong>, gases venosos (acidosis), <strong>ácido úrico y fósforo elevados</strong>; orina completa (hematuria glomerular, proteinuria, cilindros).</li>
+              <li><strong>Etiológico:</strong> <strong>coprocultivo en agar MacConkey sorbitol</strong> (<em>E. coli</em> O157:H7 es sorbitol negativa — avisar al lab!) o <strong>FilmArray GI</strong>; <strong>ADAMTS13</strong> si duda de PTT.</li>
+              <li><strong>Eco renal con Doppler:</strong> descarta ERC previa (riñones chicos); en agudo muestra <strong>↑ecogenicidad + ↑resistencia vascular intrarrenal</strong> por trombosis.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Diferencial Rápido: SHU vs CID vs GNAPS</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Parámetro</th><th>SHU-STEC</th><th>CID (Sepsis)</th><th>GNAPS</th></tr></thead>
+                <tbody>
+                  <tr><td>Esquistocitos + LDH ↑↑</td><td><strong>Sí (marcados)</strong></td><td>Sí (variables)</td><td>No</td></tr>
+                  <tr><td>Plaquetas</td><td><strong>Bajas</strong></td><td><strong>Bajas</strong></td><td>Normales</td></tr>
+                  <tr><td>TP / TTPK / Fibrinógeno</td><td><span class="cloze">Normales</span></td><td><strong>Alterados / ↓</strong></td><td>Normales</td></tr>
+                  <tr><td>C3</td><td>Normal (o leve ↓)</td><td>Normal/↓</td><td><strong>Muy bajo</strong></td></tr>
+                  <tr><td>Pródromo</td><td>Disentería</td><td>Shock séptico</td><td>Faring./piel 1–3s</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SOPORTE, PREVENCIÓN Y ENO ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Manejo Inicial Calibrado a Nivel_Tx (Estabilización + Derivación a Centro con TRR)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. Fluidos, Medio Interno y TRR (UC pp. 471–472)</div>
+            <ul>
+              <li><strong>Fase prodrómica STEC / SHU precoz SIN sobrecarga cardiopulmonar:</strong> <span class="cloze">expansión con SF isotónico EV</span> (ej. +10% peso de trabajo o 10–20 mL/kg monitorizado; <em>Ake, Ardissino PMID 26644486, Pediatr Nephrol 2024 PMID 38240870</em>) → reduce hemoconcentración, oliguria y compromiso del SNC!</li>
+              <li><strong>SHU instaurado oligoanúrico o con sobrecarga/HTA:</strong> <strong>restricción hídrica</strong> (PI <code class="mono">300–500 mL/m²/d</code> + diuresis), balance estricto, control de HTA (BCC; evitar IECA en fase aguda) y corrección de hiperK⁺/acidosis/hipoNa⁺.</li>
+              <li><strong>Terapia de Reemplazo Renal (40% en Chile):</strong> la mayoría se maneja con <span class="cloze">Diálisis Peritoneal (DP)</span> (elección en lactantes/pequeños); hemodiálisis o TRRC si colitis severa/perforación o mayor edad.</li>
+              <li><strong>Nutrición precoz:</strong> soporte nutricional adecuado evitando catabolismo y azotemia.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">2. Soporte Hematológico y Prohibiciones Absolutas</div>
+            <ul>
+              <li><strong>Glóbulos Rojos (GR):</strong> transfundir lento (10 mL/kg) si <strong>Hb &lt;6–7 g/dL</strong> o inestabilidad (evitar sobretransfusión por sobrecarga/hiperviscosidad).</li>
+              <li><strong>Plaquetas:</strong> <span class="cloze">PROHIBIDO transfundir de rutina</span> (empeoran microtrombosis); solo si hemorragia activa amenazante o previo a procedimiento quirúrgico/catéter.</li>
+              <li><strong>Antibióticos en STEC:</strong> <span class="cloze">DESACONSEJADOS</span> (lisis libera Stx → ↑SHU; salvo estado séptico/tóxico grave o colitis perforada).</li>
+              <li><strong>Antidiarreicos / AINEs / Opioides:</strong> <span class="cloze">CONTRAINDICADOS</span> (retienen toxina y agravan isquemia renal).</li>
+              <li><strong>Eculizumab:</strong> <strong>NO de rutina en SHU-STEC</strong> (ECULISHU RCT 2023); uso solo <strong>compasivo</strong> en SNC grave. Sí 1ª línea en <strong>SHU atípico</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Salud Pública Chile (DS N° 7 / ISP), Prevención y Seguimiento de Por Vida (UC pp. 471–473)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">🇨🇱 Normativa MINSAL / ISP y Prevención</div>
+            <ul>
+              <li><strong>Decreto Supremo N° 7/2019:</strong> SHU es Enfermedad de Notificación Obligatoria (<strong>ENO dentro de 24 horas</strong> a SEREMI de Salud). Laboratorios deben enviar cepas STEC al <strong>ISP</strong> para vigilancia de brotes.</li>
+              <li><strong>Jardín infantil / Sala cuna (UC p. 471):</strong> retirar al niño enfermo hasta obtener <span class="cloze">2 coprocultivos negativos sucesivos</span> (excreción fecal dura <strong>&gt;3 semanas</strong>!).</li>
+              <li><strong>Prevención primaria:</strong> lavado de manos, cocción de carnes <span class="cloze">&gt;70 °C</span>, leche pasteurizada, higiene frutas/verduras, evitar contaminación cruzada y cloración adecuada de piscinas.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">📈 Pronóstico Chile y Seguimiento Permanente</div>
+            <ul>
+              <li><strong>Mortalidad Chile:</strong> <span class="cloze">2,9%</span> (global 3–5%).</li>
+              <li><strong>HTA evolutiva (UC p. 472):</strong> <strong>44,6%</strong> al ingreso → <strong>26,4%</strong> al alta → <strong>4,1%</strong> al año.</li>
+              <li><strong>Secuela renal crónica:</strong> <span class="cloze">10%</span> persiste con VFG &lt;90 mL/min o marcador de ERC (proteinuria/HTA pueden aparecer años después por hiperfiltración!).</li>
+              <li><strong>Seguimiento nefrológico PERMANENTE:</strong> control periódico de <strong>PA, creatinina/VFG, orina completa (proteinuria / microalbuminuria)</strong> y ecografía renal + estilo de vida saludable.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Clínico MAT / SHU: Etiología, Fluidos, Transfusión, TRR y ENO Chile</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard">
+            <label class="fw-semi">Escenario Clínico / Pródromo</label>
+            <select id="shuCtx">
+              <option value="stec_early" selected>Post-diarrea disentérica — Fase precoz SIN sobrecarga</option>
+              <option value="stec_anuria">Post-diarrea disentérica — Oligoanuria / Sobrecarga / HTA</option>
+              <option value="ahus">Sin diarrea / Recurrente / Familiar (Sospecha SHUa)</option>
+              <option value="pneumo">Neumonía / empiema grave + Coombs (+)</option>
+              <option value="ptt">Trombocitopenia severa (&lt;30k) + SNC + LRA leve (PTT)</option>
+            </select>
+            <label class="fw-semi" style="display:block;margin-top:6px;">Peso estimado (kg)</label>
+            <input id="shuKg" type="number" min="5" max="60" value="13" />
+          </div>
+          <div class="subcard">
+            <label class="fw-semi">Hemoglobina actual (g/dL)</label>
+            <input id="shuHb" type="number" min="3" max="16" step="0.1" value="6.4" />
+            <label class="fw-semi" style="display:block;margin-top:6px;">Plaquetas (/mm³)</label>
+            <input id="shuPlt" type="number" min="5000" max="400000" step="5000" value="35000" />
+            <label class="fw-semi" style="display:block;margin-top:6px;">Potasio sérico K⁺ (mEq/L)</label>
+            <input id="shuK" type="number" min="2.5" max="9.0" step="0.1" value="5.4" />
+          </div>
+          <div class="subcard">
+            <div class="fw-semi">Alertas de Gravedad / Complicaciones</div>
+            <label class="check-row"><input id="shuSnc" type="checkbox" /> Compromiso SNC (convulsiones, sopor, focalidad)</label>
+            <label class="check-row"><input id="shuGi" type="checkbox" /> Abdomen agudo / colitis severa / prolapso / pancreatitis</label>
+            <label class="check-row"><input id="shuBleed" type="checkbox" /> Hemorragia activa amenazante o catéter invasivo</label>
+            <label class="check-row"><input id="shuOvl" type="checkbox" /> Sobrecarga &gt;10% / EPA / Anuria &gt;24 h</label>
+          </div>
+        </div>
+        <div id="shuTiles" class="grid grid-4 txt-xs"></div>
+        <div id="shuPlan" class="box-tint tint-error stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC / MINSAL VS EVIDENCIA 2023-24 ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Manual UC / MINSAL Chile vs Evidencia Reciente (2021–2024)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tema</th><th class="only-uc">Manual Pediatría UC 3ª Ed. (pp. 469–473) &amp; MINSAL</th><th class="only-eunacom">Evidencia Internacional 2021–2024 / EUNACOM</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hidratación EV en STEC / SHU precoz</strong></td>
+                <td class="only-uc">Destaca que la hidratación EV con suero fisiológico en diarrea por STEC podría prevenir SHU y falla renal oligúrica (cita <em>Ake 2005</em>, p. 471).</td>
+                <td class="only-eunacom"><em>Ardissino (PMID 26644486)</em>, <em>Arch Argent Pediatr 2021 (PMID 33458983)</em> y cohorte <em>Pediatr Nephrol 2024 (PMID 38240870)</em> confirman que la <strong>expansión isotónica precoz</strong> (si no hay sobrecarga cardiopulmonar) reduce compromiso del SNC, hiponatremia y hemoconcentración.</td>
+              </tr>
+              <tr>
+                <td><strong>Eculizumab en SHU-STEC</strong></td>
+                <td class="only-uc">Cita directamente RCT multicéntrico (<em>Garnier JASN 2023</em>): <strong>NO comprobó utilidad en prevención de falla renal precoz</strong>; uso solo <strong>compasivo</strong> en casos graves o con compromiso SNC (p. 472).</td>
+                <td class="only-eunacom"><strong>ECULISHU RCT (PMID 37303085):</strong> sin diferencia en TRR aguda vs placebo; reservado a compromiso neurológico grave/refractario. En cambio, en <strong>SHU atípico</strong> (complemento) es terapia de 1ª línea obligatoria!</td>
+              </tr>
+              <tr>
+                <td><strong>Antibióticos en disentería STEC</strong></td>
+                <td class="only-uc">Desaconsejados salvo estados tóxicos (menciona debate en revisiones sistemáticas, pero ratifica que <strong>NO están indicados de rutina</strong>, p. 471).</td>
+                <td class="only-eunacom"><strong>Regla oro EUNACOM:</strong> ante diarrea con sangre afebril / sospecha STEC, <strong>NO indicar antibióticos ni antidiarreicos</strong> por riesgo de precipitar SHU.</td>
+              </tr>
+              <tr>
+                <td><strong>Notificación y Jardín Infantil (Chile)</strong></td>
+                <td class="only-uc"><strong>ENO obligatoria</strong> + retiro de jardín infantil hasta <strong>2 coprocultivos negativos sucesivos</strong> (excreción &gt;3 semanas, p. 471).</td>
+                <td class="only-eunacom"><strong>DS N° 7/2019 MINSAL:</strong> SHU es notificación <strong>dentro de 24 horas</strong> a SEREMI + envío semanal de cepas STEC al <strong>ISP</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> Garnier et al. ECULISHU <em>JASN</em> 2023 (<code>PMID 37303085</code>) · Volume expansion STEC-HUS <em>Pediatr Nephrol</em> 2024 (<code>PMID 38240870</code>) · Ardissino <em>Pediatrics</em> 2016 (<code>PMID 26644486</code>) · Hydration HUS <em>Arch Argent Pediatr</em> 2021 (<code>PMID 33458983</code>) · STEC-HUS &amp; aHUS Reviews 2022–2023 (<code>PMID 36668830</code>, <code>37560408</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-37 · Imp 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function calcShu() {
+      const ctx = document.getElementById('shuCtx').value;
+      const kg = Math.max(5, Math.min(60, parseFloat(document.getElementById('shuKg').value) || 13));
+      const hb = Math.max(3, Math.min(16, parseFloat(document.getElementById('shuHb').value) || 6.4));
+      const plt = Math.max(5000, Math.min(400000, parseInt(document.getElementById('shuPlt').value, 10) || 35000));
+      const k = Math.max(2.5, Math.min(9.0, parseFloat(document.getElementById('shuK').value) || 5.4));
+      const snc = document.getElementById('shuSnc').checked;
+      const gi = document.getElementById('shuGi').checked;
+      const bleed = document.getElementById('shuBleed').checked;
+      const ovl = document.getElementById('shuOvl').checked;
+
+      const needGr = hb < 7.0;
+      const grVol = Math.round(kg * 10);
+      const needPlt = bleed;
+      const needTrr = ctx === 'stec_anuria' || ovl || k >= 6.5;
+
+      let matLabel = 'SHU-STEC (Típico)';
+      let specTx = 'Soporte (NO Eculizumab rutina)';
+      if (ctx === 'ahus') { matLabel = 'SHU Atípico (Complemento)'; specTx = 'ECULIZUMAB 1ª línea'; }
+      else if (ctx === 'pneumo') { matLabel = 'SHU por S. pneumoniae'; specTx = 'ATB + GR lavados (NO PFC!)'; }
+      else if (ctx === 'ptt') { matLabel = 'Sospecha PTT (ADAMTS13)'; specTx = 'PLASMAFÉRESIS URGENTE'; }
+      else if (snc) { specTx = 'UCIP + Evaluar Eculiz. compasivo'; }
+
+      document.getElementById('shuTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Sospecha MAT</div><div class="stat-val txt-primary">${matLabel}</div><div class="txt-muted">${specTx}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Transfusión GR</div><div class="stat-val ${needGr ? 'txt-warning' : 'txt-success'}">${needGr ? `SÍ: ${grVol} mL lento` : 'Diferir por ahora'}</div><div class="txt-muted">Hb ${hb.toFixed(1)} g/dL (umbral &lt;6–7)</div></div>
+        <div class="stat-tile"><div class="txt-muted">Plaquetas (${(plt/1000).toFixed(0)}k)</div><div class="stat-val ${needPlt ? 'txt-warning' : 'txt-error'}">${needPlt ? 'Solo por sangrado/proc.' : 'NO TRANSFUNDIR'}</div><div class="txt-muted">${needPlt ? 'Indicación excepcional' : 'Empeoran microtrombos!'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">TRR / Destino</div><div class="stat-val ${(needTrr || snc || gi) ? 'txt-error' : 'txt-warning'}">${(needTrr || snc || gi) ? 'UCIP / Diálisis (DP)' : 'Centro con TRR ped.'}</div><div class="txt-muted">K⁺ ${k.toFixed(1)} mEq/L · ENO &lt;24 h</div></div>
+      `;
+
+      const lines = [];
+      if (ctx === 'stec_early' && !ovl) {
+        lines.push(`<strong>1. Fluidos (SHU-STEC precoz SIN sobrecarga):</strong> considerar <strong>expansión controlada con SF isotónico EV</strong> (${Math.round(kg * 10)}–${Math.round(kg * 20)} mL) con monitorización estricta de diuresis, PA y pulmón para evitar hemoconcentración y daño SNC (<em>Pediatr Nephrol 2024</em>).`);
+      } else if (ctx === 'stec_anuria' || ovl) {
+        lines.push('<strong>1. Fluidos y TRR (Oligoanuria / Sobrecarga):</strong> <strong>restricción hídrica</strong> (PI 300–500 mL/m²/d + diuresis) y traslado urgente a centro con <strong>Diálisis Peritoneal</strong> (modalidad #1 en lactantes; usar HD/TRRC si colitis grave/perforación).');
+      } else if (ctx === 'ahus') {
+        lines.push('<strong>1. SHU Atípico:</strong> tomar muestras de complemento/genética y <strong>ADAMTS13</strong> previo a terapia; iniciar <strong>Eculizumab (anti-C5)</strong> precozmente con Nefrología + profilaxis/vacuna antimeningocócica!');
+      } else if (ctx === 'pneumo') {
+        lines.push('<strong>1. SHU por <em>S. pneumoniae</em> (Coombs +):</strong> ATB antineumocócico EV + soporte + <strong>glóbulos rojos lavados</strong> si requiere transfusión. <strong>PROHIBIDO administrar plasma fresco congelado</strong> (contiene anti-T que agrava hemólisis!).');
+      } else {
+        lines.push('<strong>1. Sospecha PTT:</strong> tomar muestra de <strong>ADAMTS13</strong> de inmediato y coordinar <strong>plasmaféresis urgente</strong> + corticoides con Hematología/UCIP.');
+      }
+
+      lines.push(`<strong>2. Hemoderivados:</strong> ${needGr ? `Hb ${hb.toFixed(1)} g/dL → transfundir <strong>GR ${grVol} mL (10 mL/kg)</strong> lento vigilando PA/sobrecarga.` : `Hb ${hb.toFixed(1)} g/dL → no requiere transfusión inmediata de GR.`} ${needPlt ? 'Plaquetas autorizadas SOLO por sangrado amenazante o procedimiento invasivo.' : '<strong>NO transfundir plaquetas</strong> aunque estén en ' + plt.toLocaleString() + '/mm³!'}`);
+
+      if (k >= 6.0) {
+        lines.push(`<strong>3. 🚨 Hiperkalemia (${k.toFixed(1)} mEq/L):</strong> ECG inmediato, gluconato de calcio si cambios ECG, nebulización salbutamol / insulina-glucosa / bicarbonato y <strong>diálisis urgente</strong> (ver <code>HOSP-12</code>).`);
+      }
+      if (snc) {
+        lines.push('<strong>🚨 COMPROMISO SNC (Mayor predictor de mortalidad):</strong> UCIP inmediata, descartar hipoNa⁺/HTA/uremia/ACV (neuroimagen), manejo anticonvulsivo y discutir <strong>Eculizumab compasivo</strong> con Nefrología.');
+      }
+      if (gi) {
+        lines.push('<strong>🚨 COMPROMISO GI / PÁNCREAS:</strong> régimen cero, amilasa/lipasa/glicemia, eco/Rx abdomen y evaluación inmediata por <strong>Cirugía Pediátrica</strong> (riesgo perforación/invaginación; preferir HD/TRRC sobre DP).');
+      }
+      lines.push('<strong>Prohibiciones y Salud Pública (DS N° 7):</strong> <strong>NO antibióticos</strong> (salvo sepsis/perforación/neumococo) ni loperamida/AINEs. <strong>Notificar ENO &lt;24 h</strong>, enviar muestra al ISP (agar MacConkey sorbitol / FilmArray) y <strong>retirar de jardín hasta 2 coprocultivos negativos</strong>.');
+
+      const plan = document.getElementById('shuPlan');
+      plan.className = `box-tint ${(needTrr || snc || gi || ctx === 'ptt') ? 'tint-error' : 'tint-warning'} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 PLAN INTEGRAL MAT / SHU (${kg} kg · Hb ${hb.toFixed(1)} · Plaq ${(plt/1000).toFixed(0)}k)</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['shuCtx','shuKg','shuHb','shuPlt','shuK','shuSnc','shuGi','shuBleed','shuOvl'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcShu);
+      document.getElementById(id).addEventListener('change', calcShu);
+    });
+    calcShu();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Lactante de 2 años, previamente sano, presenta diarrea mucosanguinolenta afebril hace 7 días tras comer hamburguesa casera poco cocida. Hoy la madre lo trae por palidez extrema, decaimiento marcado, petequias en piernas y lleva 16 horas sin orinar. Laboratorio: Hb 6,2 g/dL, plaquetas 28.000/mm³, frotis con abundantes esquistocitos, LDH 1.850 U/L, Coombs directo (−), TP y TTPK normales, Cr 2,4 mg/dL, K⁺ 5,6 mEq/L. ¿Cuál es el diagnóstico y la medida que está ESTRICTAMENTE CONTRAINDICADA en su manejo inicial?',
+        options: [
+          'SHU por STEC · Está estrictamente contraindicada la transfusión rutinaria de plaquetas (agravan la trombosis microvascular) y el uso de antibióticos/antidiarreicos.',
+          'Coagulación intravascular diseminada (CID) · Está contraindicada la diálisis peritoneal.',
+          'Glomerulonefritis post-estreptocócica · Está contraindicada la ecografía renal.',
+          'SHU por STEC · Está estrictamente contraindicada la transfusión de glóbulos rojos aunque tenga Hb 6,2 g/dL.'
+        ],
+        correct: 0,
+        explain: 'Tríada clásica de SHU-STEC (anemia hemolítica microangiopática Coombs [−] con esquistocitos y LDH muy alta + trombocitopenia + LRA post-disentería, con TP/TTPK normales descartando CID). Las plaquetas NO deben transfundirse de rutina porque alimentan la trombosis glomerular/cerebral (salvo sangrado grave o cirugía), y los ATB/antidiarreicos están contraindicados en STEC. Los GR sí se transfunden lento si Hb <6–7 g/dL.',
+        errEscenario: 'Lactante 2a post-disenteria con Hb 6,2, plaq 28.000, esquistocitos, LDH 1850, Coombs (-), TP/TTPK normales y Cr 2,4',
+        errPerla: 'SHU-STEC (TP/TTPK normales vs CID): PROHIBIDO transfundir plaquetas de rutina (empeoran microtrombos) y NO dar ATB/loperamida; si se transfunden GR lento si Hb <6-7'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Respecto al rol de Eculizumab (anticuerpo monoclonal anti-C5) en un niño de 3 años con SHU típico secundario a STEC (O157:H7 confirmado) con anuria pero SIN compromiso neurológico, ¿qué establece el Manual UC 3ª Ed. (p. 472) basado en el ensayo randomizado ECULISHU (Garnier, JASN 2023)?',
+        options: [
+          'Es el tratamiento de primera línea obligatorio en todos los niños con SHU-STEC desde el día 1.',
+          'No demostró beneficio en prevenir la falla renal aguda precoz ni reducir la necesidad de diálisis en SHU-STEC, por lo que NO se indica de rutina y se reserva para uso compasivo en casos catastróficos o con compromiso grave del SNC (a diferencia del SHU atípico, donde sí es 1ª línea).',
+          'Está contraindicado en el SHU atípico por complemento.',
+          'Reemplaza completamente a la diálisis peritoneal en lactantes anúricos.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 472 y Garnier et al. (JASN 2023, PMID 37303085): el RCT placebo-controlado ECULISHU no demostró eficacia de Eculizumab en acortar la necesidad de TRR aguda en SHU-STEC, limitándolo a uso compasivo en compromiso severo del SNC/evolución gravísima. En SHU atípico (mutaciones vía alterna complemento), en cambio, es la terapia específica de 1ª línea.',
+        errEscenario: 'Indicacion de Eculizumab en SHU-STEC con anuria sin compromiso SNC vs SHU atipico',
+        errPerla: 'Eculizumab: 1a linea en SHU atipico; en SHU-STEC NO demostro beneficio en LRA precoz (ECULISHU JASN 2023) -> solo uso compasivo en SNC grave'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Un niño de 3 años cursó con SHU-STEC en enero, requirió 10 días de diálisis peritoneal y fue dado de alta con creatinina normal y normotenso. La madre pregunta cuándo puede volver al jardín infantil y si requiere controles renales futuros. ¿Qué le respondes según el Manual UC (pp. 471–473) y DS N° 7 Chile?',
+        options: [
+          'Puede volver al jardín mañana mismo y no necesita más controles porque su creatinina al alta fue normal.',
+          'Debe permanecer retirado del jardín infantil hasta tener 2 coprocultivos negativos sucesivos (la excreción dura >3 semanas), el caso es ENO <24 h (DS N° 7), y requiere seguimiento nefrológico PERMANENTE (PA, función renal, proteinuria/microalbuminuria) porque ~10% desarrolla secuelas de ERC.',
+          'Debe recibir azitromicina por 14 días para volver al jardín en 48 horas y solo 1 control a los 3 meses.',
+          'Solo requiere control si presenta una segunda diarrea con sangre.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 471–473: la excreción fecal de STEC dura >3 semanas → retirar del jardín hasta obtener 2 coprocultivos negativos sucesivos para evitar contagio persona a persona. Además, en Chile 10% queda con VFG <90 mL/min o marcadores de ERC a largo plazo (hiperfiltración tardía), por lo que el control nefrológico es permanente.',
+        errEscenario: 'Alta de lactante tras SHU-STEC con Cr normal: criterios de retorno a jardin infantil y seguimiento renal',
+        errPerla: 'SHU-STEC Chile: ENO <24h (DS 7), retiro de jardin hasta 2 coprocultivos negativos sucesivos (excrecion >3 sem) y seguimiento nefrologico PERMANENTE (10% ERC)'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Lactante de 18 meses hospitalizado en UCIP por neumonía necrotizante con empiema pleural por Streptococcus pneumoniae evoluciona al 4° día con caída brusca de Hb a 6,5 g/dL, esquistocitos, plaquetas 32.000/mm³, Cr 2,1 mg/dL y test de Coombs directo POSITIVO. ¿Qué entidad sospechas y qué hemoderivado está CONTRAINDICADO?',
+        options: [
+          'SHU secundario a S. pneumoniae (exposición de antígeno T por neuraminidasa): está CONTRAINDICADO el plasma fresco congelado (contiene anticuerpos anti-T que agravan la hemólisis); usar antibióticos y glóbulos rojos lavados.',
+          'SHU-STEC clásico: suspender todos los antibióticos inmediatamente.',
+          'PTT autoinmune: transfundir grandes volúmenes de plasma fresco congelado.',
+          'Anemia hemolítica por Mycoplasma: dar corticoides y alta.'
+        ],
+        correct: 0,
+        explain: 'El SHU asociado a S. pneumoniae invasor (neumonía/empiema/meningitis) se produce porque la neuraminidasa neumocócica expone el antígeno de Thomsen-Friedenreich (T) en GR, plaquetas y endotelio, al cual se unen IgM naturales anti-T → Coombs directo (+)! Administrar plasma fresco congelado aporta más anti-T y desencadena hemólisis masiva; se requieren GR lavados y ATB.',
+        errEscenario: 'Lactante 18m con empiema neumococico desarrolla MAT (anemia, esquistocitos, trombocitopenia, LRA) y Coombs directo positivo',
+        errPerla: 'SHU por S. pneumoniae: unico SHU con Coombs directo (+) (antigeno T) -> PROHIBIDO plasma fresco congelado (aporta anti-T); usar ATB y GR lavados'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Niño de 4 años consulta por diarrea sanguinolenta de 2 días de evolución (sospecha STEC) y se encuentra afebril, hemodinámicamente estable, con diuresis conservada, sin edema ni sobrecarga pulmonar, pero con hematocrito en alza (41%) por hemoconcentración. ¿Qué intervención precoz cuenta con respaldo en el Manual UC (p. 471) y cohortes recientes (2016–2024) para reducir la gravedad del SHU?',
+        options: [
+          'Iniciar ciprofloxacino oral + loperamida para detener la diarrea cuanto antes.',
+          'Restringir líquidos estrictamente desde la fase diarreica aunque esté hemoconcentrado.',
+          'Hidratación endovenosa precoz con suero fisiológico isotónico (expansión de volumen vigilada) evitando antibióticos, AINEs y antimotilidad, con control seriado de hemograma, frotis, LDH y función renal.',
+          'Iniciar furosemida EV profiláctica.'
+        ],
+        correct: 2,
+        explain: 'Tanto el Manual UC p. 471 (Ake 2005) como Ardissino (Pediatrics 2016, PMID 26644486) y estudios 2021–2024 (PMID 33458983, 38240870) muestran que la expansión de volumen isotónica precoz en fase prodrómica STEC (sin sobrecarga cardiopulmonar) contrarresta la hemoconcentración y disminuye falla renal oligúrica y complicaciones neurológicas. La restricción hídrica aplica solo una vez instaurada la oligoanuria/sobrecarga.',
+        errEscenario: 'Nino 4a en dia 2 de diarrea disentérica por STEC con hemoconcentracion (Hto 41%) y diuresis conservada',
+        errPerla: 'Fase prodromica STEC sin sobrecarga: hidratacion EV isotonica precoz (reduce hemoconcentracion, oliguria y dano SNC); prohibir ATB, AINEs y loperamida'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "SHU (HOSP-37)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-37" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

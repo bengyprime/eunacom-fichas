@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-38" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Dra. A. Vogel pp. 442–446) · KDIGO Pediátrico/Neonatal · AWARE · ADQI 26 · NINJA · FST 2025" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-38 · Lesión / Insuficiencia Renal Aguda (LRA/IRA) — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-38 · Imp 4</span>
+            <h1>Lesión / Insuficiencia Renal Aguda (LRA / IRA)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dra. A. Vogel pp. 442–446) · KDIGO Pediátrico &amp; Neonatal · AWARE · ADQI 26 · NINJA · FST 2025</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 KDIGO, Neonatos y Etiol.</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Funcional vs Intrínseca</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo, NINJA y TRR</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Calculadora KDIGO / FENa</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs ADQI 26 / 2025</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Concepto rector (UC pp. 442–446 · KDIGO · ADQI 26):</strong> El término <strong>Lesión Renal Aguda (LRA / AKI)</strong> reemplaza a IRA y se clasifica por <strong>KDIGO</strong> combinando <strong>alza de creatinina</strong> (¡tarda hasta <strong>48 h</strong> en subir!) y <strong>caída de diuresis</strong> (la oliguria alerta antes!). Siempre diferenciar <strong>Funcional (prerrenal)</strong>, <strong>Intrínseca</strong> y <strong>Obstructiva (eco renal obligatoria!)</strong>, frenar <strong>segundas injurias</strong> (hipoperfusión, nefrotóxicos, sobrecarga hídrica <strong>&gt;10–20%</strong>) y reconocer las indicaciones urgentes de <strong>TRR (AEIOU)</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">8 Números y Cortes de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">KDIGO Etapa 1 (Cr)</div>
+            <div class="stat-val txt-warning"><span class="cloze">+0,3 mg/dL (48h)</span></div>
+            <div class="txt-xs txt-muted">O 1,5–1,9× basal · Diur &lt;0,5 ×6–12h</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">KDIGO Etapa 3 Pediátrico</div>
+            <div class="stat-val txt-error"><span class="cloze">≥3× · Cr &gt;4 · VFG &lt;35</span></div>
+            <div class="txt-xs txt-muted">En RN: <span class="cloze">Cr &gt;2,5 mg/dL</span> · Anuria 12h</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Incidencia UCIP (AWARE)</div>
+            <div class="stat-val txt-primary"><span class="cloze">26,9%</span> (11,6% G2–3)</div>
+            <div class="txt-xs txt-muted">Sala general: ~5% (UC p. 443)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Funcional (Prerrenal)</div>
+            <div class="stat-val txt-success"><span class="cloze">FENa &lt;1% · FEUrea &lt;35%</span></div>
+            <div class="txt-xs txt-muted">DU &gt;1.020 · NaU &lt;20 mEq/L</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Aporte en Oliguria</div>
+            <div class="stat-val txt-warning"><span class="cloze">PI 300–500 mL/m² + Diur</span></div>
+            <div class="txt-xs txt-muted">Evitar sobrecarga &gt;10–20% (%FO)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Alerta Nefrotóxicos (NINJA)</div>
+            <div class="stat-val txt-error"><span class="cloze">≥3 fármacos o ≥3d AG/Vanco</span></div>
+            <div class="txt-xs txt-muted">Exige Cr diaria + suspender/ajustar</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">VFG Maduración Renal</div>
+            <div class="stat-val txt-primary"><span class="cloze">10–20 → 100–120 (2a)</span></div>
+            <div class="txt-xs txt-muted">Prematuros &lt;34–36s: masa incompleta</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Urgencia Dialítica (TRR)</div>
+            <div class="stat-val txt-error"><span class="cloze">AEIOU + %FO &gt;10–20%</span></div>
+            <div class="txt-xs txt-muted">Clínica urémica &gt; cifra aislada BUN</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (Urgencia / Hospitalizado)</div>
+        <div class="step-item"><div class="step-num">1</div><div class="txt-xs"><strong>Descartar riesgo vital inmediato en minutos:</strong> Pedir <strong>ELP (K⁺!)</strong>, <strong>GSV</strong> y <strong>ECG</strong> si hiperkalemia; evaluar saturación/EPA (sobrecarga) y PA/conciencia (encefalopatía HTA o urémica).</div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="txt-xs"><strong>Clasificar estadio KDIGO y etiología (Funcional / Intrínseca / Obstructiva):</strong> Pedir Cr, BUN, ELP, GSV, perfil bioquímico (Ca/P/ác. úrico/LDH), hemograma + frotis, <strong>orina completa + Na/Cr/urea urinarios (FENa y FEUrea)</strong> y <strong>Ecografía renovesical OBLIGATORIA</strong> (descartar obstrucción: VUP, hidronefrosis, litiasis).</div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="txt-xs"><strong>Manejo dirigido de volemia:</strong> Si hipovolemia/shock → <strong>cristaloides isotónicos</strong> (KDIGO prefiere sobre coloides) reevaluando perfusión y pulmón para evitar sobrecarga. Si normo/hipervolémico oligúrico → <strong>restringir a PI (300–500 mL/m²/d) + diuresis</strong>.</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="txt-xs"><strong>Frenar segundas injurias (NINJA):</strong> <strong>Suspender nefrotóxicos</strong> (AINEs, aminoglucósidos, vancomicina si reemplazables, IECA/ARA-II en hipoperfusión, contraste) y ajustar dosis de todos los fármacos renales. Asegurar <strong>nutrición adecuada</strong> para frenar catabolismo/azotemia.</div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="txt-xs"><strong>Evaluar respuesta (Furosemida / FST) y TRR precoz:</strong> Usar furosemida solo si sobrecarga hídrica (falta de respuesta a dosis única predice LRA etapa 3 / TRR). Derivar a centro con <strong>TRR (DP/HD/TRRC)</strong> si AEIOU o %FO &gt;10–20%, y programar <strong>seguimiento nefrológico a largo plazo</strong> (riesgo ERC!).</div></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error">🚨 Banderas Rojas — "No te puedes equivocar"</div>
+          <ul>
+            <li><strong>Hiperkalemia con cambios ECG (ondas T picudas, QRS ancho):</strong> emergencia vital inmediata → <span class="cloze">Gluconato de calcio 10% EV</span> primero (estabiliza membrana!) + salbutamol / insulina-glucosa / bicarbonato + TRR (ver <code>HOSP-12</code>).</li>
+            <li><strong>RN o lactante varón con globo vesical, chorro débil e hidronefrosis bilateral:</strong> <span class="cloze">Valvas de Uretra Posterior (VUP)</span> → descomprimir con sonda vesical urgente + urología pediátrica!</li>
+            <li><strong>NO esperar a que suba la creatinina para actuar:</strong> la Cr tarda hasta <span class="cloze">48 horas</span> en elevarse; la oliguria (<strong>&lt;1 mL/kg/h</strong> o KDIGO <strong>&lt;0,5 mL/kg/h</strong>) alerta antes (UC p. 445).</li>
+            <li><strong>Furosemida NO previene ni "cura" la LRA:</strong> nunca usarla en hipovolemia (agrava isquemia y nefrotoxicidad); su rol es sobrecarga hídrica y predicción de progresión (FST).</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning">🎯 Perlas Anti-Trampa EUNACOM / UC</div>
+          <ul>
+            <li><strong>Si el niño recibió diuréticos (furosemida):</strong> el <strong>FENa sale falsamente alto (&gt;1%)</strong> → usar <span class="cloze">FEUrea (&lt;35% = funcional; &gt;35% = intrínseca)</span>!</li>
+            <li><strong>Error frecuente en RN:</strong> la Cr plasmática de los primeros días refleja la <span class="cloze">creatinina materna</span> y la etapa 3 KDIGO neonatal se define con <strong>Cr &gt;2,5 mg/dL</strong> (no &gt;4,0!).</li>
+            <li><strong>Sobrecarga de fluidos (%FO) al inicio de TRR:</strong> %FO elevado (&gt;10–20%) se asocia de forma independiente a <span class="cloze">mayor mortalidad y días de VMI</span> (UC p. 446 · ADQI 26).</li>
+            <li><strong>Secuela silente post-LRA grave (UC p. 446):</strong> aunque "normalice" la Cr al alta, el niño queda con alto riesgo de <strong>HTA, proteinuria y ERC</strong> → seguimiento nefrológico obligatorio!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KDIGO, NEONATOS Y ETIOLOGÍA ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Clasificación KDIGO Pediátrica y Neonatal Modificada (UC Tablas 1 y 2 pp. 442–443)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Etapa KDIGO</th><th>Criterio Creatinina (Pediátrico)</th><th>Diferencia Neonatal (RN)</th><th>Criterio Diuresis (Ambos)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Etapa 1</strong></td>
+                <td>Aumento <span class="cloze">≥0,3 mg/dL en 48 h</span> o <span class="cloze">1,5–1,9×</span> basal</td>
+                <td>Igual (+0,3 mg/dL en 48h o 1,5–1,9× basal previo mínimo)</td>
+                <td><span class="cloze">&lt;0,5 mL/kg/h por 6–12 h</span></td>
+              </tr>
+              <tr>
+                <td><strong>Etapa 2</strong></td>
+                <td>Aumento <span class="cloze">2,0–2,9×</span> basal</td>
+                <td>Igual (2,0–2,9× basal)</td>
+                <td><span class="cloze">&lt;0,5 mL/kg/h por &gt;12 h</span></td>
+              </tr>
+              <tr>
+                <td><strong class="txt-error">Etapa 3</strong></td>
+                <td><span class="cloze">≥3,0×</span> basal · o Cr <span class="cloze">&gt;4,0 mg/dL</span> · o inicio TRR · o <span class="cloze">VFG &lt;35</span> (&lt;18a)</td>
+                <td>≥3,0× basal · o <span class="cloze">Cr &gt;2,5 mg/dL</span> · o inicio TRR</td>
+                <td><span class="cloze">&lt;0,3 mL/kg/h por &gt;24 h</span> o <span class="cloze">anuria ≥12 h</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="txt-xs txt-muted">Si no se conoce Cr basal: usar límite superior normal para la edad o estimar desde VFG teórica de <strong>100–120 mL/min/1,73 m²</strong> (UC p. 442).</div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Particularidades Fisiológicas Pediátricas/Neonatales y Etiología (UC pp. 443–444)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Vulnerabilidad Renal Neonatal y Microvascular</div>
+            <ul>
+              <li><strong>Prematuros &lt;34–36 sem EG:</strong> nacen con <span class="cloze">masa nefronal incompleta</span> (nefrogénesis termina ~34–36 sem) → hipersensibles a isquemia, asfixia, indometacina y aminoglucósidos.</li>
+              <li><strong>Maduración fisiológica:</strong> VFG al nacer es <strong>10–20 mL/min/1,73 m²</strong> → alcanza adulto (100–120) a los <strong>2 años</strong>; concentración urinaria madura al <strong>1 año</strong> (riesgo rápido de deshidratación!).</li>
+              <li><strong>Daño bidireccional (Raina, UC Tabla 3):</strong> isquemia + inflamación generan daño <em>microvascular</em> (vasoconstricción, daño endotelial) y <em>tubular</em> (necrosis, obstrucción luminal, "backleak") con retroalimentación positiva.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Causas Frecuentes de LRA en Pediatría (UC Tabla 4)</div>
+            <ul>
+              <li><strong>Funcional / Prerrenal:</strong> ↓VCE (diarrea, vómitos, hemorragia, quemaduras), vasodilatación (sepsis/SIRS), ↓GC (IC/cirugía cardíaca), redistribución (<strong>AINEs, IECA/ARA-II, CNI</strong>, SN, SHR, síndrome compartamental).</li>
+              <li><strong>Intrínseca:</strong> <em>Glomerular</em> (GNPI, IgA, LES, ANCA, GNRP) · <em>Tubulointersticial</em> (<strong>NTA</strong> isquémica/tóxica, NTI por fármacos, nefrotóxicos) · <em>Microvascular</em> (<strong>SHU-STEC</strong> #1 ambulatorio Chile!, SHUa, PTT).</li>
+              <li><strong>Postrenal / Obstructiva:</strong> <strong>Valvas de uretra posterior (VUP)</strong>, vejiga neurogénica, litiasis o tumores obstructivos bilaterales/riñón único.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FUNCIONAL VS INTRÍNSECA ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Diagnóstico Diferencial de Laboratorio e Imágenes (UC Tabla 5 p. 445)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Parámetro</th><th class="txt-success">Funcional (Prerrenal)</th><th class="txt-error">Intrínseca (Parenquimatosa)</th><th class="txt-warning">Postrenal (Obstructiva)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Densidad Urinaria (DU)</strong></td><td><span class="cloze">&gt; 1.020</span> (concentrada)</td><td><span class="cloze">&lt; 1.020</span> (isostenuria)</td><td>Variable / baja</td></tr>
+              <tr><td><strong>Osmolalidad Urinaria</strong></td><td><span class="cloze">&gt; 500 mOsm/kg</span></td><td>&lt; 350 mOsm/kg</td><td>Variable</td></tr>
+              <tr><td><strong>Sodio Urinario (NaU)</strong></td><td><span class="cloze">&lt; 20 mEq/L</span></td><td><span class="cloze">&gt; 20 mEq/L</span> (NTA &gt;40)</td><td>Variable (alta si crónica)</td></tr>
+              <tr><td><strong>FENa</strong> <code>(NaU×CrP)/(NaP×CrU)×100</code></td><td><span class="cloze">&lt; 1%</span> (RN &lt;2,5%)</td><td><span class="cloze">&gt; 1%</span> (NTA &gt;2%)</td><td>&gt; 1% tardío</td></tr>
+              <tr><td><strong>FEUrea</strong> <em>(clave si usó diuréticos!)</em></td><td><span class="cloze">&lt; 35%</span></td><td><span class="cloze">&gt; 35%</span></td><td>Variable</td></tr>
+              <tr><td><strong>Sedimento de Orina</strong></td><td>Normal / cilindros hialinos</td><td><strong>NTA:</strong> cilindros granulosos pardos<br><strong>GN:</strong> GR dismórficos + cil. hemáticos<br><strong>NTI:</strong> eosinófilos/leucocituria<br><strong>Rabdomiólisis:</strong> mioglobinuria</td><td>Normal o microhematuria / piuria</td></tr>
+              <tr><td><strong>Laboratorio sistémico</strong></td><td>BUN/Cr &gt;20:1</td><td>Hemólisis/esquistocitos/LDH (SHU); C3↓ (GNAPS/LES); CK↑↑ (rabdomiólisis)</td><td>Cr/BUN ↑, acidosis hiperK⁺</td></tr>
+              <tr><td><strong>Eco Renovesical + Doppler</strong></td><td><strong>Normal</strong></td><td>↑ecogenicidad, alteración perfusión/tamaño</td><td><strong>Hidronefrosis, megavejiga, litiasis</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Biomarcadores Emergentes y Limitaciones de la Creatinina (UC p. 442 · KI Rep 2025)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">¿Por qué la Creatinina Sola Falla?</div>
+            <ul>
+              <li>Tarda hasta <strong>48 horas</strong> en subir tras la injuria (es marcador de VFG, no de daño tubular precoz!).</li>
+              <li>Varía por <strong>masa muscular, edad, sexo y desnutrición</strong> (en niños sarcopénicos/desnutridos puede parecer "normal" con VFG gravemente reducida!).</li>
+              <li><strong>Hemodilución:</strong> la sobrecarga de fluidos diluye la Cr sérica y enmascara la gravedad real de la LRA!</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Biomarcadores Precoces y Estratificación Moderna</div>
+            <ul>
+              <li><strong>uNGAL (Neutrophil Gelatinase-Associated Lipocalin):</strong> el biomarcador de daño tubular más validado en pediatría (se eleva en 2–6 h; corte alto riesgo <span class="cloze">≥150 ng/mL</span>, <em>PMID 41426025</em>).</li>
+              <li><strong>Cistatina C:</strong> marcador de VFG independiente de masa muscular.</li>
+              <li><strong>Renal Angina Index (RAI ≥8) + uNGAL + FST:</strong> estrategia moderna de UCIP para predecir LRA grave y TRR a 48 h (<em>KI Rep Dic 2025</em>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO, NINJA Y TRR ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Manejo Inicial Calibrado a Nivel_Tx (Estabilización + Nefroprotección + Derivar) — UC pp. 445–446</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. Resucitación, Fluidos y Nutrición</div>
+            <ul>
+              <li><strong>Si hipovolemia / LRA funcional:</strong> reponer con <span class="cloze">cristaloides isotónicos</span> (SF o RL balanceado; KDIGO prefiere cristaloides sobre coloides) monitorizando FC, PA, llene capilar, pulmón y diuresis para NO generar sobrecarga.</li>
+              <li><strong>Si hipotensión vasodilatada (sepsis):</strong> asociar <strong>drogas vasoactivas</strong> para restaurar presión de perfusión renal.</li>
+              <li><strong>Si oliguria/anuria sin hipovolemia:</strong> restringir aportes a <span class="cloze">pérdidas insensibles (300–500 mL/m²/d) + reposición de diuresis</span> (y pérdidas concurrentes).</li>
+              <li><strong>Nutrición (UC p. 445):</strong> asegurar <strong>calorías y proteínas suficientes</strong> (el ayuno aumenta catabolismo muscular, azotemia e hiperkalemia!) en volúmenes concentrados.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">2. Diuréticos (FST), Nefrotóxicos (NINJA) y Medio Interno</div>
+            <ul>
+              <li><strong>Diuréticos (UC pp. 445–446):</strong> usar con cautela solo para <strong>sobrecarga hídrica</strong> (nunca en hipovolemia). En LRA etapa 1–2 euvolémica, la <strong>ausencia de respuesta a 1 dosis de furosemida EV</strong> (<span class="cloze">Furosemide Stress Test: ≥0,75–1 mg/kg EV</span>) predice progresión a LRA etapa 3 y necesidad de TRR!</li>
+              <li><strong>Programa NINJA (PMID 36102129):</strong> alerta ante <strong>≥3 nefrotóxicos simultáneos</strong> o <strong>≥3 días de aminoglucósido/vancomicina EV</strong> → suspender/reemplazar (AINEs, aminoglucósidos, aciclovir/vancomicina sin niveles, contraste) y controlar Cr diaria!</li>
+              <li><strong>Medio interno:</strong> corregir <strong>hiperkalemia</strong> (ver <code>HOSP-12</code>), <strong>acidosis metabólica</strong> (<code>HOSP-13</code>), hipo/hiperNa⁺, hiperfosfemia (quelantes), hipocalcemia sintomática e HTA (emergencia HTA → infusión EV en UCIP).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Indicaciones Urgentes de TRR ("AEIOU + %FO") y Seguimiento Post-LRA (UC p. 446)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">🩺 Indicaciones de Terapia de Reemplazo Renal (TRR)</div>
+            <ul>
+              <li><strong>A — Acidosis metabólica severa</strong> refractaria a manejo médico.</li>
+              <li><strong>E — Electrolitos:</strong> <span class="cloze">Hiperkalemia refractaria</span> (o cambios ECG recurrentes) / disnatremia / hiperfosfemia severa.</li>
+              <li><strong>I — Intoxicaciones dializables</strong> (metanol, etilenglicol, litio, salicilatos).</li>
+              <li><strong>O — Overload (Sobrecarga de volumen):</strong> <span class="cloze">%FO &gt;10–20%</span> refractaria a diuréticos o EPA / necesidad de espacio para nutrición y fármacos.</li>
+              <li><strong>U — Uremia sintomática</strong> (encefalopatía, pericarditis, sangrado) o en rápido ascenso (<strong>prima la clínica sobre un valor aislado de BUN</strong>, UC p. 446!).</li>
+              <li><strong>Modalidades:</strong> <em>Diálisis peritoneal</em> (lactantes/inestables/sin acceso vascular), <em>Hemodiálisis intermitente</em> (hiperK⁺/tóxicos rápidos en estables) y <em>TRRC</em> (UCIP hemodinámicamente inestable).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">📅 Pronóstico y Seguimiento Obligatorio (UC p. 446)</div>
+            <ul>
+              <li>La LRA aumenta <strong>días de VMI, estadía hospitalaria y mortalidad</strong> (peor pronóstico en hepáticos, cardíacos, oncológicos y post-trasplante).</li>
+              <li><strong>Riesgo de ERC post-LRA grave:</strong> todo niño con LRA etapa 2–3 o que requirió TRR debe ser derivado a <strong>seguimiento nefrológico a largo plazo</strong> (evaluar <strong>PA, proteinuria y VFG</strong> a los 3 meses y anual) + evitar nefrotóxicos de por vida!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CALCULADORA INTEGRADA ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Calculadora Integrada LRA: KDIGO (Ped/RN) + FENa / FEUrea + %FO + Aporte en Oliguria</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard">
+            <label class="fw-semi">Grupo Etario</label>
+            <select id="akiPop">
+              <option value="ped" selected>Pediátrico (&gt;28 días – 18 años)</option>
+              <option value="neo">Neonatal (≤28 días — KDIGO RN)</option>
+            </select>
+            <label class="fw-semi" style="display:block;margin-top:6px;">Peso basal (kg) / Peso actual (kg)</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <input id="akiKgBase" type="number" min="1" max="80" step="0.1" value="15" />
+              <input id="akiKgNow" type="number" min="1" max="95" step="0.1" value="16.8" />
+            </div>
+            <label class="fw-semi" style="display:block;margin-top:6px;">Talla (cm) — SC Mosteller y Schwartz</label>
+            <input id="akiCm" type="number" min="40" max="185" value="100" />
+          </div>
+          <div class="subcard">
+            <label class="fw-semi">Cr basal (mg/dL) / Cr actual (mg/dL)</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <input id="akiCrBase" type="number" min="0.1" max="5" step="0.05" value="0.4" />
+              <input id="akiCrNow" type="number" min="0.1" max="15" step="0.05" value="1.1" />
+            </div>
+            <label class="fw-semi" style="display:block;margin-top:6px;">Diuresis actual (mL/kg/h) y horas</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <input id="akiUo" type="number" min="0" max="10" step="0.1" value="0.4" />
+              <input id="akiHrs" type="number" min="1" max="48" value="14" />
+            </div>
+            <label class="fw-semi" style="display:block;margin-top:6px;">NaP / NaU (mEq/L) · CrU (mg/dL)</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
+              <input id="akiNaP" type="number" min="110" max="170" value="136" />
+              <input id="akiNaU" type="number" min="1" max="200" value="14" />
+              <input id="akiCrU" type="number" min="5" max="400" value="95" />
+            </div>
+          </div>
+          <div class="subcard">
+            <div class="fw-semi">Contexto y Alertas TRR (AEIOU)</div>
+            <label class="check-row"><input id="akiDiu" type="checkbox" /> Usó diuréticos recientemente (invalidan FENa)</label>
+            <label class="check-row"><input id="akiK" type="checkbox" /> HiperK⁺ refractaria / cambios ECG</label>
+            <label class="check-row"><input id="akiAcid" type="checkbox" /> Acidosis metabólica refractaria</label>
+            <label class="check-row"><input id="akiUrem" type="checkbox" /> Uremia sintomática / EPA refractario</label>
+            <label class="check-row"><input id="akiNinja" type="checkbox" /> ≥3 nefrotóxicos o ≥3d AG/Vancomicina</label>
+          </div>
+        </div>
+        <div id="akiTiles" class="grid grid-4 txt-xs"></div>
+        <div id="akiPlan" class="box-tint tint-warning stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS ADQI 26 / 2025 ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste: Manual UC 3ª Ed. vs ADQI 26 / Consensos Pediátricos 2022–2025</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tema</th><th class="only-uc">Manual Pediatría UC 3ª Ed. (pp. 442–446)</th><th class="only-eunacom">ADQI 26 / Evidencia 2022–2025 / EUNACOM</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Prerrenal → "LRA Funcional"</strong></td>
+                <td class="only-uc">Enfatiza reemplazo del término "prerrenal" por <strong>"LRA funcional"</strong> (la oliguria inicial puede ser adaptativa fisiológica) sin abandonar la tríada clásica para el enfrentamiento inicial (p. 444).</td>
+                <td class="only-eunacom">ADQI 26 (<em>JAMA Netw Open 2022 · PMID 36178697</em>) integra fenotipos de LRA (funcional vs injuria estructural con biomarcadores uNGAL/RAI). En EUNACOM sigue apareciendo la tríada prerrenal/renal/postrenal.</td>
+              </tr>
+              <tr>
+                <td><strong>Test de Estrés con Furosemida (FST)</strong></td>
+                <td class="only-uc">Indica que en KDIGO 1–2 la ausencia de respuesta diurética a dosis única de furosemida predice progresión a LRA grave (p. 446).</td>
+                <td class="only-eunacom"><em>KI Rep Dic 2025 (PMID 41426025)</em> valida FST en niños de alto riesgo (RAI ≥8 + uNGAL ≥150; furosemida ≥0,75 mg/kg EV; respondedor ≥3 mL/kg/h en 4 h) para predecir LRA etapa 3 / TRR.</td>
+              </tr>
+              <tr>
+                <td><strong>Vigilancia Nefrotóxicos (NINJA)</strong></td>
+                <td class="only-uc">Señala exposición a nefrotóxicos como causa principal intrahospitalaria y la prevención de segundas injurias (pp. 443, 445).</td>
+                <td class="only-eunacom"><strong>NINJA (PMID 36102129):</strong> estándar internacional de calidad pediátrica — ≥3 nefrotóxicos simultáneos o ≥3 días de aminoglucósido/vancomicina EV activan Cr diaria y revisión farmacéutica.</td>
+              </tr>
+              <tr>
+                <td><strong>Umbral de %FO para TRR</strong></td>
+                <td class="only-uc">Menciona que sobrecarga elevada al iniciar TRR aumenta mortalidad (p. 446; en cap. GNAPS p. 467 fija corte en <strong>&gt;10–20%</strong>).</td>
+                <td class="only-eunacom">ADQI 26 establece alerta proactiva desde <strong>%FO ≥10%</strong> y umbral crítico <strong>≥15–20%</strong> para escalar a TRR antes de deterioro respiratorio irreversible.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> Kaddourah et al. AWARE <em>NEJM</em> 2017 (<code>PMID 27959707</code>, <code>30676490</code>) · Goldstein et al. ADQI 26 <em>JAMA Netw Open</em> 2022 (<code>PMID 36178697</code>) · Pediatric FST <em>KI Rep</em> Dic 2025 (<code>PMID 41426025</code>) · NINJA Nephrotoxins <em>Hosp Pediatr</em> 2022 (<code>PMID 36102129</code>) · Update Pediatric AKI <em>Pediatr Clin NA</em> 2022 (<code>PMID 36880931</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-38 · Imp 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function calcAki() {
+      const pop = document.getElementById('akiPop').value;
+      const kgBase = Math.max(1, parseFloat(document.getElementById('akiKgBase').value) || 15);
+      const kgNow = Math.max(1, parseFloat(document.getElementById('akiKgNow').value) || 16.8);
+      const cm = Math.max(40, parseFloat(document.getElementById('akiCm').value) || 100);
+      const crBase = Math.max(0.1, parseFloat(document.getElementById('akiCrBase').value) || 0.4);
+      const crNow = Math.max(0.1, parseFloat(document.getElementById('akiCrNow').value) || 1.1);
+      const uo = Math.max(0, parseFloat(document.getElementById('akiUo').value) || 0);
+      const hrs = Math.max(1, parseFloat(document.getElementById('akiHrs').value) || 14);
+      const naP = Math.max(110, parseFloat(document.getElementById('akiNaP').value) || 136);
+      const naU = Math.max(1, parseFloat(document.getElementById('akiNaU').value) || 14);
+      const crU = Math.max(5, parseFloat(document.getElementById('akiCrU').value) || 95);
+
+      const diu = document.getElementById('akiDiu').checked;
+      const hypK = document.getElementById('akiK').checked;
+      const acid = document.getElementById('akiAcid').checked;
+      const urem = document.getElementById('akiUrem').checked;
+      const ninja = document.getElementById('akiNinja').checked;
+
+      const ratio = crNow / crBase;
+      const delta = crNow - crBase;
+      const egfr = (0.413 * cm) / crNow;
+
+      let stCr = 0;
+      if (ratio >= 3 || (pop === 'ped' && (crNow > 4.0 || egfr < 35)) || (pop === 'neo' && crNow > 2.5)) stCr = 3;
+      else if (ratio >= 2.0) stCr = 2;
+      else if (ratio >= 1.5 || delta >= 0.3) stCr = 1;
+
+      let stUo = 0;
+      if ((uo === 0 && hrs >= 12) || (uo < 0.3 && hrs >= 24)) stUo = 3;
+      else if (uo < 0.5 && hrs > 12) stUo = 2;
+      else if (uo < 0.5 && hrs >= 6) stUo = 1;
+
+      const stage = Math.max(stCr, stUo);
+      const fena = (naU * crNow) / (naP * crU) * 100;
+      const fenaCut = pop === 'neo' ? 2.5 : 1.0;
+      const fo = ((kgNow - kgBase) / kgBase) * 100;
+      const bsa = Math.sqrt((kgBase * cm) / 3600);
+      const piLo = Math.round(bsa * 300);
+      const piHi = Math.round(bsa * 500);
+      const uo24 = Math.round(uo * kgBase * 24);
+
+      const trrReasons = [];
+      if (hypK) trrReasons.push('Hiperkalemia refractaria / ECG');
+      if (acid) trrReasons.push('Acidosis metabólica refractaria');
+      if (urem) trrReasons.push('Uremia sintomática / EPA');
+      if (fo >= 10) trrReasons.push(`Sobrecarga de fluidos ${fo.toFixed(1)}% (≥10%)`);
+      const needTrr = trrReasons.length > 0;
+
+      document.getElementById('akiTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Estadio KDIGO (${pop === 'neo' ? 'RN' : 'Ped'})</div><div class="stat-val ${stage >= 3 ? 'txt-error' : (stage >= 2 ? 'txt-warning' : 'txt-primary')}">Etapa ${stage}</div><div class="txt-muted">Cr: ${ratio.toFixed(2)}× (E${stCr}) · Diur: E${stUo}</div></div>
+        <div class="stat-tile"><div class="txt-muted">FENa Calculado</div><div class="stat-val ${diu ? 'txt-warning' : (fena < fenaCut ? 'txt-success' : 'txt-error')}">${fena.toFixed(2)}%</div><div class="txt-muted">${diu ? 'Diurético: usar FEUrea (<35%)' : (fena < fenaCut ? `Funcional (<${fenaCut}%)` : `Intrínseca (≥${fenaCut}%)`)}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Sobrecarga (%FO)</div><div class="stat-val ${fo >= 10 ? 'txt-error' : (fo >= 5 ? 'txt-warning' : 'txt-success')}">${fo.toFixed(1)}%</div><div class="txt-muted">Schwartz: ${egfr.toFixed(0)} mL/min/1,73m²</div></div>
+        <div class="stat-tile"><div class="txt-muted">Aporte Oliguria / TRR</div><div class="stat-val ${needTrr ? 'txt-error' : 'txt-primary'}">${needTrr ? 'EVALUAR TRR' : `${piLo + uo24}–${piHi + uo24} mL/d`}</div><div class="txt-muted">PI ${piLo}–${piHi} + Diur ${uo24} mL</div></div>
+      `;
+
+      const lines = [];
+      lines.push(`<strong>1. Clasificación KDIGO ${pop === 'neo' ? 'Neonatal' : 'Pediátrica'}:</strong> <strong>Etapa ${stage}</strong> (por Cr: Etapa ${stCr}, ${ratio.toFixed(2)}× basal; por diuresis: Etapa ${stUo}, ${uo.toFixed(1)} mL/kg/h por ${hrs} h). Recordar solicitar <strong>Eco renovesical</strong> para descartar obstrucción.`);
+      if (diu) {
+        lines.push(`<strong>2. Índices urinarios:</strong> FENa (${fena.toFixed(2)}%) <strong>NO confiable por uso de diuréticos</strong> → calcular <strong>FEUrea</strong> (&lt;35% funcional vs &gt;35% intrínseca) y revisar sedimento urinario.`);
+      } else if (fena < fenaCut) {
+        lines.push(`<strong>2. Patrón Funcional / Prerrenal (FENa ${fena.toFixed(2)}% &lt;${fenaCut}%):</strong> evaluar volemia/perfusión; si hipovolemia → <strong>cristaloides isotónicos</strong> evitando sobrecarga, y suspender AINEs/IECA.`);
+      } else {
+        lines.push(`<strong>2. Patrón Intrínseco (FENa ${fena.toFixed(2)}% ≥${fenaCut}%):</strong> buscar causa en sedimento y laboratorio (NTA, SHU, GNPI, NTI, nefrotóxicos) y limitar fluidos si normo/hipervolémico.`);
+      }
+      lines.push(`<strong>3. Plan Hídrico en Oliguria:</strong> SC ${bsa.toFixed(2)} m² → <strong>PI (${piLo}–${piHi} mL/d) + diuresis estimada (${uo24} mL/d) = ${piLo + uo24}–${piHi + uo24} mL/día</strong>. Asegurar aporte calórico-proteico adecuado para evitar hipercatabolismo.`);
+      if (ninja) {
+        lines.push('<strong>⚠️ ALERTA NINJA NEFROTÓXICOS:</strong> revisar de inmediato con farmacia/equipo para suspender o sustituir AINEs, aminoglucósidos o vancomicina, medir niveles plasmáticos y controlar <strong>Cr diaria</strong>.');
+      }
+      if (needTrr) {
+        lines.push(`<strong>🩺 CRITERIOS DE TRR URGENTE PRESENTES:</strong> ${trrReasons.join(' · ')} → coordinar traslado/inicio precoz de <strong>Diálisis Peritoneal, HD o TRRC</strong> con Nefrología/UCIP.`);
+      }
+      if (stage >= 2) {
+        lines.push('<strong>📅 Seguimiento post-alta:</strong> LRA Etapa ≥2 requiere control nefrológico a largo plazo (PA, proteinuria, Cr/VFG) por riesgo de ERC secundaria.');
+      }
+
+      const plan = document.getElementById('akiPlan');
+      plan.className = `box-tint ${(needTrr || stage >= 3) ? 'tint-error' : (stage >= 1 ? 'tint-warning' : 'tint-success')} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 PLAN INTEGRAL LRA (${kgBase} kg basal · KDIGO Etapa ${stage})</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['akiPop','akiKgBase','akiKgNow','akiCm','akiCrBase','akiCrNow','akiUo','akiHrs','akiNaP','akiNaU','akiCrU','akiDiu','akiK','akiAcid','akiUrem','akiNinja'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcAki);
+      document.getElementById(id).addEventListener('change', calcAki);
+    });
+    calcAki();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Niño de 4 años hospitalizado por gastroenteritis aguda con vómitos e intolerancia oral ingresa taquicárdico con mucosas secas y 14 horas de oliguria (0,35 mL/kg/h). Su creatinina basal era 0,35 mg/dL y hoy es 0,85 mg/dL (2,4× basal). Densidad urinaria 1.028, Na urinario 11 mEq/L, FENa 0,4%, sedimento sin cilindros ni hematuria y ecografía renal normal. ¿Qué estadio KDIGO, tipo de LRA y conducta inicial corresponden?',
+        options: [
+          'LRA KDIGO Etapa 2 de causa funcional (prerrenal): reposición con cristaloides isotónicos monitorizando hemodinamia y diuresis, evitando nefrotóxicos.',
+          'LRA KDIGO Etapa 1 de causa intrínseca (NTA): restricción hídrica estricta y furosemida EV inmediata.',
+          'LRA KDIGO Etapa 3 postrenal: instalar sonda Foley y derivar a hemodiálisis de urgencia.',
+          'Función renal normal porque la creatinina es menor a 1,0 mg/dL.'
+        ],
+        correct: 0,
+        explain: 'Aumento de Cr 2,0–2,9× basal (2,4×) y diuresis <0,5 mL/kg/h >12 h = KDIGO Etapa 2 (nunca fiarse de que Cr <1,0 en un preescolar cuya basal es 0,35!). DU >1.020, NaU <20 y FENa <1% confirman LRA funcional (prerrenal) → reponer volumen con cristaloides isotónicos (KDIGO) y evitar sobrecarga/nefrotóxicos.',
+        errEscenario: 'Nino 4a deshidratado con Cr 0,85 (basal 0,35 = 2,4x), oliguria 14h, DU 1.028, NaU 11 y FENa 0,4%',
+        errPerla: 'Cr 0,85 en preescolar puede ser KDIGO Etapa 2 (2,4x basal); DU >1.020 + NaU <20 + FENa <1% = LRA funcional -> cristaloides isotonicos'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Escolar de 8 años hospitalizado en UCIP por sepsis y cardiopatía recibió dos dosis de furosemida EV hace 4 horas. Sus exámenes muestran alza de Cr a 1,6 mg/dL (2,3× basal) y FENa de 2,8%. El interno concluye que tiene Necrosis Tubular Aguda (intrínseca) solo por el FENa >1%. ¿Qué error cometió y qué examen urinario resuelve la duda?',
+        options: [
+          'El FENa es siempre menor a 1% tras furosemida; debe pedir calcio urinario.',
+          'Los diuréticos de asa aumentan falsamente la excreción de sodio e invalidan el FENa → debe calcular la Fracción Excretada de Urea (FEUrea: <35% orienta a LRA funcional y >35% a LRA intrínseca) junto al examen del sedimento urinario.',
+          'En pediatría el FENa no existe y solo se utiliza la densidad urinaria.',
+          'Debe iniciar una tercera dosis de furosemida para bajar el FENa.'
+        ],
+        correct: 1,
+        explain: 'Manual UC Tabla 5 p. 445: la furosemida bloquea la reabsorción tubular de Na⁺ y produce natriuresis forzada, elevando falsamente el FENa (>1%) incluso en LRA funcional. La FEUrea (<35% funcional vs >35% intrínseca) NO se altera por diuréticos de asa y es el índice de elección en este escenario.',
+        errEscenario: 'Escolar 8a con LRA que recibio furosemida EV y presenta FENa 2,8%',
+        errPerla: 'El uso de diureticos eleva falsamente el FENa -> usar FEUrea (<35% funcional vs >35% intrinseca) y sedimento urinario'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Recién nacido varón de 7 días de vida consulta por decaimiento, vómitos, irritabilidad y pañales casi secos desde ayer. Al examen se palpa globo vesical persistente y chorro urinario por goteo. Cr sérica 2,8 mg/dL, K⁺ 6,2 mEq/L, acidosis metabólica. ¿Cuál es el estadio KDIGO neonatal, el examen imagenológico de primera línea y la causa obstructiva clásica que debes descartar?',
+        options: [
+          'KDIGO Etapa 1 · TC de abdomen con contraste · Nefrolitiasis coraliforme.',
+          'KDIGO Neonatal Etapa 3 (Cr >2,5 mg/dL en RN!) · Ecografía renovesical inmediata · Valvas de Uretra Posterior (VUP) → descompresión vesical urgente y urología pediátrica.',
+          'KDIGO Etapa 2 · Uretrocistografía con contraste sin sonda · Síndrome nefrótico congénito.',
+          'Creatinina normal por transferencia materna · Control ambulatorio en 7 días.'
+        ],
+        correct: 1,
+        explain: 'En el KDIGO Neonatal modificado (UC Tabla 2 p. 443), una Cr >2,5 mg/dL (a diferencia de >4,0 en mayores) ya define Etapa 3! En un RN varón con globo vesical y chorro débil/goteo, la causa clásica de LRA postrenal son las Valvas de Uretra Posterior (VUP) → ecografía renovesical urgente + descompresión vesical + estabilización hidroelectrolítica.',
+        errEscenario: 'RN varon 7d con globo vesical, chorro por goteo, Cr 2,8 mg/dL y K 6,2',
+        errPerla: 'KDIGO Neonatal Etapa 3 = Cr >2,5 mg/dL; RN varon con globo vesical + LRA = Valvas de Uretra Posterior (VUP) -> eco renovesical + descompresion urgente'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'Niña de 6 años con LRA Etapa 3 secundaria a shock séptico ya está normotensa pero permanece anúrica por 28 horas. Su peso aumentó 14% sobre el peso de ingreso (%FO 14%), presenta edema pulmonar incipiente sin respuesta a un bolo de furosemida EV y K⁺ de 6,8 mEq/L con ondas T picudas pese a nebulización de salbutamol e insulina-glucosa. ¿Cuál es la conducta prioritaria?',
+        options: [
+          'Continuar duplicando dosis de furosemida cada 2 horas hasta que orine.',
+          'Administrar un nuevo bolo de suero fisiológico 20 mL/kg para "forzar" el riñón.',
+          'Estabilizar membrana cardíaca con Gluconato de Calcio 10% EV e iniciar Terapia de Reemplazo Renal (TRR) urgente por cumplir múltiples criterios (hiperkalemia refractaria + sobrecarga >10% refractaria con EPA).',
+          'Esperar que el BUN supere 150 mg/dL antes de indicar diálisis.'
+        ],
+        correct: 2,
+        explain: 'Manual UC p. 446: las indicaciones de TRR son sobrecarga de volumen (>10–20%) refractaria, hiperkalemia o acidosis refractarias y uremia sintomática (NO esperar una cifra aislada de BUN!). Ante T picudas, lo primero en segundos es Gluconato de Calcio 10% EV para prevenir paro cardíaco mientras se instala la TRR.',
+        errEscenario: 'Nina 6a anurica con %FO 14%, EPA refractario a furosemida y K 6,8 con ondas T picudas',
+        errPerla: 'HiperK+ con cambios ECG -> Gluconato de calcio 10% EV inmediato; sobrecarga >10-20% + hiperK+ refractaria = indicacion urgente de TRR (no esperar cifra aislada de BUN)'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un escolar hospitalizado por osteomielitis lleva 4 días recibiendo Vancomicina EV + Gentamicina EV + Ketorolaco EV para el dolor. Su diuresis es aún normal y la última creatinina fue hace 3 días. Según la estrategia NINJA (PMID 36102129) y el Manual UC (pp. 445–446), ¿cuál es la acción preventiva correcta?',
+        options: [
+          'Mantener el esquema igual y repetir creatinina al alta porque está orinando bien.',
+          'Reconocer exposición nefrotóxica de alto riesgo (≥3 nefrotóxicos simultáneos y ≥3 días de aminoglucósido/vancomicina): suspender AINE (ketorolaco), racionalizar/ajustar ATB con niveles plasmáticos e iniciar monitoreo DIARIO de creatinina.',
+          'Agregar furosemida profiláctica cada 8 horas para proteger el túbulo renal.',
+          'Administrar albúmina al 20% profiláctica.'
+        ],
+        correct: 1,
+        explain: 'El programa NINJA define exposición nefrotóxica de alto riesgo como ≥3 nefrotóxicos simultáneos o ≥3 días de aminoglucósido/vancomicina EV (PMID 36102129): exige control diario de Cr y desescalamiento/reemplazo inmediato de nefrotóxicos evitables (como ketorolaco/AINEs!). La furosemida NO protege el riñón.',
+        errEscenario: 'Escolar hospitalizado lleva 4 dias con Vancomicina + Gentamicina + Ketorolaco sin control diario de Cr',
+        errPerla: 'Regla NINJA: >=3 nefrotoxicos simultaneos o >=3 dias de aminoglucosido/vancomicina = alto riesgo LRA -> suspender AINEs, racionalizar ATB y controlar Cr DIARIA'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Insuficiencia renal aguda (HOSP-38)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-38" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

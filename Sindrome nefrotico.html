@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-36" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 454–463) · IPNA 2023 SNCS · KDIGO 2025 · Anti-nefrina 2025 · PREDNOS2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-36 · Síndrome Nefrótico — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-36 · Imp 4</span>
+            <h1>Síndrome Nefrótico Pediátrico</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dra. D. Carrillo / Dra. S. Márquez pp. 454–463) · IPNA 2023 SNCS · KDIGO 2025 · Anti-nefrina 2025</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Podocito y Clasif.</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Dx, Biopsia y Genética</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Corticoides y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor PDN / Biopsia</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs KDIGO 2025</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto rector (UC pp. 457–463 · IPNA 2023 · KDIGO 2025):</strong> Glomerulopatía más frecuente en pediatría: <strong>proteinuria en rango nefrótico (IPC &gt;2 mg/mg) + hipoalbuminemia (&lt;3,0 g/dL) y/o edema</strong>. Entre <strong>2 y 7 años</strong> predomina la <strong>Enfermedad por Cambios Mínimos (ECM)</strong>, con <strong>~85%</strong> de remisión completa con <strong>Prednisona</strong> (<strong>NO requiere biopsia inicial</strong> si es típico entre 1 y 12 años!). Sus 3 amenazas vitales son <strong>hipovolemia ("underfill")</strong>, <strong>PBE por neumococo</strong> y <strong>tromboembolismo</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">8 Números y Cortes de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Proteinuria Nefrótica</div>
+            <div class="stat-val txt-error"><span class="cloze">IPC &gt; 2 mg/mg</span></div>
+            <div class="txt-xs txt-muted">O ≥1.000 mg/m²/24h (≥40/m²/h)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Hipoalbuminemia (IPNA/UC)</div>
+            <div class="stat-val txt-warning"><span class="cloze">Albúmina &lt; 3,0 g/dL</span></div>
+            <div class="txt-xs txt-muted">Underfill típico si &lt;2,0 g/dL</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Edad ECM / Corticosensib.</div>
+            <div class="stat-val txt-success"><span class="cloze">2–7 años</span> (<span class="cloze">~85%</span> SNCS)</div>
+            <div class="txt-xs txt-muted">Varones 2:1 · 70–80% recae ≥1 vez</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Prednisona Fase Diaria</div>
+            <div class="stat-val txt-primary"><span class="cloze">60 mg/m²/d</span> o <span class="cloze">2 mg/kg</span></div>
+            <div class="txt-xs txt-muted">Máx 60 mg/d · 4 o 6 sem (peso seco)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Prednisona Días Alternos</div>
+            <div class="stat-val txt-primary"><span class="cloze">40 mg/m²</span> o <span class="cloze">1,5 mg/kg</span></div>
+            <div class="txt-xs txt-muted">Máx 40 mg · 4 o 6 sem (sin taper)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Remisión Completa</div>
+            <div class="stat-val txt-success"><span class="cloze">IPC ≤ 0,2</span> / Dipstick −</div>
+            <div class="txt-xs txt-muted">Por ≥3 días consecutivos</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Corticorresistencia (SNCR)</div>
+            <div class="stat-val txt-error"><span class="cloze">Sin remisión 4–6 sem</span></div>
+            <div class="txt-xs txt-muted">→ Biopsia renal + Genética</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Agente #1 PBE en SN</div>
+            <div class="stat-val txt-error"><span class="cloze">S. pneumoniae</span></div>
+            <div class="txt-xs txt-muted">Capsulados · Dolor abd + fiebre</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (Debut Hospitalario)</div>
+        <div class="step-item"><div class="step-num">1</div><div class="txt-xs"><strong>Confirmar SN en 1ª orina matinal (NO hace falta orina 24 h):</strong> Pedir <strong>IPC (&gt;2 mg/mg)</strong>, orina completa, albúmina (&lt;3,0 g/dL), perfil bioquímico/lipídico, Cr/BUN/ELP/GSV, hemograma/PCR, <strong>ELP urinarios (FENa y UK/[UK+UNa])</strong> y eco renovesical.</div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="txt-xs"><strong>Buscar signos atípicos (¿Requiere biopsia o genética?):</strong> Edad <span class="cloze">&lt;1 año o &gt;12 años</span>, hematuria persistente/macro, <strong>C3 bajo</strong>, HTA sostenida, LRA no hipovolémica o clínica sistémica (LES). Si <strong>típico 1–12 años → NO biopsiar</strong>.</div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="txt-xs"><strong>Hospitalizar al debut y evaluar volemia (Underfill vs Overfill):</strong> Descartar hipovolemia/shock (taquicardia, frialdad, dolor abdominal, FENa &lt;0,2%). <strong>NO dar diuréticos solos en underfill</strong> ni restringir líquidos de rutina (solo si hiponatremia o anasarca). Dieta hiposódica (<span class="cloze">2–3 mEq/kg/d</span>).</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="txt-xs"><strong>Iniciar Prednisona oral (dosis única matinal por PESO SECO):</strong> <span class="cloze">60 mg/m²/d (2 mg/kg/d, máx 60 mg)</span> × 4 o 6 semanas → luego <span class="cloze">40 mg/m² (1,5 mg/kg, máx 40 mg)</span> días alternos × 4 o 6 semanas (total 8 o 12 sem, sin descenso gradual posterior) + IBP.</div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="txt-xs"><strong>Prevenir complicaciones y derivar a Nefrología Pediátrica:</strong> Descartar/tratar infecciones de inmediato (PBE, celulitis, varicela), movilización precoz (evitar trombosis), vacunas inactivadas (neumococo, influenza, COVID-19; <strong>NO atenuadas en dosis altas PDN</strong>) y educar dipstick domiciliario.</div></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error">🚨 Banderas Rojas — "No te puedes equivocar"</div>
+          <ul>
+            <li><strong>Dolor abdominal + fiebre / defensa en niño nefrótico:</strong> descartar de inmediato <span class="cloze">Peritonitis Bacteriana Espontánea (PBE)</span> por <em>S. pneumoniae</em> (o <em>E. coli</em>) → hemocultivos ± paracentesis + <strong>Cefotaxima/Ceftriaxona EV</strong> sin demora!</li>
+            <li><strong>NO dar Furosemida sola en paciente con hipovolemia ("underfill"):</strong> precipita <span class="cloze">shock, LRA prerrenal y trombosis</span> (UC p. 455).</li>
+            <li><strong>Dolor lumbar + macrohematuria + caída de VFG:</strong> sospechar <span class="cloze">Trombosis de vena renal</span> → <strong>Eco Doppler renal</strong> urgente (UC p. 460)!</li>
+            <li><strong>Exposición a Varicela bajo corticoides dosis altas:</strong> riesgo fatal → profilaxis (IGVZ o <span class="cloze">Aciclovir/Valaciclovir VO 5–7 d</span>); si lesiones activas → <strong>Aciclovir EV 7–10 d</strong>!</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning">🎯 Perlas Anti-Trampa EUNACOM / UC</div>
+          <ul>
+            <li><strong>Edema periorbitario matinal asimétrico:</strong> se confunde frecuentemente con <span class="cloze">alergia / conjuntivitis</span> → ¡todo niño con edema periorbitario recurrente merece una orina completa!</li>
+            <li><strong>Proteínas en la dieta (UC p. 462):</strong> ingesta proteica <span class="cloze">NORMAL para la edad</span> (NO hiperproteica porque empeora proteinuria, ni hipoproteica por riesgo de desnutrición).</li>
+            <li><strong>Cálculo de Prednisona:</strong> siempre según <span class="cloze">peso seco previo al edema</span> (nunca con el peso edematoso!).</li>
+            <li><strong>Anti-nefrina (2024–2025, PMID 39922375):</strong> autoanticuerpos contra nefrina podocitaria presentes en <span class="cloze">68%</span> de SNCS y solo <span class="cloze">2%</span> de SNCR genético (explica respuesta a rituximab anti-CD20).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PODOCITO Y CLASIFICACIÓN ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Fisiopatología Podocitaria y Consecuencias Sistémicas (UC pp. 458–459)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Lesión de la Barrera de Filtración Glomerular</div>
+            <ul>
+              <li>La barrera tiene 3 capas: endotelio fenestrado, membrana basal glomerular (MBG) y <strong>podocitos</strong> (con pedicelos unidos por el <strong>diafragma hendido / nefrina</strong>).</li>
+              <li>En ECM ocurre <span class="cloze">borramiento difuso de pedicelos</span> (visible en microscopía electrónica; microscopía óptica normal!).</li>
+              <li><strong>Avance inmunológico (UC p. 458 · PMID 39922375):</strong> además de disfunción de linfocitos T, los <strong>linfocitos B</strong> producen <span class="cloze">autoanticuerpos anti-nefrina</span> (presentes en fase activa, bajan en remisión; explica eficacia de <strong>Rituximab anti-CD20</strong>).</li>
+              <li>La albuminuria aumenta <span class="cloze">100–200 veces</span> sobre lo normal (&lt;30–50 mg/24h/1,73m²).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Cascada de Complicaciones por Pérdida Proteica</div>
+            <ul>
+              <li><strong>↓Albúmina (&lt;3 g/dL) + ↑catabolismo tubular:</strong> ↓presión oncótica → paso al intersticio (<strong>edema/anasarca</strong>), hipovolemia ("underfill") y oliguria.</li>
+              <li><strong>Dislipidemia severa:</strong> síntesis hepática compensatoria indiscriminada de lipoproteínas (↑colesterol total, LDL, TG) + ↓clearance lipídico.</li>
+              <li><strong>Inmunodeficiencia adquirida:</strong> pérdida urinaria de <span class="cloze">IgG y Factor B del complemento</span> (opsonización deficiente) + esteroides → infecciones graves por <strong>capsulados</strong>.</li>
+              <li><strong>Hipercoagulabilidad:</strong> pérdida de <span class="cloze">Antitrombina III</span> y proteína S + ↑síntesis hepática de fibrinógeno/factores V–VIII + hemoconcentración/trombocitosis → trombosis venosa/arterial.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Clasificación del Síndrome Nefrótico Pediátrico (UC Tablas 2 y 3 pp. 458–459)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Categoría</th><th>Subtipos Clave</th><th>Relevancia Clínica / Conducta</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Por Edad</strong></td>
+                <td>• <span class="cloze">Congénito: &lt;3 meses</span><br>• <span class="cloze">Infantil: 4–12 meses</span><br>• Pediátrico: &gt;1 año (pico 2–7a)</td>
+                <td>&lt;3 m = casi siempre <strong>genético</strong> (tipo finlandés <code>NPHS1</code>, <code>WT1</code>, <code>LAMB2</code>) → estudio genético, NO responde a corticoides.<br>1–12 años típico = prueba empírica con PDN.</td>
+              </tr>
+              <tr>
+                <td><strong>Por Histología (Idiopático)</strong></td>
+                <td>• <span class="cloze">Enf. Cambios Mínimos (ECM)</span> (~80–85%)<br>• <span class="cloze">GEFS</span> (focal y segmentaria)<br>• GNMP · Nefropatía membranosa</td>
+                <td>ECM: corticosensible, excelente pronóstico renal.<br>GEFS: más frecuente en SNCR y adolescentes; riesgo de progresión a ERC.</td>
+              </tr>
+              <tr>
+                <td><strong>Por Respuesta a PDN</strong></td>
+                <td>• <strong>SNCS:</strong> remisión ≤4 sem (o 4–6 sem tardío)<br>• <strong>Recaídas frecuentes / Corticodependiente</strong> (~50%)<br>• <span class="cloze">SNCR</span>: sin remisión a las 4–6 sem</td>
+                <td>SNCS: 70–80% tendrá ≥1 recaída; 10–30% sigue recayendo en adultez joven.<br>SNCR: biopsia + genética + inhibidor calcineurina (tacrolimus/ciclosporina).</td>
+              </tr>
+              <tr>
+                <td><strong>Secundario / Genético</strong></td>
+                <td>• <strong>Sistémico:</strong> LES · <strong>Onco:</strong> linfoma/leucemia<br>• <strong>Infeccioso:</strong> sífilis congénita, VHB/VHC, VIH, CMV, VEB, toxoplasma<br>• <strong>Fármacos:</strong> AINEs, litio, pamidronato<br>• <strong>Genético:</strong> <code>NPHS1</code>, <code>NPHS2</code>, <code>WT1</code> (Denys-Drash, Frasier, WAGR)</td>
+                <td>Buscar dirigidamente ante hallazgos extrarrenales, dismorfias, consanguinidad, AF de ERC o debut atípico.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DX, BIOPSIA Y GENÉTICA ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Definiciones Operacionales Exactas (UC Tabla 1 p. 457 · IPNA 2023)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Término</th><th>Criterio Diagnóstico Exacto</th><th>Nota Práctica</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Proteinuria nefrótica</strong></td><td><span class="cloze">IPC &gt;2 mg/mg</span> (1ª orina mañana) · ≥1.000 mg/m²/24h (≥40 mg/m²/h) · Dipstick 3+/4+ (confirmar)</td><td>≥16 años: rango adulto (&gt;3,5 g/24h o &gt;3.000 mg/g). <strong>No hace falta orina 24 h!</strong></td></tr>
+              <tr><td><strong>Síndrome Nefrótico</strong></td><td>Proteinuria nefrótica + <span class="cloze">Albúmina &lt;3,0 g/dL</span> (o edema si albúmina no disponible)</td><td>1ª micción matinal descarta proteinuria ortostática.</td></tr>
+              <tr><td><strong>Remisión completa</strong></td><td><span class="cloze">IPC ≤0,2 mg/mg</span> o &lt;100 mg/m²/24h o Dipstick −/trazas × <span class="cloze">≥3 días consecutivos</span></td><td>Remisión parcial: IPC 0,2–2 + Alb ≥3 g/dL.</td></tr>
+              <tr><td><strong>SNCS / Tardío</strong></td><td>SNCS: remisión ≤4 sem PDN · Respondedor tardío: remisión entre <span class="cloze">4–6 semanas</span></td><td>~85–90% de niños logran remisión completa.</td></tr>
+              <tr><td><strong>SNCR</strong></td><td>Falta de remisión completa tras 4 semanas de PDN estándar (confirmar a las 6 sem)</td><td>Requiere biopsia renal + panel genético.</td></tr>
+              <tr><td><strong>Recaída</strong></td><td>Dipstick <span class="cloze">≥3+</span> o IPC ≥2 mg/mg × <span class="cloze">3 días consecutivos</span> (con o sin edema)</td><td>Mayoría gatilladas por IRA viral.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Evaluación Clínica, Laboratorio y Criterios de Biopsia vs Genética (UC pp. 460–461)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Estudio Inicial Obligatorio (UC Tabla 4 p. 460)</div>
+            <ul>
+              <li><strong>Orina:</strong> IPC en 1ª orina matinal + orina completa (si hematuria → sedimento compuesto) + <strong>ELP urinarios</strong> (FENa y <code>UK/(UK+UNa)</code> para evaluar underfill/overfill).</li>
+              <li><strong>Sangre:</strong> albúmina, perfil bioquímico, perfil lipídico, Cr, BUN, ELP, GSV, ácido úrico, hemograma y PCR.</li>
+              <li><strong>Si sospecha secundario/atípico:</strong> C3, C4, ANA, anti-DNA, ANCA, serología VHB/VHC/VIH/sífilis.</li>
+              <li><strong>Imágenes:</strong> <strong>Eco renovesical</strong> (malformaciones/tamaño); <strong>Eco Doppler renal</strong> si ↓VFG o dolor abdominal intenso (descartar trombosis renal!).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">🔬 ¿Cuándo Indicar Biopsia Renal y/o Test Genético?</div>
+            <ul>
+              <li><strong>NO rutinaria:</strong> niño típico de <span class="cloze">1–12 años</span> sin signos atípicos → iniciar Prednisona directa!</li>
+              <li><strong>Indicaciones de Biopsia Renal (UC pp. 460–461):</strong>
+                <ol>
+                  <li><span class="cloze">SNCR</span> (falta remisión tras 4–6 sem PDN).</li>
+                  <li>Características atípicas: <strong>hematuria macroscópica/persistente, C3 bajo, LRA no hipovolémica, HTA sostenida</strong>, artritis o exantema.</li>
+                  <li>Edad <span class="cloze">&gt;12 años</span> (considerar precozmente; menor proporción de ECM).</li>
+                  <li>SN infantil (3–12 m) si no hay test genético disponible.</li>
+                </ol>
+              </li>
+              <li><strong>Indicaciones de Test Genético:</strong> <span class="cloze">SN congénito (&lt;3 m)</span>, <span class="cloze">SNCR</span>, síndrome genético/AF de ERC; considerar en SN infantil (3–12 m).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CORTICOIDES Y COMPLICACIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Terapia Corticoidal Estándar (1er Episodio 1–12 años) — UC p. 461 / IPNA 2023 / KDIGO 2025</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Esquema de Prednisona Oral (8 o 12 Semanas)</div>
+            <ul>
+              <li><strong>Opción A (8 semanas):</strong> <span class="cloze">60 mg/m²/d</span> o <span class="cloze">2 mg/kg/d</span> (máx <strong>60 mg/d</strong>) × <strong>4 semanas</strong> → luego <span class="cloze">40 mg/m²</span> o <span class="cloze">1,5 mg/kg</span> (máx <strong>40 mg</strong>) días alternos × <strong>4 semanas</strong>.</li>
+              <li><strong>Opción B (12 semanas):</strong> igual dosis diaria × <strong>6 semanas</strong> → luego días alternos × <strong>6 semanas</strong>.</li>
+              <li><strong>Reglas técnicas clave (UC p. 461):</strong>
+                <ul>
+                  <li>Administrar en <strong>1 dosis única matinal</strong>.</li>
+                  <li>Calcular según <span class="cloze">peso seco</span> (previo al edema).</li>
+                  <li><strong>NO</strong> realizar descenso gradual (tapering) al terminar las semanas en días alternos.</li>
+                  <li>Asociar protección gástrica (<strong>IBP</strong>). Cursos &gt;12 sem NO disminuyen recaídas y aumentan toxicidad.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Manejo del Edema y Nutrición (UC pp. 455, 461–462)</div>
+            <ul>
+              <li><strong>Dieta:</strong> baja en sodio (<span class="cloze">2–3 mEq/kg/d</span>) mientras dure el edema; <strong>proteínas normales</strong> para la edad; sal normal una vez en remisión sin esteroides.</li>
+              <li><strong>Líquidos:</strong> <strong>NO restringir de rutina</strong> (aporte basal <code class="mono">1.500 mL/m²/d</code> o <code class="mono">100 mL/kg/d</code> en &lt;10 kg); restringir solo si <strong>hiponatremia o anasarca</strong>.</li>
+              <li><strong>Hipovolemia + Hipotensión/Shock:</strong> <span class="cloze">Albúmina 4–5% 20 mL/kg</span> en 20–30 min (o reanimación).</li>
+              <li><strong>Hipovolemia normotensa / Edema severo refractario</strong> (escrotal, derrame, celulitis, ascitis tensa): <span class="cloze">Albúmina 20–25% 0,5–1 g/kg en 4–6 h</span> + <strong>Furosemida EV</strong> al restaurar volemia (si <em>overfill</em> puro → furosemida sola, SIN albúmina!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Prevención y Manejo de Complicaciones (UC p. 462)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">1. Infecciones y Vacunas</div>
+            <ul>
+              <li><strong>NO dar ATB profilácticos</strong>; tratar de inmediato toda sospecha bacteriana.</li>
+              <li><strong>PBE (<em>S. pneumoniae</em>, <em>E. coli</em>, <em>Hib</em>):</strong> dolor abdominal + fiebre → <strong>Cefotaxima/Ceftriaxona EV</strong>. Celulitis → cubrir <em>S. aureus</em>.</li>
+              <li><strong>Varicela:</strong> post-exposición → IGVZ o <span class="cloze">Aciclovir/Valaciclovir VO 5–7 d</span> (en 7–10 d post-contacto). Varicela activa → <span class="cloze">Aciclovir EV 7–10 d</span>!</li>
+              <li><strong>Vacunas:</strong> completar <strong>neumococo</strong> (PCV20/PPV23), <strong>influenza y COVID-19 anual</strong> (paciente + hogar). <strong>CONTRAINDICADAS vacunas atenuadas</strong> (SRP, varicela) con PDN alta (permitidas en remisión con <span class="cloze">&lt;1 mg/kg/d</span>).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">2. Tromboembolismo</div>
+            <ul>
+              <li>Mayor riesgo en venas renales, profundas EEII, TEP y senos venosos cerebrales.</li>
+              <li><strong>Prevención:</strong> <span class="cloze">evitar reposo absoluto</span> (fomentar actividad física), corregir hipovolemia, evitar punciones venosas profundas innecesarias.</li>
+              <li><strong>NO anticoagulación ni antiagregación profiláctica de rutina</strong>; considerar solo en recaídas con alto riesgo trombótico (albúmina &lt;2 g/dL + CVC/inmovilidad/trombofilia).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">3. Toxicidad Esteroidal y Ahorradores</div>
+            <ul>
+              <li><strong>Hueso/Crecimiento:</strong> ingesta adecuada de <strong>calcio</strong> + medir <strong>25-OH-vitamina D</strong> y suplementar si déficit; vigilar talla, PA, glicemia y cataratas/glaucoma.</li>
+              <li><strong>Recaídas frecuentes / Corticodependencia (~50%):</strong> derivar a Nefrología para <strong>ahorradores de esteroides</strong> (KDIGO 2025: <span class="cloze">levamisol, MMF, inhibidores calcineurina, ciclofosfamida o rituximab</span>).</li>
+              <li>Alta tras <strong>crisis diurética</strong> con enseñanza de tira reactiva urinaria diaria en casa.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin:0">🧭 Calculadora de Prednisona (Peso Seco / SC), Biopsia &amp; Edema</div>
+          <div class="seg-group">
+            <button id="btnModePdn" type="button" class="btn-active">A. Dosis PDN y Biopsia</button>
+            <button id="btnModeEdema" type="button">B. Edema y Complicaciones</button>
+          </div>
+        </div>
+
+        <!-- MODO A -->
+        <div id="modePdnBox" class="stack-sm">
+          <div class="grid grid-3 txt-xs">
+            <div class="subcard">
+              <label class="fw-semi">Edad (años, ej. 0.5 = 6 m)</label>
+              <input id="nefAge" type="number" min="0.1" max="17" step="0.1" value="4" />
+              <label class="fw-semi" style="display:block;margin-top:6px;">Peso SECO estimado (kg)</label>
+              <input id="nefKg" type="number" min="3" max="80" value="16" />
+              <label class="fw-semi" style="display:block;margin-top:6px;">Talla (cm)</label>
+              <input id="nefCm" type="number" min="50" max="185" value="102" />
+            </div>
+            <div class="subcard">
+              <label class="fw-semi">Esquema Inicial (UC / KDIGO 2025)</label>
+              <select id="nefReg">
+                <option value="8w" selected>8 semanas (4 sem diario + 4 sem alterno)</option>
+                <option value="12w">12 semanas (6 sem diario + 6 sem alterno)</option>
+              </select>
+              <label class="fw-semi" style="display:block;margin-top:6px;">Respuesta a las 4–6 semanas</label>
+              <select id="nefResp">
+                <option value="debut" selected>Debut (aún sin iniciar PDN)</option>
+                <option value="rem">Remisión completa (IPC ≤0,2 × 3 d)</option>
+                <option value="sncr">Sin remisión completa (SNCR)</option>
+              </select>
+            </div>
+            <div class="subcard">
+              <div class="fw-semi">Hallazgos Atípicos al Debut</div>
+              <label class="check-row"><input id="nefHema" type="checkbox" /> Hematuria macroscópica / persistente</label>
+              <label class="check-row"><input id="nefC3" type="checkbox" /> Complemento C3 bajo</label>
+              <label class="check-row"><input id="nefHta" type="checkbox" /> HTA sostenida o LRA no hipovolémica</label>
+              <label class="check-row"><input id="nefSys" type="checkbox" /> Artritis / exantema (LES) / AF ERC</label>
+            </div>
+          </div>
+          <div id="nefPdnTiles" class="grid grid-4 txt-xs"></div>
+          <div id="nefPdnPlan" class="box-tint tint-primary stack-sm txt-xs"></div>
+        </div>
+
+        <!-- MODO B -->
+        <div id="modeEdemaBox" class="stack-sm hidden">
+          <div class="grid grid-3 txt-xs">
+            <div class="subcard">
+              <label class="fw-semi">Peso seco (kg)</label>
+              <input id="edKg" type="number" min="4" max="75" value="16" />
+              <label class="fw-semi" style="display:block;margin-top:6px;">Estado de Volemia / Edema</label>
+              <select id="edVol">
+                <option value="normo_mod" selected>Normovolemia + Edema leve/moderado</option>
+                <option value="under_ok">Underfill normotenso / Edema severo (escrotal/ascitis)</option>
+                <option value="shock">Hipovolemia + Hipotensión / Shock</option>
+                <option value="overfill">Overfill (PA alta, FENa &gt;0,5%, UK/[UK+UNa] &lt;60%)</option>
+              </select>
+            </div>
+            <div class="subcard">
+              <label class="fw-semi">Albúmina sérica (g/dL)</label>
+              <input id="edAlb" type="number" min="0.5" max="4.5" step="0.1" value="1.6" />
+              <label class="fw-semi" style="display:block;margin-top:6px;">Sodio plasmático (mEq/L)</label>
+              <input id="edNa" type="number" min="115" max="155" value="136" />
+            </div>
+            <div class="subcard">
+              <div class="fw-semi">Complicaciones Agudas Presentes</div>
+              <label class="check-row"><input id="edPbe" type="checkbox" /> Dolor abdominal + fiebre / irritación peritoneal (PBE)</label>
+              <label class="check-row"><input id="edTromb" type="checkbox" /> Dolor flanco + macrohematuria / disnea súbita (Trombosis)</label>
+              <label class="check-row"><input id="edVarExp" type="checkbox" /> Contacto varicela (susceptible en corticoides)</label>
+              <label class="check-row"><input id="edVarAct" type="checkbox" /> Varicela activa con vesículas</label>
+            </div>
+          </div>
+          <div id="nefEdTiles" class="grid grid-4 txt-xs"></div>
+          <div id="nefEdPlan" class="box-tint tint-primary stack-sm txt-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS KDIGO 2025 ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste: Manual UC 3ª Ed. vs IPNA 2023 / KDIGO 2025 / Textos Clásicos EUNACOM</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Punto Clínico</th><th class="only-uc">Manual Pediatría UC 3ª Ed. (pp. 457–463)</th><th class="only-eunacom">IPNA 2023 / KDIGO 2025 / EUNACOM</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Umbral de Hipoalbuminemia</strong></td>
+                <td class="only-uc"><strong>&lt;3,0 g/dL</strong> (adopta definición IPNA 2023 en Tabla 1 p. 457).</td>
+                <td class="only-eunacom"><strong>IPNA 2023 (PMID 36269406) &amp; KDIGO 2025 (PMID 40254362):</strong> confirman <strong>&lt;3,0 g/dL</strong>. <em>Ojo en preguntas antiguas EUNACOM:</em> solían escribir &lt;2,5 g/dL (reconocer ambos!).</td>
+              </tr>
+              <tr>
+                <td><strong>Duración Prednisona debut</strong></td>
+                <td class="only-uc"><strong>8 semanas</strong> (4+4) o <strong>12 semanas</strong> (6+6), dosis única matinal por peso seco, <strong>sin tapering</strong> posterior (p. 461).</td>
+                <td class="only-eunacom"><strong>KDIGO 2025 &amp; IPNA 2023:</strong> recomiendan exactamente 8 o 12 semanas (basado en PREDNOS: cursos de 16–24 sem NO reducen recaídas y aumentan toxicidad).</td>
+              </tr>
+              <tr>
+                <td><strong>Corticoides diarios en IRA viral (Prevención recaída)</strong></td>
+                <td class="only-uc">No detallado en capítulo de pregrado; enfoca manejo general del debut.</td>
+                <td class="only-eunacom"><strong>PREDNOS2 RCT (PMID 35060851) &amp; KDIGO 2025:</strong> NO dar prednisona diaria rutinaria en toda IRA viral; considerar cursos cortos (5–7 d a 0,5 mg/kg/d) solo en subgrupo con <strong>recaídas frecuentes gatilladas por IRA</strong> que ya usan esteroides alternos.</td>
+              </tr>
+              <tr>
+                <td><strong>Vacunas atenuadas en corticoides</strong></td>
+                <td class="only-uc">Contraindicadas en dosis altas; permitidas en remisión con PDN <strong>&lt;1 mg/kg/día</strong> (p. 462).</td>
+                <td class="only-eunacom">IPNA 2023 / PNI Chile: contraindicadas con PDN ≥2 mg/kg/d (o ≥20 mg/d) por ≥14 d; esperar al menos 1 mes tras suspender dosis inmunosupresora (o &lt;1 mg/kg/d alterno).</td>
+              </tr>
+              <tr>
+                <td><strong>Biomarcador Anti-nefrina</strong></td>
+                <td class="only-uc">Menciona hallazgo emergente de autoanticuerpos anti-nefrina en ECM y rol de células B / Rituximab (p. 458).</td>
+                <td class="only-eunacom"><strong>Kidney Int 2025 (PMID 39922375):</strong> presentes en <strong>68% SNCS</strong>, 28% SNCD, 14% SNCR no genético y solo <strong>2% SNCR genético</strong> → guía terapia dirigida a células B.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> Trautmann et al. IPNA 2023 (<code>PMID 36269406</code>) · KDIGO 2025 Nephrotic Syndrome in Children (<code>PMID 40254362</code> / <code>40254391</code>) · Anti-nephrin autoantibodies <em>Kidney Int</em> 2025 (<code>PMID 39922375</code>) · PREDNOS2 RCT (<code>PMID 35060851</code>) · Hedin Albumin+Furosemide SR (<code>PMID 35239032</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-36 · Imp 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModePdn = document.getElementById('btnModePdn');
+    const btnModeEdema = document.getElementById('btnModeEdema');
+    const modePdnBox = document.getElementById('modePdnBox');
+    const modeEdemaBox = document.getElementById('modeEdemaBox');
+    btnModePdn.addEventListener('click', () => {
+      btnModePdn.classList.add('btn-active'); btnModeEdema.classList.remove('btn-active');
+      modePdnBox.classList.remove('hidden'); modeEdemaBox.classList.add('hidden');
+    });
+    btnModeEdema.addEventListener('click', () => {
+      btnModeEdema.classList.add('btn-active'); btnModePdn.classList.remove('btn-active');
+      modeEdemaBox.classList.remove('hidden'); modePdnBox.classList.add('hidden');
+    });
+
+    function calcPdn() {
+      const age = Math.max(0.1, Math.min(17, parseFloat(document.getElementById('nefAge').value) || 4));
+      const kg = Math.max(3, Math.min(80, parseFloat(document.getElementById('nefKg').value) || 16));
+      const cm = Math.max(50, Math.min(185, parseFloat(document.getElementById('nefCm').value) || 102));
+      const reg = document.getElementById('nefReg').value;
+      const resp = document.getElementById('nefResp').value;
+      const hema = document.getElementById('nefHema').checked;
+      const c3 = document.getElementById('nefC3').checked;
+      const hta = document.getElementById('nefHta').checked;
+      const sys = document.getElementById('nefSys').checked;
+
+      const bsa = Math.sqrt((kg * cm) / 3600);
+      const pdnDayBsa = Math.min(60, Math.round(bsa * 60));
+      const pdnDayKg = Math.min(60, Math.round(kg * 2));
+      const pdnAltBsa = Math.min(40, Math.round(bsa * 40));
+      const pdnAltKg = Math.min(40, Math.round(kg * 1.5));
+      const wks = reg === '8w' ? 4 : 6;
+
+      const isCong = age <= 0.25;
+      const isInf = age > 0.25 && age < 1;
+      const isTeen = age > 12;
+
+      const bioReasons = [];
+      const genReasons = [];
+      if (isCong) genReasons.push('SN congénito (≤3 meses: NPHS1, WT1, LAMB2)');
+      if (isInf) { genReasons.push('SN infantil (3–12 m)'); bioReasons.push('SN infantil (si sin genética o atípico)'); }
+      if (isTeen) bioReasons.push('Edad >12 años (mayor probabilidad de GEFS u otra GN)');
+      if (resp === 'sncr') { bioReasons.push('Corticorresistencia (SNCR)'); genReasons.push('SNCR confirmada'); }
+      if (hema) bioReasons.push('Hematuria macroscópica / persistente');
+      if (c3) bioReasons.push('Complemento C3 bajo');
+      if (hta) bioReasons.push('HTA sostenida o LRA no hipovolémica');
+      if (sys) { bioReasons.push('Clínica sistémica (LES) / atipia'); genReasons.push('AF ERC o hallazgos sindromáticos'); }
+
+      document.getElementById('nefPdnTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">PDN Diaria (${wks} sem)</div><div class="stat-val txt-primary">${isCong ? 'NO indicada' : `${pdnDayBsa} mg/d`}</div><div class="txt-muted">${isCong ? 'Genético' : `Por peso: ${pdnDayKg} mg/d (máx 60)`}</div></div>
+        <div class="stat-tile"><div class="txt-muted">PDN Alterna (${wks} sem)</div><div class="stat-val txt-primary">${isCong ? 'NO indicada' : `${pdnAltBsa} mg/48h`}</div><div class="txt-muted">${isCong ? '—' : `Por peso: ${pdnAltKg} mg (máx 40)`}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Biopsia Renal</div><div class="stat-val ${bioReasons.length ? 'txt-error' : 'txt-success'}">${bioReasons.length ? 'INDICADA' : 'NO de rutina'}</div><div class="txt-muted">${bioReasons.length ? `${bioReasons.length} criterio(s)` : 'SN típico 1–12 años'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Test Genético</div><div class="stat-val ${genReasons.length ? 'txt-warning' : 'txt-success'}">${genReasons.length ? 'SOLICITAR' : 'No rutinario'}</div><div class="txt-muted">SC: ${bsa.toFixed(2)} m² (peso seco)</div></div>
+      `;
+
+      const lines = [];
+      if (isCong) {
+        lines.push('<strong>🧬 SN CONGÉNITO (≤3 meses):</strong> NO responderá a corticoides. Derivar urgente a Nefrología Pediátrica para <strong>panel genético</strong>, manejo nutricional/albúmina y soporte especializado.');
+      } else {
+        lines.push(`<strong>Esquema Prednisona oral (dosis única matinal por PESO SECO ${kg} kg / SC ${bsa.toFixed(2)} m²):</strong> <strong>${pdnDayBsa} mg/d</strong> (60 mg/m²; equivalente por peso ${pdnDayKg} mg/d) diario por <strong>${wks} semanas</strong> → luego <strong>${pdnAltBsa} mg</strong> (40 mg/m²; peso ${pdnAltKg} mg) días alternos por <strong>${wks} semanas</strong> (SIN tapering gradual posterior) + <strong>IBP</strong>.`);
+      }
+      if (bioReasons.length) {
+        lines.push(`<strong>🔬 Biopsia Renal indicada por:</strong> ${bioReasons.join(' · ')}. Derivar a Nefrología Pediátrica.`);
+      } else if (!isCong) {
+        lines.push('<strong>✅ Perfil típico de Enfermedad por Cambios Mínimos (ECM):</strong> NO requiere biopsia ni genética al debut (~85% remitirá en 4–6 semanas).');
+      }
+      if (genReasons.length) {
+        lines.push(`<strong>🧬 Estudio genético recomendado por:</strong> ${genReasons.join(' · ')}.`);
+      }
+      if (resp === 'rem') {
+        lines.push('<strong>🎉 En remisión completa:</strong> educar dipstick matinal domiciliario, fomentar actividad física, nutrición con proteínas normales y completar vacunas inactivadas (neumococo/influenza/COVID).');
+      }
+
+      const plan = document.getElementById('nefPdnPlan');
+      plan.className = `box-tint ${(bioReasons.length || isCong) ? 'tint-warning' : 'tint-success'} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 PLAN TERAPÉUTICO Y CRITERIOS DE BIOPSIA (EDAD ${age} AÑOS)</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcEdema() {
+      const kg = Math.max(4, Math.min(75, parseFloat(document.getElementById('edKg').value) || 16));
+      const vol = document.getElementById('edVol').value;
+      const alb = Math.max(0.5, Math.min(4.5, parseFloat(document.getElementById('edAlb').value) || 1.6));
+      const na = Math.max(115, Math.min(155, parseFloat(document.getElementById('edNa').value) || 136));
+      const pbe = document.getElementById('edPbe').checked;
+      const tromb = document.getElementById('edTromb').checked;
+      const varExp = document.getElementById('edVarExp').checked;
+      const varAct = document.getElementById('edVarAct').checked;
+
+      const alb5 = Math.round(kg * 20);
+      const alb20Lo = +(kg * 0.5).toFixed(1);
+      const alb20Hi = +(kg * 1.0).toFixed(1);
+      const furo = Math.min(40, Math.round(kg * 1));
+      const naMax = Math.round(kg * 2.5);
+      const hypoNa = na < 135;
+
+      let albLabel = 'NO indicada';
+      let diuLabel = 'Evitar si hipovol.';
+      if (vol === 'shock') { albLabel = `Alb 4–5% ${alb5} mL`; diuLabel = 'CONTRAINDICADO'; }
+      else if (vol === 'under_ok') { albLabel = `Alb 20% ${alb20Lo}–${alb20Hi} g`; diuLabel = `Furo ${furo} mg al final`; }
+      else if (vol === 'overfill') { albLabel = 'PROHIBIDA (EPA!)'; diuLabel = `Furo ${furo} mg EV/VO`; }
+      else { albLabel = 'No necesaria'; diuLabel = 'Solo si refract.'; }
+
+      const alerts = [pbe && 'PBE', tromb && 'TROMBOSIS', varAct && 'VARICELA ACTIVA', varExp && 'CONTACTO VARICELA'].filter(Boolean);
+
+      document.getElementById('nefEdTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Albúmina EV</div><div class="stat-val ${vol === 'overfill' ? 'txt-error' : 'txt-primary'}">${albLabel}</div><div class="txt-muted">Alb sérica: ${alb.toFixed(1)} g/dL</div></div>
+        <div class="stat-tile"><div class="txt-muted">Diurético (Furosemida)</div><div class="stat-val ${vol === 'shock' ? 'txt-error' : 'txt-warning'}">${diuLabel}</div><div class="txt-muted">Dieta Na⁺ ≤${naMax} mEq/d</div></div>
+        <div class="stat-tile"><div class="txt-muted">Restricción Hídrica</div><div class="stat-val ${hypoNa ? 'txt-warning' : 'txt-success'}">${hypoNa ? 'SÍ (HipoNa+)' : 'NO de rutina'}</div><div class="txt-muted">Na⁺: ${na} mEq/L</div></div>
+        <div class="stat-tile"><div class="txt-muted">Alertas Críticas</div><div class="stat-val ${alerts.length ? 'txt-error' : 'txt-success'}">${alerts.length ? alerts.join(' + ') : 'Sin urgencia extra'}</div><div class="txt-muted">${vol === 'shock' || vol === 'under_ok' ? 'Intermedios/UCI' : 'Sala'}</div></div>
+      `;
+
+      const lines = [];
+      if (vol === 'shock') {
+        lines.push(`<strong>🚨 HIPOVOLEMIA / SHOCK ("UNDERFILL" GRAVE):</strong> infundir <strong>Albúmina 4% o 5% ${alb5} mL (20 mL/kg)</strong> en 20–30 min (o cristaloides según guías reanimación). <strong>PROHIBIDO dar furosemida</strong> hasta restaurar volemia y PA!`);
+      } else if (vol === 'under_ok') {
+        lines.push(`<strong>Edema severo / Underfill normotenso:</strong> infundir <strong>Albúmina 20–25% ${alb20Lo}–${alb20Hi} g (0,5–1 g/kg) lento en 4–6 horas</strong> en Intermedios + <strong>Furosemida ${furo} mg EV</strong> hacia el final/tras restaurar volemia (vigilar PA y congestión pulmonar!).`);
+      } else if (vol === 'overfill') {
+        lines.push(`<strong>Edema "OVERFILL" (hipervolemia):</strong> manejar con restricción Na⁺ + <strong>Furosemida ${furo} mg EV/VO</strong>. <strong>EVITAR Albúmina EV</strong> por alto riesgo de edema pulmonar e HTA severa!`);
+      } else {
+        lines.push(`<strong>Edema leve/moderado normovolémico:</strong> dieta hiposódica (2–3 mEq/kg/d = ≤${naMax} mEq/d), esperar respuesta diurética a la Prednisona. ${hypoNa ? 'Restringir líquidos con cautela por hiponatremia (' + na + ' mEq/L).' : 'NO restringir líquidos de rutina (aporte basal 1.500 mL/m²/d).'}`);
+      }
+      if (pbe) {
+        lines.push(`<strong>🚨 SOSPECHA PBE (<em>S. pneumoniae / E. coli</em>):</strong> tomar hemocultivos (± paracentesis si ascitis tensa) e iniciar de inmediato <strong>Cefotaxima o Ceftriaxona EV (${Math.min(2000, Math.round(kg * 50))}–${Math.min(4000, Math.round(kg * 100))} mg/d)</strong>!`);
+      }
+      if (tromb) {
+        lines.push('<strong>🚨 SOSPECHA TROMBOEMBOLISMO:</strong> solicitar <strong>Eco Doppler renal</strong> (si dolor flanco/hematuria/↓VFG) o AngioTC tórax (si disnea súbita) + evaluación hematológica para anticoagulación terapéutica.');
+      }
+      if (varAct) {
+        lines.push(`<strong>🚨 VARICELA ACTIVA EN CORTICOIDES:</strong> iniciar <strong>Aciclovir EV ${Math.round(kg * 10)} mg c/8 h</strong> (10 mg/kg/dosis o 500 mg/m² c/8h) por 7–10 días y coordinar ajuste esteroidal (NO suspender bruscamente por insuficiencia suprarrenal).`);
+      } else if (varExp) {
+        lines.push('<strong>⚠️ EXPOSICIÓN A VARICELA:</strong> indicar profilaxis con <strong>IGVZ específica</strong> o <strong>Aciclovir / Valaciclovir VO por 5–7 días</strong> (iniciar dentro de los 7–10 días post-exposición, UC p. 462).');
+      }
+
+      const plan = document.getElementById('nefEdPlan');
+      plan.className = `box-tint ${(vol === 'shock' || alerts.length) ? 'tint-error' : 'tint-primary'} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 MANEJO DE EDEMA Y COMPLICACIONES EN SN (${kg} kg)</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['nefAge','nefKg','nefCm','nefReg','nefResp','nefHema','nefC3','nefHta','nefSys'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcPdn);
+      document.getElementById(id).addEventListener('change', calcPdn);
+    });
+    ['edKg','edVol','edAlb','edNa','edPbe','edTromb','edVarExp','edVarAct'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcEdema);
+      document.getElementById(id).addEventListener('change', calcEdema);
+    });
+    calcPdn();
+    calcEdema();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Preescolar varón de 4 años (peso previo 16 kg, actual 18,5 kg) consulta por edema periorbitario matinal de 5 días que fue tratado inicialmente como alergia, progresando a edema escrotal y de extremidades inferiores. PA normal (94/58 mmHg), normovolémico, sin fiebre ni dolor abdominal. Exámenes: IPC primera orina matinal 6,8 mg/mg, orina completa sin hematuria ni cilindros, albúmina 1,8 g/dL, colesterol 380 mg/dL, Cr 0,35 mg/dL, C3 normal. ¿Cuál es la conducta inicial correcta?',
+        options: [
+          'Hospitalizar al debut, dieta hiposódica, iniciar Prednisona oral 60 mg/m²/día (o 2 mg/kg/día calculado con su PESO SECO de 16 kg) dosis única matinal por 4–6 semanas seguida de días alternos por 4–6 semanas, SIN biopsia renal.',
+          'Solicitar biopsia renal obligatoria antes de iniciar esteroides para diferenciar ECM de GEFS.',
+          'Indicar furosemida EV en altas dosis + restricción hídrica estricta a 400 mL/día y dar de alta sin corticoides.',
+          'Confirmar primero con recolección de orina de 24 horas y solo si albúmina cae bajo 1,5 g/dL iniciar prednisona.'
+        ],
+        correct: 0,
+        explain: 'Debut típico de Síndrome Nefrótico idiopático en rango de edad clásica (2–7 años, sin hematuria/HTA/C3 bajo/LRA → alta probabilidad de ECM). NO requiere orina de 24 h (IPC >2 en 1ª micción basta) ni biopsia inicial. Se hospitaliza al debut y se inicia Prednisona calculada por peso seco (4+4 o 6+6 semanas, IPNA 2023 / KDIGO 2025 / UC p. 461).',
+        errEscenario: 'Preescolar 4a con SN tipico (IPC 6,8, alb 1,8, PA normal, sin hematuria, C3 normal)',
+        errPerla: 'SN tipico 1-12 anos: confirmar con IPC >2 en 1a orina (no requiere 24h), NO biopsiar, iniciar Prednisona 60 mg/m2 o 2 mg/kg por PESO SECO (8 o 12 semanas)'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Niña de 5 años con Síndrome Nefrótico en recaída y ascitis moderada consulta en Urgencia por fiebre de 39,1 °C, decaimiento y dolor abdominal difuso intenso con signos de irritación peritoneal desde hace 6 horas. ¿Qué complicación grave sospechas en primer lugar, cuál es el agente etiológico más frecuente y qué antibiótico empírico debes iniciar de inmediato?',
+        options: [
+          'Gastroenteritis viral: hidratación oral y paracetamol.',
+          'Peritonitis Bacteriana Espontánea (PBE) — agente #1 Streptococcus pneumoniae (seguido de bacilos Gram negativos como E. coli) → tomar hemocultivos (± paracentesis) e iniciar Cefotaxima o Ceftriaxona EV inmediata.',
+          'Apendicitis aguda perforada: metronidazol oral y observación 24 horas.',
+          'Dolor por edema de pared intestinal solamente: administrar furosemida EV sin antibióticos.'
+        ],
+        correct: 1,
+        explain: 'La PBE es una emergencia infecciosa clásica en SN por pérdida urinaria de IgG y Factor B del complemento + ascitis + esteroides. El agente más frecuente es Streptococcus pneumoniae (capsulados), seguido por E. coli / Hib (UC p. 462). Requiere antibiótico EV empírico inmediato (cefalosporina 3ª generación).',
+        errEscenario: 'Nina 5a con SN en recaida y ascitis consulta con fiebre 39,1 C y dolor abdominal con irritacion peritoneal',
+        errPerla: 'Fiebre + dolor abdominal en SN = descartar PBE por S. pneumoniae (1a causa) -> hemocultivos +- paracentesis + Cefotaxima/Ceftriaxona EV inmediata'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Niño de 3 años en recaída de SN ingresa en anasarca con albúmina de 1,3 g/dL, taquicardia (138 lpm), extremidades frías, llene capilar 3 segundos, dolor abdominal leve sin fiebre, oliguria, FENa 0,08% y relación UK/(UK+UNa) de 78%. ¿Cuál es el mecanismo fisiopatológico de su edema y qué conducta está CONTRAINDICADA?',
+        options: [
+          'Mecanismo "Overfill": indicar furosemida EV sola y prohibir la albúmina.',
+          'Mecanismo "Underfill" (hipovolemia intravascular severa): está CONTRAINDICADO dar diuréticos solos (riesgo de shock, LRA y trombosis) → restaurar volemia con Albúmina EV y solo después considerar furosemida.',
+          'Insuficiencia cardíaca congestiva: indicar nitroglicerina EV.',
+          'Síndrome nefrítico sobreagregado: iniciar enalapril.'
+        ],
+        correct: 1,
+        explain: 'Taquicardia + frialdad + oliguria + albúmina <2,0 g/dL + FENa <0,2% + UK/(UK+UNa) >60% definen clásicamente el patrón "Underfill" (UC Tabla p. 455). Administrar furosemida sola sin expandir volemia agrava la hipoperfusión visceral y precipita LRA y trombosis.',
+        errEscenario: 'Nino 3a con SN, alb 1,3, taquicardia, extremidades frias, FENa 0,08% y UK/(UK+UNa) 78%',
+        errPerla: 'SN con underfill (FENa <0,2%, UK/[UK+UNa] >60%, hipoperfusion): PROHIBIDO dar furosemida sola (riesgo shock/LRA/trombosis); restaurar volemia con Albumina EV primero'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: '¿Cuál de los siguientes pacientes con Síndrome Nefrótico tiene indicación clara de estudio genético y/o biopsia renal (NO es candidato a manejo empírico estándar sin estudio)?',
+        options: [
+          'Niño de 3 años normotenso, C3 normal, IPC 5,2 mg/mg, sin hematuria.',
+          'Niña de 6 años con remisión completa a los 12 días de prednisona que sufre su primera recaída 8 meses después tras un resfrío.',
+          'Lactante de 2 meses con edema generalizado, hipoalbuminemia severa e IPC 12 mg/mg (SN congénito), O escolar de 7 años que tras 6 semanas de prednisona a dosis plenas persiste con IPC 4,5 mg/mg (SNCR).',
+          'Escolar de 8 años con colesterol 340 mg/dL y edema palpebral matinal que remite a la 3ª semana de prednisona.'
+        ],
+        correct: 2,
+        explain: 'Manual UC pp. 460–461 / IPNA 2023 / KDIGO 2025: el SN congénito (<3 meses) es de causa genética (NPHS1/WT1) y requiere test genético (no corticoides); el SN corticorresistente (sin remisión tras 4–6 semanas de PDN) requiere biopsia renal + panel genético. También indican biopsia: C3 bajo, hematuria macroscópica, HTA sostenida, LRA no hipovolémica o clínica sistémica.',
+        errEscenario: 'Identificacion de indicaciones de test genetico y biopsia renal en SN pediatrico',
+        errPerla: 'Indican estudio genetico/biopsia en SN: debut <3m (congenito -> genetica), SNCR (>4-6 sem sin remision), >12a, C3 bajo, hematuria macro, HTA sostenida o LRA no hipovolemica'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Escolar de 6 años con SNCS lleva 3 semanas recibiendo Prednisona 2 mg/kg/día (40 mg/día). Hoy en el colegio tuvo contacto estrecho con un compañero que desarrolló vesículas de varicela; el paciente nunca tuvo varicela ni fue vacunado. ¿Cuál es la conducta correcta según el Manual UC (p. 462)?',
+        options: [
+          'Aplicar de inmediato la vacuna antivaricela atenuada para frenar el contagio.',
+          'Indicar profilaxis post-exposición con inmunoglobulina específica anti-VZV (IGVZ) o Aciclovir/Valaciclovir oral por 5–7 días (iniciando dentro de 7–10 días post-exposición) y vigilar estrechamente; si desarrolla lesiones, hospitalizar con Aciclovir EV 7–10 días.',
+          'Suspender bruscamente la prednisona hoy mismo sin dar profilaxis.',
+          'Observar sin medidas porque la varicela es siempre benigna en pediatría.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 462: las vacunas vivas atenuadas (varicela/SRP) están CONTRAINDICADAS bajo corticoides en dosis altas (riesgo de infección diseminada vacunal), y jamás se suspenden los esteroides bruscamente tras 3 semanas (riesgo crisis suprarrenal). Se indica profilaxis con IGVZ o Aciclovir/Valaciclovir VO 5–7 d, y si aparece cuadro clínico → Aciclovir EV 7–10 d.',
+        errEscenario: 'Escolar 6a en semana 3 de PDN 2 mg/kg/d con contacto estrecho de varicela sin inmunidad previa',
+        errPerla: 'Contacto varicela en SN con PDN dosis alta: PROHIBIDA vacuna atenuada y no suspender PDN bruscamente -> dar IGVZ o Aciclovir/Valaciclovir VO 5-7d (y Aciclovir EV si enfermedad activa)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Sindrome nefrotico (HOSP-36)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-36" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-40" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Dra. D. Carrillo / Dra. S. Márquez pp. 452–456; Nutrición p. 115) · Hedin SR 2022 · Underfill vs Overfill" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-40 · Síndrome Edematoso — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-40 · Imp 4</span>
+            <h1>Síndrome Edematoso Pediátrico</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dra. D. Carrillo / Dra. S. Márquez pp. 452–456; Nutrición p. 115) · Underfill vs Overfill · Hedin 2022</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Starling y Under/Overfill</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Algoritmo Diferencial</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo Seguro y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Diferencial / Volemia</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs Evidencia 2021–22</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto rector (UC pp. 452–456):</strong> El edema es el exceso de líquido intersticial, y para ser <strong>generalizado SIEMPRE exige retención renal de sodio y agua</strong>. En pediatría la causa #1 de edema generalizado es <strong>renal (Síndrome Nefrótico &gt; Nefrítico)</strong>, pero en Urgencia el 1er paso vital es descartar <strong>Angioedema/Anafilaxia</strong> (vía aérea!) e <strong>ICC/EPA</strong>. La decisión terapéutica más importante en edema renal es distinguir <strong>Underfill</strong> (hipovolemia → <strong>NO dar furosemida sola!</strong>) vs <strong>Overfill</strong> (hipervolemia → diuréticos, <strong>NO albúmina!</strong>).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">8 Números y Cortes de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Causa #1 Edema Generalizado</div>
+            <div class="stat-val txt-primary"><span class="cloze">Síndrome Nefrótico</span></div>
+            <div class="txt-xs txt-muted">1–2 / 100.000 &lt;16a (UC p. 452)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Tríada Examen Inicial EUNACOM</div>
+            <div class="stat-val txt-success"><span class="cloze">Orina + Albúmina + Rx</span></div>
+            <div class="txt-xs txt-muted">Separa renal / cardíaco / hep-nutric.</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Umbral Edema Hipooncótico</div>
+            <div class="stat-val txt-warning"><span class="cloze">Albúmina &lt; 2,0 g/dL</span></div>
+            <div class="txt-xs txt-muted">SN, cirrosis, Kwashiorkor, EPP</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Underfill (Laboratorio UC)</div>
+            <div class="stat-val txt-error"><span class="cloze">FENa &lt;0,2% · UK/(UK+UNa) &gt;60%</span></div>
+            <div class="txt-xs txt-muted">Alb &lt;2 · VFG &gt;75 · ¡NO diurético solo!</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Overfill (Laboratorio UC)</div>
+            <div class="stat-val txt-primary"><span class="cloze">FENa &gt;0,2–0,5% · UK &lt;60%</span></div>
+            <div class="txt-xs txt-muted">Alb &gt;2 · VFG &lt;75 · ¡NO albúmina EV!</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Aporte Basal SN (sin restric.)</div>
+            <div class="stat-val txt-success"><span class="cloze">1.500 mL/m²/d</span></div>
+            <div class="txt-xs txt-muted">O 100 mL/kg/d (&lt;10 kg) · Na⁺ 2–3 mEq/kg</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Edema SIN Fóvea</div>
+            <div class="stat-val txt-warning"><span class="cloze">Mixedema / Linfedema</span></div>
+            <div class="txt-xs txt-muted">Hipotiroidismo (↑oncótica intersticial)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Indicaciones Albúmina + Furo</div>
+            <div class="stat-val txt-error"><span class="cloze">9 criterios UC (p. 455)</span></div>
+            <div class="txt-xs txt-muted">Intermedios/UCI · Alb 20% 0,5–1 g/kg</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (Urgencia Pediátrica — UC Figs. 1 y 2)</div>
+        <div class="step-item"><div class="step-num">1</div><div class="txt-xs"><strong>Descartar urgencia vital en 60 segundos:</strong> ¿Estridor, edema labial/lengua, disnea o exposición a alérgeno? → <strong>Angioedema / Anafilaxia</strong> (Adrenalina IM!). ¿Galope, crépitos, cianosis o HTA severa? → <strong>EPA / ICC / Emergencia HTA</strong> (UCI).</div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="txt-xs"><strong>Separar Localizado vs Generalizado (y Fóvea vs No Fóvea):</strong> <em>Localizado:</em> trauma, picadura, celulitis/erisipela, TVP, linfedema (congénito: Sd. Turner/Milroy). <em>Generalizado sin fóvea:</em> hipotiroidismo (mixedema).</div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="txt-xs"><strong>Estudio de 1ª línea para Edema Generalizado con Fóvea:</strong> <strong>Orina completa + IPC</strong>, <strong>Perfil bioquímico (Albúmina, Cr, pruebas hepáticas)</strong>, <strong>Rx tórax</strong> y PA. Esto separa inmediatamente <strong>Renal</strong> vs <strong>Cardíaco</strong> vs <strong>Hepático / Nutricional / GI</strong>.</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="txt-xs"><strong>Si es Renal → Diferenciar Nefrótico vs Nefrítico y Evaluar Volemia:</strong> Pedir <strong>ELP plasmáticos y urinarios</strong> para calcular <span class="cloze">FENa</span> y <span class="cloze">UK/(UK + UNa)</span>, más perfil lipídico, C3/C4/ASO y eco renovesical.</div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="txt-xs"><strong>Tratar según mecanismo (UC pp. 454–455):</strong> Hospitalizar en <strong>Intermedios/UCI</strong> si HTA, oliguria/anuria o se infundirá albúmina/furosemida. <strong>Underfill:</strong> evitar diuréticos solos (usar albúmina + furosemida solo si criterios de gravedad). <strong>Overfill:</strong> restricción hidrosalina + furosemida (evitar albúmina!).</div></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error">🚨 Banderas Rojas — "No te puedes equivocar"</div>
+          <ul>
+            <li><strong>¡NO dar diuréticos "a ciegas" a todo niño hinchado!</strong> La mayoría de los niños con SN en anasarca tienen <span class="cloze">volumen intravascular disminuido (underfill)</span> → dar furosemida sola precipita <strong>hipoperfusión visceral, LRA y trombosis</strong> (UC p. 454)!</li>
+            <li><strong>¡NO dar albúmina EV en edema "overfill" (GNAPS / ICC / LRA)!</strong> Expande un intravascular ya sobrecargado y desata <span class="cloze">edema pulmonar agudo (EPA) e HTA severa</span>!</li>
+            <li><strong>Edema facial/labial súbito + estridor/disfonía:</strong> <span class="cloze">Angioedema</span> (alérgico o hereditario déficit C1-INH) → asegurar vía aérea + Adrenalina IM si anafilaxia!</li>
+            <li><strong>Lactante con edema generalizado + hipoalbuminemia + orina normal + anemia + diarrea grasa:</strong> descartar <span class="cloze">Fibrosis Quística</span> (malabsorción proteica!), <strong>Kwashiorkor</strong> o <strong>Enteropatía Perdedora de Proteínas</strong>!</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning">🎯 Perlas Anti-Trampa EUNACOM / UC</div>
+          <ul>
+            <li><strong>Hipoalbuminemia SIN proteinuria y función hepática normal:</strong> sospechar <span class="cloze">Enteropatía Perdedora de Proteínas (EPP)</span> (linfangiectasia intestinal, Fontan, celíaca, Ménétrier) → confirmar con <span class="cloze">α1-antitripsina fecal elevada</span>!</li>
+            <li><strong>Recién nacida con edema dorsal de manos y pies (linfedema congénito) + cuello alado:</strong> <span class="cloze">Síndrome de Turner (45,X)</span>!</li>
+            <li><strong>Distribución gravitacional:</strong> el edema renal es blando, indoloro y predomina en <span class="cloze">párpados al despertar</span> (posición supina) y EEII al caminar; el cardíaco predomina en declive/hígado con ingurgitación y disnea.</li>
+            <li><strong>Fórmula clave UC p. 455:</strong> <code>UK / (UK + UNa) &gt; 60%</code> refleja <strong>hiperaldosteronismo secundario</strong> (el túbulo colector absorbe Na⁺ y secreta K⁺ por hipovolemia = <strong>Underfill</strong>!).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: STARLING Y UNDER/OVERFILL ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Los 5 Mecanismos Fisiopatológicos del Edema (UC p. 452)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Mecanismo (Fuerzas de Starling / Linfático)</th><th>Ejemplos Pediátricos Clave</th><th>Clave Clínica</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. ↓ Presión oncótica intravascular</strong> (Albúmina &lt;2 g/dL)</td><td><span class="cloze">Síndrome nefrótico</span>, cirrosis hepática, <span class="cloze">Kwashiorkor</span>, enteropatía perdedora de proteínas (EPP), fibrosis quística</td><td>Edema blando con fóvea, ascitis/anasarca, párpados matinales.</td></tr>
+              <tr><td><strong>2. ↑ Presión hidrostática intravascular</strong></td><td><span class="cloze">Insuficiencia cardíaca (ICC)</span>, <span class="cloze">GNAPS (nefrítico)</span>, LRA, sobrecarga iatrogénica de fluidos</td><td>Congestión pulmonar, cardiomegalia/hepatomegalia (ICC) o HTA + hematuria (GNAPS).</td></tr>
+              <tr><td><strong>3. ↑ Permeabilidad capilar</strong></td><td><span class="cloze">Angioedema / anafilaxia</span>, sepsis, quemaduras, síndrome de fuga capilar</td><td>Inicio agudo, asimétrico/mucosas (angioedema) o shock distributivo.</td></tr>
+              <tr><td><strong>4. ↑ Presión oncótica intersticial</strong></td><td><span class="cloze">Hipotiroidismo (Mixedema)</span></td><td>Edema duro <span class="cloze">SIN fóvea</span> (depósito mucopolisacáridos).</td></tr>
+              <tr><td><strong>5. Alteración drenaje linfático</strong></td><td>Linfedema congénito (<strong>Sd. Turner</strong>, Milroy), obstrucción conducto torácico (raro generalizado)</td><td>Edema localizado duro/sin fóvea; manos y pies en RN.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Joya Fisiopatológica UC (p. 455): Diferenciación Underfill vs Overfill</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Parámetro</th><th class="txt-error">UNDERFILL (Hipovolemia Intravascular)</th><th class="txt-primary">OVERFILL (Hipervolemia Intravascular)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Mecanismo primario</strong></td><td>Hipoalbuminemia severa → ↓presión oncótica → fuga al intersticio → ↓VCE → <strong>↑SRAA y ADH</strong></td><td>Activación primaria tubular (<strong>↑ENaC / ↑Na-K-ATPasa</strong> en SN o proliferación endocapilar en GNAPS) → retención 1ª Na⁺/agua</td></tr>
+              <tr><td><strong>Prototipo clínico</strong></td><td><span class="cloze">Síndrome Nefrótico ECM</span> en niños</td><td><span class="cloze">Síndrome Nefrítico (GNAPS)</span>, LRA, SN atípico / adultos</td></tr>
+              <tr><td><strong>Examen físico</strong></td><td>Palidez, <strong>extremidades frías</strong>, taquicardia, ortostatismo, dolor abdominal, llene capilar lento, <strong>oliguria</strong></td><td><strong>PA normal o elevada</strong>, sin taquicardia ni ortostatismo, extremidades tibias, sin oliguria inicial</td></tr>
+              <tr><td><strong>Orina / FENa</strong></td><td>Sin hematuria · <span class="cloze">FENa &lt; 0,2%</span></td><td>Hematuria/cilindros · <span class="cloze">FENa &gt; 0,2–0,5%</span></td></tr>
+              <tr><td><strong>Índice UK / (UK + UNa)</strong></td><td><span class="cloze">&gt; 60%</span> (alta aldosterona intercambia Na⁺ por K⁺!)</td><td><span class="cloze">&lt; 60%</span></td></tr>
+              <tr><td><strong>Albúmina / VFG / Hormonas</strong></td><td>Alb <span class="cloze">&lt; 2,0 g/dL</span> · VFG <strong>&gt;75</strong> · ↑Renina/Aldost/ADH · ↓PNA</td><td>Alb <span class="cloze">&gt; 2,0 g/dL</span> · VFG <strong>&lt;75</strong> · ↓Renina/Aldost · ↑PNA</td></tr>
+              <tr><td><strong>Conducta Terapéutica</strong></td><td><strong>PROHIBIDO diurético solo</strong> → si severo: <strong>Albúmina EV + Furosemida</strong></td><td><strong>Diuréticos solos (Furosemida)</strong> + restricción Na⁺/agua → <strong>EVITAR Albúmina!</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ALGORITMO DIFERENCIAL ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Diagnóstico Diferencial Integrado del Edema Generalizado en Pediatría (UC Fig. 1–2 pp. 452–453)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Etiología</th><th>Clínica / Examen Físico Clave</th><th>Orina Completa / IPC</th><th>Albúmina</th><th>Examen Clave Confirmatorio</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="txt-primary">Síndrome Nefrótico</strong></td>
+                <td>2–7a, edema periorbitario matinal blando → anasarca, PA normal/baja</td>
+                <td><span class="cloze">IPC &gt;2 mg/mg</span> (3+/4+), sin macrohematuria</td>
+                <td><span class="cloze">&lt; 3,0 g/dL</span> (frec. &lt;2)</td>
+                <td>Perfil lipídico ↑↑, ELP urinarios, C3 normal</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-error">Síndrome Nefrítico (GNAPS)</strong></td>
+                <td>3–12a post-faringitis/impétigo, edema + <strong>HTA</strong> + oliguria</td>
+                <td><span class="cloze">Hematuria glomerular</span> (dismórficos/cil. hemáticos)</td>
+                <td>Normal o leve ↓</td>
+                <td><strong>C3 bajo</strong>, ASO / Anti-DNAsa B, Cr ↑</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-warning">Cardíaco (ICC)</strong></td>
+                <td>Taquipnea, ortopnea, sudoración lactante, <strong>galope, soplo, hepatomegalia</strong></td>
+                <td>Normal</td>
+                <td>Normal</td>
+                <td><span class="cloze">Rx tórax (cardiomegalia/EPA)</span>, ECG, Ecocardiograma, NT-proBNP</td>
+              </tr>
+              <tr>
+                <td><strong>Hepático (Cirrosis / Falla)</strong></td>
+                <td><strong>Ascitis desproporcionada</strong>, ictericia, arañas vasculares, esplenomegalia</td>
+                <td>Normal (coluria)</td>
+                <td><strong>Baja</strong></td>
+                <td><strong>INR prolongado</strong>, transaminasas/bilirrubina, eco abdominal Doppler</td>
+              </tr>
+              <tr>
+                <td><strong>Desnutrición (Kwashiorkor)</strong></td>
+                <td>Déficit proteico, apatía, <strong>pelo signo bandera</strong>, dermatosis descamativa, hepatomegalia grasa (UC p. 115)</td>
+                <td>Normal</td>
+                <td><strong>Muy baja (&lt;2)</strong></td>
+                <td>Antropometría + historia nutricional + descartar <strong>Fibrosis Quística</strong> (test sudor!)</td>
+              </tr>
+              <tr>
+                <td><strong>Enteropatía Perdedora Prot. (EPP)</strong></td>
+                <td>Diarrea crónica / linfopenia / antecedente Fontan o celíaca; sin proteinuria ni daño hepático</td>
+                <td>Normal</td>
+                <td><strong>Baja</strong> (+ ↓IgG)</td>
+                <td><span class="cloze">α1-antitripsina fecal elevada</span> + anti-tTG IgA / endoscopía</td>
+              </tr>
+              <tr>
+                <td><strong>Angioedema / Hipotiroidismo</strong></td>
+                <td><em>Angioedema:</em> súbito, labios/párpados/glotis.<br><em>Hipotiroidismo:</em> mixedema <strong>SIN fóvea</strong>, talla baja, bradicardia.</td>
+                <td>Normal</td>
+                <td>Normal</td>
+                <td>C4 / C1-INH (si angioedema hereditario) · <strong>TSH / T4L</strong> (si mixedema)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Estudio Escalonado en Urgencia (UC Fig. 2 p. 453)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1ª Línea (Sospecha Renal en Urgencia)</div>
+            <ul>
+              <li><strong>Orina completa + urocultivo + IPC</strong> en muestra aislada.</li>
+              <li><strong>Perfil bioquímico con albúmina y creatinina</strong> + perfil lipídico.</li>
+              <li><strong>ELP plasmáticos, gases venosos y ELP urinarios</strong> (para <code>FENa</code> y <code>UK/[UK+UNa]</code>).</li>
+              <li><strong>Hemograma + PCR</strong> (descartar gatillante infeccioso o PBE) + <strong>Rx de tórax</strong> (volemia, cardiomegalia, derrame pleural) + <strong>Eco renovesical</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">2ª Línea Orientada a la Sospecha</div>
+            <ul>
+              <li>Si perfil <strong>Nefrítico</strong> → C3, C4, ASO, Anti-DNAsa B, sedimento compuesto.</li>
+              <li>Si <strong>orina normal + cardiomegalia/soplo</strong> → ECG, Ecocardiograma, pro-BNP.</li>
+              <li>Si <strong>orina normal + albúmina &lt;2 g/dL</strong> → pruebas hepáticas + INR → si normales, <strong>α1-antitripsina fecal</strong> (EPP) y <strong>test del sudor</strong> (FQ en lactante!).</li>
+              <li>Si <strong>sin fóvea</strong> → TSH y T4 libre.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO SEGURO Y COMPLICACIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Las 9 Indicaciones de Albúmina + Diurético en SN (UC p. 455) y Hospitalización (UC p. 454)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">💧 9 Indicaciones UC de Albúmina EV + Furosemida en SN (Underfill)</div>
+            <ol>
+              <li><strong>Edema pulmonar, derrame pleural o hipoxia.</strong></li>
+              <li><strong>Insuficiencia cardíaca congestiva.</strong></li>
+              <li><strong>Hipertensión relacionada con el volumen</strong> *(evaluar cuidadosamente overfill vs underfill)*.</li>
+              <li><strong>Oliguria</strong> (considerar eventual evolución a LRA).</li>
+              <li><strong>Infección de la piel / celulitis</strong> en zona edematosa.</li>
+              <li><strong>Ascitis importante con incomodidad.</strong></li>
+              <li><strong>Edema escrotal / labial severo.</strong></li>
+              <li><strong>Dificultades para dormir</strong> relacionadas con el edema.</li>
+              <li><strong>Malestar generalizado</strong> (dolor corporal por anasarca).</li>
+            </ol>
+            <p><strong>Esquema seguro:</strong> Albúmina 20–25% <span class="cloze">0,5–1 g/kg en 4–6 h</span> + <strong>Furosemida EV (1 mg/kg)</strong> al final; si shock/hipotensión → Albúmina 4–5% <span class="cloze">20 mL/kg en 20–30 min</span>.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">🏥 Criterios de Hospitalización y Destino (UC p. 454)</div>
+            <ul>
+              <li><strong>Sala pediátrica:</strong> diagnóstico confirmado en paciente clínicamente estable, sin HTA ni oliguria.</li>
+              <li><strong>Unidad de Cuidados Intermedios / UCI:</strong>
+                <ul>
+                  <li>Presencia de <span class="cloze">HTA, oliguria o anuria</span>.</li>
+                  <li>Compromiso respiratorio (derrame pleural, EPA, angioedema).</li>
+                  <li>Siempre que se planifique administrar <span class="cloze">Albúmina EV + Furosemida</span> (monitorización estrecha de PA, FC y pulmón por riesgo de edema pulmonar agudo!).</li>
+                </ul>
+              </li>
+              <li><strong>Restricción de líquidos en SN:</strong> NO de rutina (mantener aporte basal <code>1.500 mL/m²/d</code> o <code>100 mL/kg/d</code> en &lt;10 kg); restringir con cautela solo si <strong>hiponatremia o anasarca</strong>. Evitar vías venosas/fluidos EV innecesarios.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Resumen Rápido de Manejo Inicial según Etiología (Nivel_Tx: Inicial + Derivar)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Edema Renal</div>
+            <ul>
+              <li><strong>Nefrótico:</strong> dieta Na⁺ 2–3 mEq/kg/d + Prednisona (ver <code>HOSP-36</code>); albúmina + furosemida solo en underfill severo; prevenir PBE y trombosis.</li>
+              <li><strong>Nefrítico (GNAPS):</strong> reposo + dieta Na⁺ 1–2 mEq/kg/d + restricción hídrica + <strong>Furosemida</strong> ± BCC (ver <code>HOSP-35</code>).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Cardíaco / Angioedema</div>
+            <ul>
+              <li><strong>ICC / EPA:</strong> semisentado, O₂, <strong>Furosemida EV</strong>, restricción hídrica y derivar a Cardiología/UCIP (ver <code>HOSP-18</code>).</li>
+              <li><strong>Angioedema alérgico:</strong> si compromiso vía aérea/anafilaxia → <strong>Adrenalina IM 0,01 mg/kg</strong> inmediata! (Si hereditario C1-INH: no responde a adrenalina/esteroides → concentrado C1-INH / icatibant).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Hepático / Nutricional / GI</div>
+            <ul>
+              <li><strong>Cirrosis/Ascitis:</strong> dieta hiposódica + <strong>espironolactona</strong> ± furosemida (evitar paracentesis agresiva sin reposición de albúmina).</li>
+              <li><strong>Kwashiorkor:</strong> realimentación gradual cauta (evitar <strong>síndrome de realimentación</strong> e hipofosfemia!) + corregir hipoglicemia/infecciones.</li>
+              <li><strong>EPP / FQ:</strong> derivar a Gastro/Broncopulmonar (enzimas pancreáticas, dieta MCT en linfangiectasia).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin:0">🧭 Decisor Dual: Diagnóstico Diferencial de Edema &amp; Calculadora Underfill / Overfill</div>
+          <div class="seg-group">
+            <button id="btnModeDiff" type="button" class="btn-active">A. Diferencial Edema</button>
+            <button id="btnModeFill" type="button">B. Underfill vs Overfill</button>
+          </div>
+        </div>
+
+        <!-- MODO A: DIFERENCIAL -->
+        <div id="modeDiffBox" class="stack-sm">
+          <div class="grid grid-3 txt-xs">
+            <div class="subcard">
+              <label class="fw-semi">Distribución y Consistencia</label>
+              <select id="edDist">
+                <option value="gen_pit" selected>Generalizado con fóvea (párpados / EEII / ascitis)</option>
+                <option value="gen_nopit">Generalizado duro SIN fóvea</option>
+                <option value="loc_acute">Localizado agudo (labios/cara/extremidad)</option>
+                <option value="loc_cong">Localizado congénito (dorso manos/pies RN)</option>
+              </select>
+              <label class="fw-semi" style="display:block;margin-top:6px;">Orina Completa / IPC</label>
+              <select id="edUrine">
+                <option value="prot" selected>Proteinuria masiva (IPC &gt;2, sin hematuria macro)</option>
+                <option value="hema">Hematuria glomerular (dismórficos/cilindros) + HTA</option>
+                <option value="norm">Orina normal (sin proteinuria ni hematuria)</option>
+              </select>
+            </div>
+            <div class="subcard">
+              <label class="fw-semi">Albúmina sérica (g/dL)</label>
+              <select id="edAlbCat">
+                <option value="low" selected>Baja (&lt;3,0 / &lt;2,0 g/dL)</option>
+                <option value="norm">Normal (≥3,5 g/dL)</option>
+              </select>
+              <label class="fw-semi" style="display:block;margin-top:6px;">Rx Tórax / Examen Cardiopulmonar</label>
+              <select id="edCx">
+                <option value="norm" selected>Sin cardiomegalia (eventual derrame pleural)</option>
+                <option value="cardio">Cardiomegalia + congestión / galope / soplo</option>
+              </select>
+            </div>
+            <div class="subcard">
+              <div class="fw-semi">Claves Clínicas Extra</div>
+              <label class="check-row"><input id="edAirway" type="checkbox" /> Estridor / edema lengua / disnea súbita (Angioedema)</label>
+              <label class="check-row"><input id="edLiver" type="checkbox" /> Ictericia / INR ↑ / esplenomegalia (Hepático)</label>
+              <label class="check-row"><input id="edGi" type="checkbox" /> Diarrea crónica / desnutrición / linfopenia (EPP/Kwashiorkor/FQ)</label>
+            </div>
+          </div>
+          <div id="edDiffTiles" class="grid grid-4 txt-xs"></div>
+          <div id="edDiffPlan" class="box-tint tint-primary stack-sm txt-xs"></div>
+        </div>
+
+        <!-- MODO B: UNDERFILL VS OVERFILL -->
+        <div id="modeFillBox" class="stack-sm hidden">
+          <div class="grid grid-3 txt-xs">
+            <div class="subcard">
+              <label class="fw-semi">Potasio urinario UK (mEq/L)</label>
+              <input id="ufUk" type="number" min="1" max="200" value="48" />
+              <label class="fw-semi" style="display:block;margin-top:6px;">Sodio urinario UNa (mEq/L)</label>
+              <input id="ufUna" type="number" min="1" max="200" value="12" />
+              <label class="fw-semi" style="display:block;margin-top:6px;">FENa (%)</label>
+              <input id="ufFena" type="number" min="0.01" max="10" step="0.05" value="0.10" />
+            </div>
+            <div class="subcard">
+              <label class="fw-semi">Albúmina sérica (g/dL)</label>
+              <input id="ufAlb" type="number" min="0.5" max="4.5" step="0.1" value="1.5" />
+              <label class="fw-semi" style="display:block;margin-top:6px;">Peso seco (kg)</label>
+              <input id="ufKg" type="number" min="4" max="70" value="18" />
+            </div>
+            <div class="subcard">
+              <div class="fw-semi">Clínica de Volemia</div>
+              <label class="check-row"><input id="ufHypo" type="checkbox" checked /> Taquicardia / extremidades frías / dolor abdominal / oliguria</label>
+              <label class="check-row"><input id="ufShock" type="checkbox" /> Hipotensión / signos de shock</label>
+              <label class="check-row"><input id="ufSev" type="checkbox" /> Edema severo (escrotal/celulitis/derrame/ascitis tensa)</label>
+              <label class="check-row"><input id="ufHta" type="checkbox" /> HTA / hematuria / extremidades tibias</label>
+            </div>
+          </div>
+          <div id="edFillTiles" class="grid grid-4 txt-xs"></div>
+          <div id="edFillPlan" class="box-tint tint-warning stack-sm txt-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EVIDENCIA 2021-22 ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste: Manual UC 3ª Ed. vs Evidencia Sistemática 2021–2022</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Punto Clínico</th><th class="only-uc">Manual Pediatría UC 3ª Ed. (pp. 452–456)</th><th class="only-eunacom">Revisiones Sistemáticas / Literatura Pediátrica</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Evaluación clínica de volemia</strong></td>
+                <td class="only-uc">Reconoce que la clínica sola es difícil y propone combinar <strong>PA, Rx tórax, FENa (&lt;0,2%) y UK/(UK+UNa) (&gt;60%)</strong> (pp. 454–455).</td>
+                <td class="only-eunacom">Estudios con biomarcadores (<em>Nefrologia 2018 · PMID 28751054</em>) muestran utilidad complementaria de <strong>NT-proBNP, diámetro VCI y bioimpedancia</strong> para confirmar overhydration vs hipovolemia.</td>
+              </tr>
+              <tr>
+                <td><strong>Albúmina + Furosemida vs Furosemida sola</strong></td>
+                <td class="only-uc">En <strong>underfill</strong>, albúmina 20–25% + furosemida restaura volemia y previene LRA/trombosis (9 indicaciones p. 455). En <strong>overfill</strong>, furosemida sola sin albúmina.</td>
+                <td class="only-eunacom"><strong>Hedin et al. SR (Pediatr Nephrol 2022 · PMID 35239032):</strong> la combinación logra modesto mayor aumento transitorio de diuresis/natriuresis pero con riesgo de HTA/EPA si se usa sin criterio → reservar estrictamente para hipovolemia/edema severo sintomático!</td>
+              </tr>
+              <tr>
+                <td><strong>Mecanismo Overfill en SN</strong></td>
+                <td class="only-uc">Figura 3 (p. 454) integra ambos modelos: <strong>activación primaria de ENaC y Na⁺-K⁺-ATPasa</strong> (overfill) vs hipoalbuminemia (underfill).</td>
+                <td class="only-eunacom"><em>Bockenhauer (PMID 23529637)</em> y <em>Kallash &amp; Mahan (PMID 33216218)</em> explican que las proteasas urinarias (plasmina filtrada) activan directamente el canal <strong>ENaC</strong> en el túbulo colector causando retención primaria de Na⁺!</td>
+              </tr>
+              <tr>
+                <td><strong>Restricción hídrica en SN</strong></td>
+                <td class="only-uc"><strong>NO se recomienda de rutina</strong> en SN (aporte basal 1.500 mL/m²/d); solo si hiponatremia o anasarca (p. 455).</td>
+                <td class="only-eunacom">Coincidencia 100% EUNACOM: restricción hídrica estricta aplica al <strong>Síndrome Nefrítico oligúrico</strong>, NO al SN normonatrémico (empeora hipovolemia y riesgo trombótico!).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> Hedin et al. Furosemide &amp; Albumin SR <em>Pediatr Nephrol</em> 2022 (<code>PMID 35239032</code>) · Kallash &amp; Mahan <em>Pediatr Nephrol</em> 2021 (<code>PMID 33216218</code>) · Ellis <em>Front Pediatr</em> 2016 (<code>PMID 26793696</code>) · Bockenhauer <em>Pediatr Nephrol</em> 2013 (<code>PMID 23529637</code>) · BIA &amp; NT-proBNP in NS (<code>PMID 28751054</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-40 · Imp 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeDiff = document.getElementById('btnModeDiff');
+    const btnModeFill = document.getElementById('btnModeFill');
+    const modeDiffBox = document.getElementById('modeDiffBox');
+    const modeFillBox = document.getElementById('modeFillBox');
+    btnModeDiff.addEventListener('click', () => {
+      btnModeDiff.classList.add('btn-active'); btnModeFill.classList.remove('btn-active');
+      modeDiffBox.classList.remove('hidden'); modeFillBox.classList.add('hidden');
+    });
+    btnModeFill.addEventListener('click', () => {
+      btnModeFill.classList.add('btn-active'); btnModeDiff.classList.remove('btn-active');
+      modeFillBox.classList.remove('hidden'); modeDiffBox.classList.add('hidden');
+    });
+
+    function calcDiff() {
+      const dist = document.getElementById('edDist').value;
+      const urine = document.getElementById('edUrine').value;
+      const alb = document.getElementById('edAlbCat').value;
+      const cx = document.getElementById('edCx').value;
+      const airway = document.getElementById('edAirway').checked;
+      const liver = document.getElementById('edLiver').checked;
+      const gi = document.getElementById('edGi').checked;
+
+      let dx = 'Síndrome Nefrótico';
+      let mech = '↓ Presión oncótica (pérdida renal)';
+      let test = 'IPC 1ª orina, perfil lipídico, ELP urinarios (UK/[UK+UNa], FENa), C3/C4, eco renal';
+      let action = 'Hospitalizar debut, dieta hiposódica, evaluar Underfill vs Overfill, iniciar PDN si típico 1–12a (ver HOSP-36).';
+      let urg = false;
+
+      if (airway) {
+        dx = 'Angioedema / Anafilaxia';
+        mech = '↑ Permeabilidad capilar aguda';
+        test = 'Evaluación clínica inmediata (si recurrente familiar sin urticaria → C4 y C1-INH)';
+        action = '🚨 URGENCIA VÍA AÉREA: Adrenalina IM 0,01 mg/kg + O₂ + monitorización UCI! (Si angioedema hereditario → C1-INH / icatibant).';
+        urg = true;
+      } else if (dist === 'loc_cong') {
+        dx = 'Linfedema Congénito (Sd. Turner / Milroy)';
+        mech = 'Alteración drenaje linfático';
+        test = 'Cariograma (45,X en niñas), ecocardiograma (coartación aorta), eco renal';
+        action = 'Derivar a Genética y Cardiología Pediátrica; NO usar diuréticos (no responden!).';
+      } else if (dist === 'loc_acute') {
+        dx = 'Edema Localizado (Celulitis / Picadura / Trauma / TVP)';
+        mech = 'Inflamación local u obstrucción venosa';
+        test = 'Eco Doppler venoso si sospecha TVP; hemograma/PCR si infección/fiebre';
+        action = 'Tratar causa local (ATB si celulitis, antihistamínico si picadura, anticoagulación si TVP).';
+      } else if (dist === 'gen_nopit') {
+        dx = 'Hipotiroidismo (Mixedema)';
+        mech = '↑ Presión oncótica intersticial (sin fóvea)';
+        test = 'TSH y T4 libre';
+        action = 'Confirmar hipotiroidismo e iniciar levotiroxina con Endocrinología Pediátrica.';
+      } else if (cx === 'cardio') {
+        dx = 'Insuficiencia Cardíaca Congestiva (ICC)';
+        mech = '↑ Presión hidrostática intravascular';
+        test = 'ECG, Ecocardiograma, NT-proBNP, GSA/lactato';
+        action = '🚨 Manejo agudo ICC: semisentado, O₂, Furosemida EV, restricción hídrica y traslado a Cardiología/UCIP (ver HOSP-18).';
+        urg = true;
+      } else if (urine === 'hema') {
+        dx = 'Síndrome Nefrítico (GNAPS #1)';
+        mech = '↑ Presión hidrostática (Overfill renal)';
+        test = 'Sedimento compuesto, C3/C4, ASO/Anti-DNAsa B, Cr/ELP, eco renal';
+        action = 'Hospitalizar (Intermedios si HTA/oliguria), dieta Na⁺ 1–2 mEq/kg/d, restricción hídrica + Furosemida; EVITAR IECA y albúmina (ver HOSP-35).';
+        urg = true;
+      } else if (urine === 'prot' && alb === 'low') {
+        dx = 'Síndrome Nefrótico';
+      } else if (urine === 'norm' && alb === 'low' && liver) {
+        dx = 'Enfermedad Hepática / Cirrosis';
+        mech = '↓ Síntesis hepática albúmina + HTP';
+        test = 'Pruebas hepáticas, INR/TP, bilirrubina, eco Doppler portal';
+        action = 'Derivar a Gastroenterología/Hepatología; dieta hiposódica + espironolactona ± furosemida (ver HOSP-44).';
+      } else if (urine === 'norm' && alb === 'low') {
+        dx = gi ? 'Enteropatía Perdedora Prot. / Kwashiorkor / FQ' : 'Hipoalbuminemia Extrarrenal (EPP / Nutricional / Hepática)';
+        mech = '↓ Presión oncótica SIN proteinuria';
+        test = 'α1-antitripsina fecal (EPP), pruebas hepáticas + INR, anti-tTG IgA, test del sudor (FQ en lactante!)';
+        action = 'Descartar falla hepática, EPP (α1-AT fecal), Kwashiorkor (realimentación gradual evitando Sd. realimentación!) y Fibrosis Quística.';
+      } else {
+        dx = 'Edema Inespecífico / Sobrecarga / Fármacos';
+        mech = 'Revisar balance hídrico, PA y fármacos (BCC, esteroides)';
+        test = 'Orina completa + IPC, albúmina, perfil bioquímico, TSH, Rx tórax';
+        action = 'Completar tríada básica (Orina + Albúmina + Rx tórax) y revisar antecedentes farmacológicos.';
+      }
+
+      document.getElementById('edDiffTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Diagnóstico Principal</div><div class="stat-val ${urg ? 'txt-error' : 'txt-primary'}">${dx}</div><div class="txt-muted">Algoritmo UC Fig. 1–2</div></div>
+        <div class="stat-tile"><div class="txt-muted">Mecanismo Starling</div><div class="stat-val txt-warning">${mech}</div><div class="txt-muted">Retención renal si generalizado</div></div>
+        <div class="stat-tile"><div class="txt-muted">Prioridad Clínica</div><div class="stat-val ${urg ? 'txt-error' : 'txt-success'}">${urg ? 'URGENCIA / UCI' : 'Estudio dirigido'}</div><div class="txt-muted">${airway ? 'Vía aérea #1!' : 'Estabilizar y confirmar'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Diurético Empírico</div><div class="stat-val ${(dx === 'Síndrome Nefrótico' || airway || dist === 'loc_cong') ? 'txt-error' : 'txt-primary'}">${(dx === 'Síndrome Nefrótico' || airway || dist === 'loc_cong') ? 'NO dar a ciegas!' : 'Según volemia/causa'}</div><div class="txt-muted">Ver Pestaña B si renal</div></div>
+      `;
+
+      const plan = document.getElementById('edDiffPlan');
+      plan.className = `box-tint ${urg ? 'tint-error' : 'tint-primary'} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 ORIENTACIÓN DIAGNÓSTICA Y CONDUCTA INICIAL</div><ul>
+        <li><strong>Hipótesis líder:</strong> ${dx} (${mech}).</li>
+        <li><strong>Estudio confirmatorio clave:</strong> ${test}.</li>
+        <li><strong>Conducta inicial segura:</strong> ${action}</li>
+      </ul>`;
+    }
+
+    function calcFill() {
+      const uk = Math.max(1, parseFloat(document.getElementById('ufUk').value) || 48);
+      const una = Math.max(1, parseFloat(document.getElementById('ufUna').value) || 12);
+      const fena = Math.max(0.01, parseFloat(document.getElementById('ufFena').value) || 0.1);
+      const alb = Math.max(0.5, parseFloat(document.getElementById('ufAlb').value) || 1.5);
+      const kg = Math.max(4, parseFloat(document.getElementById('ufKg').value) || 18);
+      const hypo = document.getElementById('ufHypo').checked;
+      const shock = document.getElementById('ufShock').checked;
+      const sev = document.getElementById('ufSev').checked;
+      const hta = document.getElementById('ufHta').checked;
+
+      const ukIdx = (uk / (uk + una)) * 100;
+      let underScore = 0;
+      let overScore = 0;
+      if (ukIdx > 60) underScore += 2; else overScore += 2;
+      if (fena < 0.2) underScore += 2; else overScore += 2;
+      if (alb < 2.0) underScore += 1; else overScore += 1;
+      if (hypo || shock) underScore += 2;
+      if (hta) overScore += 2;
+
+      const isUnder = shock || underScore >= overScore;
+      const alb5 = Math.round(kg * 20);
+      const alb20Lo = +(kg * 0.5).toFixed(1);
+      const alb20Hi = +(kg * 1.0).toFixed(1);
+      const furo = Math.min(40, Math.round(kg * 1));
+
+      document.getElementById('edFillTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Índice UK / (UK + UNa)</div><div class="stat-val ${ukIdx > 60 ? 'txt-error' : 'txt-primary'}">${ukIdx.toFixed(1)}%</div><div class="txt-muted">${ukIdx > 60 ? '>60% → Aldosterona ↑ (Underfill)' : '<60% → Overfill'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">FENa / Albúmina</div><div class="stat-val ${fena < 0.2 ? 'txt-error' : 'txt-primary'}">${fena.toFixed(2)}% · ${alb.toFixed(1)} g/dL</div><div class="txt-muted">${fena < 0.2 ? '<0,2% = Avidez Na⁺' : '≥0,2% = Overfill'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Patrón Predominante</div><div class="stat-val ${isUnder ? 'txt-error' : 'txt-primary'}">${isUnder ? 'UNDERFILL' : 'OVERFILL'}</div><div class="txt-muted">${isUnder ? 'Volemia efectiva ↓' : 'Volemia expandida ↑'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Destino / Seguridad</div><div class="stat-val ${(shock || sev || hta) ? 'txt-error' : 'txt-success'}">${(shock || sev || hta) ? 'Intermedios / UCI' : 'Sala'}</div><div class="txt-muted">${isUnder ? 'NO furosemida sola!' : 'NO albúmina EV!'}</div></div>
+      `;
+
+      const lines = [];
+      if (shock) {
+        lines.push(`<strong>🚨 SHOCK / HIPOTENSIÓN UNDERFILL:</strong> infundir <strong>Albúmina 4–5% ${alb5} mL (20 mL/kg)</strong> en 20–30 min en UCI. <strong>PROHIBIDO furosemida</strong> hasta recuperar perfusión y PA!`);
+      } else if (isUnder) {
+        lines.push(`<strong>Patrón UNDERFILL (UK/[UK+UNa] ${ukIdx.toFixed(1)}%, FENa ${fena.toFixed(2)}%):</strong> el niño tiene <strong>hipovolemia intravascular pese a estar edematoso</strong>. <strong>PROHIBIDO dar furosemida sola</strong> (riesgo de LRA prerrenal y trombosis!).`);
+        if (sev) {
+          lines.push(`<strong>Edema severo (criterios UC p. 455):</strong> hospitalizar en <strong>Intermedios</strong> → <strong>Albúmina 20–25% ${alb20Lo}–${alb20Hi} g (0,5–1 g/kg) lento en 4–6 h</strong> + <strong>Furosemida ${furo} mg EV</strong> al final de la infusión vigilando PA y pulmón.`);
+        } else {
+          lines.push('<strong>Sin criterios de gravedad inmediata:</strong> dieta hiposódica (2–3 mEq/kg/d), <strong>NO restringir líquidos de rutina</strong> (aporte basal 1.500 mL/m²/d) y tratar causa base (ej. Prednisona en SN).');
+        }
+      } else {
+        lines.push(`<strong>Patrón OVERFILL (UK/[UK+UNa] ${ukIdx.toFixed(1)}%, FENa ${fena.toFixed(2)}%):</strong> volumen intravascular expandido → responde bien a <strong>Furosemida ${furo} mg EV/VO</strong> + restricción de sodio y volumen.`);
+        lines.push('<strong>⛔ PROHIBIDO administrar Albúmina EV:</strong> alto riesgo de precipitar <strong>edema pulmonar agudo (EPA) e hipertensión severa</strong>!');
+      }
+
+      const plan = document.getElementById('edFillPlan');
+      plan.className = `box-tint ${(shock || isUnder) ? 'tint-error' : 'tint-primary'} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 DECISIÓN DE MANEJO HÍDRICO (${isUnder ? 'UNDERFILL' : 'OVERFILL'} · ${kg} kg)</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['edDist','edUrine','edAlbCat','edCx','edAirway','edLiver','edGi'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcDiff);
+      document.getElementById(id).addEventListener('change', calcDiff);
+    });
+    ['ufUk','ufUna','ufFena','ufAlb','ufKg','ufHypo','ufShock','ufSev','ufHta'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcFill);
+      document.getElementById(id).addEventListener('change', calcFill);
+    });
+    calcDiff();
+    calcFill();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Niña de 4 años consulta en Urgencia por edema generalizado progresivo de 1 semana (inició en párpados al despertar y ahora compromete abdomen y piernas con fóvea blanda). Está afebril, sin disnea ni soplos. ¿Cuál es el set inicial más rentable y lógico para orientar rápidamente el diagnóstico diferencial del síndrome edematoso generalizado en pediatría?',
+        options: [
+          'Orina completa + IPC (proteinuria), Albúmina sérica + perfil bioquímico/Cr y Radiografía de tórax (además de control de PA).',
+          'Tomografía de abdomen con contraste y colonoscopía.',
+          'Hormona de crecimiento y biopsia hepática.',
+          'Administrar furosemida EV de prueba y controlar en 48 horas sin exámenes.'
+        ],
+        correct: 0,
+        explain: 'Manual UC pp. 452–453: la causa #1 de edema generalizado en pediatría es renal (SN > GNAPS). La tríada diagnóstica básica (Orina completa/IPC + Albúmina/perfil bioquímico + Rx tórax + PA) separa de inmediato causas renales (nefrótico vs nefrítico), cardíacas (cardiomegalia/congestión) y extrarrenales hipoalbuminémicas (hepática/nutricional/EPP). Nunca dar furosemida a ciegas antes de saber la etiología y volemia!',
+        errEscenario: 'Nina 4a consulta por edema generalizado con fovea blanda; seleccion de estudio diagnostico inicial',
+        errPerla: 'Enfrentamiento inicial de edema generalizado pediatrico: PA + Orina completa/IPC + Albumina/perfil bioquimico + Rx torax (nunca furosemida a ciegas)'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un niño de 5 años con Síndrome Nefrótico en anasarca tiene PA normal-baja, taquicardia leve, extremidades frías, albúmina de 1,4 g/dL, FENa de 0,1% y electrolitos urinarios con UK = 60 mEq/L y UNa = 15 mEq/L (índice UK/[UK+UNa] = 80%). Según la tabla de mecanismos del Manual UC (p. 455), ¿qué significa ese índice y cuál es el manejo seguro si presenta edema escrotal severo doloroso?',
+        options: [
+          'Indica hipervolemia ("Overfill"): indicar furosemida EV sola y prohibir la albúmina.',
+          'Indica hiperaldosteronismo secundario por hipovolemia intravascular ("Underfill", UK/[UK+UNa] >60% y FENa <0,2%): hospitalizar en Intermedios e infundir Albúmina 20–25% (0,5–1 g/kg en 4–6 h) asociada a Furosemida al final; PROHIBIDO dar furosemida sola.',
+          'Indica insuficiencia renal crónica terminal: iniciar hemodiálisis inmediata.',
+          'Indica hipotiroidismo: iniciar levotiroxina.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 455: UK/(UK+UNa) = 60/(60+15) = 80% (>60%) + FENa <0,2% + Alb <2,0 + frialdad/taquicardia definen categóricamente el mecanismo "Underfill". Además, el edema escrotal severo es una de las 9 indicaciones explícitas de Albúmina 20–25% + Furosemida en Intermedios (dar furosemida sola precipitaría LRA y trombosis!).',
+        errEscenario: 'Nino 5a con SN en anasarca, edema escrotal severo, Alb 1,4, FENa 0,1% y UK/(UK+UNa) 80%',
+        errPerla: 'UK/(UK+UNa) >60% + FENa <0,2% = Underfill (hipovolemia) -> PROHIBIDO diuretico solo; ante edema escrotal severo dar Albumina 20-25% + Furosemida en Intermedios'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Lactante de 8 meses consulta por edema generalizado de 2 semanas, palidez, mal incremento ponderal y deposiciones pastosas fétidas abundantes. Exámenes: orina completa completamente NORMAL (sin proteinuria ni hematuria), albúmina sérica 1,7 g/dL, pruebas hepáticas e INR normales, Hb 8,6 g/dL, Rx tórax normal. ¿Qué diagnósticos debes plantear y qué exámenes orientan la causa?',
+        options: [
+          'Síndrome nefrótico de cambios mínimos: iniciar prednisona de inmediato.',
+          'Insuficiencia cardíaca congestiva: dar furosemida EV.',
+          'Hipoalbuminemia extrarrenal (Enteropatía Perdedora de Proteínas / Fibrosis Quística / malabsorción-Kwashiorkor): solicitar α1-antitripsina fecal y test del sudor (más estudio celíaco/nutricional).',
+          'Síndrome nefrítico post-estreptocócico subclínico: pedir ASO.'
+        ],
+        correct: 2,
+        explain: 'Edema generalizado con albúmina muy baja (<2 g/dL), pero orina completa normal (descarta SN) y función hepática normal (descarta cirrosis) obliga a buscar pérdida proteica intestinal (Enteropatía Perdedora de Proteínas → α1-antitripsina fecal elevada) o malabsorción/déficit proteico grave (en lactantes menores, la tríada edema + hipoalbuminemia + anemia es presentación clásica de Fibrosis Quística → test del sudor!).',
+        errEscenario: 'Lactante 8m con edema generalizado, Alb 1,7, anemia, deposiciones fetidas, orina y perfil hepatico normales',
+        errPerla: 'Edema + hipoalbuminemia con orina e higado normales = pensar en EPP (alfa-1-antitripsina fecal), Kwashiorkor o Fibrosis Quistica en lactante (test del sudor)'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'Niño de 7 años con Síndrome Nefrítico (GNAPS) presenta edema facial y de piernas, PA 144/96 mmHg, extremidades tibias, hematuria glomerular, albúmina 3,1 g/dL, FENa 0,9% y UK/(UK+UNa) de 32%. El residente propone pasarle Albúmina al 20% EV para "arrastrar" el edema hacia el intravascular. ¿Por qué debes oponerte?',
+        options: [
+          'Porque el paciente está en mecanismo "Overfill" (hipervolemia intravascular primaria): administrar albúmina EV expandirá aún más el volumen intravascular y puede precipitar Edema Pulmonar Agudo (EPA) e HTA catastrófica; corresponde restricción hidrosalina + furosemida.',
+          'Porque la albúmina solo se puede administrar por vía intramuscular.',
+          'Porque la albúmina está indicada únicamente cuando la PA es mayor a 150/100 mmHg.',
+          'Porque el índice UK/(UK+UNa) de 32% indica shock hipovolémico.'
+        ],
+        correct: 0,
+        explain: 'Manual UC p. 455: el síndrome nefrítico cursa clásicamente con mecanismo "Overfill" (hipervolemia intravascular con PA elevada, FENa >0,2–0,5% y UK/[UK+UNa] <60%). En overfill los pacientes responden a diuréticos solos y la albúmina EV está CONTRAINDICADA por alto riesgo de edema pulmonar e HTA severa.',
+        errEscenario: 'Nino 7a con GNAPS, HTA 144/96, Alb 3,1, FENa 0,9% y UK/(UK+UNa) 32%: propuesta de administrar Albumina EV',
+        errPerla: 'Edema Overfill (GNAPS, HTA, UK/[UK+UNa] <60%): PROHIBIDA la Albumina EV (riesgo EPA e HTA severa); tratar con restriccion hidrosalina + furosemida'
+      },
+      {
+        id: 5, tag: 'CONFUNDI_DX',
+        stem: 'Recién nacida de término presenta al nacer edema firme, SIN fóvea, limitado al dorso de ambos pies y manos, cuello corto con piel redundante (pterigium colli) y mamilas separadas. Orina normal, albúmina normal. ¿Cuál es el mecanismo del edema y el diagnóstico más probable?',
+        options: [
+          'Disminución de presión oncótica · Síndrome nefrótico congénito tipo finlandés.',
+          'Alteración del drenaje linfático (linfedema congénito) · Síndrome de Turner (45,X) → confirmar con cariograma y descartar cardiopatía (coartación aórtica) y malformación renal.',
+          'Aumento de permeabilidad capilar · Angioedema alérgico.',
+          'Aumento de presión hidrostática · Insuficiencia cardíaca fetal.'
+        ],
+        correct: 1,
+        explain: 'El edema congénito localizado sin fóvea en dorso de manos y pies en una recién nacida mujer (+ cuello alado/mamilas separadas) corresponde a linfedema por displasia linfática típico del Síndrome de Turner (UC Fig. 1 p. 452: edema localizado congénito → alteración linfática). Requiere cariograma, ecocardiograma (coartación aórtica/válvula bicúspide) y eco renal (riñón en herradura).',
+        errEscenario: 'RN mujer con edema firme sin fovea en dorso de manos y pies, cuello alado y albumina/orina normales',
+        errPerla: 'Linfedema congenito sin fovea en dorso de manos y pies en RN mujer = Sindrome de Turner (45,X) -> cariograma + ecocardiograma (CoAo) + eco renal'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Sindrome edematoso (HOSP-40)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-40" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

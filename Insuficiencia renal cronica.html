@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-39" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="KDIGO 2024 CKD · CKiD U25 · ESCAPE Trial · ESPN rhGH · GES N° 1 MINSAL Chile · Manual UC (pp. 22, 115, 177, 435, 446–450)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-39 · Enfermedad / Insuficiencia Renal Crónica (ERC/IRC) — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-39 · Imp 4</span>
+            <h1>Enfermedad / Insuficiencia Renal Crónica (ERC / IRC)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">KDIGO 2024 CKD · CKiD U25 · ESCAPE Trial · ESPN rhGH · GES N° 1 MINSAL Chile · Manual UC (pp. 22, 115, 177, 435, 446–450)</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 CAKUT y Complicaciones</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 VFG, KDIGO y Estudio</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo, TSR y GES N° 1</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Calculadora VFG / GES 1</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ Pediatría vs Adulto / GES</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto rector (KDIGO 2024 · GES N° 1 Chile · Manual UC):</strong> A diferencia del adulto (DM/HTA), en pediatría la causa #1 de <strong>ERC (&gt;3 meses)</strong> es <strong>CAKUT (~50%: displasia/hipoplasia renal, VUP, reflujo)</strong>, seguida de causas hereditarias y glomerulopatías (&gt;10a). Sus pilares de sospecha son <strong>talla baja / falla de medro, anemia normocítica, poliuria-polidipsia, HTA y osteodistrofia renal</strong>. <strong>NO restringir proteínas</strong> en niños (KDIGO 2024!), meta <strong>PA MAPA &lt;p50 (ESCAPE)</strong>, <strong>Diálisis Peritoneal</strong> = modalidad dialítica #1 en niños pequeños y <strong>Trasplante Renal</strong> = terapia definitiva de elección (garantizados en <strong>GES N° 1 Etapas 4–5</strong>).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">8 Números y Cortes de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Causa #1 ERC Pediátrica</div>
+            <div class="stat-val txt-primary"><span class="cloze">CAKUT (~50%)</span></div>
+            <div class="txt-xs txt-muted">Displasia, VUP, RVU (vs DM/HTA adulto)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Fórmula Schwartz Bedside</div>
+            <div class="stat-val txt-primary"><span class="cloze">0,413 × Talla(cm) / Cr</span></div>
+            <div class="txt-xs txt-muted">KDIGO 2024: preferir <span class="cloze">CKiD U25</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Cronicidad / Etapas GES 1</div>
+            <div class="stat-val txt-error"><span class="cloze">&gt;3 meses · G4–G5 (&lt;30)</span></div>
+            <div class="txt-xs txt-muted">G5 terminal: VFG &lt;15 mL/min</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta PA (ESCAPE / KDIGO)</div>
+            <div class="stat-val txt-success"><span class="cloze">MAPA PAM &lt; p50</span></div>
+            <div class="txt-xs txt-muted">Con IECA/ARA-II (PAS manual p50–75)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta Bicarbonato / Hb</div>
+            <div class="stat-val txt-warning"><span class="cloze">HCO₃⁻ ≥22 · Hb 11–12</span></div>
+            <div class="txt-xs txt-muted">Nunca Hb &gt;13 g/dL (riesgo tromb./HTA)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Dieta Proteica (KDIGO 24)</div>
+            <div class="stat-val txt-error"><span class="cloze">NO restringir proteínas</span></div>
+            <div class="txt-xs txt-muted">100–120% DRI para proteger talla!</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">TSR de Elección en Niños</div>
+            <div class="stat-val txt-success"><span class="cloze">Trasplante</span> · Diál: <span class="cloze">DP #1</span></div>
+            <div class="txt-xs txt-muted">Ideal trasplante anticipado (vivo)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Plazos GES N° 1 Chile</div>
+            <div class="stat-val txt-primary"><span class="cloze">HD ≤7d · DP ≤21d</span></div>
+            <div class="txt-xs txt-muted">FAV ≤90d · Pre-trasplante ≤10 m</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (Sospecha → Derivación Nefrología Pediátrica)</div>
+        <div class="step-item"><div class="step-num">1</div><div class="txt-xs"><strong>Sospechar ERC silenciosa en pediatría:</strong> Niño con <strong>talla baja / falla de medro</strong> (UC pp. 115, 177), palidez crónica, <strong>poliuria/polidipsia/enuresis secundaria</strong>, HTA, deformidades óseas (genu valgo), ITU recurrentes/atípicas, antecedente de <strong>prematurez &lt;32 sem / &lt;1.500 g</strong> o LRA/SHU previo.</div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="txt-xs"><strong>Estimar VFG y certificar daño &gt;3 meses:</strong> Calcular VFG con <strong>Schwartz / CKiD U25</strong> (NO usar solo Cr sérica por masa muscular baja!), pedir <strong>orina completa + IPC/RAC</strong>, ELP, GSV, Ca, P, FA, <strong>PTH, 25-OH-Vit D</strong>, hemograma + cinética fierro y <strong>Eco renovesical</strong> (tamaño renal reducido, ↑ecogenicidad, CAKUT).</div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="txt-xs"><strong>Frenar progresión desde el día 1 (Nefroprotección):</strong> Control estricto de PA con <strong>MAPA 24 h</strong> + <strong>IECA/ARA-II</strong> (meta <strong>PAM &lt;p50</strong>, ESCAPE), reducir proteinuria, evitar <strong>nefrotóxicos (AINEs, aminoglucósidos, contraste)</strong> y ajustar dosis farmacológicas.</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="txt-xs"><strong>Tratar precozmente las 5 complicaciones pediátricas:</strong> Nutrición optimizada (<strong>SIN restricción proteica</strong>), bicarbonato VO (<span class="cloze">HCO₃⁻ ≥22</span>), hierro + EPO (<span class="cloze">Hb 11–12</span>), dieta baja en P + quelantes + vit D/calcitriol (<strong>CKD-MBD</strong>) y <strong>rhGH</strong> si persiste falla de crecimiento.</div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="txt-xs"><strong>Derivar y activar GES N° 1 (Etapas 4–5, VFG &lt;30):</strong> Planificar con anticipación estudio <strong>pre-trasplante (≤10 m)</strong> y acceso para <strong>Diálisis Peritoneal (≤21 d)</strong> o HD (≤7 d) evitando retrasar el neurodesarrollo y crecimiento.</div></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error">🚨 Banderas Rojas — "No te puedes equivocar"</div>
+          <ul>
+            <li><strong>¡NO restringir proteínas en niños con ERC!</strong> A diferencia del adulto, la dieta hipoproteica en pediatría provoca <span class="cloze">desnutrición y talla baja irreversible</span> (KDIGO 2024).</li>
+            <li><strong>Causa #1 de muerte en ERC pediátrica:</strong> <span class="cloze">enfermedad cardiovascular</span> (HVI, calcificación vascular por hiperP/PTH, HTA no controlada) → control estricto con <strong>MAPA + ecocardiograma</strong>!</li>
+            <li><strong>No iniciar Hormona de Crecimiento (rhGH) sin corregir antes</strong> nutrición, acidosis metabólica (HCO₃⁻ ≥22) y CKD-MBD (hiperparatiroidismo severo).</li>
+            <li><strong>Lactante con oligohidroamnios prenatal, ITU febril atípica o poliuria-polidipsia:</strong> descartar <strong>CAKUT / displasia renal / VUP</strong> de inmediato con eco renovesical!</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning">🎯 Perlas Anti-Trampa EUNACOM / UC</div>
+          <ul>
+            <li><strong>ERC en &lt;2 años:</strong> la VFG fisiológica es &lt;60 al nacer y madura recién a los <span class="cloze">2 años</span> → en &lt;2a la ERC se define por <strong>daño estructural o VFG &lt; −2 DE para la edad</strong> (no usar corte fijo &lt;60!).</li>
+            <li><strong>¿Cuándo la ERC se presenta con POLIURIA en vez de oliguria?</strong> En <span class="cloze">displasia renal / uropatía obstructiva / nefronoptisis</span> (pérdida de capacidad de concentración tubular → poliuria, polidipsia y riesgo de deshidratación!).</li>
+            <li><strong>Vacunas en ERC pediátrica:</strong> completar <strong>VHB (doble dosis/títulos), neumococo, influenza, varicela y SRP ANTES del trasplante renal</strong> (después las vacunas vivas quedan contraindicadas por inmunosupresión!).</li>
+            <li><strong>Prematurez &lt;32 sem o &lt;1.500 g (UC pp. 22, 448):</strong> factor de riesgo independiente de <strong>oligonefronia → HTA y ERC</strong> a largo plazo → controlar PA en cada control sano!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CAKUT Y COMPLICACIONES ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Etiología Pediátrica de la ERC y Fisiopatología de Progresión (UC pp. 448–450)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Causas de ERC por Grupo Etario</div>
+            <ul>
+              <li><strong>&lt;5–10 años (Predominio congénito):</strong>
+                <ul>
+                  <li><span class="cloze">CAKUT (~50%)</span>: displasia/hipoplasia renal, <strong>valvas de uretra posterior (VUP)</strong>, nefropatía por reflujo vesicoureteral (RVU), estenosis pieloureteral.</li>
+                  <li><strong>Hereditarias / Quísticas (~15–20%):</strong> enfermedad renal poliquística (ARPKD/ADPKD), nefronoptisis, Sd. Alport, cistinosis, hiperoxaluria.</li>
+                  <li><strong>Secuelas agudas:</strong> <strong>SHU-STEC</strong> (10% secuelas en Chile), necrosis cortical/asfixia neonatal, prematurez extrema (oligonefronia).</li>
+                </ul>
+              </li>
+              <li><strong>&gt;10–12 años (Adolescentes):</strong> cobran protagonismo las <span class="cloze">Glomerulopatías</span> (GEFS / SNCR, nefropatía por IgA, nefritis lúpica, vasculitis ANCA).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Mecanismo Común de Progresión y 5 Complicaciones</div>
+            <ul>
+              <li><strong>Hiperfiltración remanente (UC p. 448):</strong> ↓masa nefronal → hipertensión capilar glomerular + activación SRAA → <strong>proteinuria + HTA sistémica</strong> → esclerosis progresiva de nefronas sanas.</li>
+              <li><strong>Trastorno Mineral Óseo (CKD-MBD / Osteodistrofia):</strong> ↓VFG → <span class="cloze">retención de Fósforo (↑P)</span> + ↑FGF-23 + ↓1α-hidroxilasa → <span class="cloze">↓Calcitriol (1,25-OH₂D₃)</span> → <span class="cloze">Hipocalcemia</span> → <strong>Hiperparatiroidismo 2° (↑PTH)</strong> → raquitismo renal, genu valgo, epifisiolisis y calcificación vascular!</li>
+              <li><strong>Anemia:</strong> ↓síntesis de <strong>eritropoyetina</strong> por fibroblastos peritubulares + déficit de fierro/inflamación.</li>
+              <li><strong>Talla baja:</strong> malnutrición + acidosis + CKD-MBD + <span class="cloze">resistencia periférica a GH / ↓IGF-1 biodisponible</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Resumen de las 5 Complicaciones Cardinales de la ERC Pediátrica</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Complicación</th><th>Hallazgo Clave</th><th>Meta Terapéutica Pediátrica</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Falla de Crecimiento</strong></td><td>Talla baja (&lt;p3), velocidad crecimiento &lt;p25</td><td>Calorías 100% + <strong>proteínas 100–120% DRI (NO restringir)</strong> + corregir acidosis/MBD → <span class="cloze">rhGH</span> si persiste (ESPN 2019).</td></tr>
+              <tr><td><strong>2. Anemia Renal</strong></td><td>Normocítica normocrómica, reticulocitos bajos</td><td>Primero fierro (meta <span class="cloze">Ferritina ≥100 · SatT ≥20%</span>) → EPO buscando <span class="cloze">Hb 11–12 g/dL</span> (nunca &gt;13).</td></tr>
+              <tr><td><strong>3. CKD-MBD (Osteodistrofia)</strong></td><td>↑P, ↓Ca, ↑FA, ↑PTH, ↓Vit D, genu valgo / dolor óseo</td><td>Dieta baja en fósforo + <strong>quelantes de P</strong> (CaCO₃ / sevelamer) + 25-OH-Vit D + <strong>calcitriol</strong> según PTH/etapa.</td></tr>
+              <tr><td><strong>4. Acidosis Metabólica</strong></td><td>HCO₃⁻ bajo, anorexia, hipercatabolismo, osteopenia</td><td>Bicarbonato de sodio VO para mantener <span class="cloze">HCO₃⁻ ≥ 22 mEq/L</span>.</td></tr>
+              <tr><td><strong>5. HTA y Riesgo CV</strong></td><td>HTA enmascarada/nocturna, HVI (#1 mortalidad!)</td><td><strong>MAPA 24 h anual</strong> + <strong>IECA/ARA-II</strong> buscando <span class="cloze">PAM &lt;p50 en MAPA</span> (ESCAPE Trial · KDIGO 2024).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: VFG, KDIGO Y ESTUDIO ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Definición KDIGO 2024, Etapas G1–G5 y Ecuaciones Pediátricas de VFG</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Definición y Etapas KDIGO (Niños ≥2 años)</div>
+            <ul>
+              <li><strong>Criterio temporal:</strong> daño renal estructural/funcional o VFG &lt;60 mL/min/1,73 m² presente por <span class="cloze">&gt; 3 meses</span>.</li>
+              <li><strong>Etapas por VFG (mL/min/1,73 m²):</strong>
+                <ul>
+                  <li><strong>G1:</strong> ≥90 (con marcador de daño: CAKUT/proteinuria)</li>
+                  <li><strong>G2:</strong> 60–89 · <strong>G3a:</strong> 45–59 · <strong>G3b:</strong> 30–44</li>
+                  <li><strong class="txt-warning">G4:</strong> <span class="cloze">15–29</span> (preparación TSR · <strong>GES N° 1</strong>)</li>
+                  <li><strong class="txt-error">G5:</strong> <span class="cloze">&lt; 15</span> o diálisis (falla renal terminal · <strong>GES N° 1</strong>)</li>
+                </ul>
+              </li>
+              <li><strong>Albuminuria / Proteinuria:</strong> A1 &lt;30 · A2 30–300 · A3 &gt;300 mg/g (IPC normal &lt;0,2 mg/mg en &gt;2a).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Ecuaciones Pediátricas de VFG (Schwartz vs CKiD U25)</div>
+            <ul>
+              <li><strong>Schwartz Bedside (2009 — Clásico EUNACOM):</strong><br><code class="mono">eGFR = 0,413 × Talla (cm) / Cr sérica (mg/dL)</code> (rápida en clínica, válida 1–16 años con Cr enzimática IDMS).</li>
+              <li><strong>CKiD U25 (Pierce, Kidney Int 2021 · PMID 33301749 — Recomendada KDIGO 2024):</strong><br><code class="mono">eGFR = K(edad, sexo) × Talla (m) / Cr</code> (corrige subestimación en adolescentes varones y permite transición continua 1–25 años; ideal combinar con <strong>Cistatina C</strong>!).</li>
+              <li><strong>Estudio base al diagnóstico:</strong> Eco renovesical (tamaño/CAKUT), hemograma + ferritina/SatT, Cr/BUN/ELP/GSV, Ca/P/FA/PTH/25-OH-VitD, orina completa + IPC, <strong>MAPA 24 h</strong> y ecocardiograma (HVI).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Diferenciación Crítica en Urgencia: ¿LRA Aguda vs ERC Reagudizada?</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Elemento</th><th>Orientador a LRA Aguda</th><th>Orientador a ERC (Crónica)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Ecografía Renal</strong></td><td>Riñones tamaño normal o aumentados</td><td><span class="cloze">Riñones pequeños, hiperecogénicos</span>, pérdida relación corticomedular, cicatrices/CAKUT</td></tr>
+              <tr><td><strong>Antropometría</strong></td><td>Talla normal acorde a canal familiar</td><td><span class="cloze">Talla baja / detención velocidad crecimiento</span> (UC p. 177)</td></tr>
+              <tr><td><strong>Hemograma / Hueso</strong></td><td>Hb normal (salvo SHU/sangrado); Ca/P iniciales leves</td><td><strong>Anemia normocítica crónica</strong>, ↑PTH, ↑FA, osteopenia/genu valgo</td></tr>
+              <tr><td><strong>Antecedentes</strong></td><td>Diarrea, sepsis, faringitis, nefrotóxico reciente</td><td>Oligohidroamnios, prematurez &lt;32s, ITU recurrentes, poliuria/polidipsia crónica</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO, TSR Y GES N° 1 ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">Manejo Integral Conservador y Nefroprotección (Nivel_Tx: Inicial + Derivar)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. Frenar Progresión (ESCAPE + KDIGO 2024)</div>
+            <ul>
+              <li><strong>Antihipertensivos de elección:</strong> <span class="cloze">IECA (Enalapril) o ARA-II (Losartán)</span> (antiproteinúricos + nefroprotectores; vigilar K⁺ y Cr a las 1–2 sem). Meta: <strong>PAM &lt;p50 en MAPA 24 h</strong> (reduce 35% progresión renal, <em>ESCAPE Trial NEJM 2009</em>).</li>
+              <li><strong>Prohibiciones en el médico general:</strong> <strong>EVITAR AINEs</strong>, aminoglucósidos y contraste yodado; ajustar antibióticos y fármacos a VFG; educar a no deshidratarse (en CAKUT poliúrico pueden requerir suplemento de agua y NaCl!).</li>
+              <li><strong>Inmunizaciones:</strong> esquema PNI completo + <strong>neumococo, influenza, COVID-19 y VHB</strong> (verificar títulos anti-HBs); vacunas vivas (SRP/Varicela) <strong>antes</strong> de llegar a trasplante.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">2. Crecimiento, Anemia, Hueso y Acidosis</div>
+            <ul>
+              <li><strong>Nutrición:</strong> 100% energía recomendada (en lactantes suele requerirse fórmula hipercalórica o SNG/gastrostomía) + <strong>proteínas 100–120% DRI (NO restringir)</strong>.</li>
+              <li><strong>Hormona de Crecimiento (rhGH — ESPN 2019 · PMID 31197263):</strong> indicada en niños con ERC G3–G5 y talla &lt;p3 o velocidad crecimiento &lt;p25 que persiste pese a optimizar nutrición, acidosis y MBD.</li>
+              <li><strong>Anemia:</strong> hierro oral/EV primero → EPO (meta <strong>Hb 11–12 g/dL</strong>).</li>
+              <li><strong>CKD-MBD y Acidosis:</strong> dieta baja en fósforo (evitar bebidas cola/ultraprocesados!) + quelantes de P + Vit D / calcitriol + bicarbonato VO (<strong>HCO₃⁻ ≥22</strong>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">Terapias de Sustitución Renal (TSR) en Pediatría y GES N° 1 Chile (Etapas 4 y 5)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">🏆 Elección de TSR en Niños (Orden de Preferencia)</div>
+            <ol>
+              <li><strong class="txt-success">Trasplante Renal (Terapia de Elección Definitiva):</strong> única TSR que restituye función endocrina/metabólica, permite crecimiento y mejor calidad de vida. Ideal <strong>trasplante anticipado (pre-diálisis) de donante vivo</strong> (padres).</li>
+              <li><strong class="txt-primary">Diálisis Peritoneal (Modalidad Dialítica #1 en lactantes y niños pequeños):</strong> domiciliaria (automatizada nocturna), permite asistir al colegio, preserva VFG residual y evita accesos vasculares difíciles.</li>
+              <li><strong>Hemodiálisis (HD):</strong> en niños mayores/adolescentes, contraindicación de DP (cirugías abdominales múltiples/hernias) o falla de DP (preferir fístula AV en brazo no dominante).</li>
+            </ol>
+          </div>
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">🇨🇱 Garantías Explícitas en Salud — GES N° 1 (ERC Etapas 4 y 5)</div>
+            <p>Aplica a <strong>toda edad (niños y adultos)</strong> en FONASA e ISAPRE desde ERC Etapa 4–5 (VFG &lt;30 mL/min):</p>
+            <ul>
+              <li><strong>Hemodiálisis:</strong> inicio en máximo <span class="cloze">≤ 7 días</span> desde indicación médica.</li>
+              <li><strong>Peritoneodiálisis:</strong> inicio en máximo <span class="cloze">≤ 21 días</span> desde indicación médica.</li>
+              <li><strong>Fístula arteriovenosa (FAV):</strong> confección quirúrgica en máximo <span class="cloze">≤ 90 días</span>.</li>
+              <li><strong>Estudio Pre-trasplante:</strong> completo en máximo <span class="cloze">≤ 10 meses</span> desde indicación del especialista (priorización pediátrica en lista nacional).</li>
+              <li><strong>Post-trasplante:</strong> cubre 100% <strong>drogas inmunosupresoras, profilaxis CMV y controles</strong>!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CALCULADORA VFG / GES 1 ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Calculadora VFG Pediátrica (Schwartz &amp; CKiD U25) + Etapificación KDIGO + Metas y GES N° 1</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard">
+            <label class="fw-semi">Edad (años) y Sexo</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <input id="ercAge" type="number" min="1" max="18" value="8" />
+              <select id="ercSex">
+                <option value="M" selected>Masculino</option>
+                <option value="F">Femenino</option>
+              </select>
+            </div>
+            <label class="fw-semi" style="display:block;margin-top:6px;">Talla (cm)</label>
+            <input id="ercCm" type="number" min="60" max="190" value="118" />
+            <label class="fw-semi" style="display:block;margin-top:6px;">Creatinina sérica estable &gt;3 m (mg/dL)</label>
+            <input id="ercCr" type="number" min="0.2" max="12" step="0.05" value="1.9" />
+          </div>
+          <div class="subcard">
+            <label class="fw-semi">Hemoglobina (g/dL)</label>
+            <input id="ercHb" type="number" min="5" max="16" step="0.1" value="9.8" />
+            <label class="fw-semi" style="display:block;margin-top:6px;">Bicarbonato HCO₃⁻ (mEq/L)</label>
+            <input id="ercHco3" type="number" min="8" max="30" step="0.5" value="18.5" />
+            <label class="fw-semi" style="display:block;margin-top:6px;">Fósforo sérico P (mg/dL)</label>
+            <input id="ercPhos" type="number" min="2" max="12" step="0.1" value="6.4" />
+          </div>
+          <div class="subcard">
+            <div class="fw-semi">Perfil Clínico Asociado</div>
+            <label class="check-row"><input id="ercShort" type="checkbox" checked /> Talla &lt;p3 o vel. crecimiento &lt;p25</label>
+            <label class="check-row"><input id="ercHta" type="checkbox" checked /> PA &gt;p50 en MAPA / Proteinuria (IPC &gt;0,2)</label>
+            <label class="check-row"><input id="ercCakut" type="checkbox" checked /> Causa CAKUT / Displasia / VUP</label>
+            <label class="check-row"><input id="ercVac" type="checkbox" /> Vacunas incompletas (VHB / Varicela / Neumococo)</label>
+          </div>
+        </div>
+        <div id="ercTiles" class="grid grid-4 txt-xs"></div>
+        <div id="ercPlan" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PEDIATRÍA VS ADULTO / GES ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: ERC Pediátrica vs Adulto · KDIGO 2024 vs Normativa GES Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Aspecto</th><th class="only-uc">Particularidad Pediátrica / Manual UC &amp; KDIGO 2024</th><th class="only-eunacom">Trampa Clásica del Adulto / Foco EUNACOM</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Etiología principal</strong></td>
+                <td class="only-uc"><strong>CAKUT (~50%)</strong> (displasia, VUP, RVU), hereditarias, SHU/prematurez; glomerulopatías en &gt;10 años (UC pp. 435, 448).</td>
+                <td class="only-eunacom">En adultos lideran DM2 e HTA. En EUNACOM Pediatría, marcar CAKUT como causa #1 de ERC infantil!</td>
+              </tr>
+              <tr>
+                <td><strong>Ingesta de Proteínas</strong></td>
+                <td class="only-uc"><strong>KDIGO 2024 explícito: NO restringir proteínas en niños</strong> con ERC G2–G5 (100–120% DRI para proteger crecimiento).</td>
+                <td class="only-eunacom">Error letal extrapolar la dieta hipoproteica (0,6–0,8 g/kg) del adulto → produce desnutrición y talla baja irreversible en niños!</td>
+              </tr>
+              <tr>
+                <td><strong>Ecuación VFG</strong></td>
+                <td class="only-uc"><strong>CKiD U25 (Pierce 2021 · PMID 33301749)</strong> recomendada por KDIGO 2024 (1–25 años, por edad/sexo ± cistatina C) y <strong>Schwartz bedside</strong> (<code>0,413 × cm / Cr</code>).</td>
+                <td class="only-eunacom">NUNCA usar CKD-EPI o MDRD en niños! En EUNACOM dominar <strong>Schwartz bedside (0,413 × talla / Cr)</strong> y recordar que en &lt;2a la VFG fisiológica es &lt;60.</td>
+              </tr>
+              <tr>
+                <td><strong>Meta de Presión Arterial</strong></td>
+                <td class="only-uc"><strong>ESCAPE Trial (PMID 19846849) &amp; KDIGO 2024:</strong> PAM <strong>&lt;p50 en MAPA 24 h</strong> con IECA/ARA-II (UC p. 449 indica MAPA obligatorio en toda ERC!).</td>
+                <td class="only-eunacom">Es más estricta que la meta general de HTA pediátrica (&lt;p90) porque demostró frenar 35% la progresión a falla renal terminal!</td>
+              </tr>
+              <tr>
+                <td><strong>TSR y GES N° 1 Chile</strong></td>
+                <td class="only-uc"><strong>Trasplante renal</strong> = terapia de elección definitiva (ojalá anticipado); <strong>Diálisis Peritoneal</strong> = modalidad dialítica #1 en niños pequeños.</td>
+                <td class="only-eunacom"><strong>GES N° 1 (ERC Etapas 4–5):</strong> HD ≤7 d, DP ≤21 d, FAV ≤90 d, estudio pre-trasplante ≤10 meses + inmunosupresión garantizada.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> KDIGO 2024 CKD Guideline (<code>PMID 38490803</code>, <code>38519239</code>) · Pierce et al. CKiD U25 <em>Kidney Int</em> 2021 (<code>PMID 33301749</code>) · Wühl et al. ESCAPE Trial <em>NEJM</em> 2009 (<code>PMID 19846849</code>, <code>23124781</code>) · Drube et al. ESPN rhGH Guideline <em>Nat Rev Nephrol</em> 2019 (<code>PMID 31197263</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-39 · Imp 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function ckidK(age, sex) {
+      // Pierce et al. Kidney Int 2021 (CKiD U25 Cr-based K for ht in meters)
+      if (sex === 'M') {
+        if (age < 12) return 39.0 * Math.pow(1.008, age - 12);
+        if (age < 18) return 39.0 * Math.pow(1.045, age - 12);
+        return 50.8;
+      } else {
+        if (age < 12) return 36.1 * Math.pow(1.008, age - 12);
+        if (age < 18) return 36.1 * Math.pow(1.023, age - 12);
+        return 41.4;
+      }
+    }
+
+    function calcErc() {
+      const age = Math.max(1, Math.min(18, parseFloat(document.getElementById('ercAge').value) || 8));
+      const sex = document.getElementById('ercSex').value;
+      const cm = Math.max(60, Math.min(190, parseFloat(document.getElementById('ercCm').value) || 118));
+      const cr = Math.max(0.2, Math.min(12, parseFloat(document.getElementById('ercCr').value) || 1.9));
+      const hb = Math.max(5, Math.min(16, parseFloat(document.getElementById('ercHb').value) || 9.8));
+      const hco3 = Math.max(8, Math.min(30, parseFloat(document.getElementById('ercHco3').value) || 18.5));
+      const phos = Math.max(2, Math.min(12, parseFloat(document.getElementById('ercPhos').value) || 6.4));
+
+      const isShort = document.getElementById('ercShort').checked;
+      const isHta = document.getElementById('ercHta').checked;
+      const isCakut = document.getElementById('ercCakut').checked;
+      const isVac = document.getElementById('ercVac').checked;
+
+      const schwartz = (0.413 * cm) / cr;
+      const u25 = ckidK(age, sex) * (cm / 100) / cr;
+      const vfg = u25;
+
+      let stage = 'G1'; let stCls = 'txt-success';
+      if (vfg < 15) { stage = 'G5 (Terminal)'; stCls = 'txt-error'; }
+      else if (vfg < 30) { stage = 'G4 (Severa)'; stCls = 'txt-error'; }
+      else if (vfg < 45) { stage = 'G3b (Mod-Sev)'; stCls = 'txt-warning'; }
+      else if (vfg < 60) { stage = 'G3a (Leve-Mod)'; stCls = 'txt-warning'; }
+      else if (vfg < 90) { stage = 'G2 (Leve)'; stCls = 'txt-primary'; }
+
+      const ges1 = vfg < 30;
+      const needAcid = hco3 < 22;
+      const needAnem = hb < 11.0;
+      const needPhos = phos > 5.5;
+
+      document.getElementById('ercTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">VFG CKiD U25 / Schwartz</div><div class="stat-val txt-primary">${u25.toFixed(1)} mL/min</div><div class="txt-muted">Schwartz: ${schwartz.toFixed(1)} mL/min/1,73m²</div></div>
+        <div class="stat-tile"><div class="txt-muted">Etapa KDIGO (≥2a)</div><div class="stat-val ${stCls}">${stage}</div><div class="txt-muted">${age < 2 ? '⚠️ <2a usar VFG <-2 DE' : 'Confirmar >3 meses'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Cobertura GES N° 1</div><div class="stat-val ${ges1 ? 'txt-error' : 'txt-success'}">${ges1 ? 'ACTIVAR GES N° 1' : 'Seguimiento Nefrol.'}</div><div class="txt-muted">${ges1 ? 'HD ≤7d · DP ≤21d · PreTx ≤10m' : 'Activa al llegar a G4 (<30)'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Metas Alteradas</div><div class="stat-val ${(needAcid || needAnem || needPhos) ? 'txt-warning' : 'txt-success'}">${[needAnem && 'Hb', needAcid && 'HCO₃', needPhos && 'P'].filter(Boolean).join(' · ') || 'En meta'}</div><div class="txt-muted">Hb 11–12 · HCO₃ ≥22 · P norm.</div></div>
+      `;
+
+      const lines = [];
+      lines.push(`<strong>1. Etapificación y Derivación:</strong> VFG estimada <strong>${u25.toFixed(1)} mL/min/1,73 m²</strong> (CKiD U25; Schwartz ${schwartz.toFixed(1)}) → <strong>ERC ${stage}</strong>. ${age < 2 ? 'Recordar que en menores de 2 años la VFG fisiológica aún está madurando (definir por daño estructural o VFG &lt; −2 DE).' : 'Derivar y mantener control conjunto con Nefrología Pediátrica.'}`);
+      if (ges1) {
+        lines.push(`<strong>🇨🇱 ACTIVAR GES N° 1 (ERC Etapas 4–5):</strong> garantiza acceso y oportunidad para <strong>Estudio Pre-trasplante (≤10 meses)</strong> (trasplante renal anticipado = terapia ideal!), <strong>Diálisis Peritoneal (≤21 días — modalidad dialítica #1 en niños pequeños)</strong>, Hemodiálisis (≤7 días) y FAV (≤90 días).`);
+      }
+      if (isHta) {
+        lines.push('<strong>2. Nefroprotección y PA (ESCAPE / KDIGO 2024):</strong> solicitar <strong>MAPA 24 h</strong> y ecocardiograma; iniciar/titular <strong>IECA o ARA-II</strong> con meta estricta de <strong>PAM &lt;p50 en MAPA</strong> (vigilando K⁺ y Cr). Prohibir AINEs.');
+      }
+      if (needAcid) {
+        lines.push(`<strong>3. Acidosis Metabólica (HCO₃⁻ ${hco3} &lt;22):</strong> indicar <strong>Bicarbonato de sodio VO</strong> hasta meta <strong>≥22 mEq/L</strong> (clave para crecimiento y salud ósea!).`);
+      }
+      if (needAnem) {
+        lines.push(`<strong>4. Anemia Renal (Hb ${hb.toFixed(1)} &lt;11,0):</strong> medir ferritina y saturación de transferrina; reponer <strong>hierro</strong> primero (ferritina ≥100, SatT ≥20%) y luego <strong>EPO</strong> con meta <strong>Hb 11–12 g/dL</strong> (NO &gt;13).`);
+      }
+      if (needPhos) {
+        lines.push(`<strong>5. CKD-MBD / Osteodistrofia (P ${phos.toFixed(1)} mg/dL):</strong> medir Ca, FA, PTH y 25-OH-Vit D; dieta baja en fósforo (sin bebidas cola ni ultraprocesados) + <strong>quelantes de fósforo</strong> + Vit D nativa / <strong>calcitriol</strong>.`);
+      }
+      if (isShort) {
+        lines.push(`<strong>6. Talla Baja / Crecimiento:</strong> <strong>NO restringir proteínas (100–120% DRI)</strong>. Una vez corregidas nutrición, acidosis y CKD-MBD, evaluar inicio de <strong>Hormona de Crecimiento recombinante (rhGH)</strong> con Nefrología/Endocrinología (<em>ESPN 2019</em>).`);
+      }
+      if (isCakut) {
+        lines.push('<strong>Nota CAKUT:</strong> vigilar poliuria/pérdida de sal (riesgo rápido de deshidratación en gastroenteritis) y función vesical/ITU recurrente.');
+      }
+      if (isVac) {
+        lines.push('<strong>💉 Vacunas Pre-Trasplante:</strong> completar de inmediato PNI + neumococo, influenza, VHB y <strong>vacunas vivas (SRP/Varicela) ANTES</strong> de recibir inmunosupresión de trasplante!');
+      }
+
+      const plan = document.getElementById('ercPlan');
+      plan.className = `box-tint ${ges1 ? 'tint-error' : 'tint-warning'} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 PLAN INTEGRAL ERC PEDIÁTRICA (${age}a · ${stage})</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['ercAge','ercSex','ercCm','ercCr','ercHb','ercHco3','ercPhos','ercShort','ercHta','ercCakut','ercVac'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcErc);
+      document.getElementById(id).addEventListener('change', calcErc);
+    });
+    calcErc();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Niño de 6 años (talla 103 cm, <p3) es derivado por detención de su velocidad de crecimiento, palidez crónica, polidipsia y nicturia. Antecedente de 3 pielonefritis febriles en el primer año de vida sin seguimiento posterior. Laboratorio: Cr 1,8 mg/dL, Hb 9,4 g/dL (normocítica), HCO₃⁻ 17 mEq/L, Ca 8,2 mg/dL, P 6,8 mg/dL, PTH 320 pg/mL. Eco renal: ambos riñones pequeños e hiperecogénicos con cicatrices corticales. ¿Cuál es su VFG estimada por Schwartz bedside, la etiología más probable en pediatría y el mecanismo de su osteodistrofia?',
+        options: [
+          'VFG ~23,6 mL/min/1,73 m² (ERC Etapa 4) · CAKUT / Nefropatía por reflujo · Retención de fósforo + déficit de calcitriol (1α-hidroxilasa) → hipocalcemia e hiperparatiroidismo secundario.',
+          'VFG ~75 mL/min/1,73 m² (ERC Etapa 2) · Nefropatía diabética · Hipercalcemia primaria por exceso de vitamina D.',
+          'VFG ~23,6 mL/min/1,73 m² · LRA prerrenal aguda · Déficit aislado de hierro.',
+          'VFG normal porque una creatinina de 1,8 mg/dL es leve en un escolar.'
+        ],
+        correct: 0,
+        explain: 'Schwartz bedside = 0,413 × 103 / 1,8 = 23,6 mL/min/1,73 m² → ERC Etapa 4 (15–29; activa GES N° 1!). La causa #1 de ERC pediátrica es CAKUT (~50%, incluyendo displasia/VUP/nefropatía por reflujo). La caída de VFG retiene fósforo y reduce calcitriol → hipocalcemia → hiperparatiroidismo secundario (CKD-MBD).',
+        errEscenario: 'Nino 6a talla 103cm con Cr 1,8, anemia normocitica, HCO3 17, Ca 8,2, P 6,8, PTH 320 y rinones pequenos',
+        errPerla: 'Schwartz = 0,413 x talla(cm) / Cr; CAKUT (~50%) es la causa #1 de ERC pediatrica; CKD-MBD = hiperfosfemia + deficit calcitriol -> hipocalcemia + hiperPTH secundario'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Respecto al manejo nutricional de un niño de 7 años con ERC Etapa 3b (VFG 36 mL/min/1,73 m²) y talla baja en p3, ¿qué recomienda explícitamente la guía KDIGO 2024 de ERC?',
+        options: [
+          'Restringir estrictamente la ingesta proteica a 0,6 g/kg/día igual que en adultos para frenar la uremia.',
+          'NO restringir la ingesta proteica en niños con ERC G2–G5 (aportar 100–120% de los requerimientos normales para su edad y energía adecuada), porque la restricción proteica en pediatría provoca desnutrición y compromiso irreversible del crecimiento.',
+          'Indicar dieta hiperproteica (3 g/kg/día) + suplementación de fósforo.',
+          'Iniciar de inmediato hormona de crecimiento sin corregir previamente su bicarbonato de 16 mEq/L ni su malnutrición.'
+        ],
+        correct: 1,
+        explain: 'KDIGO 2024 (PMID 38490803) establece explícitamente NO restringir proteínas en niños con ERC G2–G5 (a diferencia del adulto), manteniéndolas en el extremo superior de lo normal para la edad (100–120% DRI) junto con energía óptima. Además, siempre se debe corregir nutrición, acidosis (HCO₃⁻ ≥22) y CKD-MBD antes de indicar rhGH.',
+        errEscenario: 'Manejo nutricional y proteico en nino de 7a con ERC G3b y talla baja segun KDIGO 2024',
+        errPerla: 'KDIGO 2024 ERC pediatrica: PROHIBIDO restringir proteinas (aportar 100-120% DRI) para no empeorar la talla baja; corregir nutricion/acidosis/MBD antes de rhGH'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'En un niño de 9 años con ERC Etapa 3a por displasia renal y proteinuria moderada, ¿cuál es el antihipertensivo de elección y la meta de presión arterial demostrada por el ensayo ESCAPE (Wühl, NEJM 2009) y adoptada por KDIGO 2024 para frenar la progresión de la enfermedad renal?',
+        options: [
+          'Bloqueador de canales de calcio buscando PA <p95 en consulta.',
+          'Inhibidor del SRAA (IECA o ARA-II) con meta intensiva de Presión Arterial Media (PAM) <p50 en Monitoreo Ambulatorio de PA (MAPA 24 h) (o PAS manual p50–p75).',
+          'Diurético tiazídico buscando PA <140/90 mmHg.',
+          'Beta-bloqueador sin necesidad de MAPA.'
+        ],
+        correct: 1,
+        explain: 'El ensayo ESCAPE (NEJM 2009, PMID 19846849) demostró que el control estricto de PA (PAM <p50 en MAPA 24 h) con IECA/ARA-II redujo significativamente la progresión a falla renal terminal en niños con ERC, siendo adoptado como recomendación central en KDIGO 2024 (y Manual UC p. 449 indica MAPA en toda ERC!).',
+        errEscenario: 'Meta de PA y antihipertensivo de eleccion en nino de 9a con ERC G3a y proteinuria',
+        errPerla: 'ERC pediatrica (ESCAPE Trial + KDIGO 2024): IECA/ARA-II de eleccion + MAPA 24h con meta estricta de PAM <p50 para frenar progresion renal'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un lactante de 18 meses con displasia renal bilateral progresa a ERC Etapa 5 (VFG 11 mL/min/1,73 m²). Sus padres preguntan cuáles son las opciones de Terapia de Sustitución Renal (TSR) en Chile y qué cubre el GES N° 1. ¿Cuál es la orientación correcta?',
+        options: [
+          'La hemodiálisis en hospital 3 veces por semana es siempre la primera modalidad dialítica en lactantes y el GES N° 1 aplica solo a mayores de 15 años.',
+          'El trasplante renal (idealmente anticipado de donante vivo) es la terapia definitiva de elección para el crecimiento; mientras se concreta, la Diálisis Peritoneal es la modalidad dialítica preferida en niños pequeños, y el GES N° 1 cubre a toda edad en Etapas 4–5 (DP ≤21 d, HD ≤7 d, estudio pre-trasplante ≤10 meses e inmunosupresión).',
+          'El GES N° 1 cubre únicamente diálisis, excluyendo el estudio pre-trasplante y la inmunosupresión.',
+          'La diálisis peritoneal está contraindicada en menores de 5 años.'
+        ],
+        correct: 1,
+        explain: 'El GES N° 1 (ERC Etapas 4 y 5) aplica a toda edad (pediatría y adultos) y garantiza HD (≤7 d), DP (≤21 d), FAV (≤90 d), estudio pre-trasplante (≤10 m) e inmunosupresión post-trasplante. En niños pequeños la DP es la modalidad dialítica #1 (domiciliaria, preserva VFG residual y permite escolaridad), pero el Trasplante Renal es el tratamiento definitivo de elección.',
+        errEscenario: 'Lactante 18m en ERC Etapa 5: eleccion de TSR pediatrica y cobertura/plazos GES N° 1 Chile',
+        errPerla: 'ERC G5 pediatrica: Trasplante renal = terapia definitiva de eleccion; Dialisis Peritoneal = dialisis #1 en ninos pequenos; GES N° 1 cubre toda edad (HD <=7d, DP <=21d, pre-Tx <=10m)'
+      },
+      {
+        id: 5, tag: 'CONFUNDI_DX',
+        stem: 'Un niño de 4 años con ERC Etapa 4 (candidato a trasplante renal en los próximos meses) tiene al día su vacuna hexavalente pero nunca recibió vacuna contra Varicela ni refuerzo neumocócico adicional. ¿Cuál es la conducta correcta respecto a sus vacunas?',
+        options: [
+          'Esperar hasta 3 meses después del trasplante renal para aplicar la vacuna contra varicela.',
+          'Aplicar las vacunas vivas atenuadas pendientes (Varicela, SRP) y completar esquema contra neumococo, VHB e influenza ANTES del trasplante renal, porque tras iniciar la inmunosupresión post-trasplante las vacunas vivas quedarán contraindicadas.',
+          'Las vacunas están contraindicadas en toda ERC Etapa 4.',
+          'Vacunar solo contra influenza porque la varicela no es grave en trasplantados.'
+        ],
+        correct: 1,
+        explain: 'En niños con ERC avanzada es una ventana crítica completar vacunas vivas atenuadas (SRP, Varicela) y reforzar inactivadas (neumococo, VHB con control de títulos anti-HBs, influenza) ANTES del trasplante renal, ya que una vez inmunosuprimido post-trasplante las vacunas vivas están estrictamente contraindicadas y la varicela puede ser mortal.',
+        errEscenario: 'Nino 4a en ERC G4 candidato a trasplante sin vacuna varicela ni refuerzo neumococico',
+        errPerla: 'Vacunacion en ERC pediatrica: completar vacunas vivas atenuadas (Varicela/SRP) + VHB/neumococo/influenza ANTES del trasplante (post-trasplante las vivas estan contraindicadas)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Insuficiencia renal cronica (HOSP-39)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-39" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
