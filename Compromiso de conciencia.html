@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-27" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Infecciones SNC pp. 405–415; Caídas/AVDI/GCS pp. 562–565; Ex. Neuro pp. 576–577) · AINP 2024 · Pediatrics 2024 · FOUR Score" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-27 · Compromiso de Conciencia Pediátrico (GCS, AVDI y AEIOU-TIPS) — Ficha Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08);
+      --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08);
+      --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09);
+      --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08);
+      --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22);
+      --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #1e293b;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14);
+        --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13);
+        --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13);
+        --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13);
+        --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30);
+        --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14);
+      --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13);
+      --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13);
+      --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13);
+      --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30);
+      --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--fg);
+      font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px;
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; padding: 2px 8px;
+      border-radius: 6px; border: 1px solid var(--border);
+    }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); }
+    .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); }
+    .txt-error   { color: var(--error); }
+    .txt-muted   { color: var(--muted); }
+    .txt-xs { font-size: 12px; }
+    .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; }
+    .fw-semi { font-weight: 600; }
+
+    button {
+      font-family: inherit; font-size: 12px; cursor: pointer;
+      color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary); font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .seg-group button {
+      border: none; background: transparent; padding: 4px 9px;
+      border-radius: 6px; color: var(--muted); font-weight: 600;
+    }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+
+    .tabs {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; background: transparent; border: none;
+      border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+      padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--card-border);
+      border-radius: 9px; padding: 10px 12px;
+    }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+
+    .cloze {
+      display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px;
+      transition: all 0.15s ease;
+    }
+    body.recall-mode .cloze:not(.revealed) {
+      background: var(--cloze-bg); color: transparent; user-select: none;
+      cursor: pointer; border: 1px dashed var(--cloze-bd);
+    }
+    body.recall-mode .cloze.revealed {
+      background: var(--tint-success-bg); color: var(--fg);
+      border: 1px solid var(--tint-success-bd); cursor: pointer;
+    }
+
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    body.focus-uc .hl-uc { outline: 2px solid var(--primary); outline-offset: 1px; }
+    body.focus-eunacom .hl-eu { outline: 2px solid var(--success); outline-offset: 1px; }
+
+    .recall-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px;
+    }
+    .link-btn {
+      background: none; border: none; padding: 0; text-decoration: underline;
+      font-weight: 600; color: var(--primary);
+    }
+
+    select, input[type="number"] {
+      padding: 5px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--fg); font-family: inherit; font-size: 12.5px;
+    }
+    .chk-row { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box {
+      margin: 0; padding: 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--card-border);
+      overflow-x: auto; font-size: 12px; white-space: pre-wrap;
+    }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-primary txt-primary mono">HOSP-27 · Imp 4</span>
+            <h1>Compromiso de Conciencia Pediátrico (GCS, AVDI y AEIOU-TIPS)</h1>
+            <span class="pill pill-round tint-warning txt-warning">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Infecciones SNC pp. 405–415; Caídas/AVDI/GCS pp. 562–565; Ex. Neuro pp. 576–577) · AINP 2024 · Pediatrics 2024 · FOUR Score</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Neuroanatomía y AEIOU-TIPS</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 GCS Pediátrico, Pupilas y Estudio</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Estabilización, Empíricos y UPC</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor GCS + Orientador Etiológico</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ Manual UC vs Evidencia 2024–2026</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="card">
+        <div class="sec-title">⚡ 8 Números y Cortes de Alto Rendimiento (Compromiso de Conciencia)</div>
+        <div class="grid grid-4 txt-xs">
+          <div class="stat-tile">
+            <div class="txt-muted">Umbral Protección Vía Aérea</div>
+            <div class="stat-val txt-error"><span class="cloze">GCS ≤8</span> (o caída ≥2 pts)</div>
+            <div class="txt-muted">Intubación orotraqueal precoz con SRI</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Regla de Oro Minuto 1</div>
+            <div class="stat-val txt-error"><span class="cloze">HGT Capilar Inmediato</span></div>
+            <div class="txt-muted">Si &lt;60 mg/dL → SG 10% 2–5 mL/kg EV</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Equivalencia AVDI → GCS</div>
+            <div class="stat-val txt-primary"><span class="cloze">A 14–15 · V 11–13 · D 7–10 · I 3–6</span></div>
+            <div class="txt-muted">Pediatrics 2024 (n=4,3 M; exactitud 95%)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Causa #1 No Traumática</div>
+            <div class="stat-val txt-warning"><span class="cloze">Infecciones SNC (~50–60%)</span></div>
+            <div class="txt-muted">MBA, encefalitis VHS/enterovirus, sepsis</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Trampa Pediátrica 6–24 m</div>
+            <div class="stat-val txt-error"><span class="cloze">Invaginación Intestinal</span></div>
+            <div class="txt-muted">Letargia/sopor súbito (a veces SIN sangre aún!)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Naloxona (Miosis + Bradipnea)</div>
+            <div class="stat-val txt-primary"><span class="cloze">0,1 mg/kg</span> (máx 2 mg)</div>
+            <div class="txt-muted">EV/IM/IN · ¡NO usar Flumazenil de rutina!</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Aciclovir Empírico (UC p. 414)</div>
+            <div class="stat-val txt-primary"><span class="cloze">10–15 mg/kg c/8 h</span> (&lt;12a)</div>
+            <div class="txt-muted">RN: 20 mg/kg c/8 h · &gt;12a: 10–12,5 mg/kg c/8 h</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Encefalitis (Tabla 8 UC p. 413)</div>
+            <div class="stat-val txt-warning"><span class="cloze">EMA ≥24 h + ≥2/6 criterios</span></div>
+            <div class="txt-muted">2 = posible, ≥3 = probable; RM es elección</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">🚑 Algoritmo de Bolsillo en 5 Pasos (Niño con Compromiso de Conciencia)</div>
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="txt-sm"><strong>TEP + ABCDE + Cuello (Min 0–2):</strong> Permeabilizar vía aérea (collar cervical si trauma posible), O₂ 100%, monitorización continua, acceso venoso (o IO). Si <span class="cloze">GCS ≤8</span>, apnea o pérdida de reflejos protectores → <strong>IOT precoz con SRI</strong>.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="txt-sm"><strong>Descartar Causas Reversibles en 60 s:</strong> <span class="cloze">HGT capilar inmediato</span> (corregir si &lt;60 mg/dL), evaluar pupilas (si miosis puntiforme + bradipnea → <span class="cloze">Naloxona 0,1 mg/kg</span>) y verificar shock/hipoxia/estatus convulsivo activo.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="txt-sm"><strong>Examen Neurológico Dirigido + Signos de Alarma:</strong> Cuantificar <span class="cloze">AVDI → GCS pediátrico</span> (o FOUR si intubado), pupilas, reflejos de tronco, postura motora (decorticación/descerebración), signos meníngeos, fontanela, fondo de ojo y piel (petequias, hematomas TNA).</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="txt-sm"><strong>Tratamiento Empírico SIN Esperar Imagen ni PL:</strong> Si fiebre, sepsis o sospecha infección SNC → hemocultivos + <span class="cloze">Ceftriaxona + Vancomicina</span> (o Ampi+Cefotaxima en &lt;2 m) + <span class="cloze">Aciclovir EV</span>. Si signos de HIC/herniación → cabecera 30° + SSH 3%.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="txt-sm"><strong>Estudio Escalonado + Derivación a UPC:</strong> Lab dirigido (ELP, GSV/lactato, <span class="cloze">amonio en hielo</span>, perfil hepático/renal, tóxicos). <span class="cloze">TC cerebro sin contraste</span> urgente si trauma, focalidad, DVP, coma sin causa metabólica o previo a PL. <strong>NO hacer PL en coma</strong> sin descartar HIC (UC Tabla 3 p. 406).</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error txt-sm">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+          <ul>
+            <li><strong>NO realizar Punción Lumbar en paciente en COMA</strong> (Tabla 3 UC p. 406): riesgo de <span class="cloze">herniación transtentorial/amigdalina</span>; iniciar ATB/aciclovir empírico y realizar TC primero.</li>
+            <li><strong>NO realizar reflejo oculocefálico ("ojos de muñeca")</strong> si existe cualquier posibilidad de <span class="cloze">trauma cervical</span>.</li>
+            <li><strong>NO administrar Flumazenil de rutina</strong> en coma de causa desconocida: precipita <span class="cloze">estatus epiléptico refractario</span> si co-ingesta de antidepresivos tricíclicos, tramadol o epiléptico.</li>
+            <li><strong>NO olvidar Amonio plasmático (en hielo)</strong> ante coma sin fiebre ni trauma: una hiperamonemia no tratada mata o deja daño cerebral severo en horas.</li>
+            <li><strong>NO subestimar lactante letárgico sin fiebre:</strong> descartar siempre <span class="cloze">invaginación intestinal</span> (ecografía abdominal), <span class="cloze">TNA/maltrato</span> y <span class="cloze">disfunción de DVP</span>.</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning txt-sm">💎 Perlas Anti-Trampa UC + EUNACOM</div>
+          <ul>
+            <li><strong>Pupilas reactivas + sin focalidad</strong> = orienta fuertemente a <span class="cloze">coma tóxico-metabólico</span>; <strong>anisocoria fija + focalidad</strong> = <span class="cloze">lesión estructural / herniación</span>.</li>
+            <li><strong>Manual UC pp. 412, 414:</strong> el GCS <em>no está validado</em> para coma no traumático, pero sigue siendo útil para monitorizar tendencia seriada (en intubados complementar con <strong>FOUR Score</strong>).</li>
+            <li><strong>Post-estatus febril (Epilepsy Behav 2026, PMID 41936312):</strong> <span class="cloze">34,8%</span> persiste con compromiso de conciencia ≥4 h (mediana 176 min) — pero si NO mejora o fluctúa, pedir <strong>EEG urgente</strong> para descartar <span class="cloze">Estatus No Convulsivo (NCSE)</span>.</li>
+            <li><strong>Respiración rápida profunda + sopor:</strong> antes de asumir lesión de tronco, revisar HGT y GSV → <span class="cloze">Cetoacidosis Diabética (Kussmaul)</span> o intoxicación por salicilatos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: NEUROANATOMÍA Y AEIOU-TIPS ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧬 Neuroanatomía de la Conciencia y Regla de Oro Localizadora</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Los 2 Pilares de la Conciencia (UC p. 612)</div>
+            <ul>
+              <li><strong>Alerta / Vigilia (Cuantitativo):</strong> depende del <span class="cloze">Sistema Reticular Activador Ascendente (SRAA)</span> ubicado en protuberancia superior, mesencéfalo y tálamo.</li>
+              <li><strong>Contenido / Cognición (Cualitativo):</strong> depende de la integridad de <span class="cloze">ambos hemisferios cerebrales</span> y sus conexiones talamocorticales.</li>
+              <li><strong>Regla de oro:</strong> Para producir <strong>COMA</strong> debe comprometerse el <span class="cloze">SRAA</span> O <span class="cloze">ambos hemisferios simultáneamente</span>. Una lesión unilateral (ej. ACV de ACM) NO causa coma salvo que genere edema/desplazamiento de línea media que comprima el SRAA.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Espectro Cuantitativo vs Cualitativo</div>
+            <ul>
+              <li><strong>Obnubilación / Somnolencia:</strong> despierta a estímulo verbal suave, enlentecido.</li>
+              <li><strong>Sopor superficial / profundo:</strong> requiere estímulo intenso/doloroso repetido para abrir ojos o localizar; vuelve a dormirse.</li>
+              <li><strong>Coma:</strong> ausencia de respuesta a estímulos externos y ausencia de ciclo sueño-vigilia (ojos cerrados, <span class="cloze">GCS ≤8</span>).</li>
+              <li><strong>Delirium / Confusión (cualitativo):</strong> desatención fluctuante, desorientación, agitación/alucinaciones (frecuente en encefalitis, anticolinérgicos, sepsis).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">🧠 Nemotecnia Pediátrica Completa: AEIOU-TIPS (Causas Agudas)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:70px;">Letra</th>
+                <th>Categoría Etiológica</th>
+                <th>Causas Pediátricas de Alta Rentabilidad UC / EUNACOM</th>
+                <th>Pista Diagnóstica Rápida</th>
+              </tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td class="fw-bold txt-primary mono">A</td>
+                <td><strong>Alcohol / Acidosis / Abuso / Arritmia</strong></td>
+                <td><span class="cloze">CAD</span> (debut DM1), alcohol en adolescentes, <span class="cloze">TNA / Shaken Baby</span>, TPSV/QT largo.</td>
+                <td>Kussmaul + glicemia &gt;200; HSD + hemorragias retinianas.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-primary mono">E</td>
+                <td><strong>Epilepsia / Electrolitos / Encefalopatía</strong></td>
+                <td>Post-ictal, <span class="cloze">NCSE</span>, hipo/hipernatremia (SIADH, diarrea), encefalopatía hepática (PALF) o HTA (<span class="cloze">PRES</span>).</td>
+                <td>EEG en NCSE; ELP; INR ≥1,5 + transaminasas; PA &gt;P95+12.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error mono">I</td>
+                <td><strong>Infección / Insulina / Invaginación</strong></td>
+                <td><span class="cloze">MBA, Encefalitis VHS/Enterovirus</span>, sepsis; <span class="cloze">Hipoglicemia</span>; <span class="cloze">Invaginación intestinal</span> (6–24 m).</td>
+                <td>Fiebre/petequias; HGT &lt;60; episodios llanto + letargia → Eco abd.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-primary mono">O</td>
+                <td><strong>Oxígeno / Opioides</strong></td>
+                <td>Hipoxia, intoxicación por <span class="cloze">Monóxido de Carbono (CO)</span>, sobredosis opioides/clonidina.</td>
+                <td>SpO₂ normal engañosa en CO (pedir COHb); miosis + bradipnea.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-primary mono">U</td>
+                <td><strong>Uremia / Urea Cycle (EIM)</strong></td>
+                <td><span class="cloze">SHU / LRA</span>, errores innatos del metabolismo (<span class="cloze">hiperamonemia</span>, acidemias orgánicas).</td>
+                <td>Anemia + plaquetas bajas + Cr alta; amonio &gt;100–150 µmol/L.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-warning mono">T</td>
+                <td><strong>Trauma / Tumor / Temperatura</strong></td>
+                <td>TEC moderado-grave, hematoma epidural (intervalo lúcido), <span class="cloze">tumor fosa posterior</span>, hipotermia/golpe de calor.</td>
+                <td>Cefalea matinal/ataxia previa; TC cerebro inmediato.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-primary mono">I</td>
+                <td><strong>Ingesta Tóxicos / Inmune</strong></td>
+                <td>BZD, anticolinérgicos, tricíclicos, hipoglicemiantes (CITUC); <span class="cloze">Encefalitis anti-NMDA</span>, ADEM.</td>
+                <td>Toxíndromes (UC p. 541); síntomas psiquiátricos/mov. anormales.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-primary mono">P</td>
+                <td><strong>Presión IC / Psicógeno</strong></td>
+                <td><span class="cloze">HIC aguda</span>, coma psicógeno / trastorno neurológico funcional (UC p. 673).</td>
+                <td>Tríada de Cushing; resistencia apertura palpebral en psicógeno.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error mono">S</td>
+                <td><strong>Shock / Stroke / Shunt (DVP)</strong></td>
+                <td>Shock hipovolémico/séptico, ACV/trombosis senos venosos, <span class="cloze">disfunción válvula DVP</span>.</td>
+                <td>Llene capilar lento/hipotensión; válvula palpable + vómitos → TC.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">🎯 Factores de Riesgo que Modifican Conducta vs Grupos Vulnerables</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">FR que Cambian Conducta Inmediata</div>
+            <ul>
+              <li><strong>Portador de válvula DVP:</strong> asumir <span class="cloze">disfunción/infección valvular</span> hasta demostrar lo contrario → TC cerebro + neurocirugía urgente.</li>
+              <li><strong>DM1 / CAD en tratamiento:</strong> deterioro neurológico brusco o cefalea/incontinencia/bradicardia = <span class="cloze">Edema Cerebral por CAD</span> (UC p. 210) → SSH 3% o Manitol inmediato SIN esperar TC.</li>
+              <li><strong>Lactante &lt;2 años con historia incongruente:</strong> sospechar <span class="cloze">TNA (Shaken Baby)</span> → TC + fondo de ojo + EREC + denuncia.</li>
+              <li><strong>Inmunocompromiso / asplenia / sin vacunas:</strong> umbral mínimo para cobertura empírica ampliada de sepsis/MBA.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Poblaciones Vulnerables (Vigilancia Estrecha)</div>
+            <ul>
+              <li><strong>Menores de 5 años (64% de comas no traumáticos):</strong> síntomas meníngeos frecuentemente ausentes; debut con letargia, irritabilidad o rechazo alimentario.</li>
+              <li><strong>Adolescentes:</strong> mayor riesgo de <span class="cloze">intoxicación intencional/suicida</span> (49,2% casos CITUC), consumo de alcohol/drogas y encefalitis autoinmune anti-NMDA.</li>
+              <li><strong>Enfermedad hepática / cardiopatía / coagulopatía:</strong> alto riesgo de hemorragia intracraneana, hipoglicemia o hiperamonemia.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GCS, PUPILAS Y ESTUDIO ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">📏 Escala de Coma de Glasgow Pediátrica (&lt;2 años vs ≥2 años) y Equivalencia AVDI</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ptje</th>
+                <th>Apertura Ocular (O: 1–4)</th>
+                <th>Respuesta Verbal — Lactante &lt;2 años (V: 1–5)</th>
+                <th>Respuesta Verbal — Niño ≥2 años (V: 1–5)</th>
+                <th>Respuesta Motora (M: 1–6)</th>
+              </tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td class="fw-bold mono">6</td>
+                <td class="txt-muted">—</td>
+                <td class="txt-muted">—</td>
+                <td class="txt-muted">—</td>
+                <td><span class="cloze">Espontánea normal</span> (&lt;2a) / Obedece órdenes (≥2a)</td>
+              </tr>
+              <tr>
+                <td class="fw-bold mono">5</td>
+                <td class="txt-muted">—</td>
+                <td><span class="cloze">Balbucea, sonríe, sigue con la mirada</span></td>
+                <td>Orientado, conversa apropiadamente</td>
+                <td><span class="cloze">Retira al tacto</span> (&lt;2a) / Localiza dolor (≥2a)</td>
+              </tr>
+              <tr>
+                <td class="fw-bold mono">4</td>
+                <td>Espontánea</td>
+                <td><span class="cloze">Llanto irritable pero consolable</span></td>
+                <td>Confuso / desorientado</td>
+                <td>Retira al estímulo doloroso</td>
+              </tr>
+              <tr>
+                <td class="fw-bold mono">3</td>
+                <td>A la voz / grito</td>
+                <td><span class="cloze">Llanto persistente inconsolable</span></td>
+                <td>Palabras inapropiadas</td>
+                <td><span class="cloze">Flexión anormal (decorticación)</span></td>
+              </tr>
+              <tr>
+                <td class="fw-bold mono">2</td>
+                <td>Al estímulo doloroso</td>
+                <td><span class="cloze">Quejido / gemido al dolor</span></td>
+                <td>Sonidos incomprensibles</td>
+                <td><span class="cloze">Extensión anormal (descerebración)</span></td>
+              </tr>
+              <tr>
+                <td class="fw-bold mono">1</td>
+                <td>Ninguna</td>
+                <td>Ninguna</td>
+                <td>Ninguna</td>
+                <td>Ninguna (flacidez)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="subcard txt-xs">
+          <strong>Equivalencia AVDI ↔ GCS (Pediatrics 2024, n=4,3 M, PMID 38993159):</strong>
+          <strong>A (Alerta)</strong> = <span class="cloze">14–15</span> ·
+          <strong>V (Voz)</strong> = <span class="cloze">11–13</span> ·
+          <strong>D (Dolor)</strong> = <span class="cloze">7–10</span> ·
+          <strong>I (Inconsciente)</strong> = <span class="cloze">3–6</span>.
+          En pacientes <strong>intubados o en UPC</strong> usar además <strong>FOUR Score (0–16)</strong>: Ocular (0–4) + Motor (0–4) + <span class="cloze">Reflejos de tronco (0–4)</span> + <span class="cloze">Respiración (0–4)</span> (PMID 30630377).
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">👁️ Semiología Pupilar y Estructural vs Tóxico-Metabólico</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hallazgo</th>
+                  <th>Orientación Localizadora / Etiológica</th>
+                </tr>
+              </thead>
+              <tbody class="txt-xs">
+                <tr>
+                  <td class="fw-bold">Isocóricas reactivas</td>
+                  <td><span class="cloze">Coma tóxico-metabólico</span> / difuso (pupilas preservadas incluso en coma profundo).</td>
+                </tr>
+                <tr>
+                  <td class="fw-bold txt-error">Anisocoria midriática fija unilateral</td>
+                  <td><span class="cloze">Herniación uncal</span> (compresión III par ipsilateral) → emergencia neuroquirúrgica (UC p. 576).</td>
+                </tr>
+                <tr>
+                  <td class="fw-bold txt-warning">Miosis puntiforme bilateral</td>
+                  <td><span class="cloze">Opioides</span>, clonidina, organofosforados/carbamatos o hemorragia protuberancial.</td>
+                </tr>
+                <tr>
+                  <td class="fw-bold txt-error">Midriasis bilateral fija</td>
+                  <td><span class="cloze">Anticolinérgicos</span>, simpaticomiméticos, anoxia severa, herniación bilateral / muerte cerebral.</td>
+                </tr>
+                <tr>
+                  <td class="fw-bold">Decorticación vs Descerebración</td>
+                  <td>Flexión EESS = daño supratentorial/diencéfalo; <span class="cloze">Extensión rígida = tronco cerebral</span> (peor pronóstico).</td>
+                </tr>
+                <tr>
+                  <td class="fw-bold">Respiración patológica</td>
+                  <td>Cheyne-Stokes (hemisférico/diencéfalo) · Hiperventilación (mesencéfalo vs <span class="cloze">Kussmaul/CAD</span>) · Atáxica Biot (bulbo → paro).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card stack-sm">
+          <div class="sec-title">🔬 Estudio Diagnóstico Escalonado (1ª y 2ª Línea · UC pp. 406, 412–414)</div>
+          <ul class="txt-xs">
+            <li><strong>Inmediato (junto al paciente, min 0–5):</strong> <span class="cloze">HGT capilar</span>, SpO₂, PA, temperatura, ECG (arritmia/QT largo/tricíclicos).</li>
+            <li><strong>Laboratorio 1ª línea (al instalar VVP):</strong> GSV + lactato, ELP (Na⁺, K⁺, Ca²⁺), glicemia central, BUN/Cr, perfil hepático (GOT/GPT/bili), coagulación (INR), <span class="cloze">amonio plasmático (en hielo)</span>, hemograma, PCR/PCT, hemocultivos, orina completa/cetonas y guardar suero/orina para tóxicos.</li>
+            <li><strong>Neuroimagen urgente (TC cerebro sin contraste):</strong> indicada en coma sin causa metabólica rápida, focalidad, anisocoria, trauma/TNA, válvula DVP o previo a PL. <em>Falso negativo:</em> TC inicial suele ser normal en encefalitis precoz, ACV isquémico agudo y concusión → <span class="cloze">RM cerebral</span> es el gold standard posterior (UC p. 413).</li>
+            <li><strong>Punción Lumbar (PL):</strong> clave en sospecha MBA/encefalitis (Panel PCR/FilmArray + VHS 1–2 + cultivo), <strong>PERO contraindicada en coma/papiledema/focalidad/DVP</strong> hasta descartar HIC por TC (Tabla 3 UC p. 406).</li>
+            <li><strong>2ª Línea / Especialidad:</strong> <span class="cloze">EEG urgente</span> (descarta NCSE o muestra ondas periódicas temporales en VHS), ecografía abdominal (invaginación en 6–24 m), anticuerpos <span class="cloze">anti-NMDAR</span> (UC p. 412), ácidos orgánicos urinarios / acilcarnitinas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box-tint tint-primary stack-sm txt-xs">
+        <div class="fw-bold txt-primary txt-sm">🧩 Criterios Diagnósticos de Encefalitis (Tabla 8 Manual UC p. 413)</div>
+        <p><strong>Criterio mayor obligatorio:</strong> Estado mental alterado (coma, letargia, cambio de personalidad) por <span class="cloze">≥24 horas</span> sin causa alternativa identificada + <strong>≥2 criterios menores (posible)</strong> o <strong>≥3 (probable)</strong>: (1) Fiebre ≥38 °C ±72 h; (2) Convulsiones no atribuibles a epilepsia previa; (3) Focalidad neurológica nueva; (4) Pleocitosis LCR <span class="cloze">≥5 cel/µL</span>; (5) Neuroimagen sugerente aguda; (6) EEG compatible.</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRATAMIENTO Y COMPLICACIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">💊 Manejo Inicial en Urgencia (Calibrado a Nivel Tx = Inicial / Seg = Derivar)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Intervención / Escenario</th>
+                <th>Conducta / Fármaco y Dosis</th>
+                <th>Qué NO Hacer / Trampas</th>
+              </tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td class="fw-bold">Estabilización ABCDE + Vía Aérea</td>
+                <td>O₂ 100% (meta SpO₂ &gt;94%), posición neutra/collar si trauma, monitor ECG/PA. <strong>IOT con SRI si <span class="cloze">GCS ≤8</span></strong>, caída rápida ≥2 pts o hipoventilación.</td>
+                <td>NO demorar IOT por ir a TC en paciente con GCS ≤8. NO sedar sin asegurar vía aérea.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">Hipoglicemia (HGT &lt;60 mg/dL)</td>
+                <td><span class="cloze">SG 10% 2–5 mL/kg EV</span> en bolo lento (0,2–0,5 g/kg), luego infusión glucosada; control HGT en 15 min. En casa DM1: Glucagón IM/SC o <span class="cloze">Glucagón nasal 3 mg</span> (PMID 36082602).</td>
+                <td>NO usar SG 50% en lactantes/niños pequeños (hiperosmolaridad y flebitis/necrosis).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-warning">Sospecha Opioides (Miosis + Bradipnea)</td>
+                <td><span class="cloze">Naloxona 0,1 mg/kg EV/IM/IN</span> (máx 2 mg/dosis); repetir cada 2–3 min según respuesta y observar por re-sedación (vida media corta).</td>
+                <td><strong>NO usar Flumazenil</strong> empírico en coma indiferenciado (convulsiones refractarias).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-primary">Fiebre / Sospecha MBA o Encefalitis (UC pp. 408, 414)</td>
+                <td>Tras HC, en &lt;1 h: <strong>&gt;2 m:</strong> <span class="cloze">Ceftriaxona 100 mg/kg/d + Vancomicina 60 mg/kg/d</span>; <strong>&lt;2 m:</strong> Ampicilina 300 + Cefotaxima 100–300 mg/kg/d. <strong>Si encefalitis:</strong> agregar <span class="cloze">Aciclovir EV</span> (RN 20, &lt;12a 10–15, &gt;12a 10–12,5 mg/kg c/8 h).</td>
+                <td>NO retrasar ATB ni Aciclovir esperando TC o PL. NO hacer PL si hay coma o focalidad.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Fluidoterapia y Neuroprotección</td>
+                <td>Solo líquidos <span class="cloze">isotónicos (SF 0,9%)</span>; bolos 10–20 mL/kg si shock. Si signos HIC/anisocoria: cabecera 30° línea media + <span class="cloze">SSH 3% 3–5 mL/kg EV</span>.</td>
+                <td><strong>Prohibido sueros hipotónicos</strong> (SG 5% solo o SF 0,45%): agravan edema cerebral e hiponatremia.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Hiperamonemia / HipoNa grave</td>
+                <td><strong>Amonio alto:</strong> suspender proteínas, infusión SG 10% alta (VIG 6–8 mg/kg/min) para frenar catabolismo → UPC (quelantes/diálisis). <strong>Na⁺ &lt;125 con coma/convulsión:</strong> SSH 3% 2–3 mL/kg EV.</td>
+                <td>NO esperar confirmación genética para suspender proteínas y aportar glucosa EV.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">🏥 Criterios de Hospitalización, Traslado a UPC y Seguimiento</div>
+          <ul class="txt-xs">
+            <li><strong>Ingreso a UPC Pediátrica (derivación urgente):</strong> todo paciente con <span class="cloze">GCS ≤12</span> persistente o <span class="cloze">GCS ≤8</span> (intubado), deterioro progresivo, signos de HIC/herniación, estatus epiléptico/NCSE, encefalitis grave, hiperamonemia o inestabilidad hemodinámica.</li>
+            <li><strong>Traslado seguro:</strong> ambulancia medicalizada con vía aérea asegurada previo al traslado, 2 VVP permeables, monitoreo continuo y resumen claro de fármacos administrados (especialmente sedantes/BZD que confunden el examen neurológico).</li>
+            <li><strong>Seguimiento post-alta (UC pp. 414–415):</strong> control por <strong>Neurología Infantil</strong> en toda infección del SNC o coma prolongado por riesgo de secuelas (sordera 11% en MBA → evaluar audición; déficit cognitivo/epilepsia; en RN–6 m con VHS: <span class="cloze">Aciclovir VO supresor por 6 meses</span>).</li>
+          </ul>
+        </div>
+        <div class="card stack-sm">
+          <div class="sec-title">⚠️ Complicaciones y Prevención</div>
+          <ul class="txt-xs">
+            <li><strong>Complicaciones agudas del coma:</strong> broncoaspiración/neumonía, obstrucción de vía aérea por caída de lengua, hipoventilación/hipercapnia (agrava HIC), herniación cerebral, SIADH/diabetes insípida, úlceras corneales/por presión y rabdomiólisis.</li>
+            <li><strong>Mortalidad no traumática:</strong> varía según causa y profundidad del coma (GCS ≤5 y ausencia de reflejos de tronco predicen peor pronóstico; encefalitis herpética sin tratamiento supera 70% mortalidad, baja drásticamente con aciclovir precoz).</li>
+            <li><strong>Prevención:</strong> vacunas PNI completas (Hexavalente/Hib, PCV20, MenB, MenACWY), almacenamiento seguro de fármacos en el hogar (CITUC), educación en signos de debut DM1 (poliuria/polidipsia antes de CAD) y prevención de trauma/maltrato.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Calculadora de Glasgow Pediátrico + Equivalente AVDI + Orientador Etiológico</div>
+
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard col-stack">
+            <label class="fw-bold" for="ccAge">Grupo Etario (Adapta GCS)</label>
+            <select id="ccAge">
+              <option value="lt2" selected>Lactante &lt;2 años (Preverbal)</option>
+              <option value="ge2">Niño / Adolescente ≥2 años</option>
+            </select>
+          </div>
+          <div class="subcard col-stack">
+            <label class="fw-bold" for="ccKg">Peso (kg)</label>
+            <input id="ccKg" type="number" min="3" max="80" step="0.5" value="10" />
+          </div>
+          <div class="subcard col-stack">
+            <label class="fw-bold" for="ccHgt">HGT capilar (mg/dL)</label>
+            <input id="ccHgt" type="number" min="15" max="600" step="1" value="88" />
+          </div>
+        </div>
+
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard col-stack">
+            <label class="fw-bold" for="ccEye">Apertura Ocular (O)</label>
+            <select id="ccEye">
+              <option value="4">4 — Espontánea</option>
+              <option value="3">3 — A la voz / grito</option>
+              <option value="2" selected>2 — Al dolor</option>
+              <option value="1">1 — Ninguna</option>
+            </select>
+          </div>
+          <div class="subcard col-stack">
+            <label class="fw-bold" for="ccVer">Respuesta Verbal (V)</label>
+            <select id="ccVer"></select>
+          </div>
+          <div class="subcard col-stack">
+            <label class="fw-bold" for="ccMot">Respuesta Motora (M)</label>
+            <select id="ccMot"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard col-stack">
+            <label class="fw-bold" for="ccPupil">Examen Pupilar</label>
+            <select id="ccPupil">
+              <option value="iso" selected>Isocóricas, fotorreactivas</option>
+              <option value="miosis">Miosis puntiforme bilateral (± bradipnea)</option>
+              <option value="aniso">Anisocoria con pupila midriática fija</option>
+              <option value="midri">Midriasis bilateral fija / arreactiva</option>
+            </select>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Claves Clínicas Asociadas (Banderas Etiológicas)</div>
+            <div class="grid grid-2">
+              <label class="chk-row"><input id="ccFev" type="checkbox" /> Fiebre / petequias / meningismo</label>
+              <label class="chk-row"><input id="ccTrauma" type="checkbox" /> Trauma / sospecha TNA</label>
+              <label class="chk-row"><input id="ccInvag" type="checkbox" /> Lactante 6–24 m con llanto/palidez</label>
+              <label class="chk-row"><input id="ccDvp" type="checkbox" /> Portador de válvula DVP</label>
+              <label class="chk-row"><input id="ccKuss" type="checkbox" /> Resp. Kussmaul / poliuria (CAD)</label>
+              <label class="chk-row"><input id="ccPost" type="checkbox" /> Post-crisis &gt;30–60 min sin despertar</label>
+            </div>
+          </div>
+        </div>
+
+        <div id="ccTiles" class="grid grid-4 txt-xs"></div>
+        <div id="ccPlan" class="box-tint tint-error stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC vs EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC 3ª Ed. vs Guías 2024–2026</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspecto Clínico</th>
+                <th class="only-uc">Criterio Manual Pediatría UC 3ª Ed.</th>
+                <th class="only-eunacom">Actualización Internacional 2024–2026 (EUNACOM)</th>
+              </tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td class="fw-bold">Escala de Conciencia (AVDI vs GCS vs FOUR)</td>
+                <td class="only-uc">UC p. 563: iniciar con <strong>AVDI</strong> en evaluación primaria y pasar a <strong>Glasgow</strong> al estabilizar. UC pp. 412, 414 advierte que el GCS <em>no está validado</em> en coma no traumático, aunque sirve para seguir tendencia.</td>
+                <td class="only-eunacom"><strong>Pediatrics 2024 (n=4,3 M, PMID 38993159):</strong> estableció la correspondencia exacta AVDI–GCS (<span class="cloze">A 14–15, V 11–13, D 7–10, I 3–6</span>; exactitud 95%). En niños intubados/UPC el <strong>FOUR Score</strong> (PMID 30630377) añade reflejos de tronco y respiración con excelente fiabilidad interobservador.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Contraindicaciones de Punción Lumbar</td>
+                <td class="only-uc">Tabla 3 UC p. 406: <span class="cloze">Coma</span>, edema de papila, focalidad (excepto VI/VII), hidrocefalia, shunt LCR (DVP), trauma o neurocirugía reciente → diferir PL, iniciar ATB y hacer TC.</td>
+                <td class="only-eunacom"><strong>AINP 2024 (PMID 38618670) &amp; NICE NG240 2024:</strong> coinciden en no realizar PL en GCS ≤8–9 / inestabilidad / signos HIC; enfatizan que <em>un TC normal NO descarta 100% HIC</em> si hay clínica progresiva de herniación.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Coma Hipoglicémico Ambulatorio / Urgencia</td>
+                <td class="only-uc">Urgencia: HGT inmediato + SG 10% EV (2–5 mL/kg); en DM1 educación familiar para rescate de hipoglicemia grave (UC p. 211).</td>
+                <td class="only-eunacom"><strong>Glucagón intranasal 3 mg</strong> (Baqsimi®, PMID 36082602): igual eficacia que glucagón IM/SC 1 mg en coma hipoglicémico pediátrico (≥4 años) con mucha mayor rapidez y facilidad de uso por cuidadores.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Compromiso Conciencia Post-Estatus Febril</td>
+                <td class="only-uc">UC p. 413: ante paciente con fiebre y compromiso de conciencia persistente, realizar EEG precoz para diferenciar encefalitis de estatus epiléptico no convulsivo (NCSE).</td>
+                <td class="only-eunacom"><strong>Registro multicéntrico Japón (Epilepsy Behav 2026, PMID 41936312):</strong> tras EE febril ≥30 min sin meningitis/encefalitis, <span class="cloze">34,8%</span> tarda ≥4 h en recuperar conciencia (mediana 176 min), pero requiere vigilancia estrecha y EEG si no muestra tendencia a despertar.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Encefalitis Autoinmune (Anti-NMDA)</td>
+                <td class="only-uc">UC p. 412: incluir explícitamente anticuerpos <span class="cloze">anti-NMDAR y anti-VGKC</span>, además de amonio, lactato y screening toxicológico en el estudio de encefalopatía aguda no infecciosa.</td>
+                <td class="only-eunacom">En niños y adolescentes, la encefalitis anti-NMDA es hoy la causa no infecciosa identificable más frecuente de encefalitis (tríada: síntomas psiquiátricos/conducta + disquinesias orofaciales + crisis/autonomía); responde a inmunoterapia precoz.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin:0;">🎯 Casos Clínicos UC + EUNACOM (Calibrados a Impacto 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong> · Los errores generan automáticamente tu comando <code>log-error</code>.</div>
+        </div>
+        <button id="btnResetQuiz" type="button">🔄 Reiniciar casos</button>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="card box-tint tint-warning stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-warning">📝 Comandos listos para registrar errores en tu Bitácora</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme toggle
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Focus filter
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    // Active Recall (Cloze)
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => {
+      if (!recallOn) return;
+      el.classList.toggle('revealed');
+      updateRecall();
+    }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // Pediatric GCS Dropdown Population
+    const verOpts = {
+      lt2: [
+        [5, '5 — Balbucea, sonríe, sigue mirada'],
+        [4, '4 — Llanto irritable consolable'],
+        [3, '3 — Llanto persistente inconsolable'],
+        [2, '2 — Quejido / gemido al dolor'],
+        [1, '1 — Ninguna']
+      ],
+      ge2: [
+        [5, '5 — Orientado, conversa normal'],
+        [4, '4 — Confuso / desorientado'],
+        [3, '3 — Palabras inapropiadas'],
+        [2, '2 — Sonidos incomprensibles'],
+        [1, '1 — Ninguna']
+      ]
+    };
+    const motOpts = {
+      lt2: [
+        [6, '6 — Movimientos espontáneos normales'],
+        [5, '5 — Retira al tacto'],
+        [4, '4 — Retira al dolor'],
+        [3, '3 — Flexión anormal (decorticación)'],
+        [2, '2 — Extensión anormal (descerebración)'],
+        [1, '1 — Ninguna (flacidez)']
+      ],
+      ge2: [
+        [6, '6 — Obedece órdenes'],
+        [5, '5 — Localiza estímulo doloroso'],
+        [4, '4 — Retira al dolor'],
+        [3, '3 — Flexión anormal (decorticación)'],
+        [2, '2 — Extensión anormal (descerebración)'],
+        [1, '1 — Ninguna (flacidez)']
+      ]
+    };
+
+    function populateGcsSelects(keepVal) {
+      const grp = document.getElementById('ccAge').value;
+      const vSel = document.getElementById('ccVer');
+      const mSel = document.getElementById('ccMot');
+      const prevV = keepVal ? (vSel.value || '2') : '2';
+      const prevM = keepVal ? (mSel.value || '4') : '4';
+      vSel.innerHTML = verOpts[grp].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+      mSel.innerHTML = motOpts[grp].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+      vSel.value = prevV;
+      mSel.value = prevM;
+    }
+
+    function calcComa() {
+      const grp = document.getElementById('ccAge').value;
+      const kg = Math.max(3, Math.min(80, parseFloat(document.getElementById('ccKg').value) || 10));
+      const hgt = Math.max(15, Math.min(600, parseInt(document.getElementById('ccHgt').value, 10) || 88));
+      const eye = parseInt(document.getElementById('ccEye').value, 10);
+      const ver = parseInt(document.getElementById('ccVer').value, 10);
+      const mot = parseInt(document.getElementById('ccMot').value, 10);
+      const pupil = document.getElementById('ccPupil').value;
+      const fev = document.getElementById('ccFev').checked;
+      const trauma = document.getElementById('ccTrauma').checked;
+      const invag = document.getElementById('ccInvag').checked;
+      const dvp = document.getElementById('ccDvp').checked;
+      const kuss = document.getElementById('ccKuss').checked;
+      const post = document.getElementById('ccPost').checked;
+
+      const gcs = eye + ver + mot;
+      let avdi = 'A (Alerta)', gcsCls = 'txt-success', boxCls = 'tint-success';
+      if (gcs <= 6) { avdi = 'I (Inconsciente)'; gcsCls = 'txt-error'; boxCls = 'tint-error'; }
+      else if (gcs <= 8) { avdi = 'D (Dolor — COMA)'; gcsCls = 'txt-error'; boxCls = 'tint-error'; }
+      else if (gcs <= 10) { avdi = 'D (Dolor)'; gcsCls = 'txt-warning'; boxCls = 'tint-warning'; }
+      else if (gcs <= 13) { avdi = 'V (Voz)'; gcsCls = 'txt-warning'; boxCls = 'tint-warning'; }
+
+      const iot = gcs <= 8;
+      const plContra = (gcs <= 8 || pupil === 'aniso' || pupil === 'midri' || trauma || dvp);
+      const sgLo = Math.round(kg * 2), sgHi = Math.round(kg * 5);
+      const nalox = Math.min(2, +(kg * 0.1).toFixed(2));
+      const sshLo = Math.round(kg * 3), sshHi = Math.round(kg * 5);
+      const acicLo = Math.round(kg * 10), acicHi = Math.round(kg * 15);
+
+      let orient = 'Tóxico-Metabólico / Difuso';
+      if (pupil === 'aniso' || trauma || dvp) orient = 'ESTRUCTURAL / HIC';
+      else if (fev) orient = 'INFECCIOSO SNC (MBA/Encefalitis)';
+      else if (hgt < 60) orient = 'HIPOGLICEMIA AGUDA';
+      else if (pupil === 'miosis') orient = 'TOXÍNDROME OPIOIDE / COLINÉRGICO';
+      else if (invag) orient = 'DESCARTAR INVAGINACIÓN';
+      else if (kuss) orient = 'CAD / ACIDOSIS METABÓLICA';
+
+      document.getElementById('ccTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Glasgow Pediátrico</div><div class="stat-val ${gcsCls}">GCS ${gcs} / 15</div><div class="txt-muted">O${eye} V${ver} M${mot} · AVDI: <strong>${avdi}</strong></div></div>
+        <div class="stat-tile"><div class="txt-muted">Vía Aérea y PL</div><div class="stat-val ${iot ? 'txt-error' : 'txt-primary'}">${iot ? 'IOT PRECOZ (SRI)' : 'Vigilar VA / O₂'}</div><div class="txt-muted">PL: <strong class="${plContra ? 'txt-error' : 'txt-success'}">${plContra ? 'CONTRAINDICADA (TC antes)' : 'Evaluar si infección'}</strong></div></div>
+        <div class="stat-tile"><div class="txt-muted">Orientación Principal</div><div class="stat-val txt-primary">${orient}</div><div class="txt-muted">Peso ${kg} kg · HGT ${hgt} mg/dL</div></div>
+        <div class="stat-tile"><div class="txt-muted">Dosis Críticas (${kg} kg)</div><div class="stat-val txt-warning">SG10%: ${sgLo}–${sgHi} mL</div><div class="txt-muted">Naloxona: <strong>${nalox} mg</strong> · SSH 3%: <strong>${sshLo}–${sshHi} mL</strong></div></div>
+      `;
+
+      const alerts = [];
+      if (iot) alerts.push('🚨 <strong>VÍA AÉREA (GCS ≤8):</strong> Indicar <strong>intubación orotraqueal precoz con SRI</strong> (restricción cervical si trauma). Luego monitorizar con <strong>FOUR Score</strong>.');
+      if (hgt < 60) alerts.push(`🍬 <strong>HIPOGLICEMIA (${hgt} mg/dL):</strong> Bolo inmediato de <strong>SG 10% ${sgLo}–${sgHi} mL EV</strong> (2–5 mL/kg) + infusión de mantención + recontrol HGT en 15 min.`);
+      if (pupil === 'aniso') alerts.push(`🚨 <strong>ANISOCORIA FIJA (HERNIACIÓN UNCAL):</strong> Cabecera 30° línea media + <strong>SSH 3% ${sshLo}–${sshHi} mL EV</strong> en 10–20 min + TC cerebro urgente + neurocirugía. <strong>PROHIBIDO HACER PL.</strong>`);
+      if (pupil === 'miosis') alerts.push(`💉 <strong>MIOSIS PUNTIFORME:</strong> Si bradipnea o sospecha opioides → <strong>Naloxona ${nalox} mg EV/IM/IN</strong> (repetir c/2–3 min). Descartar también clonidina u organofosforados.`);
+      if (fev) alerts.push(`🦠 <strong>SOSPECHA INFECCIÓN SNC:</strong> Hemocultivos + iniciar &lt;1 h <strong>Ceftriaxona ${Math.min(4000, Math.round(kg*100))} mg/d (o Ampi+Cefo &lt;2m) + Vancomicina</strong> + <strong>Aciclovir ${acicLo}–${acicHi} mg EV c/8 h</strong> SIN esperar TC ni PL.`);
+      if (invag) alerts.push('🩺 <strong>PERLA EUNACOM (6–24 m):</strong> La <strong>invaginación intestinal</strong> puede debutar solo con letargia/sopor súbito (sin hematoquecia inicial) → solicitar <strong>ecografía abdominal</strong> urgente.');
+      if (dvp) alerts.push('🔧 <strong>PORTADOR VÁLVULA DVP:</strong> Sospechar disfunción/obstrucción o infección valvular → <strong>TC cerebro urgente</strong> + aviso inmediato a Neurocirugía (NO hacer PL).');
+      if (kuss) alerts.push('🧪 <strong>SOSPECHA CAD (HGT &gt;200 + Kussmaul):</strong> Pedir GSV, cetonas, ELP; iniciar SF 0,9% y <strong>vigilar signos de Edema Cerebral</strong> (si empeora GCS durante manejo CAD → SSH 3% o Manitol de inmediato).');
+      if (post) alerts.push('⚡ <strong>NO DESPIERTA POST-CRISIS:</strong> Si &gt;30–60 min sin tendencia a despertar → descartar <strong>Estatus Epiléptico No Convulsivo (NCSE)</strong> con <strong>EEG urgente</strong> (y revisar exceso de BZD / causa aguda).');
+      if (trauma) alerts.push('🛡️ <strong>TRAUMA / TNA:</strong> Mantener collar cervical (NO hacer reflejo oculocefálico), TC cerebro sin contraste; si lactante con historia incongruente → fondo de ojo + EREC + denuncia.');
+
+      const steps = [
+        '<strong>Estabilización + Lab 1ª Línea:</strong> ABCDE, líquidos isotónicos (SF 0,9%, cero hipotónicos), GSV/lactato, ELP (Na⁺/K⁺/Ca²⁺), función renal/hepática, coagulación, <strong>amonio plasmático en hielo</strong> y muestra para tóxicos.',
+        plContra ? '<strong>Neuroimagen Previa Obligatoria:</strong> Realizar <strong>TC cerebro sin contraste</strong> urgente (PL contraindicada en este escenario).' : '<strong>Imagen / Estudio Dirigido:</strong> Si causa no aclarada tras HGT/ELP/tóxicos → TC cerebro (y RM posterior si sospecha encefalitis/ACV).',
+        '<strong>Destino:</strong> Coordinar <strong>UPC Pediátrica</strong> si GCS ≤12 persistente, deterioro progresivo, causa estructural/infecciosa grave o necesidad de soporte ventilatorio/vasoactivo.'
+      ];
+
+      const plan = document.getElementById('ccPlan');
+      plan.className = `box-tint ${(iot || hgt < 60 || pupil === 'aniso' || pupil === 'midri' || dvp) ? 'tint-error' : boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `
+        <div class="row-between"><span class="fw-bold txt-sm">📋 PLAN INMEDIATO COMPROMISO DE CONCIENCIA</span><span class="pill mono">GCS ${gcs} · ${avdi}</span></div>
+        ${alerts.length ? `<ul>${alerts.map(a => `<li>${a}</li>`).join('')}</ul>` : ''}
+        <ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      `;
+    }
+
+    document.getElementById('ccAge').addEventListener('change', () => { populateGcsSelects(true); calcComa(); });
+    ['ccKg','ccHgt','ccEye','ccVer','ccMot','ccPupil','ccFev','ccTrauma','ccInvag','ccDvp','ccKuss','ccPost'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcComa);
+      document.getElementById(id).addEventListener('change', calcComa);
+    });
+    populateGcsSelects(false);
+    calcComa();
+
+    // 5 Clinical Cases
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Lactante de 11 meses es traído a urgencias por somnolencia progresiva tras 24 horas de vómitos e intolerancia oral. Al examen: abre los ojos solo ante estímulo doloroso (O2), emite un quejido al dolor (V2) y retira la extremidad al estímulo doloroso (M4). Está afebril, con pupilas isocóricas reactivas, sin signos de trauma ni focalidad. ¿Cuál es su GCS pediátrico y la PRIMERA acción diagnóstica inmediata junto al ABC?',
+        options: [
+          'GCS 10/15; solicitar TC de cerebro de inmediato antes de cualquier otra medición.',
+          'GCS 8/15 (O2 V2 M4 — rango coma/protección vía aérea): realizar HGT capilar INMEDIATO (descartar hipoglicemia reversible), asegurar vía aérea/O₂ e instalar VVP para exámenes (ELP, GSV, amonio en hielo) y fluidos isotónicos.',
+          'GCS 9/15; realizar una punción lumbar de inmediato para descartar meningitis.',
+          'GCS 7/15; administrar Flumazenil 0,01 mg/kg EV empírico.'
+        ],
+        correct: 1,
+        explain: 'GCS pediátrico <2 años: O2 (al dolor) + V2 (quejido al dolor) + M4 (retira al dolor) = 8/15 (umbral de coma y alerta de vía aérea). Junto con estabilizar el ABC, la regla de oro del primer minuto en todo compromiso de conciencia es el HGT capilar inmediato (hipoglicemia es la causa más rápidamente reversible y mortal si se ignora). Nunca hacer PL en coma ni dar Flumazenil ciego.',
+        errEscenario: 'Lactante 11m con vomitos y somnolencia, O2 V2 M4, afebril, pupilas isocoricas',
+        errPerla: 'GCS pediatrico O2+V2+M4 = 8/15 (alerta via aerea); accion inmediata junto al ABC = HGT capilar (descartar hipoglicemia) antes de TC/PL'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Lactante de 9 meses, previamente sano y afebril, es traído a urgencias porque desde hace 3 horas presenta episodios intermitentes de palidez marcada seguidos de letargia profunda (cuesta despertarlo entre episodios). Los padres niegan fiebre, trauma ni acceso a medicamentos. Al examen: HGT 96 mg/dL, pupilas isocóricas reactivas, sin focalidad neurológica, abdomen algo difícil de examinar y pañal limpio sin deposiciones aún. ¿Qué diagnóstico trampa DEBES descartar urgentemente?',
+        options: [
+          'Migraña confusional aguda.',
+          'Invaginación intestinal: en lactantes de 6–24 meses puede debutar con letargia/sopor prominente ANTES de que aparezcan deposiciones en jalea de grosella → solicitar ecografía abdominal urgente.',
+          'Crisis febril atípica afebril.',
+          'Coma psicógeno.'
+        ],
+        correct: 1,
+        explain: 'Clásico de urgencia pediátrica y EUNACOM: en lactantes de 6–24 meses la invaginación intestinal puede manifestarse con compromiso de conciencia (letargia/sopor súbito, posiblemente por liberación de opioides endógenos o isquemia) incluso sin fiebre y antes de aparecer hematoquecia ("jalea de grosella" es un signo tardío). La ecografía abdominal (signo de la diana) confirma de inmediato sin radiación.',
+        errEscenario: 'Lactante 9m afebril con episodios de palidez y letargia profunda, HGT normal, sin sangrado rectal aun',
+        errPerla: 'Lactante 6-24m con letargia/sopor afebril sin trauma ni hipoglicemia -> descartar siempre INVAGINACION INTESTINAL con ecografia abdominal'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Preescolar de 2 años y medio (13 kg) es hallado somnoliento en la pieza de su abuela. Llega a urgencias con GCS 7 (O1 V2 M4), frecuencia respiratoria de 8 rpm con pausas, SpO₂ 86% ambiental y pupilas MIÓTICAS puntiformes bilaterales. Su HGT es 94 mg/dL. ¿Cuál es la intervención inmediata más correcta?',
+        options: [
+          'Administrar Flumazenil EV porque probablemente ingirió benzodiacepinas.',
+          'Asistir ventilación con bolsa-mascarilla + O₂ 100% y administrar Naloxona 1,3 mg EV/IM/IN (0,1 mg/kg; repetir c/2–3 min) por toxíndrome opioide clásico (miosis puntiforme + bradipnea + coma), observando luego por re-sedación.',
+          'Indicar carbón activado por sonda nasogástrica sin proteger la vía aérea.',
+          'Esperar resultado del examen toxicológico en orina antes de administrar antídoto.'
+        ],
+        correct: 1,
+        explain: 'Miosis puntiforme + depresión respiratoria (FR 8 rpm) + coma = toxíndrome opioide clásico (tramadol, morfina, metadona, codeína). Prioridad: soporte ventilatorio (BVM + O₂) y antídoto específico Naloxona 0,1 mg/kg EV/IM/IN sin esperar toxicología urinaria. Contraindicado dar carbón en paciente con coma sin vía aérea protegida y contraindicado Flumazenil empírico.',
+        errEscenario: 'Preescolar 2a6m (13 kg) con GCS 7, FR 8 rpm, SpO2 86% y miosis puntiforme bilateral',
+        errPerla: 'Miosis puntiforme + bradipnea + coma = toxindrome opioide -> ventilacion BVM + Naloxona 0,1 mg/kg EV/IM/IN inmediato'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Escolar de 7 años (24 kg) consulta por 2 días de fiebre 39 °C, conducta extraña, alucinaciones y hoy una crisis focal motora izquierda seguida de sopor persistente (GCS 8, O2 V2 M4). Sin trauma. HGT 102 mg/dL. ¿Cuál es la secuencia diagnóstica y terapéutica CORRECTA según el Manual UC (pp. 406, 412–414)?',
+        options: [
+          'Realizar punción lumbar inmediata antes de antibióticos y antes del TC para no alterar el Gram.',
+          'Estabilizar ABC/vía aérea (IOT por GCS 8), tomar hemocultivos e iniciar INMEDIATAMENTE Ceftriaxona + Vancomicina + Aciclovir EV (240–360 mg c/8 h), y realizar TC de cerebro previo a la PL (PL contraindicada en coma/focalidad); luego RM cerebral y EEG.',
+          'Administrar solo antipiréticos y observar 24 horas para ver si cumple criterios de encefalitis.',
+          'Dar únicamente Ceftriaxona y agregar Aciclovir recién si la PCR de VHS resulta positiva.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 406, 412–414: fiebre + alteración mental/conducta + crisis focal + coma = sospecha alta de encefalitis (VHS!) y/o MBA. El COMA y la focalidad contraindican realizar PL directa (Tabla 3 UC p. 406) → estabilizar vía aérea (GCS 8), tomar HC e iniciar empíricos sin demora (Ceftriaxona + Vancomicina + Aciclovir 10–15 mg/kg c/8 h), luego TC cerebro antes de PL y posteriormente RM (gold standard en encefalitis) + EEG.',
+        errEscenario: 'Escolar 7a con fiebre, conducta extrana, crisis focal y GCS 8',
+        errPerla: 'Fiebre + coma + crisis focal = sospecha encefalitis VHS/MBA -> NO hacer PL en coma -> HC + Ceftriaxona/Vancomicina + Aciclovir EV inmediato -> TC antes de PL'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Niño de 4 años con antecedentes de infecciones respiratorias previas, sin trauma ni fiebre, llega progresivamente soporoso (GCS 9) tras 24 horas de rechazo alimentario y vómitos. HGT 85 mg/dL, ELP normales, TC de cerebro sin hemorragia ni masa, toxicología negativa y GSV muestra alcalosis respiratoria leve. ¿Qué examen de laboratorio CRÍTICO y frecuentemente olvidado debes pedir de inmediato?',
+        options: [
+          'Perfil lipídico en ayunas.',
+          'Amonio plasmático (tomado en tubo frío/en hielo) y pruebas hepáticas/coagulación para descartar hiperamonemia (error innato del metabolismo / ciclo de la urea o falla hepática aguda).',
+          'Niveles de vitamina D.',
+          'Radiografía de cráneo AP y lateral.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 412 y guías de coma pediátrico: en todo niño con compromiso de conciencia agudo sin causa infecciosa, traumática ni hipoglicémica evidente (especialmente si hay vómitos y alcalosis respiratoria por estímulo central del amonio), es OBLIGATORIO medir amonio plasmático en hielo (más transaminasas/INR). La hiperamonemia (ej. defecto del ciclo de la urea como OTC) puede causar edema cerebral fatal en horas si no se suspenden proteínas y se aporta glucosa EV alta.',
+        errEscenario: 'Nino 4a con sopor progresivo afebril, HGT/ELP/TC normales y alcalosis respiratoria leve',
+        errPerla: 'Coma afebril con HGT/ELP/TC normales (+ alcalosis respiratoria) -> pedir AMONIO plasmatico en hielo + perfil hepatico/INR (descartar EIM / ciclo urea)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Compromiso de conciencia (HOSP-27)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-27" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

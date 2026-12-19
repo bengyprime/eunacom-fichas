@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-b36bd38b";
+const CACHE_NAME = "eunacom-fichas-29afe431";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -30,6 +30,10 @@ const PRECACHE_URLS = [
   "./Politraumatismo.html",
   "./Traumatismo%20encefalo%20craneano.html",
   "./Intoxicaciones.html",
+  "./Sindrome%20convulsivo.html",
+  "./Compromiso%20de%20conciencia.html",
+  "./Hipertension%20endocraneana.html",
+  "./Muerte%20subita%20y%20BRUE.html",
   "./Atencion%20inmediata%20del%20RN.html",
   "./Cuidados%20del%20RN%20en%20Puerperio.html",
   "./Reanimacion%20neonatal%20NRP%202025.html",

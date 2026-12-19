@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-29" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (RGE/BRUE pp. 337–339; LM pp. 85–86; QT Largo p. 498; Sueño pp. 615–619) · MINSAL/PARN · AAP BRUE 2016 · AAP SIDS 2022 · JAMA Pediatr 2026" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-29 · Muerte Súbita del Lactante (SMSL) y BRUE — Ficha Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08);
+      --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08);
+      --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09);
+      --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08);
+      --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22);
+      --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #1e293b;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14);
+        --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13);
+        --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13);
+        --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13);
+        --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30);
+        --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14);
+      --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13);
+      --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13);
+      --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13);
+      --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30);
+      --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--fg);
+      font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px;
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; padding: 2px 8px;
+      border-radius: 6px; border: 1px solid var(--border);
+    }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); }
+    .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); }
+    .txt-error   { color: var(--error); }
+    .txt-muted   { color: var(--muted); }
+    .txt-xs { font-size: 12px; }
+    .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; }
+    .fw-semi { font-weight: 600; }
+
+    button {
+      font-family: inherit; font-size: 12px; cursor: pointer;
+      color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary); font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .seg-group button {
+      border: none; background: transparent; padding: 4px 9px;
+      border-radius: 6px; color: var(--muted); font-weight: 600;
+    }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+
+    .tabs {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; background: transparent; border: none;
+      border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+      padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--card-border);
+      border-radius: 9px; padding: 10px 12px;
+    }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+
+    .cloze {
+      display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px;
+      transition: all 0.15s ease;
+    }
+    body.recall-mode .cloze:not(.revealed) {
+      background: var(--cloze-bg); color: transparent; user-select: none;
+      cursor: pointer; border: 1px dashed var(--cloze-bd);
+    }
+    body.recall-mode .cloze.revealed {
+      background: var(--tint-success-bg); color: var(--fg);
+      border: 1px solid var(--tint-success-bd); cursor: pointer;
+    }
+
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    body.focus-uc .hl-uc { outline: 2px solid var(--primary); outline-offset: 1px; }
+    body.focus-eunacom .hl-eu { outline: 2px solid var(--success); outline-offset: 1px; }
+
+    .recall-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px;
+    }
+    .link-btn {
+      background: none; border: none; padding: 0; text-decoration: underline;
+      font-weight: 600; color: var(--primary);
+    }
+
+    select, input[type="number"] {
+      padding: 5px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--fg); font-family: inherit; font-size: 12.5px;
+    }
+    .chk-row { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box {
+      margin: 0; padding: 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--card-border);
+      overflow-x: auto; font-size: 12px; white-space: pre-wrap;
+    }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-primary txt-primary mono">HOSP-29 · Imp 4</span>
+            <h1>Muerte Súbita del Lactante (SMSL) y BRUE</h1>
+            <span class="pill pill-round tint-warning txt-warning">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (RGE/BRUE pp. 337–339; LM pp. 85–86; QT Largo p. 498; Sueño pp. 615–619) · MINSAL/PARN · AAP BRUE 2016 · AAP SIDS 2022 · JAMA Pediatr 2026</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Triple Riesgo SMSL y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Criterios BRUE (Bajo vs Alto Riesgo)</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Conducta BRUE y Sueño Seguro</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Clasificador BRUE + Sueño Seguro</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ Manual UC / MINSAL vs 2022–2026</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="card">
+        <div class="sec-title">⚡ 8 Números y Cortes de Alto Rendimiento (BRUE y Muerte Súbita)</div>
+        <div class="grid grid-4 txt-xs">
+          <div class="stat-tile">
+            <div class="txt-muted">Edad BRUE / Duración</div>
+            <div class="stat-val txt-primary"><span class="cloze">&lt;1 año · &lt;1 min</span></div>
+            <div class="txt-muted">Típicamente 20–30 s, resuelto e inexplicable</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">BRUE Bajo Riesgo (Edad / EG)</div>
+            <div class="stat-val txt-success"><span class="cloze">&gt;60 d · EG ≥32 · EPC ≥45 s</span></div>
+            <div class="txt-muted">7/7 criterios AAP: 1er evento, sin RCP, EF normal</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Dx Grave / Mortalidad BRUE</div>
+            <div class="stat-val txt-warning"><span class="cloze">6,0% / 1 en 1.851</span> (3 m)</div>
+            <div class="txt-muted">JAMA Pediatr Mar 2026 (24 estudios, n=6.603)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Rendimiento Rutina BRUE</div>
+            <div class="stat-val txt-error"><span class="cloze">Lab 0% · ECG 0,2% · Rx 0,4%</span></div>
+            <div class="txt-muted">NNT 852 / 623 / 256 → ¡NO "escopetazo"!</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">SMSL (Peak Etario)</div>
+            <div class="stat-val txt-error"><span class="cloze">2–4 meses</span> (93% &lt;6 m)</div>
+            <div class="txt-muted">Principal causa de mortalidad postneonatal</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Lactancia Materna (UC p. 86)</div>
+            <div class="stat-val txt-success"><span class="cloze">↓ 40–64% SMSL</span></div>
+            <div class="txt-muted">40% (2–4 m), 60% (4–6 m), 64% (&gt;6 m)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">Superficie Sueño (AAP 2022)</div>
+            <div class="stat-val txt-primary"><span class="cloze">Supino · Firme · ≤10°</span></div>
+            <div class="txt-muted">Misma pieza sin misma cama ≥6 meses</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-muted">FR Extremos (Umbrella 2024)</div>
+            <div class="stat-val txt-error"><span class="cloze">Cabeza cubierta eOR 11,0</span></div>
+            <div class="txt-muted">Opioides 9,6 · Colecho 2,9 · Tabaco 2,3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">🚑 Algoritmo de Bolsillo en 5 Pasos (Lactante &lt;1 Año con Episodio Paroxístico Resuelto)</div>
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="txt-sm"><strong>¿Es realmente un BRUE?</strong> Confirmar: &lt;1 año + evento <span class="cloze">&lt;1 min</span> + completamente resuelto (EF/SV normales) + ≥1 de 4 signos (<span class="cloze">cianosis/palidez, apnea/resp. irregular, cambio tono, arreactividad</span>) + <strong>sin causa evidente</strong>. Si hay fiebre, tos, trauma o crisis clara → <strong>NO es BRUE</strong> (estudiar causa específica).</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="txt-sm"><strong>Estratificar Riesgo (7 Criterios AAP 2016):</strong> Verificar 7/7 para <strong>Bajo Riesgo</strong>: <span class="cloze">&gt;60 d</span>, <span class="cloze">EG ≥32 sem y EPC ≥45 sem</span>, <strong>1er evento (no cluster)</strong>, &lt;1 min, <strong>sin RCP entrenada</strong>, anamnesis y EF sin banderas rojas.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="txt-sm"><strong>Si BRUE DE BAJO RIESGO (7/7):</strong> <strong>NO hospitalizar</strong> solo para monitorizar, <strong>NO pedir</strong> lab/Rx/EEG/neuroimagen/pHmetría ni iniciar IBP o monitor domiciliario. Educar, ofrecer curso RCP, observar opcionalmente <span class="cloze">1–4 h</span> (SpO₂) y asegurar <span class="cloze">control en 24 h</span>.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="txt-sm"><strong>Si BRUE DE ALTO RIESGO (falla ≥1 criterio):</strong> Observar/hospitalizar con monitorización (especialmente si <span class="cloze">eventos múltiples o prematurez</span>, los predictores más fuertes en JAMA Pediatr 2026) y hacer <strong>estudio dirigido a pistas</strong> (descartar maltrato/TNA, coqueluche/VRS, QT largo, epilepsia, EIM).</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="txt-sm"><strong>Prevención Universal SMSL (Todo Control / Alta):</strong> Dormir <span class="cloze">boca arriba (supino)</span>, colchón firme <strong>plano (NO inclinar cuna)</strong>, cuna despejada (sin almohadas/peluches/gorros), misma pieza sin misma cama (≥6 m), lactancia materna y ambiente 0% humo.</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error txt-sm">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+          <ul>
+            <li><strong>Rubicundez facial / plétora / atragantamiento con tos</strong> <span class="cloze">NO es BRUE</span> (se requiere cianosis o palidez verdadera; la rubicundez sugiere reflejo de tos/RGE benigno).</li>
+            <li><strong>NO indicar IBP (omeprazol/esomeprazol) para BRUE:</strong> Manual UC p. 337 y AAP 2016: el RGE rara vez explica el evento y tratarlo <span class="cloze">NO previene nuevos episodios</span>.</li>
+            <li><strong>NO prescribir monitores cardiorrespiratorios domiciliarios</strong> para prevenir SMSL ni tras BRUE de bajo riesgo (falsa seguridad y sin beneficio).</li>
+            <li><strong>Descartar SIEMPRE Maltrato / TNA (lesiones centinela en &lt;4 m):</strong> equimosis, sangre en boca/nariz, frenillo roto, historia cambiante → hospitalizar + EREC + fondo de ojo + denuncia.</li>
+            <li><strong>¡OJO Contraste UC vs AAP 2022!</strong> Nunca recomendar <span class="cloze">inclinar la cuna a 30°</span> (ni aunque tenga RGE): AAP 2022 exige superficie <strong>plana (≤10°)</strong> por riesgo de asfixia posicional.</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning txt-sm">💎 Perlas Anti-Trampa UC + EUNACOM</div>
+          <ul>
+            <li><strong>BRUE ≠ premonitor de SMSL:</strong> el BRUE de bajo riesgo tiene <span class="cloze">el mismo riesgo basal de SMSL</span> que la población general; NO usar el término antiguo "muerte súbita abortada".</li>
+            <li><strong>Antecedente familiar de muerte súbita &lt;50 años (UC p. 498):</strong> obliga a descartar <span class="cloze">Síndrome de QT largo</span> (ECG 12 derivaciones + cardiología).</li>
+            <li><strong>JAMA Pediatr 2026 (PMID 41587068):</strong> los 2 predictores más robustos de patología grave tras BRUE son <span class="cloze">eventos múltiples (RD +3,7%)</span> y <span class="cloze">prematurez (RD +2,6%)</span>; la edad ≤60 d aislada NO elevó el riesgo!</li>
+            <li><strong>Coqueluche y VRS en &lt;3–6 m (UC p. 274):</strong> pueden debutar con <span class="cloze">apnea antes de los síntomas respiratorios</span> floridos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TRIPLE RIESGO SMSL Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧬 Fisiopatología del SMSL: Modelo del Triple Riesgo (AAP 2022 · PMID 35726558)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1. Lactante Vulnerable</div>
+            <ul>
+              <li>Disfunción de núcleos del tronco cerebral (<span class="cloze">red serotoninérgica 5-HT bulbar</span>) que altera el reflejo de microdespertar y autorresucitación ante hipoxia/hipercapnia.</li>
+              <li>Factores intrínsecos: <span class="cloze">prematurez / bajo peso</span>, sexo masculino, exposición intrauterina a nicotina/drogas, canalopatías cardíacas (<span class="cloze">QT largo / Brugada ~5–10%</span>) y EIM (oxidación ácidos grasos: MCAD).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">2. Período Crítico del Desarrollo</div>
+            <ul>
+              <li>Ventana de maduración cardiorrespiratoria y del ciclo sueño-vigilia entre <span class="cloze">1 y 6 meses</span> (peak máximo <span class="cloze">2–4 meses</span>; 93% fallece antes de los 6 m, PMID 35307602).</li>
+              <li>A los 2–3 meses cambia la arquitectura del sueño y disminuyen las respuestas compensatorias a la hipoxia.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">3. Estresor Exógeno (Modificable!)</div>
+            <ul>
+              <li><strong>Posición prona o lateral:</strong> favorece reinhalación de CO₂, obstrucción vía aérea, sobrecalentamiento y eleva el umbral de despertar.</li>
+              <li><strong>Entorno inseguro:</strong> colchón blando, objetos sueltos, cabeza cubierta, superficies inclinadas (&gt;10°) o <span class="cloze">colecho de riesgo</span> (sofá/padres fumadores/alcohol).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">📊 Factores de Riesgo vs Protectores de SMSL (Umbrella Review 2024 · Manual UC pp. 85–86)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Factores que AUMENTAN Riesgo (eOR · PMID 38684567)</div>
+            <ul>
+              <li><strong>Cabeza cubierta por ropa de cama:</strong> <span class="cloze">eOR 11,01</span> (IC 5,4–22,5).</li>
+              <li><strong>Exposición prenatal a opioides / drogas:</strong> <span class="cloze">eOR 9,55</span> (drogas general <span class="cloze">7,84</span>; cocaína 4,38).</li>
+              <li><strong>Posición prona o decúbito lateral:</strong> riesgo 2–13× mayor (sobre todo lactante acostumbrado a supino puesto en prono por 1ª vez!).</li>
+              <li><strong>Colecho (compartir cama):</strong> <span class="cloze">eOR 2,89</span> (riesgo 10× si &lt;4 m, prematuro, fumadores, alcohol/sedantes o en sofá/sillón).</li>
+              <li><strong>Tabaquismo materno:</strong> prenatal <span class="cloze">eOR 2,25</span> · postnatal <span class="cloze">eOR 1,97</span>.</li>
+              <li><strong>Sobrecalentamiento / gorros en interior / SAOS / VRS</strong> (UC pp. 274, 615).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Factores PROTECTORES (Prevención Basada en Evidencia)</div>
+            <ul>
+              <li><strong>Posición SUPINA exclusiva ("boca arriba"):</strong> <span class="cloze">eOR 0,48</span> (medida única de mayor impacto poblacional; bajó SMSL &gt;50%).</li>
+              <li><strong>Lactancia Materna (Manual UC Tabla 1 p. 86):</strong> reduce SMSL <span class="cloze">40% (2–4 m)</span>, <span class="cloze">60% (4–6 m)</span> y <span class="cloze">64% (&gt;6 m)</span> (efecto claro desde los 2 meses).</li>
+              <li><strong>Chupete al dormir:</strong> <span class="cloze">eOR 0,44</span> (ofrecer tras establecer LM, sin correas ni obligar).</li>
+              <li><strong>Compartir habitación SIN compartir cama (≥6 m):</strong> reduce SMSL hasta <span class="cloze">~50%</span>.</li>
+              <li><strong>Vacunación PNI al día:</strong> asociada a reducción de ~50% (NO aumenta SMSL!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CRITERIOS BRUE ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🔍 Diagnóstico de BRUE y Estratificación AAP 2016 (Bajo Riesgo vs Alto Riesgo · PMID 27244835)</div>
+        <div class="box-tint tint-primary txt-xs" style="margin-bottom:10px;">
+          <strong>Definición Obligatoria de BRUE (reemplaza a ALTE):</strong> Lactante <span class="cloze">&lt;1 año</span> con evento súbito, <span class="cloze">&lt;1 minuto</span> (típicamente 20–30 s), <strong>completamente resuelto</strong> (signos vitales y EF normales) con ≥1 de: (1) <span class="cloze">Cianosis o palidez</span> (NO rubicundez), (2) <span class="cloze">Respiración ausente, disminuida o irregular</span>, (3) <span class="cloze">Cambio marcado del tono</span> (hipo/hipertonía), (4) <span class="cloze">Alteración de respuesta</span> — y <strong>SIN explicación</strong> tras anamnesis y EF exhaustivos.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criterio AAP 2016</th>
+                <th>BRUE DE BAJO RIESGO (Debe cumplir TODOS 7/7)</th>
+                <th>BRUE DE ALTO RIESGO (Basta fallar ≥1)</th>
+              </tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td class="fw-bold">1. Edad cronológica</td>
+                <td><span class="cloze">&gt;60 días</span> (&gt;2 meses)</td>
+                <td><span class="cloze">≤60 días</span> <em>(Nota 2026: aislado no sube riesgo, pero sí bajo AAP)</em></td>
+              </tr>
+              <tr>
+                <td class="fw-bold">2. Prematurez / EPC</td>
+                <td><span class="cloze">EG ≥32 semanas</span> Y <span class="cloze">EPC ≥45 semanas</span></td>
+                <td>EG &lt;32 semanas o EPC &lt;45 semanas (riesgo apneas/dx grave RD +2,6%)</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">3. Recurrencia / Cluster</td>
+                <td><span class="cloze">Primer y único evento</span> (no múltiples)</td>
+                <td><span class="cloze">Eventos previos o en cluster</span> (predictor #1 de dx grave, RD +3,7%)</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">4. Duración</td>
+                <td><span class="cloze">&lt;1 minuto</span></td>
+                <td>≥1 minuto (o duración incierta prolongada)</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">5. Reanimación (RCP)</td>
+                <td><span class="cloze">NO requirió RCP</span> por personal entrenado</td>
+                <td>Requirió RCP por personal entrenado</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">6. Anamnesis</td>
+                <td>Sin banderas rojas (sin síntomas, sin AF SMSL, sin trauma/tóxicos)</td>
+                <td>AF muerte súbita/QT largo, sospecha maltrato, exposición tóxicos, síntomas previos</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">7. Examen Físico</td>
+                <td>Completamente normal (SV, neurológico, piel, cardio, respiratorio)</td>
+                <td>Cualquier hallazgo anormal (equimosis, frenillo roto, soplo, fiebre, hipotonía)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">🎭 Diagnósticos Diferenciales Clave (Causas Explicadas que NO son BRUE o Subyacen a Alto Riesgo)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Causas Graves ("No Omitir")</div>
+            <ul>
+              <li><strong>Maltrato / TNA / Sofocación intencional:</strong> equimosis &lt;4 m, hemorragia retiniana, sangre nariz/boca, relato incoherente.</li>
+              <li><strong>Infecciones:</strong> <span class="cloze">Coqueluche</span> (apneas en &lt;3 m), <span class="cloze">VRS</span> (UC p. 274), sepsis/ITU/meningitis.</li>
+              <li><strong>Cardíacas:</strong> <span class="cloze">Síndrome de QT largo</span> (UC p. 498), TPSV, cardiopatía congénita/miocarditis.</li>
+              <li><strong>Neurológicas / Metabólicas:</strong> epilepsia/crisis apneicas (UC p. 615), EIM (hipoglicemia, hiperamonemia, MCAD), <span class="cloze">invaginación</span> (PMID 37323354).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Causas Frecuentes / Benignas</div>
+            <ul>
+              <li><strong>Laringoespasmo / RGE fisiológico:</strong> atragantamiento durante o post alimentación (UC p. 337; RGE no causa apnea central).</li>
+              <li><strong>Respiración periódica del lactante:</strong> pausas breves &lt;10–15 s sin desaturación grave (normal &lt;5% RN, desaparece a los 6 m, UC p. 615).</li>
+              <li><strong>Espasmo del sollozo:</strong> gatillado por llanto/enojo (más típico &gt;6 m).</li>
+              <li><strong>Obstrucción nasal leve</strong> por secreciones en respirador nasal obligado.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Estudio en Alto Riesgo (Dirigido, NO Ciego)</div>
+            <ul>
+              <li><strong>JAMA Pediatr 2026 (PMID 41587068):</strong> pruebas rutinarias sin sospecha rinden <span class="cloze">0% (panel metab.)</span>, <span class="cloze">0,2% (ECG)</span> y <span class="cloze">0,4% (Rx tórax)</span> con frecuentes falsos positivos.</li>
+              <li><strong>Pedir según pista clínica:</strong> ECG (si palidez/AF muerte súbita), PCR VRS/<em>Bordetella</em> (si síntomas/estación/&lt;3 m), HGT/ELP/amonio (si letargia/ayuno/eventos múltiples), fondo de ojo/EREC/TC (si sospecha TNA), EEG (si sospecha crisis).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRATAMIENTO Y SUEÑO SEGURO ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">💊 Conducta en BRUE: Bajo Riesgo vs Alto Riesgo (Nivel Tx = Inicial / Seg = Derivar)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success txt-sm">✅ BRUE de Bajo Riesgo (7/7 Criterios AAP 2016)</div>
+            <p class="fw-semi">Qué SÍ hacer:</p>
+            <ul>
+              <li><strong>Educar y tranquilizar:</strong> explicar qué es un BRUE (NO predice SMSL) y reforzar pauta de sueño seguro.</li>
+              <li><strong>Decisión compartida y seguimiento:</strong> asegurar <span class="cloze">control médico en 24 horas</span> y ofrecer recursos de entrenamiento en RCP básica a cuidadores.</li>
+              <li><strong>Opcional (considerar):</strong> observación breve en SU con oximetría de pulso (<span class="cloze">1–4 horas</span>), ECG 12 derivaciones o PCR <em>Bordetella pertussis</em> si contexto epidemiológico.</li>
+            </ul>
+            <p class="fw-semi txt-error" style="margin-top:6px;">Qué NO hacer (Fuertemente desaconsejado):</p>
+            <ul>
+              <li><strong>NO hospitalizar</strong> solo para monitorización cardiorrespiratoria.</li>
+              <li><strong>NO solicitar:</strong> hemograma, ELP, glicemia, GSV, amonio, cultivos, PL, Rx tórax, ecocardiograma, TC/RM, EEG ni estudio de RGE.</li>
+              <li><strong>NO prescribir:</strong> <span class="cloze">IBP / antiácidos</span> ni <span class="cloze">monitor cardiorrespiratorio domiciliario</span>.</li>
+            </ul>
+          </div>
+
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning txt-sm">🟠 BRUE de Alto Riesgo (Falla ≥1 Criterio)</div>
+            <ul>
+              <li><strong>Hospitalización breve (habitualmente 24 h)</strong> con monitorización cardiorrespiratoria continua y observación de alimentación/sueño (prioritario si <span class="cloze">eventos múltiples, prematurez o RCP</span>).</li>
+              <li><strong>Anamnesis dirigida detallada + examen físico completo</strong> buscando signos sutiles de TNA/maltrato, infección oculta, cardiopatía/arritmia o enfermedad neurológica/metabólica.</li>
+              <li><strong>Estudio escalonado y dirigido</strong> (evitar baterías ciegas que generan falsos positivos e internaciones innecesarias).</li>
+              <li><strong>Derivar a especialista</strong> (Neurología, Cardiología, Broncopulmonar o Genética/Metabólicas) si se detecta patología subyacente o eventos recurrentes inexplicados.</li>
+              <li><strong>Previo al alta:</strong> educación estricta en sueño seguro + RCP a cuidadores + red de seguimiento pediátrico estrecho.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">🛏️ Pauta Completa de Sueño Seguro — Prevención de SMSL (AAP 2022 + MINSAL / Chile Crece Contigo)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Reglas de Oro del Entorno de Sueño (Nivel A)</div>
+            <ul>
+              <li><strong>Siempre SUPINO ("boca arriba"):</strong> en todas las siestas y en la noche, al menos hasta cumplir <span class="cloze">1 año</span>.</li>
+              <li><strong>Superficie FIRME y PLANA:</strong> colchón rígido con sábana ajustable; <span class="cloze">NO inclinar la cuna (&gt;10°)</span> (ni por RGE); NO dejar dormir en sillas de auto, coches, sillones ni almohadones.</li>
+              <li><strong>Cuna 100% despejada:</strong> SIN almohadas, cojines, peluches, protectores de barrotes (*bumpers*), frazadas sueltas ni <span class="cloze">mantas/sacos con peso</span>. Usar saco de dormir liviano de su talla.</li>
+              <li><strong>Misma habitación, distinta superficie:</strong> cuna/moisés (o <strong>Cuna-Corral PARN</strong> MINSAL) junto a la cama de los padres al menos los primeros <span class="cloze">6 meses</span> (idealmente 1 año).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Protección Sistémica y Cuidados Complementarios</div>
+            <ul>
+              <li><strong>Temperatura y vestimenta:</strong> pieza a <span class="cloze">20–22 °C</span>, máximo 1 capa más que un adulto, <span class="cloze">SIN gorros en interiores</span> (la cabeza disipa calor).</li>
+              <li><strong>Lactancia materna:</strong> exclusiva 6 meses (reduce SMSL hasta 64%, UC p. 86).</li>
+              <li><strong>Chupete:</strong> ofrecer al dormir tras establecer lactancia (sin cordones).</li>
+              <li><strong>Cero sustancias:</strong> hogar 100% libre de humo de tabaco, alcohol, marihuana y opioides (prenatal y postnatal).</li>
+              <li><strong>Vacunas PNI al día</strong> + <strong>Tummy time supervisado</strong> despierto cada día. <strong>NO monitores comerciales anti-SMSL.</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-primary stack-sm txt-xs">
+        <div class="fw-bold txt-primary txt-sm">🤝 Manejo ante Muerte Súbita Consumada (SUID / SMSL en Urgencia)</div>
+        <p>Si el lactante llega en PCR: RCP pediátrica PALS completa. Si fallece: (1) comunicación compasiva y libre de culpa a los padres; (2) examen físico minucioso documentado (buscar signos de trauma/maltrato sin acusar prematuramente); (3) toma de muestras metabólicas/infecciosas según protocolo local; (4) derivación obligatoria a <strong>autopsia médico-legal (SML)</strong> e investigación de escena; (5) apoyo psicológico al duelo y <strong>estudio cardiológico familiar (ECG / QT largo)</strong> si sospecha canalopatía.</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Clasificador Interactivo BRUE (AAP 2016 + JAMA Pediatr 2026) y Verificador EPC</div>
+
+        <div class="grid grid-4 txt-xs">
+          <div class="subcard col-stack">
+            <label class="fw-bold" for="bAgeD">Edad cronológica (días)</label>
+            <input id="bAgeD" type="number" min="1" max="420" step="1" value="75" />
+          </div>
+          <div class="subcard col-stack">
+            <label class="fw-bold" for="bEg">EG al nacer (semanas)</label>
+            <input id="bEg" type="number" min="24" max="42" step="1" value="39" />
+          </div>
+          <div class="subcard col-stack">
+            <label class="fw-bold" for="bDur">Duración del evento</label>
+            <select id="bDur">
+              <option value="lt1" selected>&lt;1 minuto (típico 20–30 s)</option>
+              <option value="ge1">≥1 minuto (o incierto prolongado)</option>
+            </select>
+          </div>
+          <div class="subcard col-stack">
+            <label class="fw-bold" for="bSign">Manifestación Principal</label>
+            <select id="bSign">
+              <option value="valid" selected>Cianosis / palidez / apnea / tono / arreactividad</option>
+              <option value="rubor">Solo rubicundez / enrojecimiento al toser</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Paso 1 — Requisitos de Definición BRUE</div>
+            <label class="chk-row"><input id="bRes" type="checkbox" checked /> Episodio 100% resuelto (SV y EF normales ahora)</label>
+            <label class="chk-row"><input id="bUnexp" type="checkbox" checked /> SIN explicación clara tras anamnesis y EF (afebril, sin IRA/trauma/crisis)</label>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Paso 2 — Criterios de Alto Riesgo (Marcar si Presente)</div>
+            <label class="chk-row"><input id="bMulti" type="checkbox" /> Eventos previos o múltiples (cluster)</label>
+            <label class="chk-row"><input id="bCpr" type="checkbox" /> Requirió RCP por personal entrenado</label>
+            <label class="chk-row"><input id="bRedHist" type="checkbox" /> Bandera roja anamnesis/EF (maltrato, AF muerte súbita &lt;50a, soplo, equimosis)</label>
+          </div>
+        </div>
+
+        <div id="bTiles" class="grid grid-4 txt-xs"></div>
+        <div id="bPlan" class="box-tint tint-success stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC vs EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC 3ª Ed. / MINSAL vs Evidencia 2022–2026</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tópico Clínico</th>
+                <th class="only-uc">Manual Pediatría UC 3ª Ed. / MINSAL Chile</th>
+                <th class="only-eunacom">Guías y Evidencia Internacional 2022–2026 (EUNACOM)</th>
+              </tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td class="fw-bold">Inclinación de la Cuna en RGE (¡TRAMPA!)</td>
+                <td class="only-uc">Manual UC p. 339 (RGE): prohíbe dormir en prono por riesgo de SMSL, pero menciona <em>"La cuna puede estar inclinada en 30 grados"</em>.</td>
+                <td class="only-eunacom"><strong>AAP 2022 Safe Sleep (Pediatrics, PMID 35726558):</strong> <span class="cloze">PROHÍBE inclinar la cuna (&gt;10°)</span> incluso en lactantes con RGE! La inclinación no reduce el RGE y causa deslizamiento, flexión de cuello y asfixia posicional. Siempre superficie <strong>plana y firme</strong>.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">BRUE y Reflujo Gastroesofágico (RGE)</td>
+                <td class="only-uc">Manual UC p. 337: reconoce que <strong>no hay relación causal convincente</strong> entre RGE y apnea/bradicardia (media laringoespasmo) y que tratar el RGE no garantiza prevenir nuevos BRUE.</td>
+                <td class="only-eunacom"><strong>AAP 2016 (PMID 27244835):</strong> prohibición explícita de pedir estudios de RGE (pHmetría/trago bario) y de prescribir <strong>IBP/antiácidos</strong> en BRUE de bajo riesgo.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">BRUE Alto Riesgo: Corte ≤60 días vs Evidencia 2026</td>
+                <td class="only-uc">Criterios clásicos AAP 2016 (usados en pruebas EUNACOM): edad <strong>≤60 días</strong> clasifica automáticamente al lactante como <strong>Alto Riesgo</strong>.</td>
+                <td class="only-eunacom"><strong>BRUE 2.0 (Hosp Pediatr 2022 PMID 35965279) y JAMA Pediatr Mar 2026 (n=6.603, PMID 41587068):</strong> 91,5% cumple "alto riesgo" AAP (Esp 8,6%); solo <span class="cloze">6,0%</span> tiene dx grave y mortalidad 3 m es <strong>1/1.851</strong>. Los verdaderos predictores son <span class="cloze">eventos múltiples (RD +3,7%) y prematurez (RD +2,6%)</span>, NO la edad ≤60 d aislada! <em>(En examen responder corte clásico AAP &gt;60 d, y aplicar criterio dirigido en clínica).</em></td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Dormitorio Compartido (Room Sharing)</td>
+                <td class="only-uc">UC p. 619 (Trastornos del sueño) recomienda sacar al lactante del dormitorio de los padres a los <strong>6 meses</strong> para higiene del sueño; MINSAL / Chile Crece Contigo entrega Cuna-Corral PARN para dormir al lado de los padres.</td>
+                <td class="only-eunacom"><strong>AAP 2022 (PMID 35726558):</strong> coincide en <strong>compartir habitación sin compartir cama al menos los primeros 6 meses</strong> (reduce SMSL hasta 50%; idealmente hasta el año), evitando absolutamente compartir cama/sofá.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Lactancia Materna y Muerte Súbita</td>
+                <td class="only-uc">Manual UC pp. 85–86 (Tabla 1): detalla efecto dosis-dependiente de LM en SMSL: <span class="cloze">↓40% (2–4 m)</span>, <span class="cloze">↓60% (4–6 m)</span> y <span class="cloze">↓64% (&gt;6 m)</span> (efecto claro desde los 2 meses).</td>
+                <td class="only-eunacom">AAP 2022 y Umbrella Review 2024 (PMID 38684567): lactancia materna es pilar protector de nivel A contra SUID/SMSL; además el uso de chupete al dormir se asocia a eOR 0,44.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin:0;">🎯 Casos Clínicos UC + EUNACOM (Calibrados a Impacto 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong> · Los errores generan automáticamente tu comando <code>log-error</code>.</div>
+        </div>
+        <button id="btnResetQuiz" type="button">🔄 Reiniciar casos</button>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="card box-tint tint-warning stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-warning">📝 Comandos listos para registrar errores en tu Bitácora</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme toggle
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Focus filter
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    // Active Recall (Cloze)
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => {
+      if (!recallOn) return;
+      el.classList.toggle('revealed');
+      updateRecall();
+    }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // BRUE Classifier
+    function calcBrue() {
+      const ageD = Math.max(1, Math.min(420, parseInt(document.getElementById('bAgeD').value, 10) || 75));
+      const eg = Math.max(24, Math.min(42, parseInt(document.getElementById('bEg').value, 10) || 39));
+      const dur = document.getElementById('bDur').value;
+      const sign = document.getElementById('bSign').value;
+      const res = document.getElementById('bRes').checked;
+      const unexp = document.getElementById('bUnexp').checked;
+      const multi = document.getElementById('bMulti').checked;
+      const cpr = document.getElementById('bCpr').checked;
+      const redHist = document.getElementById('bRedHist').checked;
+
+      const epc = +(eg + ageD / 7).toFixed(1);
+      const isInfant = ageD < 365;
+      const isBrue = isInfant && res && unexp && sign === 'valid' && dur === 'lt1';
+
+      const hiReasons = [];
+      if (ageD <= 60) hiReasons.push(`Edad ≤60 días (${ageD} d)`);
+      if (eg < 32) hiReasons.push(`Prematuro EG <32 sem (${eg} sem)`);
+      if (epc < 45) hiReasons.push(`EPC <45 sem (${epc} sem)`);
+      if (multi) hiReasons.push('Eventos múltiples / cluster');
+      if (cpr) hiReasons.push('RCP por personal entrenado');
+      if (redHist) hiReasons.push('Bandera roja en anamnesis/EF');
+      if (dur === 'ge1') hiReasons.push('Duración ≥1 minuto');
+
+      let cat = '', catCls = 'txt-success', boxCls = 'tint-success';
+      const steps = [];
+      const alerts = [];
+
+      if (!isInfant || !res || !unexp || sign !== 'valid') {
+        cat = 'NO ES BRUE';
+        catCls = 'txt-error';
+        boxCls = 'tint-error';
+        const why = [];
+        if (!isInfant) why.push('edad ≥1 año');
+        if (!res) why.push('episodio NO resuelto / examen alterado');
+        if (!unexp) why.push('existe causa explicativa clínica');
+        if (sign !== 'valid') why.push('rubicundez aislada NO califica como BRUE');
+        alerts.push(`⚠️ <strong>No cumple definición AAP de BRUE:</strong> ${why.join('; ')}.`);
+        steps.push('<strong>Conducta:</strong> Evaluar y tratar la patología específica sospechada (infección respiratoria/coqueluche/VRS, sepsis, crisis convulsiva, RGE/atragantamiento, cardiopatía, invaginación o trauma/TNA) según gravedad clínica.');
+      } else if (hiReasons.length === 0) {
+        cat = 'BRUE DE BAJO RIESGO (7/7)';
+        catCls = 'txt-success';
+        boxCls = 'tint-success';
+        steps.push('<strong>Educación y Alta Segura:</strong> Explicar carácter benigno (NO predice SMSL), educar en sueño seguro (supino, colchón firme plano, sin colecho) y ofrecer entrenamiento en RCP.');
+        steps.push('<strong>Seguimiento y Opcionales:</strong> Asegurar <strong>control pediátrico en 24 horas</strong>. Opcional: observación breve 1–4 h con oximetría en SU, ECG o PCR pertussis solo si contexto.');
+        steps.push('<strong>NO HACER (AAP 2016):</strong> NO hospitalizar para monitoreo, NO pedir lab/Rx/TC/EEG/pHmetría, NO iniciar IBP ni monitor cardiorrespiratorio domiciliario.');
+      } else {
+        cat = `BRUE DE ALTO RIESGO (${hiReasons.length} FR)`;
+        catCls = 'txt-warning';
+        boxCls = 'tint-warning';
+        alerts.push(`🟠 <strong>Criterio(s) de Alto Riesgo presentes:</strong> ${hiReasons.join(' · ')}.`);
+        if (hiReasons.length === 1 && ageD <= 60 && eg >= 32 && epc >= 45) {
+          alerts.push('📊 <strong>Matiz Evidencia 2026 (JAMA Pediatr, PMID 41587068):</strong> Aunque AAP 2016 clasifica ≤60 días como alto riesgo, el meta-análisis (n=6.603) mostró que la edad ≤60 d aislada NO elevó diagnósticos graves (RD -0,5%), a diferencia de eventos múltiples (+3,7%) y prematurez (+2,6%) → evitar estudios masivos ciegos.');
+        }
+        if (redHist) alerts.push('🚨 <strong>BANDERA ROJA EN HISTORIA/EF:</strong> Si equimosis/lesión centinela/relato incongruente → protocolo Maltrato/TNA (fondo de ojo + EREC + TC + denuncia). Si AF muerte súbita &lt;50a → ECG 12 derivaciones (QT largo) + Cardiología.');
+        if (multi || eg < 32 || epc < 45) alerts.push('🏥 <strong>PREDICTOR ROBUSTO DE PATOLOGÍA GRAVE (JAMA Pediatr 2026):</strong> Eventos múltiples y/o prematurez justifican fuertemente hospitalización 24 h con monitoreo y estudio dirigido.');
+        steps.push('<strong>Hospitalización / Observación:</strong> Monitoreo cardiorrespiratorio continuo (habitualmente 24 h) y evaluación de alimentación/sueño.');
+        steps.push('<strong>Estudio Dirigido (NO "escopetazo"):</strong> Solicitar exámenes solo según sospecha (ECG, PCR VRS/pertussis, HGT/ELP/amonio, EEG o protocolo TNA). Recordar rendimiento rutinario casi nulo (panel metab. 0%, ECG 0,2%, Rx 0,4%).');
+        steps.push('<strong>Al alta:</strong> Reforzar pauta de sueño seguro AAP 2022 / MINSAL y derivar a subespecialista si hallazgos anormales.');
+      }
+
+      document.getElementById('bTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Clasificación AAP</div><div class="stat-val ${catCls}">${cat}</div><div class="txt-muted">${isBrue ? 'Cumple 4/4 definición BRUE' : 'Fuera de criterios BRUE'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Edad Postconcepcional</div><div class="stat-val ${epc < 45 ? 'txt-error' : 'txt-success'}">${epc} sem</div><div class="txt-muted">EG ${eg} s + ${ageD} d (corte: ≥45 s)</div></div>
+        <div class="stat-tile"><div class="txt-muted">Hospitalización</div><div class="stat-val ${cat === 'BRUE DE BAJO RIESGO (7/7)' ? 'txt-success' : 'txt-warning'}">${cat === 'BRUE DE BAJO RIESGO (7/7)' ? 'NO requerida' : 'Evaluar / 24 h'}</div><div class="txt-muted">${cat === 'BRUE DE BAJO RIESGO (7/7)' ? 'Control 24 h + Obs 1–4 h opc.' : 'Estudio dirigido a pistas'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">IBP / Monitor Casa</div><div class="stat-val txt-error">NO INDICADOS</div><div class="txt-muted">RGE/IBP y monitores no previenen SMSL</div></div>
+      `;
+
+      const plan = document.getElementById('bPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `
+        <div class="row-between"><span class="fw-bold txt-sm">📋 CONDUCTA CLÍNICA: ${cat}</span><span class="pill mono">Edad ${ageD} d · EPC ${epc} s</span></div>
+        ${alerts.length ? `<ul>${alerts.map(a => `<li>${a}</li>`).join('')}</ul>` : ''}
+        <ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      `;
+    }
+
+    ['bAgeD','bEg','bDur','bSign','bRes','bUnexp','bMulti','bCpr','bRedHist'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcBrue);
+      document.getElementById(id).addEventListener('change', calcBrue);
+    });
+    calcBrue();
+
+    // 5 Clinical Cases
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Lactante de 3 meses (92 días), nacido de término (EG 39 sem), sin antecedentes mórbidos ni eventos previos, es traído a urgencias porque hace 40 minutos su madre lo vio palidecer y dejar de respirar unos 25 segundos mientras estaba despierto en su cuna; al tomarlo recuperó color y tono de inmediato sin requerir RCP. Al examen en urgencias está alerta, sonriente, afebril, signos vitales y examen físico completamente normales. Sin antecedentes familiares relevantes. ¿Cuál es la conducta CORRECTA según AAP 2016?',
+        options: [
+          'Hospitalizar 48 horas con monitor cardiorrespiratorio y solicitar hemograma, ELP, GSV, amonio, Rx tórax, EEG y pHmetría.',
+          'Clasificar como BRUE de BAJO RIESGO (cumple 7/7 criterios: >60 d, EG ≥32/EPC ≥45 s, 1er evento, <1 min, sin RCP, anamnesis y EF normales): NO hospitalizar ni pedir estudios rutinarios ni indicar IBP/monitor domiciliario; educar en BRUE/sueño seguro, ofrecer RCP, observación breve opcional (1–4 h) y asegurar control en 24 horas.',
+          'Iniciar esomeprazol empírico y prescribir un monitor de apnea domiciliario por 6 meses.',
+          'Indicar dormir en decúbito prono e inclinar la cuna a 30° para prevenir nuevos episodios.'
+        ],
+        correct: 1,
+        explain: 'Cumple exactamente los 7/7 criterios de BRUE de Bajo Riesgo (AAP 2016 PMID 27244835): >60 días (92 d), EG ≥32 s y EPC ≥45 s (52 s), 1er evento, <1 min (25 s), sin RCP, historia y EF normales. La guía desaconseja fuertemente hospitalizar, realizar pruebas de laboratorio/imágenes/EEG/RGE, iniciar IBP o indicar monitores domiciliarios. Educar, ofrecer RCP, observación breve opcional y control en 24 h.',
+        errEscenario: 'Lactante 3m (92d) RNT 39s con primer episodio de palidez y apnea de 25 s resuelto, sin RCP, examen normal',
+        errPerla: 'BRUE Bajo Riesgo (7/7 AAP: >60d, EG>=32/EPC>=45s, 1er evento, <1 min, sin RCP, EF/historia normal) -> NO hospitalizar, NO lab/Rx/EEG/IBP/monitor casa -> educar + control 24h'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Madre de lactante de 2 meses con regurgitaciones frecuentes postprandiales (RGE fisiológico, buen incremento ponderal) pregunta cómo debe acostarlo para evitar que se ahogue o sufra muerte súbita. ¿Cuál recomendación refleja el estándar vigente de Sueño Seguro (AAP 2022 + MINSAL Chile Crece Contigo)?',
+        options: [
+          'Acostarlo boca abajo (prono) o de lado para facilitar el vaciamiento gástrico y evitar aspiración.',
+          'Elevar la cabecera de la cuna en 30 grados colocando cuñas bajo el colchón y abrigarlo con gorro de algodón.',
+          'Acostarlo SIEMPRE boca arriba (supino) sobre colchón firme y PLANO (NO inclinar la cuna >10°, ni siquiera por RGE), en su propia cuna despejada en la habitación de los padres al menos hasta los 6 meses, sin gorro interior y fomentando lactancia materna.',
+          'Dormir en la misma cama con los padres usando un monitor de saturación comercial en el pie para mayor seguridad.'
+        ],
+        correct: 2,
+        explain: 'Contraste clave UC vs AAP 2022: aunque Manual UC p. 339 menciona que la cuna puede inclinarse a 30° en RGE, la guía vigente AAP 2022 (PMID 35726558) PROHÍBE terminantemente superficies inclinadas (>10°) incluso en RGE porque no disminuyen el reflujo y aumentan el riesgo de deslizamiento/asfixia. Siempre supino, firme y plano, cuna despejada en la misma pieza (≥6 m), sin gorro en interior y sin monitores comerciales.',
+        errEscenario: 'Madre de lactante 2m con RGE fisiologico consulta por posicion y cuna segura para prevenir SMSL',
+        errPerla: 'Sueno seguro AAP 2022/MINSAL: SIEMPRE supino, colchon firme y PLANO (<=10°, NO inclinar 30° ni por RGE), cuna despejada en misma pieza >=6m, sin gorro interior'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Lactante de 45 días, nacido prematuro de 33 semanas (EPC actual 39,4 semanas), es traído tras presentar DOS episodios en las últimas 6 horas de cianosis perioral e hipotonía de 30 segundos cada uno, ambos resueltos al estimularlo. Examen actual normal, afebril. ¿Cómo se clasifica este paciente y cuál es la evidencia más reciente sobre su riesgo?',
+        options: [
+          'BRUE de bajo riesgo porque ambos episodios duraron menos de 1 minuto y está normal al examen.',
+          'BRUE de ALTO RIESGO (falla 3 criterios AAP: ≤60 días, EPC <45 semanas y eventos múltiples en cluster; además JAMA Pediatrics 2026 confirma que los eventos múltiples [RD +3,7%] y la prematurez [RD +2,6%] son los mayores predictores de diagnóstico grave): requiere hospitalización con monitoreo continuo y estudio dirigido (ej. VRS/coqueluche, ECG, metabólico/neurológico según evaluación).',
+          'Evento normal del prematuro: dar de alta con esomeprazol y control en 1 semana.',
+          'Diagnóstico confirmado de epilepsia neonatal: iniciar fenobarbital oral y dar de alta.'
+        ],
+        correct: 1,
+        explain: 'Falla 3 criterios de bajo riesgo AAP: edad ≤60 d (45 d), EPC <45 sem (33 + 6,4 = 39,4 sem) y eventos múltiples en cluster. El meta-análisis JAMA Pediatrics Mar 2026 (n=6.603, PMID 41587068) demostró que eventos múltiples (RD +3,7%) y prematurez (RD +2,6%) son los predictores más fuertes de enfermedad subyacente grave (prevalencia global 6,0%). Obliga a hospitalizar con monitoreo y estudio dirigido.',
+        errEscenario: 'Lactante 45d ex-prematuro 33s (EPC 39,4s) con 2 episodios de cianosis e hipotonia de 30 s en 6 h',
+        errPerla: 'BRUE Alto Riesgo (falla <=60d, EPC <45s y eventos multiples = predictor #1 en JAMA Pediatr 2026) -> hospitalizar con monitoreo + estudio dirigido'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Lactante de 3 meses es llevado a urgencias por un supuesto "BRUE" (episodio de palidez y arreactividad de 30 segundos). Al examinarlo está afebril y despierto, pero notas una pequeña equimosis lineal en el lóbulo de la oreja izquierda y un discreto sangrado en el frenillo labial superior; los padres dan versiones contradictorias del evento. ¿Cuál es tu conducta prioritaria?',
+        options: [
+          'Clasificar como BRUE de bajo riesgo porque tiene >60 días y signos vitales normales.',
+          'NO es un BRUE benigno: las lesiones centinela en lactante <4 meses (equimosis en oreja + lesión de frenillo labial) e historia incongruente son banderas rojas de MALTRATO INFANTIL / TNA → hospitalización protectora, TC cerebro sin contraste, fondo de ojo, EREC y denuncia obligatoria.',
+          'Indicar únicamente un ECG de 12 derivaciones y alta con control en 24 horas.',
+          'Pedir pHmetría esofágica ambulatoria para descartar reflujo severo.'
+        ],
+        correct: 1,
+        explain: 'Regla crítica en todo presunto BRUE: jamás olvidar buscar maltrato/TNA (sofocación intencional o sacudida). En un lactante <4 meses que no deambula ("those who don\'t cruise rarely bruise"), cualquier equimosis (especialmente regla TEN-4-FACESp: torso, orejas, cuello, frenillo) o historia incongruente descarta BRUE benigno y exige hospitalización protectora, estudio completo de TNA (TC cerebro, fondo de ojo, EREC) y denuncia legal obligatoria.',
+        errEscenario: 'Lactante 3m con supuesto BRUE, equimosis en oreja, sangrado frenillo labial e historia contradictoria',
+        errPerla: 'Equimosis/lesion frenillo en lactante <4m ("lesion centinela") descarta BRUE benigno -> sospechar MALTRATO/TNA -> hospitalizar + TC + fondo ojo + EREC + denuncia'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 4 meses presenta un episodio súbito de palidez marcada e hipotonía de 40 segundos en reposo. Al indagar antecedentes familiares, la madre refiere que un hermano suyo falleció súbitamente durmiendo a los 26 años sin causa aparente. Examen físico actual normal. Según el Manual UC (p. 498) y criterios AAP, ¿cuál es la clasificación y el estudio INDISPENSABLE?',
+        options: [
+          'BRUE de bajo riesgo: no requiere ningún examen complementario.',
+          'BRUE de ALTO RIESGO por bandera roja en anamnesis familiar (muerte súbita en familiar <50 años): solicitar obligatoriamente ECG de 12 derivaciones (medición precisa de QTc para descartar Síndrome de QT largo / canalopatía), monitorización hospitalaria y derivación a Cardiología Pediátrica (+ evaluación familiar).',
+          'Solicitar únicamente PCR para virus respiratorio sincicial.',
+          'Indicar chupete y alta inmediata sin exámenes.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 498 y AAP 2016: el antecedente de muerte súbita en un familiar menor de 50 años es una bandera roja mayor en la anamnesis que clasifica el evento como BRUE de Alto Riesgo y obliga a descartar canalopatías hereditarias (principalmente Síndrome de QT largo, causa de torsades de pointes y hasta 5–10% de muertes súbitas inexplicadas) mediante ECG de 12 derivaciones, monitoreo hospitalario y derivación a Cardiología Pediátrica.',
+        errEscenario: 'Lactante 4m con episodio de palidez/hipotonia 40 s y antecedente de tio fallecido subitamente a los 26 anos',
+        errPerla: 'AF muerte subita <50 anos = bandera roja -> BRUE Alto Riesgo -> ECG 12 derivaciones obligatorio (QT largo) + hospitalizar/monitoreo + Cardiologia Pediatrica'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Muerte subita - BRUE (HOSP-29)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-29" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
