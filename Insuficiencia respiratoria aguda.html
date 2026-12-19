@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-22" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 274–282, 553–560, 730–731) · MINSAL/SOCHIPE CNAF · PALICC-2 (2023) · FIRST-ABC (2025)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-22 · Insuficiencia Respiratoria Aguda Pediátrica — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08);
+      --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08);
+      --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09);
+      --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08);
+      --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22);
+      --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #1e293b;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14);
+        --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13);
+        --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13);
+        --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13);
+        --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30);
+        --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14);
+      --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13);
+      --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13);
+      --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13);
+      --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30);
+      --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--fg);
+      font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px;
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; padding: 2px 8px;
+      border-radius: 6px; border: 1px solid var(--border);
+    }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); }
+    .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); }
+    .txt-error   { color: var(--error); }
+    .txt-muted   { color: var(--muted); }
+    .txt-xs { font-size: 12px; }
+    .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; }
+    .fw-semi { font-weight: 600; }
+
+    button {
+      font-family: inherit; font-size: 12px; cursor: pointer;
+      color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary); font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .seg-group button {
+      border: none; background: transparent; padding: 4px 9px;
+      border-radius: 6px; color: var(--muted); font-weight: 600;
+    }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+
+    .tabs {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; background: transparent; border: none;
+      border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+      padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--card-border);
+      border-radius: 9px; padding: 10px 12px;
+    }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+
+    .cloze {
+      display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px;
+      transition: all 0.15s ease;
+    }
+    body.recall-mode .cloze:not(.revealed) {
+      background: var(--cloze-bg); color: transparent; user-select: none;
+      cursor: pointer; border: 1px dashed var(--cloze-bd);
+    }
+    body.recall-mode .cloze.revealed {
+      background: var(--tint-success-bg); color: var(--fg);
+      border: 1px solid var(--tint-success-bd); cursor: pointer;
+    }
+
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    body.focus-uc .hl-uc { outline: 2px solid var(--primary); outline-offset: 1px; }
+    body.focus-eunacom .hl-eu { outline: 2px solid var(--success); outline-offset: 1px; }
+
+    .recall-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px;
+    }
+    .link-btn {
+      background: none; border: none; padding: 0; text-decoration: underline;
+      font-weight: 600; color: var(--primary);
+    }
+
+    select, input[type="number"] {
+      padding: 5px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--fg); font-family: inherit; font-size: 12.5px;
+    }
+    .chk-row { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box {
+      margin: 0; padding: 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--card-border);
+      overflow-x: auto; font-size: 12px; white-space: pre-wrap;
+    }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-primary txt-primary mono">HOSP-22 · Imp 4</span>
+            <h1>Insuficiencia Respiratoria Aguda Pediátrica</h1>
+            <span class="pill pill-round tint-warning txt-warning">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (pp. 274–282, 553–560, 730–731) · MINSAL/SOCHIPE CNAF · PALICC-2 (2023) · FIRST-ABC (2025) · Integra HOSP-68 Oxigenoterapia</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y Tipos I–II</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Apremio, GSA y PALICC-2</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 O₂ → CNAF → VMNI → VMI</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor O₂ + PALICC-2 / TET</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC / MINSAL vs PALICC-2 &amp; FIRST-ABC</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Prioridad Vital Pediátrica (Manual UC pp. 553, 557):</strong> La <strong>hipoxemia por falla respiratoria es la causa N° 1 de paro cardiorrespiratorio y bradicardia en pediatría</strong>. Diferencia de inmediato <strong>dificultad respiratoria compensada</strong> (taquipnea + retracciones + niño conectado) de <strong>insuficiencia / falla respiratoria descompensada</strong> (agotamiento, bradipnea, silencio torácico, apneas, compromiso de conciencia o bradicardia), y escala ordenadamente <strong>O₂ bajo flujo → CNAF → VMNI → VMI</strong> sin retrasar la intubación ante fatiga.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">IRA Tipo I (Hipoxémica)</div>
+            <div class="stat-val txt-primary">PaO₂ <span class="cloze">&lt; 60 mmHg</span></div>
+            <div class="txt-xs txt-muted">SpO₂ <span class="cloze">&lt; 90%</span> (FiO₂ 21%) · P/F <span class="cloze">&lt; 300</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">IRA Tipo II (Hipercápnica)</div>
+            <div class="stat-val txt-error">PaCO₂ <span class="cloze">&gt; 45–50</span></div>
+            <div class="txt-xs txt-muted">con pH <span class="cloze">&lt; 7,35</span> (falla de bomba/ventilación)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Taquipnea OMS por Edad</div>
+            <div class="stat-val txt-warning"><span class="cloze">60 / 50 / 40</span> rpm</div>
+            <div class="txt-xs txt-muted">&lt;2m ≥60 · 2–12m ≥50 · 1–5a ≥40</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">CNAF Pediátrica (Flujo)</div>
+            <div class="stat-val txt-primary"><span class="cloze">1–2 L/kg/min</span></div>
+            <div class="txt-xs txt-muted">Hasta 10–12 kg (+0,5/kg) · evaluar a <span class="cloze">1–2 h</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta SpO₂ (UC vs PALICC-2)</div>
+            <div class="stat-val txt-success"><span class="cloze">92–97%</span></div>
+            <div class="txt-xs txt-muted">Bronquiolitis UC: <span class="cloze">90–93%</span> · PARDS sev: <span class="cloze">88–92%</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">PARDS Severo (PALICC-2)</div>
+            <div class="stat-val txt-error">OI <span class="cloze">≥ 16</span> · OSI <span class="cloze">≥ 12</span></div>
+            <div class="txt-xs txt-muted">NIV-PARDS sev: P/F <span class="cloze">≤ 100</span> · S/F <span class="cloze">≤ 150</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">TET con Cuff + Profundidad</div>
+            <div class="stat-val txt-primary"><span class="cloze">(Edad/4) + 3,5</span></div>
+            <div class="txt-xs txt-muted">Fijar a <span class="cloze">3 × DI</span> cm · Presión cuff <span class="cloze">≤ 20</span> cmH₂O</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ventilación Protectora (VMI)</div>
+            <div class="stat-val txt-success">Vt <span class="cloze">6–8 mL/kg</span></div>
+            <div class="txt-xs txt-muted">Pplat <span class="cloze">≤ 28</span> · ΔP <span class="cloze">≤ 15</span> cmH₂O (PALICC-2)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de Manejo Inicial en 5 Pasos (Nivel Tx: Inicial → Derivar UPC)</div>
+        <div class="stack-sm txt-xs">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div><strong>TEP + Posición + Permeabilizar Vía Aérea:</strong> Evaluar Apariencia (agitación = hipoxia; letargia = hipercapnia/agotamiento), Trabajo respiratorio y Color. Posición de <span class="cloze">olfateo</span> (almohadilla bajo hombros en lactante), aseo nasal suave; <strong>si OVAS grave (epiglotitis/crup IV), NO agitar ni revisar garganta</strong>.</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div><strong>Oxigenoterapia inmediata (HOSP-68):</strong> Si inestable/apremio severo iniciar <span class="cloze">O₂ 100%</span> (mascarilla con reservorio no recirculación 10–15 L/min) y luego titular a <strong>SpO₂ 92–97%</strong> (90–93% en bronquiolitis UC p. 275). Si dificultad leve-moderada: naricera humidificada o Venturi.</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div><strong>Reconocer categoría PALS y tratar la causa reversible en paralelo:</strong> OVAS (adrenalina NBZ + dexametasona) · Obstrucción baja (SABA + ipratropio + corticoides/MgSO₄ en asma; soporte en bronquiolitis) · Parénquima (ATB si NAC bacteriana, drenaje si derrame/neumotórax) · Control resp./neuromuscular (naloxona si opioides, VPP).</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div><strong>Escalamiento oportuno (CNAF → VMNI):</strong> Si falla O₂ convencional o apremio moderado-grave → iniciar <strong>CNAF (1–2 L/kg/min, 37 °C, 100% humedad)</strong> y <strong>reevaluar obligatoriamente en 1–2 horas</strong> (FC, FR, esfuerzo, FiO₂). Si no mejora o hay hipercapnia/edema pulmonar → <strong>CPAP/BiPAP (VMNI)</strong>.</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div><strong>Intubación precoz ante falla/apneas + Derivación UPC:</strong> Si <span class="cloze">apneas recurrentes</span> (UC p. 276), agotamiento, bradicardia, coma (GCS ≤8), hipoxemia refractaria o acidosis respiratoria progresiva (pH &lt;7,25) → <strong>VPP bolsa-mascarilla pediátrica (&lt;30 kg, UC p. 731)</strong> + SIR con <strong>TET con cuff</strong>, verificar con capnografía + <strong>regla DONE</strong> y trasladar a UPC.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error">🚨 Signos de Agotamiento / Paro Respiratorio Inminente</div>
+          <ul>
+            <li><strong>Bradicardia en niño con dificultad respiratoria:</strong> Es <span class="cloze">hipoxia severa</span> hasta demostrar lo contrario → abrir VA + VPP O₂ 100% (antes que atropina, UC p. 557).</li>
+            <li><strong>Bradipnea, gasping o pausas apneicas:</strong> Indicación inmediata de <span class="cloze">VPP / IOT</span> (Manual UC p. 276: apneas = indicación absoluta de VMI).</li>
+            <li><strong>Tórax silente (ausencia de sibilancias/MP en asmático grave):</strong> Obstrucción crítica sin flujo aéreo, NO mejoría.</li>
+            <li><strong>Disociación tóraco-abdominal, cabeceo, letargia o PaCO₂ normal/en ascenso</strong> en paciente agotado que antes hiperventilaba.</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning">🎯 Perlas Anti-Trampa EUNACOM / UC</div>
+          <ul>
+            <li><strong>PaCO₂ "normal" (40 mmHg) en crisis asmática severa agotada:</strong> Es señal de <span class="cloze">fatiga muscular y falla ventilatoria inminente</span> (debería estar hipocápnico por hiperventilación).</li>
+            <li><strong>Oxímetro de pulso (Manual UC p. 563):</strong> Pierde fiabilidad con mala perfusión periférica/vasoconstricción y da lecturas falsamente normales en <span class="cloze">intoxicación por CO</span>.</li>
+            <li><strong>Bolsa-mascarilla en &lt;30 kg (Manual UC p. 731):</strong> Usar siempre <strong>bolsa pediátrica</strong> (nunca de adulto) para evitar barotrauma/neumotórax iatrogénico.</li>
+            <li><strong>CNAF NO es sustituto de VMI:</strong> Mantener CNAF >2 h en un niño que sigue taquipneico/agotado retrasa la IOT y empeora el pronóstico.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y TIPOS ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Vulnerabilidad Anatómica y Fisiológica del Niño (Manual UC pp. 274, 553, 730–731)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-error">Ley de Poiseuille (<code>R ∝ 1/r⁴</code>)</div>
+            <p>En un lactante (tráquea 4–5 mm), solo <span class="cloze">1 mm</span> de edema mucoso reduce el área transversal en <span class="cloze">&gt;50–75%</span> y multiplica la resistencia por 16×. Además: occipucio prominente, lengua grande, laringe alta/anterior y tráquea corta.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Sin Ventilación Colateral y Baja CRF</div>
+            <p>Ausencia de <span class="cloze">poros de Kohn y canales de Lambert</span> (UC p. 274) → taponamiento por secreciones produce <strong>atelectasias</strong> rápidas. Caja torácica cartilaginosa muy complaciente → retracciones severas y colapso alveolar.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Consumo de O₂ ×2 y Fatiga Diafragmática</div>
+            <p>Consumo de O₂ <span class="cloze">6–8 mL/kg/min</span> (doble del adulto) + menor proporción de fibras diafragmáticas tipo I resistentes a la fatiga → desaturación en segundos y agotamiento precoz.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Clasificación Gasométrica (Tipo I vs Tipo II) y 5 Mecanismos de Hipoxemia</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Clasificación Gasométrica de IRA</div>
+            <ul>
+              <li><strong>Tipo I — Hipoxémica (Falla de oxigenación):</strong> PaO₂ <span class="cloze">&lt;60 mmHg</span> (SpO₂ &lt;90%) con PaCO₂ normal o baja; gradiente A-a <span class="cloze">elevado</span>. Causas: neumonía, bronquiolitis, PARDS, edema pulmonar, contusión.</li>
+              <li><strong>Tipo II — Hipercápnica (Falla ventilatoria / bomba):</strong> PaCO₂ <span class="cloze">&gt;45–50 mmHg</span> + pH <span class="cloze">&lt;7,35</span>. Causas: agotamiento muscular, Guillain-Barré/botulismo/AME, intoxicación SNC (opioides/BZD), TEC, OVAS severa, asma casi fatal.</li>
+              <li><strong>Mixta (Tipo I + II):</strong> Bronquiolitis grave/asma grave agotada/PARDS avanzado.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Los 5 Mecanismos Fisiopatológicos de Hipoxemia</div>
+            <ul>
+              <li><strong>1. Desequilibrio V/Q (más frecuente):</strong> Responde bien a O₂; gradiente A-a ↑ (asma, bronquiolitis, NAC).</li>
+              <li><strong>2. Shunt derecha-izquierda:</strong> <span class="cloze">NO corrige con O₂ 100%</span>; gradiente A-a ↑↑ (PARDS, atelectasia masiva, CC cianótica).</li>
+              <li><strong>3. Hipoventilación alveolar:</strong> <span class="cloze">Gradiente A-a NORMAL</span> + PaCO₂ ↑; responde a O₂ pero exige <strong>asistencia ventilatoria</strong> (neuromuscular, opioides, apnea).</li>
+              <li><strong>4. Alteración difusión / 5. Baja FiO₂:</strong> Intersticiopatías / altura o espacio cerrado.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Las 4 Categorías Clínicas PALS y Factores de Riesgo de Gravedad</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Categoría PALS</th>
+                <th>Hallazgo Guía al Examen</th>
+                <th>Etiologías Clave Pediátricas</th>
+                <th>Población Vulnerable (FR que Cambian Conducta)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold txt-error">1. Obstrucción Vía Aérea Superior (OVAS)</td>
+                <td><span class="cloze">Estridor inspiratorio</span>, tos perruna, disfonía, babeo, posición trípode.</td>
+                <td>Laringitis aguda, epiglotitis, traqueítis bacteriana, cuerpo extraño laríngeo, anafilaxia, quemadura inhalatoria.</td>
+                <td><strong>Edad &lt;3 meses / prematuros:</strong> altísimo riesgo de <span class="cloze">apneas</span> en VRS y coqueluche (hospitalizar siempre, UC p. 274).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-primary">2. Obstrucción Vía Aérea Baja</td>
+                <td><span class="cloze">Sibilancias espiratorias</span>, espiración prolongada, hiperinsuflación.</td>
+                <td>Bronquiolitis (VRS), crisis asmática / SBO, cuerpo extraño bronquial.</td>
+                <td><strong>Comorbilidades crónicas (UC p. 278):</strong> DBP, cardiopatía congénita, fibrosis quística, inmunodeficiencia, desnutrición.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-warning">3. Enfermedad Parénquima / Pleura</td>
+                <td><span class="cloze">Quejido (auto-PEEP)</span>, crépitos, matidez o abolición MP, hipoxemia marcada.</td>
+                <td>NAC bacteriana/viral, derrame/empiema, PARDS, edema pulmonar, neumotórax, contusión pulmonar.</td>
+                <td><strong>Enfermedad neuromuscular (UC p. 630):</strong> Guillain-Barré, AME, Duchenne → poca retracción visible pero falla ventilatoria silenciosa rápida.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">4. Control Respiratorio / Bomba</td>
+                <td>FR irregular/lenta, esfuerzo superficial, <span class="cloze">apneas</span>, pulmones "limpios".</td>
+                <td>TEC/HIC, estatus convulsivo, intoxicación (opioides/BZD/CO), sepsis, Guillain-Barré, botulismo.</td>
+                <td><strong>Falta de vacunación / PNI incompleto:</strong> riesgo de <em>Hib</em>, neumococo invasor y coqueluche grave.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA, GSA Y PALICC-2 ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Dificultad Respiratoria (Compensada) vs Falla Respiratoria (Descompensada)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parámetro Clínico</th>
+                <th class="txt-warning">Dificultad Respiratoria (Compensada)</th>
+                <th class="txt-error">Falla / Insuficiencia Respiratoria (Descompensada)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Apariencia / Sensorio</td>
+                <td>Alerta, ansioso, irritable pero consolable.</td>
+                <td><span class="cloze">Letargia, somnolencia, obnubilación o agitación extrema</span>.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Frecuencia y Patrón</td>
+                <td>Taquipnea sostenida con buen volumen corriente.</td>
+                <td>Taquipnea extrema que cae a <span class="cloze">bradipnea, respiraciones irregulares, gasping o apneas</span>.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Esfuerzo y Mecánica</td>
+                <td>Retracciones subcostales/intercostales, aleteo nasal.</td>
+                <td>Retracciones universales, <span class="cloze">cabeceo, quejido espiratorio, disociación tóraco-abdominal</span> o esfuerzo débil.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Auscultación y Color</td>
+                <td>Buena entrada de aire; rosado con O₂ bajo flujo.</td>
+                <td><span class="cloze">Tórax silente / MP muy disminuido</span>; cianosis central o palidez moteada.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Cardiovascular</td>
+                <td>Taquicardia compensatoria, pulsos firmes.</td>
+                <td><span class="cloze">Bradicardia</span> (signo ominoso pre-PCR por hipoxia severa!).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Criterios Diagnósticos y Severidad de PARDS — Consenso PALICC-2 (2023 · <code>PMID 36661420</code>)</div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Definición PARDS:</strong> Inicio ≤7 días desde injuria conocida + infiltrado nuevo en Rx/eco (uni o bilateral) NO explicado completamente por falla cardíaca/sobrecarga + hipoxemia estratificada tras ≥4 h según soporte:
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Modalidad de Soporte</th>
+                <th>Criterio Diagnóstico</th>
+                <th>Leve / Moderado</th>
+                <th>Severo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Possible PARDS<br><span class="txt-xs txt-muted">(CNAF / CPAP nasal)</span></td>
+                <td>SpO₂/FiO₂ ≤250 o PaO₂/FiO₂ ≤300 en CNAF ≥1,5 L/kg/min o CPAP nasal</td>
+                <td colspan="2">Vigilancia estrecha (reevaluación 1–2 h); alto riesgo de progresión a VMNI/VMI.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-warning">NIV-PARDS<br><span class="txt-xs txt-muted">(Máscara facial PEEP ≥5)</span></td>
+                <td>PaO₂/FiO₂ <span class="cloze">≤ 300</span> o SpO₂/FiO₂ <span class="cloze">≤ 250</span> (con SpO₂ ≤97%)</td>
+                <td>P/F &gt;100 o S/F &gt;150</td>
+                <td>P/F <span class="cloze">≤ 100</span> o S/F <span class="cloze">≤ 150</span></td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">IMV-PARDS<br><span class="txt-xs txt-muted">(Ventilación Invasiva)</span></td>
+                <td>OI <span class="cloze">≥ 4</span> o OSI <span class="cloze">≥ 5</span><br><code>OI = (FiO₂×PMVA×100)/PaO₂</code></td>
+                <td>OI <span class="cloze">4–15,9</span> o OSI <span class="cloze">5–11,9</span></td>
+                <td>OI <span class="cloze">≥ 16</span> o OSI <span class="cloze">≥ 12</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">3. Estudio Diagnóstico 1ª y 2ª Línea</div>
+          <ul>
+            <li><strong>Monitorización continua (0 min):</strong> SpO₂ (calcular <span class="cloze">SpO₂/FiO₂</span> solo si SpO₂ ≤97%), FR, FC, PA, capnografía (EtCO₂ si disponible).</li>
+            <li><strong>Gases en sangre (GSA o GSV):</strong> Evaluar pH, PaCO₂/PvCO₂ (diferencia veno-arterial ~4–6 mmHg sirve para tendencia de ventilación/acidosis), HCO₃⁻, lactato; pedir <strong>co-oximetría</strong> si sospecha CO/metaHb.</li>
+            <li><strong>Imágenes:</strong> <strong>Rx de tórax</strong> (confirmar NAC, atelectasia, derrame, neumotórax, cardiomegalia, cuerpo extraño — UC p. 279); <strong>Ecografía pulmonar (POCUS)</strong> rápida para neumotórax, derrame/tabiques y consolidación.</li>
+            <li><strong>Etiológico dirigido:</strong> PCR viral respiratoria múltiple (VRS, Influenza, ADV, SARS-CoV-2, <em>B. pertussis</em>), hemograma/ELP/PCR/PCT según gravedad.</li>
+          </ul>
+        </div>
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">4. Qué Exámenes NO Pedir o Falsos Negativos</div>
+          <ul>
+            <li><strong>NO retrasar soporte ni agitar al niño para tomar GSA</strong> en OVAS severa o laringitis grado III–IV (puede desencadenar obstrucción completa y PCR).</li>
+            <li><strong>NO esperar Rx tórax para descomprimir un neumotórax a tensión</strong> (diagnóstico clínico, UC p. 732).</li>
+            <li><strong>Rx tórax precoz (&lt;24 h)</strong> puede tener falsos negativos en NAC inicial o contusión pulmonar (UC p. 279).</li>
+            <li><strong>Antígeno urinario de neumococo:</strong> <span class="cloze">NO indicado</span> en niños por falsos positivos en portadores y vacunados (UC p. 279).</li>
+            <li><strong>SpO₂ ≥98%:</strong> Invalida el cálculo de SpO₂/FiO₂ (por la meseta plana de la curva de disociación de la Hb).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ESCALAMIENTO O2 -> CNAF -> VMNI -> VMI ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Dispositivos de Oxigenoterapia Pediátrica (Procedimiento HOSP-68 Integrado)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dispositivo</th>
+                <th>Flujo (L/min)</th>
+                <th>FiO₂ Aprox.</th>
+                <th>Indicación y Precauciones Pediátricas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Cánula nasal (Naricera)</td>
+                <td><span class="cloze">0,5–2</span> (lact.) · hasta 4 L/min</td>
+                <td><span class="cloze">24–40%</span> (variable)</td>
+                <td>Hipoxemia leve; humidificar siempre (UC p. 275). Flujo &gt;2 L/min en lactante reseca mucosa y genera PEEP errática.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Mascarilla simple</td>
+                <td><span class="cloze">5–10</span> L/min</td>
+                <td>35–60%</td>
+                <td><strong>Nunca &lt;5 L/min</strong> (riesgo de reinhalación de CO₂).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Mascarilla Venturi</td>
+                <td>Según código color</td>
+                <td><span class="cloze">24–50%</span> fija</td>
+                <td>Alto flujo con FiO₂ exacta (útil si requiere titulación precisa, UC p. 275).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">Mascarilla Reservorio (No Recirculación)</td>
+                <td><span class="cloze">10–15</span> L/min (bolsa inflada)</td>
+                <td><span class="cloze">80–95%</span></td>
+                <td><strong>Elección inicial en urgencia/shock/trauma/CO</strong> (Manual UC p. 563: partir al 100% y luego titular a la baja).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-primary">Cánula Nasal de Alto Flujo (CNAF)</td>
+                <td><span class="cloze">1–2 L/kg/min</span> (≤10–12 kg; +0,5/kg extra)</td>
+                <td><span class="cloze">21–100%</span> (blender)</td>
+                <td>Gas <strong>37 °C + 100% humedad</strong>: lavado espacio muerto CO₂ + PEEP leve + ↓trabajo resp. Cánula ≤50% diámetro narina.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-warning">VMNI (CPAP / BiPAP)</td>
+                <td>PEEP <span class="cloze">5–8</span> cmH₂O (IPAP 10–16)</td>
+                <td>21–100%</td>
+                <td>Reclutamiento alveolar + asistencia inspiratoria (BiPAP en hipercapnia). Requiere paciente alerta con VA protegida.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Monitorización de Respuesta a CNAF (Protocolo MINSAL/SOCHIPE) y Criterios de IOT/VMI</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Regla de Reevaluación Obligatoria en CNAF (1–2 Horas)</div>
+            <ul>
+              <li><strong>Buena respuesta esperada en 60–120 min:</strong> Caída de <span class="cloze">FC y FR ≥20%</span> respecto al basal, disminución de retracciones y descenso de FiO₂ requerida (&lt;40–50%).</li>
+              <li><strong>Signos de FALLA de CNAF (escalar YA a VMNI o VMI):</strong> Persistencia o alza de FC/FR a las 2 h, necesidad de <span class="cloze">FiO₂ &gt;50–60%</span> para SpO₂ ≥92%, acidosis respiratoria progresiva (pH &lt;7,25–7,30), agotamiento o inestabilidad hemodinámica.</li>
+              <li><strong>Destete / Liberación (<em>Chest</em> 2025 <code>PMID 39929280</code>):</strong> Reducir primero <strong>FiO₂</strong> hasta &lt;30–40% y luego bajar flujo progresivamente en protocolo estructurado.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Indicaciones Absolutas de IOT / VMI y Preparación SIR</div>
+            <ul>
+              <li><strong>Indicaciones clínicas directas:</strong> <span class="cloze">Apneas recurrentes</span> (indicación absoluta de VMI, UC p. 276), paro respiratorio/gasping, <strong>GCS ≤8</strong> (sin protección VA), falla de CNAF/VMNI, hipoxemia refractaria, acidosis respiratoria severa (pH &lt;7,25), shock refractario.</li>
+              <li><strong>Cálculo TET (AHA 2025):</strong> Preferir <strong>TET con cuff</strong> en todas las edades: <span class="cloze">DI = (Edad/4) + 3,5</span> (≤1a: 3,0–3,5 mm); profundidad <span class="cloze">3 × DI</span> cm; presión cuff ≤20 cmH₂O.</li>
+              <li><strong>SIR (Secuencia Intubación Rápida):</strong> Preoxigenar O₂ 100% + bolsa pediátrica (&lt;30 kg) + <strong>Ketamina 1–2 mg/kg</strong> (hemodinámicamente estable, broncodilatadora) + <strong>Rocuronio 1 mg/kg</strong>; confirmar con <strong>capnografía</strong> + auscultación + Rx.</li>
+              <li><strong>Deterioro súbito en VMI — Regla DONE (UC p. 731):</strong> <span class="cloze">D</span>esalojo · <span class="cloze">O</span>bstrucción · <span class="cloze">N</span>eumotórax · <span class="cloze">E</span>quipo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning">⚙️ Parámetros Iniciales de VMI Protectora (PALICC-2 2023) y Contraindicaciones VMNI</div>
+          <ul>
+            <li><strong>VMI protectora inicial:</strong> <span class="cloze">Vt 6–8 mL/kg</span> peso ideal (4–6 en PARDS severo), PEEP <span class="cloze">≥5 cmH₂O</span> (titular según FiO₂), Pplat <span class="cloze">≤28 cmH₂O</span>, ΔP <span class="cloze">≤15 cmH₂O</span>, hipercapnia permisiva (pH ≥7,20 salvo HIC o HTP!).</li>
+            <li><strong>En obstrucción severa (asma/bronquiolitis, UC p. 276):</strong> Presiones bajas y <span class="cloze">tiempos espiratorios prolongados</span> para evitar atrapamiento aéreo / auto-PEEP.</li>
+            <li><strong>Contraindicaciones de VMNI:</strong> Apneas/paro respiratorio, coma/incapacidad de proteger VA, inestabilidad hemodinámica, vómitos incoercibles, trauma facial severo, neumotórax no drenado.</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-success stack-sm txt-xs">
+          <div class="fw-bold txt-success">🚑 Criterios de Derivación a UPC / Seguimiento y Prevención</div>
+          <ul>
+            <li><strong>Derivar a UPC/UTI Pediátrica (Seg = Derivar):</strong> Requerimiento de FiO₂ &gt;40–50% para SpO₂ ≥92%, falla de CNAF a las 1–2 h, necesidad de VMNI o VMI, apneas, acidosis respiratoria, compromiso de conciencia o comorbilidad cardiopulmonar grave.</li>
+            <li><strong>Complicaciones a vigilar:</strong> Barotrauma (neumotórax/neumomediastino), atelectasias, lesión mucosa nasal (VMNI), distensión gástrica (poner SNG en VMNI/VPP), neumonía asociada a VM, toxicidad por hiperoxia (evitar SpO₂ &gt;97% persistente con FiO₂ alta).</li>
+            <li><strong>Prevención primaria (Manual UC p. 277):</strong> <strong>Nirsevimab universal Chile</strong> (lactantes en 1ª temporada VRS + FR en 2ª), vacunas PNI 2026 (PCV20, Influenza, Coqueluche materna dTpa), lactancia materna y ambiente libre de tabaco.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor de Escalamiento Respiratorio + Calculadora PALICC-2, CNAF y TET</div>
+        <div class="grid grid-4 txt-xs">
+          <label class="col-stack">
+            <span class="fw-semi">Edad (años, ej. 0.5 = 6m)</span>
+            <input type="number" id="rAge" min="0.1" max="17" step="0.1" value="0.7" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">Peso (kg)</span>
+            <input type="number" id="rKg" min="3" max="80" step="0.5" value="8" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">Frecuencia Respiratoria (rpm)</span>
+            <input type="number" id="rFr" min="6" max="100" step="1" value="62" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">Soporte Respiratorio Actual</span>
+            <select id="rMode">
+              <option value="ra">Aire ambiente (FiO₂ 21%)</option>
+              <option value="lf" selected>O₂ bajo flujo (Naricera/Masc.)</option>
+              <option value="hfnc">CNAF (Alto Flujo)</option>
+              <option value="niv">VMNI (CPAP / BiPAP máscara)</option>
+              <option value="imv">VMI (Intubado)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-4 txt-xs">
+          <label class="col-stack">
+            <span class="fw-semi">SpO₂ actual (%)</span>
+            <input type="number" id="rSpo2" min="50" max="100" step="1" value="90" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">FiO₂ actual (%)</span>
+            <input type="number" id="rFio2" min="21" max="100" step="1" value="40" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">PaO₂ (mmHg · opcional, 0 si sin GSA)</span>
+            <input type="number" id="rPao2" min="0" max="400" step="1" value="0" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">PMVA (cmH₂O · solo si VMI)</span>
+            <input type="number" id="rMap" min="5" max="35" step="1" value="12" />
+          </label>
+        </div>
+
+        <div class="subcard txt-xs">
+          <div class="fw-semi" style="margin-bottom:6px;">Signos de Alarma / Agotamiento (Marcar si presentes):</div>
+          <div class="grid grid-3">
+            <label class="chk-row"><input type="checkbox" id="chkApnea" /> Apneas recurrentes / gasping</label>
+            <label class="chk-row"><input type="checkbox" id="chkComa" /> Letargia / GCS ≤8 / sin protección VA</label>
+            <label class="chk-row"><input type="checkbox" id="chkBrady" /> Bradicardia / inestabilidad hemodinámica</label>
+            <label class="chk-row"><input type="checkbox" id="chkSilent" /> Tórax silente / agotamiento extremo</label>
+            <label class="chk-row"><input type="checkbox" id="chkAcid" /> Acidosis respiratoria (pH &lt;7,25 / CO₂ ↑)</label>
+            <label class="chk-row"><input type="checkbox" id="chkFail2h" /> Sin mejoría tras 1–2 h en CNAF</label>
+          </div>
+        </div>
+
+        <div id="rTiles" class="grid grid-4 txt-xs"></div>
+        <div id="rPlan" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC / MINSAL VS PALICC-2 & FIRST-ABC ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card">
+        <div class="sec-title">⚖️ Manual Pediatría UC &amp; MINSAL Chile vs PALICC-2 (2023) &amp; FIRST-ABC (2025)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspecto</th>
+                <th class="hl-uc">Manual Pediatría UC 3ª Ed. &amp; MINSAL/SOCHIPE</th>
+                <th class="hl-eu">Evidencia Internacional (PALICC-2 2023 · FIRST-ABC 2025)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Meta de Saturación de O₂ (SpO₂)</td>
+                <td class="only-uc">Manual UC Bronquiolitis (p. 275): meta <span class="cloze">SpO₂ 90–93%</span> (equivalente a PaO₂ &gt;60 mmHg), interpretada según distrés y anemia. En urgencia/trauma (p. 563): iniciar al 100% y titular a la baja.</td>
+                <td class="only-eunacom"><strong>PALICC-2 (2023, <code>PMID 36661420</code>):</strong> en PARDS leve-moderado mantener <span class="cloze">92–97%</span> (evitar &lt;88% o &gt;97% para prevenir hiperoxia); en PARDS severo aceptar <span class="cloze">88–92%</span> solo tras optimizar PEEP.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">CNAF vs CPAP en IRA Aguda y Post-Extubación</td>
+                <td class="only-uc">Protocolos MINSAL/SOCHIPE promueven <strong>CNAF (1–2 L/kg/min)</strong> en urgencia y sala básica con monitoreo estricto y reevaluación en <strong>1–2 horas</strong>; Manual UC (p. 276) avala CNAF y VMNI para evitar VMI en bronquiolitis grave.</td>
+                <td class="only-eunacom"><strong>FIRST-ABC RCTs (HTA 2025, <code>PMID 40326538</code>):</strong> en <em>step-up</em> agudo (n=573), CNAF fue <span class="cloze">no-inferior a CPAP</span> con menos sedación (27,7% vs 37%) y menor estadía. PERO en <em>step-down</em> post-extubación (n=553), CNAF <strong>no demostró no-inferioridad</strong> y tuvo <span class="cloze">mayor mortalidad a 180 d</span> (5,6% vs 2,4%, aOR 3,07) → preferir CPAP post-extubación.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Apneas en Lactante con IRA</td>
+                <td class="only-uc">Manual UC Bronquiolitis (p. 276): la presencia de <strong>apneas</strong> constituye <span class="cloze">indicación absoluta de ventilación mecánica convencional (VMI)</span>, siendo excepción explícita a CNAF/VMNI.</td>
+                <td class="only-eunacom">Concordancia en apneas recurrentes con bradicardia/desaturación o fatiga (requieren VMI); en algunos centros de UPC seleccionados se ensaya CPAP nasal solo ante apneas leves aisladas de prematuros bajo monitoreo continuo.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Atropina en Secuencia de Intubación Rápida (SIR)</td>
+                <td class="only-uc">Manual UC Trauma (p. 730): indica pre-medicar con <strong>atropina en lactantes &lt;1 año</strong> para disminuir secreciones y prevenir bradicardia vagal.</td>
+                <td class="only-eunacom">PALS moderno: uso <strong>selectivo</strong> (NO rutinario universal) reservado para &lt;1 año con riesgo alto de bradicardia, shock séptico/hipovolémico o uso de succinilcolina (dosis 0,02 mg/kg sin mínimo de 0,1 mg en PALS reciente; Manual UC p. 557 aún cita mín 0,1 mg).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="fw-bold txt-sm">🎯 Evaluación Clínica Calibrada (Impacto 4 — 5 Casos)</div>
+          <div class="txt-xs txt-muted">Cubre Falla de CNAF a las 2 h, Apneas en lactante (UC), Mecanismos hipoxemia/PALICC-2, Regla DONE post-IOT y Bradicardia hipóxica.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="pill tint-primary txt-primary mono" id="quizScoreText">0 / 5</span>
+          <button type="button" id="btnResetQuiz">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Comandos para Bitácora de Errores (eunacom_tools.py)</div>
+          <button type="button" id="btnCopyCli">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme toggle
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const next = cur ? (cur === 'dark' ? 'light' : 'dark') : (sysDark ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', next);
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Focus UC / EUNACOM
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    // Active Recall (Cloze)
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => {
+      if (!recallOn) return;
+      el.classList.toggle('revealed');
+      updateRecall();
+    }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // IRA Escalation + PALICC-2 + TET Calculator
+    function calcIra() {
+      const age = Math.max(0.08, Math.min(17, parseFloat(document.getElementById('rAge').value) || 0.7));
+      const kg = Math.max(2.5, Math.min(80, parseFloat(document.getElementById('rKg').value) || 8));
+      const fr = Math.max(4, Math.min(110, parseFloat(document.getElementById('rFr').value) || 40));
+      const mode = document.getElementById('rMode').value;
+      const spo2 = Math.max(40, Math.min(100, parseFloat(document.getElementById('rSpo2').value) || 90));
+      const fio2Pct = Math.max(21, Math.min(100, parseFloat(document.getElementById('rFio2').value) || 21));
+      const fio2 = fio2Pct / 100;
+      const pao2 = Math.max(0, Math.min(500, parseFloat(document.getElementById('rPao2').value) || 0));
+      const map = Math.max(4, Math.min(40, parseFloat(document.getElementById('rMap').value) || 12));
+
+      const fApnea = document.getElementById('chkApnea').checked;
+      const fComa = document.getElementById('chkComa').checked;
+      const fBrady = document.getElementById('chkBrady').checked;
+      const fSilent = document.getElementById('chkSilent').checked;
+      const fAcid = document.getElementById('chkAcid').checked;
+      const fFail2h = document.getElementById('chkFail2h').checked;
+
+      // WHO tachypnea cutoff
+      let frCut = 30;
+      if (age < 0.17) frCut = 60;
+      else if (age < 1) frCut = 50;
+      else if (age < 5) frCut = 40;
+      const isTachyp = fr >= frCut;
+      const isBradyp = fr < (age < 1 ? 20 : 12);
+
+      // Indices
+      const sf = spo2 <= 97 ? Math.round(spo2 / fio2) : null;
+      const pf = pao2 > 0 ? Math.round(pao2 / fio2) : null;
+      const oi = (mode === 'imv' && pao2 > 0) ? +((fio2 * map * 100) / pao2).toFixed(1) : null;
+      const osi = (mode === 'imv' && spo2 <= 97) ? +((fio2 * map * 100) / spo2).toFixed(1) : null;
+
+      // PALICC-2 classification
+      let palicc = 'Sin criterio PARDS';
+      let palCls = 'txt-success';
+      if (mode === 'imv') {
+        if ((oi !== null && oi >= 16) || (osi !== null && osi >= 12)) { palicc = 'IMV-PARDS SEVERO'; palCls = 'txt-error'; }
+        else if ((oi !== null && oi >= 4) || (osi !== null && osi >= 5)) { palicc = 'IMV-PARDS Leve/Mod'; palCls = 'txt-warning'; }
+      } else if (mode === 'niv') {
+        if ((pf !== null && pf <= 100) || (sf !== null && sf <= 150)) { palicc = 'NIV-PARDS SEVERO'; palCls = 'txt-error'; }
+        else if ((pf !== null && pf <= 300) || (sf !== null && sf <= 250)) { palicc = 'NIV-PARDS Leve/Mod'; palCls = 'txt-warning'; }
+      } else {
+        if ((pf !== null && pf <= 300) || (sf !== null && sf <= 250)) { palicc = 'Possible PARDS / Hipoxemia sig.'; palCls = 'txt-warning'; }
+      }
+
+      // CNAF flow calculation
+      const hfncMin = kg <= 12 ? Math.round(kg * 1) : Math.round(12 + (kg - 12) * 0.5);
+      const hfncMax = Math.min(60, kg <= 12 ? Math.round(kg * 2) : Math.round(24 + (kg - 12) * 0.5));
+
+      // TET with cuff & Vt
+      let tet = age < 1 ? 3.5 : +((age / 4) + 3.5).toFixed(1);
+      tet = Math.min(7.5, Math.round(tet * 2) / 2);
+      const depth = +(tet * 3).toFixed(1);
+      const vtLo = Math.round(kg * 6);
+      const vtHi = Math.round(kg * 8);
+
+      // Escalation decision
+      const immediateIot = fApnea || fComa || fBrady || fSilent || isBradyp;
+      let action = 'O₂ Bajo Flujo + Monitorización';
+      let actCls = 'txt-success';
+      let tint = 'tint-primary';
+      const steps = [];
+
+      if (immediateIot) {
+        action = '🚨 INTUBACIÓN / VMI INMEDIATA';
+        actCls = 'txt-error';
+        tint = 'tint-error';
+        steps.push(`<strong>Estabilización inmediata:</strong> Abrir vía aérea (olfateo) + <strong>VPP con bolsa-mascarilla ${kg < 30 ? 'PEDIÁTRICA (&lt;30 kg, UC p. 731)' : 'adulto'} + O₂ 100%</strong>. ${fBrady ? '<strong>¡Bradicardia = hipoxia!</strong> Ventilar eficazmente antes que atropina.' : ''}`);
+        steps.push(`<strong>Preparar SIR:</strong> <strong>TET con cuff ${tet} mm</strong> (fijar a <strong>${depth} cm</strong> en comisura; presión cuff ≤20 cmH₂O). Inducción sugerida: <strong>Ketamina ${(kg*1).toFixed(0)}–${(kg*2).toFixed(0)} mg EV</strong> + Rocuronio ${(kg*1).toFixed(0)} mg EV.`);
+        steps.push(`<strong>Ventilación protectora inicial:</strong> <strong>Vt ${vtLo}–${vtHi} mL</strong> (6–8 mL/kg), PEEP ≥5 cmH₂O, Pplat ≤28, ΔP ≤15 cmH₂O. Confirmar con capnografía + regla <strong>DONE</strong> y trasladar a UPC.`);
+      } else if (fAcid || fFail2h || (mode === 'hfnc' && (spo2 < 92 || fio2Pct >= 50)) || (mode === 'niv' && ((sf !== null && sf <= 150) || spo2 < 90))) {
+        action = '⚠️ ESCALAR A VMNI (CPAP/BiPAP) o VMI';
+        actCls = 'txt-error';
+        tint = 'tint-error';
+        steps.push(`<strong>Falla de soporte actual:</strong> ${fFail2h ? 'Sin respuesta tras 1–2 h de CNAF.' : ''} ${fAcid ? 'Acidosis respiratoria activa (requiere asistencia ventilatoria BiPAP o VMI).' : ''} No prolongar terapia fallida.`);
+        steps.push(`<strong>Si paciente alerta y sin contraindicaciones:</strong> Escalar a <strong>VMNI (CPAP 5–8 cmH₂O o BiPAP)</strong> en UPC/UTI con reevaluación a 30–60 min; si no responde o empeora → <strong>IOT con TET ${tet} mm (${depth} cm)</strong>.`);
+        steps.push(`<strong>Traslado UPC:</strong> Gestionar cama crítica pediátrica y solicitar GSA + Rx tórax/POCUS para descartar complicaciones (derrame, neumotórax, atelectasia).`);
+      } else if (spo2 < 92 || fio2Pct >= 35 || (isTachyp && mode === 'lf')) {
+        action = '⬆️ INICIAR / OPTIMIZAR CNAF';
+        actCls = 'txt-warning';
+        tint = 'tint-warning';
+        steps.push(`<strong>Cánula Nasal de Alto Flujo (CNAF):</strong> Programar flujo <strong>${hfncMin}–${hfncMax} L/min</strong> (1–2 L/kg/min, 37 °C, 100% humedad) con cánula ≤50% del diámetro nasal y titular FiO₂ para <strong>SpO₂ 92–97%</strong> (90–93% en bronquiolitis UC).`);
+        steps.push(`<strong>Reevaluación obligatoria a los 60–120 min:</strong> Verificar descenso de FC y FR ≥20% y menor retracción. Si requiere FiO₂ &gt;50% o no mejora → escalar a VMNI/UPC.`);
+        steps.push(`<strong>Soporte integral:</strong> Hidratación cautelosa (evitar sobrecarga), aseo nasal, tratar causa específica (broncodilatador si asma, ATB si NAC bacteriana).`);
+      } else {
+        action = '✅ O₂ Convencional / Vigilancia';
+        actCls = 'txt-success';
+        tint = 'tint-success';
+        steps.push(`<strong>Soporte actual adecuado:</strong> Mantener O₂ humidificado para <strong>SpO₂ 92–97%</strong> (90–93% bronquiolitis UC p. 275), evitar hiperoxia sostenida (&gt;97% con FiO₂ alta).`);
+        steps.push(`<strong>Monitorización clínica:</strong> Vigilar FR (corte taquipnea OMS: ≥${frCut} rpm), trabajo respiratorio, tolerancia oral y signos de agotamiento.`);
+      }
+
+      document.getElementById('rTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Conducta Escalamiento</div><div class="stat-val ${actCls}">${action}</div><div class="txt-muted">FR ${fr} rpm (${isBradyp ? 'BRADIPNEA!' : (isTachyp ? 'Taquipnea ≥' + frCut : 'Normal <' + frCut)})</div></div>
+        <div class="stat-tile"><div class="txt-muted">Índices / PALICC-2</div><div class="stat-val ${palCls}">${palicc}</div><div class="txt-muted">S/F: <strong>${sf !== null ? sf : 'N/A (>97%)'}</strong>${pf ? ' · P/F: <strong>' + pf + '</strong>' : ''}${oi ? ' · OI: <strong>' + oi + '</strong>' : ''}${osi ? ' · OSI: <strong>' + osi + '</strong>' : ''}</div></div>
+        <div class="stat-tile"><div class="txt-muted">CNAF Sugerido (${kg} kg)</div><div class="stat-val txt-primary">${hfncMin}–${hfncMax} L/min</div><div class="txt-muted">37 °C · 100% hum · evaluar 1–2 h</div></div>
+        <div class="stat-tile"><div class="txt-muted">Respaldo IOT / VMI</div><div class="stat-val txt-warning">TET ${tet} mm (${depth} cm)</div><div class="txt-muted">Vt protector: <strong>${vtLo}–${vtHi} mL</strong> (6–8/kg)</div></div>
+      `;
+
+      const plan = document.getElementById('rPlan');
+      plan.className = `box-tint ${tint} stack-sm txt-xs`;
+      plan.innerHTML = `
+        <div class="row-between">
+          <span class="fw-bold txt-sm">${action}</span>
+          <span class="pill mono">Bolsa ${kg < 30 ? 'Pediátrica (<30 kg)' : 'Adulto'} · PEEP ≥5 cmH₂O</span>
+        </div>
+        <ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      `;
+    }
+
+    ['rAge','rKg','rFr','rMode','rSpo2','rFio2','rPao2','rMap','chkApnea','chkComa','chkBrady','chkSilent','chkAcid','chkFail2h'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcIra);
+      document.getElementById(id).addEventListener('change', calcIra);
+    });
+    calcIra();
+
+    // 5 Clinical Cases
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 2 meses (4,8 kg), ex prematuro de 34 semanas, hospitalizado por bronquiolitis VRS con CNAF a 8 L/min y FiO₂ 40%. Durante la noche presenta tres episodios de pausas respiratorias de 25 segundos con desaturación a 76% y bradicardia a 82 lpm que requieren estimulación vigorosa. Según el Manual de Pediatría UC (p. 276), ¿cuál es la conducta correcta?',
+        options: [
+          'Subir el flujo de CNAF a 15 L/min y administrar salbutamol nebulizado + dexametasona EV.',
+          'Las apneas recurrentes constituyen indicación ABSOLUTA de ventilación mecánica invasiva (VMI): asegurar vía aérea (TET con cuff 3,0–3,5 mm), iniciar VMI protectora y trasladar a UPC pediátrica.',
+          'Pasar a naricera convencional a 2 L/min y agregar cafeína oral en sala básica.',
+          'Indicar kinesioterapia respiratoria con percusión torácica enérgica para despejar secreciones.'
+        ],
+        correct: 1,
+        explain: 'Manual Pediatría UC p. 276 (*Bronquiolitis*): aunque la CNAF y VMNI ayudan a evitar la VMI en bronquiolitis grave, "la excepción para estas terapias la constituye la presencia de apneas, que es indicación absoluta de ventilación mecánica convencional". Además, salbutamol, corticoides y percusión torácica no están indicados de rutina.',
+        errEscenario: 'Lactante 2m ex-prematuro con bronquiolitis VRS en CNAF que presenta 3 apneas de 25s con bradicardia',
+        errPerla: 'Apneas recurrentes en lactante con bronquiolitis/IRA = indicacion absoluta de VMI (excepcion a CNAF/VMNI, Manual UC p. 276)'
+      },
+      {
+        id: 2, tag: 'LECTURA',
+        stem: 'Preescolar de 3 años (14 kg) con neumonía bilateral viral/bacteriana ingresa a urgencia con apremio respiratorio severo y se conecta a CNAF a 25 L/min (FiO₂ 50%). Al reevaluarlo a las 2 horas persiste con FR 58 rpm (sin descenso), FC 172 lpm, cabeceo, retracciones universales, somnolencia y requiere subir FiO₂ a 70% para mantener SpO₂ 91%; GSV muestra pH 7,24 y PvCO₂ 62 mmHg. ¿Cuál es la conducta apropiada?',
+        options: [
+          'Mantener CNAF por 12 horas más para dar tiempo a que haga efecto el antibiótico.',
+          'Diagnosticar FALLA de CNAF con acidosis respiratoria y signos de agotamiento: escalar de inmediato a soporte superior en UPC (evaluar IOT/VMI precoz dada la somnolencia y fatiga muscular, evitando demorar la intubación).',
+          'Bajar la FiO₂ a 30% para estimular el centro respiratorio hipóxico.',
+          'Cambiar de CNAF a mascarilla simple a 4 L/min.'
+        ],
+        correct: 1,
+        explain: 'La reevaluación de CNAF es obligatoria a las 1–2 horas: la ausencia de descenso de FC/FR ≥20%, necesidad de FiO₂ >50–60%, somnolencia/cabeceo y acidosis respiratoria (pH 7,24, CO₂ 62) configuran FALLA DE CNAF e IRA descompensada con fatiga. La somnolencia contraindica esperar en VMNI prolongada: preparar IOT/VMI precoz y UPC.',
+        errEscenario: 'Preescolar 3a en CNAF 2h con FR 58, FC 172, cabeceo, somnolencia, FiO2 70% y pH 7,24 / CO2 62',
+        errPerla: 'Falla de CNAF a 1-2h (sin caida FC/FR, FiO2 >50-60%, acidosis resp., somnolencia) -> NO prolongar CNAF, escalar de inmediato a UPC / VMI'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Escolar de 8 años (26 kg) con antecedente de infección viral hace 2 semanas consulta por debilidad ascendente progresiva de extremidades inferiores de 3 días (síndrome de Guillain-Barré). Al examen sus pulmones están totalmente limpios a la auscultación, pero habla con voz entrecortada, respiración superficial y SpO₂ 91% aire ambiental. Los GSA muestran PaO₂ 58 mmHg, PaCO₂ 56 mmHg, pH 7,30 y gradiente alvéolo-arterial (A-a) NORMAL. ¿Qué tipo de IRA presenta y qué peligro clínico debes anticipar?',
+        options: [
+          'IRA Tipo I por shunt intrapulmonar; basta con naricera a 2 L/min y observación en sala básica.',
+          'IRA Tipo II (hipercápnica / falla de bomba neuromuscular) por hipoventilación alveolar (gradiente A-a normal): el O₂ aislado corrige falsamente la SpO₂ SIN resolver la hipercapnia ni el riesgo de paro respiratorio súbito → derivar a UPC y preparar soporte ventilatorio electivo precoz.',
+          'Crisis asmática silente; iniciar nebulización continua de salbutamol y sulfato de magnesio.',
+          'Hiperventilación psicógena porque los pulmones están limpios.'
+        ],
+        correct: 1,
+        explain: 'La hipoventilación alveolar (neuromuscular, SNC, intoxicaciones) es el único mecanismo con hipoxemia + hipercapnia + gradiente A-a NORMAL. En enfermedades neuromusculares no hay retracciones llamativas ni crépitos, y dar O₂ aislado puede enmascarar la hipoventilación progresiva hasta el paro respiratorio → UPC + soporte ventilatorio precoz.',
+        errEscenario: 'Escolar 8a con Guillain-Barre, pulmones limpios, PaO2 58, PaCO2 56, pH 7,30 y gradiente A-a normal',
+        errPerla: 'Hipoventilacion alveolar (neuromuscular/SNC) = IRA Tipo II con gradiente A-a NORMAL; O2 aislado enmascara hipercapnia -> UPC y soporte ventilatorio precoz'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'Niño de 4 años (16 kg) recién intubado en urgencia por neumonía grave con TET con cuff N° 4,5 mm (fijado inicialmente a 13,5 cm) presenta 10 minutos después una caída brusca de SpO₂ a 74%, bradicardia a 68 lpm, ausencia de murmullo pulmonar en hemitórax izquierdo e ingurgitación yugular, con alta presión al ventilar manualmente. ¿Qué nemotecnia del Manual UC (p. 731) debes aplicar de inmediato y qué causa específica explicaría el cuadro?',
+        options: [
+          'Aplicar regla DONE (Desalojo, Obstrucción, Neumotórax, Equipo): la asimetría con ausencia de MP izquierdo + inestabilidad/alta presión sugiere intubación monobronquial derecha (Desalojo) o Neumotórax a tensión izquierdo → verificar profundidad/capnografía y descomprimir si neumotórax.',
+          'Aumentar el volumen corriente a 15 mL/kg con bolsa de adulto hasta recuperar saturación.',
+          'Administrar inmediatamente atropina 0,5 mg EV y esperar radiografía de tórax portátil en 30 minutos.',
+          'Aumentar la sedación con propofol en bolo porque el paciente está peleando con el ventilador.'
+        ],
+        correct: 0,
+        explain: 'Manual UC p. 731: ante deterioro súbito de un niño intubado aplicar la regla DONE (Desalojo — muy frecuente por tráquea corta pediátrica —, Obstrucción, Neumotórax a tensión, Equipo). Nunca usar bolsa de adulto en <30 kg ni esperar Rx ante sospecha de neumotórax a tensión con inestabilidad.',
+        errEscenario: 'Nino 4a intubado con desaturacion subita 74%, bradicardia, MP abolido izquierdo y alta presion',
+        errPerla: 'Deterioro agudo en paciente intubado -> aplicar regla DONE (Desalojo, Obstruccion, Neumotorax, Equipo; Manual UC p. 731)'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 9 meses (9 kg) en sala de urgencia por laringitis/neumonía grave pasa bruscamente de taquipnea extrema a respiraciones lentas e irregulares (FR 12 rpm), palidez, letargia y FC 52 lpm con pulsos centrales palpables pero débiles. ¿Cuál es la primera acción salvavidas según el Manual UC (p. 557) y PALS?',
+        options: [
+          'Administrar atropina 0,02 mg/kg EV como primera medida antes de tocar la vía aérea.',
+          'Reconocer bradicardia hipóxica pre-paro: abrir vía aérea, administrar ventilación a presión positiva (VPP) con bolsa-mascarilla pediátrica y O₂ 100% inmediatamente; si pese a ventilación eficaz persiste FC <60 lpm con mala perfusión, iniciar compresiones torácicas y adrenalina.',
+          'Instalar una cánula nasal de alto flujo (CNAF) a 18 L/min y observar 15 minutos.',
+          'Solicitar un electrocardiograma de 12 derivadas para descartar bloqueo AV congénito.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 557 (*Bradicardia*): "La principal causa de bradicardia en pediatría es la hipoxia, por lo que el manejo inicia siempre con adecuada posición y permeabilidad de la vía aérea, oxígeno y ventilación a presión positiva". Si tras ventilar adecuadamente persiste FC <60 lpm con signos de mala perfusión → RCP + adrenalina 0,01 mg/kg.',
+        errEscenario: 'Lactante 9m con IRA que cae a FR 12 rpm, letargia y bradicardia FC 52 lpm con pulsos debiles',
+        errPerla: 'Principal causa de bradicardia pediatrica = HIPOXIA (UC p. 557) -> 1a medida siempre abrir VA + VPP O2 100%; si sigue FC <60 + mala perfusion -> RCP + adrenalina'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Insuficiencia respiratoria aguda (HOSP-22)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-22" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-21" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 195–197, 238–241, 253–254, 731) · Phoenix Sepsis Criteria (JAMA 2024) · Surviving Sepsis Campaign Pediatrics 2026" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-21 · Shock Pediátrico (Phoenix 2024 &amp; SSC 2026) — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08);
+      --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08);
+      --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09);
+      --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08);
+      --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22);
+      --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #1e293b;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14);
+        --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13);
+        --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13);
+        --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13);
+        --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30);
+        --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14);
+      --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13);
+      --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13);
+      --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13);
+      --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30);
+      --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--fg);
+      font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px;
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; padding: 2px 8px;
+      border-radius: 6px; border: 1px solid var(--border);
+    }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); }
+    .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); }
+    .txt-error   { color: var(--error); }
+    .txt-muted   { color: var(--muted); }
+    .txt-xs { font-size: 12px; }
+    .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; }
+    .fw-semi { font-weight: 600; }
+
+    button {
+      font-family: inherit; font-size: 12px; cursor: pointer;
+      color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary); font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .seg-group button {
+      border: none; background: transparent; padding: 4px 9px;
+      border-radius: 6px; color: var(--muted); font-weight: 600;
+    }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+
+    .tabs {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; background: transparent; border: none;
+      border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+      padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--card-border);
+      border-radius: 9px; padding: 10px 12px;
+    }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+
+    .cloze {
+      display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px;
+      transition: all 0.15s ease;
+    }
+    body.recall-mode .cloze:not(.revealed) {
+      background: var(--cloze-bg); color: transparent; user-select: none;
+      cursor: pointer; border: 1px dashed var(--cloze-bd);
+    }
+    body.recall-mode .cloze.revealed {
+      background: var(--tint-success-bg); color: var(--fg);
+      border: 1px solid var(--tint-success-bd); cursor: pointer;
+    }
+
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    body.focus-uc .hl-uc { outline: 2px solid var(--primary); outline-offset: 1px; }
+    body.focus-eunacom .hl-eu { outline: 2px solid var(--success); outline-offset: 1px; }
+
+    .recall-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px;
+    }
+    .link-btn {
+      background: none; border: none; padding: 0; text-decoration: underline;
+      font-weight: 600; color: var(--primary);
+    }
+
+    select, input[type="number"] {
+      padding: 5px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--fg); font-family: inherit; font-size: 12.5px;
+    }
+    .chk-row { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box {
+      margin: 0; padding: 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--card-border);
+      overflow-x: auto; font-size: 12px; white-space: pre-wrap;
+    }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-primary txt-primary mono">HOSP-21 · Imp 4</span>
+            <h1>Shock Pediátrico (Phoenix 2024 &amp; SSC 2026)</h1>
+            <span class="pill pill-round tint-warning txt-warning">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (pp. 195–197, 238–241, 253–254, 731) · Phoenix Sepsis Criteria (JAMA 2024) · Surviving Sepsis Campaign Pediatrics 2026</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y 5 Tipos</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica, TEP y Phoenix</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Estabilización y Derivación</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Calculadora Shock + Phoenix</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC / Clásico vs SSC 2026</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Regla de Oro Pediátrica (Manual UC p. 731):</strong> Un niño con <strong>presión arterial normal PUEDE estar en shock grave</strong>. La vasoconstricción y taquicardia sostienen la PA hasta perder <strong>≥30% de la volemia</strong>; cuando aparece <strong>hipotensión</strong>, la descompensación y el paro cardiorrespiratorio son inminentes. Reconoce el <strong>shock compensado</strong> (taquicardia, llene capilar &gt;2 s, piel moteada, irritabilidad/letargia) e interviene en la <strong>primera hora</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Caída de PA (Signo Tardío)</div>
+            <div class="stat-val txt-error">Pérdida <span class="cloze">≥ 30%</span> volemia</div>
+            <div class="txt-xs txt-muted">Bradicardia / coma si <span class="cloze">&gt; 45%</span> (UC p. 731)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">PAS Mínima (1–10 años)</div>
+            <div class="stat-val txt-primary"><span class="cloze">70 + (2 × edad)</span></div>
+            <div class="txt-xs txt-muted">&lt;1m: <span class="cloze">60</span> · 1–12m: <span class="cloze">70</span> · &gt;10a: <span class="cloze">90</span> mmHg</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Bolo Cristaloides Balanceados</div>
+            <div class="stat-val txt-primary"><span class="cloze">10–20 mL/kg</span></div>
+            <div class="txt-xs txt-muted">En 5–20 min; <span class="cloze">5–10 mL/kg</span> si cardiogénico</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Acceso Intraóseo (IO)</div>
+            <div class="stat-val txt-warning">Si falla VVP en <span class="cloze">≤ 90 s</span></div>
+            <div class="txt-xs txt-muted">Tibia proximal / fémur distal (<span class="cloze">18G / 15G</span>)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">ATB en Shock Séptico</div>
+            <div class="stat-val txt-error">Dentro de <span class="cloze">&lt; 1 hora</span></div>
+            <div class="txt-xs txt-muted">Cultivos <span class="cloze">NO retrasan</span> primera dosis</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Phoenix Sepsis (JAMA 2024)</div>
+            <div class="stat-val txt-primary">Score <span class="cloze">≥ 2 pts</span></div>
+            <div class="txt-xs txt-muted">Shock séptico: + CV <span class="cloze">≥ 1 pt</span> (lactato ≥5 / PAM / vasoact.)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Anafilaxia (1ª Línea Única)</div>
+            <div class="stat-val txt-error">Adrenalina <span class="cloze">0,01 mg/kg IM</span></div>
+            <div class="txt-xs txt-muted">1:1000 muslo (máx <span class="cloze">0,5 mg</span>) · rep c/5–15 min</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Vasoactivos (SSC 2026)</div>
+            <div class="stat-val txt-success"><span class="cloze">Adrenalina / Noradrenalina</span></div>
+            <div class="txt-xs txt-muted">Inicio precoz incluso por <span class="cloze">VVP / IO</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de Estabilización Inicial en 5 Pasos (Hora Dorada · Nivel Tx Inicial)</div>
+        <div class="stack-sm txt-xs">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div><strong>Reconoce en 30 s (TEP + ABCDE):</strong> Apariencia (irritable/letárgico), Respiración (taquipnea sin crépitos = compensación metabólica), Circulación (piel moteada, llene capilar &gt;2 s, pulsos filiformes, taquicardia). Administra <span class="cloze">O₂ 100%</span> por mascarilla no recirculación y monitor ECG/SpO₂/PA.</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div><strong>Acceso vascular rápido + HGT inmediato:</strong> Instala 2 VVP gruesas; si no se logra en <span class="cloze">90 segundos</span> (o 2 intentos) en shock descompensado, instala <strong>osteoclisis (IO)</strong>. Toma <strong>hemoglucotest</strong>, lactato, gases, ELP y hemocultivos (si sepsis) en la misma punción.</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div><strong>Identifica el tipo de shock ANTES de sobre-infundir:</strong> ¿Es <em>anafilaxia</em> (→ <span class="cloze">adrenalina IM inmediata</span>)? ¿<em>Obstructivo</em> (→ descompresión neumotórax / PGE₁ en RN)? ¿<em>Cardiogénico</em> (hepatomegalia, galope, crépitos → <strong>"Stop the Bolus"</strong>, solo 5–10 mL/kg lento)? ¿<em>Hemorrágico</em> (→ 1 bolo 20 mL/kg y sangre 1:1:1)?</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div><strong>Reanimación con fluidos balanceados y reevaluación dinámica:</strong> En hipovolémico/séptico con UPC disponible, bolos de <span class="cloze">10–20 mL/kg</span> de <strong>cristaloide balanceado (RL / Plasma-Lyte)</strong> en 5–20 min (hasta 40–60 mL/kg en 1ª h), palpando <strong>borde hepático</strong> y auscultando <strong>pulmones/galope</strong> tras cada bolo.</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div><strong>Terapia tiempo-dependiente + Derivación a UPC:</strong> En sepsis: <strong>ATB EV &lt;1 h</strong> + vasoactivo precoz (<strong>adrenalina</strong> en shock frío, <strong>noradrenalina</strong> en shock caliente) por VVP/IO diluida si refractario. Sospecha <strong>crisis suprarrenal</strong> (↓Na, ↑K, ↓glicemia) → <strong>hidrocortisona EV</strong>. Gestiona traslado medicalizado a UPC pediátrica.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error">🚨 Banderas Rojas — "No te puedes equivocar"</div>
+          <ul>
+            <li><strong>Púrpura petequial/equimótica + fiebre + shock:</strong> <span class="cloze">Meningococcemia</span> → Ceftriaxona EV inmediata (NO esperar PL).</li>
+            <li><strong>Hepatomegalia creciente, ritmo de galope o crépitos tras 1er bolo:</strong> <span class="cloze">Shock cardiogénico / sobrecarga</span> → DETENER bolos, pedir ECG/eco, evaluar inótropo/furosemida.</li>
+            <li><strong>Shock refractario a fluidos/catecolaminas + ↓Na + ↑K + ↓glicemia:</strong> <span class="cloze">Crisis suprarrenal</span> (HSC/Addison/corticoterapia crónica) → Hidrocortisona estrés inmediata.</li>
+            <li><strong>RN 5–14 días con shock súbito + acidosis severa + pulsos femorales ausentes:</strong> <span class="cloze">Cardiopatía ductus-dependiente</span> (CoAo/SHCI) → iniciar <strong>PGE₁</strong>.</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning">🎯 Perlas Anti-Trampa EUNACOM / UC</div>
+          <ul>
+            <li><strong>Hipoglicemia e hipocalcemia:</strong> Causas reversibles que perpetúan refractariedad a catecolaminas — corregir siempre en el primer minuto.</li>
+            <li><strong>Anafilaxia SIN piel (10–20%):</strong> Hipotensión brusca tras alérgeno conocido basta para el diagnóstico (Manual UC Tabla 3 p. 238); <strong>clorfenamina/corticoides NUNCA sustituyen adrenalina IM</strong>.</li>
+            <li><strong>Hemoglobina normal en hemorragia aguda:</strong> Tarda horas en equilibrarse; reanima por clínica de perfusión, NO por hematocrito inicial.</li>
+            <li><strong>FPIES (Manual UC p. 239):</strong> Alergia no IgE (leche/soya/arroz) con vómitos 1–4 h post-ingesta → shock hipovolémico + neutrofilia que imita sepsis (¡NO requiere adrenalina, sí fluidos!).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y TIPOS ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología Accionable: ¿Por qué el niño compensa y colapsa de golpe?</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Ecuación de Entrega de O₂</div>
+            <p><code>DO₂ = GC × CaO₂</code> y <code>GC = FC × VS</code>. Shock = falla circulatoria aguda en entregar O₂ y sustratos suficientes a los tejidos → metabolismo anaerobio → <strong>hiperlactatemia y acidosis metabólica</strong>.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Reserva Miocárdica Limitada</div>
+            <p>El lactante tiene volumen sistólico casi fijo: eleva el gasto cardíaco casi exclusivamente aumentando la <span class="cloze">frecuencia cardíaca (FC)</span> y la <span class="cloze">resistencia vascular sistémica (RVS)</span> (vasoconstricción periférica intensa).</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Colapso Tardío y Abrupto</div>
+            <p>Sostiene la PA normal hasta perder <span class="cloze">≥30%</span> del volumen circulante (UC p. 731). Cuando se agotan los mecanismos compensatorios, cae la PA y aparece <span class="cloze">bradicardia</span> (&gt;45% pérdida), antesala inmediata del PCR.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Clasificación Fisiopatológica Maestra (5 Tipos de Shock Pediátrico)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Mecanismo y Perfil (Precarga / GC / RVS)</th>
+                <th>Causas Pediátricas Clave</th>
+                <th>Manejo Inicial Diferencial</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold txt-primary">Hipovolémico<br><span class="txt-xs txt-muted">(Más frecuente en pediatría)</span></td>
+                <td><strong>↓ Precarga</strong> · ↓ GC · ↑↑ RVS.<br>Extremidades frías, pulsos débiles, presión de pulso estrecha.</td>
+                <td><strong>No hemorrágico:</strong> diarrea/GEA, vómitos, CAD, quemaduras, <span class="cloze">FPIES</span> (UC p. 239).<br><strong>Hemorrágico:</strong> politrauma, rotura esplénica/hepática, HDA/HDB.</td>
+                <td>No hemorrágico: bolos <span class="cloze">20 mL/kg</span> cristaloide balanceado (hasta 60 mL/kg).<br>Hemorrágico: 1 bolo 20 mL/kg → <span class="cloze">GR/PFC/Plaq 1:1:1</span> + TXA &lt;3 h.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">Distributivo<br><span class="txt-xs txt-muted">(Séptico / Anafiláctico / Neurogénico)</span></td>
+                <td><strong>Vasoplejía (↓↓ RVS)</strong> + fuga capilar + depresión miocárdica variable.<br>Séptico puede ser <strong>frío</strong> (más común en niños) o <strong>caliente</strong>.</td>
+                <td><strong>Séptico:</strong> meningococo, neumococo, <em>S. aureus</em>, Gram(-), PIMS.<br><strong>Anafiláctico:</strong> alimentos (leche/maní), fármacos, venenos.<br><strong>Neurogénico:</strong> lesión medular alta (bradicardia + hipotensión).</td>
+                <td>Séptico: <span class="cloze">ATB &lt;1 h</span> + bolos balanceados cautos + <strong>adrenalina/noradrenalina</strong>.<br>Anafiláctico: <span class="cloze">Adrenalina IM 0,01 mg/kg</span> + SF 20 mL/kg.<br>Neurogénico: fluidos + noradrenalina.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-warning">Cardiogénico</td>
+                <td><strong>Falla de bomba (↓↓ GC)</strong> · ↑↑ Precarga · ↑↑ RVS.<br><strong>Hepatomegalia</strong>, galope S3, ingurgitación yugular, crépitos/EPA.</td>
+                <td>Cardiopatía congénita, <span class="cloze">miocarditis viral</span>, PIMS/Kawasaki, arritmias (<span class="cloze">TPSV &gt;220 lpm</span>), intoxicación bloqueadores Ca/β.</td>
+                <td><strong>"Stop the Bolus":</strong> si prueba de volumen, máx <span class="cloze">5–10 mL/kg</span> lento en 15–20 min; inótropo (adrenalina/milrinona), furosemida si EPA, cardiovertir arritmia.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">Obstructivo</td>
+                <td><strong>Bloqueo mecánico del llenado o vaciamiento</strong> · ↓↓ GC · ↑↑ RVS.<br>Empeora rápidamente si no se libera la obstrucción física.</td>
+                <td><span class="cloze">Neumotórax a tensión</span>, taponamiento cardíaco, TEP masivo, <span class="cloze">CC ductus-dependiente</span> (CoAo crítica, SHCI en RN).</td>
+                <td>Liberar causa física YA: descompresión aguja <span class="cloze">5° EIC LAA</span>, pericardiocentesis, trombólisis TEP, <span class="cloze">PGE₁ EV</span> en RN ductus-dependiente.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Disociativo / Endocrino</td>
+                <td>Incapacidad de transporte/entrega de O₂ o pérdida de tono vascular por déficit hormonal.</td>
+                <td>Intoxicación por <span class="cloze">CO</span> o metahemoglobinemia, anemia severa (Hb &lt;4–5 g/dL), <span class="cloze">crisis suprarrenal</span> (HSC 21-OH, Addison).</td>
+                <td>O₂ 100% / azul de metileno; GR 5–10 mL/kg lento; <span class="cloze">Hidrocortisona estrés EV/IM</span> + SF + dextrosa (UC p. 196).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Factores de Riesgo que Modifican Conducta vs Vigilancia Estrecha</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">FR que CAMBIAN Conducta Inmediata</div>
+            <ul>
+              <li><strong>Edad &lt;1–3 meses:</strong> Alto riesgo sepsis grave / CC ductus-dependiente (cubrir <em>SGB, E. coli, Listeria</em> + considerar PGE₁).</li>
+              <li><strong>Inmunosupresión / neutropenia / asplenia / catéter central:</strong> Cobertura antipseudomónica + anti-MRSA inmediata (&lt;1 h).</li>
+              <li><strong>Cardiopatía previa / sospecha miocarditis / desnutrición severa:</strong> Restringir bolos a <span class="cloze">5–10 mL/kg</span> por altísimo riesgo de edema pulmonar.</li>
+              <li><strong>Uso crónico de corticoides (&gt;14 d) o HSC conocida:</strong> Riesgo de insuficiencia suprarrenal → agregar <strong>hidrocortisona de estrés</strong>.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">FR de Vigilancia / Reconocimiento Difícil</div>
+            <ul>
+              <li><strong>Exposición SARS-CoV-2 hace 3–6 semanas (UC p. 252):</strong> Pensar en <strong>PIMS/SIM</strong> (shock mixto vasopléjico + disfunción ventricular en hasta 80% de los graves).</li>
+              <li><strong>Lactante con atopia / introducción leche o sólidos:</strong> Vigilar <strong>anafilaxia</strong> (inmediata IgE) vs <strong>FPIES</strong> (1–4 h no IgE, shock hipovolémico).</li>
+              <li><strong>Ausencia de UCI pediátrica en el centro (entorno rural/baja complejidad):</strong> Titular bolos con extrema cautela si el niño NO está hipotenso (evitar edema pulmonar sin soporte ventilatorio).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA, TEP Y PHOENIX ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Reconocimiento Clínico: Shock Compensado vs Descompensado y Frío vs Caliente</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Estadios del Shock Pediátrico (Manual UC p. 731 + PALS)</div>
+            <ul>
+              <li><strong>Compensado (PA normal · pérdida &lt;30%):</strong> <span class="cloze">Taquicardia</span> (primer signo!), irritabilidad/ansiedad, piel fría/pálida/moteada, llene capilar <span class="cloze">&gt;2 seg</span>, pulsos periféricos débiles (centrales presentes), taquipnea, presión de pulso estrecha.</li>
+              <li><strong>Descompensado / Hipotensivo (pérdida 30–45%):</strong> <span class="cloze">Hipotensión</span> para la edad, taquicardia extrema, letargia/baja respuesta al dolor, pulsos periféricos ausentes, oliguria (<span class="cloze">&lt;1 mL/kg/h</span>), acidosis láctica.</li>
+              <li><strong>Pre-paro / Irreversible (&gt;45%):</strong> <span class="cloze">Bradicardia</span>, coma, pulsos centrales débiles/ausentes, anuria, gasping.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Shock Séptico Frío vs Caliente (Guía de Vasoactivos)</div>
+            <ul>
+              <li><strong>Shock Frío (vasoconstricción · más común en lactantes/niños):</strong> Extremidades frías/moteadas, llene capilar <span class="cloze">&gt;3 s</span>, pulsos débiles, presión de pulso estrecha (↓GC + ↑RVS) → 1ª línea: <span class="cloze">Adrenalina</span>.</li>
+              <li><strong>Shock Caliente (vasoplejía · más común en adolescentes/hospital):</strong> Extremidades tibias/rubicundas, llene capilar <span class="cloze">&lt;1 s (flash)</span>, pulsos saltones, presión de pulso amplia (↓PAD, ↓↓RVS) → 1ª línea: <span class="cloze">Noradrenalina</span>.</li>
+              <li><em>Nota POCUS / SSC 2026:</em> El examen físico solo tiene precisión moderada para distinguir GC alto vs bajo; el <strong>ecocardiograma bedside</strong> ayuda a titular inótropos vs vasopresores.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Criterios Internacionales Phoenix de Sepsis y Shock Séptico Pediátrico (JAMA 2024 · <code>PMID 38245889</code>)</div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Nuevo Estándar Mundial (&lt;18 años, excluyendo RN hospitalizados al nacer / pretérmino &lt;37 sem):</strong> Reemplaza los criterios IPSCC 2005 basados en SIRS y elimina el término "sepsis grave".<br>
+          • <strong>Sepsis:</strong> Infección sospechada/confirmada + <span class="cloze">Phoenix Sepsis Score ≥ 2 puntos</span> (mortalidad 7,1% altos recursos / 28,5% bajos recursos).<br>
+          • <strong>Shock Séptico:</strong> Sepsis + <span class="cloze">≥ 1 punto Cardiovascular</span> (mortalidad 10,8% altos recursos / 33,5% bajos recursos).
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sistema (Máx pts)</th>
+                <th>0 puntos</th>
+                <th>1 punto</th>
+                <th>2 puntos</th>
+                <th>3 puntos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Respiratorio (0–3)</td>
+                <td>PaO₂/FiO₂ ≥400 o SpO₂/FiO₂ ≥292</td>
+                <td>PaO₂/FiO₂ <span class="cloze">&lt;400</span> o SpO₂/FiO₂ <span class="cloze">&lt;292</span> con soporte resp.</td>
+                <td>PaO₂/FiO₂ 100–200 o SpO₂/FiO₂ 148–220 <strong>en VMI</strong></td>
+                <td>PaO₂/FiO₂ <span class="cloze">&lt;100</span> o SpO₂/FiO₂ <span class="cloze">&lt;148</span> <strong>en VMI</strong></td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">Cardiovascular (0–6)<br><span class="txt-xs txt-muted">(Suma de 3 ítems)</span></td>
+                <td>0 vasoactivos · Lactato &lt;5 · PAM normal p/edad</td>
+                <td><strong>+1:</strong> <span class="cloze">1 vasoactivo</span> · <strong>+1:</strong> Lactato <span class="cloze">5–10,9</span> mmol/L · <strong>+1:</strong> PAM baja p/edad*</td>
+                <td><strong>+2:</strong> <span class="cloze">≥2 vasoactivos</span> · <strong>+2:</strong> Lactato <span class="cloze">≥11</span> mmol/L · <strong>+2:</strong> PAM muy baja*</td>
+                <td><em>Máximo combinado = 6 pts</em></td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Coagulación (0–2)<br><span class="txt-xs txt-muted">(Tope 2 pts)</span></td>
+                <td>Todos normales</td>
+                <td colspan="3"><strong>+1 punto por cada uno (máx 2):</strong> Plaquetas <span class="cloze">&lt;100.000/µL</span> · INR <span class="cloze">&gt;1,3</span> · Dímero-D <span class="cloze">&gt;2 mg/L FEU</span> · Fibrinógeno <span class="cloze">&lt;100 mg/dL</span>.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Neurológico (0–2)</td>
+                <td>GCS &gt;10 y pupilas reactivas</td>
+                <td><span class="cloze">GCS ≤ 10</span></td>
+                <td><span class="cloze">Pupilas fijas bilaterales</span></td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="txt-xs txt-muted"><strong>*Cortes de PAM Phoenix (mmHg) [1 pt / 2 pts]:</strong> &lt;1m: 17–30 / &lt;17 · 1–11m: 25–38 / &lt;25 · 1–&lt;2a: 31–43 / &lt;31 · 2–&lt;5a: 32–44 / &lt;32 · 5–&lt;12a: 36–48 / &lt;36 · 12–17a: 38–51 / &lt;38.</div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">3. Criterios Diagnósticos Especiales (Manual UC)</div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Anafilaxia (Manual UC Tabla 3 p. 238 — basta 1 criterio)</div>
+            <ol>
+              <li>Inicio agudo en <strong>piel/mucosas</strong> + compromiso <strong>respiratorio</strong> O <strong>cardiovascular</strong> (hipotensión, hipotonía, síncope).</li>
+              <li><strong>≥2 sistemas</strong> tras posible alérgeno (piel/mucosas, respiratorio, CV, <strong>gastrointestinal</strong> [vómitos, dolor abdominal]).</li>
+              <li><strong>Hipotensión aislada</strong> tras exposición a <strong>alérgeno conocido</strong> (¡incluso sin urticaria!).</li>
+            </ol>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Crisis Suprarrenal Primaria (Manual UC pp. 196–197)</div>
+            <p>Shock o deshidratación inexplicable + tríada clásica: <span class="cloze">Hiponatremia + Hiperkalemia + Hipoglicemia</span> + acidosis metabólica (± hiperpigmentación o genitales ambiguos en HSC).</p>
+          </div>
+        </div>
+
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">4. Estudio Diagnóstico 1ª Línea y Errores Frecuentes</div>
+          <ul>
+            <li><strong>Al lado de la cama (0–5 min):</strong> <span class="cloze">HGT</span>, gases venosos/arteriales + <strong>lactato</strong>, ELP + Ca²⁺ iónico, ECG (descartar TPSV/miocarditis/hiperK), eFAST/POCUS cardíaco.</li>
+            <li><strong>Laboratorio inicial:</strong> Hemograma, coagulación (INR/TTPK/fibrinógeno/D-dímero), creatinina, pruebas hepáticas, PCR/PCT, grupo y Rh (si trauma/hemorragia), <strong>2 hemocultivos</strong> (si sepsis).</li>
+            <li><strong>Muestra crítica pre-corticoide (si crisis adrenal):</strong> Cortisol, ACTH, renina, 17-OHP (<strong>sin retrasar hidrocortisona</strong>).</li>
+            <li><strong>Pruebas que NO sirven / Trampas:</strong> <span class="cloze">Hematocrito inicial</span> normal no descarta shock hemorrágico · <span class="cloze">SpO₂</span> poco fiable con vasoconstricción extrema · <span class="cloze">PL contraindicada</span> en inestabilidad hemodinámica/coagulopatía.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRATAMIENTO Y DERIVACIÓN ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Reanimación Inicial con Fluidos y Vasoactivos (Calibrado a Nivel Tx: Inicial)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Fluidoterapia Basada en Evidencia (SSC 2026 · <code>PMID 41869844</code>)</div>
+            <ul>
+              <li><strong>Elección de fluido:</strong> Preferir <span class="cloze">cristaloides balanceados</span> (Ringer Lactato / Plasma-Lyte) sobre SF 0,9% en shock séptico (menos acidosis hiperclorémica y menor LRA). <em>Usar SF 0,9% si hiponatremia, hiperK severa o TEC/HIC.</em></li>
+              <li><strong>Dosis por bolo:</strong> <span class="cloze">10–20 mL/kg</span> en 5–20 min; máx <strong>40–60 mL/kg</strong> en la 1ª hora solo si hay UPC/soporte ventilatorio disponible.</li>
+              <li><strong>Reevaluación obligatoria tras cada bolo:</strong> Palpar <strong>borde hepático</strong>, auscultar <strong>crépitos/galope</strong>, medir FC, llene capilar, sensorio y diuresis (<span class="cloze">≥1 mL/kg/h</span>).</li>
+              <li><strong>Cardiogénico / Miocarditis / Desnutrición severa:</strong> Bolo cauteloso <span class="cloze">5–10 mL/kg</span> lento (15–20 min) o detener fluidos.</li>
+              <li><strong>Hemorrágico (Manual UC p. 731):</strong> Uso <strong>restrictivo</strong> de cristaloides (1 bolo 20 mL/kg) → paso rápido a <span class="cloze">10–20 mL/kg GR + PFC + plaquetas (1:1:1)</span> + TXA 15 mg/kg &lt;3 h.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Vasoactivos Precoces (Incluso por VVP / IO Diluida)</div>
+            <ul>
+              <li><strong>Cuándo iniciar:</strong> Shock refractario tras 40–60 mL/kg de fluidos, signos precoces de sobrecarga o hipotensión severa amenazante (<strong>SSC 2026:</strong> no esperar acceso central para iniciar).</li>
+              <li><strong>Adrenalina (1ª línea shock frío / cardiogénico hipotenso):</strong> <span class="cloze">0,05–0,3 mcg/kg/min</span> (inótropo + vasopresor dosis-dependiente).</li>
+              <li><strong>Noradrenalina (1ª línea shock caliente / vasopléjico / neurogénico):</strong> <span class="cloze">0,05–0,3 mcg/kg/min</span> (potente α₁-agonista).</li>
+              <li><strong>Dopamina:</strong> Desplazada a última línea (mayor mortalidad y arritmias vs adrenalina/noradrenalina).</li>
+              <li><strong>Milrinona (inodilatador):</strong> Solo en shock cardiogénico frío-húmedo <em>normotenso</em> en UPC (evitar si hipotenso!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Fármacos Tiempo-Dependientes Específicos por Etiología</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Escenario</th>
+                <th>Fármaco y Dosis Exacta</th>
+                <th>Notas Clínicas y Seguridad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold txt-error">Shock Séptico</td>
+                <td><strong>ATB EV &lt;1 h:</strong><br>• &gt;1m comunidad: <span class="cloze">Ceftriaxona 100 mg/kg/d</span> (± Vancomicina 15 mg/kg c/6h si sospecha MRSA/SNC o Clindamicina si shock tóxico).<br>• &lt;1m: <span class="cloze">Ampicilina + Cefotaxima</span>.</td>
+                <td>Tomar 2 hemocultivos si no demora la 1ª dosis. Control de foco precoz (drenaje absceso/empiema). Corregir hipoglicemia (<span class="cloze">SG 10% 2 mL/kg</span>) e hipocalcemia.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-error">Shock Anafiláctico<br><span class="txt-xs txt-muted">(Manual UC p. 241)</span></td>
+                <td><strong>Adrenalina 1:1000 (1 mg/mL) IM:</strong> <span class="cloze">0,01 mg/kg</span> (0,01 mL/kg, máx <span class="cloze">0,5 mg</span>) cara anterolateral muslo.<br>Auto-inyector: <span class="cloze">0,15 mg</span> (10–25 kg) · <span class="cloze">0,3 mg</span> (&gt;25 kg).</td>
+                <td>Único fármaco que reduce mortalidad. Repetir c/<span class="cloze">5–15 min</span>. Decúbito supino + piernas elevadas + bolo SF 20 mL/kg. Coadyuvantes (salbutamol, H1/corticoides) son 2ª línea. Observar <span class="cloze">≥4–6 h</span> (reacción bifásica).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-warning">Crisis Suprarrenal / Shock Refractario<br><span class="txt-xs txt-muted">(Manual UC pp. 196–197)</span></td>
+                <td><strong>Hidrocortisona EV/IM bolo:</strong> <span class="cloze">50–100 mg/m²</span> o por edad (Tabla 8 UC):<br>• &lt;3 años: <span class="cloze">25 mg</span> · 3–12 años: <span class="cloze">50 mg</span> · ≥12 años: <span class="cloze">100 mg</span>.<br>Luego c/6 h (10 / 12,5–25 / 25 mg).</td>
+                <td>Actividad gluco + mineralocorticoide (no requiere fludrocortisona aguda). Sumar bolos SF 0,9% 10–20 mL/kg + mantención SF/SG 5%. Monitorizar K⁺/ECG y evitar ascenso rápido de Na⁺.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-primary">Obstructivo (Neumotórax / CC)</td>
+                <td>• Neumotórax a tensión: aguja <span class="cloze">5° EIC LAA</span> → pleurostomía (UC p. 732).<br>• RN ductus-dependiente: <span class="cloze">PGE₁ 0,05–0,1 mcg/kg/min</span> EV.</td>
+                <td>Anticipar apneas con PGE₁ (preparar IOT). En taponamiento: pericardiocentesis eco-guiada + bolo suave puente.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error">⛔ Medidas y Fármacos PROHIBIDOS en el Manejo Inicial</div>
+          <ul>
+            <li><strong>NO retrasar Adrenalina IM</strong> en anafilaxia esperando efecto de clorfenamina o hidrocortisona.</li>
+            <li><strong>NO usar soluciones hipotónicas</strong> (SG 5% solo, SF 0,45%) para bolos de reanimación (riesgo hiponatremia y edema cerebral).</li>
+            <li><strong>NO usar almidones (HES) ni gelatinas</strong> en shock séptico (↑LRA y mortalidad).</li>
+            <li><strong>NO usar etomidato</strong> para SIR en shock séptico (suprime eje suprarrenal) ni <strong>propofol</strong> en inestable (vasoplejía grave); preferir <span class="cloze">ketamina</span>.</li>
+            <li><strong>NO insistir &gt;90 s con VVP</strong> en niño hipotenso/colapsado → pasar a <strong>IO</strong>.</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-success stack-sm txt-xs">
+          <div class="fw-bold txt-success">🚑 Criterios de Derivación a UPC y Complicaciones</div>
+          <ul>
+            <li><strong>Derivación obligatoria a UPC pediátrica (Seg = Derivar):</strong> Todo paciente con requerimiento de vasoactivos, &gt;40 mL/kg de bolos sin normalización, lactato persistente &gt;2–4 mmol/L, Phoenix ≥2, compromiso de conciencia o disfunción orgánica (LRA, CID, PARDS).</li>
+            <li><strong>Metas de estabilización pre-traslado:</strong> Llene capilar ≤2 s, pulsos simétricos, sensorio mejorando, FC en descenso, diuresis ≥1 mL/kg/h, normoglicemia, eutermia.</li>
+            <li><strong>Complicaciones a vigilar:</strong> Edema pulmonar / sobrecarga hídrica (↑mortalidad), LRA, CID/coagulopatía, acidosis hiperclorémica (por exceso SF), lesión tisular por extravasación de catecolamina (tratar con fentolamina local).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CALCULADORA INTERACTIVA ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Calculadora de Estabilización de Shock Pediátrico + Phoenix Sepsis Score</div>
+        <div class="grid grid-4 txt-xs">
+          <label class="col-stack">
+            <span class="fw-semi">Grupo de Edad</span>
+            <select id="sAgeGrp">
+              <option value="neo">&lt; 1 mes (RN)</option>
+              <option value="inf">1 – 11 meses</option>
+              <option value="tod" selected>1 – &lt;2 años</option>
+              <option value="pre">2 – &lt;5 años</option>
+              <option value="sch">5 – &lt;12 años</option>
+              <option value="ado">12 – 17 años</option>
+            </select>
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">Edad numérica (años, para PAS)</span>
+            <input type="number" id="sAgeY" min="0.1" max="17" step="0.5" value="1.5" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">Peso (kg)</span>
+            <input type="number" id="sKg" min="3" max="80" step="0.5" value="11" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">Tipo / Fenotipo de Shock</span>
+            <select id="sType">
+              <option value="sep_cold" selected>Séptico FRÍO (vasoconstricción)</option>
+              <option value="sep_warm">Séptico CALIENTE (vasopléjico)</option>
+              <option value="hypo">Hipovolémico no hemorrágico (GEA/FPIES)</option>
+              <option value="hemo">Hipovolémico HEMORRÁGICO (Trauma)</option>
+              <option value="anaph">Distributivo ANAFILÁCTICO</option>
+              <option value="cardio">CARDIOGÉNICO (Miocarditis / CC)</option>
+              <option value="adrenal">CRISIS SUPRARRENAL (↓Na/↑K/↓Glu)</option>
+              <option value="obstr">OBSTRUCTIVO (Neumotórax / Ductus)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-4 txt-xs">
+          <label class="col-stack">
+            <span class="fw-semi">PAS actual (mmHg)</span>
+            <input type="number" id="sPas" min="25" max="180" step="1" value="82" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">PAM actual (mmHg)</span>
+            <input type="number" id="sMap" min="15" max="130" step="1" value="54" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">Lactato (mmol/L)</span>
+            <input type="number" id="sLac" min="0.5" max="25" step="0.5" value="5.5" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">Vasoactivos activos</span>
+            <select id="sVaso">
+              <option value="0" selected>Ninguno (0)</option>
+              <option value="1">1 vasoactivo (+1 CV)</option>
+              <option value="2">≥2 vasoactivos (+2 CV)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="subcard txt-xs">
+          <div class="fw-semi" style="margin-bottom:6px;">Criterios adicionales (Sobrecarga / Disfunción orgánica Phoenix):</div>
+          <div class="grid grid-3">
+            <label class="chk-row"><input type="checkbox" id="chkOverload" /> Hepatomegalia / crépitos / galope</label>
+            <label class="chk-row"><input type="checkbox" id="chkNoIcu" /> Sin acceso inmediato a UPC/VMI</label>
+            <label class="chk-row"><input type="checkbox" id="chkResp1" /> Hipoxemia soporte resp. (+1 Resp)</label>
+            <label class="chk-row"><input type="checkbox" id="chkCoag1" /> Plaq &lt;100k o INR &gt;1,3 (+1 Coag)</label>
+            <label class="chk-row"><input type="checkbox" id="chkCoag2" /> ≥2 criterios coagulopatía (+2 Coag)</label>
+            <label class="chk-row"><input type="checkbox" id="chkNeuro1" /> GCS ≤10 (+1 Neuro)</label>
+          </div>
+        </div>
+
+        <div id="sTiles" class="grid grid-4 txt-xs"></div>
+        <div id="sPlan" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC / CLÁSICO VS SSC 2026 ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card">
+        <div class="sec-title">⚖️ Enfoque Clásico / Manual UC 3ª Ed. vs Consenso Phoenix 2024 &amp; SSC Pediatrics 2026</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspecto</th>
+                <th class="hl-uc">Enfoque Clásico / Manual UC 3ª Ed.</th>
+                <th class="hl-eu">Evidencia Vigente (Phoenix 2024 · SSC 2026)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Definición de Sepsis y Shock Séptico</td>
+                <td class="only-uc">Criterios <strong>IPSCC 2005</strong> basados en <strong>≥2 criterios SIRS</strong> (fiebre/hipotermia, taquicardia, taquipnea, leucocitos) + infección; distinguía <em>sepsis</em>, <em>sepsis grave</em> y <em>shock séptico</em>. Baja especificidad en urgencias.</td>
+                <td class="only-eunacom"><strong>Phoenix Sepsis Criteria (JAMA 2024, <code>PMID 38245889</code>):</strong> elimina SIRS y "sepsis grave". <strong>Sepsis</strong> = infección + <span class="cloze">Phoenix ≥2 pts</span> (4 sistemas). <strong>Shock séptico</strong> = sepsis + <span class="cloze">≥1 pt cardiovascular</span> (vasoactivo, lactato ≥5 o PAM baja p/edad).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Cristaloide de Elección en Bolos</td>
+                <td class="only-uc">Históricamente <strong>Suero Fisiológico 0,9%</strong> por disponibilidad universal (y sigue siendo 1ª opción en crisis suprarrenal p. 197, hiponatremia y TEC/HIC).</td>
+                <td class="only-eunacom"><strong>SSC Pediatrics 2026 (<code>PMID 41869844</code>):</strong> sugiere <span class="cloze">cristaloides balanceados</span> (Ringer Lactato / Plasma-Lyte) por sobre SF 0,9% en shock séptico para reducir acidosis hiperclorémica y LRA progresiva.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Volumen de Fluidos e Inicio de Vasoactivos</td>
+                <td class="only-uc">Esquema clásico rígido de dar hasta <strong>60 mL/kg</strong> antes de pensar en vasoactivos y esperar acceso venoso central.</td>
+                <td class="only-eunacom"><strong>SSC 2026:</strong> titulación prudente (10–20 mL/kg reevaluando sobrecarga y contexto de UPC) e <strong>inicio precoz de vasoactivos</strong> (<span class="cloze">adrenalina/noradrenalina</span>) incluso por <strong>VVP o IO</strong> diluida, sin esperar 40–60 mL/kg si hay refractariedad o sobrecarga.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Vasoactivo de 1ª Línea</td>
+                <td class="only-uc">Textos antiguos indicaban <strong>dopamina</strong> como primera línea en shock pediátrico refractario a volumen.</td>
+                <td class="only-eunacom"><strong>Dopamina desplazada:</strong> 1ª línea es <span class="cloze">Adrenalina</span> (shock frío / disfunción miocárdica) o <span class="cloze">Noradrenalina</span> (shock caliente / vasoplejía).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Anafilaxia y FPIES (Manual UC pp. 238–241)</td>
+                <td class="only-uc">Manual UC enfatiza <strong>Adrenalina IM 0,01 mg/kg</strong> (máx 0,5 mg; auto-inyector 0,15 mg en 10–25 kg y 0,3 mg &gt;25 kg) y diferencia claramente <strong>FPIES</strong> (reacción no IgE 1–4 h con shock hipovolémico que NO usa adrenalina).</td>
+                <td class="only-eunacom">Plena concordancia con guías WAO/EAACI/AAP: la adrenalina IM precoz es la <strong>única intervención que reduce mortalidad</strong>; observación mínima 4–6 h por reacción bifásica y alta con plan de acción + auto-inyector.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="fw-bold txt-sm">🎯 Evaluación Clínica Calibrada (Impacto 4 — 5 Casos)</div>
+          <div class="txt-xs txt-muted">Cubre Shock compensado, Sepsis Phoenix/SSC 2026, Anafilaxia IM, Cardiogénico ("Stop the Bolus") y Crisis Suprarrenal.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="pill tint-primary txt-primary mono" id="quizScoreText">0 / 5</span>
+          <button type="button" id="btnResetQuiz">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Comandos para Bitácora de Errores (eunacom_tools.py)</div>
+          <button type="button" id="btnCopyCli">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme toggle
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const next = cur ? (cur === 'dark' ? 'light' : 'dark') : (sysDark ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', next);
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Focus UC / EUNACOM
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    // Active Recall (Cloze)
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => {
+      if (!recallOn) return;
+      el.classList.toggle('revealed');
+      updateRecall();
+    }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // Shock + Phoenix Calculator
+    const PHOENIX_MAP = {
+      neo: { low: 30, vlow: 17, label: '<1m' },
+      inf: { low: 38, vlow: 25, label: '1–11m' },
+      tod: { low: 43, vlow: 31, label: '1–<2a' },
+      pre: { low: 44, vlow: 32, label: '2–<5a' },
+      sch: { low: 48, vlow: 36, label: '5–<12a' },
+      ado: { low: 51, vlow: 38, label: '12–17a' }
+    };
+
+    function calcShock() {
+      const grp = document.getElementById('sAgeGrp').value;
+      const ageY = Math.max(0.05, Math.min(17, parseFloat(document.getElementById('sAgeY').value) || 1.5));
+      const kg = Math.max(2.5, Math.min(80, parseFloat(document.getElementById('sKg').value) || 11));
+      const type = document.getElementById('sType').value;
+      const pas = Math.max(20, Math.min(200, parseFloat(document.getElementById('sPas').value) || 82));
+      const map = Math.max(10, Math.min(150, parseFloat(document.getElementById('sMap').value) || 54));
+      const lac = Math.max(0, Math.min(30, parseFloat(document.getElementById('sLac').value) || 0));
+      const vasoN = parseInt(document.getElementById('sVaso').value, 10) || 0;
+
+      const over = document.getElementById('chkOverload').checked;
+      const noIcu = document.getElementById('chkNoIcu').checked;
+      const resp1 = document.getElementById('chkResp1').checked ? 1 : 0;
+      const coag1 = document.getElementById('chkCoag1').checked;
+      const coag2 = document.getElementById('chkCoag2').checked;
+      const neuro1 = document.getElementById('chkNeuro1').checked ? 1 : 0;
+
+      // PALS Min SBP
+      let minPas = 90;
+      if (grp === 'neo') minPas = 60;
+      else if (grp === 'inf') minPas = 70;
+      else if (ageY <= 10) minPas = Math.round(70 + 2 * Math.floor(ageY));
+      const isHypo = pas < minPas;
+
+      // Phoenix CV Score
+      const mapThr = PHOENIX_MAP[grp];
+      const mapPts = map < mapThr.vlow ? 2 : (map <= mapThr.low ? 1 : 0);
+      const lacPts = lac >= 11 ? 2 : (lac >= 5 ? 1 : 0);
+      const cvPts = vasoN + lacPts + mapPts;
+      const coagPts = coag2 ? 2 : (coag1 ? 1 : 0);
+      const phoenixTotal = cvPts + resp1 + coagPts + neuro1;
+      const isPhoenixSepsis = phoenixTotal >= 2;
+      const isPhoenixShock = isPhoenixSepsis && cvPts >= 1;
+
+      // Fluid bolus & drug dosing
+      let bolusMlKg = 20;
+      let fluidName = 'Ringer Lactato / Balanceado';
+      if (type === 'cardio' || over) { bolusMlKg = 5; }
+      else if (noIcu && !isHypo && (type === 'sep_cold' || type === 'sep_warm')) { bolusMlKg = 10; }
+      else if (type === 'adrenal' || type === 'anaph') { fluidName = 'SF 0,9% (o balanceado)'; }
+      const bolusVol = Math.round(bolusMlKg * kg);
+      const bolusMax = Math.round(Math.min(bolusMlKg === 5 ? 10 : 20, 20) * kg);
+
+      const epiImMg = Math.min(0.5, +(kg * 0.01).toFixed(2));
+      const epiImMl = +(epiImMg).toFixed(2); // 1 mg/mL = 1:1000
+      const hydroMg = (grp === 'neo' || grp === 'inf' || ageY < 3) ? 25 : (ageY < 12 ? 50 : 100);
+      const bloodVol = Math.round(10 * kg);
+      const bloodVolHi = Math.round(20 * kg);
+      const txaMg = Math.min(1000, Math.round(15 * kg));
+      const dex10Ml = Math.round(2 * kg);
+
+      let shockState = isHypo ? 'DESCOMPENSADO (Hipotenso)' : 'COMPENSADO (PA normal)';
+      let stateCls = isHypo ? 'txt-error' : 'txt-warning';
+      let phoenixLabel = isPhoenixShock ? 'SHOCK SÉPTICO' : (isPhoenixSepsis ? 'SEPSIS' : 'No cumple Phoenix');
+      let phoenixCls = isPhoenixShock ? 'txt-error' : (isPhoenixSepsis ? 'txt-warning' : 'txt-success');
+
+      document.getElementById('sTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Estado Hemodinámico</div><div class="stat-val ${stateCls}">${shockState}</div><div class="txt-muted">PAS ${pas} vs mín PALS <strong>${minPas} mmHg</strong></div></div>
+        <div class="stat-tile"><div class="txt-muted">Phoenix Score (${mapThr.label})</div><div class="stat-val ${phoenixCls}">${phoenixTotal} pts · ${phoenixLabel}</div><div class="txt-muted">CV: <strong>${cvPts}</strong> (PAM ${mapPts} + Lac ${lacPts} + Vaso ${vasoN}) · PAM mín &gt;${mapThr.low}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Bolo Inicial Sugerido</div><div class="stat-val txt-primary">${over ? 'STOP BOLUS / ' : ''}${bolusVol}${bolusMax > bolusVol ? '–' + bolusMax : ''} mL</div><div class="txt-muted">${fluidName} (${bolusMlKg}${bolusMax > bolusVol ? '–10' : ''} mL/kg)</div></div>
+        <div class="stat-tile"><div class="txt-muted">Rescate Rápido (${kg} kg)</div><div class="stat-val txt-warning">SG 10%: ${dex10Ml} mL</div><div class="txt-muted">Adren IM: <strong>${epiImMg} mg</strong> (${epiImMl} mL) · HC: <strong>${hydroMg} mg</strong></div></div>
+      `;
+
+      const steps = [];
+      let title = '📋 CONDUCTA INICIAL RECOMENDADA';
+      let tint = 'tint-primary';
+
+      if (over || type === 'cardio') {
+        tint = 'tint-error';
+        title = '🚨 ALERTA SOBRECARGA / SHOCK CARDIOGÉNICO — "STOP THE BOLUS"';
+        steps.push(`<strong>DETENER bolos rápidos:</strong> Si se prueba volumen por precarga dudosa, máximo <strong>${Math.round(5*kg)}–${Math.round(10*kg)} mL (5–10 mL/kg)</strong> en 15–20 min auscultando pulmones y palpando hígado.`);
+        steps.push(`<strong>Soporte inotrópico precoz:</strong> <strong>Adrenalina 0,05–0,3 mcg/kg/min</strong> si hipotenso (o Milrinona en UPC si normotenso frío-húmedo) + <strong>Furosemida ${Math.round(kg)} mg EV</strong> si congestión/EPA.`);
+        steps.push(`<strong>Descartar causas corregibles:</strong> ECG 12 derivadas (TPSV/bloqueo), Eco bedside (miocarditis/CC/taponamiento) y <strong>PGE₁</strong> si RN &lt;14 días.`);
+      } else if (type === 'anaph') {
+        tint = 'tint-error';
+        title = '🚨 PROTOCOLO SHOCK ANAFILÁCTICO (Manual UC p. 241)';
+        steps.push(`<strong>1ª MEDIDA INMEDIATA:</strong> <strong>Adrenalina 1:1000 IM ${epiImMg} mg (${epiImMl} mL)</strong> en cara anterolateral del muslo (auto-inyector ${kg <= 25 ? '0,15 mg' : '0,3 mg'}). Repetir c/5–15 min si no responde.`);
+        steps.push(`<strong>Posición + Volumen:</strong> Decúbito supino con piernas elevadas, O₂ 100%, bolo <strong>SF 0,9% ${bolusVol} mL (20 mL/kg)</strong>; si refractario tras 2–3 dosis IM → infusión Adrenalina EV.`);
+        steps.push(`<strong>Coadyuvantes (2ª línea) + Observación:</strong> Salbutamol si broncoespasmo, antihistamínico/corticoide opcionales (NUNCA antes de adrenalina). Observar <strong>≥4–6 horas</strong> por bifásica.`);
+      } else if (type === 'hemo') {
+        tint = 'tint-error';
+        title = '🩸 SHOCK HEMORRÁGICO — REANIMACIÓN CONTROL DE DAÑOS (UC p. 731)';
+        steps.push(`<strong>Control hemorragia + 1 bolo restrictivo:</strong> Presión directa/torniquete + <strong>máx 1 bolo de ${bolusVol} mL (20 mL/kg)</strong> de cristaloide tibio.`);
+        steps.push(`<strong>Transfusión balanceada 1:1:1 precoz:</strong> <strong>GR ${bloodVol}–${bloodVolHi} mL + PFC ${bloodVol}–${bloodVolHi} mL + Plaquetas ${Math.round(5*kg)}–${bloodVol} mL</strong> + <strong>TXA ${txaMg} mg EV en 10 min</strong> (si &lt;3 h del trauma).`);
+        steps.push(`<strong>Evitar Tríada Letal:</strong> Mantas térmicas, fluidos tibios, Ca²⁺ iónico y activar cirugía pediátrica / GES N° 48.`);
+      } else if (type === 'adrenal') {
+        tint = 'tint-warning';
+        title = '⚡ PROTOCOLO CRISIS SUPRARRENAL (Manual UC pp. 196–197)';
+        steps.push(`<strong>Hidrocortisona de estrés INMEDIATA:</strong> <strong>${hydroMg} mg EV o IM</strong> (luego c/6 h según edad Tabla 8 UC). Tomar muestra crítica (cortisol/ACTH/ELP/glicemia) sin retrasar dosis.`);
+        steps.push(`<strong>Volumen y Glucosa:</strong> Bolo <strong>SF 0,9% ${Math.round(10*kg)}–${bolusVol} mL (10–20 mL/kg)</strong> en 1ª hora + si HGT &lt;50–60 mg/dL dar <strong>SG 10% ${dex10Ml} mL EV</strong>; luego mantención con SF 0,9% + SG 5%.`);
+        steps.push(`<strong>Electrolitos:</strong> Vigilar K⁺ (&gt;6 ECG; &gt;7 + ECG alterado → gluconato de calcio) y evitar corrección rápida de Na⁺.`);
+      } else if (type === 'obstr') {
+        tint = 'tint-error';
+        title = '🚧 SHOCK OBSTRUCTIVO — LIBERACIÓN MECÁNICA URGENTE';
+        steps.push(`<strong>Neumotórax a tensión:</strong> Descompresión inmediata con aguja en <strong>5° EIC línea axilar anterior</strong> (UC p. 732) SIN esperar radiografía → pleurostomía definitiva.`);
+        steps.push(`<strong>RN ductus-dependiente (&lt;14 d) / Taponamiento:</strong> Iniciar <strong>PGE₁ 0,05–0,1 mcg/kg/min</strong> EV (preparar IOT por apneas) o pericardiocentesis eco-guiada si derrame pericárdico.`);
+      } else if (type === 'sep_cold' || type === 'sep_warm') {
+        tint = isHypo || isPhoenixShock ? 'tint-error' : 'tint-warning';
+        const vasoDrug = type === 'sep_cold' ? 'Adrenalina (0,05–0,3 mcg/kg/min)' : 'Noradrenalina (0,05–0,3 mcg/kg/min)';
+        title = `🦠 SHOCK SÉPTICO (${type === 'sep_cold' ? 'FRÍO' : 'CALIENTE'}) — SSC PEDIATRICS 2026`;
+        steps.push(`<strong>ATB empírico en &lt;1 hora:</strong> Tomar 2 hemocultivos (sin retrasar) e iniciar <strong>${grp === 'neo' ? 'Ampicilina + Cefotaxima' : 'Ceftriaxona 100 mg/kg/d (± Vancomicina/Clindamicina si foco/SNC/MRSA)'}</strong>.`);
+        steps.push(`<strong>Fluidos balanceados prudentes:</strong> Administrar <strong>${bolusVol} mL (${bolusMlKg} mL/kg)</strong> de <strong>Ringer Lactato / Plasma-Lyte</strong> en 10–20 min ${noIcu ? '(precaución extrema sin UPC: reevaluar estrictamente y evitar exceso si no hipotenso)' : '(repetir hasta 40–60 mL/kg en 1ª h reevaluando hígado/pulmones tras cada bolo)'}.`);
+        steps.push(`<strong>Vasoactivo precoz (VVP/IO si no hay CVC):</strong> Si refractario a fluidos o hipotensión persistente → iniciar <strong>${vasoDrug}</strong>. Si refractario a catecolaminas → evaluar <strong>Hidrocortisona ${hydroMg} mg EV</strong>.`);
+      } else {
+        title = '💧 SHOCK HIPOVOLÉMICO NO HEMORRÁGICO (GEA / FPIES / PÉRDIDAS)';
+        steps.push(`<strong>Expansión isotónica:</strong> Bolo de <strong>${bolusVol} mL (20 mL/kg)</strong> de <strong>cristaloide balanceado (RL) o SF 0,9%</strong> en 5–15 min; repetir hasta normalizar perfusión (40–60 mL/kg) palpando hígado.`);
+        steps.push(`<strong>Corrección metabólica y causa:</strong> Verificar HGT (si &lt;60 → SG 10% ${dex10Ml} mL), ELP/bicarbonato; si sospecha FPIES (UC p. 239) → NO usar adrenalina, considerar ondansetrón EV y exclusión del gatillante.`);
+      }
+
+      const plan = document.getElementById('sPlan');
+      plan.className = `box-tint ${tint} stack-sm txt-xs`;
+      plan.innerHTML = `
+        <div class="row-between">
+          <span class="fw-bold txt-sm">${title}</span>
+          <span class="pill mono">IO si falla VVP &gt;90 s (${kg < 12 ? '18G' : '15G'})</span>
+        </div>
+        <ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>
+        <div class="txt-muted"><strong>Derivación UPC:</strong> Todo shock que requiera &gt;40 mL/kg, vasoactivos, hemoderivados o presente Phoenix ≥2 requiere traslado medicalizado a UPC pediátrica.</div>
+      `;
+    }
+
+    ['sAgeGrp','sAgeY','sKg','sType','sPas','sMap','sLac','sVaso','chkOverload','chkNoIcu','chkResp1','chkCoag1','chkCoag2','chkNeuro1'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcShock);
+      document.getElementById(id).addEventListener('change', calcShock);
+    });
+    calcShock();
+
+    // 5 Clinical Cases
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Lactante de 14 meses (10 kg) consulta por 3 días de diarrea acuosa profusa y vómitos. Está irritable, pálido, con extremidades frías y moteadas, FC 178 lpm, FR 44 rpm sin crépitos, llene capilar de 4 segundos, pulsos periféricos filiformes y presión arterial 84/56 mmHg (PAM 65 mmHg). ¿Cuál es el diagnóstico hemodinámico y la conducta inmediata correcta?',
+        options: [
+          'Deshidratación moderada sin shock porque la presión arterial es normal para su edad; indicar Plan B de SRO.',
+          'Shock hipovolémico COMPENSADO (PA sostenida por vasoconstricción hasta perder ≥30% volemia): O₂, acceso IV/IO inmediato, HGT y bolo de 200 mL (20 mL/kg) de cristaloide isotónico/balanceado en 5–15 min reevaluando perfusión.',
+          'Shock descompensado; administrar 200 mL de suero glucosado al 5% en bolo rápido.',
+          'Administrar furosemida 1 mg/kg EV y esperar resultados de electrolitos antes de iniciar fluidos.'
+        ],
+        correct: 1,
+        explain: 'Clásico EUNACOM y Manual UC p. 731: en niños la PA se mantiene normal por vasoconstricción intensa y taquicardia hasta perder ≥30% de la volemia. Taquicardia + llene capilar >2 s + extremidades frías/moteadas + pulsos débiles = SHOCK COMPENSADO → requiere bolo inmediato de 20 mL/kg de cristaloide isotónico (NUNCA glucosado solo para bolos).',
+        errEscenario: 'Lactante 14m con diarrea, FC 178, llene capilar 4s, extremidades frias y PA normal 84/56',
+        errPerla: 'PA normal NO descarta shock en pediatria (cae tras perder >=30% volemia): taquicardia + llene >2s + piel moteada = shock compensado -> bolo 20 mL/kg isotonico'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Escolar de 6 años (20 kg) previamente sano llega con fiebre 39,8 °C, letargia (GCS 11), petequias que no blanquean en tronco, extremidades muy frías, llene capilar 5 s, PA 76/44 mmHg (PAM 54), lactato 6,2 mmol/L y plaquetas 85.000/µL. Ya recibió 2 bolos de 20 mL/kg de Ringer Lactato en 30 min pero persiste frío, taquicárdico y con PA 78/46 mmHg. Según Phoenix 2024 y SSC Pediatrics 2026, ¿cuál es la conducta prioritaria?',
+        options: [
+          'Realizar punción lumbar inmediata antes de iniciar antibióticos y esperar instalación de catéter venoso central antes de iniciar dopamina.',
+          'Cumple criterios Phoenix de SHOCK SÉPTICO (score ≥2 + CV ≥1 por lactato ≥5): administrar Ceftriaxona EV inmediata (<1 h, sin retrasar por PL), iniciar Adrenalina en infusión precoz por VVP/IO diluida (fenotipo shock frío) y trasladar a UPC.',
+          'Infundir 60 mL/kg adicionales de almidón hidroxietilado (HES) porque aún no cumple hipotensión PALS (<82 mmHg).',
+          'Iniciar noradrenalina como primera línea única solo cuando la PAM baje de 36 mmHg.'
+        ],
+        correct: 1,
+        explain: 'Tiene infección invasiva (sospecha meningococcemia) + Phoenix Score ≥2 (Lactato ≥5 = +1 CV; Plaquetas <100k = +1 Coag) con ≥1 punto CV → SHOCK SÉPTICO (y además PAS 76 < mínimo PALS 70+12 = 82 mmHg). SSC Pediatrics 2026: ATB <1 h (PL contraindicada en shock/coagulopatía), cristaloides balanceados prudentes e inicio PRECOZ de adrenalina (shock frío) por VVP/IO sin esperar CVC.',
+        errEscenario: 'Escolar 6a febril con petequias, lactato 6,2, plaq 85k, PA 76/44 refractario a 40 mL/kg RL',
+        errPerla: 'Shock septico Phoenix (>=2 + CV>=1) + petequias: Ceftriaxona <1h (NO PL) + Adrenalina precoz por VVP/IO en shock frio (SSC 2026)'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Preescolar de 4 años (18 kg) con antecedente de alergia al maní ingiere accidentalmente una galleta en un cumpleaños. A los 10 minutos presenta urticaria generalizada, tos perruna con estridor, sibilancias difusas, palidez, hipotonía y PA 68/40 mmHg. ¿Cuál es la intervención prioritaria que salva la vida según el Manual UC (p. 241)?',
+        options: [
+          'Clorfenamina EV + hidrocortisona EV y observar 30 minutos antes de decidir adrenalina.',
+          'Adrenalina 1:1000 0,18 mg (0,18 mL) INTRAMUSCULAR inmediata en cara anterolateral del muslo (o auto-inyector 0,15 mg), decúbito supino + O₂ 100% + bolo SF 20 mL/kg, y observar ≥4–6 horas por riesgo de reacción bifásica.',
+          'Adrenalina 1:1000 0,5 mg en bolo endovenoso rápido sin diluir.',
+          'Salbutamol nebulizado + prednisolona oral y alta si cede el estridor en 1 hora.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 241: la adrenalina IM (0,01 mg/kg, máx 0,5 mg; auto-inyector 0,15 mg para 10–25 kg) es el ÚNICO tratamiento que disminuye la mortalidad en anafilaxia. Retrasarla por antihistamínicos o corticoides aumenta la mortalidad, y dar adrenalina 1:1000 EV en bolo sin diluir provoca arritmias letales. Observar ≥4 h por anafilaxia bifásica.',
+        errEscenario: 'Preescolar 4a (18 kg) con anafilaxia post-mani: urticaria, estridor, sibilancias e hipotension',
+        errPerla: 'Anafilaxia: Adrenalina 1:1000 IM 0,01 mg/kg (max 0,5 mg) en muslo INMEDIATA; antihistaminicos/corticoides NUNCA la retrasan; observar >=4-6h por bifasica'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Lactante de 8 meses (8 kg) con 4 días de cuadro respiratorio leve evoluciona en las últimas 12 horas con rechazo alimentario, palidez grisácea, sudoración fría, FC 195 lpm, FR 64 rpm, llene capilar 4 s y PA 72/48 mmHg. Se indica un primer bolo de 20 mL/kg de RL, tras lo cual el paciente empeora abruptamente: aumenta la disnea, SpO₂ cae a 86%, aparecen crépitos bibasales, ritmo de galope y el hígado se palpa a 4 cm bajo el reborde costal. ¿Qué diagnóstico debes sospechar y cuál es la conducta inmediata?',
+        options: [
+          'Shock séptico persistente; repetir dos bolos rápidos adicionales de 20 mL/kg de RL.',
+          'Shock CARDIOGÉNICO (probable miocarditis viral o cardiopatía): DETENER inmediatamente los bolos de fluido ("Stop the Bolus"), aportar O₂, solicitar ECG + Rx tórax + ecocardiograma urgente y coordinar inótropo (adrenalina/milrinona) + diurético en UPC.',
+          'Shock anafiláctico tardío; administrar adrenalina IM inmediata.',
+          'Shock hipovolémico por FPIES; indicar 40 mL/kg de SF 0,9%.'
+        ],
+        correct: 1,
+        explain: 'La miocarditis viral es la gran simuladora de sepsis/bronquiolitis en lactantes. El empeoramiento tras el 1er bolo con taquicardia desproporcionada, crépitos, ritmo de galope y hepatomegalia progresiva confirma SHOCK CARDIOGÉNICO → detener fluidos de inmediato y escalar a soporte inotrópico/UPC.',
+        errEscenario: 'Lactante 8m con empeoramiento brusco, crepitos, galope y hepatomegalia 4 cm tras 1er bolo de RL',
+        errPerla: 'Hepatomegalia creciente + galope + crepitos tras bolo de volumen = shock cardiogenico (miocarditis/CC) -> STOP THE BOLUS, ECG/Eco e inotropo en UPC'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Lactante varón de 3 semanas (3,8 kg) consulta por vómitos, rechazo alimentario, pérdida de peso y letargia. Al examen presenta signos de deshidratación grave, piel moteada, llene capilar 5 s y PA 52/30 mmHg que responde pobremente a 2 bolos de SF 0,9%. Los exámenes iniciales muestran Na⁺ 121 mEq/L, K⁺ 6,9 mEq/L, glicemia 38 mg/dL y acidosis metabólica. Según el Manual UC (pp. 195–197), ¿cuál es el diagnóstico y tratamiento específico salvavidas?',
+        options: [
+          'Estenosis hipertrófica del píloro; corregir con cloruro de potasio EV.',
+          'Crisis suprarrenal aguda (probable hiperplasia suprarrenal congénita perdedora de sal por déficit de 21-hidroxilasa): administrar Hidrocortisona 25 mg EV/IM inmediata, corregir hipoglicemia (SG 10% 2 mL/kg), continuar SF 0,9% y monitorizar ECG por hiperkalemia.',
+          'Sepsis tardía únicamente; contraindicado usar corticoides en neonatos.',
+          'Insuficiencia suprarrenal central; no requiere líquidos porque conserva mineralocorticoides.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 195–197: la HSC (95% déficit de 21-hidroxilasa) causa el 70% de la insuficiencia suprarrenal primaria pediátrica y debuta en varones a las 2–4 semanas con la tríada clásica: ↓Na⁺ + ↑K⁺ + ↓glicemia + shock refractario. Requiere Hidrocortisona de estrés (25 mg EV/IM en <3 años, Tabla 8 UC) + SG 10% + SF 0,9% + monitor ECG por K⁺ >6 mEq/L.',
+        errEscenario: 'Lactante 3 sem con shock refractario, Na 121, K 6,9, glicemia 38 y acidosis metabolica',
+        errPerla: 'Tríada ↓Na + ↑K + ↓glicemia + shock refractario en RN/lactante = crisis suprarrenal (HSC 21-OH) -> Hidrocortisona 25 mg EV/IM + SG 10% + SF 0,9% + ECG'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Shock (HOSP-21)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-21" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

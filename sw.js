@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-81bc86c6";
+const CACHE_NAME = "eunacom-fichas-a8f5ac4b";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -25,6 +25,9 @@ const PRECACHE_URLS = [
   "./Insuficiencia%20cardiaca%20y%20edema%20pulmonar.html",
   "./Emergencia%20hipertensiva.html",
   "./Quemaduras.html",
+  "./Shock.html",
+  "./Insuficiencia%20respiratoria%20aguda.html",
+  "./Politraumatismo.html",
   "./Atencion%20inmediata%20del%20RN.html",
   "./Cuidados%20del%20RN%20en%20Puerperio.html",
   "./Reanimacion%20neonatal%20NRP%202025.html",
