@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-19" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Dra. M. S. Peredo pp. 447–451; GNAPS pp. 466–467; Anexo pp. 756–763) · OT MINSAL 2023 · Pediatr Nephrol 2023" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-19 · Emergencia Hipertensiva Pediátrica — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08);
+      --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08);
+      --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09);
+      --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08);
+      --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22);
+      --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #1e293b;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14);
+        --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13);
+        --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13);
+        --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13);
+        --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30);
+        --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14);
+      --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13);
+      --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13);
+      --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13);
+      --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30);
+      --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--fg);
+      font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px;
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; padding: 2px 8px;
+      border-radius: 6px; border: 1px solid var(--border);
+    }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); }
+    .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); }
+    .txt-error   { color: var(--error); }
+    .txt-muted   { color: var(--muted); }
+    .txt-xs { font-size: 12px; }
+    .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; }
+    .fw-semi { font-weight: 600; }
+
+    button {
+      font-family: inherit; font-size: 12px; cursor: pointer;
+      color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.btn-active {
+      background: var(--primary); color: var(--primary-fg);
+      border-color: var(--primary); font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .seg-group button {
+      border: none; background: transparent; padding: 4px 9px;
+      border-radius: 6px; color: var(--muted); font-weight: 600;
+    }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+
+    .tabs {
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; background: transparent; border: none;
+      border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+      padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--card-border);
+      border-radius: 9px; padding: 10px 12px;
+    }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+
+    .cloze {
+      display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px;
+      transition: all 0.15s ease;
+    }
+    body.recall-mode .cloze:not(.revealed) {
+      background: var(--cloze-bg); color: transparent; user-select: none;
+      cursor: pointer; border: 1px dashed var(--cloze-bd);
+    }
+    body.recall-mode .cloze.revealed {
+      background: var(--tint-success-bg); color: var(--fg);
+      border: 1px solid var(--tint-success-bd); cursor: pointer;
+    }
+
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    body.focus-uc .hl-uc { outline: 2px solid var(--primary); outline-offset: 1px; }
+    body.focus-eunacom .hl-eu { outline: 2px solid var(--success); outline-offset: 1px; }
+
+    .recall-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px;
+    }
+    .link-btn {
+      background: none; border: none; padding: 0; text-decoration: underline;
+      font-weight: 600; color: var(--primary);
+    }
+
+    select, input[type="number"] {
+      padding: 5px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--fg); font-family: inherit; font-size: 12.5px;
+    }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box {
+      margin: 0; padding: 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--card-border);
+      overflow-x: auto; font-size: 12px; white-space: pre-wrap;
+    }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-19 · Imp 5</span>
+            <h1>Emergencia Hipertensiva Pediátrica</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Comp / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dra. M. S. Peredo pp. 447–451; GNAPS pp. 466–467; Anexo Flynn 2017 pp. 756–763) · OT MINSAL 2023 · Pediatr Nephrol 2023</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y Etiología</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica, DOB y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo EV/VO y Escenarios</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Calculadora PA &amp; Metas</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC / MINSAL vs Evidencia</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Regla Maestra EUNACOM / UC:</strong> Lo que define una <strong>Emergencia Hipertensiva</strong> NO es un número mágico único, sino una elevación severa de la PA (habitualmente <strong>≥p95 + 12 mmHg</strong> o ≥140/90 en ≥13a) acompañada de <strong>Daño Agudo de Órgano Blanco (DOB)</strong> (SNC/PRES, corazón/EPA, riñón/LRA, retina). Exige <strong>UCIP + fármacos EV en infusión continua</strong> con descenso <strong>controlado</strong> para evitar isquemia cerebral/retiniana.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Corte HTA Etapa 2</div>
+            <div class="stat-val txt-error"><span class="cloze">≥ p95 + 12</span> mmHg</div>
+            <div class="txt-xs txt-muted">o <span class="cloze">≥140/90</span> mmHg (elegir el menor)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta descenso primeras 6–8 h</div>
+            <div class="stat-val txt-primary"><span class="cloze">≤ 25%</span> reducción</div>
+            <div class="txt-xs txt-muted">Resto gradual hasta &lt;p95 en <span class="cloze">24–48 h</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">1ª Línea EV (Infusión UCIP)</div>
+            <div class="stat-val txt-success"><span class="cloze">Labetalol</span> / <span class="cloze">Nicardipino</span></div>
+            <div class="txt-xs txt-muted">Labetalol: evitar en <span class="cloze">asma</span> / ICC</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Fármaco PROSCRITO</div>
+            <div class="stat-val txt-error"><span class="cloze">Nifedipino SL</span></div>
+            <div class="txt-xs txt-muted">Caída brusca impredecible → isquemia</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Causa Secundaria en Ped.</div>
+            <div class="stat-val"><span class="cloze">&gt; 50–85%</span></div>
+            <div class="txt-xs txt-muted">Causa #1: <span class="cloze">Renal</span> (GNAPS / CAKUT / SHU)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">GNAPS → Emergencia HTA</div>
+            <div class="stat-val txt-warning"><span class="cloze">21,5%</span> (UC p. 466)</div>
+            <div class="txt-xs txt-muted">HTA 64% · Encefalopatía 4,6% · <span class="cloze">NO IECA</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Manguito correcto (UC)</div>
+            <div class="stat-val"><span class="cloze">40%</span> ancho / <span class="cloze">80–100%</span></div>
+            <div class="txt-xs txt-muted">Brazo <span class="cloze">derecho</span> · Confirmar auscultatorio</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Tamizaje PA (AAP / UC)</div>
+            <div class="stat-val"><span class="cloze">≥ 3 años</span> anual</div>
+            <div class="txt-xs txt-muted">&lt;3 años si tiene <span class="cloze">FR</span> · MAPA <span class="cloze">≥5 años</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Emergencia vs Urgencia HTA)</div>
+        <div class="stack-sm txt-xs">
+          <div class="step-item"><div class="step-num">1</div><div><strong>Confirmar PA real y medir en 4 extremidades:</strong> Usar manguito correcto (<span class="cloze">2/3 largo brazo</span> o ancho 40% circunferencia), confirmar por auscultación y descartar <strong>coartación aórtica</strong> (gradiente brazo derecho &gt; pierna <span class="cloze">&gt;20 mmHg</span>) y <strong>HTA reactiva por dolor/ansiedad/HIC</strong>.</div></div>
+          <div class="step-item"><div class="step-num">2</div><div><strong>Buscar Daño Agudo de Órgano Blanco (DOB):</strong> Evaluar SNC (convulsiones, sopor, cefalea explosiva, déficit focal, <strong><span class="cloze">parálisis facial</span></strong>, alteración visual), Corazón (galope, crépitos/EPA), Riñón (oliguria, hematuria) y <strong><span class="cloze">Fondo de ojo</span></strong> (papiledema, hemorragias).</div></div>
+          <div class="step-item"><div class="step-num">3</div><div><strong>Decidir vía y lugar según DOB:</strong> <strong>Con DOB = Emergencia</strong> → hospitalizar en <strong><span class="cloze">UCIP</span></strong>, línea arterial o PA c/3–5 min, fármaco <strong>EV en BIC</strong> (<span class="cloze">Labetalol</span> o <span class="cloze">Nicardipino</span>). <strong>Sin DOB = Urgencia</strong> → manejo <strong>VO</strong> controlado en 24–48 h (Captopril si sin estenosis renal/LRA, Amlodipino, Nifedipino LP o Clonidina).</div></div>
+          <div class="step-item"><div class="step-num">4</div><div><strong>Descenso estrictamente controlado:</strong> Reducir <strong><span class="cloze">≤25%</span> de la reducción planeada</strong> (o 1/3 del exceso sobre p95) en las primeras <strong><span class="cloze">6–8 horas</span></strong>; bajar el resto gradualmente hasta &lt;p95 en <strong><span class="cloze">24–48 horas</span></strong>. Tener bolo de SF listo ante caída excesiva (<em>overshoot</em>).</div></div>
+          <div class="step-item"><div class="step-num">5</div><div><strong>Estudio etiológico secundario + derivación:</strong> Pedir creatinina, ELP, GSA, hemograma/frotis/LDH (SHU), OC + IPC, C3/C4/ASO, ECG, Rx tórax, <strong>Eco renal Doppler</strong> y neuroimagen (RM si sospecha PRES); derivar a <strong>Nefrología / Cardiología Infantil</strong>.</div></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="fw-bold txt-error txt-sm">🚨 Banderas Rojas — "No te puedes equivocar"</div>
+          <ul>
+            <li><strong>Trampa mortal #1 (Tríada de Cushing / HIC):</strong> HTA + <span class="cloze">bradicardia</span> + respiración irregular en niño con TEC/tumor SNC = <strong>HTA compensatoria para mantener PPC</strong> → tratar HIC (cabeza 30°, SS hipertónico, neurocirugía); <strong>NO bajar agresivamente la PA</strong>.</li>
+            <li><strong>Trampa mortal #2 (Overshoot isquémico):</strong> Bajar la PA a normal en 1 hora (ej. con nifedipino SL) produce <strong><span class="cloze">ceguera cortical</span>, infarto cerebral de zona limítrofe, paraplejía o LRA</strong> por desplazamiento derecho de autorregulación.</li>
+            <li><strong>Trampa mortal #3 (Feocromocitoma + Betabloqueo):</strong> Dar propranolol/esmolol/labetalol sin <strong><span class="cloze">α-bloqueo previo</span></strong> (fentolamina/fenoxibenzamina) desencadena vasoconstricción α sin oposición → crisis hipertensiva mortal.</li>
+            <li><strong>Trampa mortal #4 (IECA en estenosis renal bilateral o GNAPS aguda):</strong> Precipitan caída brusca de TFG e <strong><span class="cloze">hiperkalemia</span></strong> (Manual UC p. 467).</li>
+          </ul>
+        </div>
+        <div class="box-tint tint-warning stack-sm txt-xs">
+          <div class="fw-bold txt-warning txt-sm">🎯 Perlas Anti-Trampa EUNACOM / UC</div>
+          <ul>
+            <li><strong>Parálisis facial periférica aislada</strong> en niño hipertenso es un signo clásico de <strong><span class="cloze">emergencia hipertensiva</span></strong> (edema del canal facial / isquemia del VII par) y suele revertir al controlar la PA.</li>
+            <li><strong>Síndrome de Encefalopatía Posterior Reversible (<span class="cloze">PRES</span>):</strong> Cefalea, convulsiones, alteraciones visuales y <strong>edema vasogénico parieto-occipital bilateral</strong> en RM cerebral FLAIR.</li>
+            <li>En <strong>GNAPS con hipervolemia</strong>, agregar siempre <strong><span class="cloze">Furosemida EV</span></strong> (1–2 mg/kg) junto al antihipertensivo EV: si no reduces volumen, la PA se vuelve refractaria.</li>
+            <li><strong>GES N° 21 HTA Primaria/Esencial</strong> en Chile solo cubre a personas de <strong><span class="cloze">≥15 años</span></strong>; los niños menores con HTA secundaria se derivan por red de especialidad (Nefrología/Cardiología).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y ETIOLOGÍA ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm txt-xs">
+        <div class="sec-title">Fisiopatología accionable: Autorregulación Cerebral y Daño Endotelial</div>
+        <div class="grid grid-3">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">1. Autorregulación Desplazada</div>
+            <p class="txt-xs">En HTA sostenida las arteriolas cerebrales se hipertrofian y desplazan la curva de autorregulación hacia la derecha. Si bajas la PA bruscamente a valores "normales", el flujo cerebral cae bajo el umbral crítico → <strong><span class="cloze">isquemia en zonas limítrofes</span></strong> y del nervio óptico (<em>Pediatr Nephrol</em> 2023).</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">2. Ruptura de Barrera (PRES / Necrosis Fibrinoide)</div>
+            <p class="txt-xs">Cuando la PA supera el límite superior de autorregulación, ocurre vasodilatación forzada, hiperperfusión, daño endotelial y extravasación plasmática → <strong>edema vasogénico (<span class="cloze">PRES</span>)</strong>, microangiopatía trombótica secundaria y retinopatía.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">3. Eje Renal / SRAA / Volumen (Manual UC p. 448)</div>
+            <p class="txt-xs">En pediatría predominan 3 motores: (a) <strong>Hipervolemia</strong> por retención de Na⁺/agua (GNAPS, LRA); (b) <strong>Activación SRAA</strong> por isquemia renal (estenosis arteria renal, CAKUT/cicatriz pielonefrítica); (c) <strong>Exceso simpático</strong> (feocromocitoma, retiro clonidina, drogas).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Etiologías de Emergencia Hipertensiva Pediátrica por Edad (&gt;50–85% Secundarias)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Edad</th><th>Causas Principales (Orden de Frecuencia)</th><th>Claves Semiológicas / Antecedentes (Manual UC pp. 448–449)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">RN y Lactante (&lt;1 año)</td>
+                <td><span class="cloze">Trombosis arteria renal</span> (catéter umbilical), <strong><span class="cloze">Coartación aórtica</span></strong>, displasia renal / CAKUT (ARPKD, valvas uretra posterior), DBP/corticoides.</td>
+                <td>Antecedente de <span class="cloze">catéter arterial umbilical</span>, prematurez &lt;32 sem, oligohidroamnios, pulsos femorales disminuidos, irritabilidad/rechazo alimentario.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Preescolar (1–6 años)</td>
+                <td><strong>Enfermedad renal parenquimatosa</strong> (<span class="cloze">GNAPS</span>, <span class="cloze">SHU</span>, cicatrices por RVU/ITU), <strong>HTA renovascular</strong> (displasia fibromuscular, NF-1, Takayasu), tumores (<span class="cloze">Wilms</span>, <span class="cloze">neuroblastoma</span>).</td>
+                <td>Hematuria/edema post-faringitis o diarrea con sangre (SHU), manchas <span class="cloze">café con leche</span> (NF-1), soplo en flanco/epigastrio, masa abdominal palpable.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Escolar (6–12 años)</td>
+                <td><strong><span class="cloze">GNAPS</span></strong> (#1 aguda en Chile), glomerulopatías (LES, PSH, IgA), CAKUT/ERC, renovascular (Sd. Aorta Media, Takayasu), endocrinas (<span class="cloze">feocromocitoma</span>, Cushing, HSC).</td>
+                <td>Eritema malar/púrpura, acné/estrías/hirsutismo, crisis de palpitaciones + sudoración + palidez (feocromocitoma), talla baja/Sd. Turner.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Adolescente (≥13 años)</td>
+                <td>Enfermedad renal/ERC, <strong>HTA esencial descompensada</strong> (obesidad), <strong>fármacos/tóxicos</strong> (<span class="cloze">corticoides</span>, inhibidores calcineurina, AINEs, estimulantes/cocaína, pseudoefedrina, <strong><span class="cloze">retiro brusco de clonidina</span></strong>), preeclampsia.</td>
+                <td>Preguntar SIEMPRE por medicamentos (TDAH, descongestionantes, ciclosporina/tacrolimús, ACO, energía/drogas) y test de embarazo en mujeres adolescentes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm txt-xs">
+        <div class="sec-title">Factores de Riesgo que obligan a medir PA en &lt;3 años (Manual UC p. 448)</div>
+        <div class="grid grid-2">
+          <ul>
+            <li>Prematuridad <span class="cloze">&lt;32 semanas</span>, PEG severo o peso nacimiento <span class="cloze">&lt;1.500 g</span>, complicación neonatal severa / catéter umbilical.</li>
+            <li>Cardiopatía congénita, ITU recurrente, hematuria, proteinuria, enfermedad renal conocida o malformación urológica (CAKUT).</li>
+          </ul>
+          <ul>
+            <li>Trasplante órgano sólido o médula ósea, neoplasia, uso de fármacos hipertensores, <strong>obesidad</strong>, hipertensión intracraneana.</li>
+            <li>Síndromes genéticos: <span class="cloze">NF-1</span>, esclerosis tuberosa, <span class="cloze">Sd. de Turner</span>, Sd. de Williams, Sd. de Alagille, hormonización trans.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA, DOB Y DX ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="grid grid-2">
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">Clasificación HTA Pediátrica (Manual UC p. 447 · AAP 2017)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Categoría</th><th>Niños 1–12 años *</th><th>Adolescentes ≥13 años</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="fw-bold txt-success">Normal</td><td><span class="cloze">&lt;p90</span></td><td><span class="cloze">&lt;120 / &lt;80</span> mmHg</td></tr>
+                <tr><td class="fw-bold txt-primary">PA Elevada</td><td>p90 a &lt;p95 o 120–129/&lt;80</td><td><span class="cloze">120–129 / &lt;80</span> mmHg</td></tr>
+                <tr><td class="fw-bold txt-warning">HTA Etapa 1</td><td>p95 a &lt;p95+12 o 130–139/80–89</td><td><span class="cloze">130–139 / 80–89</span> mmHg</td></tr>
+                <tr><td class="fw-bold txt-error">HTA Etapa 2</td><td><strong><span class="cloze">≥p95 + 12 mmHg</span></strong> o ≥140/90</td><td><strong><span class="cloze">≥140 / 90</span> mmHg</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="txt-muted">* Regla AAP/UC: en 1–12 años elegir siempre el <strong>menor valor de umbral</strong>. Crisis hipertensiva suele ocurrir en Etapa 2 severa (≥p95 + 12 a ≥p95 + 30 mmHg), pero en elevación aguda (ej. GNAPS) el DOB puede aparecer con cifras menores.</p>
+        </div>
+
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">Emergencia vs Urgencia Hipertensiva (Clínica DOB)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Característica</th><th>Emergencia HTA</th><th>Urgencia HTA</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="fw-bold">Daño Órgano Blanco</td><td class="txt-error fw-bold"><span class="cloze">PRESENTE</span> (riesgo vital/secuela)</td><td class="txt-warning fw-bold"><span class="cloze">AUSENTE</span></td></tr>
+                <tr><td class="fw-bold">Síntomas típicos</td><td><strong>&lt;6 a:</strong> <span class="cloze">irritabilidad extrema</span>, vómitos, convulsiones, sopor, ICC (UC p. 448). <strong>≥6 a:</strong> cefalea intensa, visión borrosa/ceguera, focalidad, <span class="cloze">parálisis VII par</span>, disnea/EPA, oliguria.</td><td>Asintomático o síntomas inespecíficos leves (cefalea leve, náuseas, epistaxis, ansiedad).</td></tr>
+                <tr><td class="fw-bold">Lugar y Vía</td><td><strong><span class="cloze">UCIP · Fármacos EV en BIC</span></strong></td><td>Urgencia/Sala · <strong><span class="cloze">Fármacos VO</span></strong></td></tr>
+                <tr><td class="fw-bold">Meta temporal</td><td><span class="cloze">≤25% en 6–8 h</span> → &lt;p95 en <span class="cloze">24–48 h</span></td><td>Descenso gradual en <span class="cloze">24–48 h</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Evaluación de Órgano Blanco y Estudio Diagnóstico Escalonado</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">1ª Línea Urgente (Descartar DOB y Causas Renales)</div>
+            <ul>
+              <li><strong>Examen físico dirigido:</strong> PA en 4 extremidades, Glasgow/focalidad/VII par, <strong><span class="cloze">fondo de ojo</span></strong> (papiledema, hemorragias en llama, exudados algodonosos), auscultación cardíaca/pulmonar (galope, crépitos), soplos abdominales/flancos y masas.</li>
+              <li><strong>Sangre y Orina:</strong> Creatinina, BUN, ELP (hipoK⁺ en hiperaldosteronismo/renovascular; hiperK⁺ en LRA), GSA, hemograma + <strong><span class="cloze">frotis + LDH</span></strong> (SHU / microangiopatía), <strong>Orina completa + IPC</strong> (hematuria dismórfica/proteinuria), <strong>C3, C4, ASO</strong> (si sospecha GNAPS), test embarazo en adolescentes.</li>
+              <li><strong>Órgano blanco agudo:</strong> <strong>ECG</strong> (HVI, isquemia, arritmia), <strong>Rx tórax</strong> (EPA/cardiomegalia), <strong>Ecocardiograma</strong> (masa VI, función sistólica, CoAo) y <strong>TC/RM cerebro</strong> si convulsiones, focalidad o compromiso de conciencia (TC descarta hemorragia; <strong><span class="cloze">RM FLAIR</span></strong> confirma PRES).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">2ª Línea Etiológica + Errores Diagnósticos Clásicos</div>
+            <ul>
+              <li><strong>Imágenes renales (Manual UC p. 449):</strong> <strong>Ecografía renal y vesical + <span class="cloze">Doppler arterias renales</span></strong> en toda HTA severa; si alta sospecha renovascular → <strong><span class="cloze">AngioTC / AngioRM</span></strong> o angiografía convencional (gold standard en niños pequeños).</li>
+              <li><strong>Estudio endocrino (según clínica):</strong> <span class="cloze">Renina plasmática + aldosterona</span>, cortisol/ACTH, <strong><span class="cloze">metanefrinas plasmáticas/urinarias</span></strong> (feocromocitoma), perfil tiroideo y screening toxicológico.</li>
+              <li><strong>MAPA (Holter de PA, Manual UC p. 449):</strong> Indicado post-estabilización en <strong><span class="cloze">≥5 años</span></strong> en toda <span class="cloze">HTA etapa 2</span>, HTA secundaria, ERC, DM, obesidad severa o prematurez extrema (separa delantal blanco, enmascarada y sostenida).</li>
+              <li><strong>Error frecuente:</strong> Un <strong><span class="cloze">manguito demasiado pequeño</span></strong> sobreestima falsamente la PA; medir solo con oscilométrico sin confirmar con <span class="cloze">auscultación</span> sobrediagnostica HTA.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO EV/VO Y ESCENARIOS ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="box-tint tint-warning txt-xs">
+        <strong>Regla de Oro de Velocidad de Descenso (OT MINSAL 2023 + AAP + <em>Pediatr Nephrol</em> 2023):</strong>
+        No bajar la PA a cifras normales en las primeras horas (salvo si existía normotensión documentada &lt;24 h). Reducir <strong><span class="cloze">≤25%</span> de la reducción planeada</strong> (1/3 del exceso sobre p95) en las primeras <strong><span class="cloze">6–8 horas</span></strong>, otro 1/3 en las siguientes 12 h y el último 1/3 hasta &lt;p95 en las <strong><span class="cloze">24–48 horas</span></strong>. Tener siempre <strong>SF 0,9%</strong> listo si ocurre caída excesiva (<em>overshoot</em>).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Fármacos EV en Emergencia Hipertensiva (UCIP · Infusión Continua Titulable)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Fármaco EV</th><th>Mecanismo</th><th>Dosis Pediátrica</th><th>Escenario Ideal y Contraindicaciones</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold txt-primary">Labetalol EV <span class="pill tint-primary">1ª Línea</span></td>
+                <td>Bloqueador α₁ + β no selectivo (ratio 1:7 EV).</td>
+                <td>Bolo <span class="cloze">0,2–1 mg/kg</span> (máx 40 mg) → BIC <span class="cloze">0,25–3 mg/kg/h</span>.</td>
+                <td><strong>Ideal en encefalopatía/PRES</strong> (no sube PIC; mejor recuperación neurológica que NTP, <em>IJP</em> 2022). <strong>CONTRAINDICADO en <span class="cloze">asma</span>, ICC descompensada, bradicardia/BAV</strong>.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-success">Nicardipino EV <span class="pill tint-success">1ª Línea</span></td>
+                <td>Bloqueador canales de calcio dihidropiridínico vascular selectivo.</td>
+                <td>BIC <span class="cloze">0,5–4 mcg/kg/min</span> (máx 5 mcg/kg/min o 15 mg/h).</td>
+                <td><strong>Ideal en asmáticos, SNC/PRES y LRA</strong> (fácil titulación, inicio 1–5 min, no sube PIC). Efectos: taquicardia refleja, flebitis (preferir CVC o diluir bien), sube niveles de <span class="cloze">tacrolimús/ciclosporina</span>.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Esmolol EV</td>
+                <td>β₁-bloqueador cardioselectivo ultracorto (t½ 9 min).</td>
+                <td>Carga <span class="cloze">100–500 mcg/kg</span> → BIC <span class="cloze">50–300 mcg/kg/min</span>.</td>
+                <td><strong>De elección en <span class="cloze">coartación aórtica</span> / post-cirugía cardíaca / disección</strong>. Evitar en asma severa, bradicardia o ICC descompensada.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-warning">Nitroprusiato de Sodio EV <span class="pill tint-warning">2ª Línea</span></td>
+                <td>Vasodilatador arterial y venoso directo (inicio segundos).</td>
+                <td>BIC <span class="cloze">0,3–4 mcg/kg/min</span> (máx 8 mcg/kg/min breve); proteger de la luz.</td>
+                <td>Útil en refractarios o EPA hipertensivo (citado en UC p. 466 en GNAPS). <strong>Riesgo <span class="cloze">toxicidad por cianuro/tiocianato</span></strong> si &gt;48–72 h o LRA; <strong>puede elevar PIC</strong> (evitar en HIC/SNC).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Hidralazina EV</td>
+                <td>Vasodilatador arteriolar directo.</td>
+                <td><span class="cloze">0,1–0,2 mg/kg EV</span> c/4–6 h (máx 20 mg/dosis).</td>
+                <td>Solo puente si no hay BIC disponible (respuesta y duración impredecibles, taquicardia refleja, síndrome lupus-like).</td>
+              </tr>
+              <tr>
+                <td class="fw-bold txt-primary">Furosemida EV (Adyuvante)</td>
+                <td>Diurético de asa (depleción de volumen).</td>
+                <td><span class="cloze">1–2 mg/kg EV</span> c/6–12 h (máx 40–80 mg).</td>
+                <td><strong>Indispensable en sobrecarga de volumen / <span class="cloze">GNAPS</span> / EPA</strong>. Vigilar hipokalemia y evitar depleción excesiva si HTA renovascular.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">Urgencia Hipertensiva (SIN DOB) — Manejo Oral (24–48 h)</div>
+          <ul>
+            <li><strong>Amlodipino VO:</strong> <span class="cloze">0,05–0,2 mg/kg/día</span> (1 vez/día, máx 5–10 mg; seguro en LRA/GNAPS).</li>
+            <li><strong>Nifedipino liberación prolongada (AP/LP):</strong> <span class="cloze">0,25–0,5 mg/kg/día</span> (máx 3 mg/kg/d, Manual UC p. 450). <strong>NUNCA cápsula de liberación rápida ni sublingual!</strong></li>
+            <li><strong>Captopril VO:</strong> <span class="cloze">0,1–0,5 mg/kg/dosis</span> (solo si descartada estenosis renal bilateral, embarazo y LRA/GNAPS aguda).</li>
+            <li><strong>Clonidina VO:</strong> <span class="cloze">2–5 mcg/kg/dosis</span> (máx 0,1–0,2 mg; sedación, riesgo rebote al suspender).</li>
+          </ul>
+        </div>
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">Escenarios Especiales de Alto Rendimiento (Examen)</div>
+          <ul>
+            <li><strong>Feocromocitoma / Retiro de clonidina / Cocaína:</strong> <strong><span class="cloze">Fentolamina EV</span></strong> (α-bloqueo) primero (o reiniciar clonidina si retiro). <strong>Prohibido β-bloqueador puro</strong> inicial.</li>
+            <li><strong>GNAPS con crisis hipertensiva:</strong> <strong><span class="cloze">Furosemida EV</span></strong> + Nicardipino o Labetalol EV + restricción agua/Na⁺; <strong>evitar <span class="cloze">IECA/ARA-II agudos</span></strong> (Manual UC p. 467).</li>
+            <li><strong>Convulsiones en PRES:</strong> Tratar la crisis con <span class="cloze">benzodiazepina</span> (lorazepam/midazolam) + control gradual de PA EV; NO suele requerir antiepilépticos crónicos si resuelve el PRES.</li>
+            <li><strong>Transición y seguimiento (Manual UC p. 449):</strong> Tras 24–48 h estables, traslapar a terapia VO + dieta <span class="cloze">DASH</span> + derivar a Nefrología/Cardiología; <strong>meta crónica <span class="cloze">&lt;p90</span></strong> (<span class="cloze">&lt;p50</span> si ERC con proteinuria).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Calculadora de Crisis Hipertensiva Pediátrica (Tablas Manual UC pp. 756–763 · AAP 2017)</div>
+        <div class="grid grid-4 txt-xs">
+          <label class="col-stack">
+            <span class="fw-semi">Sexo</span>
+            <select id="htnSex">
+              <option value="M">Niño (Masculino)</option>
+              <option value="F">Niña (Femenino)</option>
+            </select>
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">Edad (1–17 años)</span>
+            <input type="number" id="htnAge" min="1" max="17" step="1" value="8" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">Peso (kg)</span>
+            <input type="number" id="htnKg" min="8" max="90" step="1" value="26" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">Escenario / Comorbilidad</span>
+            <select id="htnScen">
+              <option value="none">Sin DOB (Urgencia / Evaluación)</option>
+              <option value="pres" selected>DOB: Encefalopatía / PRES / Convulsión</option>
+              <option value="gnaps">DOB: GNAPS / EPA / Hipervolemia</option>
+              <option value="asma">DOB: Paciente Asmático / Broncoespasmo</option>
+              <option value="coao">DOB: Coartación Aórtica / Cardíaca</option>
+              <option value="feo">DOB: Sospecha Feocromocitoma / Simpático</option>
+              <option value="hic">ALERTA: TEC / Sospecha HIC (Cushing)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-2 txt-xs">
+          <label class="col-stack">
+            <span class="fw-semi">PAS actual medida (mmHg)</span>
+            <input type="number" id="htnSbp" min="80" max="240" step="1" value="162" />
+          </label>
+          <label class="col-stack">
+            <span class="fw-semi">PAD actual medida (mmHg)</span>
+            <input type="number" id="htnDbp" min="40" max="160" step="1" value="106" />
+          </label>
+        </div>
+
+        <div id="htnTiles" class="grid grid-4 txt-xs"></div>
+        <div id="htnPlan" class="box-tint tint-error stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card">
+        <div class="sec-title">⚖️ Manual Pediatría UC &amp; OT MINSAL 2023 vs Evidencia Internacional 2022–2026</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tema</th>
+                <th class="hl-uc">Manual UC 3ª Ed. / SOCHIPE 2019 / OT MINSAL 2023</th>
+                <th class="hl-eu">Evidencia Internacional 2022–2026 (AAP / Pediatr Nephrol)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Definición y Umbrales de PA</td>
+                <td class="only-uc">Adopta 100% las <strong>Tablas Flynn/AAP 2017</strong> (Anexo UC pp. 756–763): HTA ≥p95, Etapa 2 ≥p95+12 mmHg (o ≥140/90; ≥13 años cortes fijos adultos). Confirmación auscultatoria en brazo derecho.</td>
+                <td class="only-eunacom"><em>Pediatr Nephrol</em> 2023 (<code>PMID 36862252</code>) y <em>Adv Kidney Dis Health</em> 2026 (<code>PMID 42524816</code>) reafirman Etapa 2 (&gt;p95+12) como umbral operativo de HTA aguda severa, priorizando presencia de DOB sobre el valor aislado.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Elección de Fármaco EV en Crisis</td>
+                <td class="only-uc">Manual UC en GNAPS (p. 466) reporta uso histórico de <strong>Nitroprusiato EV</strong> en 20% de emergencias por GNAPS; OT MINSAL 2023 y SOCHIPE posicionan <strong>Labetalol</strong> y <strong>Nicardipino EV</strong> en BIC como 1ª línea en UCIP.</td>
+                <td class="only-eunacom"><strong>Labetalol EV y Nicardipino EV</strong> son 1ª línea preferente. Estudio PICU (<em>Indian J Pediatr</em> 2022 <code>PMID 33893609</code>): Labetalol logró meta PA en <strong><span class="cloze">62% vs 30,3%</span></strong> (p=0,03) y mayor recuperación neurológica (<strong><span class="cloze">56,2% vs 18,7%</span></strong>, p=0,02) frente a NTP/NTG.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Cálculo de la Meta de Descenso</td>
+                <td class="only-uc">Regla clásica EUNACOM / OT MINSAL 2023: descender <strong>≤25% de la reducción planeada</strong> (o PAM) en primeras <strong>6–8 horas</strong> y el resto en 24–48 horas.</td>
+                <td class="only-eunacom"><em>Pediatr Nephrol</em> 2023 (<code>PMID 36862252</code>) alerta contra bajar un % fijo de la PAS total (riesgo overshoot) y recomienda reducir el <strong>EXCESO sobre p95</strong> en 3 escalones iguales (≥6 h, 12 h, ≥24 h), con SF listo ante hipotensión.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Nifedipino en Urgencias</td>
+                <td class="only-uc">Manual UC Tabla 2 (p. 450) incluye solo <strong>Nifedipino AP (acción prolongada)</strong> para terapia oral; el nifedipino sublingual/rápido está proscrito en emergencias. <em>Nota fe de erratas UC p. 450:</em> Propranolol dice "máx 8 mg/d" (errata tipográfica por 8 mg/kg/d).</td>
+                <td class="only-eunacom">Consenso internacional unánime: <strong>proscribir nifedipino de liberación inmediata/SL</strong> por riesgo de isquemia cerebral/retiniana/renal por caída brusca incontrolable.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Cobertura GES y Seguimiento MAPA</td>
+                <td class="only-uc"><strong>GES N° 21 (HTA esencial) aplica solo desde <span class="cloze">15 años</span></strong>. En &lt;15 años: derivar a Nefrología/Cardiología; <strong>MAPA desde los <span class="cloze">5 años</span></strong> (Andes Pediatr 2023 / AHA 2022) y meta crónica <strong><span class="cloze">&lt;p90</span></strong> (Manual UC p. 449).</td>
+                <td class="only-eunacom">AHA 2022 ABPM Statement: el MAPA correlaciona mejor que la PA clínica con masa ventricular izquierda (HVI) y detecta HTA nocturna/enmascarada en ERC, trasplante y coartación operada.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="fw-bold txt-sm">🎯 Evaluación Clínica Calibrada (Impacto 5 — 5 Casos)</div>
+          <div class="txt-xs txt-muted">Cubre GNAPS/PRES, contraindicación de Labetalol en asma, Feocromocitoma, Tríada de Cushing y Coartación Aórtica.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="pill tint-primary txt-primary mono" id="quizScoreText">0 / 5</span>
+          <button type="button" id="btnResetQuiz">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="quizContainer" class="stack"></div>
+
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Comandos para Bitácora de Errores (eunacom_tools.py)</div>
+          <button type="button" id="btnCopyCli">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme toggle
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const next = cur ? (cur === 'dark' ? 'light' : 'dark') : (sysDark ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', next);
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Focus UC / EUNACOM
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    // Active Recall (Cloze)
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => {
+      if (!recallOn) return;
+      el.classList.toggle('revealed');
+      updateRecall();
+    }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    // AAP 2017 / Manual UC pp. 756-763 BP Table (p50 height): [p90S, p95S, p95+12S, p90D, p95D, p95+12D]
+    const BP_REF = {
+      M: {
+        1:[100,103,115,53,55,67], 2:[102,106,118,56,59,71], 3:[103,107,119,59,62,74],
+        4:[105,108,120,62,66,78], 5:[106,109,121,65,69,81], 6:[107,111,123,68,71,83],
+        7:[109,112,124,70,73,85], 8:[110,114,126,71,74,86], 9:[110,115,127,73,76,88],
+        10:[112,116,128,74,77,89], 11:[114,118,130,75,78,90], 12:[117,121,133,75,78,90]
+      },
+      F: {
+        1:[100,103,115,56,60,72], 2:[103,106,118,60,64,76], 3:[104,108,120,62,66,78],
+        4:[106,109,121,65,69,81], 5:[107,110,122,67,71,83], 6:[108,111,123,69,72,84],
+        7:[109,112,124,70,73,85], 8:[110,113,125,72,74,86], 9:[111,114,126,73,75,87],
+        10:[112,116,128,73,76,88], 11:[114,118,130,74,77,89], 12:[118,122,134,75,78,90]
+      }
+    };
+
+    function calcHtn() {
+      const sex = document.getElementById('htnSex').value;
+      const age = Math.max(1, Math.min(17, Math.round(parseFloat(document.getElementById('htnAge').value) || 8)));
+      const kg = Math.max(8, Math.min(90, parseFloat(document.getElementById('htnKg').value) || 26));
+      const sbp = Math.max(80, Math.min(240, Math.round(parseFloat(document.getElementById('htnSbp').value) || 162)));
+      const dbp = Math.max(40, Math.min(160, Math.round(parseFloat(document.getElementById('htnDbp').value) || 106)));
+      const scen = document.getElementById('htnScen').value;
+
+      let p90S, p95S, st2S, p90D, p95D, st2D;
+      if (age >= 13) {
+        p90S = 120; p95S = 130; st2S = 140;
+        p90D = 80;  p95D = 80;  st2D = 90;
+      } else {
+        const r = BP_REF[sex][age];
+        p90S = Math.min(r[0], 120); p95S = Math.min(r[1], 130); st2S = Math.min(r[2], 140);
+        p90D = Math.min(r[3], 80);  p95D = Math.min(r[4], 80);  st2D = Math.min(r[5], 90);
+      }
+
+      let cat = 'Normal', catCls = 'txt-success';
+      if (sbp >= st2S || dbp >= st2D) { cat = 'HTA Etapa 2 (Severa)'; catCls = 'txt-error'; }
+      else if (sbp >= p95S || dbp >= p95D) { cat = 'HTA Etapa 1'; catCls = 'txt-warning'; }
+      else if (sbp >= p90S || dbp >= p90D) { cat = 'PA Elevada'; catCls = 'txt-primary'; }
+
+      const excessS = Math.max(0, sbp - p95S);
+      const excessD = Math.max(0, dbp - p95D);
+      const target8hS = Math.round(sbp - excessS * 0.25);
+      const target8hD = Math.round(dbp - excessD * 0.25);
+      const step3S = Math.round(sbp - excessS * 0.33);
+      const step3D = Math.round(dbp - excessD * 0.33);
+
+      // Doses
+      const labBolusL = Math.min(40, +(kg * 0.2).toFixed(1));
+      const labBolusH = Math.min(40, +(kg * 1.0).toFixed(1));
+      const labInfL = +(kg * 0.25).toFixed(1);
+      const labInfH = +(kg * 3.0).toFixed(1);
+      const nicL = +(kg * 0.5).toFixed(1);
+      const nicH = Math.min(250, +(kg * 4.0).toFixed(1));
+      const esmL = Math.round(kg * 50);
+      const esmH = Math.round(kg * 300);
+      const furo1 = Math.min(40, Math.round(kg * 1));
+      const furo2 = Math.min(80, Math.round(kg * 2));
+      const captoL = Math.min(25, +(kg * 0.1).toFixed(1));
+      const captoH = Math.min(25, +(kg * 0.5).toFixed(1));
+      const amloL = Math.min(5, +(kg * 0.05).toFixed(1));
+      const amloH = Math.min(10, +(kg * 0.2).toFixed(1));
+
+      document.getElementById('htnTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Umbrales UC (talla p50)</div><div class="stat-val">p95: ${p95S}/${p95D}</div><div class="txt-muted">Etapa 2: <strong>≥${st2S}/${st2D} mmHg</strong></div></div>
+        <div class="stat-tile"><div class="txt-muted">Clasificación PA</div><div class="stat-val ${catCls}">${cat}</div><div class="txt-muted">Exceso s/p95: +${excessS} / +${excessD} mmHg</div></div>
+        <div class="stat-tile"><div class="txt-muted">Meta Segura 6–8 h (≤25%)</div><div class="stat-val txt-primary">${target8hS} / ${target8hD} mmHg</div><div class="txt-muted">Piso máx 1/3 exceso: ${step3S}/${step3D}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Meta 24–48 h (Gradual)</div><div class="stat-val txt-success">&lt; ${p95S} / ${p95D} mmHg</div><div class="txt-muted">Crónica ambulatoria: &lt;${p90S}/${p90D}</div></div>
+      `;
+
+      const p = document.getElementById('htnPlan');
+      if (scen === 'hic') {
+        p.className = 'box-tint tint-error stack-sm txt-xs';
+        p.innerHTML = `
+          <div class="row-between"><span class="fw-bold txt-error txt-sm">🧠 ALERTA MÁXIMA: SOSPECHA DE HIPERTENSIÓN INTRACRANEANA / TRÍADA DE CUSHING</span><span class="pill tint-error txt-error">NO VASODILATAR AGRESIVO</span></div>
+          <ul>
+            <li><strong>La HTA es un mecanismo compensatorio</strong> para preservar la Presión de Perfusión Cerebral (PPC = PAM − PIC). Bajar la PA agresivamente precipita <strong>isquemia y herniación cerebral</strong>.</li>
+            <li><strong>Conducta inmediata:</strong> Cabecera 30° en línea media, normocapnia/O₂, <strong>Suero Salino Hipertónico 3%</strong> (3–5 mL/kg) o Manitol, TC cerebro urgente y neurocirugía. Evitar Nitroprusiato (sube PIC).</li>
+          </ul>`;
+      } else if (scen === 'none') {
+        p.className = 'box-tint tint-warning stack-sm txt-xs';
+        p.innerHTML = `
+          <div class="row-between"><span class="fw-bold txt-warning txt-sm">📋 URGENCIA HIPERTENSIVA (Sin Daño de Órgano Blanco) — Manejo Oral (24–48 h)</span><span class="pill tint-warning txt-warning">Descartar DOB primero</span></div>
+          <ul>
+            <li><strong>Confirmar ausencia real de DOB:</strong> Fondo de ojo, examen neurológico completo (incl. VII par), auscultación CP, ECG, creatinina y orina completa. Tratar dolor/ansiedad si están presentes.</li>
+            <li><strong>Opciones VO para ${kg} kg:</strong> <strong>Amlodipino ${amloL}–${amloH} mg VO</strong> (seguro en LRA/GNAPS) o <strong>Captopril ${captoL}–${captoH} mg VO</strong> (SOLO si descartada GNAPS aguda/LRA y estenosis renal bilateral) o Nifedipino LP (<strong>NUNCA sublingual</strong>).</li>
+            <li><strong>Estudio y derivación:</strong> Eco renal Doppler + laboratorio renal/endocrino y control precoz por Nefrología/Cardiología.</li>
+          </ul>`;
+      } else if (scen === 'pres') {
+        p.className = 'box-tint tint-error stack-sm txt-xs';
+        p.innerHTML = `
+          <div class="row-between"><span class="fw-bold txt-error txt-sm">🚨 EMERGENCIA HTA NEUROLÓGICA (Encefalopatía / PRES / Convulsiones)</span><span class="pill tint-error txt-error">UCIP · Infusión EV Continua</span></div>
+          <ol>
+            <li><strong>1ª Línea EV (${kg} kg):</strong> <strong>Labetalol</strong> (bolo ${labBolusL}–${labBolusH} mg → BIC <strong>${labInfL}–${labInfH} mg/h</strong>) ó <strong>Nicardipino</strong> (BIC <strong>${nicL}–${nicH} mcg/min</strong>). Ninguno aumenta la PIC.</li>
+            <li><strong>Meta 6–8 h:</strong> Descender gradualmente hacia <strong>${target8hS}/${target8hD} mmHg</strong> (máx ${step3S}/${step3D}); tener SF listo si hay caída brusca.</li>
+            <li><strong>Neuroprotección:</strong> Si convulsión activa → Lorazepam 0,1 mg/kg EV (máx 4 mg). Solicitar <strong>RM cerebral (FLAIR)</strong> tras estabilizar (edema parieto-occipital = PRES) y evitar Nitroprusiato.</li>
+          </ol>`;
+      } else if (scen === 'gnaps') {
+        p.className = 'box-tint tint-primary stack-sm txt-xs';
+        p.innerHTML = `
+          <div class="row-between"><span class="fw-bold txt-primary txt-sm">🫘 EMERGENCIA HTA POR GNAPS / EPA / HIPERVOLEMIA</span><span class="pill tint-primary txt-primary">Manual UC pp. 466–467</span></div>
+          <ol>
+            <li><strong>Depleción de volumen obligatoria:</strong> <strong>Furosemida EV ${furo1}–${furo2} mg</strong> (1–2 mg/kg) + restricción estricta de agua y sodio (1–2 mEq/kg/d) + O₂/VMNI si EPA.</li>
+            <li><strong>Control PA EV (${kg} kg):</strong> <strong>Nicardipino ${nicL}–${nicH} mcg/min</strong> o <strong>Labetalol ${labInfL}–${labInfH} mg/h</strong> (si sin EPA severo/descompensación cardíaca). Meta 6–8 h: <strong>${target8hS}/${target8hD} mmHg</strong>.</li>
+            <li><strong>PROHIBIDO en fase aguda:</strong> <strong>IECA y ARA-II</strong> (empeoran TFG e inducen hiperkalemia). Pedir C3, C4, ASO, creatinina, ELP y evaluar diálisis si sobrecarga &gt;10–20% refractaria.</li>
+          </ol>`;
+      } else if (scen === 'asma') {
+        p.className = 'box-tint tint-success stack-sm txt-xs';
+        p.innerHTML = `
+          <div class="row-between"><span class="fw-bold txt-success txt-sm">🫁 EMERGENCIA HTA EN PACIENTE ASMÁTICO (Labetalol CONTRAINDICADO)</span><span class="pill tint-success txt-success">Elección: Nicardipino EV</span></div>
+          <ol>
+            <li><strong>1ª Línea EV (${kg} kg):</strong> <strong>Nicardipino BIC ${nicL}–${nicH} mcg/min</strong> (0,5–4 mcg/kg/min). Seguro en vía aérea hiperreactiva, fácil titulación y no sube PIC.</li>
+            <li><strong>EVITAR β-bloqueadores (Labetalol, Propranolol, Esmolol)</strong> por riesgo de broncoespasmo severo.</li>
+            <li><strong>Meta 6–8 h:</strong> Descender hacia <strong>${target8hS}/${target8hD} mmHg</strong> en UCIP con monitoreo continuo de PA.</li>
+          </ol>`;
+      } else if (scen === 'coao') {
+        p.className = 'box-tint tint-warning stack-sm txt-xs';
+        p.innerHTML = `
+          <div class="row-between"><span class="fw-bold txt-warning txt-sm">❤️ EMERGENCIA HTA EN COARTACIÓN AÓRTICA / POST-CIRUGÍA CARDÍACA</span><span class="pill tint-warning txt-warning">Elección: Esmolol EV</span></div>
+          <ol>
+            <li><strong>1ª Línea EV (${kg} kg):</strong> <strong>Esmolol BIC ${esmL}–${esmH} mcg/min</strong> (50–300 mcg/kg/min; vida media 9 min, reduce estrés parietal aórtico) o Labetalol EV.</li>
+            <li><strong>Alerta de perfusión distal:</strong> Vigilar perfusión renal y pulsos en EEII; no usar vasodilatadores puros sin control previo de FC en sospecha de disección.</li>
+            <li><strong>Meta 6–8 h:</strong> Descenso controlado hacia <strong>${target8hS}/${target8hD} mmHg</strong> + evaluación urgente por Cardiología Infantil.</li>
+          </ol>`;
+      } else {
+        p.className = 'box-tint tint-error stack-sm txt-xs';
+        p.innerHTML = `
+          <div class="row-between"><span class="fw-bold txt-error txt-sm">⚡ SOSPECHA FEOCROMOCITOMA / EXCESO CATECOLAMINÉRGICO</span><span class="pill tint-error txt-error">α-BLOQUEO PRIMERO</span></div>
+          <ol>
+            <li><strong>1ª Línea EV:</strong> <strong>Fentolamina EV</strong> (0,05–0,1 mg/kg bolo, máx 5 mg; o infusión) o <strong>Nicardipino BIC ${nicL}–${nicH} mcg/min</strong>.</li>
+            <li><strong>CONTRAINDICADO β-bloqueador aislado</strong> (propranolol/esmolol) antes del α-bloqueo: deja receptores α sin oposición → <strong>vasoconstricción extrema y crisis mortal</strong>.</li>
+            <li><strong>Estudio:</strong> Metanefrinas plasmáticas/urinarias, imagen suprarrenal y reposición de volumen preoperatoria antes de cirugía.</li>
+          </ol>`;
+      }
+    }
+
+    ['htnSex','htnAge','htnKg','htnScen','htnSbp','htnDbp'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcHtn);
+      document.getElementById(id).addEventListener('change', calcHtn);
+    });
+    calcHtn();
+
+    // 5 Clinical Cases
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Niño de 7 años (24 kg) con antecedente de impétigo hace 2 semanas consulta por orina café oscura, edema palpebral y cefalea intensa desde hoy; en el box presenta una crisis convulsiva tónico-clónica generalizada de 2 minutos. PA confirmada auscultatoria: 164/108 mmHg (p95 para edad/talla = 112/73 mmHg). ¿Cuál es el diagnóstico y manejo inicial correcto?',
+        options: [
+          'Urgencia hipertensiva por GNAPS → administrar nifedipino 10 mg sublingual para normalizar la PA a 110/70 mmHg en 30 minutos e iniciar enalapril VO.',
+          'Emergencia hipertensiva (encefalopatía/PRES) secundaria a probable GNAPS → hospitalizar en UCIP, Labetalol o Nicardipino EV en infusión continua + Furosemida EV (1–2 mg/kg), buscando bajar ≤25% del exceso en las primeras 6–8 h y evitando IECA en fase aguda.',
+          'Convulsión febril atípica → bajar PA rápidamente con nitroprusiato hasta 100/60 mmHg en la primera hora.',
+          'Crisis hipertensiva sin órgano blanco → observar 6 horas sin fármacos y dar alta con dieta hiposódica.'
+        ],
+        correct: 1,
+        explain: 'Presencia de convulsión + cefalea intensa con PA 164/108 = Emergencia Hipertensiva (encefalopatía/PRES). En GNAPS (Manual UC pp. 466–467) se requiere UCIP, descenso controlado (≤25% del exceso en 6–8 h) con Labetalol o Nicardipino EV + Furosemida EV por hipervolemia, evitando estrictamente Nifedipino SL (riesgo isquemia) e IECA/ARA-II en fase aguda (caída TFG + hiperkalemia).',
+        errEscenario: 'Nino 7a con hematuria, edema, PA 164/108 y convulsion (emergencia HTA por GNAPS/PRES)',
+        errPerla: 'Emergencia HTA + GNAPS: UCIP + Labetalol/Nicardipino EV (descenso <=25% en 6-8h) + Furosemida EV; PROHIBIDO Nifedipino SL e IECA en fase aguda'
+      },
+      {
+        id: 2, tag: 'LECTURA',
+        stem: 'Niña de 9 años (30 kg) con antecedente de asma bronquial persistente moderada en tratamiento con budesonida/formoterol y lupus eritematoso sistémico consulta por visión borrosa y cefalea intensa. PA: 172/114 mmHg, fondo de ojo con papiledema bilateral y hemorragias retinianas. ¿Cuál es el fármaco EV de 1ª elección más seguro en esta paciente?',
+        options: [
+          'Labetalol EV en bolo e infusión continua.',
+          'Nicardipino EV en infusión continua (0,5–4 mcg/kg/min), ya que el Labetalol está contraindicado por su antecedente de asma bronquial.',
+          'Propranolol EV en bolo repetido cada 15 minutos.',
+          'Nifedipino en cápsula perforada sublingual.'
+        ],
+        correct: 1,
+        explain: 'Aunque Labetalol y Nicardipino EV son ambos 1ª línea en emergencia hipertensiva pediátrica, el Labetalol posee bloqueo β no selectivo y está contraindicado en pacientes con asma/hiperreactividad bronquial. El Nicardipino EV en BIC es la elección óptima: seguro en asma, fácil de titular y no aumenta la PIC.',
+        errEscenario: 'Nina 9a asmatica con emergencia HTA y papiledema: eleccion de antihipertensivo EV',
+        errPerla: 'Emergencia HTA en paciente asmatico -> Nicardipino EV en BIC (0,5-4 mcg/kg/min); evitar Labetalol/Esmolol por broncoespasmo'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Adolescente de 14 años (52 kg) consulta por episodios paroxísticos de cefalea pulsátil, palpitaciones, palidez y sudoración profusa. Ingresa con PA 192/118 mmHg, FC 138 lpm, disnea y crépitos bibasales; ecografía abdominal urgente muestra masa suprarrenal derecha de 4 cm. ¿Qué fármaco está FORMALMENTE CONTRAINDICADO como terapia inicial y por qué?',
+        options: [
+          'Fentolamina EV, porque produce taquicardia refleja mortal.',
+          'Betabloqueadores puros (ej. propranolol o esmolol) antes de lograr α-bloqueo, porque dejan los receptores α-adrenérgicos sin oposición y desencadenan vasoconstricción y crisis hipertensiva mortal.',
+          'Nicardipino EV, porque inhibe la síntesis de catecolaminas.',
+          'Suero fisiológico previo a la cirugía, porque empeora el feocromocitoma.'
+        ],
+        correct: 1,
+        explain: 'En sospecha de feocromocitoma SIEMPRE se debe administrar primero un α-bloqueador (fentolamina EV en emergencia, luego fenoxibenzamina/doxazosina VO) o Nicardipino EV. Iniciar un β-bloqueador aislado bloquea la vasodilatación mediada por β₂ y deja el estímulo α₁ sin oposición → colapso hipertensivo/EPA fulminante.',
+        errEscenario: 'Adolescente 14a con sospecha de feocromocitoma en emergencia HTA: farmaco contraindicado de entrada',
+        errPerla: 'Feocromocitoma: NUNCA dar beta-bloqueador aislado inicial (vasoconstriccion alfa sin oposicion); siempre alfa-bloqueo primero (fentolamina EV)'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Escolar de 6 años sufre caída desde un 2° piso (TEC). En reanimación está en Glasgow 8, pupilas anisocóricas (derecha 6 mm arreactiva), PA 158/98 mmHg, FC 46 lpm y patrón respiratorio irregular. ¿Cuál es la conducta correcta respecto a la presión arterial de 158/98 mmHg?',
+        options: [
+          'Iniciar inmediatamente Nitroprusiato de sodio EV para bajar la PA a 110/70 mmHg en 2 horas.',
+          'Reconocer Tríada de Cushing por hipertensión intracraneana aguda: NO descender agresivamente la PA (mantiene la PPC); asegurar vía aérea, elevar cabeza 30°, administrar SS hipertónico 3% y activar neurocirugía/TC urgente.',
+          'Administrar Labetalol en bolo máximo de 40 mg EV antes de intubar.',
+          'Dar Furosemida 2 mg/kg EV y Captopril VO.'
+        ],
+        correct: 1,
+        explain: 'HTA + bradicardia + respiración irregular = Tríada de Cushing (herniación inminente por HIC). La HTA es refleja para preservar la Presión de Perfusión Cerebral (PPC = PAM − PIC). Bajar la PA agresivamente o usar Nitroprusiato (que vasodilata vasos cerebrales y sube aún más la PIC) es catastrófico.',
+        errEscenario: 'Nino 6a con TEC, anisocoria, PA 158/98 y FC 46 lpm (Triada de Cushing confundida con emergencia HTA primaria)',
+        errPerla: 'HTA + bradicardia + respiracion irregular en TEC = Triada de Cushing (HIC): NO bajar PA agresivamente ni dar Nitroprusiato -> neuroproteccion + SS 3% + neurocirugia'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Niño de 5 años en control por cefalea recurrente presenta PA en brazo derecho de 148/92 mmHg (confirmada auscultatoria). Al medir en las 4 extremidades, la PA en pierna derecha es 88/54 mmHg, con pulsos femorales muy débiles y retardados, más soplo sistólico interescapular. ¿Cuál es el diagnóstico y el estudio confirmatorio de elección?',
+        options: [
+          'Estenosis bilateral de arteria renal → biopsia renal urgente.',
+          'Coartación aórtica → Ecocardiograma transtorácico (y eventual angioTC/angioRM según anatomía) + derivación a Cardiología Infantil (GES N° 2).',
+          'Hipertensión arterial esencial estadio 2 → MAPA ambulatorio y control en 6 meses.',
+          'Glomerulonefritis postestreptocócica → pedir ASO y C3 sin necesidad de cardiología.'
+        ],
+        correct: 1,
+        explain: 'Gradiente sistólico brazo derecho > pierna >20 mmHg + pulsos femorales débiles/retardados + soplo interescapular = Coartación aórtica (Manual UC p. 490). Es una causa cardíaca clásica de HTA secundaria que se detecta midiendo PA en las 4 extremidades; se confirma con Ecocardiograma y está cubierta por GES N° 2 (<15 años).',
+        errEscenario: 'Nino 5a con HTA en brazo derecho 148/92 y pierna 88/54 con pulsos femorales debiles',
+        errPerla: 'Medir siempre PA en 4 extremidades ante HTA pediatrica: gradiente EESS > EEII >20 mmHg + pulsos femorales debiles = Coartacion Aortica (Eco + Cardiologia GES N 2)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Emergencia hipertensiva (HOSP-19)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-19" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
