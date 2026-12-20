@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-45" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Semiología / Cáncer p. 331 / Edema p. 453) · ESPGHAN 2026 MASLD · ESPGHAN 2024 AVB/CFHBI · GES N° 14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-45 · Hepatomegalia — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-45 · Imp 4</span>
+            <h1>Hepatomegalia Pediátrica</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Semiología / Cáncer p. 331 / Edema p. 453) · ESPGHAN 2026 MASLD · ESPGHAN 2024 AVB/CFHBI · GES N° 14</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 5 Mecanismos y Span</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica, Edad y Lab</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo y Derivación</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Span / Etiología</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC / GES vs Guías</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave:</strong> <strong>NUNCA</strong> definas hepatomegalia solo por centímetros bajo el reborde costal (BRC) — un hígado normal puede palparse <span class="cloze">2–3 cm BRC en el RN</span> o estar desplazado por <strong>hiperinsuflación pulmonar</strong> (bronquiolitis/asma = <em>falsa hepatomegalia</em>). Mide SIEMPRE la <span class="cloze">proyección hepática vertical (Liver Span)</span> en línea medioclavicular derecha y clasifica la causa en <strong>5 mecanismos × edad</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Span normal RN (1ª sem)</div>
+            <div class="stat-val txt-primary"><span class="cloze">4,5–5,0 cm</span></div>
+            <div class="txt-xs txt-muted">BRC normal hasta <span class="cloze">2–3 cm</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Span normal Lactante / 2 a</div>
+            <div class="stat-val txt-primary"><span class="cloze">5–6,5 cm</span></div>
+            <div class="txt-xs txt-muted">BRC normal hasta <span class="cloze">1–2 cm</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Span Escolar (6–10 a)</div>
+            <div class="stat-val txt-primary"><span class="cloze">7–9 cm</span></div>
+            <div class="txt-xs txt-muted">BRC <span class="cloze">0–1 cm</span> · Adol: 8–12 cm</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Cirugía Kasai (AVB)</div>
+            <div class="stat-val txt-error"><span class="cloze">&lt;60 días</span> vida</div>
+            <div class="txt-xs txt-muted">Ictericia &gt;14 d + BD ↑ + acolia</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Tamizaje MASLD (ESPGHAN)</div>
+            <div class="stat-val txt-warning">ALT <span class="cloze">≥30 UI/L</span></div>
+            <div class="txt-xs txt-muted">&gt;10 a con IMC z <span class="cloze">≥+2</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Red Flag MASLD (ESPGHAN)</div>
+            <div class="stat-val txt-error"><span class="cloze">&lt;8 años</span> o no obeso</div>
+            <div class="txt-xs txt-muted">Derivar: descartar metab/Wilson</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">HSM + Citopenias / Dolor óseo</div>
+            <div class="stat-val txt-error"><span class="cloze">GES N° 14</span></div>
+            <div class="txt-xs txt-muted">Sospecha Leucemia / Cáncer</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Imagen 1ª Línea</div>
+            <div class="stat-val"><span class="cloze">Eco + Doppler</span></div>
+            <div class="txt-xs txt-muted">Confirma tamaño, parénquima y flujo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Confirma hepatomegalia REAL (mide Liver Span):</strong> Percute borde superior (5°–6° EIC) y palpa borde inferior en línea medioclavicular derecha. Descarta <strong>falsa hepatomegalia</strong> (bronquiolitis, crisis asmática, neumotórax, pectus excavatum, lóbulo de Riedel).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Caracteriza semiología del borde + busca esplenomegalia e ICC:</strong> <strong>Blando/doloroso</strong> + taquipnea/soplo/sudoración al mamar = <span class="cloze">ICC</span>. <strong>Duro/nodular</strong> = cirrosis/tumor. <strong>Hepatoesplenomegalia (HSM)</strong> = infección (TORCH/VEB), infiltración (<span class="cloze">leucemia</span>), depósito (Gaucher) o HTP.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Descarta las 4 emergencias que NO esperan:</strong> (1) <strong>PALF</strong> (pide <span class="cloze">INR</span> + <span class="cloze">glicemia</span> ya!), (2) <strong>Atresia de vías biliares</strong> (lactante con ictericia &gt;14 d + BD ↑ + acolia → Kasai &lt;60 d), (3) <strong>Leucemia / masa maligna</strong> (hemograma + frotis → GES N° 14), (4) <strong>ICC descompensada</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Solicita batería de 1ª línea + Ecografía abdominal Doppler:</strong> Hemograma + frotis, perfil hepático (BT/BD, ALT, AST, GGT, FA), <strong>TP/INR</strong>, albúmina, <strong>glicemia</strong>, LDH/ácido úrico (si sospecha onco) y <strong>Eco abdominal con Doppler</strong> (confirma tamaño, esteatosis, vía biliar, masas y flujo portal/suprahepático).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Manejo inicial dirigido + Derivación calibrada:</strong> Trata hipoglicemia/ICC/infección de inmediato; suspende hepatotóxicos. Deriva a <strong>Hepatología / Gastroenterología, Hemato-Oncología (GES N° 14), Cardiología o Genética/Metabólicas</strong> según hallazgos de 1ª línea.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. RN/Lactante con ictericia &gt;14 días + hepatomegalia + acolia:</strong> Pide <span class="cloze">bilirrubina directa</span> de inmediato! Si colestasis, descartar <strong>Atresia de Vías Biliares</strong> (Kasai &lt;60 días salva el hígado nativo).</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Hepatoesplenomegalia + fiebre + palidez/petequias/dolor óseo:</strong> Sospechar <span class="cloze">Leucemia aguda</span> (UC p. 331) → Hemograma + frotis urgente y activar <strong>GES N° 14</strong> (NO dar corticoides antes del diagnóstico!).</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Lactante con hepatomegalia blanda + taquipnea + sudoración al mamar + mal incremento:</strong> Es <span class="cloze">Insuficiencia Cardíaca</span> por cardiopatía congénita → Rx tórax + derivación cardiológica!</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Hepatomegalia masiva indolora + hipoglicemia en ayuno + acidosis láctica + "cara de muñeca":</strong> Sospechar <span class="cloze">Glucogenosis (GSD tipo I)</span> → evitar ayuno prolongado (glucosa/maicena) y derivar a Metabólicas.</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. "Hígado graso" en niño &lt;8 años o NO obeso (ESPGHAN 2026):</strong> <span class="cloze">NO asumir MASLD</span> → derivar urgente para descartar enfermedades metabólicas, Wilson, FQ o hepatitis autoinmune (<code>PMID 42374900</code>).</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Masa hepática firme en &lt;3 años con α-fetoproteína (AFP) muy alta:</strong> Sospechar <span class="cloze">Hepatoblastoma</span> (tumor hepático maligno #1 en lactantes) → derivar a Oncología Pediátrica.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 5 MECANISMOS Y SPAN ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Los 5 Mecanismos Fisiopatológicos de Hepatomegalia</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mecanismo</th>
+                <th>Ejemplos Clave en Pediatría</th>
+                <th>Consistencia / Signos Orientadores</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Inflamación / Infección</strong></td>
+                <td>TORCH (CMV, toxoplasma, sífilis, rubéola), <strong>hepatitis virales (VHA/B/C)</strong>, VEB, CMV, sepsis neonatal, <strong>hepatitis autoinmune (HAI)</strong>, absceso hepático, toxocariasis, hidatidosis.</td>
+                <td>Borde <strong>blando a firme, liso y a menudo doloroso</strong>; fiebre, ictericia, ↑↑ ALT/AST (en VEB/TORCH suele haber <strong>HSM</strong>).</td>
+              </tr>
+              <tr>
+                <td><strong>2. Depósito / Metabólico</strong></td>
+                <td><strong>MASLD (hígado graso, &gt;5% niños)</strong>, <strong>Glucogenosis (GSD I/III)</strong>, <strong>Sd. Mauriac</strong> (DM1 mal controlada + talla baja), galactosemia, tirosinemia, <strong>Gaucher / Niemann-Pick</strong>, <strong>Wilson</strong>, déficit α1-AT, mucopolisacaridosis.</td>
+                <td><strong>Masiva, firme, indolora</strong>. GSD: hipoglicemia/lactato/↑TG/ácido úrico. Lisosomales: <strong>HSM gigante + citopenias/neuro</strong>. MASLD: obesidad/acantosis.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Infiltración Celular</strong></td>
+                <td><strong>Leucemias (LLA/LMA)</strong>, linfomas, <strong>neuroblastoma estadio 4S</strong> (lactante &lt;1 a), <strong>hepatoblastoma</strong> (&lt;3 a), hemangioendotelioma infantil, <strong>HLH</strong>, histiocitosis.</td>
+                <td><strong>Firme/dura o nodular</strong>; bicitopenia, LDH/ácido úrico altos, adenopatías, dolor óseo (UC p. 331), <strong>AFP muy alta</strong> en hepatoblastoma.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Congestión Vascular</strong></td>
+                <td><strong>Insuficiencia cardíaca congestiva</strong> (cardiopatías congénitas en lactante, miocarditis, GNAPS con hipervolemia UC p. 466), pericarditis constrictiva, <strong>Sd. Budd-Chiari</strong> (trombosis venas suprahepáticas).</td>
+                <td><strong>Blanda, lisa, dolorosa (cápsula de Glisson)</strong>; reflujo hepatoyugular, edema, taquipnea, soplo/cardiomegalia (o ascitis refractaria en Budd-Chiari).</td>
+              </tr>
+              <tr>
+                <td><strong>5. Obstrucción Biliar / Colestasis</strong></td>
+                <td><strong>Atresia de vías biliares (AVB)</strong>, quiste de colédoco, <strong>Sd. Alagille</strong> (facies, vértebras en mariposa, soplo pulmonar), <strong>CFHBI</strong> (hepatopatía de Fibrosis Quística <code>PMID 38291686</code>), colangitis esclerosante.</td>
+                <td>Borde <strong>firme a duro</strong> (evoluciona a cirrosis biliar), ictericia colestásica (<strong>BD ↑, coluria, acolia</strong>), <strong>GGT muy elevada</strong>, prurito.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Valores Normales de Proyección Hepática (Liver Span) y Falsas Hepatomegalias</div>
+        <div class="grid grid-2">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Edad</th><th>Liver Span Normal</th><th>Borde BRC Normal</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>RN (1ª sem)</strong></td><td><span class="cloze">4,5–5,0 cm</span></td><td>Hasta <span class="cloze">2–3 cm</span></td></tr>
+                <tr><td><strong>Lactante (2–12 m)</strong></td><td><span class="cloze">5,0–6,5 cm</span></td><td>Hasta <span class="cloze">1–2 cm</span></td></tr>
+                <tr><td><strong>Preescolar (2–5 a)</strong></td><td><span class="cloze">6,0–7,5 cm</span></td><td>Hasta <span class="cloze">1 cm</span></td></tr>
+                <tr><td><strong>Escolar (6–10 a)</strong></td><td><span class="cloze">7,0–9,0 cm</span></td><td><span class="cloze">0–1 cm</span></td></tr>
+                <tr><td><strong>Adolescente</strong></td><td><span class="cloze">8,0–12,0 cm</span></td><td><span class="cloze">0 cm</span> (no palpable)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Causas de FALSA Hepatomegalia (Span normal, borde descendido)</div>
+            <ul>
+              <li><strong>Hiperinsuflación pulmonar (causa #1 en pediatría!):</strong> bronquiolitis, crisis asmática, neumotórax a tensión, enfisema lobar.</li>
+              <li><strong>Deformidades torácicas:</strong> <em>pectus excavatum</em>, tórax estrecho.</li>
+              <li><strong>Variante anatómica normal:</strong> <strong>lóbulo de Riedel</strong> (prolongación caudal del lóbulo derecho).</li>
+              <li><strong>Empuje extrínseco:</strong> absceso subdiafragmático, quiste de colédoco gigante o tumor retroperitoneal (Wilms/neuroblastoma).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA, EDAD Y LAB ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Enfrentamiento Etiológico por Grupo Etario</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Edad</th>
+                <th>Etiologías Prioritarias</th>
+                <th>Signo Guía Obligatorio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Recién Nacido y &lt;3 meses</strong></td>
+                <td><strong>Sepsis / TORCH</strong> (CMV, sífilis, toxo), <strong>Atresia de vías biliares</strong>, <strong>ICC por cardiopatía congénita</strong>, errores innatos metabolismo (<strong>galactosemia</strong>, tirosinemia, GSD), hemangioendotelioma, neuroblastoma 4S, GALD.</td>
+                <td><strong>Color de deposiciones (tarjeta colorimétrica de acolia)</strong> + <strong>bilirrubina directa</strong> si ictericia &gt;14 d + glicemia + examen cardiovascular.</td>
+              </tr>
+              <tr>
+                <td><strong>Lactante mayor y Preescolar (3 m–5 a)</strong></td>
+                <td><strong>Infecciones virales (VEB, CMV, VHA)</strong>, <strong>Leucemia aguda (LLA)</strong>, <strong>hepatoblastoma</strong> (&lt;3 a), <strong>glucogenosis</strong>, lisosomales (Gaucher/Niemann-Pick), Kwashiorkor (hígado graso desnutrición, UC p. 453), FQ/CFHBI, quiste de colédoco, ICC/GNAPS.</td>
+                <td>Buscar <strong>esplenomegalia, citopenias, dolor óseo, falla de medro, hipoglicemia</strong> y edema/hipoalbuminemia.</td>
+              </tr>
+              <tr>
+                <td><strong>Escolar y Adolescente (≥6 años)</strong></td>
+                <td><strong>MASLD (hígado graso metabólico, causa crónica #1!)</strong>, <strong>VEB / hepatitis virales</strong>, <strong>Hepatitis autoinmune (HAI)</strong>, <strong>Enfermedad de Wilson</strong>, <strong>Sd. Mauriac</strong> (DM1), leucemia/linfoma, hidatidosis/absceso, DILI/fármacos, Budd-Chiari.</td>
+                <td>Evaluar <strong>IMC z-score / acantosis</strong> (MASLD), control HbA1c (DM1), síntomas neurológicos/psiquiátricos (Wilson) y síntomas B (linfoma).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Estudio Escalonado: 1ª Línea (Médico General) vs 2ª Línea (Especialista)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">1ª Línea (Obligatoria en Urgencia / Hospitalario)</div>
+            <ul>
+              <li><strong>Hemograma + Frotis + Reticulocitos:</strong> blastos, bicitopenia/pancitopenia (leucemia, HLH, Gaucher), linfocitos atípicos (VEB), hemólisis (Wilson).</li>
+              <li><strong>Perfil Hepático + Función Sintética:</strong> ALT, AST, BT/BD, GGT, FA, <strong>TP/INR</strong> y <strong>albúmina</strong> (diferencia patrón citolítico vs colestásico vs falla sintética).</li>
+              <li><strong>Metabólico básico:</strong> <strong>glicemia</strong> (hipoglicemia = GSD/PALF/galactosemia), ELP, gases/lactato, LDH y ácido úrico (si sospecha onco).</li>
+              <li><strong>Ecografía abdominal con Doppler (1ª imagen):</strong> confirma tamaño real, ecogenicidad (esteatosis), dilatación vía biliar / signo cordón triangular (AVB), lesiones focales, bazo y flujo portal/suprahepático.</li>
+              <li><strong>Rx tórax / ECG:</strong> si signos respiratorios o sospecha de ICC.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">2ª Línea (Según Orientación / Subespecialista)</div>
+            <ul>
+              <li><strong>Infeccioso dirigido:</strong> IgM VHA, HBsAg, Anti-VHC, IgM VEB/CMV, TORCH neonatal, serología hidatidosis.</li>
+              <li><strong>Colestasis / AVB:</strong> GGT, ácidos biliares, colangiografía intraoperatoria / cintigrafía HIDA (<code>PMID 34352045</code>), genética Alagille/PFIC.</li>
+              <li><strong>Autoinmune / Wilson / Genéticas:</strong> ANA, ASMA, anti-LKM1, IgG total; ceruloplasmina + cobre orina 24 h + lámpara hendidura; nivel y fenotipo α1-antitripsina; test del sudor (FQ).</li>
+              <li><strong>Oncológico / Depósito:</strong> <strong>AFP</strong> (hepatoblastoma), catecolaminas urinarias (neuroblastoma), perfil lípidos/triglicéridos/CK, biopsia hepática / elastografía / panel genético.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO Y DERIVACIÓN ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Conducta Inicial del Médico General (Nivel Tx: Inicial / Derivar)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Prioridades de Hospitalización / Derivación Urgente</div>
+            <ul>
+              <li><strong>Signos de PALF (INR ≥1,5+EH o ≥2,0 sin EH, hipoglicemia):</strong> UCIP + derivación inmediata a trasplante (ver <code>HOSP-44</code>).</li>
+              <li><strong>Colestasis neonatal (ictericia &gt;14 d + BD ↑ + acolia):</strong> derivación <strong>urgente</strong> a Hepatología/Cirugía Pediátrica para descartar <strong>AVB</strong> y operar <strong>Kasai &lt;60 días</strong> (<code>PMID 38497334</code>).</li>
+              <li><strong>Sospecha cáncer infantil (HSM + citopenias/blastos/masa firme):</strong> activar <strong>GES N° 14</strong> → derivación urgente a Hemato-Oncología (<strong>NO indicar corticoides empíricos</strong> antes del mielograma!).</li>
+              <li><strong>ICC descompensada:</strong> O₂, furosemida, restricción hídrica y Cardiología Pediátrica (ver <code>HOSP-18</code>).</li>
+              <li><strong>Hipoglicemia / Acidosis láctica (GSD/metabólicas):</strong> infusión continua de glucosa + evitar ayuno + Metabólicas.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Manejo Inicial en Cuadros Estables / MASLD (ESPGHAN 2026)</div>
+            <ul>
+              <li><strong>Suspender todo hepatotóxico</strong> (paracetamol en exceso, hierbas, fármacos no esenciales).</li>
+              <li><strong>MASLD no complicado (&gt;10 a con obesidad, sin banderas rojas):</strong> según <strong>ESPGHAN 2026 (<code>PMID 42374900</code>)</strong>, puede ser estudiado y manejado en atención pediátrica general con foco en <strong>manejo integral de la obesidad</strong> (dieta, ejercicio, reducción de azúcares libres/fructosa, comorbilidades metabólicas).</li>
+              <li><strong>Monitoreo MASLD:</strong> cambios combinados ≥20% en ALT y GGT orientan evolución; reservar <strong>biopsia hepática</strong> para duda diagnóstica o estratificación de fibrosis avanzada.</li>
+              <li><strong>Vacunación preventiva:</strong> asegurar vacunas <strong>VHA y VHB</strong> en toda hepatopatía crónica.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Prevención y Complicaciones a Vigilar</div>
+        <div class="grid grid-3">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Tamizaje Precoz AVB</div>
+            <p style="margin-top:4px;">Medir <strong>bilirrubina directa</strong> en todo RN con ictericia &gt;14 días y usar <strong>tarjeta de color de deposiciones</strong> (ESPGHAN 2024 <code>PMID 38497334</code>).</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Tamizaje MASLD (ESPGHAN 2026)</div>
+            <p style="margin-top:4px;">Solicitar <strong>ALT</strong> (corte <span class="cloze">≥30 UI/L</span>) en niños &gt;10 años con obesidad (IMC z ≥+2) o antes si FR adicionales (DM2, dislipidemia, SAOS).</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Complicaciones Evolutivas</div>
+            <p style="margin-top:4px;">Cirrosis, hipertensión portal (várices/HDA), hipoglicemias recurrentes (GSD), déficit vitaminas liposolubles ADEK (colestasis) y carcinoma hepatocelular.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Verificador Liver Span &amp; Orientador Etiológico</div>
+          <div class="seg-group">
+            <button id="btnModeSpan" type="button" class="btn-active">A. Real vs Falsa (Liver Span)</button>
+            <button id="btnModeEtiH" type="button">B. Etiología y Batería por Edad</button>
+          </div>
+        </div>
+
+        <!-- MODO A: SPAN -->
+        <div id="modeSpanBox" class="stack-sm">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Grupo Etario</label>
+              <select id="hmAgeS">
+                <option value="rn">RN (1ª semana)</option>
+                <option value="lac" selected>Lactante (2–12 meses)</option>
+                <option value="pre">Preescolar (2–5 años)</option>
+                <option value="esc">Escolar (6–10 años)</option>
+                <option value="ado">Adolescente (&gt;10 años)</option>
+              </select>
+            </div>
+            <div><label class="fw-semi">Liver Span medido (cm)</label><input id="hmSpan" type="number" min="2" max="25" step="0.5" value="8.0" /></div>
+            <div><label class="fw-semi">Borde bajo reborde costal (cm)</label><input id="hmBrc" type="number" min="0" max="15" step="0.5" value="3.5" /></div>
+          </div>
+          <div class="grid grid-2">
+            <label class="check-row"><input id="hmResp" type="checkbox" /><span>Hiperinsuflación pulmonar (bronquiolitis, crisis asmática, neumotórax)</span></label>
+            <label class="check-row"><input id="hmTorax" type="checkbox" /><span>Deformidad torácica (pectus excavatum) o sospecha lóbulo de Riedel</span></label>
+          </div>
+          <div id="hmSpanTiles" class="grid grid-4"></div>
+          <div id="hmSpanPlan" class="box-tint tint-warning stack-sm"></div>
+        </div>
+
+        <!-- MODO B: ETIOLOGÍA -->
+        <div id="modeEtiHBox" class="stack-sm hidden">
+          <div class="grid grid-2">
+            <div>
+              <label class="fw-semi">Grupo Etario</label>
+              <select id="hmAgeE">
+                <option value="rn">RN / Lactante &lt;3 meses</option>
+                <option value="pre" selected>Lactante mayor / Preescolar (3 m–5 a)</option>
+                <option value="esc">Escolar / Adolescente (≥6 años)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Consistencia del borde hepático</label>
+              <select id="hmEdge">
+                <option value="blando">Blando / liso / doloroso</option>
+                <option value="firme" selected>Firme / masivo / indoloro</option>
+                <option value="duro">Duro / irregular / nodular</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <label class="check-row"><input id="hmCol" type="checkbox" /><span>Ictericia &gt;14 d + BD elevada + acolia / coluria</span></label>
+            <label class="check-row"><input id="hmOnco" type="checkbox" /><span>Esplenomegalia + fiebre + citopenias / petequias / dolor óseo</span></label>
+            <label class="check-row"><input id="hmIcc" type="checkbox" /><span>Taquipnea + sudoración al mamar + soplo / edema</span></label>
+            <label class="check-row"><input id="hmHipo" type="checkbox" /><span>Hipoglicemia en ayuno + acidosis láctica / talla baja</span></label>
+            <label class="check-row"><input id="hmObes" type="checkbox" /><span>Obesidad (IMC z ≥+2) + ALT ≥30 UI/L + acantosis</span></label>
+            <label class="check-row"><input id="hmInr" type="checkbox" /><span>INR ≥1,5–2,0 o compromiso de conciencia (PALF!)</span></label>
+          </div>
+          <div id="hmEtiTiles" class="grid grid-4"></div>
+          <div id="hmEtiPlan" class="box-tint tint-primary stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC / GES VS GUÍAS ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Enfoque Clásico / UC / GES Chile vs Guías ESPGHAN 2024–2026</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Área Clínica</th>
+                <th class="only-uc">Criterio Manual UC / Normativa Chile</th>
+                <th class="only-eunacom">Actualización ESPGHAN / NASPGHAN 2024–2026</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nomenclatura y tamizaje de Hígado Graso</strong></td>
+                <td class="only-uc">Históricamente denominado NAFLD (hígado graso no alcohólico) con umbrales variables de ALT (2× LSN).</td>
+                <td class="only-eunacom"><strong>ESPGHAN 2026 (<code>PMID 42374900</code>):</strong> nueva nomenclatura <strong>MASLD</strong>; tamizar con <strong>ALT ≥30 UI/L</strong> en &gt;10 a con IMC z ≥+2 (o cualquier edad con FR). Derivar urgente si <strong>&lt;8 a</strong> o <strong>no obeso</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Atresia de Vías Biliares (AVB)</strong></td>
+                <td class="only-uc">Control sano / Neonatología UC: todo RN con ictericia &gt;14 días exige medir <strong>bilirrubina directa</strong> para detectar colestasis precoz.</td>
+                <td class="only-eunacom"><strong>ESPGHAN 2024 (<code>PMID 38497334</code>):</strong> refuerza combinación de <strong>BD + tarjeta de color de deposiciones (SCC)</strong>; la mediana europea de Kasai sigue siendo 60 d → la meta obligatoria es operar <strong>&lt;60 días</strong> (ideal &lt;45 d).</td>
+              </tr>
+              <tr>
+                <td><strong>Hepatopatía en Fibrosis Quística</strong></td>
+                <td class="only-uc">Denominada antes "CFLD" (enfermedad hepática asociada a FQ) — cobertura integral bajo <strong>GES N° 51 Chile</strong>.</td>
+                <td class="only-eunacom"><strong>ESPGHAN / NASPGHAN 2024 (<code>PMID 38291686</code>):</strong> nueva clasificación estandarizada <strong>CFHBI</strong> (<em>Cystic Fibrosis Hepato-Biliary Involvement</em>) que separa compromiso avanzado con HTP de esteatosis/alteración bioquímica.</td>
+              </tr>
+              <tr>
+                <td><strong>Sospecha Oncológica (HSM + Citopenias)</strong></td>
+                <td class="only-uc">Manual UC (p. 331): HSM + adenopatías + citopenias/dolor óseo obliga a derivación urgente por sospecha de <strong>cáncer infantil (GES N° 14)</strong> sin usar corticoides previos.</td>
+                <td class="only-eunacom">100% concordante con EUNACOM: en lactante &lt;1 año con hepatomegalia masiva + nódulos subcutáneos azulados recordar <strong>neuroblastoma 4S</strong>; en &lt;3 a con masa única y AFP altísima → <strong>hepatoblastoma</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> ESPGHAN Pediatric MASLD Position Paper <em>JPGN</em> Sep 2026 (<code>PMID 42374900</code>) · ESPGHAN Biliary Atresia Survey <em>JPGN</em> 2024 (<code>PMID 38497334</code>) · ESPGHAN/NASPGHAN CFHBI Classification <em>JPGN</em> 2024 (<code>PMID 38291686</code>) · Hepatomegaly in Neonates and Children <em>Pediatr Rev</em> (<code>PMID 10970452</code>, <code>26430206</code>, <code>37777240</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-45 · Imp 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeSpan = document.getElementById('btnModeSpan');
+    const btnModeEtiH = document.getElementById('btnModeEtiH');
+    const modeSpanBox = document.getElementById('modeSpanBox');
+    const modeEtiHBox = document.getElementById('modeEtiHBox');
+    btnModeSpan.addEventListener('click', () => {
+      btnModeSpan.classList.add('btn-active'); btnModeEtiH.classList.remove('btn-active');
+      modeSpanBox.classList.remove('hidden'); modeEtiHBox.classList.add('hidden');
+    });
+    btnModeEtiH.addEventListener('click', () => {
+      btnModeEtiH.classList.add('btn-active'); btnModeSpan.classList.remove('btn-active');
+      modeEtiHBox.classList.remove('hidden'); modeSpanBox.classList.add('hidden');
+    });
+
+    function calcSpan() {
+      const age = document.getElementById('hmAgeS').value;
+      const span = parseFloat(document.getElementById('hmSpan').value) || 0;
+      const brc = parseFloat(document.getElementById('hmBrc').value) || 0;
+      const resp = document.getElementById('hmResp').checked;
+      const torax = document.getElementById('hmTorax').checked;
+
+      const limits = {
+        rn:  { maxSpan: 5.5, maxBrc: 3.0, rng: '4,5–5,0 cm', brcTxt: '≤2–3 cm' },
+        lac: { maxSpan: 6.5, maxBrc: 2.0, rng: '5,0–6,5 cm', brcTxt: '≤1–2 cm' },
+        pre: { maxSpan: 7.5, maxBrc: 1.0, rng: '6,0–7,5 cm', brcTxt: '≤1 cm' },
+        esc: { maxSpan: 9.0, maxBrc: 1.0, rng: '7,0–9,0 cm', brcTxt: '0–1 cm' },
+        ado: { maxSpan: 12.0, maxBrc: 0.0, rng: '8,0–12,0 cm', brcTxt: '0 cm' }
+      }[age];
+
+      const real = span > limits.maxSpan;
+      const fake = !real && (brc > limits.maxBrc || resp || torax);
+      let status = real ? 'HEPATOMEGALIA REAL' : (fake ? 'FALSA HEPATOMEGALIA' : 'TAMAÑO NORMAL');
+      let sev = real ? 'error' : (fake ? 'warning' : 'success');
+
+      document.getElementById('hmSpanTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Clasificación</div><div class="stat-val txt-${sev}">${status}</div><div class="txt-muted">Span ${span.toFixed(1)} cm</div></div>
+        <div class="stat-tile"><div class="txt-muted">Rango Normal Edad</div><div class="stat-val txt-primary">${limits.rng}</div><div class="txt-muted">Límite sup: ${limits.maxSpan} cm</div></div>
+        <div class="stat-tile"><div class="txt-muted">Borde BRC Medido</div><div class="stat-val ${brc > limits.maxBrc ? 'txt-warning' : 'txt-success'}">${brc.toFixed(1)} cm</div><div class="txt-muted">Normal edad: ${limits.brcTxt}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Paso Siguiente</div><div class="stat-val txt-primary">${real ? 'Lab 1ª línea + Eco' : (fake ? 'Tratar causa resp/torác.' : 'Sin estudio')}</div><div class="txt-muted">Eco confirma tamaño</div></div>
+      `;
+
+      const lines = [];
+      if (real) {
+        lines.push(`<strong>🚨 Hepatomegalia REAL confirmada:</strong> proyección vertical (${span.toFixed(1)} cm) supera el límite superior para la edad (&gt;${limits.maxSpan} cm).`);
+        lines.push('<strong>Estudio inicial obligatorio:</strong> Hemograma + frotis, perfil hepático (ALT/AST/BT/BD/GGT/FA), <strong>INR</strong>, albúmina, <strong>glicemia</strong> y <strong>Ecografía abdominal Doppler</strong>.');
+      } else if (fake) {
+        lines.push(`<strong>⚠️ Sospecha de FALSA HEPATOMEGALIA (desplazamiento caudal):</strong> el borde se palpa ${brc.toFixed(1)} cm BRC, pero el Liver Span (${span.toFixed(1)} cm) está dentro de lo normal (≤${limits.maxSpan} cm). ${resp ? 'La hiperinsuflación pulmonar (bronquiolitis/asma) empuja el diafragma hacia abajo.' : 'Considerar pectus excavatum, lóbulo de Riedel o masa subdiafragmática.'}`);
+        lines.push('<strong>Conducta:</strong> reevaluar al resolver el cuadro respiratorio; pedir Eco abdominal solo si persiste duda o signos sistémicos.');
+      } else {
+        lines.push(`<strong>✅ Examen hepático normal para la edad:</strong> Span ${span.toFixed(1)} cm (normal ${limits.rng}) y borde ${brc.toFixed(1)} cm BRC (normal ${limits.brcTxt}).`);
+      }
+
+      const plan = document.getElementById('hmSpanPlan');
+      plan.className = `box-tint tint-${sev} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 INTERPRETACIÓN SEMIOLÓGICA (LIVER SPAN)</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcEtiH() {
+      const age = document.getElementById('hmAgeE').value;
+      const edge = document.getElementById('hmEdge').value;
+      const col = document.getElementById('hmCol').checked;
+      const onco = document.getElementById('hmOnco').checked;
+      const icc = document.getElementById('hmIcc').checked;
+      const hipo = document.getElementById('hmHipo').checked;
+      const obes = document.getElementById('hmObes').checked;
+      const inr = document.getElementById('hmInr').checked;
+
+      let lead = 'Hepatitis viral / VEB / Estudio escalonado';
+      let urg = 'Estudio 1ª línea + Eco Doppler';
+      let spec = 'Gastroenterología / Hepatología';
+      let sev = 'primary';
+      const lines = [];
+
+      if (inr) {
+        lead = 'Insuficiencia Hepática Aguda (PALF)';
+        urg = 'EMERGENCIA UCIP + TRASPLANTE';
+        spec = 'UCIP / Trasplante (ISP)';
+        sev = 'error';
+        lines.push('<strong>🚨 ALERTA PALF (<code>HOSP-44</code>):</strong> INR ≥1,5–2,0 → Vitamina K EV, NO PFC profiláctico, SG 10% continuo y derivación inmediata a UCIP/centro de trasplante.');
+      } else if (col && age === 'rn') {
+        lead = 'Atresia de Vías Biliares (AVB) / Colestasis Neonatal';
+        urg = 'URGENTE (Kasai <60 días!)';
+        spec = 'Hepatología / Cirugía Pediátrica';
+        sev = 'error';
+        lines.push('<strong>🚨 URGENCIA COLESTASIS NEONATAL (ESPGHAN 2024):</strong> medir BD, GGT, Eco ayuno (vesícula/cordón triangular) y derivar de inmediato para descartar <strong>AVB</strong> antes de los 60 días de vida.');
+      } else if (onco || edge === 'duro') {
+        lead = onco ? 'Leucemia Aguda / Linfoma / HLH' : 'Cirrosis / Hepatoblastoma / Tumor Hepático';
+        urg = 'URGENTE — ACTIVAR GES N° 14';
+        spec = 'Hemato-Oncología / Hepatología';
+        sev = 'error';
+        lines.push('<strong>🚨 SOSPECHA ONCOLÓGICA / INFILTRATIVA (UC p. 331):</strong> Hemograma + frotis urgente, LDH, ácido úrico, <strong>AFP</strong> (si &lt;3 a con masa), Eco Doppler y activación <strong>GES N° 14</strong>. <strong>PROHIBIDO iniciar corticoides antes del diagnóstico!</strong>');
+      } else if (icc) {
+        lead = 'Congestión Vascular por Insuficiencia Cardíaca';
+        urg = 'URGENCIA CARDIOLÓGICA';
+        spec = 'Cardiología Pediátrica / UCIP';
+        sev = 'error';
+        lines.push('<strong>🚨 CONGESTIÓN HEPÁTICA POR ICC:</strong> Rx tórax, ECG, Ecocardiograma; soporte con O₂, furosemida y manejo de cardiopatía congénita/miocarditis (ver <code>HOSP-18</code>).');
+      } else if (hipo) {
+        lead = 'Glucogenosis (GSD) / Error Innato Metabolismo / Mauriac';
+        urg = 'HOSPITALIZAR (evitar hipoglicemia)';
+        spec = 'Enfermedades Metabólicas / Endocrino';
+        sev = 'warning';
+        lines.push('<strong>⚠️ SOSPECHA DEPÓSITO METABÓLICO:</strong> pedir glicemia, lactato, ácido úrico, triglicéridos, CK, gases (y HbA1c si DM1 → Sd. Mauriac); asegurar aporte continuo de glucosa y evitar ayuno.');
+      } else if (obes && age === 'esc') {
+        lead = 'MASLD (Enf. Hepática Esteatósica Metabólica)';
+        urg = 'Estudio ambulatorio + descartar alternas';
+        spec = 'Pediatría / Nutrición (ESPGHAN 2026)';
+        sev = 'success';
+        lines.push('<strong>✅ SOSPECHA MASLD (ESPGHAN 2026 <code>PMID 42374900</code>):</strong> confirmar con Eco abdominal, descartar causas alternativas/concomitantes (VHB/C, celíaca, HAI, Wilson) y manejar integralmente la obesidad. Si &lt;8 años o sin sobrepeso → derivar urgente!');
+      } else if (obes && age !== 'esc') {
+        lead = 'Red Flag Esteatosis (<8 años) — Descartar Metabólica/Wilson';
+        urg = 'DERIVACIÓN PRECOZ ESPECIALISTA';
+        spec = 'Hepatología / Metabólicas';
+        sev = 'warning';
+        lines.push('<strong>⚠️ RED FLAG ESPGHAN 2026:</strong> esteatosis/transaminasas altas en menor de 8 años NO debe asumirse como MASLD simple → derivar precozmente para estudio metabólico, FQ, celíaca y Wilson.');
+      } else {
+        lead = age === 'rn' ? 'TORCH / Sepsis / Metabólica' : (edge === 'blando' ? 'Hepatitis Viral / VEB / Congestión' : 'Depósito / HAI / Celíaca / Wilson');
+        sev = 'primary';
+        lines.push('<strong>📋 Estudio escalonado 1ª línea:</strong> Hemograma + frotis, perfil hepático completo, INR, albúmina, glicemia, serologías según edad y <strong>Eco abdominal Doppler</strong>.');
+      }
+
+      document.getElementById('hmEtiTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Sospecha Líder</div><div class="stat-val txt-primary">${lead}</div><div class="txt-muted">Borde ${edge}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Prioridad</div><div class="stat-val txt-${sev === 'error' ? 'error' : (sev === 'success' ? 'success' : 'warning')}">${urg}</div><div class="txt-muted">Estudio 1ª línea</div></div>
+        <div class="stat-tile"><div class="txt-muted">Derivación</div><div class="stat-val txt-primary">${spec}</div><div class="txt-muted">Según red flags</div></div>
+        <div class="stat-tile"><div class="txt-muted">Imagen Clave</div><div class="stat-val txt-success">Eco + Doppler</div><div class="txt-muted">Parénquima/biliar/flujo</div></div>
+      `;
+
+      const plan = document.getElementById('hmEtiPlan');
+      plan.className = `box-tint tint-${sev} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 ENFRENTAMIENTO ETIOLÓGICO HEPATOMEGALIA</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['hmAgeS','hmSpan','hmBrc','hmResp','hmTorax'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcSpan);
+      document.getElementById(id).addEventListener('change', calcSpan);
+    });
+    ['hmAgeE','hmEdge','hmCol','hmOnco','hmIcc','hmHipo','hmObes','hmInr'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcEtiH);
+      document.getElementById(id).addEventListener('change', calcEtiH);
+    });
+    calcSpan();
+    calcEtiH();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Lactante de 4 meses hospitalizado por bronquiolitis moderada por VRS con retracción subcostal, sibilancias difusas y tórax hiperinsuflado. Al examinar el abdomen usted palpa el borde hepático liso e indoloro a 3,5 cm bajo el reborde costal derecho. Al percutir el borde superior hepático lo ubica en el 7° espacio intercostal derecho, obteniendo una proyección hepática vertical (Liver Span) de 5,5 cm. ¿Cuál es la interpretación correcta?',
+        options: [
+          'Hepatomegalia severa por insuficiencia cardíaca secundaria al VRS; indicar furosemida EV.',
+          'Falsa hepatomegalia por desplazamiento caudal del diafragma secundario a hiperinsuflación pulmonar (Liver Span 5,5 cm es normal para 4 meses: 5,0–6,5 cm).',
+          'Hepatitis viral aguda intercurrente; solicitar biopsia hepática.',
+          'Atresia de vías biliares tardía.'
+        ],
+        correct: 1,
+        explain: 'Clásico de examen físico pediátrico: nunca diagnosticar hepatomegalia solo por cm bajo el reborde costal (BRC). En bronquiolitis/asma la hiperinsuflación desciende el diafragma y desplaza un hígado de tamaño normal (Span normal a los 4 meses = 5,0–6,5 cm).',
+        errEscenario: 'Lactante 4m con bronquiolitis hiperinsuflada, higado 3,5 cm BRC pero Liver Span vertical de 5,5 cm',
+        errPerla: 'Medir siempre Liver Span vertical (5-6,5 cm normal en lactante); en bronquiolitis/asma el higado descendido con span normal es FALSA hepatomegalia'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Lactante de 38 días de vida acude a control sano. La madre refiere que "sigue amarillo desde que nació", con orina que tiñe el pañal de amarillo oscuro y deposiciones progresivamente blanquecinas (acolia). Examen físico: ictericia verdosa, hepatomegalia firme de 4 cm BRC (Span 7,5 cm), buen peso. ¿Cuál es el primer examen obligatorio y por qué es una urgencia médica?',
+        options: [
+          'Tranquilizar por ictericia por lactancia materna y controlar a los 2 meses.',
+          'Solicitar bilirrubina total y DIRECTA (fraccionada) + perfil hepático y Eco abdominal urgente: sospecha de Atresia de Vías Biliares, donde la portoenterostomía de Kasai debe realizarse idealmente antes de los 60 días de vida.',
+          'Indicar fototerapia intensiva por 48 horas.',
+          'Suspender la lactancia materna por 72 horas como prueba terapéutica.'
+        ],
+        correct: 1,
+        explain: 'Toda ictericia >14 días exige medir Bilirrubina Directa. Ictericia colestásica + coluria + acolia + hepatomegalia firme en un lactante de 38 días = sospecha prioritaria de Atresia de Vías Biliares (AVB). La cirugía de Kasai antes de los 60 días de vida (ESPGHAN 2024 PMID 38497334) determina dramáticamente la sobrevida con hígado nativo.',
+        errEscenario: 'Lactante 38d con ictericia persistente, coluria, acolia y hepatomegalia firme',
+        errPerla: 'Ictericia >14d + coluria + acolia + hepatomegalia firme -> pedir BD urgente y derivar para descartar Atresia de Vias Biliares (Kasai <60 dias!)'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Lactante de 7 meses consulta por mal incremento ponderal y abdomen progresivamente prominente. Tiene mejillas redondeadas ("cara de muñeca"), hepatomegalia masiva lisa e indolora hasta cresta ilíaca (Span 11 cm) SIN esplenomegalia. Hace 3 horas no come y presenta sudoración y temblores: HGT 36 mg/dL, lactato 6,2 mmol/L, ácido úrico 8,8 mg/dL, triglicéridos 620 mg/dL. ¿Cuál es el grupo diagnóstico más probable?',
+        options: [
+          'Enfermedad de depósito de glucógeno (Glucogenosis tipo I / von Gierke).',
+          'Leucemia linfoblástica aguda.',
+          'Insuficiencia cardíaca congestiva.',
+          'MASLD (hígado graso metabólico).'
+        ],
+        correct: 0,
+        explain: 'La hepatomegalia masiva indolora SIN esplenomegalia + hipoglicemia en ayuno corto + acidosis láctica + hiperuricemia + hipertrigliceridemia + facies de muñeca es la presentación clásica de la Glucogenosis tipo I (déficit de glucosa-6-fosfatasa). El manejo inmediato es evitar ayuno/aportar glucosa continua y derivar a Enfermedades Metabólicas.',
+        errEscenario: 'Lactante 7m con hepatomegalia masiva sin esplenomegalia, cara muneca, hipoglicemia 36, lactato 6,2, acido urico y TG altos',
+        errPerla: 'Hepatomegalia masiva indolora SIN esplenomegalia + hipoglicemia ayuno + acidosis lactica + hiperuricemia + hiperTG = Glucogenosis tipo I'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Preescolar de 5 años con IMC normal (z-score +0,2) es hallado con hepatomegalia leve (Span 9 cm), ALT 68 U/L y ecografía abdominal que informa "hígado hiperecogénico compatible con esteatosis hepática". Según la posición ESPGHAN 2026 sobre MASLD pediátrica, ¿cuál es la conducta correcta?',
+        options: [
+          'Diagnosticar MASLD simple, indicar dieta hipocalórica y controlar en 1 año en APS.',
+          'Reconocer dos banderas rojas mayores (<8 años y NO tener sobrepeso/obesidad) → derivar precozmente a Gastroenterología/Hepatología Pediátrica para descartar causas metabólicas, enfermedad de Wilson, FQ, celíaca o hepatitis autoinmune.',
+          'Iniciar vitamina E y metformina empírica.',
+          'Solicitar biopsia hepática ese mismo día antes de hacer laboratorio.'
+        ],
+        correct: 1,
+        explain: 'Posición ESPGHAN 2026 sobre MASLD pediátrica (PMID 42374900): el tamizaje con ALT ≥30 UI/L aplica a niños >10 años con obesidad (IMC z ≥+2). Los pacientes NO obesos o menores de 8 años con esteatosis/transaminasas elevadas son banderas rojas que exigen derivación pronta al especialista para descartar hepatopatías secundarias/metabólicas.',
+        errEscenario: 'Preescolar 5a eutrofico con hepatomegalia, ALT 68 y esteatosis en ecografia',
+        errPerla: 'ESPGHAN 2026 MASLD: esteatosis/ALT alta en <8 anos o sin sobrepeso/obesidad = BANDERA ROJA -> derivar a especialista para descartar metabolicas/Wilson/FQ/HAI'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Escolar de 6 años consulta por 3 semanas de decaimiento, fiebre intermitente, dolores óseos nocturnos y equimosis en piernas. Al examen físico presenta palidez marcada, adenopatías cervicales firmes y hepatoesplenomegalia (hígado 5 cm BRC, Span 11 cm; bazo 4 cm BRC). Hemograma: Hb 8,1 g/dL, GB 28.000/mm³, plaquetas 39.000/mm³. ¿Cuál es la conducta inmediata más correcta?',
+        options: [
+          'Iniciar prednisona oral 2 mg/kg/día para reducir la inflamación y solicitar frotis en 1 semana.',
+          'Activar sospecha de cáncer infantil (GES N° 14 — probable leucemia aguda), solicitar frotis/LDH/ácido úrico/ELP (riesgo lisis tumoral) y derivar de inmediato a Hemato-Oncología SIN iniciar corticoides previos.',
+          'Diagnosticar mononucleosis infecciosa por VEB y dar de alta con paracetamol.',
+          'Solicitar test de tolerancia oral a la glucosa.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 331: HSM + adenopatías + dolor óseo + bicitopenia/leucocitosis = alta sospecha de leucemia aguda (GES N° 14). Nunca dar corticoides antes de confirmar por mielograma/inmunofenotipo porque lisan blastos, alteran el diagnóstico/estratificación y pueden desencadenar síndrome de lisis tumoral no monitorizado.',
+        errEscenario: 'Escolar 6a con fiebre 3 sem, dolores oseos, equimosis, HSM y Hb 8,1 / GB 28.000 / plaquetas 39.000',
+        errPerla: 'HSM + citopenias + dolor oseo = sospecha Leucemia (GES N 14) -> derivar urgente a Hemato-Oncologia, evaluar lisis tumoral y PROHIBIDO dar corticoides antes del diagnostico'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Hepatomegalia (HOSP-45)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-45" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

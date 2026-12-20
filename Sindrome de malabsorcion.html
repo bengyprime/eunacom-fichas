@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-46" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Dr. G. Arancibia pp. 359–365; APLV p. 239) · ESPGHAN 2020 Celíaca · UEG/ESPGHAN 2025 · GES N° 51 FQ" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-46 · Síndrome de Malabsorción — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-46 · Imp 4</span>
+            <h1>Síndrome de Malabsorción y Enfermedad Celíaca</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dr. G. Arancibia pp. 359–365; APLV p. 239) · ESPGHAN 2020 · UEG/ESPGHAN 2025 · GES N° 51 FQ</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 3 Fases y Celíaca</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Diagnóstico y Diferenciales</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo, FQ GES y Seg.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Celíaca / Malabs.</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs ESPGHAN / MINSAL</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave (UC p. 359 + UEG/ESPGHAN 2025):</strong> La malabsorción compromete el paso de nutrientes hacia sangre/linfa (fase <strong>luminal</strong> = FQ/pancreática; <strong>mucosa</strong> = <strong>Enfermedad Celíaca #1</strong>, APLV, Giardia, lactosa; <strong>post-mucosa</strong> = linfangiectasia). <strong>REGLA DE ORO:</strong> estudiar Enfermedad Celíaca <strong>SIEMPRE CON GLUTEN EN LA DIETA</strong> pidiendo <span class="cloze">IgA total + tTG-IgA</span>!
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Prevalencia Celíaca</div>
+            <div class="stat-val txt-primary"><span class="cloze">~1%</span> general</div>
+            <div class="txt-xs txt-muted">Hasta <span class="cloze">10×</span> en grupos riesgo</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Vía SIN Biopsia (ESPGHAN)</div>
+            <div class="stat-val txt-success">tTG-IgA <span class="cloze">≥10× LSN</span></div>
+            <div class="txt-xs txt-muted">+ <span class="cloze">EMA-IgA (+)</span> en 2ª muestra</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Biopsias Duodenales (EDA)</div>
+            <div class="stat-val txt-primary"><span class="cloze">4–6 muestras</span></div>
+            <div class="txt-xs txt-muted">≥4 distal + <span class="cloze">≥1–2 bulbo</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Normalización Serológica</div>
+            <div class="stat-val txt-warning"><span class="cloze">6–12 meses</span></div>
+            <div class="txt-xs txt-muted">Con dieta estricta sin gluten</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Elastasa-1 Fecal (IPE / FQ)</div>
+            <div class="stat-val txt-error"><span class="cloze">&lt;200 µg/g</span></div>
+            <div class="txt-xs txt-muted">Grave: <span class="cloze">&lt;100 µg/g</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Test del Sudor (FQ)</div>
+            <div class="stat-val txt-error"><span class="cloze">≥60 mmol/L</span></div>
+            <div class="txt-xs txt-muted">GES <span class="cloze">N° 51</span> · PNA NT 251 (TIR)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Diarrea Osmótica (Lactosa)</div>
+            <div class="stat-val txt-primary">Gap <span class="cloze">&gt;100</span> · pH <span class="cloze">&lt;5,5</span></div>
+            <div class="txt-xs txt-muted">Sust. reductoras (+) · Cede ayuno</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Trampa Mortal Celíaca</div>
+            <div class="stat-val"><span class="cloze">NO quitar gluten</span></div>
+            <div class="txt-xs txt-muted">Antes de serología / biopsia!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Evalúa estado nutricional + descarta Crisis Celíaca / Deshidratación:</strong> Antropometría completa (peso/talla, talla/edad, atrofia glútea, edema). Si diarrea profusa + hipoK⁺/shock/coagulopatía (<em>crisis celíaca</em>, UC p. 364) → hospitalizar y reanimar.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Caracteriza el fenotipo fecal para orientar la fase:</strong> <strong>Grasosa/fétida/flota</strong> (esteatorrea) → Celíaca / FQ. <strong>Acuosa ácida con eritema perianal</strong> → malabsorción carbohidratos/lactosa. <strong>Edema + hipoalbuminemia sin proteinuria</strong> → enteropatía perdedora de proteínas (EPP) / FQ / Kwashiorkor.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Tamizaje 1ª línea de Enfermedad Celíaca (CON GLUTEN):</strong> Pide SIEMPRE <span class="cloze">IgA total + IgA anti-transglutaminasa (tTG-IgA)</span> + hemograma/ferritina/perfil hepático. Si <strong>déficit de IgA</strong> → cambiar a <strong>tTG-IgG / DGP-IgG</strong> (y siempre requerirá biopsia!).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Descarta las otras causas mayores según edad y clínica:</strong> <strong>FQ</strong> (neumonías recurrentes, íleo meconial, prolapso rectal → <strong>Test del sudor ≥60 + Elastasa-1 fecal</strong>). <strong>Giardia</strong> (parasitológico seriado / Ag fecal / FilmArray). <strong>Enteropatía APLV</strong> (lactante &lt;9 m con LV entera). <strong>EPP</strong> (α1-antitripsina fecal).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Confirma con especialista antes de dietas restrictivas de por vida:</strong> Deriva a <strong>Gastroenterología Pediátrica</strong> para confirmar Celíaca (vía sin biopsia <code>tTG-IgA ≥10× + EMA-IgA+</code> o EDA 4–6 biopsias Marsh III) → recién ahí iniciar <strong>Dieta Libre de Gluten de por vida</strong> + suplementos + apoyo nutricional (Convivir/Coacel/INTA). En FQ activa <strong>GES N° 51</strong> (tratamiento inmediato).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Iniciar dieta sin gluten "de prueba" antes de estudiar:</strong> Negativiza anticuerpos y regenera la mucosa, impidiendo confirmar el diagnóstico (obliga luego a reto con gluten!).</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Pedir tTG-IgA SIN pedir IgA total:</strong> El <span class="cloze">déficit selectivo de IgA</span> es 10× más frecuente en celíacos y produce <strong>falsos negativos</strong> en tTG-IgA!</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Confundir Diarrea Crónica Inespecífica ("toddler's diarrhea") con malabsorción:</strong> En la diarrea del lactante mayor/preescolar (1–4 a) hay restos vegetales pero el <span class="cloze">peso y la talla son normales</span> (no hay falla de medro → no hacer dietas restrictivas!).</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Omitir biopsia en paciente con déficit de IgA y tTG-IgG muy alta:</strong> La vía sin biopsia de ESPGHAN 2020 aplica <strong>SOLO a tTG-IgA</strong>; en déficit de IgA la <span class="cloze">biopsia duodenal es obligatoria</span> (UC p. 362).</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Lactante con edema + hipoalbuminemia + anemia + orina normal:</strong> Descartar <span class="cloze">Fibrosis Quística</span> (presentación malabsortiva precoz) y <strong>Enteropatía Perdedora de Proteínas</strong>!</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Descartar celíaca por ausencia de diarrea:</strong> La mayoría cursa <strong>asintomática o extradigestiva</strong> (anemia ferropriva refractaria a hierro oral, talla baja, dermatitis herpetiforme, DM1, Down).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 3 FASES Y CELÍACA ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Las 3 Fases de la Digestión/Absorción (UEG/ESPGHAN 2025 <code>PMID 40129317</code>)</div>
+        <div class="grid grid-3">
+          <div class="subcard">
+            <div class="fw-bold txt-warning">1. Fase Luminal (Maldigestión)</div>
+            <p style="margin-top:4px;">Déficit de enzimas pancreáticas o sales biliares: <strong>Fibrosis Quística</strong> (85–90% IPE), Sd. Schwachman-Diamond (IPE + neutropenia), colestasis crónica, SIBO (desconjugación sales biliares).</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-primary">2. Fase Mucosa (Malabsorción)</div>
+            <p style="margin-top:4px;">Daño de vellosidades o ribete en cepillo: <strong>Enfermedad Celíaca</strong>, <strong>enteropatía APLV</strong>, <strong>Giardiasis</strong>, déficit de lactasa (primario o post-enteritis), enfermedad de Crohn, intestino corto, acrodermatitis enteropática (Zn).</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">3. Fase Post-Mucosa (Transporte)</div>
+            <p style="margin-top:4px;">Alteración de quilomicrones o drenaje linfático: <strong>Linfangiectasia intestinal</strong> (EPP → hipoalbuminemia + linfopenia + edema), <strong>Abetalipoproteinemia</strong> (acantocitos, hipocolesterolemia, déficit Vit E).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Enfermedad Celíaca: Fisiopatología y Grupos de Alto Riesgo (UC pp. 359–360)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Fisiopatología y Genética (Chile)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Gliadina</strong> (trigo, cebada, centeno) induce <strong>IL-15</strong> epitelial → activa linfocitos intraepiteliales citotóxicos → ↑permeabilidad.</li>
+              <li>En lámina propria la <strong>transglutaminasa tisular (tTG)</strong> deamina la gliadina → presentación vía <span class="cloze">HLA-DQ2 / DQ8</span> (y <span class="cloze">DQ7</span> en Chile, UC p. 360) a linfocitos T CD4+ → <strong>atrofia vellositaria + hiperplasia de criptas</strong> + anticuerpos.</li>
+              <li><strong>Utilidad de HLA:</strong> altísimo <span class="cloze">VPN (&gt;99%)</span> (descarta si negativo), pero bajo VPP (~30% población sana es portadora).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Grupos de Alto Riesgo (Tamizar AUN ASINTOMÁTICOS · 10× prevalencia)</div>
+            <ul>
+              <li><strong>Familiares de 1er grado</strong> de paciente celíaco.</li>
+              <li><strong>Autoinmunes:</strong> <strong>DM tipo 1</strong>, tiroiditis de Hashimoto, hepatitis autoinmune, Addison, AIJ, LES, vitíligo.</li>
+              <li><strong>Desregulación inmune:</strong> <strong>déficit selectivo de IgA</strong>, EII, psoriasis.</li>
+              <li><strong>Síndromes genéticos:</strong> <span class="cloze">Down, Turner, Williams</span> y algunas formas de Noonan (UC p. 359).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DIAGNÓSTICO Y DIFERENCIALES ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Espectro Clínico de Enfermedad Celíaca (El "Iceberg" UC p. 361)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Manifestaciones Digestivas</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Clásica (lactante/preescolar tras introducir gluten):</strong> diarrea crónica pastosa/fétida (esteatorrea), <strong>distensión abdominal</strong>, <strong>falla de medro</strong>, atrofia muscular/glútea, irritabilidad.</li>
+              <li><strong>Dismotilidad (niños mayores):</strong> constipación crónica, dispepsia, dolor abdominal recurrente.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Manifestaciones Extradigestivas Clave (UC p. 361)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Hematológicas:</strong> <strong>anemia ferropriva refractaria a hierro oral</strong> (#1!), déficit folato/B12, hipoesplenismo (cuerpos de <strong>Howell-Jolly</strong>).</li>
+              <li><strong>Piel/Oral:</strong> <strong>dermatitis herpetiforme</strong> (vesículo-pápulas simétricas muy pruriginosas; 90% sin GI pero 75–90% atrofia!), defectos del esmalte dental, aftas recurrentes.</li>
+              <li><strong>Endocrino/Óseo/Hepático/Neuro:</strong> <strong>talla baja</strong>, retraso puberal, osteopenia, artralgias, <strong>hipertransaminasemia inespecífica</strong>, ataxia/neuropatía, <strong>Sd. Gobbi</strong> (epilepsia + calcificaciones occipitales).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Diagnóstico de Enfermedad Celíaca (UC pp. 362–363 + ESPGHAN 2020)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Algoritmo Serológico + Criterio Sin Biopsia</div>
+            <ul>
+              <li><strong>1ª línea (CON GLUTEN):</strong> <span class="cloze">IgA total + tTG-IgA</span> (sensibilidad ~95%; recordar 5% seronegativos en alta sospecha!).</li>
+              <li><strong>Vía SIN Biopsia (ESPGHAN 2020 / UC):</strong> <strong>tTG-IgA ≥10× LSN</strong> + <strong>EMA-IgA (+) en 2ª muestra de sangre distinta</strong> (en acuerdo familiar; ya NO exige HLA ni síntomas!).</li>
+              <li><strong>Si tTG-IgA &lt;10× LSN o déficit de IgA (con IgG+):</strong> <strong>EDA con 4–6 biopsias</strong> (≥4 duodeno distal + ≥1–2 bulbo duodenal, por compromiso en parche!).</li>
+              <li><strong>Clasificación de Marsh:</strong> 0 normal, I infiltrativa (&gt;25 LIE/100 enterocitos), II hiperplasia criptas, <strong>IIIa/b/c atrofia vellositaria</strong> (parcial/subtotal/total).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Diferencial de Laboratorio Fecal en Malabsorción</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Examen Fecal / Test</th><th>Alteración</th><th>Orienta a</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Gap osmótico + pH + Sust. Reductoras</strong></td><td>Gap <span class="cloze">&gt;100</span>, pH &lt;5,5, SR (+)</td><td><strong>Malabsorción CHO / Lactosa</strong> (osmótica; cede con ayuno)</td></tr>
+                  <tr><td><strong>Elastasa-1 fecal + Sudán III</strong></td><td>Elastasa <span class="cloze">&lt;200 µg/g</span>, grasa (+)</td><td><strong>IPE / Fibrosis Quística</strong> (confirmar Test Sudor ≥60)</td></tr>
+                  <tr><td><strong>α1-Antitripsina fecal</strong></td><td>Elevada + albúmina ↓ + linfopenia</td><td><strong>Enteropatía Perdedora Proteínas</strong> (linfangiectasia)</td></tr>
+                  <tr><td><strong>Calprotectina fecal</strong></td><td>Elevada (+ sangre/moco)</td><td><strong>EII (Crohn / CU)</strong> o colitis infecciosa</td></tr>
+                  <tr><td><strong>Parasitológico / FilmArray</strong></td><td>Trofozoítos / quistes / PCR (+)</td><td><strong>Giardiasis</strong> (atrofia vellositaria reversible!)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO, FQ GES Y SEGUIMIENTO ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Manejo Integral de Enfermedad Celíaca (UC pp. 363–364)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Pilares Terapéuticos (Tras Confirmar Diagnóstico!)</div>
+            <ul>
+              <li><strong>Dieta Libre de Gluten (DLG) estricta y DE POR VIDA:</strong> eliminar trigo, cebada, centeno (avena solo certificada libre de contaminación cruzada). Único tratamiento efectivo (sin fármacos).</li>
+              <li><strong>Suplementación inicial de micronutrientes:</strong> hierro, folato, vitamina D, calcio y zinc según carencias detectadas.</li>
+              <li><strong>Lactosa:</strong> dieta sin lactosa solo <strong>transitoria</strong> al inicio si hay intolerancia secundaria, reintroduciendo gradualmente al recuperarse la mucosa.</li>
+              <li><strong>Hospitalización:</strong> infrecuente hoy; reservada a <strong>crisis celíaca</strong> (deshidratación/ELP/coagulopatía) o EDA con anestesia en <strong>&lt;3 años o &lt;12 kg</strong> (UC p. 364).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Seguimiento, Redes de Apoyo Chile y Complicaciones</div>
+            <ul>
+              <li><strong>Control por Gastro Pediátrica + Nutricionista:</strong> vigilar recuperación pondoestatural (catch-up), desaparición de síntomas y descenso serológico (<strong>normalización en 6–12 meses</strong>, UC p. 364).</li>
+              <li><strong>Redes de apoyo en Chile (UC p. 364):</strong> <strong>Fundación Convivir</strong>, <strong>Coacel</strong> (Corporación de Ayuda al Celíaco) e <strong>INTA</strong> (listados de alimentos certificados libres de gluten).</li>
+              <li><strong>Complicación más grave sin tratamiento:</strong> riesgo aumentado de <span class="cloze">linfoma intestinal (EATL)</span>, osteoporosis, infertilidad y enfermedad cardiovascular (hiperhomocisteinemia).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Manejo de Otras Causas Clave (FQ GES N° 51, Giardia, APLV, Lactosa)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Causa</th>
+                <th>Tratamiento Específico y Normativa Chile</th>
+                <th>Seguimiento / Prevención</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fibrosis Quística (IPE)</strong></td>
+                <td><strong>GES N° 51 Chile:</strong> garantía de tratamiento <strong>INMEDIATO</strong> tras confirmación (Test del sudor ≥60 mmol/L o 2 mutaciones CFTR).<br><strong>Nutrición (ESPEN/ESPGHAN/ECFS 2024 <code>PMID 38169175</code>):</strong> <strong>Enzimas pancreáticas (PERT)</strong> con cada comida + vitaminas liposolubles <span class="cloze">A, D, E, K</span> + dieta hipercalórica + moduladores CFTR.</td>
+                <td>Pesquisa precoz incluida en <strong>PNA Chile NT N° 251 (TIR en talón)</strong>! Monitorear crecimiento, elastasa y CFHBI.</td>
+              </tr>
+              <tr>
+                <td><strong>Giardiasis</strong></td>
+                <td><strong>Metronidazol</strong> (15–30 mg/kg/d c/8h × 5–7 d) o <strong>Tinidazol</strong> (50 mg/kg DU en ≥3 a) o Nitazoxanida (ver <code>HOSP-11</code>).</td>
+                <td>Higiene agua/manos; repetir estudio si diarrea persiste (re-infección o resistencia).</td>
+              </tr>
+              <tr>
+                <td><strong>Enteropatía por APLV</strong></td>
+                <td>Exclusión estricta de proteína de leche de vaca (leche materna con dieta madre o <strong>fórmula extensamente hidrolizada</strong>; aminoácidos si grave).</td>
+                <td>Reevaluar adquisición de tolerancia en la infancia temprana con especialista.</td>
+              </tr>
+              <tr>
+                <td><strong>Intolerancia a Lactosa</strong></td>
+                <td><strong>Post-enteritis (secundaria):</strong> reducir lactosa temporalmente (2–4 sem) y reintroducir gradualmente. <strong>Primaria (escolares):</strong> lácteos sin lactosa / lactasa asegurando aporte de calcio y Vit D.</td>
+                <td>Nunca restringir lácteos sin asegurar calcio/Vit D; en lactantes con LM mantener lactancia.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Algoritmo Celíaca (ESPGHAN 2020) &amp; Diferencial Malabsorción</div>
+          <div class="seg-group">
+            <button id="btnModeCel" type="button" class="btn-active">A. Algoritmo Celíaca (ESPGHAN)</button>
+            <button id="btnModeMal" type="button">B. Diferencial Malabsorción</button>
+          </div>
+        </div>
+
+        <!-- MODO A: CELÍACA -->
+        <div id="modeCelBox" class="stack-sm">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">¿Consume gluten normalmente?</label>
+              <select id="celGlut">
+                <option value="si" selected>SÍ — dieta con gluten normal</option>
+                <option value="no">NO — ya inició dieta sin gluten</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">IgA total sérica</label>
+              <select id="celIga">
+                <option value="norm" selected>Normal para la edad</option>
+                <option value="def">Déficit de IgA (&lt;0,2 g/L o bajo rango)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Resultado tTG-IgA (o IgG si déficit)</label>
+              <select id="celTtg">
+                <option value="neg">Negativo (&lt;1× LSN)</option>
+                <option value="pos" selected>Positivo bajo/moderado (1–9,9× LSN)</option>
+                <option value="high">Muy elevado (≥10× LSN)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <label class="check-row"><input id="celEma" type="checkbox" /><span>EMA-IgA (+) confirmado en 2ª muestra de sangre distinta</span></label>
+            <label class="check-row"><input id="celHighSusp" type="checkbox" /><span>Alta sospecha clínica (malabsorción franca / dermatitis herpetiforme / &lt;2 años)</span></label>
+          </div>
+          <div id="celTiles" class="grid grid-4"></div>
+          <div id="celPlan" class="box-tint tint-primary stack-sm"></div>
+        </div>
+
+        <!-- MODO B: MALABSORCIÓN -->
+        <div id="modeMalBox" class="stack-sm hidden">
+          <div class="grid grid-2">
+            <div>
+              <label class="fw-semi">Fenotipo Fecal Predominante</label>
+              <select id="malStool">
+                <option value="grasa" selected>Esteatorrea (grasosa, pálida, fétida, flota)</option>
+                <option value="acida">Acuosa explosiva + pH ácido + eritema perianal</option>
+                <option value="edema">Hipoalbuminemia + edema (sin proteinuria)</option>
+                <option value="sangre">Diarrea crónica con sangre/moco + dolor</option>
+                <option value="restos">Deposiciones blandas con restos vegetales + PESO NORMAL</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Signo Asociado Clave</label>
+              <select id="malSign">
+                <option value="medro" selected>Falla de medro + distensión + anemia ferropriva</option>
+                <option value="resp">Neumonías recurrentes / íleo meconial / prolapso rectal</option>
+                <option value="postgea">Inicio tras gastroenteritis aguda viral</option>
+                <option value="linf">Linfopenia + hipocalcemia / edema asimétrico</option>
+                <option value="ning">Ninguno (niño eutrófico y activo)</option>
+              </select>
+            </div>
+          </div>
+          <div id="malTiles" class="grid grid-4"></div>
+          <div id="malPlan" class="box-tint tint-warning stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS ESPGHAN / MINSAL ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC vs ESPGHAN 2020 / NASPGHAN / MINSAL Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto de Decisión</th>
+                <th class="only-uc">Criterio Manual UC 3ª Ed. (Dr. G. Arancibia pp. 359–365)</th>
+                <th class="only-eunacom">ESPGHAN 2020 / NASPGHAN / MINSAL Chile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Diagnóstico Celíaca SIN biopsia</strong></td>
+                <td class="only-uc"><strong>Adoptado (p. 362):</strong> tTG-IgA &gt;10× LSN + EMA-IgA (+) en 2ª muestra distinta permite certeza sin biopsia (en déficit de IgA SIEMPRE requiere biopsia).</td>
+                <td class="only-eunacom"><strong>ESPGHAN 2020 (<code>PMID 31568151</code>) &amp; ACG 2023 (<code>PMID 36602836</code>):</strong> avalan vía sin biopsia sin exigir HLA ni síntomas. <strong>NASPGHAN</strong> aún recomienda biopsia en todos (contraste citado en UC p. 362!).</td>
+              </tr>
+              <tr>
+                <td><strong>Serología en menores de 2 años</strong></td>
+                <td class="only-uc">Manual UC (pp. 362, 365): en <strong>&lt;2 años</strong>, por menor IgA fisiológica, sugiere agregar un 2° marcador IgA (EMA-IgA o DGP-IgA).</td>
+                <td class="only-eunacom"><strong>ESPGHAN 2020 (<code>PMID 31568151</code>):</strong> recomienda <strong>IgA total + tTG-IgA</strong> en todas las edades y <strong>desaconseja DGP</strong> para tamizaje inicial si la IgA total es normal.</td>
+              </tr>
+              <tr>
+                <td><strong>Genética HLA en Chile</strong></td>
+                <td class="only-uc">Manual UC (p. 360): destaca que además de HLA-DQ2 y DQ8, en Chile puede participar <strong>HLA-DQ7</strong>; su valor clínico es su alto VPN.</td>
+                <td class="only-eunacom">ESPGHAN 2020 eliminó el requisito obligatorio de HLA para la vía sin biopsia; se reserva para casos discordantes o pacientes que ya suspendieron el gluten.</td>
+              </tr>
+              <tr>
+                <td><strong>Fibrosis Quística: Cobertura y Tamizaje Chile</strong></td>
+                <td class="only-uc">En el Manual UC se recuerda como diferencial obligado de malabsorción y enfermedad celíaca (p. 362).</td>
+                <td class="only-eunacom"><strong>MINSAL Chile:</strong> FQ tiene <strong>GES N° 51</strong> (tratamiento inmediato al confirmar) y se incorporó al tamizaje neonatal por <strong>TIR en la PNA (NT N° 251)</strong>!</td>
+              </tr>
+              <tr>
+                <td><strong>Enfoque global Malabsorción</strong></td>
+                <td class="only-uc">Enfrentamiento por patología específica (Celíaca, APLV, Diarrea).</td>
+                <td class="only-eunacom"><strong>UEG/ESPGHAN 2025 (<code>PMID 40129317</code>, <code>40088199</code>):</strong> enfoque sistemático por fases (luminal/mucosa/post-mucosa), buscando siempre celíaca y evaluando soporte nutricional integral y teduglutide en intestino corto.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> ESPGHAN 2020 Coeliac Disease Guidelines <em>JPGN</em> 2020 (<code>PMID 31568151</code>) · ACG Celiac Update <em>Am J Gastroenterol</em> 2023 (<code>PMID 36602836</code>) · European Consensus on Malabsorption UEG/ESPGHAN Parts 1 &amp; 2 <em>UEG J</em> 2025 (<code>PMID 40129317</code>, <code>40088199</code>) · ESPEN-ESPGHAN-ECFS CF Nutrition Guideline <em>Clin Nutr</em> 2024 (<code>PMID 38169175</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-46 · Imp 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeCel = document.getElementById('btnModeCel');
+    const btnModeMal = document.getElementById('btnModeMal');
+    const modeCelBox = document.getElementById('modeCelBox');
+    const modeMalBox = document.getElementById('modeMalBox');
+    btnModeCel.addEventListener('click', () => {
+      btnModeCel.classList.add('btn-active'); btnModeMal.classList.remove('btn-active');
+      modeCelBox.classList.remove('hidden'); modeMalBox.classList.add('hidden');
+    });
+    btnModeMal.addEventListener('click', () => {
+      btnModeMal.classList.add('btn-active'); btnModeCel.classList.remove('btn-active');
+      modeMalBox.classList.remove('hidden'); modeCelBox.classList.add('hidden');
+    });
+
+    function calcCel() {
+      const glut = document.getElementById('celGlut').value === 'si';
+      const igaDef = document.getElementById('celIga').value === 'def';
+      const ttg = document.getElementById('celTtg').value;
+      const ema = document.getElementById('celEma').checked;
+      const highSusp = document.getElementById('celHighSusp').checked;
+
+      let dec = 'EDA + 4–6 Biopsias Duodenales';
+      let dlg = '⛔ AÚN NO iniciar DLG';
+      let sev = 'warning';
+      const lines = [];
+
+      if (!glut) {
+        dec = 'Re-exposición a Gluten o HLA-DQ2/DQ8';
+        dlg = 'Estudio no válido sin gluten';
+        sev = 'error';
+        lines.push('<strong>⛔ ESTUDIO INVÁLIDO SIN GLUTEN:</strong> la dieta libre de gluten produce falsos negativos serológicos e histológicos. Solicitar <strong>HLA-DQ2/DQ8</strong> (si negativo descarta con VPN &gt;99%) o coordinar con Gastro Pediátrica un <strong>reto controlado con gluten</strong> antes de estudiar.');
+      } else if (igaDef) {
+        if (ttg === 'neg' && !highSusp) {
+          dec = 'Pedir tTG-IgG / DGP-IgG';
+          dlg = 'Sin DLG';
+          sev = 'warning';
+          lines.push('<strong>⚠️ DÉFICIT DE IgA DETECTADO:</strong> tTG-IgA no sirve (falso negativo). Solicitar <strong>tTG-IgG y/o DGP-IgG</strong>.');
+        } else {
+          dec = 'EDA + 4–6 Biopsias (OBLIGATORIA)';
+          dlg = '⛔ NO iniciar DLG hasta biopsia';
+          sev = 'error';
+          lines.push('<strong>🔬 DÉFICIT DE IgA CON IgG (+) o ALTA SOSPECHA:</strong> la vía sin biopsia <strong>NO aplica en déficit de IgA</strong> (independiente del título de IgG, UC p. 362) → derivar a Gastro para <strong>EDA con ≥4 biopsias duodeno distal + ≥1–2 bulbo</strong>.');
+        }
+      } else if (ttg === 'high' && ema) {
+        dec = 'DIAGNÓSTICO SIN BIOPSIA (ESPGHAN 2020)';
+        dlg = '✅ INICIAR DLG de por vida';
+        sev = 'success';
+        lines.push('<strong>✅ CRITERIO ESPGHAN 2020 / UC CUMPLIDO:</strong> tTG-IgA ≥10× LSN + EMA-IgA (+) en 2ª muestra distinta → <strong>diagnóstico de certeza SIN biopsia duodenal</strong> (en acuerdo con familia y Gastro Pediátrica; no exige HLA ni síntomas).');
+        lines.push('<strong>Manejo:</strong> iniciar <strong>Dieta Libre de Gluten estricta de por vida</strong> + suplementos (Fe/Vit D/folato) + red Convivir/Coacel/INTA + control serológico (normaliza en 6–12 m).');
+      } else if (ttg === 'high' && !ema) {
+        dec = 'Pedir EMA-IgA en 2ª muestra (o EDA)';
+        dlg = '⛔ NO iniciar DLG todavía';
+        sev = 'warning';
+        lines.push('<strong>🔎 tTG-IgA ≥10× LSN (candidato a vía sin biopsia):</strong> derivar a Gastro Pediátrica para tomar <strong>EMA-IgA en una 2ª muestra de sangre distinta</strong> (si resulta positiva se evita la EDA; mantener dieta CON gluten mientras tanto!).');
+      } else if (ttg === 'pos') {
+        dec = 'EDA + 4–6 Biopsias Duodenales';
+        dlg = '⛔ Mantener GLUTEN hasta EDA';
+        sev = 'warning';
+        lines.push('<strong>🔬 tTG-IgA positiva &lt;10× LSN:</strong> NO cumple criterio sin biopsia → derivar a Gastro Pediátrica para <strong>EDA con 4–6 biopsias</strong> (≥4 duodeno distal + ≥1–2 bulbo) evaluando clasificación de Marsh. Mantener gluten hasta la biopsia!');
+      } else if (highSusp) {
+        dec = 'Derivar a Gastro (5% seronegativos!)';
+        dlg = '⛔ Mantener GLUTEN';
+        sev = 'warning';
+        lines.push('<strong>⚠️ Serología negativa pero ALTA sospecha clínica (UC p. 365):</strong> la sensibilidad serológica es ~95% (un 5% de celíacos son seronegativos) → derivar a Gastro para evaluar biopsia y descartar diferenciales (FQ, Giardia, APLV, EII).');
+      } else {
+        dec = 'Enfermedad Celíaca muy improbable';
+        dlg = 'NO indicar DLG';
+        sev = 'success';
+        lines.push('<strong>✅ tTG-IgA negativa con IgA total normal y consumiendo gluten:</strong> alto VPN → buscar otras causas de síntomas digestivos o malabsorción (si grupo de riesgo, repetir tamizaje periódico).');
+      }
+
+      document.getElementById('celTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Validez Test</div><div class="stat-val ${glut ? 'txt-success' : 'txt-error'}">${glut ? 'VÁLIDO (con gluten)' : 'INVÁLIDO (sin gluten)'}</div><div class="txt-muted">${igaDef ? 'Usar marcadores IgG' : 'IgA normal'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Vía Diagnóstica</div><div class="stat-val txt-primary">${dec}</div><div class="txt-muted">ESPGHAN 2020 / UC</div></div>
+        <div class="stat-tile"><div class="txt-muted">Dieta Sin Gluten</div><div class="stat-val txt-${sev === 'success' && glut && ttg === 'high' ? 'success' : 'error'}">${dlg}</div><div class="txt-muted">Nunca antes de confirmar</div></div>
+        <div class="stat-tile"><div class="txt-muted">Nota NASPGHAN</div><div class="stat-val txt-warning">Biopsia universal</div><div class="txt-muted">UC adopta ESPGHAN 2020</div></div>
+      `;
+
+      const plan = document.getElementById('celPlan');
+      plan.className = `box-tint tint-${sev} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 CONDUCTA DIAGNÓSTICA ENFERMEDAD CELÍACA</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcMal() {
+      const stool = document.getElementById('malStool').value;
+      const sign = document.getElementById('malSign').value;
+
+      let phase = 'Fase Mucosa';
+      let dx = 'Enfermedad Celíaca vs Giardiasis';
+      let test = 'IgA total + tTG-IgA (con gluten) + Parasitológico/FilmArray';
+      let tx = 'Derivar a Gastro (NO retirar gluten antes!)';
+      let sev = 'warning';
+
+      if (stool === 'restos' && sign === 'ning') {
+        phase = 'Funcional (NO es malabsorción)';
+        dx = 'Diarrea Crónica Inespecífica ("Toddler\'s Diarrhea")';
+        test = 'Sin exámenes invasivos si antropometría normal';
+        tx = 'Educar padres, reducir jugos/azúcares, dieta normal rica en grasas saludables (NO restringir!).';
+        sev = 'success';
+      } else if (sign === 'resp' || (stool === 'grasa' && sign === 'resp')) {
+        phase = 'Fase Luminal (Maldigestión Pancreática)';
+        dx = 'Fibrosis Quística con Insuficiencia Pancreática Exocrina';
+        test = 'Test del sudor (≥60 mmol/L) + Elastasa-1 fecal (<200 µg/g) + revisar PNA TIR';
+        tx = 'Activar GES N° 51 Chile (inmediato): PERT + vitaminas ADEK + nutrición hipercalórica.';
+        sev = 'error';
+      } else if (stool === 'acida' || sign === 'postgea') {
+        phase = 'Fase Mucosa (Ribete en cepillo)';
+        dx = 'Intolerancia a la Lactosa / Sd. Post-enteritis';
+        test = 'pH fecal (<5,5) + Sustancias reductoras (+) + Gap osmótico >100 (o prueba clínica)';
+        tx = 'Reducción transitoria de lactosa (2–4 sem) y reintroducción gradual; mantener LM.';
+        sev = 'primary';
+      } else if (stool === 'edema' || sign === 'linf') {
+        phase = 'Fase Post-Mucosa / Pérdida Proteica';
+        dx = sign === 'linf' ? 'Linfangiectasia Intestinal (EPP)' : 'EPP / Fibrosis Quística / Kwashiorkor / Celíaca grave';
+        test = 'α1-antitripsina fecal + Orina completa (descartar nefrótico) + Test sudor + IgA/tTG';
+        tx = 'Hospitalizar/derivar: dieta TCM (si linfangiectasia) + corrección nutricional.';
+        sev = 'error';
+      } else if (stool === 'sangre') {
+        phase = 'Inflamatoria / Mucosa';
+        dx = 'Enfermedad Inflamatoria Intestinal (Crohn/CU) vs Enteropatía APLV / Colitis';
+        test = 'Calprotectina fecal + Hemograma/VHS/PCR/Albúmina + FilmArray → Colonoscopía';
+        tx = 'Derivar a Gastroenterología Pediátrica; soporte nutricional.';
+        sev = 'warning';
+      } else {
+        phase = 'Fase Mucosa / Luminal';
+        dx = 'Enfermedad Celíaca (#1) vs Fibrosis Quística vs Giardiasis';
+        test = 'IgA total + tTG-IgA (con gluten) + Elastasa-1/Sudán III + Parasitológico + Ferritina';
+        tx = 'Evaluar carencias (Fe/Vit D), NO suspender gluten, derivar a Gastro Pediátrica.';
+        sev = 'warning';
+      }
+
+      document.getElementById('malTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Fase Afectada</div><div class="stat-val txt-primary">${phase}</div><div class="txt-muted">UEG/ESPGHAN 2025</div></div>
+        <div class="stat-tile"><div class="txt-muted">Sospecha Principal</div><div class="stat-val txt-${sev === 'error' ? 'error' : (sev === 'success' ? 'success' : 'warning')}">${dx}</div><div class="txt-muted">Según fenotipo</div></div>
+        <div class="stat-tile"><div class="txt-muted">Examen Clave</div><div class="stat-val txt-primary">${test.split('+')[0]}</div><div class="txt-muted">1ª línea dirigida</div></div>
+        <div class="stat-tile"><div class="txt-muted">Prioridad</div><div class="stat-val txt-${sev === 'error' ? 'error' : 'primary'}">${sev === 'error' ? 'Derivación / GES' : (sev === 'success' ? 'Manejo APS' : 'Estudio dirigido')}</div><div class="txt-muted">Vigilar crecimiento</div></div>
+      `;
+
+      const plan = document.getElementById('malPlan');
+      plan.className = `box-tint tint-${sev} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 ORIENTACIÓN SÍNDROME DE MALABSORCIÓN</div><ul>
+        <li><strong>Mecanismo:</strong> ${phase}.</li>
+        <li><strong>Etiología líder:</strong> ${dx}.</li>
+        <li><strong>Estudio de 1ª línea:</strong> ${test}.</li>
+        <li><strong>Conducta inicial:</strong> ${tx}</li>
+      </ul>`;
+    }
+
+    ['celGlut','celIga','celTtg','celEma','celHighSusp'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcCel);
+      document.getElementById(id).addEventListener('change', calcCel);
+    });
+    ['malStool','malSign'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcMal);
+      document.getElementById(id).addEventListener('change', calcMal);
+    });
+    calcCel();
+    calcMal();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 18 meses consulta por 4 meses de deposiciones pastosas, fétidas y abundantes, distensión abdominal, irritabilidad y detención de la curva de peso desde los 12 meses (P/T −1,8 DE). Consume alimentación familiar normal con gluten. Hemograma: Hb 9,6 g/dL, VCM 68 fL, ferritina 6 ng/mL. Se solicita estudio inicial: IgA total normal y tTG-IgA 180 U/mL (LSN laboratorio: 10 U/mL, es decir 18× LSN). Según el Manual UC y ESPGHAN 2020, ¿cuál es el paso siguiente correcto?',
+        options: [
+          'Iniciar dieta libre de gluten hoy mismo y repetir tTG-IgA en 3 meses.',
+          'Mantener la dieta CON gluten y derivar a Gastroenterología Pediátrica para solicitar EMA-IgA en una SEGUNDA muestra de sangre distinta; si resulta positiva, permite confirmar Enfermedad Celíaca sin necesidad de biopsia duodenal.',
+          'Descartar enfermedad celíaca porque no se solicitó HLA-DQ2/DQ8.',
+          'Indicar dieta sin gluten y sin lactosa definitiva sin más estudios.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 362 / ESPGHAN 2020 (PMID 31568151): con tTG-IgA ≥10× LSN (aquí 18×), el diagnóstico sin biopsia exige confirmar con EMA-IgA (+) en una SEGUNDA muestra de sangre distinta (y acuerdo con la familia/gastroenterólogo), manteniendo SIEMPRE el gluten hasta completar la confirmación. Ya no se exige HLA obligatorio.',
+        errEscenario: 'Lactante 18m con malabsorcion y tTG-IgA 18x LSN (IgA normal) consumiendo gluten',
+        errPerla: 'ESPGHAN 2020 / UC: tTG-IgA >=10x LSN permite diagnostico SIN biopsia solo si EMA-IgA es (+) en una 2a muestra distinta (mantener gluten hasta confirmar!)'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Escolar de 8 años con Diabetes Mellitus tipo 1 bien controlada consulta por anemia ferropriva refractaria a 2 ciclos de hierro oral y descenso en su carril de talla. Usted solicita tamizaje celíaco consumiendo gluten: tTG-IgA resulta NEGATIVA (2 U/mL), pero la IgA total sérica resulta indetectable (<0,05 g/dL). ¿Cómo interpreta este resultado y qué debe hacer?',
+        options: [
+          'Descarta completamente enfermedad celíaca porque la tTG-IgA es negativa.',
+          'La tTG-IgA es un FALSO NEGATIVO por déficit selectivo de IgA (frecuente en celíacos y DM1): debe solicitar anticuerpos basados en IgG (tTG-IgG / DGP-IgG) y derivar a Gastroenterología para biopsia duodenal confirmatoria (obligatoria en déficit de IgA).',
+          'Indicar dieta libre de gluten empírica por 6 meses.',
+          'Solicitar test del sudor como única medida.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 362: el déficit de IgA se asocia fuertemente a enfermedad celíaca y vuelve inútiles (falsos negativos) los marcadores basados en IgA. Por eso SIEMPRE se pide IgA total junto a tTG-IgA; si hay déficit de IgA, se usan marcadores IgG y la confirmación requiere SIEMPRE biopsia duodenal (no aplica la vía sin biopsia).',
+        errEscenario: 'Escolar 8a con DM1 y anemia ferropriva refractaria, tTG-IgA negativa pero IgA total indetectable',
+        errPerla: 'Siempre pedir IgA total + tTG-IgA; en deficit de IgA usar tTG-IgG/DGP-IgG y SIEMPRE confirmar con biopsia duodenal (no aplica via sin biopsia)'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Preescolar de 2 años y 4 meses es traído por sus padres porque hace 6 meses presenta 3 a 4 deposiciones diarias blandas a semilíquidas, especialmente en la tarde, en las que frecuentemente se ven trozos intactos de zanahoria o choclo. Bebe 600 mL diarios de jugo de fruta en caja. Examen físico: niño activo, eutrófico, peso en p60 y talla en p65 (siguiendo su carril desde el nacimiento), sin distensión ni edema. ¿Cuál es el diagnóstico y conducta más adecuada?',
+        options: [
+          'Síndrome de malabsorción grave por enfermedad celíaca — indicar dieta sin gluten inmediata.',
+          'Diarrea crónica inespecífica del lactante/preescolar ("toddler\'s diarrhea") — no hay malabsorción (antropometría normal); educar a los padres, suspender jugos azucarados y mantener dieta balanceada con grasas normales.',
+          'Fibrosis quística — iniciar enzimas pancreáticas empíricas.',
+          'Enteropatía perdedora de proteínas — hospitalizar.'
+        ],
+        correct: 1,
+        explain: 'Trampa clásica EUNACOM: un niño de 1–4 años con deposiciones blandas con restos vegetales sin digerir, consumo excesivo de jugos/fructosa y CRECIMIENTO NORMAL (peso y talla en su carril) tiene diarrea crónica inespecífica funcional, NO síndrome de malabsorción. El error común es indicar dietas restrictivas hipocalóricas que perpetúan la diarrea y desnutren al niño.',
+        errEscenario: 'Preescolar 2a4m con 3-4 deposiciones blandas con restos vegetales, ingesta excesiva jugos, peso p60 y talla p65',
+        errPerla: 'Diarrea cronica con restos vegetales pero peso y talla NORMALES = diarrea cronica inespecifica (funcional), NO malabsorcion -> suspender jugos y dieta normal'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Lactante de 9 meses consulta por deposiciones grasosas, pálidas y muy fétidas desde los 3 meses, falla de medro (P/E −2,4 DE), tos húmeda persistente con 2 neumonías previas y un episodio reciente de prolapso rectal. Laboratorio: albúmina 2,7 g/dL, hemoglobina 9,8 g/dL, orina normal, elastasa-1 fecal 45 µg/g (<100 µg/g). ¿Cuál es el diagnóstico prioritario, el examen confirmatorio y la cobertura GES en Chile?',
+        options: [
+          'Enfermedad celíaca — confirmar con biopsia duodenal — sin GES.',
+          'Fibrosis Quística con insuficiencia pancreática exocrina grave — confirmar con Test del Sudor (≥60 mmol/L) + estudio genético CFTR — cubierta por GES N° 51 (tratamiento inmediato: enzimas pancreáticas PERT + vitaminas ADEK + soporte nutricional).',
+          'Intolerancia a la lactosa — confirmar con test de hidrógeno espirado.',
+          'Giardiasis — confirmar con parasitológico seriado.'
+        ],
+        correct: 1,
+        explain: 'Esteatorrea + falla de medro + infecciones respiratorias bajas recurrentes + prolapso rectal + hipoalbuminemia con elastasa-1 fecal <100 µg/g = Fibrosis Quística con IPE severa (fase luminal). Confirmar con Test del Sudor ≥60 mmol/L y activar GES N° 51 (inicio inmediato de PERT + ADEK + soporte nutricional hipercalórico; ESPEN/ESPGHAN/ECFS 2024).',
+        errEscenario: 'Lactante 9m con esteatorrea, neumonias recurrentes, prolapso rectal, hipoalbuminemia y elastasa-1 fecal 45',
+        errPerla: 'Esteatorrea + neumonias + prolapso rectal + elastasa-1 <100 = Fibrosis Quistica -> Test del sudor >=60 + GES N 51 (PERT + vitaminas ADEK inmediato)'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Preescolar de 3 años acude por edema progresivo de párpados y extremidades inferiores de 3 semanas de evolución y diarrea intermitente. Examen físico: anasarca moderada, PA normal. Laboratorio: albúmina sérica 1,9 g/dL, proteínas totales 3,8 g/dL, colesterol normal-bajo, linfocitos absolutos 650/mm³ (linfopenia), orina completa SIN proteinuria (IPC 0,1 mg/mg) y pruebas hepáticas normales. ¿Qué examen fecal confirma el mecanismo de esta hipoalbuminemia?',
+        options: [
+          'Sustancias reductoras en deposiciones.',
+          'Clearence / determinación de α1-antitripsina fecal (confirmando Enteropatía Perdedora de Proteínas, probablemente por linfangiectasia intestinal dada la linfopenia).',
+          'Coprocultivo en agar MacConkey-sorbitol.',
+          'Test de Apt-Downey.'
+        ],
+        correct: 1,
+        explain: 'Hipoalbuminemia severa SIN proteinuria (descarta nefrótico) y función hepática normal + linfopenia + hipocolesterolemia = Enteropatía Perdedora de Proteínas (EPP) de fase post-mucosa (linfangiectasia intestinal, pérdida de linfa rica en proteínas, quilomicrones y linfocitos). Se confirma con α1-antitripsina fecal elevada (proteína resistente a proteólisis luminal).',
+        errEscenario: 'Preescolar 3a con anasarca, albumina 1,9, linfopenia 650, orina sin proteinuria y perfil hepatico normal',
+        errPerla: 'Hipoalbuminemia sin proteinuria + linfopenia = Enteropatia Perdedora de Proteinas / Linfangiectasia -> confirmar con alfa-1-antitripsina fecal'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Sindrome de malabsorcion (HOSP-46)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-46" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

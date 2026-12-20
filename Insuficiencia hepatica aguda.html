@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-44" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="NASPGHAN/ESPGHAN 2022 PALF · ISPGHAN 2024 · ISP/MINSAL Chile Urgencia Nacional Trasplante · Manual UC Paracetamol/VHS" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-44 · Insuficiencia Hepática Aguda — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-44 · Imp 4</span>
+            <h1>Insuficiencia Hepática Aguda Pediátrica (PALF)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">NASPGHAN / ESPGHAN 2022 PALF · ISPGHAN 2024 · ISP/MINSAL Chile Urgencia Nacional Trasplante · Manual UC (Paracetamol / VHS)</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Definición y Etiología</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Encefalopatía y Estudio</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo UCIP y Trasplante</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor PALF / LIU</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC / ISP vs Guías</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Concepto clave (PALF Study Group / NASPGHAN 2022):</strong> A diferencia del adulto, la <strong>encefalopatía NO es obligatoria</strong> para diagnosticar IHA pediátrica! Se define por lesión hepática aguda <strong>SIN hepatopatía crónica previa</strong> + coagulopatía <strong>que NO corrige con Vitamina K EV</strong>: <span class="cloze">INR ≥1,5 con encefalopatía</span> O <span class="cloze">INR ≥2,0 sin encefalopatía</span>. Exige <strong>UCIP + derivación inmediata a centro de trasplante hepático (Urgencia Nacional ISP Chile)</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Criterio PALF (post-Vit K)</div>
+            <div class="stat-val txt-error"><span class="cloze">INR ≥1,5</span> + EH</div>
+            <div class="txt-xs txt-muted">O <span class="cloze">INR ≥2,0</span> sin EH</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Etiología indeterminada</div>
+            <div class="stat-val txt-warning"><span class="cloze">30–50%</span></div>
+            <div class="txt-xs txt-muted">Causa #1 global en niños</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Sobrevida sin trasplante</div>
+            <div class="stat-val txt-error"><span class="cloze">~50%</span> (global)</div>
+            <div class="txt-xs txt-muted">LRA y edema cerebral OR 3,6</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta Glicemia UCIP</div>
+            <div class="stat-val txt-primary"><span class="cloze">90–180 mg/dL</span></div>
+            <div class="txt-xs txt-muted">SG 10% continuo · HGT c/1–2 h</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta Na⁺ (Neuroprotección)</div>
+            <div class="stat-val txt-primary"><span class="cloze">145–150 mEq/L</span></div>
+            <div class="txt-xs txt-muted">NaCl 3% 2–5 mL/kg si HIC</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Amonio de alto riesgo HIC</div>
+            <div class="stat-val txt-error"><span class="cloze">&gt;150–200 µmol/L</span></div>
+            <div class="txt-xs txt-muted">Toma sin torniquete y en hielo</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Wilson fulminante (clave)</div>
+            <div class="stat-val txt-warning">FA/BT <span class="cloze">&lt;4</span> · Coombs <span class="cloze">(−)</span></div>
+            <div class="txt-xs txt-muted">AST/ALT &gt;2 · Trasplante urgente</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Regla de Oro Hemostasia</div>
+            <div class="stat-val"><span class="cloze">NO PFC profiláctico</span></div>
+            <div class="txt-xs txt-muted">Borra el INR (criterio trasplante)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Primeras 2 horas)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Confirma PALF y alerta al Centro de Trasplante:</strong> Da <strong>1 dosis de Vitamina K EV</strong> y repite TP/INR. Si persiste <strong>INR ≥1,5 con EH</strong> o <strong>≥2,0 sin EH</strong> → <strong>UCIP + derivación inmediata</strong> a centro con trasplante hepático pediátrico (<strong>Prioridad / Urgencia Nacional ISP</strong>).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Previene hipoglicemia y protege el cerebro (HIC):</strong> Inicia infusión continua de <strong>SG 10%</strong> (meta <span class="cloze">90–180 mg/dL</span>, HGT c/1–2 h). Eleva cabecera <strong>30°</strong>, evita fiebre/hiponatremia (meta Na⁺ <span class="cloze">145–150</span>) e <strong>intuba precozmente</strong> ante EH Grado III–IV.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>NO corrijas el INR con PFC sin sangrado:</strong> El PFC borra el principal marcador pronóstico y sobrecarga volumen (TRALI/HIC). Solo usar PFC ante <strong>sangrado activo</strong> o previo a procedimiento invasivo de alto riesgo.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Inicia tratamientos etiológicos urgentes SIN esperar confirmación:</strong> <strong>Paracetamol</strong> (o sospecha) → <strong>N-Acetilcisteína EV</strong> protocolo 21 h. <strong>RN/lactante febril</strong> → <strong>Aciclovir EV</strong> (60 mg/kg/d) + <strong>suspender lactosa/fructosa</strong> (galactosemia!). <strong>GALD neonatal</strong> → IGIV + exanguinotransfusión.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Vigila complicaciones letales y solicita panel etiológico por edad:</strong> Descarta activamente <strong>sepsis</strong> (bajo umbral para ATB amplio espectro), <strong>LRA</strong> (creatinina/diuresis) y <strong>sangrado GI</strong> (IBP EV). Evita sedantes de vida media larga y nefrotóxicos.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Caída brusca de ALT/AST + alza de INR y bilirrubina:</strong> <span class="cloze">NO es mejoría</span>; traduce <strong>necrosis masiva</strong> (agotamiento del parénquima) + achicamiento del hígado.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Administrar PFC profiláctico "para bajar un INR de 3,8":</strong> <span class="cloze">PROHIBIDO</span> sin sangrado activo (invalida criterio de trasplante y empeora edema cerebral).</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Esperar encefalopatía franca para diagnosticar PALF en un lactante:</strong> En niños pequeños la EH es sutil (llanto, inversión sueño) → <span class="cloze">INR ≥2,0 basta sin EH</span>!</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. No iniciar Aciclovir ni suspender leche materna/fórmula en RN con PALF:</strong> Un RN con PALF puede morir en horas por <span class="cloze">VHS diseminado</span> o <span class="cloze">galactosemia</span> (sepsis <em>E. coli</em>).</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Usar benzodiacepinas o sedación pesada en EH grados I–II:</strong> Enmascara progresión a edema cerebral/herniación y empeora la encefalopatía.</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Ignorar una anemia hemolítica Coombs (−) + FA baja en un escolar ictérico:</strong> Es la firma clásica de <span class="cloze">Enfermedad de Wilson fulminante</span> (mortalidad ~100% sin trasplante!).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DEFINICIÓN Y ETIOLOGÍA ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología Accionable (Por qué mueren los pacientes con PALF)</div>
+        <div class="grid grid-3">
+          <div class="subcard">
+            <div class="fw-bold txt-error">1. Falla Sintética y Metabólica</div>
+            <p style="margin-top:4px;">Necrosis hepatocitaria masiva → ↓factores II, V, VII, IX, X (<strong>INR ↑</strong>, especialmente Factor V vida media corta) + pérdida de gluconeogénesis y depósitos de glucógeno → <span class="cloze">hipoglicemia grave</span> y acidosis láctica.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">2. Hiperamonemia y Edema Cerebral</div>
+            <p style="margin-top:4px;">El amonio no detoxificado en el ciclo de la urea cruza la BHE → astrocitos lo convierten en <strong>glutamina</strong> (osmolito intracelular) → <strong>edema cerebral citotóxico</strong> → HIC y herniación (OR mortalidad <span class="cloze">3,6</span>, <code>PMID 26388211</code>).</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-primary">3. Tormenta Inmune y Falla Multiorgánica</div>
+            <p style="margin-top:4px;">Parálisis inmune/Kupffer → alto riesgo de <strong>sepsis bacteriana y fúngica</strong>. En PALF indeterminada existe un subgrupo con hepatitis mediada por <strong>linfocitos T CD8+ activados</strong>. Vasodilatación sistémica → <strong>LRA</strong> (OR mortalidad 3,6).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Etiología Estricta por Edad (NASPGHAN 2022 <code>PMID 34347674</code> · <code>PMID 35356839</code>)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Grupo Etario</th>
+                <th>Causas Principales (Orden Clínico)</th>
+                <th>Pista Diagnóstica y Terapia Dirigida Inmediata</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Recién Nacido y &lt;6 meses</strong></td>
+                <td><strong>1. VHS diseminado</strong> (infección viral #1)<br><strong>2. GALD</strong> (enf. hepática aloinmune gestacional / hemocromatosis neonatal)<br><strong>3. Metabólicas:</strong> Galactosemia, Tirosinemia tipo 1, ciclo urea, β-oxidación, mitocondriales<br><strong>4. HLH</strong> (linfohistiocitosis hemofagocítica)</td>
+                <td><strong>VHS:</strong> fiebre/sepsis/vesículas → <span class="cloze">Aciclovir EV 60 mg/kg/d</span>.<br><strong>GALD:</strong> RCIU, ferritina muy alta, siderosis extrahepática (RM/biopsia labio) → <strong>IGIV + exanguinotransfusión</strong>.<br><strong>Galactosemia:</strong> sustancias reductoras orina (+), cataratas, sepsis <em>E. coli</em> → <strong>suspender lactosa ya</strong>.<br><strong>Tirosinemia I:</strong> succinilacetona urinaria → <strong>Nitisinona (NTBC)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Lactante mayor / Preescolar / Escolar</strong></td>
+                <td><strong>1. Indeterminada (30–50%)</strong> (incluye hepatitis T CD8+)<br><strong>2. Infecciosa:</strong> <strong>VHA</strong> (Chile, brotes/no vacunados), VHB, VEB, adenovirus, enterovirus<br><strong>3. Tóxicos:</strong> Paracetamol (error dosis!), <em>Amanita phalloides</em><br><strong>4. Hepatitis Autoinmune (HAI)</strong><br><strong>5. Enfermedad de Wilson</strong> (&gt;3–5 a)</td>
+                <td><strong>VHA:</strong> IgM anti-VHA (+) + ENO &lt;24 h (ver <code>HOSP-07</code>).<br><strong>HAI:</strong> ANA/ASMA/anti-LKM1 (+), IgG ↑ → <strong>Metilprednisolona EV</strong>.<br><strong>Wilson:</strong> hemólisis <strong>Coombs (−)</strong>, <strong>FA/BT &lt;4</strong>, AST/ALT &gt;2, ceruloplasmina ↓, anillos Kayser-Fleischer → <strong>Trasplante urgente</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Adolescente</strong></td>
+                <td><strong>1. Intoxicación por Paracetamol</strong> (causa identificable #1 en EE.UU. ~19%)<br><strong>2. Indeterminada</strong><br><strong>3. Otros DILI:</strong> isoniazida, valproato (descartar POLG!), minociclina, hierbas/suplementos<br><strong>4. HAI / Wilson / Isquemia-shock / Budd-Chiari</strong></td>
+                <td><strong>Paracetamol:</strong> nivel sérico ≥4 h (Nomograma Rumack-Matthew, ver <code>HOSP-25</code>) → <strong>N-Acetilcisteína EV inmediata</strong>.<br><strong>Valproato en &lt;2–5 a / epilepsia refractaria:</strong> sospechar <strong>Sd. Alpers (mutación POLG)</strong> — contraindicación relativa/absoluta de trasplante por degeneración neurológica!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ENCEFALOPATÍA Y ESTUDIO ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Estadificación de Encefalopatía Hepática Pediátrica (West Haven Modificada)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Grado</th>
+                <th>Niños Mayores / Adolescentes</th>
+                <th>Lactantes y &lt;4 años (Clave PALF!)</th>
+                <th>Reflejos / Conducta Vía Aérea</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Grado I</strong></td>
+                <td>Inatención, euforia/ansiedad, alteración ritmo sueño-vigilia, dificultad escolar/dibujo.</td>
+                <td><strong>Llanto inconsolable</strong>, inversión del sueño, irritabilidad sutil.</td>
+                <td>Normales · Vigilancia neurológica horaria (UCIP).</td>
+              </tr>
+              <tr>
+                <td><strong>Grado II</strong></td>
+                <td>Letargia, desorientación temporal, conducta inapropiada, <strong>asterixis</strong>.</td>
+                <td>Somnolencia marcada, <strong>inconsolable</strong>, no reconoce padres, hipoactividad.</td>
+                <td>Hiperreflexia · Preparar vía aérea; evitar sedación.</td>
+              </tr>
+              <tr>
+                <td><strong>Grado III</strong></td>
+                <td>Somnolencia profunda / <strong>estupor</strong>, desorientación grave, responde a estímulo doloroso.</td>
+                <td>Estuporoso, solo despierta con dolor intenso, mirada perdida.</td>
+                <td>Hiperreflexia, Babinski (+) · <span class="cloze">Intubación endotraqueal precoz</span>!</td>
+              </tr>
+              <tr>
+                <td><strong>Grado IV</strong></td>
+                <td><strong>Coma</strong> (IVa responde a dolor; IVb arreactivo, posturas descerebración/decorticación).</td>
+                <td>Coma profundo, ausencia de respuesta, signos de HIC/Cushing.</td>
+                <td>Arreflexia/midriasis · <strong>VMI + Neuroprotección agresiva HIC</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Batería Diagnóstica Priorizada por Volumen de Sangre (NASPGHAN 2022)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-error">Panel 1: Gravedad y Soporte Vital (Inmediato)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>TP / INR</strong> (post-Vitamina K), <strong>Factor V</strong> (si disponible), TTPK, fibrinógeno.</li>
+              <li><strong>Glicemia</strong> (HGT c/1–2 h), ELP (Na⁺, K⁺, Ca²⁺, P, Mg²⁺), gases venosos + <strong>lactato</strong>.</li>
+              <li><strong>Amonio</strong> (muestra sin torniquete, transportada en hielo de inmediato).</li>
+              <li>Perfil hepático (ALT, AST, BT/BD, GGT, FA, albúmina), hemograma + frotis, creatinina/BUN, Grupo y Rh.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Panel 2: Etiológico Dirigido por Edad</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Todos:</strong> nivel de <strong>paracetamol</strong> + toxicológico orina; serologías <strong>VHA (IgM), VHB (HBsAg, Anti-HBc IgM), VEB, CMV, adenovirus</strong>; <strong>Eco abdominal Doppler</strong> (flujo portal/suprahepático, descarta Budd-Chiari/masas).</li>
+              <li><strong>RN / &lt;6 m:</strong> PCR <strong>VHS</strong> sangre/lesiones, ferritina/AFP (GALD), sustancias reductoras orina + GALT (galactosemia), succinilacetona orina (tirosinemia), lactato/piruvato, acilcarnitinas, perfil HLH (ferritina, triglicéridos, fibrinógeno, sIL-2R).</li>
+              <li><strong>&gt;3 años:</strong> <strong>ANA, ASMA, anti-LKM1, IgG total</strong> (HAI); <strong>ceruloplasmina, cobre sérico/urinario 24 h, lámpara hendidura</strong> (Wilson).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO UCIP Y TRASPLANTE ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Estabilización por Sistemas en UCIP (Nivel Tx: Inicial / Derivar)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sistema</th>
+                <th>Meta Clínica</th>
+                <th>Intervención Específica y Precauciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Metabólico / Fluidos</strong></td>
+                <td>Glicemia <span class="cloze">90–180 mg/dL</span><br>Normovolemia cauta</td>
+                <td><strong>SG 10% continuo</strong> (carga 4–8 mg/kg/min; vía central si &gt;SG 12,5%). Restringir aportes a <strong>75–80% mantención</strong> si riesgo edema cerebral (evitar soluciones hipotónicas!). Reponer K⁺, P y Mg²⁺.</td>
+              </tr>
+              <tr>
+                <td><strong>Neurológico / HIC</strong></td>
+                <td>Na⁺ <span class="cloze">145–150 mEq/L</span><br>PaCO₂ 35–40 · T° normal</td>
+                <td>Cabecera <strong>30°</strong>, línea media, estímulos mínimos. <strong>Intubación en EH III–IV</strong>. Ante sospecha HIC (pupilas, bradicardia/HTA): <strong>NaCl 3% 2–5 mL/kg</strong> en bolo EV (preferido sobre manitol si LRA). <strong>TRRC continua</strong> si amonio &gt;150–200 µmol/L refractario.</td>
+              </tr>
+              <tr>
+                <td><strong>Coagulación</strong></td>
+                <td>NO normalizar INR sin sangrado</td>
+                <td><strong>Vitamina K EV</strong> (1–10 mg según peso) 1 dosis inicial. <strong>NO PFC profiláctico</strong>. Solo PFC/crioprecipitado/plaquetas si hemorragia activa o procedimiento invasivo. <strong>IBP EV</strong> profilaxis úlcera estrés.</td>
+              </tr>
+              <tr>
+                <td><strong>Infeccioso</strong></td>
+                <td>Detección precoz sepsis</td>
+                <td>Cultivos ante mínimo deterioro (fiebre puede estar ausente!). <strong>Umbral muy bajo para ATB amplio espectro</strong> (ej. Ceftriaxona/Pip-Tazo/Meropenem) + cobertura antifúngica si empeoramiento tardío.</td>
+              </tr>
+              <tr>
+                <td><strong>Etiológico Empírico</strong></td>
+                <td>Actuar antes de confirmar</td>
+                <td><strong>Paracetamol:</strong> <strong>NAC EV</strong> (150 mg/kg 1 h → 50 mg/kg 4 h → 100 mg/kg 16 h; continuar hasta INR &lt;1,5).<br><strong>RN febril/PALF:</strong> <strong>Aciclovir EV 60 mg/kg/d</strong> + suspender lactosa.<br><strong>HAI:</strong> Metilprednisolona EV (1–2 mg/kg/d).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Criterios de Trasplante Hepático y Normativa Chile (ISP / MINSAL)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Prioridad / Urgencia Nacional Chile (ISP / MINSAL)</div>
+            <ul>
+              <li>La IHA fulminante pediátrica califica para inscripción en la <strong>Lista Única Nacional ISP</strong> bajo estatus de <span class="cloze">Urgencia Nacional / Prioridad Nacional</span>, que <strong>prevalece por sobre el puntaje PELD</strong> (usado en daño hepático crónico).</li>
+              <li><strong>Centros de referencia:</strong> derivar tempranamente (antes de EH grado III–IV!) para evaluación multidisciplinaria y opción de <strong>trasplante cadavérico o donante vivo relacionado</strong> (<code>PMID 35557028</code>).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Modelos Pronósticos (Orientativos — Ninguno es 100%)</div>
+            <ul>
+              <li><strong>King's College (Paracetamol):</strong> pH &lt;7,30 post-reanimación, O los 3: INR &gt;6,5 + Cr &gt;3,4 + EH III–IV.</li>
+              <li><strong>King's College (No-Paracetamol):</strong> INR &gt;6,5, O ≥3 de: edad &lt;10 a, etiología indeterminada/DILI, ictericia→EH &gt;7 d, INR &gt;3,5, BT &gt;17,5 mg/dL.</li>
+              <li><strong>LIU Score (Liver Injury Unit):</strong> combina peak BT + peak INR + peak amonio (riesgo alto si puntaje alto o tendencia ascendente dinámica).</li>
+              <li><strong>Contraindicaciones de trasplante:</strong> enfermedad mitocondrial multisistémica (<strong>POLG/Alpers</strong>), neoplasia extrahepática no controlada, daño cerebral irreversible/herniación, sepsis no controlada.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Criterio PALF + Terapia Empírica &amp; Pronóstico King's / LIU</div>
+          <div class="seg-group">
+            <button id="btnModePalf" type="button" class="btn-active">A. Criterio PALF y Dosis UCIP</button>
+            <button id="btnModeProg" type="button">B. King's College &amp; Riesgo HIC</button>
+          </div>
+        </div>
+
+        <!-- MODO A: CRITERIO PALF Y DOSIS -->
+        <div id="modePalfBox" class="stack-sm">
+          <div class="grid grid-4">
+            <div><label class="fw-semi">INR (post-Vit K)</label><input id="pfInr" type="number" min="0.8" max="15" step="0.1" value="2.4" /></div>
+            <div>
+              <label class="fw-semi">Encefalopatía (EH)</label>
+              <select id="pfEh">
+                <option value="0">Sin EH (Grado 0)</option>
+                <option value="1" selected>Grado I (llanto/sueño)</option>
+                <option value="2">Grado II (letargia/asterixis)</option>
+                <option value="3">Grado III (estupor)</option>
+                <option value="4">Grado IV (coma)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Grupo Etario</label>
+              <select id="pfAge">
+                <option value="rn">RN / Lactante &lt;6 m</option>
+                <option value="esc" selected>Preescolar / Escolar</option>
+                <option value="ado">Adolescente</option>
+              </select>
+            </div>
+            <div><label class="fw-semi">Peso (kg)</label><input id="pfKg" type="number" min="2" max="85" step="1" value="22" /></div>
+          </div>
+          <div class="grid grid-2">
+            <label class="check-row"><input id="pfPcm" type="checkbox" /><span>Sospecha/confirmación intoxicación por Paracetamol</span></label>
+            <label class="check-row"><input id="pfWil" type="checkbox" /><span>Hemólisis Coombs (−) + FA/BT &lt;4 (Sospecha Wilson)</span></label>
+            <label class="check-row"><input id="pfChron" type="checkbox" /><span>Hepatopatía crónica previa conocida (excluye PALF estricta → ACLF)</span></label>
+            <label class="check-row"><input id="pfBleed" type="checkbox" /><span>Sangrado clínico activo significativo</span></label>
+          </div>
+          <div id="pfTiles" class="grid grid-4"></div>
+          <div id="pfPlan" class="box-tint tint-error stack-sm"></div>
+        </div>
+
+        <!-- MODO B: KING'S COLLEGE Y HIC -->
+        <div id="modeProgBox" class="stack-sm hidden">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Etiología para King's College</label>
+              <select id="prEt">
+                <option value="nopcm" selected>No-Paracetamol (indeterminada/viral/DILI/Wilson)</option>
+                <option value="pcm">Paracetamol</option>
+              </select>
+            </div>
+            <div><label class="fw-semi">Peak Bilirrubina Total (mg/dL)</label><input id="prBt" type="number" min="0.5" max="60" step="0.5" value="19" /></div>
+            <div><label class="fw-semi">Peak INR</label><input id="prInr" type="number" min="1" max="15" step="0.1" value="4.2" /></div>
+            <div><label class="fw-semi">Peak Amonio (µmol/L)</label><input id="prNh3" type="number" min="20" max="600" step="10" value="190" /></div>
+            <div><label class="fw-semi">pH arterial (post-reanimación)</label><input id="prPh" type="number" min="6.8" max="7.6" step="0.02" value="7.36" /></div>
+            <div><label class="fw-semi">Creatinina (mg/dL)</label><input id="prCr" type="number" min="0.2" max="10" step="0.1" value="1.2" /></div>
+          </div>
+          <div class="grid grid-2">
+            <label class="check-row"><input id="prEh34" type="checkbox" /><span>Encefalopatía Grado III–IV</span></label>
+            <label class="check-row"><input id="prAge10" type="checkbox" checked /><span>Edad &lt;10 años o ictericia→EH &gt;7 días</span></label>
+          </div>
+          <div id="prTiles" class="grid grid-4"></div>
+          <div id="prPlan" class="box-tint tint-error stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC / ISP VS GUÍAS ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Adulto / Clásico vs Pediatría (NASPGHAN/ESPGHAN 2022) &amp; Normativa Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto Crítico</th>
+                <th class="only-uc">Enfoque Adulto / Clásico (¡Trampa!)</th>
+                <th class="only-eunacom">Estándar Pediátrico PALF 2022–2024 / ISP Chile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>¿Se exige encefalopatía para diagnosticar IHA?</strong></td>
+                <td class="only-uc">En adultos, la definición clásica exige <strong>siempre</strong> encefalopatía hepática + INR ≥1,5.</td>
+                <td class="only-eunacom"><strong>PALF Study Group / NASPGHAN 2022 (<code>PMID 34347674</code>):</strong> en pediatría <strong>INR ≥2,0 post-Vit K SIN encefalopatía</strong> ya define PALF y activa derivación a centro de trasplante!</td>
+              </tr>
+              <tr>
+                <td><strong>N-Acetilcisteína (NAC) en PALF NO-Paracetamol</strong></td>
+                <td class="only-uc">En adultos, el ensayo ALFSG mostró beneficio de NAC en EH precoz no-paracetamol, por lo que suele indicarse ampliamente.</td>
+                <td class="only-eunacom"><strong>ECA Pediátrico Squires / NASPGHAN 2022 (<code>PMID 24222292</code>, <code>34347674</code>):</strong> NAC <strong>NO mejoró sobrevida</strong> en PALF no-paracetamol (y bajó sobrevida sin trasplante en &lt;2 a) → <strong>NO usar de rutina</strong> salvo paracetamol o duda tóxica!</td>
+              </tr>
+              <tr>
+                <td><strong>Lista de Trasplante en Chile</strong></td>
+                <td class="only-uc">Daño hepático crónico pediátrico usa puntaje <strong>PELD</strong> (edad, albúmina, bilirrubina, INR, talla/peso).</td>
+                <td class="only-eunacom"><strong>ISP / MINSAL Chile:</strong> la IHA fulminante califica inmediatamente como <strong>Urgencia Nacional / Prioridad Nacional</strong> por sobre la lista PELD regular (y considerar donante vivo relacionado).</td>
+              </tr>
+              <tr>
+                <td><strong>Etiología Indeterminada</strong></td>
+                <td class="only-uc">Históricamente atribuida a "virus no identificados" con soporte pasivo.</td>
+                <td class="only-eunacom"><strong>NASPGHAN/ISPGHAN 2022–2024 (<code>PMID 39212863</code>):</strong> hasta 50% son indeterminadas; un subgrupo corresponde a <strong>hepatitis inmune por linfocitos T CD8+ activados</strong> (en estudio protocolos inmunosupresores en centros terciarios).</td>
+              </tr>
+              <tr>
+                <td><strong>Monitorización invasiva de PIC</strong></td>
+                <td class="only-uc">Antes se instalaban captadores invasivos de PIC en EH grado IV.</td>
+                <td class="only-eunacom"><strong>PHIS / NASPGHAN 2022 (<code>PMID 26388211</code>):</strong> uso en fuerte descenso por riesgo hemorrágico; se prioriza <strong>neuroprotección profiláctica (Na⁺ 145–150, cabecera 30°, Doppler transcraneal/ONSD, TRRC por hiperamonemia)</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> NASPGHAN PALF Position Paper <em>JPGN</em> 2022 (<code>PMID 34347674</code>) · ESPGHAN/NASPGHAN 2022 Update (<code>PMID 35410966</code>) · ISPGHAN PALF Consensus <em>Hepatol Int</em> 2024 (<code>PMID 39212863</code>) · PALF Critical Care 2022 (<code>PMID 35369949</code>) · PALF Liver Transplant 2022 (<code>PMID 35557028</code>) · PHIS PALF Trends (<code>PMID 26388211</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-44 · Imp 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModePalf = document.getElementById('btnModePalf');
+    const btnModeProg = document.getElementById('btnModeProg');
+    const modePalfBox = document.getElementById('modePalfBox');
+    const modeProgBox = document.getElementById('modeProgBox');
+    btnModePalf.addEventListener('click', () => {
+      btnModePalf.classList.add('btn-active'); btnModeProg.classList.remove('btn-active');
+      modePalfBox.classList.remove('hidden'); modeProgBox.classList.add('hidden');
+    });
+    btnModeProg.addEventListener('click', () => {
+      btnModeProg.classList.add('btn-active'); btnModePalf.classList.remove('btn-active');
+      modeProgBox.classList.remove('hidden'); modePalfBox.classList.add('hidden');
+    });
+
+    function calcPalf() {
+      const inr = parseFloat(document.getElementById('pfInr').value) || 1.0;
+      const eh = parseInt(document.getElementById('pfEh').value, 10) || 0;
+      const age = document.getElementById('pfAge').value;
+      const kg = Math.max(2, Math.min(85, parseFloat(document.getElementById('pfKg').value) || 22));
+      const pcm = document.getElementById('pfPcm').checked;
+      const wil = document.getElementById('pfWil').checked;
+      const chron = document.getElementById('pfChron').checked;
+      const bleed = document.getElementById('pfBleed').checked;
+
+      const isPalf = !chron && ((inr >= 1.5 && eh >= 1) || inr >= 2.0);
+      const nac1 = Math.round(kg * 150);
+      const nac2 = Math.round(kg * 50);
+      const nac3 = Math.round(kg * 100);
+      const acic = Math.round(kg * 20);
+      const nacl3Lo = Math.round(kg * 2);
+      const nacl3Hi = Math.round(kg * 5);
+      const vitK = kg < 10 ? '1–2 mg EV' : (kg < 30 ? '5 mg EV' : '10 mg EV');
+
+      document.getElementById('pfTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Criterio PALF</div><div class="stat-val ${isPalf ? 'txt-error' : (chron ? 'txt-warning' : 'txt-success')}">${chron ? 'ACLF (Crónica)' : (isPalf ? 'CONFIRMADA' : 'No cumple aún')}</div><div class="txt-muted">INR ${inr.toFixed(1)} · EH G${eh}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Destino / Trasplante</div><div class="stat-val ${isPalf ? 'txt-error' : 'txt-warning'}">${isPalf ? 'UCIP + Centro Tx' : 'Hospitalizar / Vigilar'}</div><div class="txt-muted">${isPalf ? 'Urgencia Nacional ISP' : 'Repetir INR + HGT'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Manejo Hemostasia</div><div class="stat-val ${bleed ? 'txt-warning' : 'txt-error'}">${bleed ? 'PFC (sangrado activo)' : '⛔ NO PFC profiláctico'}</div><div class="txt-muted">Vit K inicial: ${vitK}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Vía Aérea / HIC</div><div class="stat-val ${eh >= 3 ? 'txt-error' : 'txt-primary'}">${eh >= 3 ? 'INTUBAR YA (EH III–IV)' : 'Cabecera 30° / HGT'}</div><div class="txt-muted">NaCl 3%: ${nacl3Lo}–${nacl3Hi} mL si HIC</div></div>
+      `;
+
+      const lines = [];
+      if (isPalf) {
+        lines.push('<strong>🚨 PALF CONFIRMADA (NASPGHAN 2022):</strong> ingreso inmediato a <strong>UCIP</strong> y coordinación precoz con <strong>Centro de Trasplante Hepático Pediátrico</strong> (inscripción en <strong>Urgencia Nacional ISP Chile</strong>).');
+      } else if (chron) {
+        lines.push('<strong>⚠️ Hepatopatía crónica previa:</strong> corresponde a descompensación aguda sobre crónica (ACLF) — evaluar lista PELD y soporte UCIP.');
+      } else {
+        lines.push('<strong>ℹ️ Lesión hepática aguda sin criterios de PALF aún:</strong> administrar Vitamina K EV, vigilar INR c/6–12 h, glicemia y estado mental por posible progresión rápida.');
+      }
+      lines.push(`<strong>Soporte vital (${kg} kg):</strong> SG 10% continuo meta <strong>90–180 mg/dL</strong> (HGT c/1–2 h); restringir volumen a ~75–80% mantención con meta <strong>Na⁺ 145–150 mEq/L</strong>; cabecera 30°. ${bleed ? `Sangrado activo → PFC <strong>${Math.round(kg*12)} mL</strong>.` : '<strong>PROHIBIDO dar PFC profiláctico</strong> solo por INR elevado.'}`);
+      if (eh >= 3) lines.push(`<strong>🧠 NEUROPROTECCIÓN EH GRADO ${eh}:</strong> intubación endotraqueal precoz, PaCO₂ 35–40, bolo <strong>NaCl 3% ${nacl3Lo}–${nacl3Hi} mL</strong> si signos HIC, evaluar TRRC por hiperamonemia.`);
+      if (pcm) lines.push(`<strong>💊 PROTOCOLO NAC EV PARACETAMOL (${kg} kg):</strong> <strong>${nac1} mg</strong> en 1 h → <strong>${nac2} mg</strong> en 4 h → <strong>${nac3} mg</strong> en 16 h (continuar hasta INR &lt;1,5).`);
+      else if (isPalf) lines.push('<strong>⚖️ NAC en NO-paracetamol:</strong> NO administrar de rutina (Squires RCT no mostró beneficio en niños y sí menor sobrevida sin trasplante en &lt;2 a).');
+      if (age === 'rn') lines.push(`<strong>👶 EMERGENCIA RN / &lt;6 m:</strong> iniciar empíricamente <strong>Aciclovir ${acic} mg EV c/8h</strong> (60 mg/kg/d) + <strong>suspender lactosa/fructosa</strong> (galactosemia) + pedir ferritina/RM (GALD) y succinilacetona (tirosinemia).`);
+      if (wil) lines.push('<strong>🟡 SOSPECHA WILSON FULMINANTE:</strong> hemólisis Coombs (−) + FA/BT &lt;4 → mortalidad casi 100% sin trasplante; derivación URGENTE a trasplante (evitar demoras) y evaluar plasmaféresis puente.');
+
+      const plan = document.getElementById('pfPlan');
+      plan.className = `box-tint ${isPalf ? 'tint-error' : 'tint-warning'} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 PLAN INICIAL INSUFICIENCIA HEPÁTICA AGUDA (${kg} kg)</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcProg() {
+      const et = document.getElementById('prEt').value;
+      const bt = Math.max(0.5, parseFloat(document.getElementById('prBt').value) || 19);
+      const inr = Math.max(1, parseFloat(document.getElementById('prInr').value) || 4.2);
+      const nh3 = Math.max(20, parseFloat(document.getElementById('prNh3').value) || 190);
+      const ph = parseFloat(document.getElementById('prPh').value) || 7.36;
+      const cr = parseFloat(document.getElementById('prCr').value) || 1.2;
+      const eh34 = document.getElementById('prEh34').checked;
+      const age10 = document.getElementById('prAge10').checked;
+
+      // LIU score formula (Lu et al. using peak TB, peak INR, peak NH3): 3.507*TB + 45.51*INR + 0.254*NH3 (INR-based LIU)
+      const liu = Math.round(3.507 * bt + 45.51 * inr + 0.254 * nh3);
+      let kcc = false;
+      const kccReasons = [];
+      if (et === 'pcm') {
+        if (ph < 7.30) { kcc = true; kccReasons.push('pH arterial <7,30 post-reanimación'); }
+        if (inr > 6.5 && cr > 3.4 && eh34) { kcc = true; kccReasons.push('Tríada INR >6,5 + Cr >3,4 + EH III–IV'); }
+      } else {
+        if (inr > 6.5) { kcc = true; kccReasons.push('INR >6,5'); }
+        let cnt = 0;
+        if (age10) { cnt++; kccReasons.push('Edad <10 a o ictericia→EH >7 d'); }
+        if (inr > 3.5) { cnt++; kccReasons.push('INR >3,5'); }
+        if (bt > 17.5) { cnt++; kccReasons.push('BT >17,5 mg/dL'); }
+        if (et === 'nopcm') { cnt++; kccReasons.push('Etiología no-paracetamol de mal pronóstico'); }
+        if (cnt >= 3) kcc = true;
+      }
+
+      const hicRisk = nh3 >= 150 || eh34;
+      const liuRisk = liu >= 370 ? 'ALTO (≥370)' : (liu >= 246 ? 'MODERADO (246–369)' : 'BAJO (<246)');
+
+      document.getElementById('prTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">King's College</div><div class="stat-val ${kcc ? 'txt-error' : 'txt-warning'}">${kcc ? 'CUMPLE CRITERIO' : 'No cumple aún'}</div><div class="txt-muted">${et === 'pcm' ? 'Paracetamol' : 'No-Paracetamol'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Score LIU (INR)</div><div class="stat-val ${liu >= 370 ? 'txt-error' : (liu >= 246 ? 'txt-warning' : 'txt-success')}">${liu} pts</div><div class="txt-muted">${liuRisk}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Riesgo Edema Cerebral</div><div class="stat-val ${hicRisk ? 'txt-error' : 'txt-success'}">${hicRisk ? 'MUY ALTO' : 'Vigilar'}</div><div class="txt-muted">Amonio ${nh3} µmol/L</div></div>
+        <div class="stat-tile"><div class="txt-muted">Lista ISP Chile</div><div class="stat-val ${kcc || liu >= 370 || eh34 ? 'txt-error' : 'txt-warning'}">${kcc || liu >= 370 || eh34 ? 'URGENCIA NACIONAL' : 'Evaluación continua'}</div><div class="txt-muted">Dinámica c/6–12 h</div></div>
+      `;
+
+      const lines = [
+        `<strong>Criterios King's College:</strong> ${kcc ? `<strong>POSITIVO</strong> (${kccReasons.join(' · ')}) → altísima probabilidad de requerir trasplante hepático.` : 'Sin criterio completo aún, pero en pediatría los scores tienen sensibilidad limitada → evaluar tendencia dinámica.'}`,
+        `<strong>Score LIU (${liu} pts · ${liuRisk}):</strong> orienta riesgo de muerte/trasplante (bajo &lt;246, moderado 246–369, alto ≥370); repetir con cada nueva medición peak.`,
+      ];
+      if (hicRisk) lines.push(`<strong>🧠 ALERTA HIC (Amonio ${nh3} µmol/L${eh34 ? ' + EH III–IV' : ''}):</strong> alto riesgo de edema cerebral y herniación → VMI, Na⁺ 145–150, NaCl 3% y evaluar <strong>TRRC continua precoz</strong> para depurar amonio.`);
+
+      const plan = document.getElementById('prPlan');
+      plan.className = `box-tint ${(kcc || liu >= 370 || hicRisk) ? 'tint-error' : 'tint-warning'} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 ESTRATIFICACIÓN PRONÓSTICA Y TRASPLANTE</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['pfInr','pfEh','pfAge','pfKg','pfPcm','pfWil','pfChron','pfBleed'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcPalf);
+      document.getElementById(id).addEventListener('change', calcPalf);
+    });
+    ['prEt','prBt','prInr','prNh3','prPh','prCr','prEh34','prAge10'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcProg);
+      document.getElementById(id).addEventListener('change', calcProg);
+    });
+    calcPalf();
+    calcProg();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Preescolar de 3 años previamente sano ingresa con ictericia de 5 días por hepatitis viral A (IgM anti-VHA+). Al 3er día de evolución presenta decaimiento leve, sin signos claros de encefalopatía (alerta, reconoce a sus padres), pero sus exámenes muestran caída de ALT desde 2.400 a 580 U/L, bilirrubina total en ascenso a 18 mg/dL, glicemia 54 mg/dL e INR de 2,6 que NO corrige 6 horas después de Vitamina K EV. ¿Cuál es la interpretación y conducta correcta?',
+        options: [
+          'Está en fase de recuperación porque la ALT bajó drásticamente; continuar observación en sala básica.',
+          'No cumple criterios de insuficiencia hepática aguda porque no tiene encefalopatía hepática.',
+          'Cumple criterios estrictos de PALF (INR ≥2,0 post-Vit K sin necesidad de encefalopatía) y la caída de ALT con alza de INR/BT traduce necrosis masiva → traslado inmediato a UCIP/centro de trasplante + SG 10% y NO dar PFC profiláctico.',
+          'Administrar 20 mL/kg de plasma fresco congelado de inmediato para normalizar el INR antes de trasladar.'
+        ],
+        correct: 2,
+        explain: 'Criterio PALF (NASPGHAN 2022): INR ≥2,0 sin respuesta a Vit K define IHA pediátrica AUN SIN encefalopatía. Además, la caída abrupta de transaminasas con alza de INR y bilirrubina + hipoglicemia es la trampa clásica de necrosis hepatocitaria masiva. NO dar PFC profiláctico sin sangrado activo porque borra el INR (criterio de Urgencia Nacional de trasplante).',
+        errEscenario: 'Preescolar 3a con VHA que baja ALT de 2400 a 580 pero sube BT 18, glicemia 54 e INR 2,6 post-Vit K sin EH',
+        errPerla: 'PALF = INR >=2,0 sin EH (o >=1,5 con EH) post-Vit K; caida brusca ALT + alza INR es necrosis masiva -> UCIP/trasplante + SG 10% y PROHIBIDO PFC profilactico'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Recién nacido de 10 días de vida es llevado por rechazo alimentario, fiebre 38,4°C, letargia e ictericia de inicio brusco. Laboratorio: ALT 1.950 U/L, AST 2.300 U/L, INR 3,1 (no corrige con Vit K), plaquetas 42.000/mm³, glicemia 44 mg/dL. No se observan vesículas cutáneas. ¿Qué medida terapéutica empírica NO puede esperar confirmación etiológica junto con la estabilización en UCIN?',
+        options: [
+          'Iniciar Aciclovir EV en dosis alta (60 mg/kg/día) por alta sospecha de VHS diseminado y suspender alimentación enteral con lactosa hasta descartar galactosemia.',
+          'Iniciar N-Acetilcisteína EV por protocolo de paracetamol como única medida.',
+          'Administrar corticoides sistémicos en pulsos por hepatitis autoinmune neonatal.',
+          'Esperar 72 horas el resultado de la PCR viral antes de indicar antivirales porque no tiene lesiones en piel.'
+        ],
+        correct: 0,
+        explain: 'Hasta un 30–40% de los RN con VHS diseminado NO presentan vesículas cutáneas; es una causa letal y tratable de PALF neonatal que obliga a iniciar Aciclovir EV 60 mg/kg/d de inmediato (Manual UC p. 147 / NASPGHAN 2022), además de suspender lactosa/galactosa hasta descartar galactosemia.',
+        errEscenario: 'RN 10d febril con PALF (ALT 1950, INR 3,1, plaquetas 42.000, hipoglicemia) sin vesiculas cutaneas',
+        errPerla: 'PALF neonatal febril: iniciar Aciclovir EV 60 mg/kg/d empirico (VHS puede cursar sin vesiculas!) y suspender lactosa hasta descartar galactosemia'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Niña de 11 años consulta por 1 semana de ictericia progresiva, astenia, coluria y somnolencia creciente (EH Grado II). Laboratorio: Hb 7,8 g/dL, reticulocitos 9%, haptoglobina indetectable, Test de Coombs directo NEGATIVO, BT 22 mg/dL, Fosfatasa Alcalina 52 U/L (muy baja, relación FA/BT = 2,3), AST 320 U/L, ALT 110 U/L, INR 2,9. ¿Cuál es el diagnóstico más probable y su implicancia terapéutica?',
+        options: [
+          'Hepatitis viral aguda A — manejo solo de soporte en sala.',
+          'Enfermedad de Wilson de presentación fulminante — requiere derivación inmediata para trasplante hepático de Urgencia Nacional (la quelación sola no evita la mortalidad en fase fulminante).',
+          'Síndrome hemolítico urémico — indicar diálisis peritoneal.',
+          'Anemia hemolítica autoinmune con colestasis benigna — iniciar prednisona oral.'
+        ],
+        correct: 1,
+        explain: 'La tríada de IHA + anemia hemolítica Coombs NEGATIVA + fosfatasa alcalina desproporcionadamente baja (FA/BT <4) y AST/ALT >2 en un niño >3–5 años es patognomónica de Enfermedad de Wilson fulminante (liberación masiva de cobre que lisa eritrocitos). Tiene mortalidad cercana al 100% sin trasplante hepático urgente.',
+        errEscenario: 'Nina 11a con PALF, anemia hemolitica Coombs negativa, FA muy baja (FA/BT 2,3) y AST > ALT',
+        errPerla: 'PALF + hemolisis Coombs (-) + FA/BT <4 + AST/ALT >2 = Enfermedad de Wilson fulminante -> Urgencia Nacional de trasplante hepatico'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Adolescente de 15 años ingresa a UCIP por PALF secundaria a ingesta de 14 gramos de paracetamol hace 36 horas (ya recibiendo NAC EV). Evoluciona bruscamente a estupor profundo (EH Grado III), hiperreflexia y un episodio de bradicardia con hipertensión arterial. Amonio 225 µmol/L, Na⁺ sérico 133 mEq/L. ¿Cuál es el paquete de neuroprotección inicial prioritario?',
+        options: [
+          'Administrar midazolam en infusión continua y suero glucosalino hipotónico para hidratar.',
+          'Intubación endotraqueal precoz, cabecera 30°, bolo EV de NaCl hipertónico al 3% (2–5 mL/kg) con meta de Na⁺ sérico 145–150 mEq/L, normocapnia (PaCO₂ 35–40) y evaluar TRRC continua.',
+          'Indicar lactulosa en enema masivo y esperar evolución clínica sin intubar.',
+          'Realizar punción lumbar urgente para medir la presión de apertura.'
+        ],
+        correct: 1,
+        explain: 'EH Grado III + signos de Cushing + amonio >200 µmol/L + hiponatremia (133) = edema cerebral / HIC inminente. La neuroprotección exige intubación precoz, cabecera 30°, NaCl hipertónico 3% (meta Na⁺ 145–150 mEq/L), normocapnia y evaluar TRRC para depurar amonio. La PL está absolutamente contraindicada y las soluciones hipotónicas empeoran el edema cerebral.',
+        errEscenario: 'Adolescente 15a con PALF por paracetamol en EH grado III, bradicardia/HTA, amonio 225 y Na 133',
+        errPerla: 'PALF con EH III-IV y signos HIC: intubar precozmente, cabecera 30, NaCl 3% (meta Na+ 145-150), normocapnia y evaluar TRRC; evitar hiponatremia y PL'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 14 meses hospitalizado por PALF de etiología indeterminada (paracetamol negativo en sangre y sin historia de ingesta tóxica, INR 2,5, EH grado I). Un colega propone iniciar infusión de N-Acetilcisteína (NAC) EV extrapolando guías de adultos. Según el ECA pediátrico del PALF Study Group y la posición NASPGHAN 2022, ¿qué corresponde?',
+        options: [
+          'Iniciar NAC EV de inmediato porque demostró reducir en 50% la necesidad de trasplante en lactantes <2 años.',
+          'NO indicar NAC EV de rutina en PALF no-paracetamol: el ECA pediátrico de Squires demostró que no mejora la sobrevida global y se asoció a menor sobrevida con hígado nativo en menores de 2 años.',
+          'Administrar NAC oral junto con carbón activado cada 4 horas.',
+          'La NAC está contraindicada incluso en intoxicación por paracetamol en menores de 2 años.'
+        ],
+        correct: 1,
+        explain: 'Divergencia clave Pediatría vs Adultos (NASPGHAN 2022 PMID 34347674 / PMID 24222292): mientras en adultos la NAC se usa en ALF no-paracetamol temprana, el ensayo aleatorizado pediátrico (Squires) demostró ausencia de beneficio en sobrevida al año e incluso menor sobrevida sin trasplante en <2 años, por lo que no se recomienda de rutina fuera de toxicidad por paracetamol (o duda tóxica).',
+        errEscenario: 'Propuesta de usar NAC EV en lactante 14m con PALF indeterminada con paracetamol negativo',
+        errPerla: 'En PALF NO-paracetamol pediatrica NO dar NAC de rutina (ECA Squires sin beneficio y menor sobrevida sin trasplante en <2a); solo obligatoria en paracetamol'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Insuficiencia hepatica aguda (HOSP-44)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-44" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

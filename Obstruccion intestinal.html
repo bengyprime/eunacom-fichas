@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-42" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 350–353, 687–690, 726–741) · APSA 2021 · ERNICA 2025 Hirschsprung · EUNACOM Chile" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-42 · Obstrucción Intestinal — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-42 · Imp 4</span>
+            <h1>Obstrucción Intestinal Pediátrica</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Cirugía pp. 726–741; Imagen pp. 687–690; Hirschsprung pp. 350–353) · APSA 2021 · ERNICA 2025</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Mecanismos y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Los 4 Grandes + Imagen</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo y Reducción</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Obstrucción</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave:</strong> El eje del enfrentamiento es <strong>Edad + Color del vómito</strong>. Vómito <strong>NO bilioso explosivo</strong> a las <span class="cloze">3–6 semanas</span> = <strong>Estenosis Hipertrófica del Píloro (EHP)</strong> (emergencia MÉDICA, corregir alcalosis antes de operar!). Vómito <strong>BILIOSO</strong> en RN/lactante = <strong>Vólvulo de intestino medio</strong> (emergencia QUIRÚRGICA absoluta!). Cólico paroxístico + letargia a los <span class="cloze">3–10 meses</span> = <strong>Invaginación</strong>. Retardo de meconio <span class="cloze">&gt;48 h</span> = <strong>Hirschsprung</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Eco EHP ("Regla 3–15")</div>
+            <div class="stat-val txt-primary">Grosor <span class="cloze">≥3 mm</span></div>
+            <div class="txt-xs txt-muted">Longitud canal <span class="cloze">≥15 mm</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Lab clásico EHP</div>
+            <div class="stat-val txt-warning"><span class="cloze">Alc. hipoCl⁻ / hipoK⁺</span></div>
+            <div class="txt-xs txt-muted">Con aciduria paradójica</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Vólvulo: debut &lt;1 año</div>
+            <div class="stat-val txt-error"><span class="cloze">90%</span> de los casos</div>
+            <div class="txt-xs txt-muted">EED S <span class="cloze">96%</span> · Remolino S <span class="cloze">90%</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Invaginación Eco S / E</div>
+            <div class="stat-val txt-primary"><span class="cloze">&gt;98% / 100%</span></div>
+            <div class="txt-xs txt-muted">Donut (transv) / Pseudorriñón</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Invaginación PLP &gt;2 años</div>
+            <div class="stat-val txt-warning"><span class="cloze">20%</span> (vs 2–12% gral)</div>
+            <div class="txt-xs txt-muted">Meckel, pólipo, linfoma, PSH</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Hirschsprung: meconio</div>
+            <div class="stat-val txt-error"><span class="cloze">&gt;48 horas</span> retardo</div>
+            <div class="txt-xs txt-muted"><span class="cloze">80%</span> segmento corto rectosigm.</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Atascamiento hernia &lt;1 a</div>
+            <div class="stat-val txt-error"><span class="cloze">~70%</span> de los casos</div>
+            <div class="txt-xs txt-muted">Revisar SIEMPRE zona inguinal</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Trampa Mortal EHP</div>
+            <div class="stat-val"><span class="cloze">NO operar</span> sin corregir</div>
+            <div class="txt-xs txt-muted">Alcalosis → <strong>apnea anestésica</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Estabilización inmediata (NPO + VVP + SNG):</strong> Régimen cero, evalúa shock/deshidratación (bolo SF/RL <span class="cloze">20 mL/kg</span> si inestable) e instala <strong>sonda nasogástrica (SNG) a caída libre</strong> si hay vómitos biliosos o gran distensión.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Clasifica el nivel según vómito y edad:</strong> <strong>NO bilioso</strong> en 2–8 sem (hambriento) → <strong>EHP</strong>. <strong>Bilioso</strong> en RN/lactante → <strong>vólvulo / atresia</strong>. Cólico + letargia 3–10 m → <strong>invaginación</strong>. Distensión + retardo meconio &gt;48 h → <strong>Hirschsprung</strong>. Revisa SIEMPRE <strong>ingles</strong> (hernia estrangulada).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Laboratorio clave según sospecha:</strong> Pide ELP, gases venosos, glicemia y lactato (en EHP confirma <span class="cloze">alcalosis hipoclorémica hipokalémica</span>; en vólvulo/estrangulación busca <span class="cloze">acidosis láctica</span> por isquemia).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Imagen específica (sin demorar pabellón si shock/peritonitis):</strong> <strong>EHP</strong> → Eco pilórica (≥3 mm / ≥15 mm). <strong>Invaginación</strong> → Eco abdominal ("donut"). <strong>Malrotación/vólvulo</strong> → Rx EED con contraste hidrosoluble (o Eco Doppler "remolino"). <strong>Hirschsprung</strong> → Rx + enema contrastado + <span class="cloze">biopsia rectal por succión</span> (confirmatorio).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Define urgencia terapéutica exacta:</strong> <strong>Vólvulo / Estrangulación / Perforación</strong> = pabellón inmediato (Ladd / resección). <strong>Invaginación estable sin peritonitis</strong> = enema neumático/hidrostático. <strong>EHP</strong> = rehidratar y corregir Cl⁻/K⁺/HCO₃⁻ primero (24–48 h) → Ramstedt. <strong>Enterocolitis Hirschsprung (HAEC)</strong> = irrigaciones rectales + fluidos + Metronidazol EV.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Operar una EHP de urgencia con alcalosis/hipoK⁺:</strong> La EHP es emergencia médica, NO quirúrgica; operar con HCO₃⁻ alto y K⁺ bajo precipita <span class="cloze">apnea post-anestésica</span>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Intentar enema en invaginación con shock, peritonitis o neumoperitoneo:</strong> Son <span class="cloze">contraindicaciones absolutas</span> (UC pp. 689, 739) → cirugía directa.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Normalizar vómito bilioso en un RN sano:</strong> Un solo vómito bilioso verde oscuro exige descartar <span class="cloze">vólvulo de intestino medio</span> de inmediato (necrosis total en horas).</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Confundir Enterocolitis de Hirschsprung (HAEC) con GEA común:</strong> Lactante con historia de constipación precoz/Hirschsprung que presenta <strong>fiebre + diarrea explosiva fétida + distensión</strong> = urgencia letal → descompresión rectal + ATB!</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Enemas con fosfato en lactantes constipados:</strong> Contraindicados por riesgo de <span class="cloze">hiperfosfemia fatal e hipocalcemia</span> (UC p. 351).</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Dejar pasar invaginación por ausencia de sangre rectal:</strong> La "jalea de grosella" es un signo <strong>tardío</strong> (tríada completa solo en 20%); la <span class="cloze">letargia intermitente</span> puede ser el único signo inicial.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MECANISMOS Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología Accionable de los 4 Cuadros Clave</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Estenosis Hipertrófica del Píloro (EHP)</div>
+            <p style="margin-top:4px;">Hipertrofia muscular circular del píloro → obstrucción del vaciamiento gástrico → pérdida de <strong>HCl</strong> (↑HCO₃⁻, ↓Cl⁻) y contracción de volumen → activa <strong>SRAA</strong> (reabsorbe Na⁺ excretando K⁺ y H⁺ en túbulo distal → <span class="cloze">aciduria paradójica</span> e hipokalemia).</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Invaginación Intestinal (Intususcepción)</div>
+            <p style="margin-top:4px;">Un asa proximal (<em>intussusceptum</em>) se telescopa en la distal (<em>intussuscipiens</em>), generalmente <span class="cloze">ileocólica</span> por hipertrofia de <strong>placas de Peyer</strong> post-viral. Comprime retorno venoso mesentérico → edema → isquemia mucosa ("jalea de grosella") → necrosis/perforación.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Malrotación y Vólvulo de Intestino Medio</div>
+            <p style="margin-top:4px;">Falla de rotación de 270° antihoraria y fijación embrionaria → mesenterio de <strong>base angosta</strong> + <strong>bandas de Ladd</strong> (cruzan duodeno) → rotación sobre eje de la arteria mesentérica superior (AMS) → <span class="cloze">isquemia intestinal masiva</span> y síndrome de intestino corto.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-success">Enfermedad de Hirschsprung (EH)</div>
+            <p style="margin-top:4px;">Migración cefalocaudal incompleta de células de la cresta neural → <strong>aganglionosis</strong> de plexos <span class="cloze">Meissner y Auerbach</span> (gen <strong>RET</strong>) → falta relajación parasimpática + predominio tono simpático → segmento distal contraído permanentemente + dilatación proximal (UC p. 352).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo: Conducta Inmediata vs Sospecha Dirigida</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">FR que Cambian Conducta o Buscan Etiología Secundaria</div>
+            <ul>
+              <li><strong>Edad &gt;2–3 años en invaginación (o localización colocólica):</strong> alta tasa de <span class="cloze">punto gatillo patológico (20% en &gt;2 a; 91% en colocólicas)</span> → buscar Meckel, pólipo juvenil, linfoma de Burkitt, PSH o FQ (UC p. 739; <code>PMID 35465438</code>).</li>
+              <li><strong>Síndrome de Down (Trisomía 21):</strong> asociación clásica con <strong>atresia duodenal</strong> (~30% de los casos) y <strong>Enfermedad de Hirschsprung</strong> (~10%).</li>
+              <li><strong>Fibrosis Quística:</strong> <strong>íleo meconial</strong> neonatal (en 15–20% de FQ) y síndrome de obstrucción intestinal distal (DIOS) en mayores.</li>
+              <li><strong>Cirugía abdominal previa:</strong> primera sospecha = <strong>bridas/adherencias</strong>.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">FR Epidemiológicos Clásicos (EHP y Otros)</div>
+            <ul>
+              <li><strong>EHP (<code>PMID 30567916</code>):</strong> varón primogénito (<span class="cloze">4:1</span>), exposición a <strong>macrólidos (eritromicina/azitromicina) en las primeras 2 semanas</strong> de vida, lactancia artificial, madre joven, tabaquismo materno y antecedente familiar.</li>
+              <li><strong>Invaginación:</strong> varones (<span class="cloze">3:2</span>), infección viral respiratoria o digestiva reciente (adenovirus); riesgo leve tras 1ª dosis de vacuna rotavirus (beneficio supera ampliamente al riesgo).</li>
+              <li><strong>Hernia inguinal atascada:</strong> varones (9–10:1), prematuros (<span class="cloze">30% en &lt;1 kg</span>), lado derecho (60%).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: LOS 4 GRANDES + IMAGEN ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tabla Maestra Comparativa de Causas de Obstrucción Intestinal</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Entidad</th>
+                <th>Edad Típica</th>
+                <th>Vómito y Clínica Clave</th>
+                <th>Examen Físico / Lab</th>
+                <th>Imagen y Confirmación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Atresia Duodenal</strong></td>
+                <td>RN (primeras <span class="cloze">24–48 h</span>)</td>
+                <td>Polihidroamnios prenatal. Vómito <strong>bilioso</strong> (85% distal a ampolla de Vater), escasa distensión (solo epigastrio).</td>
+                <td>Asociada a <strong>Sd. Down (30%)</strong> y cardiopatías.</td>
+                <td><strong>Rx abdomen simple:</strong> signo patognomónico de <span class="cloze">"doble burbuja"</span> sin gas distal.</td>
+              </tr>
+              <tr>
+                <td><strong>Malrotación y Vólvulo</strong></td>
+                <td>RN / &lt;1 mes (<span class="cloze">90% &lt;1 año</span>)</td>
+                <td><strong>Vómito bilioso verde oscuro</strong> súbito en RN previamente sano + irritabilidad + rectorragia tardía + shock.</td>
+                <td>Abdomen inicialmente normal o excavado; tardíamente distendido, eritema pared, acidosis láctica.</td>
+                <td><strong>1ª: Rx EED contraste hidrosoluble</strong> (S 96% malrot / 79% vólvulo: duodeno no cruza línea media / <strong>"sacacorchos"</strong>).<br><strong>Eco Doppler:</strong> inversión VMS/AMS + <span class="cloze">signo remolino</span> (S 90%, UC p. 688).</td>
+              </tr>
+              <tr>
+                <td><strong>Estenosis Hipertrófica del Píloro</strong></td>
+                <td><span class="cloze">2–8 semanas</span> (peak 3–6 sem)</td>
+                <td>Vómito <strong>NO bilioso explosivo en proyectil</strong> postprandial; lactante <strong>hambriento</strong>, baja de peso.</td>
+                <td><strong>Oliva pilórica</strong> en CSD + ondas peristálticas. Lab: <strong>alcalosis metabólica hipoCl⁻ hipoK⁺</strong> (± ictericia indirecta).</td>
+                <td><strong>1ª: Eco pilórica (S/E &gt;95%):</strong> grosor muscular <span class="cloze">≥3 mm</span> + longitud <span class="cloze">≥15 mm</span> (diámetro ≥14 mm).</td>
+              </tr>
+              <tr>
+                <td><strong>Invaginación Intestinal</strong></td>
+                <td><span class="cloze">3–10 meses</span> (6 m–3 a)</td>
+                <td>Cólicos paroxísticos c/15–20 min (flexiona piernas) + <strong>letargia/palidez</strong> intercrítica + vómitos → <strong>jalea grosella</strong> (tríada solo 20%).</td>
+                <td>A veces masa tubular en CSD/epigastrio y FID vacía (Signo de Dance); examen puede ser normal!</td>
+                <td><strong>1ª: Eco abdominal (S &gt;98%, E 100%):</strong> <span class="cloze">"tiro al blanco / donut"</span> + <strong>"pseudorriñón"</strong>.<br>Rx: escaso gas HD, signo creciente, niveles.</td>
+              </tr>
+              <tr>
+                <td><strong>Enfermedad de Hirschsprung</strong></td>
+                <td>RN (o lactante si segmento corto)</td>
+                <td><strong>Retardo meconio &gt;48 h</strong>, vómitos biliosos, distensión; en mayores constipación refractaria + falla de medro.</td>
+                <td>Tacto rectal: esfínter apretado, ampolla vacía + <span class="cloze">"squirt sign"</span> (salida explosiva de gas/heces, UC p. 352).</td>
+                <td><strong>Enema contrastado:</strong> zona transición (cono invertido).<br><strong>Manometría:</strong> ausencia <strong>RAIR</strong>.<br><strong>Confirmatorio:</strong> <span class="cloze">biopsia rectal por succión</span> (sin células ganglionares).</td>
+              </tr>
+              <tr>
+                <td><strong>Íleo Meconial / Hernia Estrangulada</strong></td>
+                <td>RN (íleo) / &lt;1 a (hernia)</td>
+                <td>Íleo: no elimina meconio + distensión (<strong>FQ</strong>). Hernia: masa inguinal/escrotal dura, irreductible, eritema + vómitos.</td>
+                <td>Íleo: "burbujas de jabón" en FID en Rx.<br>Hernia: signo <strong>guante de seda</strong> (previo), masa dolorosa.</td>
+                <td>Íleo: Rx + enema hiperosmolar (Gastrografin) + <strong>Test del sudor</strong>.<br>Hernia: diagnóstico clínico (Eco Doppler solo si duda).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Radiografía de Abdomen Simple (UC p. 687) y Predictores de Falla en Invaginación</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Cómo pedir e interpretar Rx Abdomen Simple</div>
+            <ul style="margin-top:4px;">
+              <li>Siempre solicitar <strong>2 proyecciones</strong>: AP en decúbito + <strong>de pie</strong> (o <strong>lateral con rayo horizontal</strong> en RN/lactantes que no se paran, UC p. 687).</li>
+              <li><strong>Obstrucción mecánica:</strong> asas dilatadas + <strong>múltiples niveles hidroaéreos</strong> escalonados + ausencia de gas distal/rectal.</li>
+              <li><strong>Neumoperitoneo (perforación):</strong> aire libre subdiafragmático (o signo de Rigler) → <strong>cirugía inmediata</strong>!</li>
+              <li><strong>Limitación:</strong> una Rx normal <strong>NO descarta</strong> malrotación/vólvulo ni invaginación precoz.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Predictores de Falla de Enema en Invaginación (<code>PMID 33974147</code> · 40.133 casos)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Mayor éxito:</strong> evolución <span class="cloze">&lt;24 horas</span> (OR 3,81) y dolor abdominal inicial.</li>
+              <li><strong>Mayor riesgo de FALLA (preparar cirujano):</strong> edad <span class="cloze">&lt;1 año</span> (OR 0,38), <strong>fiebre</strong> (OR 0,52), <strong>rectorragia</strong> (OR 0,25), vómitos (OR 0,50).</li>
+              <li><strong>Signos ecográficos de falla/isquemia:</strong> <strong>ascitis</strong> (OR 0,13), <strong>líquido atrapado</strong> entre asas (OR 0,18), invaginación en <strong>hemiabdomen izquierdo</strong> (OR 0,12) o ausencia de flujo Doppler parietal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO Y REDUCCIÓN ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Manejo Inicial Específico por Patología (Calibrado a Imp 4: Inicial / Derivar)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Estenosis Hipertrófica del Píloro (EHP)</div>
+            <ul>
+              <li><strong>1. NPO + VVP</strong> (SNG solo si vómitos persistentes; evitar aspirar en exceso pues empeora alcalosis!).</li>
+              <li><strong>2. Corrección hidroelectrolítica ANTES de operar (24–48 h):</strong> bolo SF 0,9% 20 mL/kg si deshidratación; luego <strong>SG 5% + NaCl 0,45–0,9% + KCl (20–40 mEq/L una vez asegurada diuresis)</strong> a 1,5× mantención.</li>
+              <li><strong>3. Metas pre-pabellón:</strong> <strong>Cl⁻ ≥100–106 mEq/L</strong>, <strong>HCO₃⁻ &lt;26–28 mEq/L</strong>, <strong>K⁺ ≥3,5 mEq/L</strong>, diuresis ≥1–2 mL/kg/h.</li>
+              <li><strong>4. Definitivo:</strong> <strong>Piloromiotomía extramucosa de Ramstedt</strong> (laparoscópica) + realimentación precoz.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Invaginación Intestinal (UC p. 739 + APSA 2021)</div>
+            <ul>
+              <li><strong>1. Estabilización:</strong> NPO, VVP, fluidos si hipovolemia y aviso simultáneo a radiólogo + cirujano. <strong>NO dar ATB profilácticos de rutina</strong> en pacientes estables (APSA 2021 <code>PMID 33158508</code>).</li>
+              <li><strong>2. Reducción no quirúrgica (1ª línea, éxito 80–90%):</strong> <strong>enema neumático</strong> (aire bajo fluoroscopía, presión máx 120 mmHg) o <strong>hidrostático</strong> (suero bajo eco). Se pueden intentar reducciones repetidas si sigue estable.</li>
+              <li><strong>3. Cirugía directa si:</strong> <strong>shock refractario</strong>, <strong>peritonitis</strong>, <strong>perforación/neumoperitoneo</strong>, PLP evidente o fracaso de enema.</li>
+              <li><strong>4. Recurrencia:</strong> ~8–10% (mayoría primeras 24–48 h). Si estable post-enema exitoso, observación breve en urgencia puede evitar hospitalización prolongada (APSA 2021).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Malrotación y Vólvulo de Intestino Medio</div>
+            <ul>
+              <li><strong>EMERGENCIA QUIRÚRGICA ABSOLUTA (cada minuto cuenta):</strong> NPO + SNG descompresiva + bolos SF/RL 20 mL/kg + ATB amplio espectro (ej. Ampi+Genta+Metro o Pip/Tazo) si sospecha isquemia.</li>
+              <li><strong>Si inestable / peritonitis:</strong> directo a pabellón SIN retrasar por Rx EED!</li>
+              <li><strong>Procedimiento de Ladd:</strong> detorsión <strong>antihoraria</strong> del vólvulo, sección de bandas de Ladd, ensanchamiento de base mesentérica, posicionamiento intestino delgado a derecha / colon a izquierda + apendicectomía incidental.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Enfermedad de Hirschsprung y HAEC (ERNICA 2025)</div>
+            <ul>
+              <li><strong>Estabilización neonatal:</strong> NPO + SNG + fluidos + <strong>irrigaciones rectales con SF tibio</strong> (descomprime el megacolon hasta cirugía definitiva: descenso endorrectal / Soave / Duhamel / Swenson).</li>
+              <li><strong>Enterocolitis (HAEC — principal causa de muerte):</strong> fiebre + distensión + diarrea fétida explosiva → <strong>reanimación + irrigaciones rectales seriadas + Metronidazol EV</strong> (y amplio espectro si grave/sepsis).</li>
+              <li><strong>Actualización ERNICA 2025 (<code>PMID 42057764</code>):</strong> <strong>NO</strong> recomendar dilataciones anales preventivas de rutina post-cirugía; evaluar toxina botulínica esfinteriana en HAEC recurrente; tamizar anomalías renales y desnutrición preoperatoria.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Complicaciones Críticas y Seguimiento</div>
+        <div class="grid grid-3">
+          <div class="subcard">
+            <div class="fw-bold txt-error">Isquemia / Intestino Corto</div>
+            <p style="margin-top:4px;">Principal secuela del vólvulo tardío o hernia estrangulada → dependencia de nutrición parenteral y falla intestinal crónica.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Perforación / Neumoperitoneo a Tensión</div>
+            <p style="margin-top:4px;">Complicación rara (&lt;1%) del enema neumático en invaginación → si compromiso respiratorio/hemodinámico, descomprimir con aguja + cirugía inmediata.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Seguimiento Post-Operatorio</div>
+            <p style="margin-top:4px;">Hirschsprung requiere seguimiento multidisciplinario hasta la adultez (constipación, incontinencia, HAEC, nutrición; ERNICA 2025).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Obstrucción Intestinal &amp; Verificador EHP / Enema</div>
+          <div class="seg-group">
+            <button id="btnModeTri" type="button" class="btn-active">A. Triaje por Edad y Vómito</button>
+            <button id="btnModeEhp" type="button">B. Verificador EHP &amp; Enema Invag.</button>
+          </div>
+        </div>
+
+        <!-- MODO A: TRIAJE -->
+        <div id="modeTriBox" class="stack-sm">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Edad del paciente</label>
+              <select id="obAge">
+                <option value="rn">RN (0–28 días)</option>
+                <option value="ehp" selected>Lactante 2–8 semanas</option>
+                <option value="inv">Lactante 3–24 meses</option>
+                <option value="may">Niño &gt;2 años</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Tipo de vómito</label>
+              <select id="obVom">
+                <option value="nobil" selected>No bilioso (lácteo/alimentario en proyectil)</option>
+                <option value="bil">Bilioso (verde oscuro)</option>
+                <option value="fec">Fecaloideo / gran distensión</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Deposiciones / Signo guía</label>
+              <select id="obStool">
+                <option value="norm" selected>Normales o escasas + hambriento</option>
+                <option value="mec">Retardo meconio &gt;48 h / squirt sign</option>
+                <option value="jalea">Cólico paroxístico / letargia / jalea grosella</option>
+                <option value="hernia">Masa inguinal/escrotal irreductible</option>
+                <option value="brida">Antecedente de cirugía abdominal</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <label class="check-row"><input id="obShock" type="checkbox" /><span>Shock / peritonitis / eritema de pared abdominal</span></label>
+            <label class="check-row"><input id="obDown" type="checkbox" /><span>Antecedente de Síndrome de Down / Polihidroamnios</span></label>
+          </div>
+          <div id="obTriTiles" class="grid grid-4"></div>
+          <div id="obTriPlan" class="box-tint tint-primary stack-sm"></div>
+        </div>
+
+        <!-- MODO B: VERIFICADOR EHP + ENEMA -->
+        <div id="modeEhpBox" class="stack-sm hidden">
+          <div class="grid grid-2">
+            <div class="subcard stack-sm">
+              <div class="fw-bold txt-primary">Verificador Pre-Ramstedt (EHP)</div>
+              <div class="grid grid-2">
+                <div><label>Grosor píloro (mm)</label><input id="ehpMm" type="number" step="0.5" value="4.2" /></div>
+                <div><label>Longitud canal (mm)</label><input id="ehpLen" type="number" step="0.5" value="18" /></div>
+                <div><label>Cl⁻ sérico (mEq/L)</label><input id="ehpCl" type="number" step="1" value="88" /></div>
+                <div><label>K⁺ sérico (mEq/L)</label><input id="ehpK" type="number" step="0.1" value="3.0" /></div>
+                <div><label>HCO₃⁻ (mEq/L)</label><input id="ehpHco" type="number" step="1" value="33" /></div>
+                <div><label>Peso (kg)</label><input id="ehpKg" type="number" step="0.2" value="4.0" /></div>
+              </div>
+            </div>
+            <div class="subcard stack-sm">
+              <div class="fw-bold txt-warning">Candidatura a Enema (Invaginación)</div>
+              <label class="check-row"><input id="invPerit" type="checkbox" /><span>Signos de peritonitis o neumoperitoneo</span></label>
+              <label class="check-row"><input id="invShock" type="checkbox" /><span>Shock refractario a fluidos</span></label>
+              <label class="check-row"><input id="invPlp" type="checkbox" /><span>Evidencia ecográfica de punto gatillo (PLP) / &gt;2 años</span></label>
+              <label class="check-row"><input id="invFail" type="checkbox" /><span>Predictores de falla (&gt;24 h, fiebre, rectorragia, ascitis/líquido atrapado)</span></label>
+            </div>
+          </div>
+          <div id="obEhpTiles" class="grid grid-4"></div>
+          <div id="obEhpPlan" class="box-tint tint-warning stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC vs Guías Internacionales (APSA / ERNICA 2025)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tema</th>
+                <th class="only-uc">Criterio Manual UC 3ª Ed.</th>
+                <th class="only-eunacom">Actualización EUNACOM / APSA 2021 / ERNICA 2025</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Invaginación: técnica de reducción y hospitalización</strong></td>
+                <td class="only-uc">Cirugía (p. 739) destaca <strong>reducción neumática bajo fluoroscopía</strong>; Imagenología (p. 689) incluye neumática o <strong>hidrostática guiada por ecografía</strong> (sin radiación).</td>
+                <td class="only-eunacom"><strong>APSA 2021 (<code>PMID 33158508</code>):</strong> NO se requieren ATB profilácticos pre-enema en niños estables; se permiten intentos repetidos y <strong>observación en urgencia</strong> post-reducción exitosa (evitando ingreso prolongado en bajo riesgo).</td>
+              </tr>
+              <tr>
+                <td><strong>Malrotación / Vólvulo: EED vs Eco Doppler</strong></td>
+                <td class="only-uc">Imagenología (p. 688): <strong>Rx EED con contraste hidrosoluble</strong> sigue siendo el <strong>examen de elección</strong> (S 96% malrotación, 79% vólvulo); Eco Doppler remolino S 90% pero limitada por meteorismo.</td>
+                <td class="only-eunacom">En EUNACOM el Gold Standard radiológico sigue siendo la <strong>Rx EED</strong>, pero si el niño está en <strong>shock o con peritonitis</strong> nunca retrasar pabellón por el estudio contrastado!</td>
+              </tr>
+              <tr>
+                <td><strong>Hirschsprung: diagnóstico y manejo post-op</strong></td>
+                <td class="only-uc">Gastroenterología (pp. 352–353): enema baritado (zona transición) + manometría (ausencia RAIR) + confirmación con <strong>biopsia rectal por succión</strong> (ausencia células ganglionares).</td>
+                <td class="only-eunacom"><strong>ERNICA 2025 (<code>PMID 42057764</code>):</strong> actualiza tinción histopatológica (calretinina), cribado preop renal/nutricional, <strong>elimina dilataciones anales preventivas de rutina</strong> e incorpora toxina botulínica en HAEC refractaria.</td>
+              </tr>
+              <tr>
+                <td><strong>EHP: timing quirúrgico</strong></td>
+                <td class="only-uc">Consenso pediátrico/cirugía UC: estabilización y corrección hidroelectrolítica obligatoria previa a Ramstedt laparoscópico.</td>
+                <td class="only-eunacom"><strong>Clásico EUNACOM:</strong> ante pregunta "¿cuál es la primera conducta en lactante de 4 sem con oliva pilórica y alcalosis hipoclorémica?" → siempre <strong>rehidratación y corrección ELP/ácido-base EV</strong> (NO cirugía inmediata).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> APSA Intussusception Review <em>J Pediatr Surg</em> 2021 (<code>PMID 33158508</code>) · Failed Enema Meta-Analysis <em>Eur Radiol</em> 2021 (<code>PMID 33974147</code>) · Colocolic Intussusception <em>Front Surg</em> 2022 (<code>PMID 35465438</code>) · ERNICA Hirschsprung 2020 &amp; Updated 2025 <em>JPGN</em> 2026 (<code>PMID 32586397</code>, <code>PMID 42057764</code>) · IHPS Review <em>Neonatal Netw</em> 2018 (<code>PMID 30567916</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-42 · Imp 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeTri = document.getElementById('btnModeTri');
+    const btnModeEhp = document.getElementById('btnModeEhp');
+    const modeTriBox = document.getElementById('modeTriBox');
+    const modeEhpBox = document.getElementById('modeEhpBox');
+    btnModeTri.addEventListener('click', () => {
+      btnModeTri.classList.add('btn-active'); btnModeEhp.classList.remove('btn-active');
+      modeTriBox.classList.remove('hidden'); modeEhpBox.classList.add('hidden');
+    });
+    btnModeEhp.addEventListener('click', () => {
+      btnModeEhp.classList.add('btn-active'); btnModeTri.classList.remove('btn-active');
+      modeEhpBox.classList.remove('hidden'); modeTriBox.classList.add('hidden');
+    });
+
+    function calcTri() {
+      const age = document.getElementById('obAge').value;
+      const vom = document.getElementById('obVom').value;
+      const stool = document.getElementById('obStool').value;
+      const shock = document.getElementById('obShock').checked;
+      const down = document.getElementById('obDown').checked;
+
+      let dx = 'Estenosis Hipertrófica del Píloro (EHP)';
+      let img = 'Eco pilórica (≥3 mm / ≥15 mm)';
+      let urg = 'MÉDICA primero (ELP)';
+      let firstStep = 'NPO + VVP + corregir alcalosis hipoCl⁻/hipoK⁺ ANTES de Ramstedt.';
+      let sev = 'warning';
+
+      if (stool === 'hernia') {
+        dx = 'Hernia Inguinal Atascada / Estrangulada';
+        img = 'Clínico (Eco Doppler si duda)';
+        urg = shock ? 'QUIRÚRGICA INMEDIATA' : 'Evaluación cirugía urgente';
+        firstStep = shock ? 'NPO + fluidos + pabellón inmediato (NO reducir si estrangulada!).' : 'Cirujano evalúa reducción manual bajo sedoanalgesia vs pabellón.';
+        sev = 'error';
+      } else if (stool === 'jalea' || (age === 'inv' && vom !== 'bil' && stool !== 'brida')) {
+        dx = age === 'may' ? 'Invaginación Intestinal (¡buscar PLP!)' : 'Invaginación Intestinal Ileocólica';
+        img = 'Eco abdominal ("donut / pseudorriñón")';
+        urg = shock ? 'QUIRÚRGICA INMEDIATA' : 'Enema neumático/hidrostático';
+        firstStep = shock ? 'Contraindicado el enema (shock/peritonitis) → estabilizar y cirugía directa.' : 'Estabilizar + enema guiado por imagen (sin ATB profilácticos de rutina).';
+        sev = shock ? 'error' : 'warning';
+      } else if (stool === 'mec') {
+        dx = 'Enfermedad de Hirschsprung (descartar HAEC)';
+        img = 'Rx + Enema contrastado → Biopsia succión';
+        urg = shock ? 'HAEC: URGENCIA VITAL' : 'Hospitalizar y estudiar';
+        firstStep = 'Descompresión con irrigaciones rectales + fluidos; si fiebre/diarrea fétida (HAEC) añadir Metronidazol EV + amplio espectro.';
+        sev = shock ? 'error' : 'warning';
+      } else if (stool === 'brida') {
+        dx = 'Obstrucción Intestinal por Bridas';
+        img = 'Rx abdomen 2 proyecciones (± TAC)';
+        urg = shock ? 'QUIRÚRGICA INMEDIATA' : 'SNG + Cirugía Pediátrica';
+        firstStep = 'NPO + SNG descompresiva + fluidos + gases/lactato; cirugía si signos de estrangulación o falta de resolución.';
+        sev = shock ? 'error' : 'warning';
+      } else if (vom === 'bil' && (age === 'rn' || age === 'ehp')) {
+        dx = down ? 'Atresia Duodenal vs Malrotación/Vólvulo' : 'Malrotación con Vólvulo de Intestino Medio';
+        img = down ? 'Rx abdomen ("doble burbuja") / Rx EED' : 'Rx EED hidrosoluble / Eco Doppler (remolino)';
+        urg = 'EMERGENCIA QUIRÚRGICA';
+        firstStep = shock ? 'Shock/peritonitis: NO esperar Rx EED → NPO + SNG + fluidos + pabellón inmediato (Ladd)!' : 'NPO + SNG + VVP + Rx EED urgente y cirugía de Ladd inmediata.';
+        sev = 'error';
+      } else if (vom === 'bil' || vom === 'fec') {
+        dx = 'Obstrucción Intestinal Mecánica Distal / Vólvulo';
+        img = 'Rx abdomen 2 proyecciones + Eco/EED';
+        urg = 'CIRUGÍA URGENTE';
+        firstStep = 'NPO + SNG descompresiva + hidratación + gases/lactato + evaluación quirúrgica inmediata.';
+        sev = 'error';
+      } else if (age === 'ehp' && vom === 'nobil') {
+        dx = 'Estenosis Hipertrófica del Píloro (EHP)';
+        img = 'Eco pilórica (≥3 mm / ≥15 mm)';
+        urg = 'MÉDICA primero (24–48 h)';
+        firstStep = 'Pedir ELP y gases venosos (alcalosis hipoCl⁻ hipoK⁺). Corregir deshidratación, Cl⁻ y K⁺ ANTES de piloromiotomía de Ramstedt.';
+        sev = 'warning';
+      } else {
+        dx = 'Evaluar obstrucción proximal / reflujo / causa médica';
+        img = 'Eco abdominal + Rx según distensión';
+        urg = 'Reevaluación seriada';
+        firstStep = 'Descartar causas médicas, confirmar presencia de bilis o distensión y solicitar electrolitos/glicemia.';
+        sev = 'primary';
+      }
+
+      document.getElementById('obTriTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Sospecha Líder</div><div class="stat-val txt-primary">${dx}</div><div class="txt-muted">Según edad y vómito</div></div>
+        <div class="stat-tile"><div class="txt-muted">Imagen 1ª Línea</div><div class="stat-val txt-primary">${img}</div><div class="txt-muted">Principio ALARA</div></div>
+        <div class="stat-tile"><div class="txt-muted">Tipo de Urgencia</div><div class="stat-val ${sev === 'error' ? 'txt-error' : 'txt-warning'}">${urg}</div><div class="txt-muted">${shock ? 'Inestabilidad activa!' : 'Estable'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">SNG Descompresiva</div><div class="stat-val ${vom !== 'nobil' ? 'txt-error' : 'txt-success'}">${vom !== 'nobil' ? 'SÍ (Inmediata)' : 'Solo si refractario'}</div><div class="txt-muted">${vom === 'nobil' ? 'En EHP evita empeorar alc.' : 'Descomprime asas'}</div></div>
+      `;
+
+      const lines = [
+        `<strong>Hipótesis principal:</strong> ${dx}.`,
+        `<strong>Imagen diagnóstica:</strong> ${img}.`,
+        `<strong>Conducta inmediata:</strong> ${firstStep}`,
+      ];
+      if (down) lines.push('<strong>🧬 Alerta Síndrome de Down:</strong> alta asociación con <strong>atresia duodenal</strong> (doble burbuja) y <strong>Enfermedad de Hirschsprung</strong> (10%).');
+      if (age === 'may' && stool === 'jalea') lines.push('<strong>🔎 Invaginación en &gt;2 años:</strong> riesgo de <strong>punto gatillo patológico (20%)</strong> → descartar Meckel, pólipo juvenil, linfoma o PSH.');
+
+      const plan = document.getElementById('obTriPlan');
+      plan.className = `box-tint tint-${sev} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 ORIENTACIÓN OBSTRUCCIÓN INTESTINAL</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcEhp() {
+      const mm = parseFloat(document.getElementById('ehpMm').value) || 0;
+      const len = parseFloat(document.getElementById('ehpLen').value) || 0;
+      const cl = parseFloat(document.getElementById('ehpCl').value) || 0;
+      const k = parseFloat(document.getElementById('ehpK').value) || 0;
+      const hco = parseFloat(document.getElementById('ehpHco').value) || 0;
+      const kg = Math.max(2, Math.min(12, parseFloat(document.getElementById('ehpKg').value) || 4));
+
+      const ecoPos = mm >= 3 && len >= 15;
+      const labOk = cl >= 100 && k >= 3.5 && hco < 28;
+      const mant = Math.round(kg * 100 * 1.5);
+
+      const perit = document.getElementById('invPerit').checked;
+      const shock = document.getElementById('invShock').checked;
+      const plp = document.getElementById('invPlp').checked;
+      const fail = document.getElementById('invFail').checked;
+      const enemaContra = perit || shock || plp;
+
+      document.getElementById('obEhpTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Eco EHP (≥3 / ≥15)</div><div class="stat-val ${ecoPos ? 'txt-error' : 'txt-success'}">${ecoPos ? 'POSITIVA' : 'No cumple'}</div><div class="txt-muted">${mm} mm × ${len} mm</div></div>
+        <div class="stat-tile"><div class="txt-muted">Apto para Ramstedt</div><div class="stat-val ${labOk ? 'txt-success' : 'txt-error'}">${labOk ? 'SÍ (Corregido)' : 'NO — CORREGIR'}</div><div class="txt-muted">Cl ${cl} · K ${k} · HCO₃ ${hco}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Fluidos EHP (1,5×)</div><div class="stat-val txt-primary">${mant} mL/día</div><div class="txt-muted">~${Math.round(mant/24)} mL/h SG5%+NaCl+KCl</div></div>
+        <div class="stat-tile"><div class="txt-muted">Enema Invaginación</div><div class="stat-val ${enemaContra ? 'txt-error' : (fail ? 'txt-warning' : 'txt-success')}">${enemaContra ? 'CONTRAINDICADO' : (fail ? 'Apto (Riesgo falla)' : 'INDICADO (1ª línea)')}</div><div class="txt-muted">${enemaContra ? 'Ir a cirugía directa' : 'Con cirujano disponible'}</div></div>
+      `;
+
+      const lines = [];
+      if (ecoPos) {
+        if (!labOk) {
+          lines.push(`<strong>⛔ EHP CONFIRMADA PERO NO OPERABLE AÚN:</strong> Cl⁻ ${cl} (&lt;100), K⁺ ${k} (&lt;3,5) o HCO₃⁻ ${hco} (≥28) → <strong>PROHIBIDO pasar a pabellón</strong> por riesgo de apnea post-anestésica. Rehidratar con SG 5% + NaCl 0,45–0,9% + KCl (tras diuresis) a <strong>${mant} mL/día (${Math.round(mant/24)} mL/h)</strong> y controlar ELP/gases c/6–12 h.`);
+        } else {
+          lines.push('<strong>✅ EHP COMPENSADA Y APTA PARA CIRUGÍA:</strong> electrolitos y equilibrio ácido-base corregidos → programar <strong>piloromiotomía extramucosa de Ramstedt</strong>.');
+        }
+      } else {
+        lines.push('<strong>ℹ️ Eco pilórica bajo corte (3 mm / 15 mm):</strong> descartar piloroespasmo, RGE o repetir ecografía si vómitos en proyectil persisten.');
+      }
+
+      if (enemaContra) {
+        lines.push('<strong>🚨 INVAGINACIÓN — CIRUGÍA DIRECTA:</strong> contraindicación absoluta de enema (peritonitis, shock refractario o punto gatillo patológico) → estabilizar y llevar a pabellón.');
+      } else if (fail) {
+        lines.push('<strong>⚠️ INVAGINACIÓN — ENEMA CON ALERTA DE FALLA (<code>PMID 33974147</code>):</strong> puede intentarse reducción neumática/hidrostática si estable, pero avisar a cirujano por menor tasa de éxito.');
+      } else {
+        lines.push('<strong>✅ INVAGINACIÓN — ENEMA DE 1ª LÍNEA:</strong> candidato ideal a reducción neumática o hidrostática bajo imagen (sin ATB profilácticos de rutina).');
+      }
+
+      const plan = document.getElementById('obEhpPlan');
+      plan.className = `box-tint ${(!labOk && ecoPos) || enemaContra ? 'tint-error' : 'tint-success'} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 CHEQUEO DE SEGURIDAD PRE-INTERVENCIÓN</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['obAge','obVom','obStool','obShock','obDown'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcTri);
+      document.getElementById(id).addEventListener('change', calcTri);
+    });
+    ['ehpMm','ehpLen','ehpCl','ehpK','ehpHco','ehpKg','invPerit','invShock','invPlp','invFail'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcEhp);
+      document.getElementById(id).addEventListener('change', calcEhp);
+    });
+    calcTri();
+    calcEhp();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante varón primogénito de 4 semanas consulta por 5 días de vómitos explosivos postprandiales de contenido lácteo (sin bilis), quedando ávido de hambre inmediatamente después. Al examen está deshidratado moderado y se palpa una masa firme de 1,5 cm en cuadrante superior derecho. Eco abdominal: píloro de 4,5 mm de espesor y 18 mm de longitud. Gases y ELP: pH 7,52, HCO₃⁻ 34 mEq/L, Cl⁻ 85 mEq/L, K⁺ 2,9 mEq/L. ¿Cuál es la primera conducta correcta?',
+        options: [
+          'Llevar de inmediato a pabellón para piloromiotomía de Ramstedt de emergencia antes de que se perfore el estómago.',
+          'Hospitalizar, régimen cero, rehidratación EV y corrección de la alcalosis metabólica hipoclorémica e hipokalémica (SG 5% + NaCl + KCl tras diuresis) y operar solo cuando esté corregido.',
+          'Indicar eritromicina oral como proquinético y espesar la fórmula láctea.',
+          'Administrar bicarbonato de sodio EV para normalizar el pH antes de cirugía.'
+        ],
+        correct: 1,
+        explain: 'La EHP es una EMERGENCIA MÉDICA/HIDROELECTROLÍTICA, NO quirúrgica. Operar con alcalosis metabólica, hipocloremia e hipokalemia eleva el riesgo de apnea post-anestésica. Primero se corrigen volemia, Cl⁻ (≥100–106), K⁺ (≥3,5) y HCO₃⁻ (<28) en 24–48 h, y luego se realiza piloromiotomía de Ramstedt.',
+        errEscenario: 'Lactante 4 sem con EHP confirmada (4,5x18 mm), pH 7,52, HCO3 34, Cl 85 y K 2,9',
+        errPerla: 'EHP NO es emergencia quirurgica: corregir primero deshidratacion y alcalosis hipoCl/hipoK (evitar apnea post-anestesica) antes de Ramstedt'
+      },
+      {
+        id: 2, tag: 'LECTURA',
+        stem: 'Recién nacido de término de 6 días de vida, previamente sano con lactancia materna, inicia bruscamente vómitos de color verde oscuro (biliosos) en 4 oportunidades, irritabilidad inconsolable y palidez. Abdomen blando, poco distendido, FC 172 lpm, llene capilar 3 segundos. ¿Cuál es el diagnóstico prioritario y la conducta diagnóstica-terapéutica inmediata?',
+        options: [
+          'Estenosis hipertrófica del píloro: solicitar ecografía pilórica ambulatoria.',
+          'Malrotación intestinal con vólvulo de intestino medio: NPO, SNG descompresiva, reanimación con volumen, aviso inmediato a cirugía pediátrica y estudio contrastado EED urgente (o pabellón directo si inestable) para cirugía de Ladd.',
+          'Reflujo gastroesofágico fisiológico: indicar posición antirreflujo y control en 48 horas.',
+          'Enfermedad de Hirschsprung: indicar enema con fosfato de sodio en urgencia.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 688, 739: el vómito bilioso verde oscuro en un RN es malrotación con vólvulo de intestino medio hasta demostrar lo contrario (90% en <1 año). Es emergencia quirúrgica por riesgo de necrosis intestinal masiva en horas → NPO, SNG, fluidos, cirugía de Ladd urgente (confirmado por EED con contraste hidrosoluble si estable, sin demorar pabellón si hay shock/isquemia).',
+        errEscenario: 'RN 6 dias previamente sano inicia vomitos biliosos verde oscuro, irritabilidad y taquicardia',
+        errPerla: 'Vomito bilioso en RN = malrotacion con volvulo hasta demostrar lo contrario -> NPO + SNG + fluidos + EED urgente (o pabellon directo si inestable) + cirugia de Ladd'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Lactante de 8 meses consulta por 14 horas de episodios intermitentes de llanto agudo en los que flecta las piernas sobre el abdomen cada 20 minutos, alternando con marcada letargia. Hace 1 hora presentó una deposición con mucus y sangre tipo "mermelada de grosella". Está normotenso, bien perfundido, abdomen blando sin signos peritoneales. Eco abdominal: imagen en "tiro al blanco" ileocólica sin líquido libre. ¿Cuál es el tratamiento de elección?',
+        options: [
+          'Laparotomía exploradora de inmediato porque la presencia de sangre rectal contraindica el enema.',
+          'Estabilización y reducción mediante enema neumático o hidrostático guiado por imagen (fluoroscopía o ecografía), sin antibióticos profilácticos de rutina.',
+          'Observación por 48 horas porque todas las invaginaciones ileocólicas se resuelven espontáneamente.',
+          'Administrar loperamida y suero oral.'
+        ],
+        correct: 1,
+        explain: 'En invaginación ileocólica en niño estable SIN shock refractario, peritonitis ni perforación, la 1ª línea es el enema neumático o hidrostático (UC pp. 689, 739; APSA 2021 PMID 33158508: no requiere ATB profilácticos). La sangre rectal es predictor de menor probabilidad de éxito, pero NO contraindica el intento en un niño hemodinámicamente estable sin peritonitis.',
+        errEscenario: 'Lactante 8m estable sin peritonitis con invaginacion ileocolica confirmada en eco y jalea de grosella',
+        errPerla: 'Invaginacion estable sin shock/peritonitis/perforacion: 1a linea es enema neumatico o hidrostatico (sin ATB profilacticos); jalea de grosella NO es contraindicacion absoluta'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Escolar de 5 años presenta una invaginación intestinal ileocólica confirmada por ecografía. Se logra reducción exitosa con enema hidrostático, pero recurre a las 36 horas. ¿Qué sospecha clínica debe guiar el estudio en este paciente?',
+        options: [
+          'Hipertrofia idiopática benigna de placas de Peyer sin necesidad de mayor estudio.',
+          'Alta probabilidad de un punto gatillo anatómico patológico (divertículo de Meckel, pólipo juvenil, linfoma intestinal o PSH), dado que ocurre en un mayor de 2 años y es recurrente.',
+          'Estenosis hipertrófica del píloro tardía.',
+          'Alergia a proteína de leche de vaca.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 739: mientras en lactantes la mayoría son idiopáticas por hipertrofia de placas de Peyer, en mayores de 2 años el 20% tiene una causa anatómica secundaria (Meckel, pólipo, linfoma de Burkitt, PSH, quiste de duplicación, FQ), y más aún si recurre o es colocólica (PMID 35465438).',
+        errEscenario: 'Escolar 5a con invaginacion ileocolica que recurre a las 36h post-reduccion',
+        errPerla: 'Invaginacion en >2 anos o recurrente -> alta probabilidad de punto gatillo patologico (20%: Meckel, polipo, linfoma, PSH)'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Recién nacido de término con antecedente de Síndrome de Down no ha eliminado meconio a las 56 horas de vida y presenta distensión abdominal progresiva y vómitos biliosos. Al tacto rectal el esfínter está apretado, la ampolla vacía y al retirar el dedo elimina explosivamente gases y meconio ("squirt sign"). ¿Cuál es el diagnóstico y el examen confirmatorio definitivo?',
+        options: [
+          'Atresia duodenal — confirmada con radiografía de doble burbuja.',
+          'Enfermedad de Hirschsprung — confirmada mediante biopsia rectal por succión que demuestra ausencia de células ganglionares en los plexos submucoso y mientérico.',
+          'Íleo meconial — confirmado con manometría anorrectal.',
+          'Constipación funcional — no requiere exámenes complementarios.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 350–353: el retardo de eliminación de meconio >48 h + obstrucción distal + "squirt sign" (especialmente en Sd. Down) es clásico de Enfermedad de Hirschsprung. Aunque el enema muestra zona de transición y la manometría ausencia de RAIR, el Gold Standard confirmatorio es la biopsia rectal por succión (ausencia de células ganglionares).',
+        errEscenario: 'RN con Sd Down sin meconio a las 56h, vomitos biliosos y squirt sign al tacto rectal',
+        errPerla: 'Retardo meconio >48h + squirt sign = Hirschsprung -> diagnostico confirmatorio definitivo es la biopsia rectal por succion (ausencia celulas ganglionares)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Obstruccion intestinal (HOSP-42)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-42" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  // Sincronizar tema claro/oscuro con el índice de la Mini-App
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // Inyectar botón "← Fichas" para navegar en modo App (regresando a la carpeta de origen)
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← Fichas';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

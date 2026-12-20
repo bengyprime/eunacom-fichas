@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-2d887500";
+const CACHE_NAME = "eunacom-fichas-135506cb";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -45,6 +45,12 @@ const PRECACHE_URLS = [
   "./Insuficiencia%20renal%20aguda.html",
   "./Insuficiencia%20renal%20cronica.html",
   "./Sindrome%20edematoso.html",
+  "./Abdomen%20agudo.html",
+  "./Obstruccion%20intestinal.html",
+  "./Hemorragia%20digestiva.html",
+  "./Insuficiencia%20hepatica%20aguda.html",
+  "./Hepatomegalia.html",
+  "./Sindrome%20de%20malabsorcion.html",
   "./Atencion%20inmediata%20del%20RN.html",
   "./Cuidados%20del%20RN%20en%20Puerperio.html",
   "./Reanimacion%20neonatal%20NRP%202025.html",
