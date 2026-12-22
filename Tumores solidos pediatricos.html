@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-60" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Dra. M. A. Wietstruck pp. 326–334) · MINSAL RENCI / GES N° 14 · EUNACOM Chile" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-60 · Tumores Sólidos Pediátricos — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-60 · Imp 3</span>
+            <h1>Tumores Sólidos Extracraneales Pediátricos</h1>
+            <span class="pill pill-round tint-primary txt-primary">Sosp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dra. M. A. Wietstruck pp. 326–334) · Wilms vs Neuroblastoma · Retinoblastoma · Óseos · GES N° 14</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Wilms vs Neuroblastoma</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Otros Sólidos Clásicos</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Estudio y Derivación GES</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Masas / Alarmas</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave:</strong> Tras leucemias, tumores SNC y linfomas (~68%), el resto de los cánceres infantiles (~32%) son <strong>tumores sólidos extracraneales</strong>. El eje clásico del EUNACOM es diferenciar <strong>Tumor de Wilms</strong> (preescolar 2–5 a sano, masa lisa unilateral en flanco que <span class="cloze">NO cruza línea media</span>, hematuria/HTA — <strong>¡NO palpar repetidamente!</strong>) vs <strong>Neuroblastoma</strong> (lactante &lt;2 a comprometido, masa irregular calcificada que <span class="cloze">SÍ cruza línea media</span>, ojos de mapache, catecolaminas HVA/VMA↑), sin perder nunca <strong>Retinoblastoma</strong> (<span class="cloze">leucocoria</span>), <strong>Tumores Óseos</strong> (dolor nocturno → Rx 2 planos) ni <strong>Rabdomiosarcoma</strong>. Todo niño &lt;15 a sospechado entra por <strong>GES N° 14</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento (Manual UC pp. 327–333 · RENCI Chile)</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Tumor de Wilms (Pico / RENCI)</div>
+            <div class="stat-val txt-primary"><span class="cloze">2–5 años</span> · <span class="cloze">85,2%</span></div>
+            <div class="txt-xs txt-muted">Flanco, lisa, NO cruza línea media</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Neuroblastoma (Pico / RENCI)</div>
+            <div class="stat-val txt-warning"><span class="cloze">&lt;2 años</span> · <span class="cloze">82,8%</span></div>
+            <div class="txt-xs txt-muted">1° sólido extracraneal; HVA/VMA↑</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Retinoblastoma (Incid. / RENCI)</div>
+            <div class="stat-val txt-success"><span class="cloze">1:16.000 RN</span> · <span class="cloze">100%</span></div>
+            <div class="txt-xs txt-muted">Gen RB1; germinal 100% bilat / 15% unilat</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Tumores Óseos (RENCI 5 a)</div>
+            <div class="stat-val txt-error"><span class="cloze">60,6%</span> sobrevida</div>
+            <div class="txt-xs txt-muted">1ª imagen: <strong>Rx simple 2 planos</strong></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Hepatoblastoma / Germinales</div>
+            <div class="stat-val txt-primary"><span class="cloze">αFP elevada</span></div>
+            <div class="txt-xs txt-muted">RENCI: 70,5% hepático · 88,2% germ.</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Sarcomas Partes Blandas</div>
+            <div class="stat-val txt-primary"><span class="cloze">73,1%</span> RENCI</div>
+            <div class="txt-xs txt-muted">Rabdomiosarcoma = #1 partes blandas</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Masas Abdominales Niños</div>
+            <div class="stat-val txt-warning"><span class="cloze">50% benignas</span></div>
+            <div class="txt-xs txt-muted">Eco abdominal = 1ª línea (UC p. 331)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Regla de Oro en Wilms</div>
+            <div class="stat-val"><span class="cloze">⛔ NO Palpar Repetido</span></div>
+            <div class="txt-xs txt-muted">Riesgo ruptura → sube estadio + RT!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Sospecha de Tumor Sólido en APS / Urgencia)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Masa abdominal (UC p. 331):</strong> Evalúa edad, estado general, HTA, hematuria, equimosis periorbitarias y anomalías congénitas (aniridia, hemihipertrofia, hipospadias). <strong>Palpación SUAVE y única</strong> (evitar re-palpar si sospecha Wilms!). Pide <strong>ecografía abdominal inmediata</strong> como 1ª imagen para definir órgano de origen (riñón vs suprarrenal vs hígado vs ovario vs intestino).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Leucocoria o estrabismo nuevo (UC p. 333):</strong> En todo control sano evalúa <span class="cloze">rojo pupilar bilateral</span>. Si está ausente, asimétrico o hay pupila blanca (a veces notada en fotos con flash) → sospechar <strong>Retinoblastoma</strong> y derivar <strong>urgente a oftalmología (GES N° 14)</strong> para fondo de ojo bajo dilatación.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Dolor óseo persistente / masa en extremidad (UC p. 329):</strong> Si es asimétrico, progresivo, <strong>despierta en la noche</strong> o se asocia a aumento de volumen (aunque haya "golpe" reciente!) → pedir de inmediato <span class="cloze">radiografía simple en 2 planos</span> + hemograma/VHS/LDH/FA antes de pensar en lesión deportiva o dolor de crecimiento.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Masa de partes blandas o testicular (UC pp. 331, 333):</strong> Masa de crecimiento progresivo (&gt;2–3 cm, profunda, indolora) en órbita/cabeza-cuello/GU → sospechar <strong>Rabdomiosarcoma</strong>. Masa testicular unilateral indolora → <strong>ecografía testicular</strong> (~100% sensibilidad) + <strong>αFP y β-HCG</strong> (UC p. 331).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Derivación oportuna GES N° 14 sin intervenciones iatrogénicas:</strong> <strong>NO biopsiar en forma no planificada</strong> ni realizar resecciones incompletas fuera de centro oncológico (crucial en sarcomas óseos y Wilms). Activa constancia <strong>GES N° 14</strong> y deriva a centro PINDA con exámenes básicos (hemograma, perfil hepático/renal, LDH, marcadores según órgano).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Palpaciones repetidas de un probable Tumor de Wilms:</strong> La cápsula renal tumoral es friable; romperla <span class="cloze">disemina tumor al peritoneo</span>, sube a Estadio III y obliga a agregar radioterapia abdominal!</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Dejar pasar una leucocoria o estrabismo nuevo:</strong> El <strong>Retinoblastoma</strong> tiene curación cercana al <span class="cloze">100%</span> en Chile si se detecta precozmente; retrasarlo causa pérdida del globo ocular o metástasis cerebrales.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Atribuir un tumor óseo a "traumatismo deportivo":</strong> Los padres suelen notar la masa tras una caída; todo dolor óseo persistente que <strong>despierta de noche</strong> exige <span class="cloze">Rx simple en 2 planos</span> (UC p. 329).</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Confundir Sarcoma de Ewing con osteomielitis sin imagen/biopsia:</strong> El Ewing puede dar <strong>fiebre, leucocitosis, VHS/PCR altas</strong> y lesión diafisiaria en "capas de cebolla" → si no responde a ATB, biopsiar!</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Ignorar síndromes de predisposición a Wilms/Hepatoblastoma:</strong> Niños con <span class="cloze">Beckwith-Wiedemann</span>, aniridia esporádica o hemihipertrofia requieren <strong>ecografía abdominal cada 3 meses</strong> (y αFP) en los primeros años de vida!</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Malinterpretar ojos de mapache u opsoclono-mioclono:</strong> Equimosis periorbitarias bilaterales sin TEC severo, o movimientos oculares caóticos + ataxia/mioclonías obligan a descartar <span class="cloze">Neuroblastoma</span> (UC p. 330).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: WILMS VS NEUROBLASTOMA ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Comparación Maestra EUNACOM: Tumor de Wilms (Nefroblastoma) vs Neuroblastoma (UC pp. 330–331)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Tumor de Wilms (Nefroblastoma)</th>
+                <th>Neuroblastoma (Cresta Neural / Simpático)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Edad típica</strong></td>
+                <td>Preescolar <span class="cloze">2–5 años</span> (pico ~3 años).</td>
+                <td>Lactante <span class="cloze">&lt;2 años</span> (90% &lt;5 años; puede diagnosticarse en RN/prenatal).</td>
+              </tr>
+              <tr>
+                <td><strong>Origen anatómico</strong></td>
+                <td>Parénquima renal (5–10% bilateral).</td>
+                <td>Médula suprarrenal (~50%), cadena simpática retroperitoneal o <span class="cloze">mediastino posterior</span> (UC pp. 329–330).</td>
+              </tr>
+              <tr>
+                <td><strong>Estado general al debut</strong></td>
+                <td><strong>Niño sano y asintomático</strong>; masa hallada por los padres al bañarlo o en control sano.</td>
+                <td><strong>Comprometido / enfermo:</strong> irritable, fiebre, baja de peso, anemia, dolor óseo (70% metastásico al debut).</td>
+              </tr>
+              <tr>
+                <td><strong>Características de la masa</strong></td>
+                <td>Flanco, <strong>lisa, elástica, pelotea</strong>, <span class="cloze">NO cruza la línea media</span>.</td>
+                <td>Abdominal profunda, <strong>firme, irregular/nodular</strong>, <span class="cloze">SÍ cruza la línea media</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Signos clínicos distintivos</strong></td>
+                <td><strong>Hematuria</strong> (25%), <strong>HTA</strong> (por renina), anomalías GU (hipospadias, criptorquidia, UC p. 331).</td>
+                <td><strong>Ojos de mapache</strong> (metástasis retroorbitarias, UC p. 330), <strong>opsoclono-mioclono</strong>, <strong>Síndrome de Horner</strong> (mediastino post.), nódulos subcutáneos azulados (lactantes), diarrea acuosa (VIP), HTA.</td>
+              </tr>
+              <tr>
+                <td><strong>Síndromes genéticos / Marcadores</strong></td>
+                <td><span class="cloze">WAGR</span> (Wilms, Aniridia, GU, Retraso; <em>WT1</em>), <span class="cloze">Denys-Drash</span>, <span class="cloze">Beckwith-Wiedemann</span> (hemihipertrofia, macroglosia, onfalocele). Sin marcador urinario específico.</td>
+                <td><span class="cloze">Catecolaminas urinarias ↑ (HVA y VMA)</span> en &gt;90%; ferritina y LDH↑; amplificación del oncogén <span class="cloze">MYCN</span> = alto riesgo / peor pronóstico!</td>
+              </tr>
+              <tr>
+                <td><strong>Imágenes clave</strong></td>
+                <td>Eco (descarta trombo en vena cava inferior!) + TC/RM abdomen y TC tórax (metástasis <strong>pulmonares</strong>). Raro calcificaciones.</td>
+                <td>Eco + TC/RM (masa extrarrenal que engloba vasos, con <span class="cloze">calcificaciones</span> frecuentes) + <strong>cintigrafía MIBG-I¹²³</strong> + aspirado/biopsia médula ósea.</td>
+              </tr>
+              <tr>
+                <td><strong>Trampa / Curiosidad clínica</strong></td>
+                <td><strong>⛔ NO palpar repetidamente</strong> (ruptura → estadio III). Excelente pronóstico global (&gt;85–90%).</td>
+                <td>Lactantes &lt;18 m con estadio <strong>MS (4S)</strong> (hígado, piel, médula &lt;10%, sin MYCN) pueden presentar <span class="cloze">regresión espontánea</span>!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Masas Abdominales según Edad y Localización (Manual UC p. 331)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Orientación por Edad (UC p. 331)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Neonato:</strong> la mayoría son benignas — <span class="cloze">hidronefrosis</span> (#1), riñón multiquístico, quiste ovárico, neuroblastoma suprarrenal congénito.</li>
+              <li><strong>&lt;1 año:</strong> <strong>Neuroblastoma</strong>, <strong>Hepatoblastoma</strong>, tumores de células germinales.</li>
+              <li><strong>1–5 años (flanco):</strong> <strong>Tumor de Wilms</strong>, Neuroblastoma, Linfoma.</li>
+              <li><strong>5–10 años y &gt;10 años:</strong> <strong>Linfoma (Burkitt)</strong>, tumores de células germinales (ovario/testículo), sarcomas (rabdomiosarcoma).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Orientación por Localización (UC p. 331)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Hipocondrio derecho:</strong> <strong>Hepatoblastoma</strong> (niño &lt;3 a, <strong>αFP muy alta</strong>; FR: Beckwith-Wiedemann, prematurez/muy bajo peso nacer) vs hepatomegalia congestiva/metabólica.</li>
+              <li><strong>Flanco:</strong> masa lisa que pelotea → <strong>Wilms</strong>; firme y cruza línea media → <strong>Neuroblastoma</strong>.</li>
+              <li><strong>Fosa ilíaca / Pelvis:</strong> <strong>tumor ovárico</strong> en niñas (riesgo de <strong>torsión con abdomen agudo</strong>, UC p. 331), <strong>Linfoma de Burkitt</strong>, rabdomiosarcoma vesicoprostático.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: OTROS SÓLIDOS CLÁSICOS ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Retinoblastoma: La Urgencia del Rojo Pupilar (Manual UC p. 333)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Genética (Doble Hit de Knudson) y Clínica</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Incidencia y genética:</strong> 1% tumores infantiles (<span class="cloze">1/16.000 RN vivos</span>), mutación inactivante de ambos alelos del gen supresor <span class="cloze">RB1</span> (cromosoma 13q14).</li>
+              <li><strong>Hereditario (mutación germinal):</strong> presente en el <span class="cloze">100% de casos bilaterales</span> y el <span class="cloze">15% de los unilaterales</span> → debut más precoz (&lt;1 año) y <strong>riesgo aumentado de 2ª neoplasias de por vida</strong> (especialmente <strong>osteosarcoma</strong> y sarcomas!).</li>
+              <li><strong>Clínica de alerta:</strong> <span class="cloze">leucocoria</span> (ausencia de rojo pupilar / pupila blanca, 60%) y <strong>estrabismo nuevo</strong> (20%); tardíamente ojo rojo doloroso, buphthalmos o proptosis.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Diagnóstico Diferencial de Leucocoria y Conducta</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Diferenciales (UC p. 333):</strong> <strong>catarata congénita</strong>, retinopatía del prematuro (ROP), enfermedad de Coats (anomalía vascular retiniana), desprendimiento de retina, endoftalmitis (ej. <em>Toxocara</em>), persistencia de vítreo primario.</li>
+              <li><strong>Conducta obligatoria:</strong> <strong>derivación oftalmológica urgente (GES N° 14)</strong> → fondo de ojo bajo anestesia + ecografía ocular / RM órbitas y cerebro (<strong>evitar TAC</strong> por radiación en mutación germinal <em>RB1</em> y <strong>NUNCA biopsiar el globo ocular</strong> por riesgo de diseminación!).</li>
+              <li><strong>Objetivo terapéutico (UC p. 333):</strong> salvar <strong>vida</strong> (100% sobrevida RENCI), salvar <strong>globo ocular</strong> y preservar <strong>visión</strong> (quimioterapia intraarterial/sistémica + láser/crioterapia).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Tumores Óseos Malignos: Osteosarcoma vs Sarcoma de Ewing (UC p. 329)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Osteosarcoma (Óseo Maligno #1)</th>
+                <th>Sarcoma de Ewing (Óseo Maligno #2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Edad y Predisposición</strong></td>
+                <td><strong>Adolescente (10–20 a, estirón puberal)</strong>; FR: <strong>retinoblastoma hereditario (RB1)</strong>, Li-Fraumeni, RT previa.</td>
+                <td><strong>Escolar y adolescente (5–15 a)</strong>; traslocación característica <span class="cloze">t(11;22) EWSR1::FLI1</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Localización clásica</strong></td>
+                <td><span class="cloze">Metáfisis de huesos largos</span> alrededor de la <strong>rodilla</strong> (fémur distal, tibia proximal) y húmero proximal.</td>
+                <td><span class="cloze">Diáfisis de huesos largos</span> (fémur, tibia), <strong>pelvis</strong>, costillas y columna vertebral.</td>
+              </tr>
+              <tr>
+                <td><strong>Clínica clave</strong></td>
+                <td>Dolor óseo profundo creciente que <strong>despierta de noche</strong> + masa firme ± fractura patológica. Sin fiebre habitualmente.</td>
+                <td>Dolor nocturno + masa + <span class="cloze">fiebre, anemia, leucocitosis y VHS/PCR altas</span> (¡imita <strong>osteomielitis</strong>!).</td>
+              </tr>
+              <tr>
+                <td><strong>Radiografía simple 2 planos (1ª imagen)</strong></td>
+                <td>Lesión lítica/blástica metafisiaria, reacción perióstica en <span class="cloze">"rayos de sol" / "sol naciente"</span> y <span class="cloze">triángulo de Codman</span>. FA↑.</td>
+                <td>Lesión permeativa ("apolillada") diafisiaria + reacción perióstica en <span class="cloze">"capas de cebolla"</span> + masa de partes blandas.</td>
+              </tr>
+              <tr>
+                <td><strong>Metástasis y Pronóstico</strong></td>
+                <td><strong>Pulmón (#1)</strong> y otros huesos (pedir TC tórax + RM local). Sobrevida ~70% localizado (&lt;30% metastásico).</td>
+                <td><strong>Pulmón, hueso y médula ósea</strong> (requiere mielograma). Alta quimio y radiosensibilidad.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Rabdomiosarcoma y Tumores Testiculares / de Células Germinales (UC pp. 331, 333)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-error">Rabdomiosarcoma (#1 Sarcoma Partes Blandas)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Subtipos:</strong> <strong>Embrionario</strong> (más frecuente, niños &lt;6 a, cabeza/cuello y GU, mejor pronóstico) vs <strong>Alveolar</strong> (adolescentes, extremidades/tronco, PAX3/7::FOXO1, más agresivo).</li>
+              <li><strong>Clínica según sitio:</strong> <strong>Órbita/parameníngeo</strong> (proptosis progresiva, obstrucción nasal unilateral persistente, otorrea sanguinolenta, parálisis pares craneales); <strong>Genitourinario</strong> (hematuria, retención urinaria, masa vaginal "en racimo de uvas" = <span class="cloze">sarcoma botrioides</span>).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Tumores Testiculares y Germinales (UC p. 331)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Clínica:</strong> 1–2% tumores infantiles (pico 2–4 a y adolescencia); aumento volumen testicular <strong>unilateral e indoloro</strong>. 65–75% son de <strong>células germinales</strong> (vs 90% en adultos).</li>
+              <li><strong>Estudio 1ª línea:</strong> <strong>Ecografía testicular</strong> (~100% sensibilidad) + marcadores <span class="cloze">αFP</span> (elevada en 80–90% de <strong>tumor de saco vitelino</strong> y en hepatoblastoma; normal alta hasta los <strong>6 meses</strong>!) y <span class="cloze">β-HCG</span> (coriocarcinoma/mixtos).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ESTUDIO Y DERIVACIÓN GES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Conducta del Médico General (Nivel Inicial / Derivar) y Principios Terapéuticos PINDA</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tumor Sólido</th>
+                <th>Qué Hace el Médico General (Estabilización + Estudio Seguro)</th>
+                <th>Qué NO Hacer / Manejo Especializado GES N° 14</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tumor de Wilms</strong></td>
+                <td>Control de PA (manejar crisis hipertensiva si presente), hemograma, creatinina, orina completa, <strong>ecografía abdominal</strong> → derivación inmediata GES N° 14.</td>
+                <td><strong>⛔ NO palpar repetidamente</strong> ni hacer biopsia percutánea de rutina (riesgo ruptura/siembra). En centro PINDA (protocolo SIOP/PINDA): QT preoperatoria + nefrectomía + QT postoperatoria ± RT.</td>
+              </tr>
+              <tr>
+                <td><strong>Neuroblastoma</strong></td>
+                <td>Hemograma, LDH, ferritina, perfil hepático/renal, PA, <strong>ecografía abdominal / Rx tórax</strong> + derivación inmediata GES N° 14 (en centro: HVA/VMA urinarios, RM, MIBG, MYCN).</td>
+                <td>Vigilar compresión medular (tumor en "reloj de arena" paraespinal → emergencia neuroquirúrgica/QT!). Manejo estratificado por riesgo (observación en MS/bajo riesgo hasta QT + cirugía + TPH + anti-GD2 en alto riesgo).</td>
+              </tr>
+              <tr>
+                <td><strong>Retinoblastoma</strong></td>
+                <td>Detección con <strong>rojo pupilar</strong> en cada control sano → <strong>derivación urgente a oftalmología (GES N° 14)</strong> sin retraso.</td>
+                <td><strong>⛔ NUNCA biopsiar el ojo</strong> ni pedir TAC de rutina (radiación en <em>RB1</em> germinal!). Tratamiento conservador (QT intraarterial/sistémica + láser/crio) o enucleación solo si avanzado + consejo genético y seguimiento de 2ª neoplasias.</td>
+              </tr>
+              <tr>
+                <td><strong>Osteosarcoma / Ewing</strong></td>
+                <td><strong>Radiografía simple en 2 planos</strong> + hemograma/VHS/LDH/FA → derivación urgente GES N° 14 a traumatología oncológica (RM local + TC tórax).</td>
+                <td><strong>⛔ NO realizar biopsia mal planificada ni curetaje</strong> fuera del equipo quirúrgico oncológico (arruina cirugía preservadora de extremidad!). QT neoadyuvante + resección en bloque con márgenes + QT adyuvante.</td>
+              </tr>
+              <tr>
+                <td><strong>Rabdomiosarcoma / Germinales</strong></td>
+                <td>Imagen inicial (eco / RM según sitio), <strong>αFP y β-HCG</strong> si masa gonadal/hepática/mediastínica/sacrococcígea → derivar GES N° 14.</td>
+                <td><strong>⛔ NO abordar masa testicular sospechosa por vía escrotal</strong> (siempre vía inguinal por urólogo/cirujano oncológico!). Manejo multimodal QT + cirugía ± RT.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Tamizaje en Síndromes de Predisposición y Seguimiento Largo Plazo (UC pp. 327, 333)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-success">Vigilancia Oncológica Activa en Niños de Riesgo</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Síndrome de Beckwith-Wiedemann / Hemihipertrofia aislada:</strong> <strong>Ecografía abdominal cada 3 meses</strong> hasta los 7–8 años (pesquisa de <strong>Wilms</strong>) y <strong>αFP cada 3 meses</strong> hasta los 4 años (pesquisa de <strong>Hepatoblastoma</strong>).</li>
+              <li><strong>Aniridia esporádica (deleción 11p13 / WAGR):</strong> ecografías renales periódicas seriadas.</li>
+              <li><strong>Antecedente familiar de Retinoblastoma (<em>RB1</em>):</strong> evaluación oftalmológica seriada desde el nacimiento bajo anestesia.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Complicaciones Tardías en Sobrevivientes</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Segundas neoplasias:</strong> especialmente en mutación germinal <em>RB1</em> (osteosarcoma, sarcomas) o post-radioterapia/alquilantes.</li>
+              <li><strong>Toxicidad órgano-específica:</strong> cardiotoxicidad (antracíclicos), nefrotoxicidad/ototoxicidad (cisplatino en neuroblastoma/hepatoblastoma/osteosarcoma), monorreno funcional post-Wilms (control PA y proteinuria!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Masa Abdominal &amp; Banderas Rojas de Tumores Sólidos</div>
+          <div class="seg-group">
+            <button id="btnModeAbd" type="button" class="btn-active">A. Clasificador Masa Abdominal</button>
+            <button id="btnModeSol" type="button">B. Triaje Sólidos (Ojo / Hueso / Partes Blandas)</button>
+          </div>
+        </div>
+
+        <!-- MODO A: MASA ABDOMINAL -->
+        <div id="modeAbdBox" class="stack-sm">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Edad del Niño</label>
+              <select id="abdEdad">
+                <option value="lt2">Lactante (&lt;2 años)</option>
+                <option value="2_5" selected>Preescolar (2–5 años)</option>
+                <option value="gt5">Escolar / Adolescente (&gt;5 años)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Ubicación y Características Masa</label>
+              <select id="abdMasa">
+                <option value="flanco_lisa" selected>Flanco, lisa, pelotea, NO cruza línea media</option>
+                <option value="cruza">Profunda, irregular/calcificada, SÍ cruza línea media</option>
+                <option value="hd">Hipocondrio derecho (dependiente de hígado)</option>
+                <option value="fid_rapida">Fosa ilíaca derecha / crecimiento en días / invaginación</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Estado General</label>
+              <select id="abdEst">
+                <option value="sano" selected>Buen estado general (hallazgo incidental)</option>
+                <option value="enf">Comprometido (fiebre, anemia, dolor óseo, decaimiento)</option>
+                <option value="agudo">Distensión rápida / obstrucción / vómitos</option>
+              </select>
+            </div>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Claves Clínicas Asociadas</div>
+            <label class="check-row"><input id="abdHema" type="checkbox" /><span>Hematuria, HTA, aniridia, hemihipertrofia o anomalía genitourinaria</span></label>
+            <label class="check-row"><input id="abdMapache" type="checkbox" /><span>Ojos de mapache, opsoclono-mioclono, síndrome de Horner o nódulos azulados</span></label>
+            <label class="check-row"><input id="abdAfp" type="checkbox" /><span>Antecedente de prematurez extrema / Beckwith-Wiedemann o αFP elevada</span></label>
+          </div>
+          <div id="abdTiles" class="grid grid-4"></div>
+          <div id="abdPlan" class="box-tint tint-primary stack-sm"></div>
+        </div>
+
+        <!-- MODO B: TRIAJE SÓLIDOS EXTRAABDOMINALES -->
+        <div id="modeSolBox" class="stack-sm hidden">
+          <div class="grid grid-2">
+            <div>
+              <label class="fw-semi">Motivo de Consulta / Signo de Alarma</label>
+              <select id="solTipo">
+                <option value="ojo" selected>Leucocoria (rojo pupilar ausente) o estrabismo nuevo</option>
+                <option value="hueso_meta">Dolor óseo nocturno + masa metafisiaria en rodilla (adolescente)</option>
+                <option value="hueso_diaf">Dolor óseo + masa diafisiaria/pelvis + fiebre y VHS alta</option>
+                <option value="blandas">Masa partes blandas (órbita/proptosis, nasal, vaginal/GU)</option>
+                <option value="testic">Masa testicular unilateral firme e indolora</option>
+              </select>
+            </div>
+            <div class="subcard">
+              <div class="fw-bold txt-error">Alerta Rápida</div>
+              <p class="txt-muted" style="margin-top:4px;">Selecciona el motivo de consulta para ver el tumor líder, la 1ª imagen obligatoria, el marcador clave y el error iatrogénico que DEBES evitar antes de derivar por GES N° 14.</p>
+            </div>
+          </div>
+          <div id="solTiles" class="grid grid-4"></div>
+          <div id="solPlan" class="box-tint tint-warning stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC vs EUNACOM / Protocolos PINDA Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto de Decisión</th>
+                <th class="only-uc">Criterio Manual UC 3ª Ed. (pp. 326–334)</th>
+                <th class="only-eunacom">Actualización EUNACOM / Protocolos PINDA / GES N° 14</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Diferenciación clínica Wilms vs Neuroblastoma</strong></td>
+                <td class="only-uc">Dra. Wietstruck (pp. 330–331): Wilms = flanco 1–5 a, <strong>pelotea</strong>, hematuria/HTA/hipospadias; Neuroblastoma = &lt;1–5 a, <strong>firme y sobrepasa línea media</strong>, mediastino posterior, catecolaminas y <strong>ojos de mapache</strong>.</td>
+                <td class="only-eunacom"><strong>Clásicos de examen EUNACOM:</strong> agregar regla <strong>"NO palpaciones repetidas en Wilms"</strong> (ruptura → Estadio III), <strong>HVA/VMA urinarios</strong> + <strong>MYCN</strong> + <strong>opsoclono-mioclono</strong> en Neuroblastoma y síndromes <strong>WAGR / Denys-Drash / Beckwith-Wiedemann</strong> en Wilms.</td>
+              </tr>
+              <tr>
+                <td><strong>Estudio inicial de masa abdominal infantil</strong></td>
+                <td class="only-uc">Manual UC (p. 331): recuerda que el <strong>50% son benignas</strong> y se debe partir con <strong>ecografía</strong>, complementando con TAC o RM para localización y resecabilidad.</td>
+                <td class="only-eunacom">Confirmar en ecografía Doppler permeabilidad de <strong>vena renal / VCI</strong> en Wilms; derivación inmediata <strong>GES N° 14</strong> sin biopsia previa innecesaria en Wilms típico (protocolo SIOP/PINDA usa QT neoadyuvante).</td>
+              </tr>
+              <tr>
+                <td><strong>Retinoblastoma: pesquisa, genética y sobrevida Chile</strong></td>
+                <td class="only-uc">UC p. 327 y 333: sobrevida 5 años en Chile <strong>100% (RENCI)</strong>; mutación germinal <em>RB1</em> en <strong>100% bilaterales y 15% unilaterales</strong>; tamizaje con <strong>rojo pupilar</strong> salva vida, ojo y visión.</td>
+                <td class="only-eunacom"><strong>EUNACOM / Seguridad radiológica:</strong> derivación urgente oftalmológica; <strong>NUNCA biopsiar el globo ocular</strong> y preferir <strong>RM</strong> sobre TAC por riesgo de 2ª neoplasias (osteosarcoma) en mutación germinal <em>RB1</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Enfrentamiento inicial del dolor óseo maligno</strong></td>
+                <td class="only-uc">UC p. 329: dolor maligno es persistente, asimétrico, creciente y <strong>interrumpe el sueño</strong> (vs crecimiento: simétrico, no despierta). Evaluar <strong>siempre primero con radiografía</strong>, luego TAC/RM.</td>
+                <td class="only-eunacom"><strong>Diferenciación radiológica EUNACOM:</strong> <strong>Osteosarcoma</strong> (metáfisis rodilla, "sol naciente"/triángulo Codman) vs <strong>Sarcoma de Ewing</strong> (diáfisis/pelvis, "capas de cebolla" + fiebre que imita osteomielitis).</td>
+              </tr>
+              <tr>
+                <td><strong>Marcadores tumorales en masas testiculares y hepáticas</strong></td>
+                <td class="only-uc">UC p. 331: eco testicular tiene <strong>~100% sensibilidad</strong>; solicitar <strong>αFP</strong> (elevada 80–90% en tumor saco vitelino y hepatoblastoma; <strong>normalmente alta en &lt;6 meses!</strong>) y <strong>β-HCG</strong>.</td>
+                <td class="only-eunacom"><strong>Regla quirúrgica crítica:</strong> jamás abordar ni biopsiar una masa testicular sólida sospechosa por <strong>vía escrotal</strong> (riesgo de siembra linfática inguinal; siempre abordaje inguinal alto por especialista).</td>
+              </tr>
+              <tr>
+                <td><strong>Activación GES N° 14 ante sospecha fundamentada</strong></td>
+                <td class="only-uc">UC pp. 328 y 334: todo médico (FONASA o Isapre) debe emitir la <strong>derivación GES</strong> ante sospecha fundamentada de cáncer en &lt;15 años, evitando alarmar innecesariamente en cuadros benignos.</td>
+                <td class="only-eunacom"><strong>GES N° 14</strong> garantiza confirmación diagnóstica oportuna, tratamiento integral en red acreditada PINDA y seguimiento de sobrevivientes; en ≥15 años aplicar garantías específicas (<strong>GES N° 16</strong> cáncer testicular, <strong>GES N° 73</strong> osteosarcoma, <strong>GES N° 83</strong> cáncer renal).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas:</strong> Manual de Pediatría UC 3ª Ed. (2024), Dra. M. A. Wietstruck P., <em>Diagnóstico precoz del cáncer infantil</em> pp. 326–334 (incluye datos RENCI Chile MINSAL 2017–2019 y Tabla 3) · ASCO TLS Guidelines <em>J Clin Oncol</em> 2008 (<code>PMID 18509186</code>, diferencial Burkitt abdominal) · Early childhood cancer diagnosis / medico-legal evidence <em>Med Leg J</em> 2022 (<code>PMID 36138565</code>) · Guía Clínica MINSAL GES N° 14 Cáncer en menores de 15 años.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-60 · Imp 3)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeAbd = document.getElementById('btnModeAbd');
+    const btnModeSol = document.getElementById('btnModeSol');
+    const modeAbdBox = document.getElementById('modeAbdBox');
+    const modeSolBox = document.getElementById('modeSolBox');
+    btnModeAbd.addEventListener('click', () => {
+      btnModeAbd.classList.add('btn-active'); btnModeSol.classList.remove('btn-active');
+      modeAbdBox.classList.remove('hidden'); modeSolBox.classList.add('hidden');
+    });
+    btnModeSol.addEventListener('click', () => {
+      btnModeSol.classList.add('btn-active'); btnModeAbd.classList.remove('btn-active');
+      modeSolBox.classList.remove('hidden'); modeAbdBox.classList.add('hidden');
+    });
+
+    function calcAbd() {
+      const edad = document.getElementById('abdEdad').value;
+      const masa = document.getElementById('abdMasa').value;
+      const est = document.getElementById('abdEst').value;
+      const hema = document.getElementById('abdHema').checked;
+      const mapache = document.getElementById('abdMapache').checked;
+      const afp = document.getElementById('abdAfp').checked;
+
+      let dx = 'Tumor de Wilms (Nefroblastoma)';
+      let dxCls = 'txt-primary';
+      let boxCls = 'tint-primary';
+      let img = 'Eco abdominal + Doppler VCI';
+      let mark = 'Orina completa + PA';
+      let alerta = '⛔ NO palpar repetido!';
+      const lines = [];
+
+      if (masa === 'fid_rapida' || (edad === 'gt5' && est === 'agudo')) {
+        dx = 'Linfoma de Burkitt Abdominal';
+        dxCls = 'txt-error';
+        boxCls = 'tint-error';
+        img = 'Eco abdominal + Rx tórax';
+        mark = 'LDH, Úrico, K+, P, Ca2+ (SLT)';
+        alerta = '🚨 Alto riesgo SLT!';
+        lines.push('<strong>🚨 SOSPECHA LINFOMA DE BURKITT:</strong> masa abdominal de crecimiento vertiginoso o invaginación intestinal en niño &gt;5–6 años.');
+        lines.push('<strong>Estabilización inmediata:</strong> pedir perfil SLT completo (LDH, úrico, K+, P, Ca2+, Cr), iniciar <strong>hiperhidratación 2–3 L/m²/d sin K+</strong> + rasburicasa/alopurinol (<code>PMID 18509186</code>), <strong>⛔ NO dar corticoides</strong> y derivar urgente GES N° 14.');
+      } else if (masa === 'hd' || (afp && masa !== 'flanco_lisa' && !mapache)) {
+        dx = 'Hepatoblastoma';
+        dxCls = 'txt-warning';
+        boxCls = 'tint-warning';
+        img = 'Eco abdominal → RM/TC hígado';
+        mark = 'αFP sérica (muy elevada!)';
+        alerta = 'Chequear BWS / prematurez';
+        lines.push('<strong>🟠 SOSPECHA HEPATOBLASTOMA (UC p. 331):</strong> tumor hepático maligno #1 en &lt;3 años, asociado a prematurez extrema y Síndrome de Beckwith-Wiedemann.');
+        lines.push('<strong>Estudio inicial:</strong> ecografía abdominal, perfil hepático, coagulación, hemograma (frecuente trombocitosis) y <strong>αFP sérica</strong> (recordar niveles fisiológicamente elevados en &lt;6 meses) → derivación GES N° 14.');
+      } else if (masa === 'cruza' || mapache || (edad === 'lt2' && est === 'enf')) {
+        dx = 'Neuroblastoma';
+        dxCls = 'txt-error';
+        boxCls = 'tint-error';
+        img = 'Eco → TC/RM + MIBG-I¹²³';
+        mark = 'HVA / VMA urinarios + LDH';
+        alerta = 'Buscar compresión medular';
+        lines.push('<strong>🚨 SOSPECHA NEUROBLASTOMA (UC pp. 330–331):</strong> lactante/niño pequeño comprometido, masa firme/calcificada que cruza línea media (± ojos de mapache, opsoclono-mioclono, Horner o diarrea).');
+        lines.push('<strong>Estudio inicial y derivación:</strong> ecografía abdominal + Rx tórax (mediastino posterior), hemograma, LDH, ferritina y derivación inmediata <strong>GES N° 14</strong> para <strong>catecolaminas urinarias (HVA/VMA)</strong>, RM, cintigrafía MIBG, médula ósea y estudio de amplificación <strong>MYCN</strong>.');
+      } else {
+        lines.push('<strong>🔵 SOSPECHA TUMOR DE WILMS (UC p. 331):</strong> preescolar 2–5 a sano con masa lisa unilateral en flanco que pelotea y NO cruza línea media (± hematuria, HTA, WAGR/Beckwith-Wiedemann).');
+        lines.push('<strong>⛔ REGLA CRÍTICA DE SEGURIDAD:</strong> evitar palpaciones repetidas por múltiples examinadores (riesgo de ruptura capsular → siembra peritoneal y sube a Estadio III!).');
+        lines.push('<strong>Estudio inicial:</strong> control de PA, orina completa, hemograma, creatinina y <strong>ecografía abdominal con Doppler de vena renal/VCI</strong> → derivar inmediato por <strong>GES N° 14</strong> (en centro: TC tórax/abdomen + protocolo PINDA/SIOP).');
+      }
+      if (hema && dx !== 'Tumor de Wilms (Nefroblastoma)') {
+        lines.push('<strong>Nota:</strong> hematuria, HTA o anomalías GU/hemihipertrofia obligan a mantener <strong>Tumor de Wilms</strong> en el diagnóstico diferencial inmediato.');
+      }
+
+      document.getElementById('abdTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Tumor Líder</div><div class="stat-val ${dxCls}">${dx}</div><div class="txt-muted">Manual UC p. 331</div></div>
+        <div class="stat-tile"><div class="txt-muted">1ª Imagen</div><div class="stat-val txt-primary">${img}</div><div class="txt-muted">Sin retrasar derivación</div></div>
+        <div class="stat-tile"><div class="txt-muted">Marcador / Lab Clave</div><div class="stat-val txt-warning">${mark}</div><div class="txt-muted">Estudio dirigido</div></div>
+        <div class="stat-tile"><div class="txt-muted">Regla de Seguridad</div><div class="stat-val txt-error">${alerta}</div><div class="txt-muted">Activar GES N° 14</div></div>
+      `;
+      const plan = document.getElementById('abdPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 ENFRENTAMIENTO INICIAL: ${dx.toUpperCase()}</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcSol() {
+      const t = document.getElementById('solTipo').value;
+      const map = {
+        ojo: {
+          dx: 'Retinoblastoma (RB1)', img: 'Fondo de ojo + Eco/RM', mark: 'Rojo pupilar + Gen RB1', no: '⛔ NUNCA biopsiar ojo ni TAC rutina',
+          cls: 'txt-error', box: 'tint-error',
+          lines: [
+            '<strong>🚨 URGENCIA OFTALMOLÓGICA (GES N° 14 · UC p. 333):</strong> toda leucocoria o estrabismo de inicio reciente exige derivación inmediata a oftalmología pediátrica.',
+            '<strong>Confirmación:</strong> fondo de ojo bajo anestesia + ecografía ocular y <strong>RM de órbitas/cerebro</strong> (evitar TAC por radiación en portadores germinales <em>RB1</em>).',
+            '<strong>Meta Chile (RENCI 100% sobrevida):</strong> salvar vida, globo ocular y visión; seguimiento de por vida por 2ª neoplasias en casos bilaterales (100% germinales) y 15% unilaterales.'
+          ]
+        },
+        hueso_meta: {
+          dx: 'Osteosarcoma', img: 'Rx simple 2 planos → RM + TC tórax', mark: 'FA y LDH elevadas', no: '⛔ NO biopsia fuera centro onco',
+          cls: 'txt-error', box: 'tint-error',
+          lines: [
+            '<strong>🚨 SOSPECHA OSTEOSARCOMA (UC p. 329):</strong> adolescente con dolor óseo nocturno y masa en metáfisis de rodilla (fémur distal/tibia proximal).',
+            '<strong>1ª imagen obligatoria:</strong> <strong>Radiografía simple en 2 planos</strong> (buscar patrón en <strong>"sol naciente"</strong> y <strong>triángulo de Codman</strong>) + hemograma/FA/LDH.',
+            '<strong>Derivación GES N° 14:</strong> derivar a equipo de traumatología oncológica antes de cualquier biopsia para preservar la extremidad; etapificar pulmón con TC tórax.'
+          ]
+        },
+        hueso_diaf: {
+          dx: 'Sarcoma de Ewing', img: 'Rx simple 2 planos → RM + TC tórax', mark: 'LDH↑ · t(11;22) EWSR1', no: '⛔ NO confundir con osteomielitis',
+          cls: 'txt-warning', box: 'tint-warning',
+          lines: [
+            '<strong>🟠 SOSPECHA SARCOMA DE EWING (UC p. 329):</strong> lesión diafisiaria o pélvica con dolor nocturno, masa y signos sistémicos (fiebre, leucocitosis, VHS/PCR↑) que simulan osteomielitis.',
+            '<strong>1ª imagen obligatoria:</strong> <strong>Radiografía simple en 2 planos</strong> (reacción perióstica en <strong>"capas de cebolla"</strong> + lesión permeativa).',
+            '<strong>Derivación GES N° 14:</strong> RM local, TC tórax, cintigrafía/PET y mielograma (metástasis medulares); biopsia siempre en centro especializado.'
+          ]
+        },
+        blandas: {
+          dx: 'Rabdomiosarcoma', img: 'Eco / RM región afectada', mark: 'Biopsia + IHQ (Desmina/MyoD1)', no: '⛔ NO extirpar incompleto',
+          cls: 'txt-warning', box: 'tint-warning',
+          lines: [
+            '<strong>🟠 SOSPECHA RABDOMIOSARCOMA (UC p. 333):</strong> tumor de partes blandas #1 en pediatría (órbita/proptosis, obstrucción nasal crónica, masa vaginal "en racimo de uvas" botrioides o retención urinaria).',
+            '<strong>Estudio inicial:</strong> ecografía o RM de la región + hemograma y derivación inmediata <strong>GES N° 14</strong> sin resecciones parciales no oncológicas.'
+          ]
+        },
+        testic: {
+          dx: 'Tumor Testicular (Cél. Germinales / LLA)', img: 'Ecografía testicular (~100% S)', mark: 'αFP + β-HCG + Hemograma', no: '⛔ NO vía escrotal (siempre inguinal!)',
+          cls: 'txt-primary', box: 'tint-primary',
+          lines: [
+            '<strong>🔵 MASA TESTICULAR UNILATERAL INDOLORA (UC p. 331):</strong> 65–75% son tumores de células germinales (pico 2–4 a y adolescencia); descartar siempre recaída de LLA si antecedente.',
+            '<strong>Estudio 1ª línea:</strong> <strong>Ecografía testicular</strong> + <strong>αFP</strong> (80–90% tumor de saco vitelino) + <strong>β-HCG</strong> + LDH.',
+            '<strong>Regla quirúrgica:</strong> derivar por <strong>GES N° 14 (&lt;15 a) / GES N° 16 (≥15 a)</strong>; prohibido biopsiar o abordar por escroto (siempre exploración inguinal!).'
+          ]
+        }
+      };
+      const d = map[t];
+      document.getElementById('solTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Tumor Líder</div><div class="stat-val ${d.cls}">${d.dx}</div><div class="txt-muted">Manual UC pp. 329–333</div></div>
+        <div class="stat-tile"><div class="txt-muted">1ª Imagen</div><div class="stat-val txt-primary">${d.img}</div><div class="txt-muted">Diagnóstico oportuno</div></div>
+        <div class="stat-tile"><div class="txt-muted">Marcador / Clave</div><div class="stat-val txt-warning">${d.mark}</div><div class="txt-muted">Laboratorio / Clínica</div></div>
+        <div class="stat-tile"><div class="txt-muted">Error a Evitar</div><div class="stat-val txt-error">${d.no}</div><div class="txt-muted">Derivar GES N° 14</div></div>
+      `;
+      const plan = document.getElementById('solPlan');
+      plan.className = `box-tint ${d.box} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">🎯 CONDUCTA ANTE BANDERA ROJA: ${d.dx.toUpperCase()}</div><ul>${d.lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['abdEdad','abdMasa','abdEst','abdHema','abdMapache','abdAfp'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcAbd);
+      document.getElementById(id).addEventListener('change', calcAbd);
+    });
+    document.getElementById('solTipo').addEventListener('change', calcSol);
+    calcAbd();
+    calcSol();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CONFUNDI_DX',
+        stem: 'Preescolar de 3 años previamente sano es traído porque su madre palpó un "bulto" en el abdomen al bañarlo. Está alegre, afebril y con buen apetito. Al examen destaca PA 116/74 mmHg (p&gt;95), hemihipertrofia leve de extremidad inferior derecha y masa lisa, firme-elástica en flanco izquierdo que pelotea y NO cruza la línea media. Orina completa con hematuria microscópica. ¿Cuál es el diagnóstico más probable y qué precaución clínica es OBLIGATORIA?',
+        options: [
+          'Neuroblastoma adrenal; solicitar catecolaminas urinarias y realizar biopsia percutánea inmediata.',
+          'Tumor de Wilms (nefroblastoma); evitar palpaciones repetidas por riesgo de ruptura capsular, solicitar ecografía abdominal (con Doppler de VCI) y derivar de inmediato por GES N° 14.',
+          'Linfoma de Burkitt; iniciar prednisona oral antes de tomar imágenes.',
+          'Hidronefrosis fisiológica; controlar clínicamente en 3 meses.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 331: niño sano de 2–5 años con masa lisa en flanco que pelotea y NO cruza línea media + HTA + hematuria + hemihipertrofia (espectro Beckwith-Wiedemann) = cuadro clásico de Tumor de Wilms. Es obligatorio evitar palpaciones repetidas por riesgo de ruptura capsular (sube a Estadio III y obliga a radioterapia abdominal), solicitar ecografía abdominal y derivar por GES N° 14.',
+        errEscenario: 'Preescolar 3a sano con masa lisa flanco que no cruza linea media, HTA, hematuria y hemihipertrofia',
+        errPerla: 'Tumor de Wilms (2-5a sano, masa lisa NO cruza linea media, HTA/hematuria/BWS): NO palpar repetidamente (riesgo ruptura -> Estadio III), pedir eco abdominal y derivar GES 14'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Lactante de 14 meses es traído por 4 semanas de irritabilidad, fiebre intermitente, anemia, pérdida de peso y aparición reciente de equimosis periorbitarias bilaterales ("ojos de mapache") sin antecedente de traumatismo craneano. Al examen se palpa masa abdominal profunda, dura e irregular que sobrepasa la línea media. Ecografía muestra masa suprarrenal izquierda con calcificaciones que engloba vasos retroperitoneales. ¿Qué examen de laboratorio apoya específicamente este diagnóstico y qué marcador genético define alto riesgo?',
+        options: [
+          'Alfafetoproteína (αFP) sérica y mutación del gen RB1.',
+          'Catecolaminas urinarias elevadas (ácido homovanílico HVA y vanilmandélico VMA) y amplificación del oncogén MYCN.',
+          'Beta-HCG urinaria y traslocación t(8;14).',
+          'Fosfatasa alcalina sérica y traslocación t(11;22).'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 330–331: lactante <2 años comprometido + masa abdominal irregular calcificada que SÍ cruza línea media + ojos de mapache (metástasis retroorbitarias) = Neuroblastoma. Se origina de tejido simpático secretor de catecolaminas (HVA y VMA elevados en orina en >90%) y la amplificación del oncogén MYCN es el principal marcador molecular de mal pronóstico/alto riesgo.',
+        errEscenario: 'Lactante 14m comprometido con ojos de mapache y masa abdominal calcificada que cruza linea media',
+        errPerla: 'Neuroblastoma (<2a enfermo, masa irregular calcificada SI cruza linea media, ojos de mapache): catecolaminas urinarias HVA/VMA elevadas y amplificacion MYCN = alto riesgo'
+      },
+      {
+        id: 3, tag: 'LECTURA',
+        stem: 'Lactante de 8 meses acude a control sano. La madre refiere que en varias fotografías recientes con flash el ojo izquierdo se ve "blanco" y nota desviación ocular desde hace 3 semanas. Al examen con oftalmoscopio directo el rojo pupilar derecho es normal y el izquierdo está ausente (leucocoria). ¿Cuál es la conducta inmediata más correcta?',
+        options: [
+          'Tranquilizar a la madre y reevaluar el rojo pupilar en el control del año de edad.',
+          'Solicitar TAC de órbitas con contraste en urgencia y programar biopsia intraocular.',
+          'Sospechar Retinoblastoma, emitir derivación GES N° 14 urgente a oftalmología pediátrica (fondo de ojo bajo anestesia + ecografía/RM), sin biopsiar el ojo.',
+          'Indicar colirio antibiótico por 7 días por sospecha de endoftalmitis leve.'
+        ],
+        correct: 2,
+        explain: 'Manual UC p. 333: la leucocoria (ausencia de rojo pupilar) y el estrabismo nuevo obligan a descartar Retinoblastoma de forma urgente (GES N° 14). La sobrevida en Chile alcanza 100% (RENCI), y el diagnóstico precoz permite salvar la vida, el globo ocular y la visión. NUNCA se biopsia el globo ocular y se prefiere RM sobre TAC por riesgo de segundas neoplasias en portadores de mutación germinal RB1.',
+        errEscenario: 'Lactante 8m con leucocoria unilateral en fotos con flash, estrabismo nuevo y ausencia rojo pupilar',
+        errPerla: 'Leucocoria / rojo pupilar ausente = derivacion urgente oftalmologia GES N 14 por Retinoblastoma (no biopsiar ojo; preferir RM sobre TAC por RB1)'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Adolescente de 13 años consulta por 6 semanas de dolor progresivo en la rodilla izquierda que lo despierta todas las noches, asociado en los últimos 10 días a aumento de volumen firme en el muslo distal. Refiere haberse golpeado jugando fútbol hace 3 semanas. ¿Cuál es el primer examen de elección y el patrón radiológico clásico de la entidad más probable?',
+        options: [
+          'Radiografía simple en 2 planos de fémur distal/rodilla; lesión metafisiaria con reacción perióstica en "sol naciente" y triángulo de Codman (Osteosarcoma).',
+          'Ecografía de partes blandas; sinovitis transitoria postraumática sin necesidad de radiografía.',
+          'Resonancia magnética de columna lumbar; síndrome de crecimiento benigno.',
+          'Radiografía simple; lesión diafisiaria pura en "capas de cebolla" siempre diagnóstica de Osteosarcoma.'
+        ],
+        correct: 0,
+        explain: 'Manual UC p. 329: el dolor óseo persistente, asimétrico y que despierta en la noche con masa en rodilla en un adolescente (aunque haya antecedente de golpe menor que lo hace notar!) es bandera roja de Osteosarcoma (tumor óseo maligno #1, metafisiario). La evaluación SIEMPRE parte con radiografía simple en 2 planos ("sol naciente", triángulo de Codman) antes de RM/TC y derivación GES N° 14.',
+        errEscenario: 'Adolescente 13a con dolor oseo nocturno de 6 sem y masa en femur distal tras golpe deportivo',
+        errPerla: 'Dolor oseo nocturno + masa en rodilla adolescente: 1a imagen Rx simple 2 planos -> Osteosarcoma (metafisis, sol naciente, triangulo Codman) vs Ewing (diafisis, capas de cebolla)'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Preescolar varón de 3 años consulta por aumento de volumen del testículo derecho de 1 mes, duro, indoloro y que no transilumina. Según el Manual de Pediatría UC (p. 331), ¿cuál es el estudio inicial de elección y qué marcador sérico está elevado en el 80–90% del tumor germinal maligno más frecuente a esta edad?',
+        options: [
+          'Biopsia por punción transescrotal inmediata; marcador CA-125.',
+          'Ecografía testicular (~100% sensibilidad) + alfafetoproteína (αFP, elevada en 80–90% de tumor de saco vitelino) y β-HCG, derivando por GES N° 14 para abordaje inguinal.',
+          'Orquidopexia ambulatoria programada; no existen marcadores útiles en prepúberes.',
+          'Observación por 6 meses porque las masas testiculares en prepúberes nunca son malignas.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 331: ante una masa testicular firme e indolora en prepúberes (65–75% germinales, pico 2–4 años), la ecografía testicular tiene ~100% sensibilidad y el marcador más importante es la αFP (elevada en 80–90% de tumores de saco vitelino; recordar que fisiológicamente está alta solo en <6 meses), junto con β-HCG. Jamás se aborda ni biopsia por vía escrotal (siempre vía inguinal por especialista).',
+        errEscenario: 'Preescolar 3a con masa testicular unilateral firme e indolora que no transilumina',
+        errPerla: 'Masa testicular prepuberal (UC p.331): eco testicular (~100% S) + alfa-FP (80-90% tumor saco vitelino) y beta-HCG; derivar GES 14 y JAMAS abordar por via escrotal'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Tumores solidos pediatricos (HOSP-60)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-60" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "HOSP-60";
+  var SHEET_TITLE = "Tumores solidos pediatricos";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

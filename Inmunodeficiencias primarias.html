@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-56" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Inmuno pp. 215–235: Dra. P. Morales, Dr. R. Hoyos, Dra. S. Concha) · IUIS 2024 EII · Jeffrey Modell" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-56 · Inmunodeficiencias Primarias (EII) — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-56 · Imp 3</span>
+            <h1>Inmunodeficiencias Primarias (Errores Innatos de la Inmunidad)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Sosp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Inmunología pp. 215–235: Morales, Talesnik, Hoyos, Concha) · IUIS 2024 (508 genes / 559 EII) · Jeffrey Modell</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Desarrollo e Infecc. Recurr.</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 4 Patrones y Estudio</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Seguridad Vacunas y Manejo</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor IDP / Seguridad</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave:</strong> Los <strong>Errores Innatos de la Inmunidad (EII / IDP)</strong> superan hoy los <span class="cloze">508 genes / 559 EII</span> (IUIS 2024) y se manifiestan no solo por infecciones recurrentes/oportunistas, sino también por <strong>autoinmunidad</strong> (¡65% de los síndromes de Evans!), autoinflamación, alergia severa y malignidad. Los <strong>déficits de anticuerpos</strong> son los más frecuentes (debut <span class="cloze">&gt;6 meses</span> tras caída de IgG materna), pero la <strong>SCID (combinada severa, &lt;6 meses)</strong> es una <span class="cloze">emergencia inmunológica mortal &lt;1 año sin TPH</span> donde están <strong>ABSOLUTAMENTE PROHIBIDAS las vacunas vivas (BCG!)</strong> y toda transfusión debe ser <strong>irradiada y CMV−</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">IRA virales normales/año</div>
+            <div class="stat-val txt-success"><span class="cloze">6 o más</span> / año</div>
+            <div class="txt-xs txt-muted">Preescolar sano, buen crecimiento</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Nadir IgG materna</div>
+            <div class="stat-val txt-primary"><span class="cloze">6 meses</span> edad</div>
+            <div class="txt-xs txt-muted">Humoral debuta &gt;6 m; SCID &lt;6 m</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Linfopenia alerta &lt;3 m</div>
+            <div class="stat-val txt-error"><span class="cloze">&lt;2.000–2.500</span>/mm³</div>
+            <div class="txt-xs txt-muted">¡NUNCA usar corte adulto (&lt;1.000)!</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Déficit más frecuente</div>
+            <div class="stat-val txt-primary"><span class="cloze">Déficit IgA</span> (1:500)</div>
+            <div class="txt-xs txt-muted">Mayoría asintomático; riesgo atopia</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta IgG valle en XLA/IDCV</div>
+            <div class="stat-val txt-primary"><span class="cloze">&gt;500 mg/dL</span></div>
+            <div class="txt-xs txt-muted">IGIV 400 mg/kg c/3–4 sem (UC p. 231)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Maduración polisacáridos</div>
+            <div class="stat-val txt-warning"><span class="cloze">18–24 meses</span></div>
+            <div class="txt-xs txt-muted">Por eso vacunas conjugadas &lt;2 a</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Clasificación IUIS 2024</div>
+            <div class="stat-val txt-primary"><span class="cloze">508 genes</span> / 10 grupos</div>
+            <div class="txt-xs txt-muted">559 EII + 17 fenocopias (2024)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Alerta Vacunas + Sangre</div>
+            <div class="stat-val"><span class="cloze">NO BCG / Vivas</span></div>
+            <div class="txt-xs txt-muted">SCID: <strong>sangre irradiada CMV−</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Sospecha IDP por Médico General)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Descarta niño sano, alergia y causa anatómica:</strong> Si el niño crece normal, recupera 100% entre episodios y tiene cuadros virales invernales → <strong>inmunocompetente</strong>. Si las infecciones siempre ocurren en el <strong>mismo sitio anatómico</strong> → causa anatómica (hipertrofia adenoidea, cuerpo extraño, malformación). Descarta <strong>alergia</strong> (1ª causa) y <strong>fibrosis quística</strong> si bronquiectasias (UC pp. 221–222).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Aplica las 10 Señales de Alarma Jeffrey Modell (UC p. 223):</strong> Con <strong>≥2 señales</strong> (o <strong>1 señal mayor</strong> como oportunista, BCGitis diseminada o <span class="cloze">historia familiar de EII</span> — predictor más potente!) sospecha EII y estudia.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Orienta el compartimento por edad y patógeno:</strong> &lt;6 m + oportunistas/CMV/<em>P. jirovecii</em>/BCGitis → <strong>Celular/SCID</strong>. &gt;6 m + sinusitis/OMA/neumonía por encapsulados/<em>Giardia</em> → <strong>Humoral</strong>. Abscesos profundos por catalasa+ (<em>S. aureus</em>, <em>Serratia</em>, <em>Aspergillus</em>) o caída tardía de cordón → <strong>Fagocitos</strong>. <em>Neisseria</em> recurrente → <strong>Complemento</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Solicita estudio de 1ª línea disponible en APS/Hospital:</strong> <strong>Hemograma con frotis</strong> (evaluar <strong>recuento absoluto de linfocitos y neutrófilos por edad!</strong>), cuantificación <strong>IgG, IgA, IgM, IgE</strong>, serología post-vacunal (anti-tétanos/neumococo), <strong>Rx tórax</strong> (sombra tímica y bronquiectasias) y <span class="cloze">serología/PCR VIH</span> (descartar ID secundaria!).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Aplica medidas salvavidas ANTES de derivar a Inmunología:</strong> Si sospechas <strong>SCID / celular</strong> → <strong>hospitalizar en aislamiento protector</strong>, <strong>PROHIBIR vacunas vivas</strong> (BCG, rotavirus, SRP, varicela), indicar <strong>hemoderivados irradiados y CMV−</strong>, iniciar profilaxis <strong>cotrimoxazol</strong> (PJP) y derivar urgente para <strong>TPH</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Vacunar con BCG o rotavirus ante sospecha/historia familiar de SCID o MSMD:</strong> Riesgo de <span class="cloze">BCGitis diseminada mortal</span> → postergar BCG en RN con hermano afectado hasta descartar diagnóstico (UC p. 234)!</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Transfundir sangre NO irradiada en sospecha de SCID / DiGeorge completo:</strong> Los linfocitos T del donante producen <span class="cloze">EICH transfusional fatal</span> y CMV diseminado → exigir siempre sangre <strong>irradiada y CMV−</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Pasar por alto linfopenia en lactante mirando rangos de adulto:</strong> Un lactante &lt;3 meses con <strong>1.400 linfocitos/mm³</strong> tiene <span class="cloze">linfopenia severa</span> (&lt;2.000 es anormal en UC p. 229) → pensar inmediatamente en SCID!</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Descartar déficit de complemento porque C3 y C4 son normales:</strong> C3 y C4 solo miden consumo (LES) y <span class="cloze">NO descartan defectos C5–C9</span> → pedir tamizaje funcional <strong>CH50 y AH50</strong> (UC p. 228).</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Olvidar descartar VIH antes de etiquetar una IDP:</strong> Las inmunodeficiencias <strong>secundarias</strong> son mucho más frecuentes que las primarias (UC p. 222) → siempre pedir VIH!</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Exponer a radiación innecesaria a un niño con Ataxia-Telangiectasia:</strong> Defecto de reparación del ADN con <span class="cloze">radiosensibilidad extrema</span> y alto riesgo de cáncer (UC p. 230) → evitar Rx/TAC!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DESARROLLO E INFECCIONES RECURRENTES ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Ontogenia Inmune que Explica la Clínica (Manual UC pp. 215–220)</div>
+        <div class="grid grid-3">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">IgG Materna y Ventana de los 6 Meses</div>
+            <ul style="margin-top:4px;">
+              <li>Transferencia transplacentaria de <strong>IgG</strong> (IgG1/IgG3) desde sem 17, iguala madre a sem 33 y la supera al término. <strong>IgM, IgA e IgE NO cruzan placenta</strong> (UC p. 219).</li>
+              <li><strong>Nadir fisiológico a los <span class="cloze">6 meses</span>:</strong> explica por qué las IDP humorales (ej. Bruton XLA) debutan entre los <strong>6 y 12 meses</strong>, y la <em>hipogammaglobulinemia transitoria de la infancia</em> ocurre en &lt;3 a sanos.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Antígenos Proteicos vs Polisacáridos</div>
+            <ul style="margin-top:4px;">
+              <li>El RN responde a <strong>antígenos proteicos</strong> (BCG, HepB), pero es incapaz de responder a <strong>polisacáridos</strong> hasta los <span class="cloze">18–24 meses</span> (inmadurez células B zona marginal esplénica, UC p. 220).</li>
+              <li>Por eso en &lt;2 años usamos <strong>vacunas conjugadas</strong> (convierten respuesta a T-dependiente) y el <strong>DAE/IDCV</strong> solo se evalúa funcionalmente en &gt;2 años.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-success">Leche Materna e Inmunidad Innata</div>
+            <ul style="margin-top:4px;">
+              <li>El RN mantiene inmunosupresión fisiológica (Treg, TGF-β, adenosina, predominio Th2 hasta ~2 a) y complemento bajo (10–80% del adulto).</li>
+              <li>La <strong>leche materna</strong> aporta <span class="cloze">IgA secretora</span>, lactoferrina, lisozima y oligosacáridos que moldean el microbioma y protegen mucosas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Diferenciación: Inmunocompetente vs Inmunodeficiente vs Fiebre Periódica (Tabla 2 UC p. 223)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parámetro Clínico</th>
+                <th>Niño Inmunocompetente (Normal / Alergia)</th>
+                <th>Sospecha Inmunodeficiencia (EII / Secundaria)</th>
+                <th>Síndrome Fiebre Periódica (Autoinflamatorio)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Estacionalidad y tipo</strong></td>
+                <td>Predominio otoño-invierno (infrecuente en verano); <strong>virales</strong></td>
+                <td><strong>Todas las estaciones</strong>; bacterianas graves, fúngicas u oportunistas</td>
+                <td>Todas estaciones; episodios <strong>estereotipados</strong> (inicio/fin brusco)</td>
+              </tr>
+              <tr>
+                <td><strong>Evolución y respuesta</strong></td>
+                <td>Corta, responde rápido a tratamiento habitual</td>
+                <td><span class="cloze">Prolongada, tórpida</span>, requiere ATB EV u hospitalizaciones frecuentes</td>
+                <td>Semejantes y predecibles; sin foco infeccioso demostrado</td>
+              </tr>
+              <tr>
+                <td><strong>Estado inter-episodios y crecimiento</strong></td>
+                <td><strong>Completamente sano</strong>; desarrollo ponderoestatural <strong>normal</strong></td>
+                <td>Mejoría parcial / persistencia; <span class="cloze">falla de medro</span> / desarrollo anormal</td>
+                <td>Sano entre episodios; crecimiento <strong>normal</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Las 10 Señales de Alarma de la Fundación Jeffrey Modell — Pediatría (Tabla 1 UC pp. 223, 226)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <ul>
+              <li><strong>1.</strong> <span class="cloze">≥4 otitis</span> medias agudas en 1 año.</li>
+              <li><strong>2.</strong> <span class="cloze">≥2 sinusitis severas</span> en 1 año.</li>
+              <li><strong>3.</strong> <span class="cloze">≥2 meses</span> de antibióticos con escaso efecto.</li>
+              <li><strong>4.</strong> <span class="cloze">≥2 neumonías</span> en 1 año.</li>
+              <li><strong>5.</strong> <strong>Falla de medro</strong> (detención ponderoestatural).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <ul>
+              <li><strong>6.</strong> <strong>Abscesos cutáneos profundos</strong> o en órganos internos recurrentes.</li>
+              <li><strong>7.</strong> <strong>Candidiasis oral persistente</strong> (&gt;1 año) o micosis cutánea recurrente.</li>
+              <li><strong>8.</strong> Necesidad de <span class="cloze">antibióticos endovenosos</span> para erradicar infecciones.</li>
+              <li><strong>9.</strong> <span class="cloze">≥2 infecciones profundas</span>, incluida septicemia/meningitis.</li>
+              <li><strong>10.</strong> <strong class="txt-error">Antecedente familiar de EII/IDP</strong> (¡signo de mayor valor predictor, UC p. 225!).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="box-tint tint-warning">
+          <strong>Más allá de infecciones (UC p. 226):</strong> sospechar EII también ante <strong>autoinmunidad precoz</strong> (¡hasta <span class="cloze">65%</span> de los <strong>síndromes de Evans</strong> tienen un EII!), <strong>EII de inicio muy precoz (&lt;6 años)</strong> (déficit IL-10), <strong>alergia extrema</strong> (IgE &gt;2.000 UI/mL + abscesos estafilocócicos = Hiper-IgE), <strong>bronquiectasias</strong> o <strong>linfoma no Hodgkin / VEB</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 4 PATRONES Y ESTUDIO ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Los 4 Grandes Patrones Clásicos de EII/IDP (Manual UC pp. 227–234 · IUIS 2024 PMID 41608114)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Compartimento (Debut)</th>
+                <th>Patógenos Clásicos (Tabla 2 UC p. 227)</th>
+                <th>Entidades Prototipo y Claves Diagnósticas</th>
+                <th>Laboratorio Confirmatorio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="txt-primary">1. Anticuerpos / Humoral</strong><br><em>(~50–60% · Debut &gt;6 m)</em></td>
+                <td><strong>Encapsulados:</strong> <em>S. pneumoniae</em>, <em>H. influenzae</em>, <em>M. catarrhalis</em>; <strong>Enterovirus</strong>; <span class="cloze">Giardia lamblia</span> (diarrea 25%).</td>
+                <td>• <strong>Déficit IgA (1:500):</strong> más común, asintomático o atopia/celíaca.<br>• <strong>Bruton / XLA (gen <span class="cloze">BTK</span>, varón 6–12 m):</strong> amígdalas/ganglios ausentes, <strong>LB &lt;1%</strong>, todas Ig↓.<br>• <strong>IDCV (&gt;2 a):</strong> IgG &lt;−2 DE + IgA/IgM↓ + falla vacunal; 50% autoinmunidad.<br>• <strong>DAE:</strong> Ig normales, falla respuesta a Pneumo23.</td>
+                <td><strong>IgG, IgA, IgM</strong> + Ac específicos post-vacuna (tétanos + Pneumo23) + citometría LB (CD19/CD20).</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-error">2. Combinada / Celular</strong><br><em>(Debut &lt;6 m · URGENCIA)</em></td>
+                <td><strong>Virus graves:</strong> CMV, VRS, VEB, PI3; <strong>Hongos:</strong> <em>Candida</em>, <em>Aspergillus</em>; <strong>Oportunistas:</strong> <span class="cloze">P. jirovecii</span>; <strong>BCGitis diseminada</strong>.</td>
+                <td>• <strong>SCID:</strong> diarrea crónica, candidiasis, falla medro, <strong>mortal &lt;1 año sin TPH</strong>.<br>• <strong>DiGeorge (<span class="cloze">del 22q11.2</span>):</strong> cardiopatía conotruncal + <strong>hipocalcemia</strong> (hipoparatiroidismo) + hipoplasia/atimia tímica.<br>• <strong>Wiskott-Aldrich (X):</strong> <span class="cloze">microplaquetas</span> + eccema + infecciones.<br>• <strong>Ataxia-telangiectasia (AR):</strong> ataxia + telangiectasias + <strong>AFP↑</strong> + radiosensibilidad.<br>• <strong>Hiper-IgM (CD40L):</strong> IgM N/↑, IgG/IgA↓, <em>P. jirovecii</em>.</td>
+                <td><strong>Hemograma (linfopenia &lt;2.000 en &lt;3 m!)</strong> + <strong>Rx tórax (sin sombra tímica)</strong> + subpoblaciones LT/LB/NK + linfoproliferación.</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-warning">3. Fagocitos</strong><br><em>(Lactante / Preescolar)</em></td>
+                <td><strong>Catalasa positivos:</strong> <span class="cloze">S. aureus, Serratia, Burkholderia cepacia</span>, <em>Klebsiella</em>, <em>Nocardia</em>; hongos (<em>Aspergillus</em>); BCG.</td>
+                <td>• <strong>Enf. Granulomatosa Crónica (EGC · NADPH oxidasa):</strong> abscesos profundos (hígado/piel/ganglios), neumonías/osteomielitis, granulomas.<br>• <strong>LAD (déficit adhesión CD18):</strong> <span class="cloze">caída tardía cordón (&gt;3–4 sem)</span> + onfalitis + <strong>leucocitosis extrema SIN pus</strong>.<br>• <strong>Neutropenia congénita (ELANE):</strong> RAN &lt;500, gingivitis/úlceras orales, sepsis.</td>
+                <td>Hemograma (RAN) + <span class="cloze">Test DHR-123</span> (estallido respiratorio en EGC) + CD11/CD18 (LAD).</td>
+              </tr>
+              <tr>
+                <td><strong>4. Complemento e Innata</strong><br><em>(Cualquier edad)</em></td>
+                <td>• <strong>C3:</strong> encapsulados.<br>• <strong>C5–C9:</strong> <span class="cloze">Neisseria meningitidis</span> recurrente.<br>• <strong>MSMD (IL12RB1):</strong> <strong>BCG / micobacterias</strong>.</td>
+                <td>• <strong>Déficit C5–C9:</strong> meningitis o sepsis meningocócica invasora recurrente (hasta 11% de infecciones graves por capsulados).<br>• <strong>MSMD (vía IL-12/IFN-γ):</strong> BCGitis regional/diseminada en niño con Ig y LT normales (UC p. 234).</td>
+                <td><strong><span class="cloze">CH50 y AH50</span> cercanos a cero</strong> (C3/C4 normales NO descartan!). Genética eje IL-12/IFN-γ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Estudio Escalonado Cuantitativo y Cualitativo (Tabla 3 UC pp. 226–228)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">1ª Línea (Médico General / Urgencia / APS)</div>
+            <ul>
+              <li><strong>Hemograma completo + frotis:</strong> evaluar <strong>recuento absoluto de linfocitos</strong> (por edad!), <strong>RAN</strong> (&lt;1.500 &gt;1 a; &lt;2.000 &lt;1 a; grave &lt;500), tamaño plaquetario (microplaquetas = Wiskott-Aldrich) y cuerpos de Howell-Jolly (asplenia).</li>
+              <li><strong>Inmunoglobulinas séricas:</strong> <strong>IgG, IgA, IgM e IgE</strong> (¡subclases IgG están en desuso como 1ª línea, UC p. 226!).</li>
+              <li><strong>Serología post-vacunal:</strong> IgG anti-toxoide tetánico (proteica) y anti-neumococo (polisacárida en &gt;2 años).</li>
+              <li><strong>Radiografía de tórax:</strong> buscar <strong>ausencia de sombra tímica</strong> en lactante y <strong>bronquiectasias</strong> en mayor.</li>
+              <li><strong>Descartar causas secundarias:</strong> <strong>serología/PCR VIH</strong>, albúmina/orina completa (pérdida proteica).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">2ª Línea (Inmunología Pediátrica · Funcional + Genética)</div>
+            <ul>
+              <li><strong>Celular:</strong> subpoblaciones linfocitarias (CD3, CD4, CD8, CD19, CD16/56), emigrantes tímicos recientes (TRECs) y <strong>linfoproliferación</strong> con mitógenos/antígenos.</li>
+              <li><strong>Fagocitos:</strong> <strong>DHR-123</strong> (estallido respiratorio EGC), expresión CD11/CD18 (LAD).</li>
+              <li><strong>Complemento:</strong> <strong>CH50</strong> (vía clásica) y <strong>AH50</strong> (vía alterna); muestra mal manipulada puede bajar moderadamente CH50, pero déficit real da valor cercano a <strong>cero</strong> (UC p. 234).</li>
+              <li><strong>Diagnóstico definitivo:</strong> panel genético / secuenciación exómica dirigida (508 genes IUIS 2024, PMID 41608114) o microarray (del 22q11.2).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SEGURIDAD VACUNAS Y MANEJO ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Seguridad Crítica en Chile: Vacunas PNI y Transfusiones en Sospecha/Confirmación de EII</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo de EII / Escenario</th>
+                <th>Vacunas Vivas (BCG, Rotavirus, SRP, Varicela, OPV)</th>
+                <th>Vacunas Inactivadas (Hexavalente, Neumococo, MenACWY, Influenza)</th>
+                <th>Hemoderivados / Precauciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="txt-error">SCID / Combinada Severa / DiGeorge atímico</strong></td>
+                <td><strong class="txt-error"><span class="cloze">CONTRAINDICACIÓN ABSOLUTA</span></strong> (riesgo BCGitis diseminada mortal, diarrea grave por rotavirus).</td>
+                <td>Seguras (aunque baja eficacia antes de TPH; vacunar a todos los convivientes!).</td>
+                <td><strong class="txt-error">SIEMPRE <span class="cloze">irradiados y CMV-negativos</span></strong> (evita EICH transfusional fatal!). Aislamiento protector.</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-warning">Déficit Humoral Grave (XLA / IDCV)</strong></td>
+                <td><strong>Evitar vacunas vivas</strong> (especialmente OPV/polio oral → riesgo parálisis vacunal; inefectivas bajo IGIV).</td>
+                <td>Seguras; administrar <strong>influenza anual</strong> (pese a respuesta reducida, hay inmunidad celular).</td>
+                <td>En déficit selectivo de <strong>IgA</strong> grave: vigilar riesgo de anafilaxia por anticuerpos anti-IgA en transfusiones.</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-warning">EGC / MSMD (Fagocitos / Eje IFN-γ)</strong></td>
+                <td><strong class="txt-error">BCG CONTRAINDICADA</strong> (riesgo BCGitis diseminada en EGC y MSMD!); SRP/varicela suelen permitirse en EGC/MSMD según inmunólogo.</td>
+                <td><strong>Todas indicadas</strong> y seguras.</td>
+                <td>En RN con <strong>hermano afectado por MSMD o SCID</strong>: <span class="cloze">postergar BCG al nacer</span> hasta descartar diagnóstico (UC p. 234).</td>
+              </tr>
+              <tr>
+                <td><strong>Déficit Complemento (C5–C9 / C3)</strong></td>
+                <td><strong>Todas permitidas</strong> según PNI.</td>
+                <td><strong>CRÍTICAS Y OBLIGATORIAS:</strong> refuerzos contra <strong>meningococo (ACWY + B)</strong>, neumococo y Hib!</td>
+                <td>Sin requerimiento especial de irradiación.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Pilares de Tratamiento por Categoría de EII (Manual UC pp. 229–234)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Reemplazo de Inmunoglobulinas y Profilaxis</div>
+            <ul>
+              <li><strong>Terapia de reemplazo IgG (XLA, IDCV, Hiper-IgM, combinadas):</strong> <span class="cloze">IGIV 400 mg/kg c/3–4 semanas</span> o <span class="cloze">IGSC 100 mg/kg semanal</span> → meta nivel preinfusión (valle) <strong>&gt;500 mg/dL</strong> (UC p. 231; mayor si bronquiectasias).</li>
+              <li><strong>Profilaxis antimicrobiana:</strong>
+                <br>• <strong>SCID / Hiper-IgM:</strong> <strong>Cotrimoxazol</strong> (anti-<em>P. jirovecii</em>) + antifúngico + profilaxis antiviral según inmunólogo.
+                <br>• <strong>EGC:</strong> <span class="cloze">Cotrimoxazol + Itraconazol</span> (bacterias catalasa+ y <em>Aspergillus</em>) ± IFN-γ recombinante (UC p. 233).
+                <br>• <strong>Complemento / DAE / IgA sintomática:</strong> profilaxis antibiótica + vacunación intensificada contra capsulados.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Tratamientos Curativos (Derivación Urgente)</div>
+            <ul>
+              <li><strong>Trasplante de Precursores Hematopoyéticos (<span class="cloze">TPH</span>):</strong> único tratamiento curativo y de <strong>urgencia vital</strong> en <strong>SCID</strong> (ideal antes de los 3,5 meses y antes de infecciones!), <strong>Wiskott-Aldrich</strong>, <strong>EGC</strong>, <strong>HLH familiar</strong> y déficit CD40L (UC pp. 230–233).</li>
+              <li><strong>Trasplante de timo:</strong> indicado en <strong>DiGeorge con atimia completa</strong> (&lt;1% de del 22q11.2, mortal sin trasplante tímico/TPH, UC p. 230).</li>
+              <li><strong>Consejo genético y tamizaje familiar:</strong> clave en hermanos futuros (ej. evitar BCG neonatal hasta descarte!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Triaje Jeffrey Modell &amp; Orientador de Compartimento / Seguridad Vacunal</div>
+          <div class="seg-group">
+            <button id="btnModeJm" type="button" class="btn-active">A. Triaje Sospecha IDP (Jeffrey Modell)</button>
+            <button id="btnModeComp" type="button">B. Compartimento &amp; Seguridad Vacunas/Sangre</button>
+          </div>
+        </div>
+
+        <!-- MODO A: JEFFREY MODELL -->
+        <div id="modeJmBox" class="stack-sm">
+          <div class="grid grid-2">
+            <div>
+              <label class="fw-semi">Edad de inicio de las infecciones graves</label>
+              <select id="jmEdad">
+                <option value="lt6m">&lt;6 meses (alerta máxima SCID / celular!)</option>
+                <option value="6_24m" selected>6 a 24 meses (caída IgG materna / humoral)</option>
+                <option value="gt2a">&gt;2 años (IDCV, DAE, EGC, complemento, alergia)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Contexto ambiental / intercrítico</label>
+              <select id="jmEnv">
+                <option value="sano">Sala cuna / virales invernales, crece normal, sano entre cuadros</option>
+                <option value="patol" selected>Infecciones tórpidas todo el año / mala respuesta / falla medro</option>
+                <option value="mismo">Infecciones supurativas siempre en el MISMO sitio anatómico</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Marca las Señales de Alarma de Jeffrey Modell Presentes (UC p. 223)</div>
+            <div class="grid grid-2">
+              <div>
+                <label class="check-row"><input class="jm-chk" id="jm1" type="checkbox" /><span>1. ≥4 otitis medias agudas en 1 año</span></label>
+                <label class="check-row"><input class="jm-chk" id="jm2" type="checkbox" /><span>2. ≥2 sinusitis severas en 1 año</span></label>
+                <label class="check-row"><input class="jm-chk" id="jm3" type="checkbox" /><span>3. ≥2 meses de antibióticos con escaso efecto</span></label>
+                <label class="check-row"><input class="jm-chk" id="jm4" type="checkbox" checked /><span>4. ≥2 neumonías en 1 año</span></label>
+                <label class="check-row"><input class="jm-chk" id="jm5" type="checkbox" /><span>5. Falla de medro / detención crecimiento</span></label>
+              </div>
+              <div>
+                <label class="check-row"><input class="jm-chk" id="jm6" type="checkbox" /><span>6. Abscesos cutáneos profundos o viscerales recurrentes</span></label>
+                <label class="check-row"><input class="jm-chk" id="jm7" type="checkbox" /><span>7. Candidiasis oral persistente (&gt;1 a) o micosis cutánea</span></label>
+                <label class="check-row"><input class="jm-chk" id="jm8" type="checkbox" checked /><span>8. Necesidad de antibióticos EV para erradicar infecciones</span></label>
+                <label class="check-row"><input class="jm-chk" id="jm9" type="checkbox" /><span>9. ≥2 infecciones profundas (septicemia/meningitis)</span></label>
+                <label class="check-row"><input class="jm-chk" id="jm10" type="checkbox" /><span><strong>10. Antecedente familiar de EII/IDP (predictor #1!)</strong></span></label>
+              </div>
+            </div>
+            <label class="check-row"><input id="jmOport" type="checkbox" /><span><strong>Alerta extra:</strong> Infección oportunista (<em>P. jirovecii</em>, CMV diseminado, BCGitis) o Síndrome de Evans / bronquiectasias</span></label>
+          </div>
+
+          <div id="jmTiles" class="grid grid-4"></div>
+          <div id="jmPlan" class="box-tint tint-warning stack-sm"></div>
+        </div>
+
+        <!-- MODO B: COMPARTIMENTO & SEGURIDAD -->
+        <div id="modeCompBox" class="stack-sm hidden">
+          <div class="grid grid-2">
+            <div>
+              <label class="fw-semi">Patrón principal de patógenos / clínica</label>
+              <select id="cpPat">
+                <option value="hum" selected>Sinopulmonar encapsulados (neumococo/Hib) + Giardia (&gt;6 m)</option>
+                <option value="scid">Oportunistas (P. jirovecii, CMV, Candida) / diarrea crónica / BCGitis (&lt;6 m)</option>
+                <option value="fag">Abscesos profundos catalasa+ (S. aureus, Serratia, Aspergillus) o caída tardía cordón</option>
+                <option value="comp">Infección invasora recurrente por Neisseria meningitidis</option>
+                <option value="msmd">BCGitis diseminada/regional con hemograma e Ig normales</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Hallazgo clave en 1ª línea (Hemograma / Rx)</label>
+              <select id="cpLab">
+                <option value="none" selected>Pendiente / sin alteración severa evidente</option>
+                <option value="linf">Linfopenia absoluta (&lt;2.000 en &lt;3 m) y/o ausencia sombra tímica</option>
+                <option value="micro">Microtrombocitopenia + eccema (varón)</option>
+                <option value="neut">Neutropenia severa (&lt;500) o leucocitosis extrema sin pus</option>
+                <option value="iglow">IgG/IgA/IgM muy bajas o amígdalas ausentes (varón)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="cpTiles" class="grid grid-4"></div>
+          <div id="cpPlan" class="box-tint tint-primary stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC vs EUNACOM / IUIS 2024 / Normativa PNI Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto de Decisión</th>
+                <th class="only-uc">Criterio Manual UC 3ª Ed. (pp. 215–235)</th>
+                <th class="only-eunacom">Actualización EUNACOM / IUIS 2024 / PNI Chile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Número de EII conocidos y clasificación IUIS</strong></td>
+                <td class="only-uc">Dra. S. Concha (p. 225, 228) cita la clasificación IUIS 2020 con <strong>416 fenotipos en 10 grupos</strong>, recalcando el alza continua por secuenciación genética.</td>
+                <td class="only-eunacom"><strong>IUIS 2024 (<code>PMID 41608114</code>, <code>41608113</code>):</strong> asciende a <strong>508 genes / 559 EII y 17 fenocopias</strong> en los mismos 10 grupos; enfoque clínico práctico con árboles de decisión al lado de la cama.</td>
+              </tr>
+              <tr>
+                <td><strong>Corte de linfopenia de alerta para SCID</strong></td>
+                <td class="only-uc">UC p. 229: en un niño <strong>&lt;3 meses, &lt;2.000 linfocitos/mm³ es anormal</strong> (a diferencia del adulto &lt;1.000) y exige sospechar SCID de inmediato.</td>
+                <td class="only-eunacom"><strong>Consenso Latinoamericano SCID / EUNACOM:</strong> el hemograma es la herramienta más barata y salvavidas en APS/RN — <strong>linfopenia absoluta &lt;2.500/mm³ en &lt;6 m</strong> obliga a citometría urgente, aislamiento y suspender vacunas vivas.</td>
+              </tr>
+              <tr>
+                <td><strong>Medición de subclases de IgG en 1ª línea</strong></td>
+                <td class="only-uc">UC p. 226 y 232: las subclases de IgG están <strong>en desuso clínico</strong> (hasta 20% de la población sana tiene alguna subclase baja asintomática, especialmente IgG4).</td>
+                <td class="only-eunacom"><strong>EUNACOM / Inmunología:</strong> en estudio inicial humoral pedir <strong>IgG, IgA, IgM totales + respuesta funcional a vacunas</strong> (tétanos/neumococo), NO subclases de IgG aisladas.</td>
+              </tr>
+              <tr>
+                <td><strong>Estudio de sospecha de déficit del complemento</strong></td>
+                <td class="only-uc">UC p. 228 y 234: <strong>C3 y C4 normales NO descartan</strong> un EII del complemento (solo miden consumo en LES); el examen inicial obligado es <strong>CH50 y AH50</strong> (cercano a cero en déficit real).</td>
+                <td class="only-eunacom"><strong>Trampa EUNACOM:</strong> ante escolar/adolescente con 2° episodio de meningitis por <em>Neisseria meningitidis</em>, el examen de tamizaje es <strong>CH50</strong> (defectos del complejo ataque de membrana C5–C9) + vacunación meningocócica.</td>
+              </tr>
+              <tr>
+                <td><strong>Vacuna BCG neonatal y vacunas vivas en Chile</strong></td>
+                <td class="only-uc">UC p. 234: en países con vacunación BCG rutinaria (Chile), la BCGitis precoz revela SCID, EGC o MSMD; ante <strong>hermano con MSMD/SCID postergar BCG</strong> hasta descartar diagnóstico.</td>
+                <td class="only-eunacom"><strong>PNI Chile / EUNACOM:</strong> en toda sospecha o confirmación de inmunodeficiencia celular/SCID están <strong>absolutamente contraindicadas BCG, rotavirus, SRP y varicela</strong>, y toda transfusión debe ser <strong>irradiada y CMV−</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Estudio inicial ante infecciones respiratorias recurrentes</strong></td>
+                <td class="only-uc">Dr. R. Hoyos (pp. 221–224): ≥6 IRA virales/año son normales; la <strong>1ª causa patológica es alergia respiratoria</strong> y la 1ª anatómica es <strong>hipertrofia adenoidea</strong>; bronquiectasias obligan a descartar FQ (test sudor) y EII.</td>
+                <td class="only-eunacom"><strong>Enfoque Médico General EUNACOM:</strong> NO sobre-estudiar al preescolar de sala cuna sano; activar estudio de 1ª línea (hemograma + Ig + Rx tórax + <strong>VIH</strong>) ante ≥2 señales Jeffrey Modell o infecciones graves/oportunistas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> IUIS 2024 Update Genotypic Classification of Human IEI <em>J Hum Immun</em> 2025 (<code>PMID 41608114</code>) · IUIS 2024 Phenotypic Classification of Human IEI <em>J Hum Immun</em> 2025 (<code>PMID 41608113</code>) · IUIS 2022 IEI Classification <em>J Clin Immunol</em> 2022 (<code>PMID 35748970</code>) · Manual de Pediatría UC 3ª Ed. (2024) pp. 215–235.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-56 · Imp 3)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeJm = document.getElementById('btnModeJm');
+    const btnModeComp = document.getElementById('btnModeComp');
+    const modeJmBox = document.getElementById('modeJmBox');
+    const modeCompBox = document.getElementById('modeCompBox');
+    btnModeJm.addEventListener('click', () => {
+      btnModeJm.classList.add('btn-active'); btnModeComp.classList.remove('btn-active');
+      modeJmBox.classList.remove('hidden'); modeCompBox.classList.add('hidden');
+    });
+    btnModeComp.addEventListener('click', () => {
+      btnModeComp.classList.add('btn-active'); btnModeJm.classList.remove('btn-active');
+      modeCompBox.classList.remove('hidden'); modeJmBox.classList.add('hidden');
+    });
+
+    function calcJm() {
+      const edad = document.getElementById('jmEdad').value;
+      const env = document.getElementById('jmEnv').value;
+      const count = Array.from(document.querySelectorAll('.jm-chk')).filter(c => c.checked).length;
+      const fam = document.getElementById('jm10').checked;
+      const oport = document.getElementById('jmOport').checked;
+
+      let risk = 'BAJA SOSPECHA (INMUNOCOMPETENTE)';
+      let rCls = 'txt-success';
+      let boxCls = 'tint-success';
+      let dest = 'APS / Educación';
+      let vac = 'PNI Normal';
+      const lines = [];
+
+      if (oport || (edad === 'lt6m' && (count >= 1 || fam))) {
+        risk = 'URGENCIA INMUNOLÓGICA (SCID / CELULAR)';
+        rCls = 'txt-error';
+        boxCls = 'tint-error';
+        dest = 'HOSPITALIZAR + INMUNOLOGÍA';
+        vac = '⛔ PROHIBIR VIVAS!';
+        lines.push('<strong>🚨 ALERTA MÁXIMA DE INMUNODEFICIENCIA COMBINADA / SCID:</strong> debut &lt;6 meses, patógeno oportunista (<em>P. jirovecii</em>, CMV, BCGitis) o antecedente familiar de EII requieren <strong>hospitalización en aislamiento protector</strong> y derivación urgente a Inmunología Pediátrica.');
+        lines.push('<strong>Medidas salvavidas INMEDIATAS:</strong> (1) <strong>NO administrar vacunas vivas</strong> (BCG, rotavirus, SRP, varicela), (2) si requiere transfusión exigir <strong>hemoderivados irradiados y CMV−</strong>, (3) hemograma (revisar <strong>linfocitos absolutos &lt;2.000!</strong>), IgG/IgA/IgM, Rx tórax (sombra tímica), <strong>PCR VIH</strong> y citometría urgente.');
+      } else if (count >= 2 || fam) {
+        risk = 'SOSPECHA EII / IDP — ESTUDIAR';
+        rCls = 'txt-warning';
+        boxCls = 'tint-warning';
+        dest = 'Estudio 1ª línea + Inmunología';
+        vac = 'Evaluar antes de vivas';
+        lines.push(`<strong>⚠️ SOSPECHA CLÍNICA DE EII (${count} señales Jeffrey Modell${fam ? ' + antecedente familiar #1!' : ''}):</strong> solicitar batería de 1ª línea por médico general y derivar a Inmunología Pediátrica.`);
+        lines.push('<strong>Batería inicial obligatoria:</strong> Hemograma con frotis (recuento absoluto de linfocitos y neutrófilos por edad), <strong>IgG, IgA, IgM, IgE</strong>, serología post-vacunal (tétanos/neumococo), <strong>Rx tórax</strong> (timo/bronquiectasias) y <strong>test de VIH</strong> (descartar ID secundaria).');
+        if (edad === '6_24m') lines.push('<strong>Orientación por edad (6–24 m):</strong> caída de IgG materna → alta probabilidad de <strong>déficit humoral</strong> (ej. XLA en varón) o déficit fagocitario.');
+      } else if (env === 'mismo') {
+        risk = 'CAUSA ANATÓMICA LOCAL';
+        rCls = 'txt-primary';
+        boxCls = 'tint-primary';
+        dest = 'ORL / Bronco / Imágenes';
+        vac = 'PNI Normal';
+        lines.push('<strong>🔎 INFECCIONES EN EL MISMO SITIO ANATÓMICO (UC p. 222):</strong> orienta primero a <strong>alteración anatómica local</strong> (hipertrofia adenoidea → Rx cavum/nasofibroscopia, cuerpo extraño, malformación vía aérea) antes que EII.');
+      } else {
+        lines.push('<strong>✅ PERFIL DE NIÑO INMUNOCOMPETENTE (UC pp. 221–224):</strong> 6 o más IRA virales/año en preescolar (especialmente con sala cuna/hermanos) con crecimiento normal y recuperación completa entre cuadros es esperable.');
+        lines.push('<strong>Intervención de mayor impacto:</strong> controlar <strong>tabaquismo pasivo</strong> y evaluar <strong>alergia respiratoria</strong> (rinitis/asma, 1ª causa patológica de infecciones recurrentes). Evitar exámenes innecesarios.');
+      }
+
+      document.getElementById('jmTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Señales Jeffrey Modell</div><div class="stat-val ${rCls}">${count} / 10</div><div class="txt-muted">${fam ? 'Antec. familiar (+)' : 'Umbral ≥2 señales'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Categoría Triaje</div><div class="stat-val ${rCls}">${risk}</div><div class="txt-muted">UC pp. 221–226</div></div>
+        <div class="stat-tile"><div class="txt-muted">Vacunas Vivas (PNI)</div><div class="stat-val ${vac.includes('PROHIBIR') ? 'txt-error' : 'txt-primary'}">${vac}</div><div class="txt-muted">BCG / Rotavirus / SRP</div></div>
+        <div class="stat-tile"><div class="txt-muted">Conducta / Destino</div><div class="stat-val txt-primary">${dest}</div><div class="txt-muted">Estudio escalonado</div></div>
+      `;
+      const plan = document.getElementById('jmPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 RESULTADO TRIAJE: ${risk}</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcComp() {
+      const pat = document.getElementById('cpPat').value;
+      const lab = document.getElementById('cpLab').value;
+
+      let comp = 'Inmunidad Humoral (Anticuerpos)';
+      let cCls = 'txt-primary';
+      let boxCls = 'tint-primary';
+      let vivas = 'Evitar OPV/vivas si grave';
+      let sangre = 'Estándar (ojo anti-IgA si IgA=0)';
+      let test = 'IgG/IgA/IgM + Ac vacunas + CD19';
+      const lines = [];
+
+      if (pat === 'scid' || lab === 'linf' || lab === 'micro') {
+        comp = lab === 'micro' ? 'Combinada Sindrómica (Wiskott-Aldrich)' : 'Inmunidad Celular / SCID';
+        cCls = 'txt-error';
+        boxCls = 'tint-error';
+        vivas = '⛔ PROHIBICIÓN ABSOLUTA';
+        sangre = '🚨 IRRADIADOS + CMV−';
+        test = 'Subpoblaciones LT/LB/NK + TRECs';
+        lines.push(`<strong>🚨 COMPARTIMENTO CELULAR / COMBINADO (${comp}):</strong> urgencia inmunológica (mortal &lt;1 año sin <strong>TPH</strong> en SCID). ${lab === 'micro' ? 'Varón con microplaquetas + eccema + infecciones = <strong>Síndrome de Wiskott-Aldrich</strong> (gen WAS).' : 'Revisar timo en Rx tórax, descartar DiGeorge (calcemia/cardiopatía 22q11.2) y VIH (PCR).'}`);
+        lines.push('<strong>Seguridad obligatoria:</strong> <strong>PROHIBIR BCG, rotavirus, SRP y varicela</strong>; transfundir SOLO <strong>hemoderivados irradiados y CMV-negativos</strong> (evita EICH transfusional mortal!); iniciar profilaxis <strong>cotrimoxazol</strong> (PJP).');
+      } else if (pat === 'fag' || lab === 'neut') {
+        comp = 'Defectos de Fagocitos (EGC / LAD / Neutropenia)';
+        cCls = 'txt-warning';
+        boxCls = 'tint-warning';
+        vivas = '⛔ PROHIBIR BCG!';
+        sangre = 'Estándar';
+        test = 'DHR-123 + RAN + CD11/CD18';
+        lines.push('<strong>🟠 COMPARTIMENTO FAGOCITARIO (UC p. 233):</strong> sospechar <strong>Enfermedad Granulomatosa Crónica (EGC)</strong> ante abscesos profundos por catalasa+ (<em>S. aureus</em>, <em>Serratia</em>, <em>Burkholderia</em>, <em>Aspergillus</em>) → pedir <strong>test estallido respiratorio DHR-123</strong>.');
+        lines.push('<strong>Claves adicionales:</strong> caída tardía del cordón (&gt;3–4 sem) + leucocitosis extrema sin pus = <strong>LAD (CD18)</strong>. Neutrófilos &lt;500 + úlceras orales/sepsis = <strong>Neutropenia congénita (ELANE)</strong>.');
+        lines.push('<strong>Seguridad y manejo:</strong> <strong>NO administrar BCG</strong> en EGC; profilaxis con <strong>cotrimoxazol + itraconazol</strong> ± IFN-γ; cura con TPH.');
+      } else if (pat === 'comp') {
+        comp = 'Defectos del Complemento (C5–C9 / C3)';
+        cCls = 'txt-primary';
+        boxCls = 'tint-primary';
+        vivas = 'Permitidas según PNI';
+        sangre = 'Estándar';
+        test = 'CH50 y AH50 (NO solo C3/C4!)';
+        lines.push('<strong>🔵 DEFECTO DEL COMPLEMENTO (UC p. 234):</strong> infecciones invasoras recurrentes por <em>Neisseria meningitidis</em> orientan a déficit de componentes terminales <strong>C5–C9</strong>.');
+        lines.push('<strong>Estudio clave:</strong> solicitar <strong>CH50 y AH50</strong> (cercanos a cero en déficit real; C3/C4 normales NO descartan!). Manejo: <strong>vacunación meningocócica (ACWY + B)</strong>, neumocócica/Hib y profilaxis antibiótica.');
+      } else if (pat === 'msmd') {
+        comp = 'Inmunidad Innata (MSMD · Eje IL-12/IFN-γ)';
+        cCls = 'txt-error';
+        boxCls = 'tint-error';
+        vivas = '⛔ PROHIBIR BCG!';
+        sangre = 'Estándar';
+        test = 'Genética eje IL-12/IFN-γ (IL12RB1)';
+        lines.push('<strong>🚨 SUSCEPTIBILIDAD MENDELIANA A MICOBACTERIAS (UC p. 233–234):</strong> BCGitis regional o diseminada con estudio inmune estándar (hemograma, Ig, LT) normal! En 60% la variante es en <strong>IL12RB1</strong>.');
+        lines.push('<strong>Prevención familiar:</strong> ante antecedente de hermano con MSMD, <strong>postergar vacuna BCG al nacer</strong> hasta descartar diagnóstico.');
+      } else {
+        comp = lab === 'iglow' ? 'Humoral Grave (XLA Bruton / IDCV)' : 'Inmunidad Humoral (Anticuerpos)';
+        lines.push('<strong>🔵 COMPARTIMENTO HUMORAL (~50–60% de EII · UC pp. 230–232):</strong> debut &gt;6 meses (caída IgG materna) con sinusitis/OMA/neumonía por encapsulados y diarrea por <em>Giardia</em>.');
+        lines.push('<strong>Claves diagnósticas:</strong> en varón 6–12 m sin amígdalas ni ganglios + LB &lt;1% = <strong>Agammaglobulinemia Bruton (XLA, gen BTK)</strong>. En &gt;2 a con IgG↓ + IgA/IgM↓ + falla vacunal = <strong>IDCV</strong>. Si Ig normales + falla Pneumo23 = <strong>DAE</strong>.');
+        lines.push('<strong>Tratamiento:</strong> <strong>IGIV 400 mg/kg c/3–4 sem</strong> (o IGSC 100 mg/kg/sem) buscando <strong>IgG valle &gt;500 mg/dL</strong> + profilaxis antibiótica si necesario; evitar polio oral y vacunas vivas en déficit humoral grave.');
+      }
+
+      document.getElementById('cpTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Compartimento Líder</div><div class="stat-val ${cCls}">${comp}</div><div class="txt-muted">IUIS 2024 / UC</div></div>
+        <div class="stat-tile"><div class="txt-muted">Examen Clave</div><div class="stat-val txt-primary">${test}</div><div class="txt-muted">Cuantitativo + funcional</div></div>
+        <div class="stat-tile"><div class="txt-muted">Vacunas Vivas</div><div class="stat-val ${vivas.includes('PROHIB') ? 'txt-error' : 'txt-warning'}">${vivas}</div><div class="txt-muted">BCG / Rotavirus / SRP</div></div>
+        <div class="stat-tile"><div class="txt-muted">Hemoderivados</div><div class="stat-val ${sangre.includes('IRRAD') ? 'txt-error' : 'txt-success'}">${sangre}</div><div class="txt-muted">Prevención EICH-T</div></div>
+      `;
+      const plan = document.getElementById('cpPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 ORIENTACIÓN Y SEGURIDAD: ${comp}</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['jmEdad','jmEnv','jm1','jm2','jm3','jm4','jm5','jm6','jm7','jm8','jm9','jm10','jmOport'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcJm);
+      document.getElementById(id).addEventListener('change', calcJm);
+    });
+    ['cpPat','cpLab'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcComp);
+      document.getElementById(id).addEventListener('change', calcComp);
+    });
+    calcJm();
+    calcComp();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 2 meses y medio es hospitalizado por neumonía intersticial hipoxemiante con PCR positiva para Pneumocystis jirovecii, candidiasis oral extensa refractaria y diarrea crónica con mal incremento ponderal. Recibió BCG al nacer y presenta úlcera persistente con adenopatía axilar supurada. Hemograma: Hb 7,8 g/dL, GB 3.100/mm³ con recuento absoluto de linfocitos de 420/mm³; Rx tórax sin sombra tímica; PCR VIH negativa. Requiere transfusión de glóbulos rojos. ¿Cuál es el diagnóstico y la medida transfusional/vacunal OBLIGATORIA?',
+        options: [
+          'Agammaglobulinemia ligada al X; transfundir glóbulos rojos estándar y completar vacuna rotavirus al alta.',
+          'Inmunodeficiencia Combinada Severa (SCID); transfundir ÚNICAMENTE glóbulos rojos irradiados y CMV-negativos, PROHIBIR toda vacuna viva (rotavirus/SRP), aislamiento protector y derivación urgente para TPH.',
+          'Enfermedad Granulomatosa Crónica; iniciar vitamina C y esperar control a los 6 meses.',
+          'Hipogammaglobulinemia transitoria de la infancia; observar evolución espontánea.'
+        ],
+        correct: 1,
+        explain: 'Lactante <3 meses con P. jirovecii, candidiasis refractaria, BCGitis, linfopenia severa (420/mm³; corte alerta <2.000/mm³ en <3 m, UC p. 229) y ausencia de sombra tímica = SCID (emergencia mortal <1 año sin TPH). Toda transfusión DEBE ser irradiada (previene EICH transfusional fatal) y CMV-negativa, y las vacunas vivas están absolutamente contraindicadas.',
+        errEscenario: 'Lactante 2.5m con P. jirovecii, candidiasis, BCGitis, linfocitos 420/mm3, sin timo y VIH negativo que requiere transfusion',
+        errPerla: 'SCID (<3m con linfocitos <2.000 + oportunistas + sin sombra timica): urgencia TPH; PROHIBIR vacunas vivas y exigir SIEMPRE hemoderivados IRRADIADOS y CMV-negativos'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Lactante varón de 10 meses consulta por 3er episodio de otitis media aguda purulenta en 4 meses y 2 neumonías bacterianas por Streptococcus pneumoniae y Haemophilus influenzae desde los 7 meses de edad. Tuvo un hermano materno que falleció en la infancia por sepsis. Al examen físico llama la atención ausencia casi total de tejido amigdalino y ganglios cervicales no palpables pese a infección activa. Hemograma normal (linfocitos 4.200/mm³), IgG 45 mg/dL, IgA indetectable, IgM 8 mg/dL y linfocitos B CD19+ <0,5%. ¿Cuál es el diagnóstico y su manejo?',
+        options: [
+          'Déficit selectivo de IgA; no requiere tratamiento específico.',
+          'Agammaglobulinemia ligada al X (Enfermedad de Bruton, mutación BTK); iniciar reemplazo crónico con inmunoglobulinas (IGIV 400 mg/kg c/3–4 sem o IGSC) buscando IgG valle >500 mg/dL.',
+          'Síndrome de DiGeorge (del 22q11.2); indicar trasplante tímico inmediato.',
+          'Inmunodeficiencia Común Variable; indicar solo observación hasta los 2 años.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 231: varón que inicia infecciones por bacterias encapsuladas entre 6–12 meses (al caer IgG materna), sin amígdalas ni ganglios palpables, panhipogammaglobulinemia y linfocitos B ausentes (<1%) = Agammaglobulinemia ligada al X (XLA, déficit tirosina quinasa de Bruton BTK). Tratamiento pilar: reemplazo de IgG (IGIV 400 mg/kg c/3–4 sem o IGSC 100 mg/kg/sem) manteniendo valle >500 mg/dL.',
+        errEscenario: 'Varon 10m con infecciones encapsulados desde los 7m, sin amigdalas, IgG/IgA/IgM muy bajas y LB CD19 <0.5%',
+        errPerla: 'Agammaglobulinemia Bruton XLA (BTK): debut 6-12m (nadir IgG materna), hipoplasia amigdalina, LB <1% -> IGIV 400 mg/kg c/3-4 sem meta IgG valle >500 mg/dL'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Preescolar varón de 3 años consulta por segundo absceso hepático piógeno en 1 año (cultivo positivo para Staphylococcus aureus), antecedente de neumonía necrotizante por Serratia marcescens y adenitis cervical crónica con granulomas no caseificantes. Hemograma con recuento normal de linfocitos y neutrófilos, IgG/IgA/IgM elevadas y test de VIH negativo. ¿Qué enfermedad sospecha y qué examen confirma el diagnóstico?',
+        options: [
+          'Déficit de complemento C5–C9; solicitar CH50.',
+          'Enfermedad Granulomatosa Crónica (defecto NADPH oxidasa); solicitar prueba de estallido respiratorio con dihidrorodamina (DHR-123) y manejo con profilaxis cotrimoxazol + itraconazol.',
+          'Déficit de adhesión leucocitaria (LAD); solicitar CD18.',
+          'Síndrome de Wiskott-Aldrich; solicitar estudio de proteína WAS.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 233: abscesos profundos viscerales/cutáneos, granulomas e infecciones recurrentes por bacterias catalasa positivas (S. aureus, Serratia, Burkholderia, Klebsiella) y hongos (Aspergillus) con recuento de neutrófilos e Ig normales/altos = Enfermedad Granulomatosa Crónica (EGC). Se confirma mediante test de estallido respiratorio DHR-123 (ausente/disminuido) y requiere profilaxis con cotrimoxazol + itraconazol ± IFN-γ (cura: TPH).',
+        errEscenario: 'Preescolar 3a con abscesos hepaticos por S. aureus, neumonia por Serratia, granulomas e Ig/neutrofilos normales',
+        errPerla: 'Enfermedad Granulomatosa Cronica (NADPH oxidasa): bacterias catalasa+ (S. aureus, Serratia, Burkholderia) + Aspergillus -> confirmar con test DHR-123 + profilaxis cotrimoxazol/itraconazol'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Escolar de 11 años es hospitalizado por segundo episodio de meningitis meningocócica invasora por Neisseria meningitidis (el primero fue a los 8 años). Crecimiento normal, sin otras infecciones respiratorias ni cutáneas. Hemograma, IgG, IgA, IgM, subpoblaciones linfocitarias, C3 y C4 resultan completamente normales. ¿Cuál es el examen de laboratorio más adecuado para continuar el estudio?',
+        options: [
+          'Descartar inmunodeficiencia del complemento porque C3 y C4 están normales.',
+          'Solicitar actividad hemolítica total del complemento (CH50 y AH50) por alta sospecha de déficit de componentes terminales (C5–C9).',
+          'Solicitar test de estallido respiratorio DHR-123.',
+          'Solicitar medición de subclases de IgG (IgG1–IgG4).'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 228 y 234: infecciones invasoras recurrentes por Neisseria spp. son la firma clásica del déficit de componentes terminales del complemento (C5–C9, complejo de ataque a membrana). C3 y C4 normales NO descartan defectos del complemento; el tamizaje funcional obligado es CH50 (vía clásica) y AH50 (vía alterna), que resultan cercanos a cero en el déficit real.',
+        errEscenario: 'Escolar 11a con 2 episodios de meningitis por N. meningitidis con hemograma, Ig, C3 y C4 normales',
+        errPerla: 'Infecciones recurrentes por Neisseria spp.: sospechar deficit C5-C9 -> C3 y C4 normales NO lo descartan; solicitar CH50 y AH50 (cercanos a cero) + vacunar meningococo'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Preescolar de 2 años y 8 meses que ingresó a sala cuna hace 8 meses es traído por sus padres preocupados porque ha presentado 7 resfríos comunes y 1 bronquitis obstructiva viral leve en el último año, todos entre mayo y septiembre, que cedieron sin antibióticos. Entre episodios está completamente sano, sin diarrea ni otitis, con peso y talla en percentil 60 y sin antecedentes familiares de inmunodeficiencias. Según el Manual UC (Dr. R. Hoyos), ¿cuál es la conducta más adecuada?',
+        options: [
+          'Solicitar inmediatamente subpoblaciones linfocitarias, CH50, DHR-123 y secuenciación genética.',
+          'Iniciar profilaxis con amoxicilina diaria y suspender la vacunación PNI.',
+          'Tranquilizar y educar a los padres: ≥6 IRA virales/año en preescolar con sala cuna, buen crecimiento y recuperación completa es un patrón inmunocompetente esperable; controlar factores ambientales (tabaquismo pasivo) y evaluar eventual alergia respiratoria.',
+          'Indicar reemplazo empírico con IGIV 400 mg/kg cada 4 semanas.'
+        ],
+        correct: 2,
+        explain: 'Manual UC pp. 221–224: en los primeros años (especialmente tras ingreso a sala cuna), presentar 6 o más infecciones respiratorias altas virales/año en otoño-invierno, con respuesta habitual, estado intercrítico sano y crecimiento normal es propio de un niño inmunocompetente y no cumple señales de alarma de Jeffrey Modell. Se deben intervenir factores ambientales modificables (tabaquismo pasivo) y evitar estudios costosos innecesarios.',
+        errEscenario: 'Preescolar 2a8m en sala cuna con 7 resfrios virales en invierno, sin ATB, sano interepisodios y crecimiento p60',
+        errPerla: '6 o mas IRA virales/ano en preescolar en sala cuna con crecimiento normal y recuperacion completa = inmunocompetente (UC p.221); NO sobre-estudiar y controlar tabaquismo pasivo/alergia'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Inmunodeficiencias primarias (HOSP-56)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-56" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "HOSP-56";
+  var SHEET_TITLE = "Inmunodeficiencias primarias";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

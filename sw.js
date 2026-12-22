@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-399213ab";
+const CACHE_NAME = "eunacom-fichas-v2-49e49088";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -66,6 +66,20 @@ const PRECACHE_URLS = [
   "./Sindrome%20purpurico.html",
   "./Aspiracion%20de%20cuerpo%20extrano.html",
   "./Maltrato%20infantil.html",
+  "./Vasculitis%20Kawasaki%20y%20PSH.html",
+  "./Mesenquimopatias%20AIJ%20y%20LES.html",
+  "./Inmunodeficiencias%20primarias.html",
+  "./Infeccion%20por%20VIH%20en%20pediatria.html",
+  "./Leucemias%20pediatricas.html",
+  "./Linfomas%20pediatricos.html",
+  "./Tumores%20solidos%20pediatricos.html",
+  "./Tumores%20del%20SNC%20pediatricos.html",
+  "./Trastornos%20de%20la%20coagulacion.html",
+  "./Fibrosis%20quistica.html",
+  "./Enfermedad%20pulmonar%20cronica.html",
+  "./Arritmias%20pediatricas.html",
+  "./Endocarditis%20infecciosa%20pediatrica.html",
+  "./Ideacion%20suicida%20en%20pediatria.html",
   "./Atencion%20inmediata%20del%20RN.html",
   "./Cuidados%20del%20RN%20en%20Puerperio.html",
   "./Reanimacion%20neonatal%20NRP%202025.html",

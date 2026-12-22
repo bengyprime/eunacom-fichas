@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-64" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Dra. D. Valenzuela pp. 21–28; Dra. S. Caussade pp. 283–288) · Jensen 2019 DBP · PIBO 2022/2026 · GES N° 58 Chile" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-64 · Enfermedad Pulmonar Crónica — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-64 · Imp 3</span>
+            <h1>Enfermedad Pulmonar Crónica Pediátrica</h1>
+            <span class="pill pill-round tint-primary txt-primary">Sosp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dra. D. Valenzuela pp. 21–28; Dra. S. Caussade pp. 283–288) · Jensen 2019 DBP · PIBO 2022/2026 · GES N° 58</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 DBP y PIBO (2 Pilares)</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Diagnóstico y Neumonía Rec.</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo, O₂ y Prevención</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor EPC</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave:</strong> La enfermedad pulmonar crónica (EPC) pediátrica en Chile se sostiene en <strong>2 grandes pilares</strong> (además de Fibrosis Quística <code>HOSP-63</code>): <strong>(1) Displasia Broncopulmonar (DBP)</strong> en prematuros <span class="cloze">&lt;32 sem</span> con soporte/O₂ a las <span class="cloze">36 sem EGC</span> (<strong>GES N° 58</strong>) y <strong>(2) Bronquiolitis Obliterante Post-Infecciosa (PIBO)</strong>, clásicamente post-<span class="cloze">Adenovirus</span>, con obstrucción persistente &gt;6 sem refractaria a β₂ y <strong>TCAR en mosaico</strong>. El médico general debe sospechar, estabilizar hipoxemia/nutrición, inmunizar y derivar a Broncopulmonar.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Definición DBP (Jensen 2019)</div>
+            <div class="stat-val txt-primary"><span class="cloze">36 sem EGC</span></div>
+            <div class="txt-xs txt-muted">RNPT &lt;32 sem con soporte/O₂</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta SpO₂ en DBP crónica</div>
+            <div class="stat-val txt-success"><span class="cloze">92–95%</span></div>
+            <div class="txt-xs txt-muted">Previene HTP / cor pulmonale</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">GES Displasia Broncopulm.</div>
+            <div class="stat-val txt-primary"><span class="cloze">GES N° 58</span></div>
+            <div class="txt-xs txt-muted">57 ROP · 58 DBP · 59 Hipoacusia</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Agente N° 1 de PIBO (Chile)</div>
+            <div class="stat-val txt-error"><span class="cloze">Adenovirus</span></div>
+            <div class="txt-xs txt-muted">Serotipos 3, 7, 21 (Cono Sur)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">PIBO: obstrucción + TCAR</div>
+            <div class="stat-val txt-warning"><span class="cloze">&gt;6 sem · Mosaico</span></div>
+            <div class="txt-xs txt-muted">Atrapamiento aéreo; no responde β₂</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Neumonía Recurrente (UC)</div>
+            <div class="stat-val txt-primary"><span class="cloze">≥2/año o ≥3/vida</span></div>
+            <div class="txt-xs txt-muted">Confirmadas con Rx + resolución</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Prevención VRS Prematuro</div>
+            <div class="stat-val txt-success"><span class="cloze">Nirsevimab</span></div>
+            <div class="txt-xs txt-muted">&lt;34 s / &lt;2500 g hasta 24 meses</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Aporte calórico en DBP</div>
+            <div class="stat-val txt-warning"><span class="cloze">120–150 kcal/kg</span></div>
+            <div class="txt-xs txt-muted">Crecimiento alveolar depende nutrición</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Sospecha de EPC / Neumonía Recurrente)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Identifica el contexto basal:</strong> ¿Prematuro <span class="cloze">&lt;32 sem o &lt;1.500 g</span> con O₂/VNI prolongado? → <strong>DBP (GES N° 58)</strong>. ¿Lactante previamente sano tras neumonía/bronquiolitis grave por <strong>Adenovirus</strong> que queda obstructivo/hipoxémico &gt;6 sem? → <strong>PIBO</strong>. ¿≥2 neumonías en 1 año o ≥3 en la vida? → estudiar <strong>neumonía recurrente</strong> (UC p. 283).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Revisa TODAS las radiografías previas (UC p. 287):</strong> Sin radiografía con condensación NO hay diagnóstico de neumonía recurrente. Separa inmediatamente en <strong>localización única</strong> (cuerpo extraño, malformación, síndrome lóbulo medio → broncoscopía/TC) vs <strong>múltiples localizaciones</strong> (asma, FQ, DCP, IDP, aspiración).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Busca banderas de gravedad y daño crónico:</strong> Evalúa oximetría de pulso (basal y sueño/alimentación), hipocratismo digital, deformidad torácica, curva pondoestatural (<strong>EGC hasta los 2 años</strong> en RNPT extremo, UC p. 21) y signos de <strong>hipertensión pulmonar</strong> (R₂ reforzado, hepatomegalia).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Confirma imagenología y estudio dirigido:</strong> En sospecha de <strong>PIBO</strong> el estudio confirmatorio es la <span class="cloze">TC tórax de alta resolución (TCAR)</span> en inspiración/espiración (patrón en mosaico + bronquiectasias). En DBP moderada/grave solicitar <strong>ecocardiograma</strong> (tamizaje de HTP).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Estabiliza, protege contra virus y deriva:</strong> Asegura O₂ domiciliario (meta <strong>SpO₂ 92–95%</strong>), nutrición hipercalórica sin sobrehidratar, prevención VRS (<span class="cloze">Nirsevimab</span> hasta 24 m), vacuna <strong>influenza anual + neumococo</strong>, ambiente 100% libre de humo y derivación a Broncopulmonar Pediátrico.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Tolerar SpO₂ &lt;90–92% en DBP o PIBO domiciliario:</strong> La hipoxemia crónica intermitente (sueño/alimentación) induce vasoconstricción pulmonar → <span class="cloze">hipertensión pulmonar y cor pulmonale</span>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Confundir PIBO post-Adenovirus con "asma mal controlada":</strong> La PIBO tiene obstrucción fija <span class="cloze">sin respuesta significativa a broncodilatadores</span> y crepitaciones persistentes &gt;6–8 sem (UC p. 284).</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Sobrecarga de volumen en lactante con DBP:</strong> Los pulmones con DBP tienen edema intersticial crónico → <span class="cloze">evitar bolos innecesarios y aportes hídricos excesivos</span> en hospitalización.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Descartar cuerpo extraño porque "nadie vio el atoro":</strong> En neumonía recurrente <strong>localizada</strong>, el antecedente de aspiración de cuerpo extraño está <span class="cloze">ausente hasta en 40%</span> (UC p. 284) → broncoscopía rígida!</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Confundir número GES del prematuro:</strong> <strong>GES 57</strong> = Retinopatía (ROP), <span class="cloze">GES 58 = DBP</span>, <strong>GES 59</strong> = Hipoacusia bilateral del prematuro (UC pp. 26 y 28).</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Olvidar vacunar por edad CRONOLÓGICA al prematuro:</strong> El crecimiento y DSM se evalúan por <strong>EGC</strong>, pero las vacunas del PNI se administran siempre según <span class="cloze">edad cronológica</span> (UC p. 23)!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DBP Y PIBO (2 PILARES) ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Pilar 1: Displasia Broncopulmonar (DBP) — Clasificación Jensen 2019 (<code>PMID 30995069</code>)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Fisiopatología de la "Nueva DBP" (Manual UC p. 22)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Detención del desarrollo alveolar y vascular:</strong> el nacimiento &lt;32 sem interrumpe la fase canalicular/sacular; barotrauma/volutrauma, <strong>hiperoxia</strong> e infección/corioamnionitis causan <span class="cloze">hipoplasia alveolar y remodelación microvascular</span>.</li>
+              <li><strong>Consecuencias a mediano plazo:</strong> hiperreactividad bronquial, rehospitalizaciones graves por <span class="cloze">VRS</span> (especialmente primeros <span class="cloze">6 meses</span> post-alta, UC p. 23), restricción de crecimiento extrauterino e <span class="cloze">hipertensión pulmonar</span>.</li>
+              <li><strong>Buen pronóstico alveolar:</strong> la alveologénesis continúa los primeros años → la <strong>nutrición óptima y evitar noxas/humo</strong> permiten el destete gradual de O₂.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Clasificación Basada en Evidencia (Jensen 2019 · A las 36 sem EGC)</div>
+            <p style="margin-top:4px;">En RNPT <span class="cloze">&lt;32 semanas</span> según el <strong>modo de soporte respiratorio a las 36 sem EGC</strong> (sin depender de FiO₂ aislada; mejor predictor de muerte/morbilidad respiratoria a 18–26 m):</p>
+            <ul style="margin-top:4px;">
+              <li><strong>Sin DBP:</strong> sin soporte respiratorio ni O₂ a las 36 sem EGC.</li>
+              <li><strong>Grado 1:</strong> cánula nasal de bajo flujo <span class="cloze">≤2 L/min</span>.</li>
+              <li><strong>Grado 2:</strong> cánula nasal <span class="cloze">&gt;2 L/min</span> o ventilación no invasiva (<strong>CPAP / NIPPV</strong>).</li>
+              <li><strong>Grado 3:</strong> <span class="cloze">ventilación mecánica invasiva (VMI)</span> a las 36 sem EGC.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Pilar 2: Bronquiolitis Obliterante Post-Infecciosa — PIBO (<code>PMID 35562287</code> · <code>PMID 42234623</code>)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-error">Epidemiología y Fisiopatología (Alta Prevalencia en Chile / Cono Sur)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Agente líder:</strong> <span class="cloze">Adenovirus</span> (serotipos 3, 7 y 21, causantes de neumonía necrotizante/grave con UCI/VMI); menos frecuente: <em>Mycoplasma pneumoniae</em>, VRS, influenza, sarampión.</li>
+              <li><strong>Lesión histológica:</strong> inflamación neutrofílica intensa (activación del inflamasoma IL-18/caspasa-1, <code>PMID 42234623</code>) → daño del epitelio bronquiolar → <strong>fibrosis concéntrica subepitelial</strong> que estrecha y oblitera bronquiolos terminales.</li>
+              <li><strong>Secuela funcional:</strong> <strong>obstrucción fija y severa de la vía aérea pequeña</strong> con atrapamiento aéreo crónico y pobre reversibilidad.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Tríada Diagnóstica Clínica-Radiológica y Variante Unilateral</div>
+            <ul style="margin-top:4px;">
+              <li><strong>1. Antecedente:</strong> IRA baja grave (usualmente &lt;2–3 años, hospitalización/VMI por Adenovirus) en niño previamente sano.</li>
+              <li><strong>2. Clínica persistente:</strong> taquipnea, sibilancias, crepitaciones e <strong>hipoxemia &gt;6 semanas</strong> con <span class="cloze">mínima o nula respuesta a broncodilatadores</span>.</li>
+              <li><strong>3. TCAR confirmatoria:</strong> <span class="cloze">patrón de atenuación en mosaico</span> (atrapamiento aéreo en espiración), bronquiectasias, engrosamiento pared bronquial y atelectasias. <em>No requiere biopsia pulmonar si cuadro + TCAR son típicos!</em></li>
+              <li><strong>Síndrome de Swyer-James-MacLeod:</strong> variante <span class="cloze">unilateral</span> (pulmón hipertransparente/hipoplásico unilateral en Rx/TCAR post-infección).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Factores de Riesgo de Neumonía Recurrente y Enfermedad de Base (Manual UC pp. 283–284)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Tabla 1 UC (p. 284): Factores Predisponentes Ambientales y del Huésped</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Prematuridad / DBP:</strong> bajos anticuerpos maternos + respuesta inmune epitelial disminuida.</li>
+              <li><strong>Atopía / Asma:</strong> epitelio inflamado → mayor adherencia microbiana.</li>
+              <li><strong>Tabaquismo intradomiciliario y contaminación:</strong> ↓ actividad fagocítica, ↑ adherencia bacteriana.</li>
+              <li><strong>Sala cuna / hacinamiento:</strong> mayor exposición viral/bacteriana (si niño crece bien y queda asintomático entre episodios → probable "niño sano con mala suerte", UC p. 283).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Tabla 2 UC (p. 284): Signos de Alarma de Enfermedad de Base (69–92% tienen causa)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Historia:</strong> rinosinusitis/OMA desde 1er mes (DCP), inicio brusco (cuerpo extraño), síntomas post-alimentación/decúbito (aspiración/RGE), patógeno inhabitual, muerte familiar precoz.</li>
+              <li><strong>Examen físico:</strong> <span class="cloze">hipocratismo digital</span>, pérdida de peso, deformidad torácica, <span class="cloze">sibilancia monofónica fija</span> (obstrucción localizada!), signos cardíacos o <strong>crepitaciones finas persistentes &gt;8 semanas</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DIAGNÓSTICO Y NEUMONÍA RECURRENTE ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Diagnóstico Diferencial Estructurado de EPC Pediátrica</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Entidad</th>
+                <th>Pista Anamnéstica Clave</th>
+                <th>Imagen / Examen Confirmatorio</th>
+                <th>Respuesta a β₂</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="txt-primary">DBP (GES N° 58)</strong></td>
+                <td>RNPT &lt;32 sem o &lt;1.500 g; requerimiento de O₂/CPAP/VMI a las <strong>36 sem EGC</strong>.</td>
+                <td>Clínico-operacional (Jensen 2019); Rx tórax (hiperinsuflación + bandas); <strong>Ecocardiograma</strong> (buscar HTP).</td>
+                <td>Parcial/variable (si componente HRB).</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-error">PIBO</strong></td>
+                <td>Previamente sano → IRA baja grave por <strong>Adenovirus</strong> → obstrucción + hipoxemia <strong>&gt;6 semanas</strong>.</td>
+                <td><strong>TCAR inspiración/espiración:</strong> <strong>patrón en mosaico</strong> + atrapamiento aéreo + bronquiectasias (biopsia innecesaria).</td>
+                <td><strong>Pobre o nula</strong> (obstrucción fija).</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-warning">Fibrosis Quística (GES N° 51)</strong></td>
+                <td>Íleo meconial, esteatorrea, mal incremento ponderal, pólipos nasales, neumonías multifocales.</td>
+                <td><strong>Test del sudor cuantitativo (Cl⁻ ≥60 mmol/L)</strong> + genética CFTR + elastasa fecal.</td>
+                <td>Escasa / variable.</td>
+              </tr>
+              <tr>
+                <td><strong>Discinesia Ciliar Primaria (DCP)</strong></td>
+                <td>Distrés respiratorio en RNT, rinosinusitis + OMA desde 1er mes; <span class="cloze">50% situs inverso (Kartagener)</span> (UC p. 286).</td>
+                <td><span class="cloze">FeNO nasal muy bajo</span>, microscopía de batido ciliar / electrónica, genética (UC p. 287).</td>
+                <td>Escasa.</td>
+              </tr>
+              <tr>
+                <td><strong>Asma Bronquial</strong></td>
+                <td>Causa <strong>N° 1 de neumonía recurrente</strong> en APS/hospital general (UC p. 285); atopía, episodios con intercrisis sanas.</td>
+                <td><strong>Espirometría</strong> con prueba broncodilatadora (+) o provocación / oscilometría (UC p. 287).</td>
+                <td><strong>Excelente (reversible)</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Estudio de Neumonía Recurrente: Localización Única vs Múltiple (Manual UC pp. 284–288)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">A. Misma Localización Anatómica (Falla de Drenaje Focal)</div>
+            <ul>
+              <li><strong>Obstrucción intraluminal:</strong> <span class="cloze">Cuerpo extraño</span> (causa N° 1 en preescolar; antecedente ausente hasta en <strong>40%</strong>!), tapón mucoso, broncomalacia focal, tumor carcinoide.</li>
+              <li><strong>Compresión extrínseca:</strong> adenopatías (<span class="cloze">TBC</span>, hongos, linfoma), <strong>anillo vascular / sling pulmonar</strong>, cardiomegalia.</li>
+              <li><strong>Síndrome del lóbulo medio (UC p. 284):</strong> bronquio largo, ángulo agudo y sin ventilación colateral → causas N° 1: <span class="cloze">asma y TBC</span>.</li>
+              <li><strong>Malformaciones:</strong> secuestro pulmonar, quiste broncogénico, MAQ.</li>
+              <li><strong>Exámenes clave:</strong> <strong>Fibrobroncoscopía</strong> (o <span class="cloze">broncoscopía rígida</span> si cuerpo extraño) + <strong>TC tórax con contraste</strong> / RMN vascular + PCR/baciloscopía TBC.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">B. Múltiples / Diferentes Localizaciones (Enfermedad Sistémica)</div>
+            <ul>
+              <li><strong>Asma bronquial:</strong> causa global <span class="cloze">N° 1</span> (atelectasias/secreciones confundidas con neumonías, UC p. 285).</li>
+              <li><strong>Aspiración crónica:</strong> trastorno de deglución (neurológicos), RGE severo, <span class="cloze">fístula traqueoesofágica en "H"</span>, hendidura laríngea → <strong>videofluoroscopía de deglución</strong> / endoscopía / pH-metría.</li>
+              <li><strong>Genéticas mucociliares:</strong> <strong>Fibrosis Quística</strong> (test del sudor) y <strong>Discinesia Ciliar Primaria</strong> (FeNO nasal).</li>
+              <li><strong>Inmunodeficiencias (IDP / VIH):</strong> hemograma con linfocitos + cuantificación <strong>IgA, IgG, IgM, IgE</strong> + serología VIH.</li>
+              <li><strong>Otras:</strong> bronquiectasias post-infecciosas (PIBO), cardiopatías con hiperflujo (ECG/Eco), ABPA.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Evaluación Integral del Prematuro con DBP (Manual UC pp. 21–27)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Edad Corregida (EGC) y Curvas (UC pp. 21, 24)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Corrección de edad:</strong> tardío (34–36+6 s) hasta <strong>6 m</strong>; moderado (32–33+6 s) hasta <strong>1 año</strong>; extremo (&lt;32 s) hasta <span class="cloze">2 años EGC</span>.</li>
+              <li><strong>Curvas:</strong> <span class="cloze">Fenton/Intergrowth</span> hasta 40 sem EGC → <strong>OMS por EGC</strong> después de 40 sem.</li>
+              <li><strong>Exámenes óseos/nutricionales:</strong> Ca, P, FA, BUN, ferritina (meta 30–300 ng/mL) y 25-OH-Vit D (25–50 ng/mL) entre 1–3 m y 12 m EGC.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Tamizajes y Especialidades Obligatorias del RNPT (UC pp. 22–27)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Presión arterial:</strong> en todos los controles desde <span class="cloze">1 año EGC</span> (riesgo HTA/ERC por nefrogénesis incompleta).</li>
+              <li><strong>Tríada GES del prematuro (&lt;32 s / &lt;1.500 g):</strong> <strong>GES 57</strong> ROP (oftalmología), <strong>GES 58</strong> DBP (broncopulmonar) y <strong>GES 59</strong> Hipoacusia neurosensorial (ORL).</li>
+              <li><strong>Salud mental cuidadores:</strong> Escala de Edimburgo a los 2 y 6 meses (alto riesgo de depresión postparto/TEPT, UC p. 23).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO, O2 Y PREVENCIÓN ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Manejo Integral de la Displasia Broncopulmonar (DBP · GES N° 58)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Área de Manejo</th>
+                <th>Conducta Recomendada (UC + GES N° 58)</th>
+                <th>Meta / Precauciones Clave</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Oxigenoterapia Domiciliaria</strong></td>
+                <td>Cánula nasal de bajo flujo con saturómetro domiciliario y capacitación familiar (cubierto por <strong>GES N° 58</strong>).</td>
+                <td>Mantener <span class="cloze">SpO₂ 92–95%</span> (vigilia, sueño y alimentación). Suspender O₂ solo tras estudio de saturación continua nocturna normal.</td>
+              </tr>
+              <tr>
+                <td><strong>Nutrición y Crecimiento</strong></td>
+                <td>Aporte hipercalórico <span class="cloze">120–150 kcal/kg/d</span> (leche materna fortificada 2–6% o fórmula prematuro PNAC hasta 17–18%, UC p. 24) + Vit D 400 UI + Fe 2–4 mg/kg + Zn 0,5–1 mg/kg (si LME).</td>
+                <td><strong>"Nutrición es cerebro y pulmón":</strong> el crecimiento somático permite nueva alveologénesis. <em>Ojo UC p. 24:</em> flexibilizar a fórmula inicio al lograr buen catch-up para evitar malnutrición por exceso (~20% a los 2 a).</td>
+              </tr>
+              <tr>
+                <td><strong>Balance Hídrico y Fármacos</strong></td>
+                <td><strong>Evitar sobrecarga hídrica</strong> (limitar fluidos en exacerbaciones). <strong>Diuréticos</strong> (furosemida/hidroclorotiazida-espironolactona) y broncodilatadores solo en subgrupos sintomáticos seleccionados por especialista.</td>
+                <td><strong>NO usar corticoides sistémicos de rutina</strong> en DBP crónica estable (riesgo neurológico y falla de crecimiento). Vigilar <span class="cloze">hipokalemia/nefrocalcinosis</span> si recibe diuréticos crónicos.</td>
+              </tr>
+              <tr>
+                <td><strong>Prevención de Infecciones (PNI Chile)</strong></td>
+                <td><strong>1) Nirsevimab</strong> (anti-VRS, 1 dosis/temporada) hasta los <span class="cloze">24 meses cronológicos</span> en RNPT &lt;34 s y &lt;2.500 g (UC p. 23). <strong>2) PNI por edad cronológica</strong> (incluye PCV dosis extra a los 6 meses en RNPT, UC p. 287). <strong>3) Influenza anual</strong> desde los 6 m + vacunas especiales MINSAL.</td>
+                <td>Retrasar ingreso a sala cuna el primer invierno; lavado estricto de manos; <strong>prohibición absoluta de tabaco intradomiciliario</strong> y evitar contaminación con leña/parafina.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Manejo de Bronquiolitis Obliterante Post-Infecciosa (PIBO · <code>PMID 35562287</code> / <code>PMID 42234623</code>)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Soporte Respiratorio y Nutricional (Pilar Central)</div>
+            <ul>
+              <li><strong>Oxigenoterapia crónica:</strong> meta <span class="cloze">SpO₂ ≥92–94%</span> para prevenir hipertensión pulmonar y falla de crecimiento.</li>
+              <li><strong>Kinesioterapia respiratoria:</strong> drenaje de secreciones (especialmente si coexisten bronquiectasias) + entrenamiento físico supervisado.</li>
+              <li><strong>Nutrición agresiva:</strong> alto gasto energético por trabajo respiratorio crónico (en casos graves puede requerir gastrostomía).</li>
+              <li><strong>Prevención:</strong> vacunas (influenza anual, neumococo, Nirsevimab si elegible) y cero exposición a humo de tabaco.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Terapia Antiinflamatoria / Inmunomoduladora (Por Especialista)</div>
+            <ul>
+              <li><strong>Fase inflamatoria precoz:</strong> <span class="cloze">pulsos mensuales de Metilprednisolona EV</span> (10–30 mg/kg/d × 3 días, por 3–6 meses) o corticoides orales/inhalados para frenar la fibrosis bronquiolar progresiva.</li>
+              <li><strong>Azitromicina antiinflamatoria:</strong> <span class="cloze">10 mg/kg VO 3 veces/semana</span> (reduce inflamación neutrofílica y exacerbaciones en PIBO y bronquiectasias no-FQ).</li>
+              <li><strong>Broncodilatadores (β₂):</strong> prueba terapéutica únicamente si demuestra respuesta clínica/espirométrica; suspender si no hay beneficio.</li>
+              <li><strong>Exacerbaciones infecciosas:</strong> tratar precozmente con ATB (cubriendo <em>H. influenzae</em>, <em>S. pneumoniae</em>, <em>M. catarrhalis</em> y según cultivos).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Criterios de Hospitalización en Urgencia y Complicaciones Crónicas</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-error">Cuándo Hospitalizar a un Paciente con EPC (DBP / PIBO)</div>
+            <ul style="margin-top:4px;">
+              <li>Aumento del requerimiento de O₂ sobre su basal o <strong>SpO₂ &lt;90–92%</strong>.</li>
+              <li>Dificultad respiratoria moderada/severa, apneas o sospecha de infección por <strong>VRS / Adenovirus / Influenza</strong>.</li>
+              <li>Intolerancia alimentaria, deshidratación o signos de <strong>insuficiencia cardíaca derecha (cor pulmonale)</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Complicaciones a Vigilar en Seguimiento Especializado</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Hipertensión pulmonar (HTP):</strong> tamizar con <span class="cloze">ecocardiograma</span> (en DBP grado 2–3 y PIBO hipoxémica); es el mayor predictor de mortalidad.</li>
+              <li><strong>Desnutrición y talla baja</strong>, reflujo gastroesofágico/aspiración silenciosa y <strong>osteopenia del prematuro</strong>.</li>
+              <li><strong>Limitación ventilatoria persistente</strong> hasta la adultez (riesgo de EPOC precoz en adultos jóvenes ex-DBP/PIBO).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: DBP Jensen 2019 (GES 58) &amp; Neumonía Recurrente / PIBO</div>
+          <div class="seg-group">
+            <button id="btnModeDbp" type="button" class="btn-active">A. Clasificador DBP (Jensen 2019)</button>
+            <button id="btnModePibo" type="button">B. Algoritmo Neumonía Rec. / PIBO</button>
+          </div>
+        </div>
+
+        <!-- MODO A: DBP JENSEN 2019 -->
+        <div id="modeDbpBox" class="stack-sm">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Edad Gestacional al nacer (semanas)</label>
+              <input id="dbpEg" type="number" min="23" max="36" step="1" value="28" />
+            </div>
+            <div>
+              <label class="fw-semi">Peso de Nacimiento (gramos)</label>
+              <input id="dbpPn" type="number" min="450" max="3000" step="50" value="1050" />
+            </div>
+            <div>
+              <label class="fw-semi">Soporte respiratorio a las 36 sem EGC</label>
+              <select id="dbpSup">
+                <option value="none">Sin O₂ ni soporte respiratorio</option>
+                <option value="low" selected>Cánula nasal ≤2 L/min</option>
+                <option value="high">Cánula nasal &gt;2 L/min o VNI (CPAP / NIPPV)</option>
+                <option value="vmi">Ventilación mecánica invasiva (VMI)</option>
+              </select>
+            </div>
+          </div>
+          <div class="subcard">
+            <label class="check-row"><input id="dbpHtp" type="checkbox" /><span>Sospecha de hipertensión pulmonar (desaturaciones frecuentes, R₂ reforzado o eco alterada)</span></label>
+            <label class="check-row"><input id="dbpCrec" type="checkbox" /><span>Mal incremento ponderal / estancamiento en curva OMS por EGC</span></label>
+          </div>
+          <div id="dbpTiles" class="grid grid-4"></div>
+          <div id="dbpPlan" class="box-tint tint-primary stack-sm"></div>
+        </div>
+
+        <!-- MODO B: NEUMONIA RECURRENTE / PIBO -->
+        <div id="modePiboBox" class="stack-sm hidden">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Presentación Principal</label>
+              <select id="nrTipo">
+                <option value="pibo" selected>Obstrucción + hipoxemia &gt;6 sem post-IRA grave (Adenovirus)</option>
+                <option value="local">Neumonía recurrente SIEMPRE en el mismo lóbulo/segmento</option>
+                <option value="multi">Neumonía recurrente en MÚLTIPLES localizaciones</option>
+                <option value="sano">2 neumonías en sala cuna, intercrisis 100% sano y crece normal</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Respuesta a broncodilatadores (β₂)</label>
+              <select id="nrB2">
+                <option value="nula" selected>Pobre o nula (obstrucción fija)</option>
+                <option value="buena">Buena respuesta clínica / espirométrica</option>
+                <option value="na">No aplica / sin sibilancias</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Hallazgo Clave Asociado</label>
+              <select id="nrClave">
+                <option value="ninguno" selected>Sin otros hallazgos focales</option>
+                <option value="ce">Inicio brusco / sibilancia monofónica fija / preescolar</option>
+                <option value="fq">Esteatorrea, prolapso rectal o desnutrición</option>
+                <option value="dcp">OMA/sinusitis desde 1er mes o situs inverso</option>
+                <option value="neuro">Daño neurológico / tos al alimentarse</option>
+              </select>
+            </div>
+          </div>
+          <div id="piboTiles" class="grid grid-4"></div>
+          <div id="piboPlan" class="box-tint tint-warning stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC vs EUNACOM / Jensen 2019 / MINSAL Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto de Decisión</th>
+                <th class="only-uc">Criterio Manual UC 3ª Ed. (pp. 21–28, 283–288)</th>
+                <th class="only-eunacom">Actualización EUNACOM / Jensen 2019 / PNI 2026</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Definición y Severidad de DBP</strong></td>
+                <td class="only-uc">Clásicamente O₂ &gt;28 días (en seguimiento del prematuro UC p. 22–26 se integra con GES DBP, nutrición, PA desde 1 año EGC y neurodesarrollo).</td>
+                <td class="only-eunacom"><strong>Jensen 2019 (<code>PMID 30995069</code>):</strong> clasifica DBP en RNPT &lt;32 sem únicamente según <strong>modo de soporte a las 36 sem EGC</strong> (Grado 1 ≤2 L/min; Grado 2 &gt;2 L/min o VNI; Grado 3 VMI), mejor predictor de morbilidad.</td>
+              </tr>
+              <tr>
+                <td><strong>Prevención de VRS en Prematuro / DBP</strong></td>
+                <td class="only-uc">Dra. Valenzuela (p. 23): documenta la transición desde Palivizumab mensual (2019–2023) a <strong>Nirsevimab universal (desde 2024)</strong>.</td>
+                <td class="only-eunacom"><strong>PNI Chile 2026 / EUNACOM:</strong> <strong>Nirsevimab</strong> (1 dosis/temporada) para todos los &lt;6 meses y grupo alto riesgo (<strong>RNPT &lt;34 sem y &lt;2.500 g o DBP/cardiopatía</strong>) hasta los <strong>24 meses cronológicos</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Garantías GES del Prematuro (&lt;32 s / &lt;1.500 g)</strong></td>
+                <td class="only-uc">Manual UC pp. 26 y 28: enumera exactamente las 3 GES del prematuro: <strong>57 ROP · 58 DBP · 59 Hipoacusia bilateral</strong>.</td>
+                <td class="only-eunacom"><strong>Trampa frecuente EUNACOM:</strong> no confundir GES 58 (DBP) con GES 59 (Hipoacusia del prematuro). Activar <strong>GES N° 58</strong> garantiza O₂ domiciliario, controles y rehabilitación.</td>
+              </tr>
+              <tr>
+                <td><strong>Confirmación de PIBO post-Adenovirus</strong></td>
+                <td class="only-uc">En sospecha de daño crónico post-infeccioso o crepitaciones &gt;8 semanas → derivación a broncopulmonar pediátrico e imagenología avanzada (TC).</td>
+                <td class="only-eunacom"><strong>PIBO Reviews (<code>PMID 35562287</code>, <code>PMID 42234623</code>):</strong> diagnóstico clínico + <strong>TCAR con patrón en mosaico</strong> (atrapamiento aéreo espiratorio) y bronquiectasias → <strong>NO requiere biopsia pulmonar</strong> salvo duda diagnóstica severa.</td>
+              </tr>
+              <tr>
+                <td><strong>Vacuna Neumocócica en Prematuro y EPC</strong></td>
+                <td class="only-uc">Dra. Caussade (p. 287): PNI incluye conjugada 2, 4 y 12 m + <strong>dosis adicional a los 6 meses en prematuros</strong> (y PCV23 reservada en Chile para ≥65 a).</td>
+                <td class="only-eunacom"><strong>PNI 2026 Chile:</strong> aplicar calendario siempre por <strong>edad cronológica</strong> (no corregir vacunas!), dosis extra 6 m en RNPT, influenza anual y vacunas especiales MINSAL en EPC.</td>
+              </tr>
+              <tr>
+                <td><strong>Estudio de Neumonía Recurrente en APS</strong></td>
+                <td class="only-uc">Dra. Caussade (pp. 283, 288): exige <strong>radiografías que confirmen ≥2 en 1 año o ≥3 en la vida</strong>; si el niño está sano entre episodios y crece normal, no sobrestudiar; <strong>asma</strong> es la causa N° 1.</td>
+                <td class="only-eunacom"><strong>Enfoque EUNACOM:</strong> siempre separar <strong>localización única</strong> (descartar cuerpo extraño — 40% sin historia! — con broncoscopía) vs <strong>múltiple</strong> (asma, FQ, DCP, IDP, aspiración).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> Jensen EA et al. Diagnosis of Bronchopulmonary Dysplasia in Very Preterm Infants <em>Am J Respir Crit Care Med</em> 2019 (<code>PMID 30995069</code>) · Post-infectious Bronchiolitis Obliterans in Children <em>Paediatr Respir Rev</em> 2022 (<code>PMID 35562287</code>) · PIBO Pathogenesis &amp; Treatment Strategies <em>Curr Opin Pediatr</em> 2026 (<code>PMID 42234623</code>) · Manual de Pediatría UC 3ª Ed. (2024) pp. 21–28 y 283–288 · Decreto GES N° 58 Chile.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-64 · Imp 3)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeDbp = document.getElementById('btnModeDbp');
+    const btnModePibo = document.getElementById('btnModePibo');
+    const modeDbpBox = document.getElementById('modeDbpBox');
+    const modePiboBox = document.getElementById('modePiboBox');
+    btnModeDbp.addEventListener('click', () => {
+      btnModeDbp.classList.add('btn-active'); btnModePibo.classList.remove('btn-active');
+      modeDbpBox.classList.remove('hidden'); modePiboBox.classList.add('hidden');
+    });
+    btnModePibo.addEventListener('click', () => {
+      btnModePibo.classList.add('btn-active'); btnModeDbp.classList.remove('btn-active');
+      modePiboBox.classList.remove('hidden'); modeDbpBox.classList.add('hidden');
+    });
+
+    function calcDbp() {
+      const eg = Math.max(23, Math.min(36, parseInt(document.getElementById('dbpEg').value, 10) || 28));
+      const pn = Math.max(450, Math.min(3000, parseInt(document.getElementById('dbpPn').value, 10) || 1050));
+      const sup = document.getElementById('dbpSup').value;
+      const htp = document.getElementById('dbpHtp').checked;
+      const crec = document.getElementById('dbpCrec').checked;
+
+      const gesElig = (eg < 32 || pn < 1500) && sup !== 'none';
+      const nirsElig = (eg < 34 && pn < 2500) || sup !== 'none';
+      let grado = 'Sin DBP';
+      let cls = 'txt-success';
+      let box = 'tint-success';
+      let eco = 'Según clínica';
+      const lines = [];
+
+      if (sup === 'vmi') {
+        grado = 'DBP Grado 3 (Severa)';
+        cls = 'txt-error';
+        box = 'tint-error';
+        eco = 'Eco HTP OBLIGATORIA';
+        lines.push('<strong>🚨 DBP GRADO 3 (Jensen 2019 · VMI a 36 sem EGC):</strong> altísimo riesgo de mortalidad, hipertensión pulmonar y traqueostomía/ventilación crónica. Manejo en UCIN + Broncopulmonar + Cardiología.');
+      } else if (sup === 'high') {
+        grado = 'DBP Grado 2 (Moderada)';
+        cls = 'txt-warning';
+        box = 'tint-warning';
+        eco = 'Eco HTP recomendada';
+        lines.push('<strong>🟠 DBP GRADO 2 (Jensen 2019 · &gt;2 L/min o VNI a 36 sem EGC):</strong> alto riesgo de rehospitalización y HTP. Solicitar <strong>ecocardiograma</strong> de tamizaje HTP y planificar transición segura a O₂ domiciliario.');
+      } else if (sup === 'low') {
+        grado = 'DBP Grado 1 (Leve)';
+        cls = 'txt-primary';
+        box = 'tint-primary';
+        eco = 'Si desaturación / signos HTP';
+        lines.push('<strong>🔵 DBP GRADO 1 (Jensen 2019 · Cánula ≤2 L/min a 36 sem EGC):</strong> mantener O₂ domiciliario con meta <strong>SpO₂ 92–95%</strong> (vigilia, sueño y alimentación) hasta estudio nocturno normal.');
+      } else {
+        lines.push('<strong>✅ SIN DBP A LAS 36 SEM EGC:</strong> mantener programa de seguimiento de prematuro (UC pp. 22–27), evaluando crecimiento/DSM por EGC y presión arterial desde 1 año EGC.');
+      }
+
+      if (gesElig) {
+        lines.push('<strong>GES N° 58 Chile ACTIVO:</strong> cumple criterio (&lt;32 sem o &lt;1.500 g + DBP) → garantiza O₂ domiciliario, controles de especialidad y seguimiento (recordar además GES 57 ROP y GES 59 Hipoacusia).');
+      } else if (sup !== 'none') {
+        lines.push('<strong>Nota GES:</strong> la clasificación Jensen 2019 y GES N° 58 se definen clásicamente en &lt;32 sem / &lt;1.500 g; si EG ≥32 sem con O₂ crónico estudiar otras causas de EPC + derivar a Broncopulmonar.');
+      }
+
+      lines.push(`<strong>Prevención VRS y Vacunas (UC pp. 23, 287):</strong> ${nirsElig ? '<strong>Nirsevimab</strong> 1 dosis/temporada hasta los 24 meses cronológicos' : 'Nirsevimab universal si &lt;6 meses'} + PNI por <strong>edad cronológica</strong> (dosis extra PCV a los 6 m si RNPT) + influenza anual desde 6 m.`);
+      if (crec) lines.push('<strong>Nutrición:</strong> ajustar a <strong>120–150 kcal/kg/d</strong> (fortificación LM 2–6% o fórmula prematuro PNAC hasta 17–18%), controlar Ca/P/FA/BUN/ferritina y 25-OH-Vit D.');
+      if (htp) lines.push('<strong>🚨 ALERTA HTP:</strong> asegurar SpO₂ estricta ≥92–95% (evitar episodios hipoxémicos), derivación urgente a Cardiología Pediátrica + ecocardiograma.');
+
+      document.getElementById('dbpTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Jensen 2019 (36 s EGC)</div><div class="stat-val ${cls}">${grado}</div><div class="txt-muted">EG ${eg} s · PN ${pn} g</div></div>
+        <div class="stat-tile"><div class="txt-muted">Garantía GES Chile</div><div class="stat-val txt-primary">${gesElig ? 'GES N° 58' : 'Seguimiento RNPT'}</div><div class="txt-muted">&lt;32 s o &lt;1.500 g</div></div>
+        <div class="stat-tile"><div class="txt-muted">Meta SpO₂ / HTP</div><div class="stat-val txt-success">${sup === 'none' ? '≥95% ambiental' : '92–95% (O₂)'}</div><div class="txt-muted">${eco}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Prevención VRS</div><div class="stat-val txt-primary">${nirsElig ? 'Nirsevimab ≤24 m' : 'Nirsevimab <6 m'}</div><div class="txt-muted">PNI edad cronológica</div></div>
+      `;
+      const plan = document.getElementById('dbpPlan');
+      plan.className = `box-tint ${box} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 PLAN DE SEGUIMIENTO: ${grado.toUpperCase()}</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcPibo() {
+      const tipo = document.getElementById('nrTipo').value;
+      const b2 = document.getElementById('nrB2').value;
+      const clave = document.getElementById('nrClave').value;
+
+      let dx = 'Sospecha PIBO Post-Infecciosa';
+      let ex = 'TCAR inspiración/espiración';
+      let cls = 'txt-error';
+      let box = 'tint-error';
+      let tx = 'O₂ + KTR + Broncopulmonar';
+      const lines = [];
+
+      if (tipo === 'sano') {
+        dx = 'Niño Sano con Exposición Ambiental';
+        ex = 'Revisar Rx previas; no sobrestudiar';
+        cls = 'txt-success';
+        box = 'tint-success';
+        tx = 'Control + vacunas + sin humo';
+        lines.push('<strong>✅ PROBABLE NIÑO SANO (Manual UC pp. 283, 287):</strong> si responde rápido a ATB, tiene intercrisis completamente asintomáticas, crecimiento normal y examen físico normal, el factor sala cuna/hacinamiento explica recurrencias sin requerir estudio invasivo. Descartar asma si sibilancias.');
+      } else if (tipo === 'pibo') {
+        lines.push('<strong>🚨 SOSPECHA DE BRONQUIOLITIS OBLITERANTE POST-INFECCIOSA (PIBO):</strong> obstrucción crónica &gt;6 semanas post-IRA grave (especialmente <strong>Adenovirus</strong>) con hipoxemia y <strong>pobre respuesta a β₂</strong>.');
+        lines.push('<strong>Confirmación:</strong> <strong>TC tórax de alta resolución (TCAR)</strong> mostrando <strong>patrón en mosaico</strong>, atrapamiento aéreo y bronquiectasias (NO requiere biopsia si es típico).');
+        lines.push('<strong>Manejo inicial y derivación:</strong> O₂ domiciliario (meta ≥92–94%), KTR, nutrición hipercalórica, vacunas y derivación urgente a Broncopulmonar (evaluar pulsos metilprednisolona en fase precoz + azitromicina 3×/sem).');
+      } else if (tipo === 'local') {
+        dx = clave === 'ce' ? 'Cuerpo Extraño / Obstrucción Focal' : 'Alteración Anatómica Localizada';
+        ex = clave === 'ce' ? 'Broncoscopía Rígida URGENTE' : 'Fibrobroncoscopía + TC contraste';
+        cls = 'txt-warning';
+        box = 'tint-warning';
+        tx = 'Resolver obstrucción / Derivar';
+        lines.push('<strong>🟠 NEUMONÍA RECURRENTE LOCALIZADA (Manual UC pp. 284–287):</strong> indica obstrucción intraluminal, compresión externa o malformación estructural focal.');
+        lines.push('<strong>Prioridad N° 1 en preescolar:</strong> descartar <strong>cuerpo extraño endobronquial</strong> (antecedente ausente hasta en 40%!) → <strong>broncoscopía rígida</strong> para extracción. Si sospecha malformación/anillo vascular → TC con contraste o RMN. Si adenopatías/lóbulo medio → descartar <strong>TBC</strong>.');
+      } else {
+        dx = 'Neumonía Recurrente Multifocal (Sistémica)';
+        ex = 'Estudio escalonado dirigido';
+        cls = 'txt-primary';
+        box = 'tint-primary';
+        tx = 'Según causa + Broncopulmonar';
+        if (b2 === 'buena' && clave === 'ninguno') {
+          dx = 'Asma Bronquial (Causa N° 1)';
+          ex = 'Espirometría + prueba β₂';
+          lines.push('<strong>🔵 ASMA BRONQUIAL (UC p. 285):</strong> causa más frecuente de neumonías recurrentes en distintos lóbulos; solicitar espirometría con broncodilatador e iniciar controlador (CSI) si confirma.');
+        } else if (clave === 'fq') {
+          dx = 'Sospecha Fibrosis Quística';
+          ex = 'Test del Sudor + Genética CFTR';
+          lines.push('<strong>🔎 FIBROSIS QUÍSTICA (UC p. 286):</strong> solicitar <strong>Test del sudor cuantitativo</strong> + elastasa fecal y derivar a centro GES N° 51.');
+        } else if (clave === 'dcp') {
+          dx = 'Sospecha Discinesia Ciliar Primaria';
+          ex = 'FeNO nasal + Batido Ciliar';
+          lines.push('<strong>🔎 DISCINESIA CILIAR PRIMARIA (UC pp. 286–287):</strong> OMA/sinusitis desde el 1er mes (50% Kartagener con situs inverso) → solicitar <strong>FeNO nasal</strong>, microscopía ciliar y Rx/TC.');
+        } else if (clave === 'neuro') {
+          dx = 'Síndrome Aspirativo Crónico';
+          ex = 'Videofluoroscopía de Deglución';
+          lines.push('<strong>🔎 ASPIRACIÓN A VÍA AÉREA (UC pp. 285–287):</strong> causa líder en pacientes neurológicos; solicitar <strong>videofluoroscopía de deglución</strong> y descartar RGE severo o fístula TE en "H".');
+        } else {
+          lines.push('<strong>🔎 ESTUDIO MULTIFOCAL (UC p. 287):</strong> descartar asma (espirometría), <strong>FQ</strong> (test del sudor), <strong>IDP/VIH</strong> (hemograma + IgA/G/M/E + VIH), <strong>DCP</strong> (FeNO nasal) y cardiopatías (ECG/Eco).');
+        }
+      }
+
+      document.getElementById('piboTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Sospecha Líder</div><div class="stat-val ${cls}">${dx}</div><div class="txt-muted">Manual UC pp. 284–287</div></div>
+        <div class="stat-tile"><div class="txt-muted">Examen Clave</div><div class="stat-val txt-primary">${ex}</div><div class="txt-muted">Confirmación dirigida</div></div>
+        <div class="stat-tile"><div class="txt-muted">Respuesta β₂</div><div class="stat-val txt-warning">${b2 === 'nula' ? 'Fija / Nula' : b2 === 'buena' ? 'Reversible' : 'N/A'}</div><div class="txt-muted">Clave PIBO vs Asma</div></div>
+        <div class="stat-tile"><div class="txt-muted">Manejo Base</div><div class="stat-val txt-success">${tx}</div><div class="txt-muted">Derivar si crónica</div></div>
+      `;
+      const plan = document.getElementById('piboPlan');
+      plan.className = `box-tint ${box} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 ENFOQUE DIAGNÓSTICO: ${dx.toUpperCase()}</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['dbpEg','dbpPn','dbpSup','dbpHtp','dbpCrec'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcDbp);
+      document.getElementById(id).addEventListener('change', calcDbp);
+    });
+    ['nrTipo','nrB2','nrClave'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcPibo);
+      document.getElementById(id).addEventListener('change', calcPibo);
+    });
+    calcDbp();
+    calcPibo();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Recién nacido prematuro extremo de 27+4 semanas y 920 g cursó con EMH que requirió surfactante y VMI por 10 días. Al cumplir las 36 semanas de edad gestacional corregida, persiste dependiente de CPAP nasal (5 cmH₂O) con FiO₂ 0,28 para saturar 93%. Según la clasificación basada en evidencia de Jensen 2019 (PMID 30995069) y la normativa GES chilena, ¿cómo se clasifica y qué garantía debe activarse?',
+        options: [
+          'DBP Grado 1 (leve); activar GES N° 59.',
+          'DBP Grado 2 (moderada, por requerimiento de VNI/CPAP a las 36 sem EGC); activar GES N° 58 (Displasia Broncopulmonar del Prematuro).',
+          'DBP Grado 3 (severa); activar GES N° 51.',
+          'Sin DBP porque la FiO₂ es menor a 0,30.'
+        ],
+        correct: 1,
+        explain: 'Según Jensen 2019 (PMID 30995069), en RNPT <32 sem la gravedad de DBP se define a las 36 sem EGC exclusivamente por el nivel de soporte respiratorio: Grado 1 cánula ≤2 L/min, Grado 2 cánula >2 L/min o VNI (CPAP/NIPPV) y Grado 3 VMI. En Chile la DBP del prematuro (<32 sem o <1.500 g) corresponde a GES N° 58 (GES 57 = ROP; GES 59 = Hipoacusia; Manual UC pp. 26 y 28).',
+        errEscenario: 'RNPT 27+4 sem (920 g) en CPAP nasal a las 36 sem EGC con FiO2 0.28',
+        errPerla: 'DBP Jensen 2019 (36 sem EGC): G1 <=2 L/min, G2 >2 L/min o VNI/CPAP, G3 VMI; en Chile DBP es GES N 58 (no confundir con GES 59 hipoacusia)'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Lactante de 14 meses previamente sano estuvo hospitalizado en UCIP hace 10 semanas por neumonía grave por Adenovirus con requerimiento de VMI por 8 días. Desde el alta persiste con taquipnea, tórax hiperinsuflado, sibilancias y crepitaciones difusas, saturación basal 89% al aire ambiente y nula respuesta clínica a salbutamol. ¿Cuál es el diagnóstico más probable y el examen confirmatorio de elección?',
+        options: [
+          'Asma del lactante; iniciar salbutamol horario y dar de alta sin oxígeno.',
+          'Fibrosis Quística; realizar biopsia pulmonar abierta de inmediato.',
+          'Bronquiolitis Obliterante Post-Infecciosa (PIBO); confirmar con TC de tórax de alta resolución (TCAR) buscando patrón en mosaico y bronquiectasias (sin requerir biopsia pulmonar).',
+          'Bronquiolitis viral aguda prolongada; esperar resolución espontánea en 2 semanas.'
+        ],
+        correct: 2,
+        explain: 'IRA baja grave por Adenovirus seguida de obstrucción persistente >6 semanas con hipoxemia y nula respuesta a broncodilatadores es el cuadro clásico de Bronquiolitis Obliterante Post-Infecciosa (PIBO, PMID 35562287 / 42234623). La confirmación se realiza con TCAR (patrón de atenuación en mosaico, atrapamiento aéreo espiratorio y bronquiectasias), sin necesidad de biopsia pulmonar.',
+        errEscenario: 'Lactante 14m post-UCI por Adenovirus con obstruccion >6 sem, SpO2 89% y nula respuesta a salbutamol',
+        errPerla: 'PIBO post-Adenovirus: obstruccion >6 sem refractaria a beta-2 + hipoxemia; confirmar con TCAR (patron en mosaico + bronquiectasias), sin biopsia pulmonar'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Preescolar de 2 años y 6 meses presenta 3 episodios de neumonía confirmada por radiografía en los últimos 9 meses, SIEMPRE comprometiendo el lóbulo inferior derecho. Entre los episodios persiste con tos seca y al examen se ausculta una sibilancia monofónica fija en base derecha. Los padres niegan haber presenciado un episodio de atoro. Según el Manual UC (Dra. S. Caussade pp. 284–287), ¿cuál es la sospecha prioritaria y el examen de elección?',
+        options: [
+          'Aspiración de cuerpo extraño endobronquial (antecedente ausente hasta en 40%); realizar broncoscopía rígida para diagnóstico y extracción.',
+          'Asma bronquial; descartar cuerpo extraño porque los padres niegan atoro.',
+          'Inmunodeficiencia primaria humoral; solicitar inmunoglobulinas y test del sudor.',
+          'Discinesia ciliar primaria; solicitar FeNO nasal.'
+        ],
+        correct: 0,
+        explain: 'Manual UC pp. 284–286: una neumonía recurrente SIEMPRE en la misma localización anatómica orienta a obstrucción focal/malformación. La causa más frecuente de obstrucción intraluminal en preescolares es el cuerpo extraño, cuyo antecedente de atoro está ausente hasta en 40% de los casos (la sibilancia monofónica fija es clave!). El examen de elección para extracción es la broncoscopía rígida.',
+        errEscenario: 'Preescolar 2a6m con 3 neumonias siempre en LID, sibilancia monofonica fija y sin historia referida de atoro',
+        errPerla: 'Neumonia recurrente localizada en preescolar + sibilancia monofonica fija = cuerpo extrano (40% sin antecedente de atoro, UC p.284) -> broncoscopia rigida'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 8 meses de edad cronológica (5 meses de edad gestacional corregida), ex-prematuro de 28 semanas (1.100 g) con DBP Grado 1 en oxígeno domiciliario (0,5 L/min, SpO₂ 94%), acude a control en abril (previo a campaña de invierno). Respecto a su plan preventivo en Chile (Manual UC pp. 23, 287), ¿qué conducta es CORRECTA?',
+        options: [
+          'Postergar sus vacunas del PNI de los 6 meses hasta que cumpla 6 meses de edad corregida y no indicar Nirsevimab porque ya superó los 6 meses.',
+          'Suspender el oxígeno domiciliario porque satura 91% despierto y dar solo salbutamol.',
+          'Indicar corticoides orales profilácticos todo el invierno para prevenir exacerbaciones.',
+          'Administrar vacunas del PNI según edad CRONOLÓGICA (incluyendo dosis extra neumocócica a los 6 m e influenza anual) e indicar Nirsevimab contra VRS (beneficio hasta los 24 meses en RNPT <34 sem / <2.500 g).'
+        ],
+        correct: 3,
+        explain: 'Manual UC pp. 23 y 287: en prematuros el crecimiento y DSM se evalúan por EGC, pero las vacunas del PNI se indican SIEMPRE por edad cronológica (con dosis adicional de vacuna neumocócica a los 6 meses e influenza anual desde los 6 m). Además, Nirsevimab cubre a los RNPT <34 sem y <2.500 g hasta los 24 meses de edad cronológica (1 dosis por temporada). La meta de SpO₂ en DBP es 92–95%.',
+        errEscenario: 'Lactante ex-RNPT 28s con DBP en O2 domiciliario acude a control pre-invierno a los 8m cronologicos',
+        errPerla: 'Prematuro con DBP: vacunas PNI siempre por edad CRONOLOGICA (dosis extra PCV 6m + influenza anual) + Nirsevimab hasta 24m (<34s/<2500g) + meta SpO2 92-95%'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Escolar de 7 años con antecedente de distrés respiratorio al nacer (de término), otitis media aguda recurrente y rinosinusitis purulenta desde el primer mes de vida, consulta por 4 neumonías en distintos lóbulos en los últimos 2 años. En la radiografía de tórax se observa dextrocardia y burbuja gástrica a derecha. Test del sudor cuantitativo: Cl⁻ 18 mmol/L. ¿Cuál es el diagnóstico y qué examen confirma la patología según Manual UC pp. 286–287?',
+        options: [
+          'Fibrosis Quística atípica; repetir test del sudor en 6 meses.',
+          'Discinesia Ciliar Primaria (Síndrome de Kartagener); estudiar con FeNO nasal, análisis de batido ciliar y microscopía electrónica/genética.',
+          'Síndrome de Swyer-James-MacLeod; realizar broncoscopía rígida.',
+          'Asma severa con atelectasias migratorias; iniciar omalizumab.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 286–287: rinosinusitis crónica y otitis recurrente desde el primer mes de vida + neumonías recurrentes en múltiples lóbulos + situs inversus (presente en el 50% de los casos = Síndrome de Kartagener) con test del sudor normal es diagnóstico de Discinesia Ciliar Primaria (DCP). Se confirma con FeNO nasal (muy disminuido), estudio microscópico de batido ciliar y microscopía electrónica/genética.',
+        errEscenario: 'Escolar 7a con rinosinusitis/OMA desde 1er mes, neumonias multifocales, dextrocardia y test del sudor 18 mmol/L',
+        errPerla: 'Discinesia ciliar primaria (UC pp.286-287): OMA/sinusitis desde 1er mes + neumonias multifocales (50% Kartagener con situs inverso); confirmar con FeNO nasal + batido/microscopia ciliar'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Enfermedad pulmonar cronica (HOSP-64)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-64" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "HOSP-64";
+  var SHEET_TITLE = "Enfermedad pulmonar cronica";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
