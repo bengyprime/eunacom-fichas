@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-32c8edf2";
+const CACHE_NAME = "eunacom-fichas-v2-faca209f";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -19,6 +19,11 @@ const PRECACHE_URLS = [
   "./Laringitis%20aguda%20obstructiva.html",
   "./Sindrome%20bronquial%20obstructivo.html",
   "./Rinitis%20alergica.html",
+  "./Exantemas%20virales.html",
+  "./Escarlatina.html",
+  "./Mononucleosis%20infecciosa.html",
+  "./Adenitis%20cervical.html",
+  "./Infecciones%20de%20piel%20y%20partes%20blandas.html",
   "./Mantencion%20GyO%20Trampas%20EUNACOM.html",
   "./Asma%20bronquial.html",
   "./Bronquiolitis.html",
