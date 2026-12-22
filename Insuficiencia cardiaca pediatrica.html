@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-49" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Cardiología Dr. C. Clavería pp. 485–495) · ISHLT 2025 · PANORAMA-HF 2024 · GES N° 2 MINSAL" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-49 · Insuficiencia Cardíaca Pediátrica — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-49 · Imp 4</span>
+            <h1>Insuficiencia Cardíaca Pediátrica (Lactante y Crónica)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dr. C. Clavería pp. 485–495) · ISHLT 2025 · PANORAMA-HF 2024 · GES N° 2 MINSAL (Complementa HOSP-18 EPA/Shock)</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiopatología y Edad</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Ross, Clínica y Estudio</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo Crónico y Nutrición</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Ross y Dosis</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave (UC pp. 485–492 · ISHLT 2025):</strong> A diferencia del adulto, la insuficiencia cardíaca (IC) pediátrica se origina principalmente en <strong>cardiopatías congénitas con hiperflujo</strong> (CIV, Canal AV, DAP) o <strong>miocardiopatías/miocarditis</strong>. En el lactante su "prueba de esfuerzo" es <strong>alimentarse</strong>: sospecha IC ante <strong>diaforesis al mamar + pausas/cansancio + taquipnea + hepatomegalia + mal incremento ponderal</strong> — recordar que los <span class="cloze">crépitos pulmonares y el edema periférico son RAROS en lactantes</span>! <em>(Para manejo agudo de EPA/shock cardiogénico y vasoactivos en UCIP, ver <code>HOSP-18</code>).</em>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Debut Shunt I→D (RVP cae)</div>
+            <div class="stat-val txt-primary"><span class="cloze">4–8 semanas</span></div>
+            <div class="txt-xs txt-muted">CIV amplia, Canal AV, DAP</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Signo congestivo lactante</div>
+            <div class="stat-val txt-error"><span class="cloze">Hepatomegalia</span></div>
+            <div class="txt-xs txt-muted"><span class="cloze">&gt;3 cm</span> BRC (crépitos/edema raros!)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">ICT patológico Rx Tórax</div>
+            <div class="stat-val txt-primary"><span class="cloze">&gt;0,60</span> lactante</div>
+            <div class="txt-xs txt-muted"><span class="cloze">&gt;0,50</span> en escolar/adolescente</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta calórica lactante IC</div>
+            <div class="stat-val txt-success"><span class="cloze">120–150 kcal/kg/d</span></div>
+            <div class="txt-xs txt-muted">Densificar (24–30 kcal/oz) sin volumen</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">CC en Síndrome de Down</div>
+            <div class="stat-val txt-warning"><span class="cloze">40%</span> (Canal AV)</div>
+            <div class="txt-xs txt-muted">Reparar a los <span class="cloze">3–4 meses</span> (UC)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Incidencia CC Chile / Global</div>
+            <div class="stat-val txt-primary"><span class="cloze">8 / 1.000</span> RNV</div>
+            <div class="txt-xs txt-muted"><span class="cloze">1/3</span> requiere cirugía 1er mes</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">GES N° 2 CC Operables</div>
+            <div class="stat-val txt-success"><span class="cloze">&lt;15 años</span></div>
+            <div class="txt-xs txt-muted">Dx 0–7d: <span class="cloze">48 h</span> · 8d–2a: <span class="cloze">21 d</span></div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Contraindicación IECA</div>
+            <div class="stat-val"><span class="cloze">Obstrucción VI</span></div>
+            <div class="txt-xs txt-muted">EstAo / CoAo crítica / MCH obs.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Sospecha → Estudio → Manejo Inicial + Crónico)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Reconocer el fenotipo por edad (¡No confundir con SBO/desnutrición primaria!):</strong> Lactante con <strong>diaforesis cefálica al mamar</strong>, tomas interrumpidas (&gt;30 min), taquipnea, <strong>hepatomegalia &gt;3 cm</strong>, galope (R3) y <strong>mal incremento ponderal</strong>. Clasificar gravedad con <strong><span class="cloze">Ross Modificada (I–IV)</span></strong> en lactantes o NYHA en mayores.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Examen CV sistemático de 4 extremidades (UC p. 487):</strong> Evaluar color/perfusión, <strong>pulsos braquiales vs femorales</strong>, <strong>PA en 4 extremidades</strong> (gradiente brazo &gt; pierna &gt;20 mmHg = CoAo), SatO₂ pre/postductal, auscultación de soplos/galope y palpación hepática. <em>Recuerda: un soplo ausente NO descarta IC grave (miocarditis, CIV no restrictiva, SHCI).</em></div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Estudio inicial + Confirmación Gold Standard:</strong> Pedir <strong>Rx tórax</strong> (ICT &gt;0,60 lactante / &gt;0,50 mayor + hiperflujo pulmonar), <strong>ECG 12 derivaciones</strong> (arritmias, HVI, eje izquierdo -30° a -120° en Canal AV, ondas Q en ALCAPA), <strong>BNP/NT-proBNP</strong> (alto VPN para causa cardíaca) y <strong><span class="cloze">Ecocardiograma Doppler</span></strong> (confirmatorio anatómico y funcional).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Manejo médico inicial + Optimización nutricional:</strong> Posición semisentada 30–45°, <strong>diuréticos</strong> (<span class="cloze">Furosemida</span> + <span class="cloze">Espironolactona</span>), <strong>IECA</strong> (<span class="cloze">Enalapril/Captopril</span> en shunt I→D grande o HFrEF, descartada obstrucción VI!), <strong>fórmula hipercalórica <span class="cloze">120–150 kcal/kg/d</span></strong> sin sobrehidratar (tomas cortas ≤20–30 min o SNG) y corregir anemia/infecciones.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Terapia crónica ISHLT 2025 + Derivación oportuna GES N° 2:</strong> En HFrEF crónica estable/euvolémica añadir <strong><span class="cloze">Carvedilol</span></strong> titulado (y evaluar ARNI/SGLT2i con especialista). Activar <strong>GES N° 2</strong> para reparación quirúrgica/percutánea oportuna antes de <strong>hipertensión pulmonar irreversible (Eisenmenger)</strong> + inmunoprofilaxis VRS (<strong>Nirsevimab</strong>).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Descartar IC porque "no tiene crépitos ni edema en piernas":</strong> En el lactante el edema periférico y la ingurgitación yugular son raros; el signo congestivo cardinal es la <span class="cloze">hepatomegalia</span> junto a taquipnea y sudoración al mamar.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Indicar IECA en obstrucción del tracto de salida del VI:</strong> En estenosis aórtica severa o coartación aórtica crítica sin reparar, el enalapril/captopril causa <span class="cloze">colapso hemodinámico</span> al caer la RVS con gasto fijo.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Iniciar betabloqueadores (carvedilol) en IC descompensada:</strong> El betabloqueo reduce inotropismo agudo y precipita shock → iniciar SOLO en IC crónica <span class="cloze">euvolémica y estable</span>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Sobrecargar de volumen para "subir de peso":</strong> Aumentar el volumen de fórmula estándar empeora la congestión pulmonar; se debe <strong>densificar calorías</strong> (<span class="cloze">24–30 kcal/oz</span>) manteniendo restricción hídrica.</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Demorar reparación de Canal AV / CIV grande hasta >6–12 meses:</strong> El hiperflujo persistente produce muscularización arteriolar e <span class="cloze">HTP irreversible (Eisenmenger)</span>; el Canal AV en Sd. Down se opera a los <strong>3–4 meses</strong> (UC p. 489).</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Pasar por alto ALCAPA en lactante de 2–4 meses "con cólicos al mamar":</strong> Llanto intenso/palidez/diaforesis durante la toma + cardiomegalia + ondas Q profundas en DI/aVL/V5–V6 = isquemia coronaria anómala (cirugía urgente).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOPATOLOGÍA Y EDAD ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología Clave en Pediatría (Manual UC pp. 486–489 · ISHLT 2025)</div>
+        <div class="grid grid-3">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">1. Caída de la RVP y Cortocircuitos I→D</div>
+            <p style="margin-top:4px;">En condiciones normales la circulación es en serie (<code>Qp:Qs = 1:1</code>) y la <strong>RVP cae a <span class="cloze">1/10 de la RVS</span></strong> durante las primeras <span class="cloze">4–8 semanas</span> de vida (UC p. 486). Si existe un defecto grande (CIV, Canal AV, DAP), el flujo se desvía preferentemente al pulmón (<code>Qp &gt;&gt; Qs</code>), generando congestión pulmonar, sobrecarga de volumen del VI e hipoperfusión sistémica relativa.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">2. Alto Gasto Energético y Desmedro</div>
+            <p style="margin-top:4px;">El hiperflujo pulmonar causa <strong>edema intersticial y peribronquial</strong> con zonas de atelectasia y atrapamiento aéreo (UC p. 488) → enorme trabajo respiratorio + hiperactivación simpática → gasto basal disparado + fatiga al succionar → cae primero <strong><span class="cloze">peso/edad</span></strong> y crónicamente <strong><span class="cloze">talla/edad</span></strong>.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">3. Remodelado Miocárdico y Fenotipos (ISHLT 2025)</div>
+            <p style="margin-top:4px;">En miocardiopatías, miocarditis o cardiotoxicidad, la activación sostenida de <strong>SRAA y SNS</strong> provoca hipertrofia, fibrosis y dilatación ventricular. ISHLT 2025 clasifica fenotipos según FEVI: <strong>HFrEF</strong> (disfunción sistólica reducida), <strong>HFmrEF</strong> (levemente reducida) y <strong>HFpEF</strong> (preservada/restrictiva), guiando el bloqueo neurohormonal.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Etiología Estricta según Edad de Presentación (¡Clave EUNACOM!)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Grupo Etario</th>
+                <th>Etiologías Principales</th>
+                <th>Mecanismo Dominante</th>
+                <th>Pista Clínica y Conducta Clave</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Recién Nacido (0–28 días)</strong></td>
+                <td><strong>CC ductus-dependientes / obstructivas izq.</strong> (<span class="cloze">SHCI</span>, <span class="cloze">CoAo crítica</span>, EstAo crítica, IAA), DVPAT obstructivo, <strong>asfixia perinatal</strong>, <strong>arritmias</strong> (TPSV, flutter, BAV congénito), miocarditis neonatal, fístula AV (Galeno).</td>
+                <td>Cierre ductal con colapso de Qs, sobrecarga severa de poscarga o daño miocárdico hipóxico/arrítmico.</td>
+                <td>Debut abrupto en 1ª–2ª sem con shock/palidez/pulsos femorales ausentes → <strong>PGE₁ inmediata</strong> (sin esperar eco) y evitar FiO₂ 100% (ver <code>HOSP-18</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Lactante (4–8 sem a 12 m)</strong></td>
+                <td><strong>Cortocircuitos I→D grandes</strong>: <span class="cloze">CIV amplia</span> (#1), <span class="cloze">Canal AV completo</span> (Sd. Down), <span class="cloze">DAP grande</span>, tronco arterioso. No estructurales: <strong>ALCAPA</strong>, miocarditis viral, miocardiopatía dilatada, TPSV incesante.</td>
+                <td><strong>Descenso fisiológico de RVP (4–8 sem)</strong> → hiperflujo pulmonar progresivo (<code>Qp &gt;&gt; Qs</code>) con corazón estructuralmente contráctil al inicio.</td>
+                <td><strong>Cuadro subagudo clásico:</strong> sudoración al mamar, pausas, taquipnea, sibilancias, hepatomegalia, soplo holosistólico y fallo de medro → diuréticos + IECA + nutrición hipercalórica + GES N° 2.</td>
+              </tr>
+              <tr>
+                <td><strong>Preescolar / Escolar (1–11 años)</strong></td>
+                <td><strong>Miocarditis viral</strong> (enterovirus, parvovirus B19, adenovirus), <strong>miocardiopatías</strong> (dilatada, hipertrófica), <strong>fiebre reumática</strong> (carditis aguda/valvulopatía), <strong>enfermedad de Kawasaki</strong> (isquemia coronaria), GNAPS (hipervolemia), anemia severa.</td>
+                <td>Disfunción sistólica/diastólica primaria del miocardio o sobrecarga aguda de volumen/valvular.</td>
+                <td>Fatiga, intolerancia al ejercicio, dolor abdominal/vómitos (congestión hepática!), ortopnea, galope → descartar miocarditis/anemia/carditis reumática; eco urgente.</td>
+              </tr>
+              <tr>
+                <td><strong>Adolescente (≥12 años)</strong></td>
+                <td><strong>Miocardiopatías</strong> (dilatada familiar, hipertrófica, arritmogénica), miocarditis, <strong>quimioterapia con <span class="cloze">antraciclinas</span></strong> (cardiotoxicidad tardía), CC operada tardía (Fontan/Fallot), hipertiroidismo, abuso de sustancias.</td>
+                <td>Falla de bomba crónica (HFrEF/HFpEF) similar al patrón del adulto + riesgo arrítmico.</td>
+                <td>Disnea de esfuerzos (NYHA), ortopnea, edema EEII, ingurgitación yugular → terapia neurohormonal completa ISHLT 2025 (IECA/ARNI + BB + ARM ± SGLT2i).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Crónica/Subaguda vs Descompensación Aguda (Cuándo activar HOSP-18)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">IC Crónica / Subaguda Compensada o Leve–Mod (Foco HOSP-49)</div>
+            <ul>
+              <li><strong>Perfil:</strong> Perfusión conservada (piel tibia, llene capilar &lt;2 s, lactato normal), Ross Clase II–III o NYHA II–III.</li>
+              <li><strong>Manifestación guía:</strong> Fatiga en tomas/esfuerzos, diaforesis, taquipnea leve–mod, hepatomegalia estable y <strong>mal incremento ponderal</strong>.</li>
+              <li><strong>Objetivo:</strong> Control congestivo oral, bloqueo neurohormonal (IECA, ARM, BB estable), <strong>catch-up nutricional (120–150 kcal/kg/d)</strong> y planificar reparación quirúrgica <strong>GES N° 2</strong>.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">IC Aguda Descompensada / EPA / Shock (Activar Protocolo HOSP-18)</div>
+            <ul>
+              <li><strong>Perfil:</strong> Ross Clase IV, taquipnea/retracciones en reposo, hipoxemia/EPA, piel fría/moteada, llene capilar &gt;3 s, oliguria o hipotensión.</li>
+              <li><strong>Gatillantes típicos en IC crónica:</strong> Infección respiratoria viral (<strong>VRS/influenza</strong>), anemia intercurrente, fiebre, arritmia o mala adherencia a diuréticos.</li>
+              <li><strong>Objetivo inmediato:</strong> Semisentado + O₂/CPAP + <strong>Furosemida EV 1 mg/kg</strong> + <strong>NO dar bolos de 20 mL/kg SF</strong> + traslado a UCIP (Milrinona/Adrenalina).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ROSS, CLÍNICA Y ESTUDIO ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Semiología Clásica del Lactante vs Niño Mayor (¡Trampa Clásica EUNACOM!)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">👶 Lactante (&lt;1–2 años) — Clínica de Alimentación y Congestión</div>
+            <ul>
+              <li><strong>Alimentación ("su ejercicio"):</strong> <strong><span class="cloze">Sudoración profusa</span></strong> en frente/cuero cabelludo al mamar (hipertonía simpática), <strong>cansancio e interrupción de mamadas</strong> (&gt;30–40 min por toma), ingesta escasa.</li>
+              <li><strong>Respiratorio:</strong> <strong>Taquipnea</strong> persistente (signo más precoz), retracción subcostal, <strong>sibilancias ("asma cardíaca")</strong>; <em>¡crépitos pulmonares son RAROS salvo EPA avanzado!</em></li>
+              <li><strong>Cardiovascular y Sistémico:</strong> <strong>Taquicardia en reposo</strong> (&gt;160 lpm), <strong><span class="cloze">ritmo de galope (R3)</span></strong>, <strong><span class="cloze">hepatomegalia &gt;3 cm</span></strong> bajo reborde costal (signo congestivo #1!), edema palpebral leve; <em>¡ingurgitación yugular y edema maleolar son RAROS!</em></li>
+              <li><strong>Crecimiento:</strong> <strong><span class="cloze">Mal incremento ponderal (fallo de medro)</span></strong> — a menudo principal motivo de consulta en APS.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">🧒 Escolar y Adolescente — Fenotipo Similar al Adulto</div>
+            <ul>
+              <li><strong>Disnea de esfuerzos y fatiga:</strong> Se cansa antes que sus pares al jugar/correr, ortopnea, disnea paroxística nocturna, tos nocturna.</li>
+              <li><strong>Síntomas digestivos (trampa frecuente):</strong> <strong>Dolor abdominal en hipocondrio derecho</strong>, náuseas, vómitos y anorexia por congestión hepática e intestinal (frecuente debut de miocarditis/miocardiopatía!).</li>
+              <li><strong>Signos congestivos clásicos:</strong> Crépitos bibasales, <strong>ingurgitación yugular</strong>, reflujo hepatoyugular, hepatomegalia dolorosa, ascitis y <strong>edema de extremidades inferiores</strong> con fóvea.</li>
+              <li><strong>Bajo gasto:</strong> Palidez, extremidades frías, mareos/presíncope, oliguria, pulso alternante.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Clasificación de Ross Modificada (Lactantes) vs NYHA (Escolares/Adolescentes)</div>
+        <div class="grid grid-2">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Clase</th><th>Ross Funcional (Lactantes)</th><th>NYHA (Mayores)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="fw-bold txt-success">Clase I</td><td>Asintomático; alimentación y crecimiento normales.</td><td>Sin limitación de actividad física habitual.</td></tr>
+                <tr><td class="fw-bold txt-primary">Clase II</td><td>Taquipnea leve o <span class="cloze">diaforesis al alimentarse</span>; sin compromiso de crecimiento.</td><td>Disnea o fatiga con esfuerzos moderados.</td></tr>
+                <tr><td class="fw-bold txt-warning">Clase III</td><td>Taquipnea/diaforesis marcada al mamar, tomas prolongadas (<span class="cloze">&gt;30–40 min</span>) y <strong><span class="cloze">compromiso pondoestatural</span></strong>.</td><td>Disnea marcada con mínimos esfuerzos (caminar plano).</td></tr>
+                <tr><td class="fw-bold txt-error">Clase IV</td><td><strong>Síntomas en reposo:</strong> taquipnea, retracciones, quejido, diaforesis profusa, EPA o shock.</td><td>Síntomas en reposo; incapacidad de toda actividad física.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Score Ross Modificado (0–12 pts)</th><th>0 pts</th><th>1 pt</th><th>2 pts</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="fw-semi">Volumen por toma (lactante)</td><td>&gt;105 mL</td><td>75–105 mL</td><td>&lt;75 mL</td></tr>
+                <tr><td class="fw-semi">Tiempo por toma</td><td>&lt;40 min</td><td>&gt;40 min</td><td>— (máx 1)</td></tr>
+                <tr><td class="fw-semi">Frecuencia respiratoria</td><td>&lt;50 rpm</td><td>50–60 rpm</td><td>&gt;60 rpm</td></tr>
+                <tr><td class="fw-semi">Frecuencia cardíaca</td><td>&lt;160 lpm</td><td>160–170 lpm</td><td>&gt;170 lpm</td></tr>
+                <tr><td class="fw-semi">Patrón respiratorio</td><td>Normal</td><td>Anormal (tiraje)</td><td>— (máx 1)</td></tr>
+                <tr><td class="fw-semi">Perfusión periférica</td><td>Normal</td><td>Disminuida</td><td>— (máx 1)</td></tr>
+                <tr><td class="fw-semi">Hepatomegalia (bajo BRC)</td><td>&lt;2 cm</td><td>2–3 cm</td><td>&gt;3 cm</td></tr>
+              </tbody>
+            </table>
+            <div class="txt-muted" style="margin-top:4px;"><strong>Interpretación Score:</strong> 0–2 sin IC · <strong>3–6 IC leve</strong> · <strong>7–9 IC moderada</strong> · <strong>10–12 IC severa</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Estudio Diagnóstico Dirigido (Confirmación, Etiología y Seguimiento)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Examen</th><th>Hallazgos Clave en IC Pediátrica</th><th>Utilidad / Trampa a Recordar</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rx de Tórax (AP)</strong></td>
+                <td><strong>Cardiomegalia:</strong> ICT <span class="cloze">&gt;0,60</span> en lactantes, &gt;0,55 preescolar y <span class="cloze">&gt;0,50</span> en mayores. <strong>Hiperflujo / hiperemia pulmonar</strong> ("pulmón blanco", UC p. 487), edema intersticial, zonas de atelectasia e hiperinsuflación.</td>
+                <td><strong>Trampa:</strong> El <strong>timo normal prominente</strong> en lactante o una placa en espiración/decúbito simulan cardiomegalia falsa.</td>
+              </tr>
+              <tr>
+                <td><strong>ECG 12 Derivaciones</strong></td>
+                <td>Taquicardia sinusal, hipertrofia VI/VD/AI; <strong>eje QRS -30° a -120° (HBAI)</strong> clásico de <span class="cloze">Canal AV completo</span> (UC p. 487); ondas Q anchas/profundas en DI–aVL–V5–V6 en <span class="cloze">ALCAPA</span>; voltajes bajos/ST en miocarditis; descartar TPSV/WPW/BAV.</td>
+                <td>Obligatorio en todo paciente con sospecha de IC para descartar <strong>taquimiocardiopatía por arritmia incesante</strong> (reversible!).</td>
+              </tr>
+              <tr>
+                <td><strong>Ecocardiograma Doppler</strong><br><span class="pill tint-success">Gold Standard</span></td>
+                <td>Anatomía completa de cardiopatías congénitas (CIV, Canal AV, DAP, CoAo, origen coronario), cálculo de <code>Qp:Qs</code>, función sistólica (<strong>FEVI / FA</strong>) y diastólica, insuficiencia valvular, estimación de PSAP (HTP) y derrame pericárdico.</td>
+                <td>Examen confirmatorio definitivo (UC p. 487). Permite fenotipificar HFrEF vs HFmrEF vs HFpEF (ISHLT 2025).</td>
+              </tr>
+              <tr>
+                <td><strong>BNP / NT-proBNP</strong></td>
+                <td>Elevación proporcional a distensión de pared ventricular y gravedad clínica (Ross/NYHA). Valores normales varían por edad (más altos en RN primeros días).</td>
+                <td><strong>Excelente VPN</strong> para diferenciar disnea cardíaca vs bronquiolitis/asma; útil para monitorizar respuesta a terapia crónica.</td>
+              </tr>
+              <tr>
+                <td><strong>Laboratorio General</strong></td>
+                <td><strong>Hemograma/ferritina</strong> (anemia precipita/agrava IC), <strong>ELP y creatinina/BUN</strong> (control pre y post diuréticos/IECA), perfil hepático (congestión), GSA/lactato si agudo, troponina si miocarditis, TSH/estudio metabólico en miocardiopatía inexplicada.</td>
+                <td>Evaluar siempre <strong>potasio y creatinina</strong> 1–2 semanas después de iniciar o subir dosis de IECA o espironolactona.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO CRÓNICO Y NUTRICIÓN ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Medidas Generales y Optimización Nutricional (Pilar Clave del Lactante)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">🍼 Soporte Nutricional Hipercalórico SIN Sobrehidratar</div>
+            <ul>
+              <li><strong>Meta calórica lactante con IC:</strong> <strong><span class="cloze">120–150 kcal/kg/día</span></strong> (vs 100–110 kcal/kg/d en sano) para vencer el alto gasto respiratorio/cardíaco y lograr <em>catch-up</em> ponderal.</li>
+              <li><strong>Densificación calórica:</strong> Concentrar leche materna fortificada o fórmula de inicio de 20 kcal/oz a <strong><span class="cloze">24–30 kcal/oz</span></strong> (agregando maltodextrina/polímeros de glucosa y/o aceite MCT) <strong>sin aumentar volumen hídrico</strong>.</li>
+              <li><strong>Técnica de alimentación:</strong> Tomas frecuentes y cortas (<strong><span class="cloze">≤20–30 min</span></strong> cada 3 h, chupete de flujo adecuado); si el lactante tarda &gt;30–40 min gasta más energía de la que ingiere.</li>
+              <li><strong>Sonda nasogástrica (SNG) / gastrostomía:</strong> Indicada precozmente (suplementaria nocturna o continua) si fatiga severa o mal incremento ponderal pese a fortificación.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">🛡️ Medidas Generales, Prevención y Cirugía Oportuna</div>
+            <ul>
+              <li><strong>Posicionamiento y ambiente:</strong> Posición <strong>semisentada 30–45°</strong>, temperatura neutra, evitar llanto prolongado y corregir anemia (ferropenia empeora síntomas y pronóstico).</li>
+              <li><strong>Restricción hídrica y sodio:</strong> Solo si congestión moderada–severa o hiponatremia dilucional (no restringir líquidos ciegamente si compromete crecimiento); en niños mayores evitar sal agregada.</li>
+              <li><strong>Prevención infecciosa (Chile):</strong> Vacunación PNI al día + <strong>influenza anual</strong> + <strong>neumococo</strong> + <strong><span class="cloze">Nirsevimab</span></strong> (inmunoprofilaxis VRS en lactantes con CC hemodinámicamente significativa).</li>
+              <li><strong>Corrección quirúrgica / percutánea GES N° 2 (&lt;15 años):</strong> Canal AV completo a los <strong>3–4 meses</strong> (UC p. 489); CIV grande refractaria con HTP/desmedro en 1er semestre; DAP no prematuro mediante <strong>cateterismo (coil/dispositivo)</strong> (UC p. 489).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Farmacoterapia de IC Pediátrica Crónica y Subaguda (Dosis y Guías ISHLT 2025)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Grupo / Fármaco</th><th>Rol y Mecanismo</th><th>Dosis Pediátrica Inicial → Mantención</th><th>Alertas y Contraindicaciones</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Furosemida</strong><br><span class="pill tint-primary">Descongestión</span></td>
+                <td>Diurético de asa: alivia congestión pulmonar/hepática y síntomas (no frena remodelado).</td>
+                <td><strong><span class="cloze">1–2 mg/kg/dosis</span> VO o EV</strong> c/8–12 h (hasta 4–6 mg/kg/d; máx 40 mg/dosis inicial).</td>
+                <td>Vigilar <strong>hipokalemia</strong>, hipomagnesemia, alcalosis hipoclorémica, ototoxicidad y <strong>nefrocalcinosis</strong> en lactantes crónicos.</td>
+              </tr>
+              <tr>
+                <td><strong>Espironolactona</strong><br><span class="pill tint-success">ARM · Pilar HFrEF</span></td>
+                <td>Antagonista receptor mineralocorticoide: ahorrador de K⁺ + inhibe fibrosis/remodelado miocárdico.</td>
+                <td><strong><span class="cloze">1–3 mg/kg/día</span> VO</strong> en 1–2 dosis (máx 25–50 mg/d en niños/adol.).</td>
+                <td>Vigilar <strong>hiperkalemia</strong> (especialmente asociado a IECA/ARNI) y deterioro función renal.</td>
+              </tr>
+              <tr>
+                <td><strong>Enalapril / Captopril</strong><br><span class="pill tint-success">IECA · Pilar HFrEF y Shunt</span></td>
+                <td>Vasodilatación sistémica (↓ poscarga VI y ↓ shunt I→D en CIV/Canal AV) + antirremodelado en HFrEF.</td>
+                <td><strong>Captopril</strong> (RN/lact. peq.): inicio <span class="cloze">0,05–0,1 mg/kg</span> c/8h → 0,5–2 mg/kg c/8–12h.<br><strong>Enalapril:</strong> inicio <span class="cloze">0,1 mg/kg/d</span> → hasta <strong>0,5 mg/kg/d</strong> VO c/12h.</td>
+                <td><strong class="txt-error">CONTRAINDICADO en obstrucción salida VI</strong> (EstAo severa, CoAo no reparada, MCH obstructiva), LRA/GNAPS aguda, K⁺ &gt;5,5 o embarazo.</td>
+              </tr>
+              <tr>
+                <td><strong>Carvedilol</strong><br><span class="pill tint-warning">BB · Solo Crónica Estable</span></td>
+                <td>Betabloqueador (β₁/β₂/α₁): reduce mortalidad/remodelado en HFrEF crónica estable (miocardiopatías).</td>
+                <td>Inicio <strong><span class="cloze">0,05–0,08 mg/kg/dosis</span> VO c/12h</strong> → titular lentamente c/2 sem hasta 0,4–0,8 mg/kg/dosis c/12h.</td>
+                <td><strong class="txt-error">NUNCA iniciar en descompensación aguda</strong> ni bradicardia/BAV/asma severo; iniciar solo <strong>euvolémico</strong> bajo cardiología.</td>
+              </tr>
+              <tr>
+                <td><strong>Sacubitril/Valsartán (ARNI) y SGLT2i</strong><br><span class="pill tint-primary">ISHLT 2025</span></td>
+                <td><strong>ARNI:</strong> inhibidor neprilisina + ARA-II (aprobado ≥1 año). <strong>SGLT2i</strong> (dapagliflozina/empagliflozina): adjunto cardioprotector en HFrEF.</td>
+                <td>Indicación y titulación exclusiva por <strong>Cardiología Pediátrica</strong> (washout 36 h al cambiar de IECA a ARNI!).</td>
+                <td><strong>PANORAMA-HF (2024):</strong> ARNI seguro y válido en ≥1 a (sin superioridad clínica definitiva vs enalapril a 52 sem). <strong>SGLT2i:</strong> recomendación cauta <strong>Clase IIb</strong> ISHLT 2025.</td>
+              </tr>
+              <tr>
+                <td><strong>Digoxina</strong><br><span class="pill">Coadyuvante selectivo</span></td>
+                <td>Inótropo débil + control de frecuencia; hoy reservada como <strong>2ª/3ª línea</strong> sintomática o arritmias.</td>
+                <td>Mantención VO ~5–10 mcg/kg/día (div. c/12h) según edad y especialista.</td>
+                <td>Estrecho margen terapéutico; <strong>toxicidad potenciada por hipokalemia</strong> (furosemida!). Evitar en WPW, MCH obstructiva y miocarditis aguda.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Qué NO Hacer y Criterios de Derivación (Nivel EUNACOM: Inicial / Derivar)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">⛔ Errores Prohibidos en IC Pediátrica</div>
+            <ul>
+              <li><strong>NO indicar IECA antes de descartar obstrucción izquierda</strong> (palpar pulsos femorales + PA 4 extremidades + eco!).</li>
+              <li><strong>NO administrar AINEs</strong> (ibuprofeno/ketorolaco) → retienen sodio/agua y bloquean prostaglandinas renales.</li>
+              <li><strong>NO dar bolos rápidos de SF 20 mL/kg</strong> ante taquicardia con hepatomegalia/cardiomegalia.</li>
+              <li><strong>NO retrasar la derivación a Cardiología Pediátrica</strong> en lactante con fallo de medro + soplo/taquipnea (ventana quirúrgica para evitar HTP irreversible!).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">🏥 Derivación y Seguimiento (GES N° 2)</div>
+            <ul>
+              <li><strong>Derivación inmediata (Urgencia/UCIP):</strong> Ross Clase IV, cianosis refractaria, pulsos femorales ausentes en RN, sospecha miocarditis/ALCAPA, arritmia o descompensación aguda.</li>
+              <li><strong>Derivación prioritaria a Cardiología Pediátrica (GES N° 2):</strong> Todo lactante con sospecha de CC con IC (Ross II–III) o soplo patológico: confirmación postnatal garantizada en <strong>48 h (0–7 días)</strong>, <strong>21 días (8 d–&lt;2 a)</strong> y <strong>180 días (2–&lt;15 a)</strong>.</li>
+              <li><strong>Seguimiento compartido APS/Pediatría:</strong> Curva de peso/talla semanal-quincenal, tolerancia alimentaria, ELP/creatinina, inmunización Nirsevimab/influenza y educación de signos de alarma a padres.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Clasificador Ross Modificado, Etiología por Edad y Dosis</div>
+          <div class="seg-group">
+            <button id="btnModeRoss" type="button" class="btn-active">A. Ross Modificado + Etiología</button>
+            <button id="btnModeDosis" type="button">B. Dosis Iniciales y Nutrición</button>
+          </div>
+        </div>
+
+        <!-- MODO A: ROSS MODIFICADO + ETIOLOGIA POR EDAD -->
+        <div id="modeRossBox" class="stack-sm">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Grupo etario del paciente</label>
+              <select id="icAge">
+                <option value="rn">Recién nacido (0–28 días)</option>
+                <option value="lact" selected>Lactante (1–12 meses)</option>
+                <option value="esc">Preescolar / Escolar (1–11 años)</option>
+                <option value="ado">Adolescente (≥12 años)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Volumen por toma (lactante)</label>
+              <select id="rVol">
+                <option value="0">&gt;105 mL/toma (0 pts)</option>
+                <option value="1" selected>75–105 mL/toma (1 pt)</option>
+                <option value="2">&lt;75 mL/toma (2 pts)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Hepatomegalia bajo reborde costal</label>
+              <select id="rHep">
+                <option value="0">&lt;2 cm (0 pts)</option>
+                <option value="1">2–3 cm (1 pt)</option>
+                <option value="2" selected>&gt;3 cm (2 pts)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="subcard">
+              <div class="fw-bold txt-primary">Ítems Clínicos Ross Modificado (0–12 pts)</div>
+              <div class="grid grid-2" style="margin-top:6px;">
+                <div>
+                  <label class="fw-semi">Frecuencia respiratoria</label>
+                  <select id="rFr">
+                    <option value="0">&lt;50 rpm (0)</option>
+                    <option value="1">50–60 rpm (1)</option>
+                    <option value="2" selected>&gt;60 rpm (2)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="fw-semi">Frecuencia cardíaca</label>
+                  <select id="rFc">
+                    <option value="0">&lt;160 lpm (0)</option>
+                    <option value="1" selected>160–170 lpm (1)</option>
+                    <option value="2">&gt;170 lpm (2)</option>
+                  </select>
+                </div>
+              </div>
+              <label class="check-row"><input id="rTime" type="checkbox" checked /><span>Tomas prolongadas &gt;40 min / cansancio al mamar (<strong>+1</strong>)</span></label>
+              <label class="check-row"><input id="rPat" type="checkbox" checked /><span>Patrón respiratorio anormal (retracciones/aleteo) (<strong>+1</strong>)</span></label>
+              <label class="check-row"><input id="rPerf" type="checkbox" /><span>Perfusión periférica disminuida / piel fría (<strong>+1</strong>)</span></label>
+            </div>
+            <div class="subcard">
+              <div class="fw-bold txt-warning">Modificadores Clínicos y Banderas Rojas</div>
+              <label class="check-row"><input id="mDiaf" type="checkbox" checked /><span>Diaforesis al alimentarse / esfuerzo</span></label>
+              <label class="check-row"><input id="mMedro" type="checkbox" checked /><span>Mal incremento ponderal / fallo de medro (→ Ross ≥III)</span></label>
+              <label class="check-row"><input id="mReposo" type="checkbox" /><span>Síntomas severos EN REPOSO / EPA / quejido (→ Ross IV)</span></label>
+              <label class="check-row"><input id="mDown" type="checkbox" /><span>Síndrome de Down (alta prob. Canal AV completo)</span></label>
+              <label class="check-row"><input id="mFem" type="checkbox" /><span>Pulsos femorales disminuidos/ausentes o gradiente PA &gt;20 mmHg</span></label>
+            </div>
+          </div>
+
+          <div id="icRossTiles" class="grid grid-4"></div>
+          <div id="icRossPlan" class="box-tint tint-warning stack-sm"></div>
+        </div>
+
+        <!-- MODO B: CALCULADORA DOSIS INICIALES Y NUTRICION -->
+        <div id="modeDosisBox" class="stack-sm hidden">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Peso actual (kg)</label>
+              <input id="dKg" type="number" min="2.5" max="75" step="0.5" value="5" />
+            </div>
+            <div>
+              <label class="fw-semi">Edad para selección IECA y calorías</label>
+              <select id="dStage">
+                <option value="lact" selected>Lactante (&lt;12 meses)</option>
+                <option value="nino">Niño (1–11 años)</option>
+                <option value="adol">Adolescente (≥12 años)</option>
+              </select>
+            </div>
+            <div class="subcard">
+              <div class="fw-bold txt-error">Seguridad Farmacológica</div>
+              <label class="check-row" style="margin-top:4px;"><input id="dObsVi" type="checkbox" /><span>Obstrucción salida VI (EstAo / CoAo / MCH obs.)</span></label>
+              <label class="check-row"><input id="dAgudo" type="checkbox" /><span>Descompensación aguda / congestivo inestable</span></label>
+            </div>
+          </div>
+          <div id="icDoseTiles" class="grid grid-4"></div>
+          <div id="icDosePlan" class="box-tint tint-primary stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC / GES Chile vs EUNACOM / ISHLT 2025</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto de Decisión</th>
+                <th class="only-uc">Criterio Manual UC 3ª Ed. (pp. 485–495) &amp; GES Chile</th>
+                <th class="only-eunacom">Actualización EUNACOM / ISHLT 2025 / PANORAMA-HF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Presentación clínica del lactante</strong></td>
+                <td class="only-uc">Enfatiza hiperflujo pulmonar (<code>Qp &gt;&gt; Qs</code>), trabajo respiratorio, atrapamiento aéreo, <strong>compromiso peso/edad y talla/edad</strong>, hepatomegalia y examen de pulsos/PA 4 extremidades (pp. 487–488).</td>
+                <td class="only-eunacom"><strong>Trampa clásica EUNACOM:</strong> el lactante NO presenta crépitos ni edema maleolar inicialmente; responder siempre <em>sudoración al mamar + pausas + taquipnea + hepatomegalia + galope + fallo de medro</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Oportunidad quirúrgica en Canal AV / Shunts</strong></td>
+                <td class="only-uc">Manual UC p. 489: <strong>40% de Sd. Down</strong> tiene CC (clásico <strong>Canal AV completo</strong>); reparar entre <strong>3–4 meses</strong> antes de muscularización arteriolar e HTP irreversible. Cubierto por <strong>GES N° 2 (&lt;15 a)</strong>.</td>
+                <td class="only-eunacom">Concordante con ISHLT 2025: priorizar corrección anatómica definitiva precoz en sobrecarga de volumen refractaria; en DAP no prematuro, cierre percutáneo endovascular con coil/dispositivo (UC p. 489).</td>
+              </tr>
+              <tr>
+                <td><strong>Uso de IECA y contraindicación crítica</strong></td>
+                <td class="only-uc"><strong>Captopril/Enalapril</strong> reducen poscarga y magnitud del shunt I→D en CIV/Canal AV grandes y mejoran remodelado en HFrEF; evaluar siempre pulsos femorales para descartar CoAo (p. 490).</td>
+                <td class="only-eunacom"><strong>Regla de oro examen:</strong> IECA están <strong>absolutamente contraindicados en obstrucción fija del tracto de salida VI</strong> (EstAo severa, CoAo crítica no operada, MCH obstructiva) y en fase aguda de GNAPS/LRA.</td>
+              </tr>
+              <tr>
+                <td><strong>Terapia crónica HFrEF (ARNI y SGLT2i)</strong></td>
+                <td class="only-uc">Enfoque formativo de pregrado centrado en <strong>diuréticos (furosemida/espironolactona) + IECA (enalapril/captopril) + betabloqueo (carvedilol)</strong> en crónica estable y soporte nutricional.</td>
+                <td class="only-eunacom"><strong>ISHLT 2025 (<code>PMID 40838915</code>)</strong> reconoce 4 pilares en HFrEF pediátrica: IECA/ARA-II/ARNI, BB, ARM y <strong>SGLT2i (Clase IIb</strong> cauta). <strong>PANORAMA-HF (<code>PMID 39319469</code>):</strong> sacubitril/valsartán es opción válida en ≥1 a (sin superioridad global vs enalapril a 52 sem).</td>
+              </tr>
+              <tr>
+                <td><strong>Rol de la Digoxina</strong></td>
+                <td class="only-uc">Históricamente usada en IC pediátrica; hoy desplazada por IECA/diuréticos y manejo nutricional/quirúrgico oportuno por estrecho margen terapéutico.</td>
+                <td class="only-eunacom"><strong>ISHLT 2025:</strong> NO es primera línea en miocardiopatía aguda ni sustituye bloqueo neurohormonal; reservada a uso selectivo sintomático o control de arritmias (vigilar hipokalemia por furosemida).</td>
+              </tr>
+              <tr>
+                <td><strong>Nutrición y prevención VRS en lactantes</strong></td>
+                <td class="only-uc">Énfasis en seguimiento estricto de curvas de crecimiento (peso/edad y talla/edad, p. 488), aporte hipercalórico sin sobrecarga hídrica y profilaxis VRS en Chile (<strong>Nirsevimab</strong>).</td>
+                <td class="only-eunacom">Meta <strong>120–150 kcal/kg/d</strong> con fortificación a <strong>24–30 kcal/oz</strong> y SNG precoz si falla medro; las infecciones por VRS son el gatillante #1 de descompensación aguda en shunts I→D.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas:</strong> Manual de Pediatría UC 3ª Ed. (Dr. C. Clavería, pp. 485–495) · ISHLT 2025 Pediatric Heart Failure Guidelines (<em>J Heart Lung Transplant</em> 2025, <code>PMID 40838915</code>) · PANORAMA-HF Trial (<em>Circulation</em> 2024, <code>PMID 39319469</code>) · Garantías Explícitas en Salud MINSAL Problema N° 2 (Cardiopatías Congénitas Operables &lt;15 años).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-49 · Imp 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeRoss = document.getElementById('btnModeRoss');
+    const btnModeDosis = document.getElementById('btnModeDosis');
+    const modeRossBox = document.getElementById('modeRossBox');
+    const modeDosisBox = document.getElementById('modeDosisBox');
+    btnModeRoss.addEventListener('click', () => {
+      btnModeRoss.classList.add('btn-active'); btnModeDosis.classList.remove('btn-active');
+      modeRossBox.classList.remove('hidden'); modeDosisBox.classList.add('hidden');
+    });
+    btnModeDosis.addEventListener('click', () => {
+      btnModeDosis.classList.add('btn-active'); btnModeRoss.classList.remove('btn-active');
+      modeDosisBox.classList.remove('hidden'); modeRossBox.classList.add('hidden');
+    });
+
+    function calcRoss() {
+      const age = document.getElementById('icAge').value;
+      const score =
+        parseInt(document.getElementById('rVol').value, 10) +
+        parseInt(document.getElementById('rHep').value, 10) +
+        parseInt(document.getElementById('rFr').value, 10) +
+        parseInt(document.getElementById('rFc').value, 10) +
+        (document.getElementById('rTime').checked ? 1 : 0) +
+        (document.getElementById('rPat').checked ? 1 : 0) +
+        (document.getElementById('rPerf').checked ? 1 : 0);
+
+      const diaf = document.getElementById('mDiaf').checked;
+      const medro = document.getElementById('mMedro').checked;
+      const reposo = document.getElementById('mReposo').checked;
+      const down = document.getElementById('mDown').checked;
+      const fem = document.getElementById('mFem').checked;
+
+      let sev = 'Sin IC (0–2)';
+      let rossClass = 'Clase I';
+      let cls = 'txt-success';
+      if (reposo || score >= 10) { sev = 'IC SEVERA (10–12)'; rossClass = 'Clase IV'; cls = 'txt-error'; }
+      else if (medro || score >= 7) { sev = 'IC MODERADA (7–9)'; rossClass = 'Clase III'; cls = 'txt-warning'; }
+      else if (diaf || score >= 3) { sev = 'IC LEVE (3–6)'; rossClass = 'Clase II'; cls = 'txt-primary'; }
+
+      const etioMap = {
+        rn: 'CC Ductus-Dep / CoAo / Arritmia',
+        lact: down ? 'Canal AV Completo (40% Down)' : 'Shunt I→D (CIV / DAP / Canal AV)',
+        esc: 'Miocarditis / Miocardiopatía / FR',
+        ado: 'Miocardiopatía / Antraciclinas'
+      };
+      const gesMap = {
+        rn: 'Dx ≤48 h (0–7 d) / 21 d',
+        lact: 'Dx ≤21 días (8 d–<2 a)',
+        esc: 'Dx ≤180 días (2–<15 a)',
+        ado: 'GES N° 2 si <15 a + CC'
+      };
+      const disp = (rossClass === 'Clase IV' || fem || age === 'rn') ? 'URGENCIA / UCIP' : (rossClass === 'Clase III' ? 'Hospitalizar / Cardio' : 'Estudio Cardio Prior.');
+
+      document.getElementById('icRossTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Score Ross Modificado</div><div class="stat-val ${cls}">${score} / 12</div><div class="txt-muted">${sev}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Clase Funcional</div><div class="stat-val ${cls}">${rossClass}</div><div class="txt-muted">${age === 'ado' || age === 'esc' ? 'Correlato NYHA ' + rossClass.replace('Clase ','') : 'Clasificación Ross'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Etiología Líder Edad</div><div class="stat-val txt-primary">${etioMap[age]}</div><div class="txt-muted">Confirmar con Eco Doppler</div></div>
+        <div class="stat-tile"><div class="txt-muted">Disposición / GES N° 2</div><div class="stat-val ${(rossClass === 'Clase IV' || fem) ? 'txt-error' : 'txt-warning'}">${disp}</div><div class="txt-muted">${gesMap[age]}</div></div>
+      `;
+
+      const lines = [];
+      if (fem) lines.push('<strong>🚨 ALERTA OBSTRUCCIÓN IZQUIERDA (CoAo / SHCI):</strong> pulsos femorales disminuidos o gradiente PA &gt;20 mmHg → <strong>CONTRAINDICADO iniciar IECA</strong>. Si RN en shock, iniciar <strong>PGE₁ EV</strong> sin esperar eco (ver <code>HOSP-18</code>).');
+      if (rossClass === 'Clase IV') lines.push('<strong>🚨 ROSS CLASE IV (DESCOMPENSADO):</strong> hospitalizar en UCIP/Intermedio, posición 30–45°, O₂/CPAP, <strong>Furosemida EV 1 mg/kg</strong>, restringir volumen (<strong>NO bolos 20 mL/kg SF</strong>) y activar protocolo agudo <code>HOSP-18</code>.');
+      if (down) lines.push('<strong>🧬 SÍNDROME DE DOWN (UC p. 489):</strong> 40% tiene cardiopatía congénita (clásicamente <strong>Canal AV completo</strong>; buscar eje QRS -30° a -120° en ECG). Requiere reparación quirúrgica GES N° 2 entre los <strong>3–4 meses</strong> para evitar HTP irreversible.');
+      if (age === 'lact') lines.push('<strong>👶 LACTANTE (4–8 sem a 12 m):</strong> la caída fisiológica de la RVP destapa shunts I→D (CIV/Canal AV/DAP). Recordar: <em>crépitos y edema EEII suelen estar ausentes</em>; priorizar Rx tórax (ICT &gt;0,60 + hiperflujo), ECG, BNP y <strong>Ecocardiograma Doppler</strong>. Descartar <strong>ALCAPA</strong> si llanto/palidez isquémica al mamar + ondas Q en DI/aVL/V5–V6.');
+      if (age === 'rn') lines.push('<strong>👶 RECIÉN NACIDO:</strong> siempre descartar CC ductus-dependiente obstructiva izquierda (PA 4 extremidades + SatO₂ pre/postductal), taquiarritmias (ECG) y asfixia perinatal.');
+      if (age === 'esc' || age === 'ado') lines.push('<strong>🧒 ESCOLAR / ADOLESCENTE:</strong> estudiar miocarditis viral (troponina/BNP/ECG), miocardiopatías, antecedente de antraciclinas, Kawasaki o fiebre reumática. Evaluar fenotipo FEVI según <strong>ISHLT 2025</strong>.');
+      if (medro) lines.push('<strong>🍼 COMPROMISO NUTRICIONAL (Ross ≥III):</strong> iniciar fórmula hipercalórica <strong>120–150 kcal/kg/d</strong> (densificada a 24–30 kcal/oz sin sobrehidratar), tomas ≤20–30 min y considerar SNG suplementaria.');
+      lines.push('<strong>Estudio basal mínimo:</strong> Rx tórax AP, ECG 12 derivaciones, <strong>Ecocardiograma Doppler</strong>, BNP/NT-proBNP, hemograma/ferritina (anemia agrava IC) y ELP/creatinina.');
+
+      const plan = document.getElementById('icRossPlan');
+      plan.className = `box-tint ${(rossClass === 'Clase IV' || fem) ? 'tint-error' : (rossClass === 'Clase III' ? 'tint-warning' : 'tint-primary')} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 ORIENTACIÓN CLÍNICA (${rossClass} · Score ${score}/12)</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcDosis() {
+      const kg = Math.max(2.5, Math.min(75, parseFloat(document.getElementById('dKg').value) || 5));
+      const stage = document.getElementById('dStage').value;
+      const obsVi = document.getElementById('dObsVi').checked;
+      const agudo = document.getElementById('dAgudo').checked;
+
+      const furo1 = Math.min(40, +(kg * 1).toFixed(1));
+      const furo2 = Math.min(40, +(kg * 2).toFixed(1));
+      const espiroLow = Math.min(25, +(kg * 1).toFixed(1));
+      const espiroHigh = Math.min(50, +(kg * 3).toFixed(1));
+      const enaInit = Math.min(5, +(kg * 0.1).toFixed(2));
+      const enaMax = Math.min(20, +(kg * 0.5).toFixed(2));
+      const capInit = Math.min(6.25, +(kg * 0.1).toFixed(2));
+      const carvInit = Math.min(3.125, +(kg * 0.05).toFixed(2));
+      const carvMax = Math.min(25, +(kg * 0.5).toFixed(1));
+
+      const kcalLow = stage === 'lact' ? Math.round(kg * 120) : (stage === 'nino' ? Math.round(kg * 80) : Math.round(kg * 45));
+      const kcalHigh = stage === 'lact' ? Math.round(kg * 150) : (stage === 'nino' ? Math.round(kg * 100) : Math.round(kg * 55));
+
+      const iecaTile = obsVi
+        ? `<div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);"><div class="txt-error fw-semi">IECA (Enalapril/Capto)</div><div class="stat-val txt-error">⛔ CONTRAINDICADO</div><div class="txt-muted">Obstrucción salida VI!</div></div>`
+        : `<div class="stat-tile"><div class="txt-muted">${stage === 'lact' ? 'Enalapril / Captopril' : 'Enalapril VO'}</div><div class="stat-val txt-success">${enaInit} mg/d inicio</div><div class="txt-muted">Meta ≤${enaMax} mg/d (Capto ${capInit} mg c/8h)</div></div>`;
+
+      const bbTile = agudo
+        ? `<div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);"><div class="txt-warning fw-semi">Carvedilol (BB)</div><div class="stat-val txt-warning">⏸️ DIFERIR</div><div class="txt-muted">Solo en IC crónica estable!</div></div>`
+        : `<div class="stat-tile"><div class="txt-muted">Carvedilol (crónica estable)</div><div class="stat-val txt-primary">${carvInit} mg c/12h</div><div class="txt-muted">Titular c/2 sem hasta ${carvMax} mg c/12h</div></div>`;
+
+      document.getElementById('icDoseTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Furosemida VO/EV</div><div class="stat-val txt-primary">${furo1}–${furo2} mg/dosis</div><div class="txt-muted">1–2 mg/kg c/8–12 h (vigilar K⁺)</div></div>
+        <div class="stat-tile"><div class="txt-muted">Espironolactona VO</div><div class="stat-val txt-success">${espiroLow}–${espiroHigh} mg/día</div><div class="txt-muted">1–3 mg/kg/d (c/12–24 h) · ARM</div></div>
+        ${iecaTile}
+        ${bbTile}
+      `;
+
+      const lines = [];
+      lines.push(`<strong>Descongestión (${kg} kg):</strong> <strong>Furosemida ${furo1}–${furo2} mg</strong> c/8–12 h + <strong>Espironolactona ${espiroLow}–${espiroHigh} mg/día</strong> VO (ahorrador de K⁺ + antifibrótico). Controlar ELP (K⁺, Na⁺, Cl⁻) y creatinina.`);
+      if (obsVi) {
+        lines.push('<strong>⛔ BLOQUEO DE SEGURIDAD IECA:</strong> En estenosis aórtica severa, coartación aórtica no reparada o MCH obstructiva, los vasodilatadores/IECA están <strong>CONTRAINDICADOS</strong> por riesgo de hipotensión severa y shock cardiogénico. Priorizar resolución quirúrgica/percutánea.');
+      } else {
+        lines.push(`<strong>Modulación poscarga / SRAA (${kg} kg):</strong> Iniciar <strong>Enalapril ${enaInit} mg/día</strong> (titulación progresiva hasta máx ${enaMax} mg/día c/12h) o <strong>Captopril ${capInit} mg c/8h</strong> en lactantes pequeños. Controlar PA, K⁺ y creatinina a los 7–14 días.`);
+      }
+      if (agudo) {
+        lines.push('<strong>⏸️ BETABLOQUEO EN PAUSA:</strong> Paciente descompensado/congestivo inestable → <strong>NO iniciar Carvedilol</strong> hasta lograr euvolemia y estabilidad hemodinámica (manejar fase aguda según <code>HOSP-18</code>).');
+      } else {
+        lines.push(`<strong>Betabloqueo crónico HFrEF (bajo cardiología):</strong> <strong>Carvedilol ${carvInit} mg c/12h</strong> con aumento gradual cada 2 semanas (meta ~${carvMax} mg c/12h si tolera PA/FC). En HFrEF pediátrica refractaria/adolescente, ISHLT 2025 considera <strong>ARNI (≥1 a)</strong> y <strong>SGLT2i (Clase IIb)</strong>.`);
+      }
+      lines.push(`<strong>Meta Nutricional (${kg} kg):</strong> <strong>${kcalLow}–${kcalHigh} kcal/día</strong> (${stage === 'lact' ? '120–150 kcal/kg/d con fórmula densificada 24–30 kcal/oz sin sobrehidratar; tomas ≤20–30 min o SNG' : 'dieta hipercalórica con restricción moderada de sodio y control de anemia/ferritina'}).`);
+
+      const plan = document.getElementById('icDosePlan');
+      plan.className = `box-tint ${(obsVi || agudo) ? 'tint-warning' : 'tint-primary'} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">💊 ESQUEMA ORIENTATIVO INICIAL / CRÓNICO (${kg} kg)</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['icAge','rVol','rHep','rFr','rFc','rTime','rPat','rPerf','mDiaf','mMedro','mReposo','mDown','mFem'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcRoss);
+      document.getElementById(id).addEventListener('change', calcRoss);
+    });
+    ['dKg','dStage','dObsVi','dAgudo'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcDosis);
+      document.getElementById(id).addEventListener('change', calcDosis);
+    });
+    calcRoss();
+    calcDosis();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CONFUNDI_DX',
+        stem: 'Lactante de 7 semanas de vida (4,2 kg), RNT sin antecedentes perinatales, consulta en control sano por mal incremento ponderal en las últimas 2 semanas (sube 8 g/día). Madre refiere que "transpira mucho la frente al tomar pecho" y se cansa, tardando 45 minutos por toma. Al examen: afebril, FC 168 lpm, FR 62 rpm, leve retracción subcostal, pulmones sin crépitos, soplo holosistólico III/VI en borde paraesternal izquierdo bajo, hígado palpable a 3,5 cm bajo reborde costal y sin edema en extremidades inferiores. ¿Cuál es la interpretación correcta?',
+        options: [
+          'La ausencia de crépitos pulmonares y de edema en extremidades inferiores descarta insuficiencia cardíaca; investigar alergia a proteína de leche de vaca.',
+          'Presentación clásica de insuficiencia cardíaca del lactante por cortocircuito izquierda-derecha (CIV) destapado por la caída fisiológica de la RVP a las 4–8 semanas; en lactantes el signo congestivo clave es la hepatomegalia y los crépitos/edema periférico suelen estar ausentes.',
+          'Soplo vibratorio de Still inocente asociado a hipogalactia materna; solo reforzar técnica de lactancia.',
+          'Cardiopatía ductus-dependiente izquierda que requiere cierre farmacológico con ibuprofeno EV inmediato.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 486–488: entre las 4–8 semanas cae la resistencia vascular pulmonar (RVP a 1/10 de RVS), destapando cortocircuitos I→D como la CIV. La clínica clásica del lactante es diaforesis al mamar, pausas (>30–40 min), taquipnea, hepatomegalia (>3 cm) y mal incremento ponderal; crépitos pulmonares, ingurgitación yugular y edema maleolar son RAROS en lactantes.',
+        errEscenario: 'Lactante 7 sem con diaforesis al mamar, fallo de medro, soplo holosistolico y hepatomegalia 3,5 cm sin crepitos ni edema EEII',
+        errPerla: 'IC del lactante (CIV al caer RVP a 4-8 sem): sudoracion al mamar + pausas + taquipnea + hepatomegalia + desmedro; crepitos y edema periferico son RAROS en lactantes'
+      },
+      {
+        id: 2, tag: 'LECTURA',
+        stem: 'Lactante de 3 meses ingresa por signos de insuficiencia cardíaca progresiva. En el examen físico se detectan pulsos femorales muy débiles con PA brazo derecho 104/62 mmHg y pierna derecha 68/40 mmHg, y el ecocardiograma confirma coartación aórtica severa con obstrucción fija del tracto de salida del ventrículo izquierdo y disfunción sistólica moderada. ¿Qué fármaco está CONTRAINDICADO antes de resolver la obstrucción?',
+        options: [
+          'Furosemida EV en dosis tituladas para descongestión pulmonar.',
+          'Soporte nutricional hipercalórico densificado sin sobrecarga hídrica.',
+          'Enalapril o Captopril (IECA), porque la caída brusca de la resistencia vascular sistémica frente a una obstrucción fija izquierda precipita hipotensión severa y colapso hemodinámico.',
+          'Oxigenoterapia cautelosa titulada si presenta hipoxemia.'
+        ],
+        correct: 2,
+        explain: 'Los IECA (enalapril/captopril) son pilar en HFrEF y shunts I→D grandes, pero están CONTRAINDICADOS en lesiones obstructivas fijas del tracto de salida del VI (estenosis aórtica severa, coartación aórtica crítica no reparada, MCH obstructiva) porque disminuyen la poscarga sistémica sin que el VI pueda compensar elevando el volumen eyectivo, precipitando colapso hemodinámico e isquemia.',
+        errEscenario: 'Lactante 3m con coartacion aortica severa no reparada (gradiente PA >30 mmHg) y disfuncion VI',
+        errPerla: 'IECA (enalapril/captopril) estan absolutamente CONTRAINDICADOS en obstruccion fija del tracto de salida VI (EstAo severa, CoAo critica no reparada, MCH obstructiva)'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Lactante de 4 meses (4,6 kg) portador de CIV amplia en manejo con furosemida y enalapril se clasifica en Ross Clase III por taquipnea al alimentarse, tomas de 45 minutos y mal incremento ponderal (estancamiento en curva peso/edad). ¿Cuál es la indicación nutricional correcta mientras espera resolución quirúrgica GES N° 2?',
+        options: [
+          'Indicar soporte nutricional hipercalórico de 120–150 kcal/kg/día densificando la fórmula a 24–30 kcal/oz (sin aumentar volumen hídrico), limitar tomas a ≤20–30 min y considerar SNG suplementaria si persiste fatiga.',
+          'Aumentar el volumen libre de fórmula estándar (20 kcal/oz) a 220 mL/kg/día para compensar el desgaste.',
+          'Restringir calorías a 80 kcal/kg/día para reducir el metabolismo basal cardíaco.',
+          'Suspender lactancia/fórmula y mantener solo suero glucosalino oral hasta la cirugía.'
+        ],
+        correct: 0,
+        explain: 'En el lactante con IC por hiperflujo, el alto trabajo respiratorio eleva el requerimiento energético a 120–150 kcal/kg/día. Aumentar el volumen empeora la congestión pulmonar; la estrategia correcta es densificar la densidad calórica (24–30 kcal/oz con polímeros/MCT), acortar cada toma a ≤20–30 min para no agotar al lactante y usar SNG suplementaria si no logra catch-up.',
+        errEscenario: 'Lactante 4m con CIV amplia en Ross Clase III con estancamiento ponderal y tomas de 45 min',
+        errPerla: 'Nutricion en IC del lactante: meta 120-150 kcal/kg/d densificando formula (24-30 kcal/oz) SIN sobrehidratar + tomas <=20-30 min +/- SNG'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Recién nacido con fenotipo de Síndrome de Down es evaluado al mes de vida con taquipnea leve y soplo sistólico. El ECG muestra desviación extrema del eje QRS a la izquierda (-75°, hemibloqueo izquierdo anterior) y la Rx de tórax muestra cardiomegalia (ICT 0,64) con hiperemia pulmonar. Según el Manual de Pediatría UC y el GES N° 2, ¿cuál es el diagnóstico más probable y la ventana quirúrgica óptima?',
+        options: [
+          'Tetralogía de Fallot; observar y operar recién a los 5 años de edad.',
+          'Comunicación interauricular ostium secundum pequeña; cierre espontáneo habitual sin cirugía.',
+          'Estenosis fisiológica de ramas pulmonares; es un soplo inocente que desaparece a los 4 meses.',
+          'Canal auriculoventricular completo (presente en el 40% de CC en Sd. Down); requiere manejo médico descongestivo/nutricional y reparación quirúrgica GES N° 2 entre los 3 y 4 meses para evitar hipertensión pulmonar irreversible.'
+        ],
+        correct: 3,
+        explain: 'Manual UC pp. 487–489: hasta 40% de niños con Sd. de Down tiene cardiopatía congénita, siendo el Canal AV completo el más característico. En el ECG produce el hallazgo clásico de hemibloqueo izquierdo anterior (eje QRS entre -30° y -120°). Debe repararse entre los 3 y 4 meses (GES N° 2) antes de que el hiperflujo produzca muscularización arteriolar e hipertensión pulmonar irreversible.',
+        errEscenario: 'Lactante 1m con Sd Down, hiperflujo pulmonar en Rx y eje QRS -75 grados en ECG',
+        errPerla: 'Sd Down (40% CC) + eje QRS -30 a -120 (HBAI) = Canal AV completo -> reparar entre 3-4 meses (GES N 2) antes de HTP irreversible (UC pp. 487-489)'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Adolescente de 14 años, sobreviviente de leucemia linfoblástica aguda tratada con antraciclinas hace 4 años, evoluciona con disnea de esfuerzos moderados (NYHA II) y ecocardiograma con miocardiopatía dilatada (FEVI 32%), actualmente euvolémico y normotenso en control ambulatorio. Según las guías ISHLT 2025 de IC pediátrica y el ensayo PANORAMA-HF, ¿cuál es la estrategia farmacológica crónica más apropiada?',
+        options: [
+          'Indicar digoxina en monoterapia como primera línea y contraindicar betabloqueadores en menores de 18 años.',
+          'Terapia neurohormonal dirigida: IECA (enalapril) —o ARNI (sacubitril/valsartán) como alternativa válida en ≥1 año—, espironolactona (ARM) y betabloqueador titulado lentamente (carvedilol) al estar estable y euvolémico; especialista puede evaluar SGLT2i adyuvante (Clase IIb).',
+          'Mantener solo furosemida oral a demanda y evitar fármacos que bloqueen el eje renina-angiotensina.',
+          'Administrar bolos semanales de milrinona ambulatoria.'
+        ],
+        correct: 1,
+        explain: 'La cardiotoxicidad por antraciclinas es una causa clásica de IC crónica en escolares/adolescentes. Las guías ISHLT 2025 (PMID 40838915) establecen el bloqueo neurohormonal en HFrEF crónica estable (IECA/ARNI + ARM + betabloqueador titulado como carvedilol solo en estado euvolémico + consideración cauta Clase IIb de SGLT2i). PANORAMA-HF (PMID 39319469) validó sacubitril/valsartán como alternativa segura a enalapril en ≥1 año.',
+        errEscenario: 'Adolescente 14a post-antraciclinas con miocardiopatia dilatada FEVI 32% estable y euvolemico (NYHA II)',
+        errPerla: 'HFrEF pediatrica cronica estable (ISHLT 2025): IECA (o ARNI >=1a, PANORAMA-HF) + ARM (espironolactona) + Carvedilol titulado solo si euvolemico +/- SGLT2i (Clase IIb)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Insuficiencia cardiaca pediatrica (HOSP-49)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-49" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "HOSP-49";
+  var SHEET_TITLE = "Insuficiencia cardiaca pediatrica";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

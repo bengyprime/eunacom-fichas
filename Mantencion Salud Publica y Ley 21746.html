@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="SP-00" />
+  <meta name="eunacom-area" content="Salud Pública" />
+  <meta name="eunacom-subtitle" content="Mantención Express EUNACOM v3 (5% · 9 preg) · Ley N° 21.746 (2025–2026) · DS N° 7 ENO · Sistema Chileno · MBE y Bioestadística" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>SP-00 · Salud Pública y Ley 21.746 — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">SP-00 · Imp 6 · Mantención 5%</span>
+            <h1>Salud Pública, Epidemiología y Ley 21.746</h1>
+            <span class="pill pill-round tint-primary txt-primary">9 Preguntas EUNACOM v3</span>
+          </div>
+          <div class="subtitle">Perfil EUNACOM v3 (5%) · Ley N° 21.746 Licencias Médicas (2025–2026) · DS N° 7 ENO · Sistema Chileno (FONASA/GES/16.744) · MBE</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Ley 21.746 y Sistema</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 ENO DS N° 7 y Diseños</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 MBE, Test Dx e Indicadores</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor MBE / Ley 21.746</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM v3</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/8</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave EUNACOM v3 (5% · 9 preguntas de oro):</strong> Salud Pública es el área con mayor retorno por hora estudiada. En 2026 la novedad normativa estrella es la <strong>Ley N° 21.746</strong> (reforma Ley 20.585 de licencias médicas: EUNACOM obligatorio desde el <span class="cloze">24 mayo 2026</span> para titulados desde <span class="cloze">19 abril 2009</span>), junto al <strong>DS N° 7 (ENO)</strong>, <strong>Sistema de Salud Chileno</strong> (Copago Cero, GES, Ley 16.744, Ley Urgencia) y <strong>MBE/Bioestadística</strong> (2×2, VPP/VPN vs LR, RR/OR, NNT y sesgos).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ley 21.746: EUNACOM obligatorio</div>
+            <div class="stat-val txt-error"><span class="cloze">24 mayo 2026</span></div>
+            <div class="txt-xs txt-muted">Titulados desde <span class="cloze">19 abr 2009</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Multas Ley 21.746 (Admin / Penal)</div>
+            <div class="stat-val txt-error"><span class="cloze">140–600</span> / <span class="cloze">1.000 UTM</span></div>
+            <div class="txt-xs txt-muted">Penal: presidio <span class="cloze">541 d – 5 años</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">ENO Inmediata (DS N° 7)</div>
+            <div class="stat-val txt-warning">Ante <span class="cloze">SOSPECHA</span></div>
+            <div class="txt-xs txt-muted">Aviso inmediato + ficha <span class="cloze">&lt;24 h</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">FONASA Red Pública (MAI)</div>
+            <div class="stat-val txt-success"><span class="cloze">Copago Cero</span> (A–D)</div>
+            <div class="txt-xs txt-muted">Gratuidad universal desde 2022</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Garantías Explícitas GES</div>
+            <div class="stat-val txt-primary"><span class="cloze">4 garantías</span></div>
+            <div class="txt-xs txt-muted">Acceso · Oportunidad · PF · Calidad</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">VPP / VPN vs LR+ / LR−</div>
+            <div class="stat-val txt-primary">VPP/VPN <span class="cloze">SÍ</span> · LR <span class="cloze">NO</span></div>
+            <div class="txt-xs txt-muted">Dependencia de la prevalencia</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Fórmula NNT (Impacto Clínico)</div>
+            <div class="stat-val txt-success"><span class="cloze">NNT = 1 / RRA</span></div>
+            <div class="txt-xs txt-muted">RRA = Riesgo₀ − Riesgo₁ (decimal)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Tasa Mortalidad Infantil / Materna</div>
+            <div class="stat-val"><span class="cloze">× 1.000 NV</span> / <span class="cloze">× 100.000 NV</span></div>
+            <div class="txt-xs txt-muted">Denominador: <strong>Nacidos Vivos</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Resolución Rápida de Preguntas SP)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Licencia Médica (Ley 21.746):</strong> Verifica 4 requisitos copulativos: (a) inscrito en <span class="cloze">RNPI</span>, (b) <strong>EUNACOM aprobado</strong> si titulado/revalidado desde <strong>19/04/2009</strong> (excepción: especialidad certificada por <span class="cloze">CONACEM</span>), (c) formato <strong>LME electrónico</strong> (papel solo excepcional autorizado/sin conectividad), (d) respaldo en <strong>ficha clínica</strong> (y plataforma autorizada si telemedicina).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Vigilancia ENO (DS N° 7):</strong> ¿Alto riesgo epidémico o muerte rápida (meningitis, sarampión, rabia, hantavirus, cólera, botulismo, brote ETA, PFA &lt;15 a)? → <strong>Notificación INMEDIATA ante sospecha</strong> a SEREMI. ¿Crónica/endémica (TBC, VIH, sífilis, hep B/C, hidatidosis)? → <strong>Diaria / 24 h tras confirmación</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Sistema y Leyes Chilenas:</strong> ¿Accidente en trabajo o trayecto directo? → <strong>Ley 16.744</strong> (Mutual/ISL, NO FONASA/ISAPRE). ¿Riesgo vital en clínica privada sin plata? → <strong>Ley de Urgencia</strong> (estabilizar sin cheque en garantía). ¿Patología GES? → <strong>Notificación obligatoria al paciente</strong> (Constancia IPG).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Diseños y Medidas de Asociación:</strong> Parte de exposición → desenlace = <strong>Cohorte</strong> (<span class="cloze">RR</span> / incidencia). Parte de enfermos vs sanos hacia atrás = <strong>Caso-Control</strong> (<span class="cloze">OR</span>, no mide incidencia!). Foto en 1 momento = <strong>Transversal</strong> (prevalencia). Datos agrupados/países = <strong>Ecológico</strong> (riesgo <span class="cloze">falacia ecológica</span>).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Test Diagnósticos y NNT:</strong> Alta Sensibilidad → descarta si negativo (<span class="cloze">SNOUT</span>, ideal tamizaje). Alta Especificidad → confirma si positivo (<span class="cloze">SPIN</span>). Si sube la prevalencia → <strong>sube VPP y baja VPN</strong>, pero S, E, LR+ y LR− <strong>NO cambian</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar en EUNACOM")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Esperar confirmación de laboratorio en ENO inmediata:</strong> En meningitis bacteriana, sarampión, hantavirus o rabia se notifica <strong>de inmediato ante la SOSPECHA</strong>, nunca esperar PCR/cultivo del ISP.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Creer que el especialista CONACEM sin EUNACOM pierde licencia en 2026:</strong> La Ley 21.746 exige EUNACOM desde 24/05/2026 a titulados desde 19/04/2009, pero <strong>exceptúa expresamente a especialistas certificados (CONACEM)</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Confundir NNT con 1/RRR:</strong> El NNT siempre es <span class="cloze">1 / RRA</span> (reducción absoluta, en proporción), jamás 1/RRR. Ejemplo: riesgo baja de 10% a 5% → RRA = 0,05 → <strong>NNT = 20</strong> (no 1/0,5 = 2!).</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Creer que Caso-Control calcula Riesgo Relativo (RR) o Incidencia:</strong> Porque el investigador fija el número de casos y controles, solo estima <span class="cloze">Odds Ratio (OR)</span> (aproxima al RR solo si la enfermedad es rara &lt;10%).</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Confundir sesgo de tiempo de adelanto (lead-time) con sobrevida real:</strong> El tamizaje detecta el cáncer antes y parece "alargar" la sobrevida desde el diagnóstico, pero el paciente muere en la misma fecha (sin bajar mortalidad).</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Emitir licencia común (FONASA/ISAPRE) en accidente de trayecto:</strong> Todo accidente laboral o de trayecto directo entre habitación y trabajo se deriva a <strong>Mutualidad/ISL (Ley 16.744)</strong> con cobertura integral al 100%.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LEY 21.746 Y SISTEMA ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Ley N° 21.746 de Licencias Médicas (Reforma Ley 20.585 · Novedad Crítica Perfil v3)</div>
+        <div class="box-tint tint-error">
+          <strong>Hito legal clave:</strong> Publicada el <strong>24 de mayo de 2025</strong> (vacancia de 1 año para requisito EUNACOM → plena exigibilidad desde <span class="cloze">24 de mayo de 2026</span>). Reforma la Ley 20.585 y el Art. 202 del Código Penal para erradicar licencias sin fundamento clínico y fraude organizado.
+        </div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Requisitos Obligatorios del Emisor</div>
+            <ul>
+              <li><strong>Habilitación profesional:</strong> Solo médicos cirujanos, cirujanos-dentistas y matronas/es inscritos en el <span class="cloze">RNPI</span> (Registro Nacional de Prestadores Individuales, Superintendencia de Salud).</li>
+              <li><strong>Requisito EUNACOM (desde 24/05/2026):</strong> Obligatorio para médicos titulados o revalidados a partir del <span class="cloze">19 de abril de 2009</span>. Sin EUNACOM aprobado → bloqueo automático en operadores LME.</li>
+              <li><strong>Excepción legal:</strong> Médicos con especialidad o subespecialidad certificada por entidad reconocida por MINSAL (<span class="cloze">CONACEM</span>) y titulados antes del 19/04/2009.</li>
+              <li><strong>Licencia Electrónica (LME) como regla general:</strong> El formato en <strong>papel es estrictamente excepcional</strong> (falta comprobable de conectividad/medios tecnológicos o autorización previa formal de COMPIN).</li>
+              <li><strong>Telemedicina y Ficha Clínica:</strong> Solo se permite emitir LME por telemedicina mediante <span class="cloze">plataformas tecnológicas autorizadas/certificadas</span>, y toda licencia (presencial o remota) exige <strong>respaldo verificable en ficha clínica</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Fiscalización SUSESO/COMPIN y Sanciones</div>
+            <ul>
+              <li><strong>SUSESO (rol ampliado):</strong> Crea <span class="cloze">registro público</span> de sancionados y promedios de emisión; habilita plataforma permanente de <span class="cloze">denuncias anónimas</span>; facultada para iniciar <strong>investigación de oficio</strong> por patrones anómalos vía analítica de datos (PAE).</li>
+              <li><strong>COMPIN:</strong> Puede exigir al emisor la <strong>ficha clínica y justificación técnica</strong> del reposo en plazos breves (ej. 10 días hábiles); inasistencia/incumplimiento conlleva multas de <span class="cloze">10 a 50 UTM</span>.</li>
+              <li><strong>Sanciones administrativas (emisión sin fundamento):</strong> Multas escalables de <span class="cloze">140 hasta 600 UTM</span> según reiteración, <strong>suspensión temporal</strong> (ej. hasta 180 d y mayores en reincidencia) hasta <strong>suspensión perpetua</strong> y <strong>cancelación de inscripción en RNPI</strong>. Emitir estando suspendido (desacato): multa base 50 UTM + adicional por cada licencia.</li>
+              <li><strong>Sanciones penales (Art. 202 Código Penal → Ministerio Público):</strong> Emisor de licencia falsa/fraudulenta: <strong>presidio menor grado medio a máximo (<span class="cloze">541 días a 5 años</span>)</strong> + multa <span class="cloze">300 a 1.000 UTM</span> + inhabilitación profesional. Beneficiario/usuario malicioso: reclusión menor (61–540 d) + multa 25–250 UTM.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Arquitectura del Sistema de Salud Chileno y Leyes Sanitarias Fundamentales</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Componente / Ley</th>
+                <th>Mecanismo Clave y Cobertura</th>
+                <th>Trampa Clásica EUNACOM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>FONASA (A, B, C, D) y Copago Cero</strong></td>
+                <td>Seguro público solidario (7% cotización). Tramos A (indigentes/sin ingreso), B (ingreso bajo), C y D (ingresos medio/alto). En <strong>MAI (Red Pública)</strong> rige <span class="cloze">Copago Cero</span> (gratuidad 100% para tramos A–D). En <strong>MLE (Libre Elección)</strong> pueden comprar bonos solo tramos <span class="cloze">B, C y D</span> (Tramo A no tiene MLE).</td>
+                <td>Pensar que Tramo C y D siguen pagando 10% y 20% en hospitales públicos: desde sept 2022 el Copago Cero eliminó el copago en toda la red pública MAI.</td>
+              </tr>
+              <tr>
+                <td><strong>ISAPRE</strong></td>
+                <td>Seguros privados regulados por Superintendencia de Salud (plan complementario + CAEC + cobertura GES obligatoria en red cerrada designada).</td>
+                <td>Las ISAPRES <strong>sí están obligadas a otorgar cobertura GES</strong> (copago máx 20% en red designada); si el paciente atiende fuera de red GES, pierde la garantía GES.</td>
+              </tr>
+              <tr>
+                <td><strong>GES (Ley 19.966)</strong></td>
+                <td><strong>4 Garantías Explícitas:</strong> <span class="cloze">Acceso, Oportunidad, Protección Financiera y Calidad</span>. Obliga a todo prestador (público o privado) a <strong>notificar por escrito</strong> al paciente/representante al diagnosticar sospecha o confirmación GES (Constancia IPG).</td>
+                <td>Omitir la notificación GES en consulta privada: el médico tiene deber legal de notificar aunque el paciente sea ISAPRE o atienda particular (sancionable por SuperSalud).</td>
+              </tr>
+              <tr>
+                <td><strong>Ley Ricarte Soto (Ley 20.850)</strong></td>
+                <td>Sistema de Protección Financiera para <strong>diagnósticos y tratamientos de alto costo</strong> (fármacos, dispositivos, alimentos) de enfermedades poco frecuentes/catastróficas.</td>
+                <td>Es <strong>universal</strong>: cubre por igual a beneficiarios de FONASA, ISAPRE, FF.AA. y Carabineros, sin importar situación socioeconómica ni preexistencia.</td>
+              </tr>
+              <tr>
+                <td><strong>Ley de Urgencia (Ley 19.650)</strong></td>
+                <td>Obliga a cualquier establecimiento (público o privado) a otorgar atención inmediata en <strong>urgencia vital o riesgo de secuela funcional grave</strong>, <span class="cloze">sin exigir cheque en garantía ni pagaré</span>, hasta lograr la <strong>estabilización</strong>.</td>
+                <td>La cobertura de Ley de Urgencia en clínica privada termina al <strong>estabilizar</strong> al paciente (no es gratuita en privado; FONASA/ISAPRE otorga préstamo automático sin interés).</td>
+              </tr>
+              <tr>
+                <td><strong>Ley 20.584 (Derechos y Deberes)</strong></td>
+                <td>Regula trato digno, compañía, información comprensible, <strong>consentimiento informado</strong> (excepciones: urgencia vital sin representante, riesgo salud pública, incapacidad sin tutor), <strong>confidencialidad y reserva de ficha clínica</strong> (propiedad del establecimiento, copia siempre accesible al titular), rechazo de tratamiento (no eutanasia).</td>
+                <td>La ficha clínica se guarda mínimo <span class="cloze">15 años</span>; un empleador o tercero NO puede acceder sin autorización escrita/orden judicial; el paciente sí tiene derecho a copia íntegra.</td>
+              </tr>
+              <tr>
+                <td><strong>APS y Modelo MAIS</strong></td>
+                <td>Atención Primaria (CESFAM/CECOSF/PSR) bajo Modelo de Atención Integral de Salud Familiar y Comunitaria: <strong>centrado en personas, integralidad, continuidad del cuidado</strong>. Financiamiento principal por <span class="cloze">per cápita</span> ajustado por riesgo (pobreza, ruralidad, ≥65 a).</td>
+                <td>El MINSAL cumple rol <strong>rector/normativo</strong>; las <strong>SEREMI</strong> fiscalizan autoridad sanitaria; los <strong>Servicios de Salud</strong> gestionan la red asistencial; la APS depende mayoritariamente de municipios.</td>
+              </tr>
+              <tr>
+                <td><strong>Ley 16.744 (Laboral)</strong></td>
+                <td>Seguro social obligatorio financiado por el <strong>empleador</strong> (administrado por <strong>Mutualidades</strong>: ACHS, Mutual CChC, IST, o <strong>ISL</strong>). Cubre <strong>accidentes del trabajo</strong>, <strong>accidente de trayecto directo</strong> (habitación ↔ trabajo, requiere medio de prueba) y <strong>enfermedades profesionales</strong> (causa directa del trabajo).</td>
+                <td>Cubre <strong>100% prestaciones médicas, subsidios e indemnizaciones</strong> sin copago; el empleador declara mediante <strong>DIAT/DIEP</strong> (si no lo hace, puede denunciar el trabajador o el médico).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ENO DS N° 7 Y DISEÑOS ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Vigilancia Epidemiológica en Chile — Decreto Supremo N° 7 / MINSAL (ENO)</div>
+        <div class="box-tint tint-warning">
+          <strong>Obligados a notificar:</strong> Todo <strong>médico cirujano</strong> (público o privado), <strong>prestador institucional</strong> y <strong>laboratorio clínico</strong> (que además envía muestras/cepas al <strong>ISP</strong>). Notificación se dirige a la <strong>SEREMI de Salud</strong> (Autoridad Sanitaria Regional) vía plataforma EPIVIGILA / teléfono.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Categoría DS N° 7</th>
+                <th>Cuándo y Cómo Notificar</th>
+                <th>Enfermedades Clave Evaluadas en EUNACOM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="txt-error">Notificación INMEDIATA</strong></td>
+                <td>Ante la <strong>sola SOSPECHA clínica</strong>, por la vía más expedita (teléfono/digital) a la SEREMI + completar formulario ENO en <span class="cloze">&lt;24 horas</span>.</td>
+                <td><strong>Meningitis bacterianas / Meningococcemia</strong> (<em>N. meningitidis</em>), <em>H. influenzae</em> invasora, <strong>Sarampión</strong>, Rubéola / SRC, <strong>Rabia</strong> (humana/animal), <strong>Hantavirus</strong>, <strong>Cólera</strong>, <strong>Botulismo</strong>, <strong>Carbunco (ántrax)</strong>, <strong>Dengue</strong>, <strong>Malaria</strong>, Zika, Chikungunya, Fiebre Amarilla, Difteria, Peste, Leptospirosis, Triquinosis, Chagas agudo, IRAG inusitadas, Fiebres hemorrágicas (Ébola), <strong>Parálisis Flácida Aguda (&lt;15 a · vigilancia Polio)</strong>, y <strong>Brotes de ETA</strong> (Enf. Transmitidas por Alimentos).</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-primary">Notificación DIARIA (24 h)</strong></td>
+                <td>Dentro de <span class="cloze">24 horas</span> desde la <strong>confirmación o clasificación diagnóstica</strong> hacia SEREMI (SEREMI consolida y reporta diariamente al MINSAL).</td>
+                <td><strong>Tuberculosis (TBC)</strong>, <strong>VIH / SIDA</strong>, <strong>Sífilis</strong> (y congénita), <strong>Gonorrea</strong>, <strong>Hepatitis B y C</strong> (también Hep A/E), <strong>Coqueluche</strong> (tos ferina), <strong>Hidatidosis</strong>, <strong>Enfermedad de Chagas crónica</strong>, <strong>Fiebre Tifoidea y Paratifoidea</strong>, Brucelosis, Lepra, Tétanos, Psitacosis, Parotiditis, Infección invasora por <em>S. pneumoniae</em> / <em>S. pyogenes</em>, <strong>SHU</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-success">Vigilancia CENTINELA</strong></td>
+                <td>Solo en <strong>establecimientos seleccionados estratégicamente</strong> por la autoridad sanitaria; reporte habitualmente <span class="cloze">semanal</span>.</td>
+                <td><strong>1. Influenza y otras IRA virales</strong> (ETI / IRAG).<br><strong>2. Diarreas agudas (EDAs) en &lt;5 años.</strong><br><strong>3. Virus Papiloma Humano (VPH).</strong><br><strong>4. Varicela.</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Diseños de Estudio Epidemiológicos (Jerarquía, Ventajas y Medida Exacta)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Diseño</th>
+                <th>Tipo / Dirección</th>
+                <th>Medida Principal</th>
+                <th>Uso Ideal y Limitación / Trampa Clásica</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ensayo Clínico Aleatorizado (ECA)</strong></td>
+                <td>Experimental, prospectivo (intervención + aleatorización)</td>
+                <td><span class="cloze">RR, RRA, RRR, NNT</span></td>
+                <td><strong>Gold standard causalidad terapéutica.</strong> La <strong>aleatorización</strong> controla confusores conocidos y <em>desconocidos</em>. Ciego evita sesgo de medición/desempeño. Análisis por <span class="cloze">Intención de Tratar (ITT)</span> preserva aleatorización.</td>
+              </tr>
+              <tr>
+                <td><strong>Estudio de Cohorte</strong></td>
+                <td>Observacional analítico (Exposición → Desenlace)</td>
+                <td><span class="cloze">Incidencia y RR</span> (o HR en tiempo-evento)</td>
+                <td>Ideal para <strong>exposiciones raras</strong>, múltiples desenlaces y establecer temporalidad. Limitación: caro, largo, <strong>pérdidas de seguimiento</strong> (sesgo atrición) y malo para enfermedades muy raras.</td>
+              </tr>
+              <tr>
+                <td><strong>Casos y Controles</strong></td>
+                <td>Observacional analítico (Desenlace → Exposición pasada)</td>
+                <td><span class="cloze">Odds Ratio (OR)</span></td>
+                <td>Ideal para <strong>enfermedades raras</strong> o de larga latencia y brotes rápidos. <strong>NO calcula incidencia ni prevalencia ni RR directo</strong>. Vulnerable a <strong>sesgo de recuerdo</strong> y de selección de controles.</td>
+              </tr>
+              <tr>
+                <td><strong>Transversal (Prevalencia)</strong></td>
+                <td>Observacional descriptivo/analítico (1 solo punto temporal)</td>
+                <td><span class="cloze">Prevalencia</span> (y RP / OR prev.)</td>
+                <td>Rápido, barato, útil para planificación sanitaria y carga de enfermedad crónica. Limitación: <strong>ambigüedad temporal</strong> (no distingue causa vs efecto) y sobrerrepresenta casos de larga duración (<strong>sesgo de Neyman</strong>).</td>
+              </tr>
+              <tr>
+                <td><strong>Estudio Ecológico</strong></td>
+                <td>Observacional (unidad de análisis = <strong>poblaciones/grupos</strong>)</td>
+                <td>Correlación (<em>r</em>) / tasas poblacionales</td>
+                <td>Generador de hipótesis con datos secundarios (países, comunas). Trampa reina: <span class="cloze">Falacia Ecológica</span> (inferir a nivel individual una asociación observada solo a nivel agregado).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Sesgos Epidemiológicos y Fenómeno de Confusión (Diferenciación de Examen)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Sesgos de Selección e Información</div>
+            <ul>
+              <li><strong>Sesgo de Selección:</strong> Error al reclutar/retener sujetos. Clásicos: <span class="cloze">Sesgo de Berkson</span> (casos y controles hospitalarios con distintas tasas de hospitalización), <strong>efecto del trabajador sano</strong>, sesgo de no respuesta / pérdidas al seguimiento.</li>
+              <li><strong>Sesgo de Información (Medición):</strong> Error al medir exposición o desenlace. Clásicos: <span class="cloze">sesgo de recuerdo (recall)</span> en casos-controles (casos recuerdan mejor exposiciones), sesgo del observador/entrevistador (se evita con <strong>doble ciego</strong>), efecto Hawthorne.</li>
+              <li><strong>Sesgos de Tamizaje (Screening):</strong>
+                <br>• <span class="cloze">Lead-time (adelanto diagnóstico)</span>: diagnóstico más precoz aparenta mayor sobrevida sin posponer la muerte.
+                <br>• <span class="cloze">Length-time (duración)</span>: el tamizaje detecta preferentemente tumores de crecimiento lento y mejor pronóstico (los agresivos dan síntomas antes).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Confusión (Confounding) y Cómo Controlarla</div>
+            <ul>
+              <li><strong>Definición (3 criterios):</strong> Variable externa que (1) se asocia a la exposición, (2) es factor de riesgo independiente del desenlace, y (3) <strong>NO está en la vía causal intermedia</strong> entre ambos.</li>
+              <li><strong>Control en Diseño:</strong> <span class="cloze">Aleatorización</span> (único método que controla confusores desconocidos), restricción y emparejamiento (matching).</li>
+              <li><strong>Control en Análisis:</strong> <span class="cloze">Estratificación</span> (Mantel-Haenszel) y <strong>regresión multivariable</strong> (logística, Cox, lineal).</li>
+              <li><strong>Diferencia con Modificación de Efecto (Interacción):</strong> La confusión es un <em>error/distorsión</em> que debe eliminarse; la modificación de efecto es un <strong>fenómeno biológico real</strong> (el efecto varía según estrato, ej. sexo/edad) que debe <em>reportarse por separado</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MBE, TEST DX E INDICADORES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Pruebas Diagnósticas (Tabla 2×2, SNOUT/SPIN, VPP/VPN y Likelihood Ratios)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Propiedades Intrínsecas (NO cambian con prevalencia)</div>
+            <ul>
+              <li><strong>Sensibilidad (S) = VP / (VP + FN):</strong> Probabilidad de test (+) si está enfermo. Alta S → pocos falsos negativos → <span class="cloze">SNOUT</span> (<em>Sensitive Negative rules OUT</em>) → <strong>ideal para TAMIZAJE</strong> (ej. ELISA VIH, Dímero D).</li>
+              <li><strong>Especificidad (E) = VN / (VN + FP):</strong> Probabilidad de test (−) si está sano. Alta E → pocos falsos positivos → <span class="cloze">SPIN</span> (<em>Specific Positive rules IN</em>) → <strong>ideal para CONFIRMACIÓN</strong> (ej. Western Blot / PCR).</li>
+              <li><strong>Razón de Verosimilitud Positiva (<span class="cloze">LR+ = S / (1 − E)</span>):</strong> Cuánto aumenta la probabilidad post-test si (+). <strong>LR+ &gt;10</strong> genera cambio grande/confirmatorio.</li>
+              <li><strong>Razón de Verosimilitud Negativa (<span class="cloze">LR− = (1 − S) / E</span>):</strong> Cuánto disminuye si (−). <strong>LR− &lt;0,1</strong> descarta sólidamente.</li>
+              <li><strong>Curva ROC (S vs 1−E):</strong> Área bajo la curva (AUC) = 0,5 (azar) a 1,0 (perfecto); permite elegir el mejor punto de corte.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Valores Predictivos (SÍ cambian con prevalencia!)</div>
+            <ul>
+              <li><strong>VPP = VP / (VP + FP):</strong> Si el test salió (+), probabilidad real de estar enfermo.</li>
+              <li><strong>VPN = VN / (VN + FN):</strong> Si el test salió (−), probabilidad real de estar sano.</li>
+              <li><strong>Efecto Prevalencia (Pregunta Clásica #1):</strong>
+                <br>• Si <strong>SUBE prevalencia</strong> → <span class="cloze">↑ VPP y ↓ VPN</span>.
+                <br>• Si <strong>BAJA prevalencia</strong> (población general/APS) → <span class="cloze">↓ VPP (más FP) y ↑ VPN</span>.
+                <br>• S, E, LR+ y LR− permanecen <strong>invariables</strong>.</li>
+              <li><strong>Test en Serie vs Paralelo:</strong>
+                <br>• En <strong>serie</strong> (ambos deben ser +): <strong>↑ Especificidad y ↑ VPP</strong> (↓ S).
+                <br>• En <strong>paralelo</strong> (basta 1 positivo): <strong>↑ Sensibilidad y ↑ VPN</strong> (↓ E).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Medidas de Impacto Clínico y Niveles de Prevención</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Matemática MBE de Tratamiento</div>
+            <ul>
+              <li><strong>Riesgo Relativo (RR) = R₁ / R₀:</strong> RR &lt;1 protector, RR = 1 nulo (IC 95% incluye <strong>1</strong> → no significativo), RR &gt;1 riesgo.</li>
+              <li><strong>Reducción Absoluta de Riesgo (<span class="cloze">RRA = R₀ − R₁</span>):</strong> Diferencia absoluta de eventos (si IC 95% incluye <strong>0</strong> → no significativo).</li>
+              <li><strong>Reducción Relativa de Riesgo (<span class="cloze">RRR = (R₀ − R₁) / R₀ = 1 − RR</span>):</strong> Suele exagerar el beneficio percibido si el riesgo basal es muy bajo!</li>
+              <li><strong>NNT (Número Necesario a Tratar) = <span class="cloze">1 / RRA</span>:</strong> Pacientes a tratar para evitar 1 evento (siempre redondear al entero superior por convención conservadora).</li>
+              <li><strong>NNH (Número Necesario para Dañar) = 1 / ARA:</strong> Menor NNT = mejor eficacia; mayor NNH = más seguro.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Los 5 Niveles de Prevención (Ejemplos Chile)</div>
+            <ul>
+              <li><strong>Primordial:</strong> Evitar aparición de factores de riesgo en la sociedad (ej. <strong>Ley de Etiquetado de Alimentos / sellos negros</strong>, impuestos al tabaco, ciclovías).</li>
+              <li><strong>Primaria:</strong> Evitar la enfermedad en sanos susceptibles (ej. <strong>vacunas PNI</strong>, preservativo, ácido fólico periconcepcional, fluoración del agua).</li>
+              <li><strong>Secundaria:</strong> Detección precoz en fase asintomática para mejorar pronóstico (ej. <strong>tamizaje</strong>: PAP/VPH, mamografía, sangre oculta en deposiciones, EMPA, PKU/TSH neonatal).</li>
+              <li><strong>Terciaria:</strong> Rehabilitación y limitar secuelas/discapacidad en enfermedad ya instalada (ej. kinesioterapia post-ACV, pie diabético, rehabilitación cardiaca).</li>
+              <li><strong>Cuaternaria:</strong> Proteger al paciente del <span class="cloze">sobrediagnóstico y sobretratamiento</span> (evitar intervenciones médicas innecesarias/iatrogénicas, ej. no pedir PSA rutinario en &gt;75 años asintomático).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Indicadores Demográficos, Mortalidad y Bioestadística Inferencial</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Indicador / Concepto</th>
+                <th>Fórmula / Regla Exacta</th>
+                <th>Interpretación y Trampa EUNACOM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tasa Mortalidad Infantil (TMI)</strong></td>
+                <td>(Defunciones &lt;1 año / <span class="cloze">Nacidos Vivos</span>) × <strong>1.000</strong></td>
+                <td>Refleja desarrollo socioeconómico y calidad sanitaria. Se divide en <strong>Neonatal Precoz (&lt;7 d)</strong>, <strong>Neonatal Tardía (7–27 d)</strong> y <strong>Postneonatal (28 d–11 m)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Razón Mortalidad Materna (RMM)</strong></td>
+                <td>(Muertes maternas embarazo/parto/puerperio 42 d / <span class="cloze">Nacidos Vivos</span>) × <strong>100.000</strong></td>
+                <td>Denominador son <strong>Nacidos Vivos</strong> (NO mujeres en edad fértil!). En Chile predominan causas indirectas/enfermedades crónicas y SHIE.</td>
+              </tr>
+              <tr>
+                <td><strong>Tasa de Letalidad</strong></td>
+                <td>(Muertes por enfermedad X / <span class="cloze">Total de enfermos con X</span>) × 100 (%)</td>
+                <td>Mide <strong>gravedad/virulencia</strong> de la enfermedad (ej. Hantavirus ~30%, Rabia ~100%). No confundir con <em>mortalidad específica</em> (denominador = población total).</td>
+              </tr>
+              <tr>
+                <td><strong>AVPP (Años de Vida Potencialmente Perdidos)</strong></td>
+                <td>Σ (Edad límite [ej. 70 u 80 a] − Edad al morir)</td>
+                <td>Pondera más las muertes en <strong>jóvenes/niños</strong> (causas externas, accidentes, suicidio, perinatales) que en adultos mayores.</td>
+              </tr>
+              <tr>
+                <td><strong>Errores Tipo I (α) y Tipo II (β)</strong></td>
+                <td><strong>α</strong> = rechazar H₀ siendo verdadera (<strong>falso positivo</strong>, suele fijarse en 0,05).<br><strong>β</strong> = no rechazar H₀ siendo falsa (<strong>falso negativo</strong>). <span class="cloze">Poder = 1 − β</span> (≥80%).</td>
+                <td>Para aumentar el <strong>poder estadístico</strong>: aumentar tamaño muestral (<em>n</em>), aumentar diferencia a detectar o reducir variabilidad. Si <strong>p &lt; 0,05</strong> → estadísticamente significativo (pero evaluar relevancia clínica!).</td>
+              </tr>
+              <tr>
+                <td><strong>Pruebas Estadísticas Clásicas</strong></td>
+                <td>2 medias indep. normal: <strong>t de Student</strong> (no param.: Mann-Whitney).<br>&gt;2 medias: <strong>ANOVA</strong> (no param.: Kruskal-Wallis).<br>Proporciones/categóricas: <span class="cloze">Chi-cuadrado (χ²)</span> (n pequeño: test exacto de Fisher).</td>
+                <td>Datos pareados (antes/después): t pareada o Wilcoxon (numérica) / McNemar (categórica). En distribución asimétrica usar <strong>mediana + RIC</strong> (no media + DE).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Calculadora MBE 2×2 &amp; Verificador Ley 21.746 / ENO DS N° 7</div>
+          <div class="seg-group">
+            <button id="btnModeMbe" type="button" class="btn-active">A. Calculadora MBE &amp; Test Dx 2×2</button>
+            <button id="btnModeLey" type="button">B. Verificador Ley 21.746 &amp; ENO DS N° 7</button>
+          </div>
+        </div>
+
+        <!-- MODO A: CALCULADORA MBE & 2x2 -->
+        <div id="modeMbeBox" class="stack-sm">
+          <div class="grid grid-2">
+            <div class="subcard stack-sm">
+              <div class="fw-bold txt-primary">1. Tabla Diagnóstica 2×2 (Conteos)</div>
+              <div class="grid grid-2">
+                <div>
+                  <label class="fw-semi">VP (Enfermo + Test +)</label>
+                  <input id="mbeVp" type="number" min="0" max="100000" value="90" />
+                </div>
+                <div>
+                  <label class="fw-semi">FP (Sano + Test +)</label>
+                  <input id="mbeFp" type="number" min="0" max="100000" value="40" />
+                </div>
+                <div>
+                  <label class="fw-semi">FN (Enfermo + Test −)</label>
+                  <input id="mbeFn" type="number" min="0" max="100000" value="10" />
+                </div>
+                <div>
+                  <label class="fw-semi">VN (Sano + Test −)</label>
+                  <input id="mbeVn" type="number" min="0" max="100000" value="360" />
+                </div>
+              </div>
+              <div class="txt-muted">Prueba subir o bajar VN/FP para ver cómo <strong>VPP y VPN cambian con la prevalencia</strong> mientras S, E, LR+ y LR− no cambian.</div>
+            </div>
+            <div class="subcard stack-sm">
+              <div class="fw-bold txt-success">2. Impacto de Tratamiento (ECA / Cohorte)</div>
+              <div class="grid grid-2">
+                <div>
+                  <label class="fw-semi">Riesgo Control R₀ (%)</label>
+                  <input id="mbeR0" type="number" min="0.1" max="100" step="0.5" value="20" />
+                </div>
+                <div>
+                  <label class="fw-semi">Riesgo Intervención R₁ (%)</label>
+                  <input id="mbeR1" type="number" min="0.1" max="100" step="0.5" value="12" />
+                </div>
+              </div>
+              <div class="txt-muted">Ejemplo clásico EUNACOM: R₀ = 20%, R₁ = 12% → RRA = 8%, RRR = 40%, <strong>NNT = 1/0,08 = 12,5 → 13</strong>.</div>
+            </div>
+          </div>
+          <div id="mbeTiles" class="grid grid-4"></div>
+          <div id="mbePlan" class="box-tint tint-primary stack-sm"></div>
+        </div>
+
+        <!-- MODO B: VERIFICADOR LEY 21.746 & ENO DS N° 7 -->
+        <div id="modeLeyBox" class="stack-sm hidden">
+          <div class="grid grid-2">
+            <div class="subcard stack-sm">
+              <div class="fw-bold txt-error">1. Verificador Habilitación Ley N° 21.746 (Licencias Médicas)</div>
+              <div>
+                <label class="fw-semi">Año de titulación / revalidación médica</label>
+                <select id="leyFecha">
+                  <option value="post" selected>Desde el 19 de abril de 2009 en adelante</option>
+                  <option value="pre">Antes del 19 de abril de 2009</option>
+                </select>
+              </div>
+              <div>
+                <label class="fw-semi">Formato y canal de emisión</label>
+                <select id="leyCanal">
+                  <option value="lme_pres" selected>LME Electrónica en consulta presencial</option>
+                  <option value="lme_tele_ok">LME Electrónica en telemedicina (plataforma autorizada)</option>
+                  <option value="lme_tele_no">LME Electrónica por WhatsApp / plataforma NO autorizada</option>
+                  <option value="papel_sin">Licencia en papel por comodidad (con conectividad disponible)</option>
+                  <option value="papel_ok">Licencia en papel excepcional (sin conectividad / autorizada COMPIN)</option>
+                </select>
+              </div>
+              <label class="check-row"><input id="leyRnpi" type="checkbox" checked /><span>Inscrito y habilitado en RNPI (Superintendencia de Salud)</span></label>
+              <label class="check-row"><input id="leyEunacom" type="checkbox" checked /><span>Cuenta con EUNACOM aprobado</span></label>
+              <label class="check-row"><input id="leyConacem" type="checkbox" /><span>Especialista certificado por entidad reconocida (CONACEM)</span></label>
+              <label class="check-row"><input id="leyFicha" type="checkbox" checked /><span>Existe respaldo clínico completo en ficha del paciente</span></label>
+              <label class="check-row"><input id="leyFraude" type="checkbox" /><span>Emisión sin patología real / fraudulenta (venta o favor)</span></label>
+            </div>
+            <div class="subcard stack-sm">
+              <div class="fw-bold txt-primary">2. Verificador Vigilancia ENO (DS N° 7 MINSAL)</div>
+              <div>
+                <label class="fw-semi">Seleccione enfermedad / evento clínico</label>
+                <select id="enoDis">
+                  <option value="meningitis" selected>Meningitis bacteriana / Meningococcemia</option>
+                  <option value="sarampion">Sarampión / Rubéola</option>
+                  <option value="hanta">Síndrome Cardiopulmonar por Hantavirus</option>
+                  <option value="rabia">Rabia humana o exposición rabiosa animal</option>
+                  <option value="eta">Brote de ETA (≥2 personas fuente común)</option>
+                  <option value="pfa">Parálisis flácida aguda en &lt;15 años</option>
+                  <option value="tbc">Tuberculosis pulmonar / extrapulmonar</option>
+                  <option value="vih">VIH / Sífilis / Gonorrea</option>
+                  <option value="hepb">Hepatitis B o C / Coqueluche / Hidatidosis</option>
+                  <option value="flu">Influenza / Varicela / EDA &lt;5 años (no brote)</option>
+                </select>
+              </div>
+              <div id="enoResult" class="box-tint tint-warning stack-sm" style="margin-top:8px;"></div>
+            </div>
+          </div>
+          <div id="leyResult" class="box-tint tint-success stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Práctica Clínica / Conceptos Antiguos vs EUNACOM v3 / MINSAL 2026</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto de Decisión</th>
+                <th class="only-uc">Criterio Histórico / Práctica Habitual (UC / Internado)</th>
+                <th class="only-eunacom">Regla Vigente EUNACOM v3 / MINSAL / Ley 21.746 (2026)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Emisión de Licencias Médicas y EUNACOM</strong></td>
+                <td class="only-uc">Bajo Ley 20.585 previa, muchos médicos sin EUNACOM emitían licencias en sector privado y existía uso amplio de formularios en papel o telemedicina informal.</td>
+                <td class="only-eunacom"><strong>Ley N° 21.746 (vigente 24 mayo 2026):</strong> <strong>EUNACOM obligatorio</strong> para titulados/revalidados desde 19/04/2009 (salvo <strong>CONACEM</strong>); RNPI obligatorio; LME como regla general; telemedicina solo en plataformas autorizadas; multas 140–600 UTM y presidio hasta 5 años + 1.000 UTM por fraude.</td>
+              </tr>
+              <tr>
+                <td><strong>Copago FONASA en Red Pública (MAI)</strong></td>
+                <td class="only-uc">Históricamente Tramo C pagaba 10% y Tramo D pagaba 20% en hospitales públicos (muchos apuntes antiguos aún preguntan esos porcentajes).</td>
+                <td class="only-eunacom"><strong>Copago Cero vigente (desde sept 2022):</strong> gratuidad del <strong>100% en Red Pública (MAI)</strong> para todos los tramos FONASA (A, B, C y D), incluyendo GES y no GES. Tramo A sigue sin acceso a Libre Elección (MLE).</td>
+              </tr>
+              <tr>
+                <td><strong>Notificación ENO (DS N° 7 vs antiguo DS 158)</strong></td>
+                <td class="only-uc">Apuntes antiguos citan el derogado DS 158 (2004) y confunden sospecha vs confirmación o colocan SHU/Chagas agudo en listas desactualizadas.</td>
+                <td class="only-eunacom"><strong>DS N° 7 (2019, vigente):</strong> Inmediata <strong>ante sospecha</strong> + ficha &lt;24 h (meningitis bacteriana, sarampión, rabia, hantavirus, botulismo, carbunco, cólera, dengue, malaria, Chagas agudo, PFA &lt;15 a, brotes ETA); Diaria/24 h tras confirmación (TBC, VIH, sífilis, hep B/C, coqueluche, hidatidosis, SHU); Centinela semanal (IRA/influenza, EDA &lt;5 a, VPH, varicela).</td>
+              </tr>
+              <tr>
+                <td><strong>Evaluación de Pruebas Diagnósticas</strong></td>
+                <td class="only-uc">En clínica se suele pedir un test "por si acaso" en pacientes de muy baja probabilidad pre-test y asumir que un resultado (+) confirma enfermedad.</td>
+                <td class="only-eunacom">En EUNACOM/MBE: en <strong>baja prevalencia el VPP cae drásticamente</strong> (mayoría de positivos son falsos positivos!), mientras <strong>S, E y LR+/LR− NO cambian</strong>. Alta S descarta (SNOUT); alta E confirma (SPIN).</td>
+              </tr>
+              <tr>
+                <td><strong>Interpretación de Impacto en ECAs (RRR vs NNT)</strong></td>
+                <td class="only-uc">La industria farmacéutica suele destacar la <strong>RRR</strong> (ej. "reduce riesgo 50%"), que parece enorme incluso cuando el beneficio absoluto es mínimo.</td>
+                <td class="only-eunacom">EUNACOM evalúa el impacto real mediante <strong>RRA = R₀ − R₁</strong> y <strong>NNT = 1 / RRA</strong> (en proporción decimal), más análisis por <strong>Intención de Tratar (ITT)</strong> para preservar la aleatorización.</td>
+              </tr>
+              <tr>
+                <td><strong>Accidentes de Trayecto y Derivación Previsional</strong></td>
+                <td class="only-uc">En urgencia general a veces se atiende y entrega licencia común FONASA/ISAPRE a trabajadores accidentados camino al trabajo.</td>
+                <td class="only-eunacom"><strong>Ley 16.744:</strong> Todo accidente laboral o de <strong>trayecto directo</strong> (habitación ↔ trabajo) corresponde 100% a <strong>Mutualidad o ISL</strong> (DIAT), sin copago y separado de FONASA/ISAPRE.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes oficiales verificadas:</strong> Ley N° 21.746 (Diario Oficial 24/05/2025, reforma Ley 20.585 y Art. 202 CP · SUSESO/BCN) · Decreto Supremo N° 7 MINSAL (ENO) · Ley 19.966 (GES) · Ley 19.650 (Urgencia) · Ley 20.584 (Derechos y Deberes) · Ley 16.744 · FONASA Copago Cero · Perfil de Conocimientos EUNACOM v3 (ASOFAMECH).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS (8 TRAMPAS) ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Trampa Calibrados (SP-00 · Imp 6 · 8 Casos)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 8</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeMbe = document.getElementById('btnModeMbe');
+    const btnModeLey = document.getElementById('btnModeLey');
+    const modeMbeBox = document.getElementById('modeMbeBox');
+    const modeLeyBox = document.getElementById('modeLeyBox');
+    btnModeMbe.addEventListener('click', () => {
+      btnModeMbe.classList.add('btn-active'); btnModeLey.classList.remove('btn-active');
+      modeMbeBox.classList.remove('hidden'); modeLeyBox.classList.add('hidden');
+    });
+    btnModeLey.addEventListener('click', () => {
+      btnModeLey.classList.add('btn-active'); btnModeMbe.classList.remove('btn-active');
+      modeLeyBox.classList.remove('hidden'); modeMbeBox.classList.add('hidden');
+    });
+
+    function calcMbe() {
+      const vp = Math.max(0, parseFloat(document.getElementById('mbeVp').value) || 0);
+      const fp = Math.max(0, parseFloat(document.getElementById('mbeFp').value) || 0);
+      const fn = Math.max(0, parseFloat(document.getElementById('mbeFn').value) || 0);
+      const vn = Math.max(0, parseFloat(document.getElementById('mbeVn').value) || 0);
+      const tot = vp + fp + fn + vn;
+
+      const s = (vp + fn) > 0 ? vp / (vp + fn) : 0;
+      const e = (vn + fp) > 0 ? vn / (vn + fp) : 0;
+      const vpp = (vp + fp) > 0 ? vp / (vp + fp) : 0;
+      const vpn = (vn + fn) > 0 ? vn / (vn + fn) : 0;
+      const prev = tot > 0 ? (vp + fn) / tot : 0;
+      const lrp = (1 - e) > 0.0001 ? s / (1 - e) : Infinity;
+      const lrn = e > 0.0001 ? (1 - s) / e : Infinity;
+
+      const r0 = Math.max(0.001, Math.min(1, (parseFloat(document.getElementById('mbeR0').value) || 20) / 100));
+      const r1 = Math.max(0.001, Math.min(1, (parseFloat(document.getElementById('mbeR1').value) || 12) / 100));
+      const rr = r1 / r0;
+      const diff = r0 - r1;
+      const rra = Math.abs(diff);
+      const rrr = diff / r0;
+      const nntVal = rra > 0.00001 ? 1 / rra : Infinity;
+      const isHarm = diff < 0;
+
+      const pct = v => (v * 100).toFixed(1) + '%';
+      const fmtLr = v => !isFinite(v) ? '∞' : v.toFixed(2);
+
+      document.getElementById('mbeTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Sensibilidad / Especif.</div><div class="stat-val txt-primary">${pct(s)} / ${pct(e)}</div><div class="txt-muted">Intrínsecas (no varían c/prev)</div></div>
+        <div class="stat-tile"><div class="txt-muted">VPP / VPN (Prev ${pct(prev)})</div><div class="stat-val txt-warning">${pct(vpp)} / ${pct(vpn)}</div><div class="txt-muted">SÍ dependen de prevalencia</div></div>
+        <div class="stat-tile"><div class="txt-muted">LR+ / LR−</div><div class="stat-val txt-primary">${fmtLr(lrp)} / ${fmtLr(lrn)}</div><div class="txt-muted">LR+ &gt;10 confirma · LR− &lt;0,1 descarta</div></div>
+        <div class="stat-tile"><div class="txt-muted">${isHarm ? 'NNH (Daño)' : 'NNT (Beneficio)'} · RR ${rr.toFixed(2)}</div><div class="stat-val ${isHarm ? 'txt-error' : 'txt-success'}">${isFinite(nntVal) ? Math.ceil(nntVal) : '∞'} (${isFinite(nntVal) ? nntVal.toFixed(1) : '∞'})</div><div class="txt-muted">${isHarm ? 'ARA' : 'RRA'} ${pct(rra)} · RRR ${pct(Math.abs(rrr))}</div></div>
+      `;
+
+      const lines = [];
+      if (s >= 0.9) lines.push(`<strong>✅ Test útil para tamizaje (SNOUT):</strong> Sensibilidad alta (${pct(s)}) y LR− = ${fmtLr(lrn)} → un resultado negativo descarta fuertemente la enfermedad.`);
+      else lines.push(`<strong>⚠️ Sensibilidad moderada/baja (${pct(s)}):</strong> genera falsos negativos; precaución si se usa para descartar patologías graves.`);
+      if (e >= 0.9) lines.push(`<strong>✅ Test útil para confirmación (SPIN):</strong> Especificidad alta (${pct(e)}) y LR+ = ${fmtLr(lrp)} → un resultado positivo apoya firmemente el diagnóstico.`);
+      else lines.push(`<strong>⚠️ Especificidad ${pct(e)}:</strong> con prevalencia ${pct(prev)}, el VPP es ${pct(vpp)} (${(100 - vpp * 100).toFixed(1)}% de los positivos son falsos positivos).`);
+      if (isHarm) {
+        lines.push(`<strong>🚨 Intervención aumenta riesgo (RR ${rr.toFixed(2)}):</strong> ARA = ${pct(rra)} → <strong>NNH = ${Math.ceil(nntVal)}</strong> (por cada ${Math.ceil(nntVal)} tratados, 1 sufre el evento adverso).`);
+      } else if (rra > 0.00001) {
+        lines.push(`<strong>💊 Impacto clínico (RR ${rr.toFixed(2)}):</strong> RRA = ${pct(rra)} (RRR = ${pct(rrr)}) → <strong>NNT = 1 / ${rra.toFixed(3)} = ${nntVal.toFixed(1)} (~${Math.ceil(nntVal)} pacientes)</strong> para evitar 1 evento.`);
+      } else {
+        lines.push('<strong>⚖️ Sin diferencia de riesgo (RR = 1,00; RRA = 0%):</strong> efecto nulo.');
+      }
+
+      const plan = document.getElementById('mbePlan');
+      plan.innerHTML = `<div class="fw-bold txt-sm">📊 INTERPRETACIÓN MBE EN VIVO (N = ${tot})</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    const ENO_MAP = {
+      meningitis: { cat: 'INMEDIATA (Sospecha)', cls: 'tint-error', txtCls: 'txt-error', plazo: 'Aviso telefónico/digital INMEDIATO a SEREMI ante sospecha clínica + formulario ENO <24 h + envío cepa/LCR a ISP.', nota: 'Activar quimioprofilaxis de contactos estrechos (rifampicina/ciprofloxacino/ceftriaxona) en meningococo.' },
+      sarampion: { cat: 'INMEDIATA (Sospecha)', cls: 'tint-error', txtCls: 'txt-error', plazo: 'Aviso INMEDIATO a SEREMI ante sospecha de exantema febril compatible + formulario <24 h + aislamiento aéreo y muestras ISP.', nota: 'No esperar IgM ni PCR para notificar ni bloquear contactos.' },
+      hanta: { cat: 'INMEDIATA (Sospecha)', cls: 'tint-error', txtCls: 'txt-error', plazo: 'Aviso INMEDIATO a SEREMI ante sospecha de SCPH (pródromo febril + trombocitopenia/inmunoblastos + exposición rural) + ficha <24 h.', nota: 'Derivar precozmente a centro con UCI/ECMO.' },
+      rabia: { cat: 'INMEDIATA (Sospecha)', cls: 'tint-error', txtCls: 'txt-error', plazo: 'Notificación INMEDIATA a SEREMI de caso humano o animal sospechoso (murciélago, perro no observable) + ficha <24 h.', nota: 'Iniciar esquema antirrábico post-exposición según norma MINSAL.' },
+      eta: { cat: 'INMEDIATA (Brote)', cls: 'tint-error', txtCls: 'txt-error', plazo: 'Notificación INMEDIATA a SEREMI ante sospecha de brote ETA (≥2 personas con síntomas tras alimento/agua común) + ficha <24 h.', nota: 'Permite investigación epidemiológica y decomiso sanitario rápido.' },
+      pfa: { cat: 'INMEDIATA (Sospecha)', cls: 'tint-error', txtCls: 'txt-error', plazo: 'Toda Parálisis Flácida Aguda en <15 años (ej. sospecha SGB) es notificación INMEDIATA (vigilancia erradicación Poliomielitis) + 2 muestras deposiciones ISP.', nota: 'Trampa clásica EUNACOM en Pediatría y Salud Pública.' },
+      tbc: { cat: 'DIARIA / 24 h (Confirmación)', cls: 'tint-primary', txtCls: 'txt-primary', plazo: 'Notificar a SEREMI dentro de 24 horas desde confirmación/diagnóstico (SEREMI reporta diariamente al MINSAL).', nota: 'Enrolar en programa PROCET (tratamiento gratuito supervisado DOT) y estudio de contactos.' },
+      vih: { cat: 'DIARIA / 24 h (Confirmación)', cls: 'tint-primary', txtCls: 'txt-primary', plazo: 'Notificar dentro de 24 h desde confirmación (ISP en VIH) con resguardo estricto de confidencialidad (código ENO).', nota: 'Sífilis y gonorrea también son notificación 24 h / diaria + tratamiento de parejas.' },
+      hepb: { cat: 'DIARIA / 24 h (Confirmación)', cls: 'tint-primary', txtCls: 'txt-primary', plazo: 'Notificación dentro de 24 h tras confirmación/clasificación diagnóstica a SEREMI (reporte diario al MINSAL).', nota: 'Igual categoría aplica para Chagas crónico, fiebre tifoidea y SHU.' },
+      flu: { cat: 'CENTINELA (Semanal)', cls: 'tint-success', txtCls: 'txt-success', plazo: 'Vigilancia semanal EXCLUSIVAMENTE en establecimientos centinela designados (NO notificación individual universal, salvo IRAG inusitada/brote).', nota: 'Eventos centinela DS N° 7: Influenza/IRAs, EDAs <5 años, VPH y Varicela.' }
+    };
+
+    function calcLeyEno() {
+      const fecha = document.getElementById('leyFecha').value;
+      const canal = document.getElementById('leyCanal').value;
+      const rnpi = document.getElementById('leyRnpi').checked;
+      const eunacom = document.getElementById('leyEunacom').checked;
+      const conacem = document.getElementById('leyConacem').checked;
+      const ficha = document.getElementById('leyFicha').checked;
+      const fraude = document.getElementById('leyFraude').checked;
+
+      const issues = [];
+      let blocked = false;
+      let criminal = false;
+
+      if (!rnpi) { blocked = true; issues.push('<strong>⛔ Sin inscripción RNPI:</strong> Inhabilitado legalmente para emitir licencias médicas.'); }
+      if (fecha === 'post' && !eunacom && !conacem) {
+        blocked = true;
+        issues.push('<strong>⛔ Bloqueo automático Ley 21.746 (desde 24 mayo 2026):</strong> Titulado/revalidado desde 19/04/2009 sin EUNACOM aprobado ni especialidad certificada CONACEM → <strong>NO puede emitir licencias médicas</strong>.');
+      } else if (fecha === 'post' && !eunacom && conacem) {
+        issues.push('<strong>✅ Excepción CONACEM aplicable:</strong> Al poseer especialidad certificada reconocida por MINSAL, queda exceptuado del requisito EUNACOM para emitir LME.');
+      } else if (fecha === 'pre') {
+        issues.push('<strong>✅ Titulado antes del 19/04/2009:</strong> No le aplica la exigencia de EUNACOM (sí debe cumplir RNPI, LME y respaldo en ficha).');
+      }
+      if (canal === 'lme_tele_no') { blocked = true; issues.push('<strong>⛔ Telemedicina irregular:</strong> La Ley 21.746 exige plataformas tecnológicas autorizadas/certificadas y trazables; emitir vía WhatsApp/informal expone a sanción SUSESO/COMPIN.'); }
+      if (canal === 'papel_sin') { blocked = true; issues.push('<strong>⛔ Uso indebido de formulario papel:</strong> La LME es regla general; el papel solo procede excepcionalmente por falta de conectividad comprobable o autorización COMPIN.'); }
+      if (!ficha) { blocked = true; issues.push('<strong>⚠️ Sin respaldo en ficha clínica:</strong> Infracción fiscalizable por COMPIN/SUSESO → multa 140–600 UTM y suspensión temporal/definitiva.'); }
+      if (fraude) { blocked = true; criminal = true; issues.push('<strong>🚨 DELITO PENAL (Art. 202 Código Penal):</strong> Derivación obligatoria al <strong>Ministerio Público</strong> → presidio menor grado medio a máximo (<strong>541 días a 5 años</strong>) + multa <strong>300 a 1.000 UTM</strong> + suspensión perpetua / cancelación RNPI.'); }
+
+      const leyBox = document.getElementById('leyResult');
+      if (criminal) {
+        leyBox.className = 'box-tint tint-error stack-sm txt-xs';
+        leyBox.innerHTML = `<div class="fw-bold txt-sm txt-error">🚨 DICTAMEN LEY 21.746: INHABILITADO + RIESGO PENAL GRAVE</div><ul>${issues.map(i => `<li>${i}</li>`).join('')}</ul>`;
+      } else if (blocked) {
+        leyBox.className = 'box-tint tint-warning stack-sm txt-xs';
+        leyBox.innerHTML = `<div class="fw-bold txt-sm txt-warning">⚠️ DICTAMEN LEY 21.746: EMISIÓN BLOQUEADA / SANCIÓN ADMINISTRATIVA</div><ul>${issues.map(i => `<li>${i}</li>`).join('')}</ul>`;
+      } else {
+        leyBox.className = 'box-tint tint-success stack-sm txt-xs';
+        const okNote = issues.length ? `<ul>${issues.map(i => `<li>${i}</li>`).join('')}</ul>` : '';
+        leyBox.innerHTML = `<div class="fw-bold txt-sm txt-success">✅ DICTAMEN LEY 21.746: HABILITADO Y CONFORME A NORMATIVA</div>${okNote}<p>Cumple RNPI, habilitación EUNACOM/excepción, canal permitido y respaldo en ficha clínica. Recordar mantener registros disponibles ante eventual fiscalización COMPIN/SUSESO.</p>`;
+      }
+
+      const d = ENO_MAP[document.getElementById('enoDis').value];
+      const enoBox = document.getElementById('enoResult');
+      enoBox.className = `box-tint ${d.cls} stack-sm txt-xs`;
+      enoBox.innerHTML = `<div class="fw-bold ${d.txtCls}">📣 ENO DS N° 7: ${d.cat}</div><p><strong>Conducta:</strong> ${d.plazo}</p><p class="txt-muted"><strong>Perla:</strong> ${d.nota}</p>`;
+    }
+
+    ['mbeVp','mbeFp','mbeFn','mbeVn','mbeR0','mbeR1'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcMbe);
+      document.getElementById(id).addEventListener('change', calcMbe);
+    });
+    ['leyFecha','leyCanal','leyRnpi','leyEunacom','leyConacem','leyFicha','leyFraude','enoDis'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcLeyEno);
+      document.getElementById(id).addEventListener('change', calcLeyEno);
+    });
+    calcMbe();
+    calcLeyEno();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_MINSAL',
+        stem: 'En junio de 2026, un médico cirujano titulado en 2018 e inscrito en el RNPI trabaja en consulta privada emitiendo licencias médicas electrónicas. No ha aprobado el EUNACOM ni posee especialidad certificada por CONACEM. Según la Ley N° 21.746, ¿cuál es su situación legal respecto a la emisión de licencias médicas?',
+        options: [
+          'Puede seguir emitiendo licencias médicas solo en el sector privado porque el EUNACOM solo se exige en el sector público.',
+          'Queda inhabilitado automáticamente para emitir licencias médicas desde el 24 de mayo de 2026 por haberse titulado desde el 19 de abril de 2009 sin EUNACOM aprobado ni especialidad certificada CONACEM.',
+          'Puede emitir licencias médicas en papel comprando talonarios en la COMPIN sin necesidad de EUNACOM.',
+          'Solo requiere tener 5 años de experiencia clínica acreditada para eximirse del requisito.'
+        ],
+        correct: 1,
+        explain: 'La Ley N° 21.746 (reforma Ley 20.585) exige EUNACOM aprobado desde el 24 de mayo de 2026 a todos los médicos titulados o revalidados a partir del 19 de abril de 2009 para emitir licencias médicas (tanto público como privado), bloqueándose automáticamente en LME. Solo se exceptúan especialistas certificados por entidades reconocidas (CONACEM) y titulados antes del 19/04/2009.',
+        errEscenario: 'Medico titulado en 2018 en sector privado sin EUNACOM ni CONACEM en junio 2026 emitiendo LME',
+        errPerla: 'Ley 21.746: EUNACOM obligatorio desde 24 mayo 2026 para titulados desde 19 abril 2009 (publico y privado); unica excepcion especialidad certificada CONACEM'
+      },
+      {
+        id: 2, tag: 'CRITERIO_MINSAL',
+        stem: 'Durante una fiscalización de oficio mediante cruce de datos, la SUSESO detecta que un profesional emitió 450 licencias médicas en un mes por consultas breves vía WhatsApp sin respaldo en ficha clínica ni patología real, recibiendo pagos por cada emisión. ¿Cuál es el alcance correcto de las facultades y sanciones bajo la Ley N° 21.746?',
+        options: [
+          'La SUSESO no puede investigar de oficio; solo puede actuar si el empleador presenta una demanda civil.',
+          'Solo procede una amonestación verbal privada porque la ley protege la reserva del nombre del médico sancionado.',
+          'La SUSESO puede investigar de oficio, aplicar multas administrativas (hasta 600 UTM), suspensión perpetua/cancelación en RNPI, publicar la sanción en registro público y remitir antecedentes al Ministerio Público (penas de presidio y multas hasta 1.000 UTM).',
+          'Las licencias por WhatsApp son válidas si el paciente envía una fotografía y firma el empleador.'
+        ],
+        correct: 2,
+        explain: 'La Ley 21.746 amplió las facultades de SUSESO (investigación de oficio, denuncias anónimas, registro público de sancionados), exige plataformas autorizadas en telemedicina y respaldo obligatorio en ficha clínica, y endureció sanciones administrativas (140–600 UTM, suspensión temporal/perpetua, cancelación RNPI) y penales (Art. 202 CP: presidio menor 541 d–5 años y multas 300–1.000 UTM).',
+        errEscenario: 'Emision masiva fraudulenta de licencias por WhatsApp sin ficha clinica detectada de oficio por SUSESO',
+        errPerla: 'Ley 21.746: SUSESO investiga de oficio, publica registro sancionados, aplica multas hasta 600 UTM/cancelacion RNPI y remite a Fiscalia (presidio + hasta 1.000 UTM)'
+      },
+      {
+        id: 3, tag: 'CRITERIO_MINSAL',
+        stem: 'Usted atiende en SAPU a un escolar de 7 años con fiebre de 39,5°C, petequias generalizadas y rigidez de nuca (sospecha de meningococcemia), y simultáneamente a un adulto con baciloscopía positiva recién informada para tuberculosis pulmonar. Según el Decreto Supremo N° 7 (ENO), ¿cuál es la conducta correcta de notificación?',
+        options: [
+          'Notificar ambos casos de forma inmediata ante la sospecha, antes de cualquier examen.',
+          'Esperar el cultivo del ISP en la meningococcemia y notificar ambos casos dentro de 24 horas.',
+          'Notificar la sospecha de meningococcemia de forma INMEDIATA a la SEREMI (y llenar ficha <24 h), y notificar la tuberculosis confirmada dentro de 24 horas (reporte diario).',
+          'La meningococcemia y la tuberculosis corresponden a vigilancia centinela semanal.'
+        ],
+        correct: 2,
+        explain: 'DS N° 7 MINSAL: meningitis bacteriana/meningococcemia es ENO de notificación INMEDIATA ante la sola sospecha clínica (vía más expedita a SEREMI + formulario <24 h). La tuberculosis (junto a VIH, sífilis, hepatitis B/C, coqueluche, hidatidosis) se notifica dentro de 24 horas desde la confirmación (con reporte diario de SEREMI al MINSAL).',
+        errEscenario: 'Conducta de notificacion DS 7 ante sospecha de meningococcemia vs TBC pulmonar confirmada por baciloscopia',
+        errPerla: 'DS 7 ENO: Meningococcemia/sarampion/hanta/rabia/brote ETA/PFA <15a = INMEDIATA ante sospecha; TBC/VIH/sifilis/Hep B-C = 24 h/diaria tras confirmacion'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Una trabajadora dependiente afiliada a FONASA Tramo D sufre una fractura de tobillo al caer en el paradero mientras iba directamente desde su casa a su lugar de trabajo a las 07:45 AM. Acude a un hospital público. ¿Qué cobertura financiera y normativa corresponde aplicar?',
+        options: [
+          'Corresponde FONASA Copago Cero por ser hospital público, emitiendo licencia médica común.',
+          'Debe pagar el 20% de copago por pertenecer a FONASA Tramo D.',
+          'Corresponde cobertura integral 100% por Seguro Social de la Ley N° 16.744 (accidente de trayecto directo), derivando a su Mutualidad/ISL con denuncia DIAT, independiente de FONASA.',
+          'Solo aplica la Ley de Urgencia porque un accidente en vía pública jamás es accidente de trayecto.'
+        ],
+        correct: 2,
+        explain: 'La Ley N° 16.744 cubre los accidentes del trabajo, enfermedades profesionales y los accidentes ocurridos en el trayecto directo (de ida o regreso) entre la habitación y el lugar de trabajo. Se financia al 100% por el organismo administrador (Mutualidad o ISL) mediante DIAT, separado del régimen común FONASA/ISAPRE.',
+        errEscenario: 'Trabajadora FONASA tramo D fracturada en paradero en trayecto directo casa-trabajo',
+        errPerla: 'Accidente de trayecto directo entre habitacion y trabajo = Ley 16.744 (Mutual/ISL, DIAT, 100% sin copago), NO FONASA ni licencia comun'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un test rápido para detección de infección X tiene sensibilidad de 90% y especificidad de 90%. Se decide aplicar exactamente el mismo test en dos escenarios: (A) una clínica de referencia donde la prevalencia es 50%, y (B) un operativo de tamizaje comunitario donde la prevalencia es 2%. ¿Cómo cambian las propiedades del test al pasar del escenario A al B?',
+        options: [
+          'Disminuyen la sensibilidad, la especificidad y el VPP.',
+          'Sensibilidad, especificidad, LR+ y LR− se mantienen constantes, pero el VPP cae drásticamente y el VPN aumenta.',
+          'Aumenta el VPP y disminuye el VPN, mientras el LR+ disminuye.',
+          'Tanto el VPP como el VPN disminuyen en la misma proporción al bajar la prevalencia.'
+        ],
+        correct: 1,
+        explain: 'Propiedad fundamental en EUNACOM/MBE: Sensibilidad, Especificidad, LR+ y LR− son propiedades intrínsecas del test y NO dependen de la prevalencia. En cambio, al bajar la prevalencia de 50% a 2%, el VPP se desploma (en 2% pasa de 90% a solo ~15,5%, mayoría falsos positivos) y el VPN sube (~99,8%).',
+        errEscenario: 'Test con S 90% y E 90% aplicado en prevalencia 50% vs tamizaje comunitario 2%',
+        errPerla: 'Al bajar la prevalencia: VPP baja drasticamente y VPN sube; Sensibilidad, Especificidad, LR+ y LR- NO cambian'
+      },
+      {
+        id: 6, tag: 'LAGUNA',
+        stem: 'Un ensayo clínico aleatorizado doble ciego evalúa un nuevo anticoagulante vs terapia estándar en 2.000 pacientes durante 2 años. La incidencia de ACV fue de 4% en el grupo control y 2% en el grupo intervenido (p = 0,008). ¿Cuáles son la RRR, la RRA y el NNT correctos?',
+        options: [
+          'RRR = 2%, RRA = 50% y NNT = 2.',
+          'RRR = 50%, RRA = 2% y NNT = 50.',
+          'RRR = 50%, RRA = 2% y NNT = 2.',
+          'RRR = 20%, RRA = 4% y NNT = 25.'
+        ],
+        correct: 1,
+        explain: 'R₀ = 0,04 (4%) y R₁ = 0,02 (2%). RRA = R₀ − R₁ = 0,04 − 0,02 = 0,02 (2%). RRR = RRA / R₀ = 0,02 / 0,04 = 0,50 (50%). NNT = 1 / RRA = 1 / 0,02 = 50 pacientes tratados durante 2 años para prevenir 1 ACV. Trampa clásica: jamás usar 1/RRR.',
+        errEscenario: 'ECA con incidencia 4% control vs 2% tratado; calculo de RRR, RRA y NNT',
+        errPerla: 'RRA = R0 - R1 (0,02 = 2%); RRR = RRA/R0 (50%); NNT = 1 / RRA = 1 / 0,02 = 50 (NUNCA 1/RRR)'
+      },
+      {
+        id: 7, tag: 'CONFUNDI_DX',
+        stem: 'Un estudio compara la tasa de consumo per cápita de carnes procesadas en 35 países contra la tasa nacional de cáncer colorrectal, hallando una correlación r = 0,78 (p < 0,001). Los autores concluyen que una persona que come carne procesada tiene 78% más riesgo individual de cáncer. ¿Qué diseño y qué error metodológico cometieron?',
+        options: [
+          'Estudio de cohorte con sesgo de Berkson.',
+          'Estudio de casos y controles con sesgo de recuerdo.',
+          'Estudio ecológico con falacia ecológica (inferir a nivel individual una relación medida solo a nivel poblacional agregado).',
+          'Estudio transversal con sesgo de tiempo de adelanto (lead-time).'
+        ],
+        correct: 2,
+        explain: 'Cuando la unidad de análisis son poblaciones o grupos (países, comunas) y no individuos, el diseño es un estudio ecológico. Su error clásico es la falacia ecológica: asumir que la correlación entre promedios grupales refleja causalidad o riesgo a nivel individual.',
+        errEscenario: 'Correlacion entre consumo per capita de carne por pais y tasa nacional de cancer colorrectal extrapolada a individuos',
+        errPerla: 'Unidad de analisis = poblaciones/paises -> Estudio ecologico; extrapolar al individuo = Falacia ecologica'
+      },
+      {
+        id: 8, tag: 'CONFUNDI_DX',
+        stem: 'Al introducir un programa poblacional de tamizaje para un cáncer de páncreas incurable sin tratamiento efectivo, se observa que el tiempo promedio entre el diagnóstico y la muerte aumenta de 6 meses a 18 meses, pero la tasa de mortalidad específica en la población permanece exactamente igual. ¿Qué sesgo explica este hallazgo?',
+        options: [
+          'Sesgo de confusión por edad.',
+          'Sesgo de tiempo de adelanto (lead-time bias): el tamizaje adelanta la fecha de diagnóstico sin posponer la muerte.',
+          'Sesgo de Berkson.',
+          'Efecto Hawthorne.'
+        ],
+        correct: 1,
+        explain: 'En el sesgo de tiempo de adelanto (lead-time bias), el screening detecta la enfermedad en fase preclínica (antes de los síntomas), aumentando artificialmente el tiempo medido "desde el diagnóstico hasta la muerte" sin modificar la historia natural ni reducir la mortalidad poblacional.',
+        errEscenario: 'Tamizaje de cancer incurable aumenta sobrevida aparente desde diagnostico de 6 a 18 meses sin bajar mortalidad',
+        errPerla: 'Lead-time bias: adelantar el diagnostico alarga falsamente la sobrevida aparente sin retrasar la muerte; Length-time: detectar tumores mas lentos'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Salud Publica" --subtema "Salud Publica y Ley 21.746 (SP-00)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha SP-00" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "SP-00";
+  var SHEET_TITLE = "Mantencion Salud Publica y Ley 21746";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

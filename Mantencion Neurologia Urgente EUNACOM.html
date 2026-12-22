@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="NEU-00" />
+  <meta name="eunacom-area" content="Neurología" />
+  <meta name="eunacom-folder" content="Medicina Interna" />
+  <meta name="eunacom-subfolder" content="Neurología" />
+  <meta name="eunacom-subtitle" content="Mantención Express EUNACOM v3 (3% · 5 preg) · ACV GES 37 · HSA GES 42 · Estatus · SNOOP4 · HINTS · SGB/Miastenia · Parkinson GES 62" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>NEU-00 · Neurología Urgente EUNACOM — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">NEU-00 · Imp 6 · Mantención 3%</span>
+            <h1>Neurología Urgente EUNACOM</h1>
+            <span class="pill pill-round tint-primary txt-primary">Med. Interna · 5 Preguntas</span>
+          </div>
+          <div class="subtitle">Perfil EUNACOM v3 (3%) · ACV GES N° 37 · HSA GES N° 42 · Epilepsia GES N° 60 · Parkinson GES N° 62 · MINSAL / AHA / UC</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiopatología y Redes</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica, HINTS y SNOOP4</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Reperfusión y Manejo</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor ACV / HINTS</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/8</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave EUNACOM v3 (3% · 5 preguntas de altísimo rendimiento):</strong> La neurología de examen se concentra en <strong>6 bloques tiempo-dependientes</strong>: (1) <strong>ACV Isquémico (GES N° 37)</strong>: HGT + TAC sin contraste + trombólisis <span class="cloze">≤4,5 h</span> + umbrales exactos de PA; (2) <strong>HIC y HSA (GES N° 42)</strong>: nimodipino + TAC/PL; (3) <strong>Estatus Epiléptico</strong> (t1 = <span class="cloze">5 min</span>); (4) <strong>Cefaleas + SNOOP4 + Arteritis Células Gigantes</strong>; (5) <strong>SGB (NO corticoides!) vs Miastenia Gravis</strong>; (6) <strong>Vértigo HINTS</strong>, <strong>Bell</strong> y <strong>Parkinson (GES N° 62)</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ventana Trombólisis EV ACV</div>
+            <div class="stat-val txt-error"><span class="cloze">≤4,5 horas</span></div>
+            <div class="txt-xs txt-muted">Trombectomía: ≤6 h (penumbra <span class="cloze">≤24 h</span>)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">PA en ACV (Trombólisis vs Sin)</div>
+            <div class="stat-val txt-error"><span class="cloze">&lt;185/110</span> vs <span class="cloze">≥220/120</span></div>
+            <div class="txt-xs txt-muted">Post-rtPA: mantener <span class="cloze">&lt;180/105</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">AAS post-Trombólisis EV</div>
+            <div class="stat-val txt-warning">Esperar <span class="cloze">24 horas</span></div>
+            <div class="txt-xs txt-muted">Tras TAC control sin hemorragia</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">HSA (GES N° 42) Vasoespasmo</div>
+            <div class="stat-val txt-primary"><span class="cloze">Nimodipino 60 mg</span></div>
+            <div class="txt-xs txt-muted">VO c/4 h × 21 d · TAC &lt;6 h / PL</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Estatus Epiléptico (t1)</div>
+            <div class="stat-val txt-error"><span class="cloze">≥5 minutos</span></div>
+            <div class="txt-xs txt-muted">1ª BZD → 2ª LEV/VPA/PHT</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Arteritis Células Gigantes</div>
+            <div class="stat-val txt-error"><span class="cloze">Corticoides YA</span></div>
+            <div class="txt-xs txt-muted">&gt;50 a · VHS↑↑ · SIN esperar biopsia</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Guillain-Barré (SGB)</div>
+            <div class="stat-val txt-primary"><span class="cloze">IGIV o Plasmaféresis</span></div>
+            <div class="txt-xs txt-muted"><strong>NO corticoides!</strong> · Vigilar CVF</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">HINTS = CENTRAL (ACV Fosa Post.)</div>
+            <div class="stat-val"><span class="cloze">HI normal</span> + <span class="cloze">Bidireccional</span></div>
+            <div class="txt-xs txt-muted">+ <strong>Skew (+)</strong> → RM / Código ACV!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Código ACV y Urgencia Neurológica)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>ABC + HGT INMEDIATO + Hora exacta de inicio:</strong> Ante cualquier focalidad neurológica súbita, descartar <strong>hipoglicemia (&lt;60 mg/dL)</strong> primero (principal simulador de ACV) y fijar la <em>última vez visto normal</em> (define ventana terapéutica).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>TAC de cerebro SIN contraste urgente (&lt;25 min):</strong> Su objetivo primario es <span class="cloze">descartar hemorragia</span> (el ACV isquémico hiperagudo suele verse normal!). Si sospecha oclusión de gran vaso → añadir <strong>AngioTAC</strong> sin retrasar trombólisis.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Decidir Reperfusión y Meta de PA:</strong> Si isquémico ≤4,5 h sin contraindicaciones → bajar PA a <span class="cloze">&lt;185/110</span> (labetalol EV) → <strong>Alteplasa / Tenecteplasa EV</strong> → mantener PA <span class="cloze">&lt;180/105</span> y <strong>NO dar AAS por 24 h</strong>. Si NO trombolizable → <strong>NO bajar PA salvo ≥220/120</strong> y dar <strong>AAS precoz</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Cefalea en Trueno / SNOOP4 / Vértigo Continuo:</strong> Cefalea en trueno = <strong>HSA</strong> → TAC &lt;6 h (si negativo → <strong>PL con xantocromía</strong>). Adulto &gt;50 a + VHS alta + claudicación mandibular = <strong>ACG</strong> → <strong>corticoides inmediatos</strong>. Síndrome vestibular agudo continuo → aplicar <strong>HINTS</strong> (descartar ACV cerebeloso/tronco).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Crisis Convulsiva ≥5 min o Debilidad Ascendente:</strong> Convulsión &gt;5 min → <strong>BZD EV/IM inmediato</strong> → si persiste, carga de <strong>Levetiracetam / Valproato / Fenitoína</strong>. Debilidad ascendente arrefléxica (SGB) o crisis miasténica → prioridad absoluta: <span class="cloze">monitorizar mecánica ventilatoria (CVF)</span> antes que cualquier terapia.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar en EUNACOM")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Bajar PA de 200/110 en ACV isquémico fuera de ventana:</strong> Destruye la perfusión de la <strong>penumbra isquémica</strong>! Sin trombólisis solo se trata PA si es <span class="cloze">≥220/120 mmHg</span> (o daño órgano blanco concomitante).</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Dar Aspirina o Heparina inmediatamente post-trombólisis:</strong> Contraindicado estrictamente durante las primeras <span class="cloze">24 horas</span> (esperar TAC de control sin transformación hemorrágica).</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Esperar biopsia de arteria temporal en sospecha de ACG:</strong> Retrasa el tratamiento y causa <strong>ceguera irreversible bilateral</strong> → iniciar corticoides de inmediato (biopsia mantiene rendimiento hasta 1–2 semanas).</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Indicar corticoides en Síndrome de Guillain-Barré:</strong> Error clásico EUNACOM! En SGB los corticoides <span class="cloze">NO son efectivos</span> (tratamiento = <strong>IGIV o Plasmaféresis</strong>). En cambio, en <strong>Parálisis de Bell</strong> SÍ son 1ª línea (&lt;72 h).</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Interpretar un Head Impulse Test NORMAL como tranquilizador en vértigo agudo:</strong> ¡Es al revés! En vértigo agudo continuo, un Head Impulse <strong>normal</strong> apunta a lesión <span class="cloze">CENTRAL (ACV de fosa posterior)</span>; en neuritis vestibular periférica está alterado (sacada correctora).</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Dar aminoglucósidos, fluoroquinolonas o MgSO₄ en Miastenia Gravis:</strong> Bloquean la placa neuromuscular y desencadenan <strong>crisis miasténica</strong> con paro respiratorio.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOPATOLOGÍA Y REDES ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Vascular: Penumbra Isquémica, Territorios ACV y Fisiopatología de HIC / HSA</div>
+        <div class="grid grid-3">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Penumbra Isquémica (ACV Isquémico)</div>
+            <p style="margin-top:4px;">El núcleo necrótico está rodeado por <strong>penumbra salvable</strong> cuya perfusión depende directamente de la PA sistémica al perderse la autorregulación cerebral → base de la <span class="cloze">hipertensión permisiva (&lt;220/120)</span> y de las ventanas de reperfusión.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">HIC: Hipertensiva vs Amiloidea</div>
+            <p style="margin-top:4px;"><strong>HTA crónica</strong> rompe perforantes profundas: <span class="cloze">putamen (más frecuente), tálamo, puente y cerebelo</span>. <strong>Angiopatía amiloidea</strong> en &gt;65 años causa HIC <span class="cloze">lobar cortical recurrente</span>.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">HSA Aneurismática (GES N° 42)</div>
+            <p style="margin-top:4px;">85% por rotura de aneurisma sacular del polígono de Willis. 3 complicaciones letales: <strong>resangrado</strong> (primeras 24–72 h), <strong>hidrocefalia aguda</strong> y <strong>vasoespasmo / isquemia diferida</strong> (<span class="cloze">días 3–14</span>, prevenido con nimodipino).</p>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:6px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Territorio Vascular</th>
+                <th>Déficit Motor / Sensitivo</th>
+                <th>Signo Localizador Clave EUNACOM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Arteria Cerebral Media (ACM)</strong></td>
+                <td>Hemiparesia/hipoestesia contralateral <span class="cloze">faciobraquial</span></td>
+                <td><strong>Hemisferio dominante (izq.):</strong> afasia (Broca/Wernicke). <strong>No dominante (der.):</strong> heminegligencia. Desviación mirada hacia lesión.</td>
+              </tr>
+              <tr>
+                <td><strong>Arteria Cerebral Anterior (ACA)</strong></td>
+                <td>Hemiparesia contralateral <span class="cloze">crural (pierna)</span></td>
+                <td>Abulia, desinhibición frontal, incontinencia urinaria, reflejo de prensión.</td>
+              </tr>
+              <tr>
+                <td><strong>Arteria Cerebral Posterior (ACP)</strong></td>
+                <td>Déficit motor mínimo</td>
+                <td><span class="cloze">Hemianopsia homónima contralateral</span> (con respeto macular), alexia sin agrafia.</td>
+              </tr>
+              <tr>
+                <td><strong>Vertebrobasilar / Tronco / Cerebelo</strong></td>
+                <td><strong>Síndromes alternos</strong> (par craneal ipsilateral + vía larga contralateral)</td>
+                <td>Vértigo central, diplopía, disartria, disfagia, ataxia. <strong>Wallenberg (PICA):</strong> ataxia + Horner + termoalgesia cruzada.</td>
+              </tr>
+              <tr>
+                <td><strong>Infarto Lacunar (Perforantes)</strong></td>
+                <td>Motor puro o sensitivo puro (sin signos corticales!)</td>
+                <td>FR: HTA y DM. <strong>Sin afasia, sin negligencia ni hemianopsia</strong> (cápsula interna, tálamo, puente).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Estatus Epiléptico, Placa Neuromuscular, Par VII y Vía Nigroestriada</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Estatus Epiléptico (ILAE: t1 y t2)</div>
+            <ul>
+              <li><strong>t1 = <span class="cloze">5 minutos</span>:</strong> tiempo desde el cual es improbable que la crisis ceda sola → <strong>inicio inmediato de 1ª línea (BZD)</strong>.</li>
+              <li><strong>t2 = <span class="cloze">30 minutos</span>:</strong> riesgo alto de daño neuronal irreversible (excitotoxicidad por glutamato + internalización de receptores GABA-A, que explica por qué las BZD pierden eficacia si se retrasan!).</li>
+            </ul>
+            <div class="fw-bold txt-primary" style="margin-top:6px;">Parálisis Facial: Periférica vs Central</div>
+            <ul>
+              <li><strong>Central (supranuclear, ej. ACV):</strong> <span class="cloze">RESPETA la frente</span> (doble inervación cortical del tercio superior) → solo parálisis facial inferior contralateral.</li>
+              <li><strong>Periférica (Bell / VII par):</strong> <span class="cloze">COMPROMETE la frente</span> (incapaz de arrugar frente ni cerrar ojo = lagoftalmo + signo de Bell) + hiperacusia/ageusia 2/3 anteriores lengua.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Neuromuscular (SGB vs Miastenia) y Parkinson</div>
+            <ul>
+              <li><strong>Guillain-Barré (SGB):</strong> Polirradiculoneuropatía inmune aguda post-infecciosa (1–3 sem post <em><span class="cloze">Campylobacter jejuni</span></em>, CMV, Zika, IRA). Desmielinización aguda (AIDP) o axonal → <strong>arreflexia + debilidad ascendente + disautonomía</strong>.</li>
+              <li><strong>Miastenia Gravis:</strong> Autoanticuerpos IgG contra receptor nicotínico de acetilcolina (<span class="cloze">anti-RACh</span> ~85% o <strong>anti-MuSK</strong>) en membrana postsináptica (asociado a hiperplasia tímica / <strong>timoma</strong>) → <strong>fatigabilidad fluctuante con reflejos NORMALES</strong>.</li>
+              <li><strong>Enfermedad de Parkinson (GES N° 62):</strong> Degeneración neuronas dopaminérgicas de la <strong>sustancia nigra pars compacta</strong> (cuerpos de Lewy) → tríada motora con <span class="cloze">bradicinesia obligatoria</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA, HINTS Y SNOOP4 ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Cefaleas Primarias vs Secundarias Graves (Red Flags SNOOP4)</div>
+        <div class="box-tint tint-error">
+          <strong>Regla SNOOP4 (Cualquier bandera roja obliga a neuroimagen / estudio urgente):</strong>
+          <strong>S</strong>istémicos (fiebre, baja peso, cáncer, VIH) · <strong>N</strong>eurológico focal / papiledema / compromiso conciencia · <strong>O</strong>nset súbito en trueno (&lt;1 min → <strong>HSA</strong>) · <strong>O</strong>lder <strong>&gt;50 años</strong> (tumor, <strong>ACG</strong>) · <strong>P4:</strong> Patrón cambiante/progresivo, Postural (empeora al acostarse = HIC; al ponerse de pie = hipotensión LCR), Precipitada por Valsalva/tos/esfuerzo, Pregnancy (preeclampsia, trombosis senos venosos).
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cefalea</th>
+                <th>Perfil Clínico Clásico</th>
+                <th>Dato Diferenciador Clave</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Migraña</strong></td>
+                <td>4–72 h, unilateral, pulsátil, moderada-severa, empeora con actividad física + náuseas/vómitos o fotofobia/fonofobia (± aura visual &lt;60 min).</td>
+                <td>El paciente busca <strong>oscuridad y reposo</strong>. Descartar aura atípica/prolongada.</td>
+              </tr>
+              <tr>
+                <td><strong>Cefalea en Racimos (Cluster)</strong></td>
+                <td>Varón joven, dolor <strong>periorbitario excruciante</strong> 15–180 min en brotes nocturnos + <strong>signos autonómicos ipsilaterales</strong> (lagrimeo, inyección conjuntival, rinorrea, miosis/ptosis).</td>
+                <td>Paciente <strong>agitado/inquieto</strong> (no tolera quedarse quieto en cama!).</td>
+              </tr>
+              <tr>
+                <td><strong>Cefalea Tensional</strong></td>
+                <td>Bilateral, opresiva ("en banda"), leve-moderada, sin náuseas ni empeoramiento con actividad.</td>
+                <td>La más frecuente; examen neurológico completamente normal.</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-error">Arteritis de Células Gigantes (ACG)</strong></td>
+                <td><strong>&gt;50 años</strong>, cefalea temporal nueva, hipersensibilidad cuero cabelludo, <span class="cloze">claudicación mandibular</span>, fiebre/polimialgia reumática, amaurosis fugax / diplopía.</td>
+                <td><span class="cloze">VHS y PCR muy elevadas</span>. Confirmación: eco Doppler ("signo del halo") o biopsia temporal, <strong>SIN retrasar corticoides!</strong></td>
+              </tr>
+              <tr>
+                <td><strong class="txt-error">HSA (GES N° 42)</strong></td>
+                <td>"La peor cefalea de la vida", inicio <strong>en trueno</strong> (máxima intensidad &lt;1 min), vómitos, rigidez nucal, compromiso conciencia / III par (aneurisma AComP).</td>
+                <td><strong>TAC sin contraste &lt;6 h</strong> (S ~98–100%). Si TAC negativo con alta sospecha (&gt;6 h) → <strong>PL</strong> (xantocromía &gt;12 h, GR que no disminuyen entre tubos).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Vértigo Agudo (Protocolo HINTS vs VPPB vs Neuritis)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Evaluación / Cuadro</th>
+                <th>Patrón PERIFÉRICO (Benigno)</th>
+                <th>Patrón CENTRAL (ACV Fosa Posterior!)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>H — Head Impulse Test</strong> (solo en vértigo agudo continuo!)</td>
+                <td><strong>ALTERADO (+)</strong>: aparece <span class="cloze">sacada correctora</span> al girar rápido la cabeza hacia el lado enfermo (reflejo vestíbulo-ocular dañado).</td>
+                <td><strong class="txt-error">NORMAL (−)</strong>: mantiene fijación sin sacada correctora (vía periférica intacta → sospechar tronco/cerebelo!).</td>
+              </tr>
+              <tr>
+                <td><strong>IN — Nistagmo</strong></td>
+                <td><strong>Unidireccional</strong> horizontal-rotatorio, sigue ley de Alexander, se inhibe con fijación visual.</td>
+                <td><strong class="txt-error">Bidireccional</strong> (cambia dirección con la mirada) o <strong>vertical puro</strong>; NO se inhibe con fijación.</td>
+              </tr>
+              <tr>
+                <td><strong>TS — Test of Skew</strong></td>
+                <td><strong>Ausente</strong> (sin desalineación ocular vertical al ocluir alternadamente).</td>
+                <td><strong class="txt-error">Presente (+)</strong>: corrección vertical de un ojo al destaparlo (lesión troncoencéfalo).</td>
+              </tr>
+              <tr>
+                <td><strong>VPPB (Canal posterior)</strong></td>
+                <td colspan="2">Vértigo <strong>episódico breve (&lt;1 min)</strong> gatillado por giros cefálicos/acostarse (NO es continuo → NO aplicar HINTS). Diagnóstico: <span class="cloze">Maniobra de Dix-Hallpike</span> (latencia, nistagmo geotrópico torsional agotable).</td>
+              </tr>
+              <tr>
+                <td><strong>Neuritis Vestibular vs Laberintitis / Ménière</strong></td>
+                <td colspan="2"><strong>Neuritis vestibular:</strong> vértigo continuo días, <strong>SIN hipoacusia</strong>, HINTS periférico. <strong>Laberintitis:</strong> agrega hipoacusia súbita. <strong>Ménière:</strong> crisis 20 min–12 h + hipoacusia fluctuante + tinnitus + plenitud aural.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Debilidad Aguda (SGB vs Miastenia Gravis) y Diagnóstico de Parkinson</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Síndrome de Guillain-Barré vs Miastenia Gravis</div>
+            <ul>
+              <li><strong>SGB:</strong> Debilidad simétrica <span class="cloze">ascendente</span> (piernas → brazos → facial/bulbar/respiratoria), <strong>arreflexia o hiporreflexia precoz</strong>, parestesias distales. LCR: <span class="cloze">disociación albúmino-citológica</span> (proteínas altas con &lt;5–10 células; puede ser normal 1ª semana!). EMG: enlentecimiento conducción/ondas F.</li>
+              <li><strong>Miastenia Gravis:</strong> Debilidad con <span class="cloze">fatigabilidad vespertina</span> (mejora con reposo), predominio <strong>ocular (ptosis asimétrica, diplopía)</strong> y bulbar/proximal; <strong>reflejos y sensibilidad NORMALES</strong>. Estudio: <strong>Ac anti-RACh</strong> (y anti-MuSK), test del hielo, estimulación repetitiva (decremento &gt;10%) y <strong>TAC tórax</strong> (descartar timoma!).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Enfermedad de Parkinson (GES N° 62)</div>
+            <ul>
+              <li><strong>Diagnóstico clínico:</strong> <span class="cloze">Bradicinesia obligatoria</span> + al menos 1 de: <strong>temblor de reposo</strong> (4–6 Hz, asimétrico, "cuenta monedas"), <strong>rigidez en rueda dentada</strong> o inestabilidad postural (tardía).</li>
+              <li><strong>Signos de apoyo:</strong> Inicio asimétrico, excelente respuesta a <strong>levodopa</strong>, hiposmia, trastorno conducta sueño REM, micrografía, marcha festinante.</li>
+              <li><strong>Banderas rojas (Parkinsonismo atípico / secundario):</strong> Caídas precoces (PSP), disautonomía severa precoz (AMS), inicio simétrico tras <strong>neurolépticos/metoclopramida/cinarizina</strong> (parkinsonismo farmacológico!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: REPERFUSIÓN Y MANEJO ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Manejo de ACV Isquémico (GES N° 37), HIC y HSA (GES N° 42)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patología</th>
+                <th>Manejo Agudo / Reperfusión</th>
+                <th>Metas de PA y Prevención Secundaria</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ACV Isquémico (GES N° 37)</strong></td>
+                <td>• <strong>Trombólisis EV ≤4,5 h:</strong> <span class="cloze">Alteplasa 0,9 mg/kg</span> (máx 90 mg: 10% bolo + 90% en 60 min) o <span class="cloze">Tenecteplasa 0,25 mg/kg</span> (máx 25 mg bolo único).<br>• <strong>Trombectomía mecánica:</strong> oclusión de gran vaso (ACI/M1) <strong>≤6 h</strong> (y hasta <span class="cloze">24 h</span> con penumbra viable DAWN/DEFUSE-3).<br>• <strong>AAS:</strong> esperar <span class="cloze">24 h</span> si trombolizado (tras TAC control); inmediato (160–325 mg) si NO trombolizado.</td>
+                <td>• <strong>Candidato trombólisis:</strong> bajar PA a <span class="cloze">&lt;185/110</span> antes (labetalol/nicardipino EV) y mantener <span class="cloze">&lt;180/105</span> por 24 h.<br>• <strong>NO trombolizado:</strong> hipertensión permisiva, NO bajar PA salvo <span class="cloze">≥220/120</span> (bajar máx 15%).<br>• <strong>Prevención secundaria:</strong> estatina alta intensidad, antiagregación (DAPT breve 21 d si ACV menor/AIT alto riesgo), <strong>anticoagulación si FA</strong>, endarterectomía si estenosis carotídea sintomática ≥70%.</td>
+              </tr>
+              <tr>
+                <td><strong>Hemorragia Intracerebral (HIC)</strong></td>
+                <td>ABC, revertir anticoagulantes inmediatamente (vitamina K + CCP en warfarina; idarucizumab/andexanet si ACOD), evitar hipo/hiperglicemia y fiebre. Cirugía evacuadora si <strong>HIC cerebelosa &gt;3 cm</strong> con compresión tronco/hidrocefalia.</td>
+                <td>Descenso seguro de PA sistólica hacia <span class="cloze">~140 mmHg</span> (evitar descensos bruscos &gt;60 mmHg o PAS &lt;130). Control HIC/PIC si deterioro.</td>
+              </tr>
+              <tr>
+                <td><strong>HSA Aneurismática (GES N° 42)</strong></td>
+                <td>Asegurar vía aérea, derivación urgente a neurocirugía (GES 42) para <strong>exclusión precoz del aneurisma</strong> (coiling endovascular o clipaje &lt;24–72 h). Evitar hipovolemia (mantener <strong>euvolemia</strong>!).</td>
+                <td><strong>Prevención vasoespasmo:</strong> <span class="cloze">Nimodipino 60 mg VO c/4 h × 21 días</span> (único fármaco que mejora pronóstico funcional!). PA controlada (PAS &lt;160 mmHg) antes de asegurar aneurisma.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Estatus Epiléptico Adulto, Cefaleas, Neuromuscular, Bell y Parkinson</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Estatus Epiléptico Adulto (Escalamiento por Minutos)</div>
+            <ul>
+              <li><strong>0–5 min (Estabilización):</strong> ABC, O₂, VVP, <span class="cloze">HGT inmediato</span> (+ tiamina 100 mg EV antes de glucosa si sospecha OH).</li>
+              <li><strong>5–20 min (1ª Línea — BZD):</strong> <span class="cloze">Lorazepam 4 mg EV</span> (0,1 mg/kg, repetir 1 vez) o <span class="cloze">Midazolam 10 mg IM</span> (si sin VVP!) o Diazepam 10 mg EV.</li>
+              <li><strong>20–40 min (2ª Línea — Carga FAEs):</strong> <span class="cloze">Levetiracetam 60 mg/kg EV</span> (máx 4.500 mg) o <span class="cloze">Ácido Valproico 40 mg/kg EV</span> (máx 3.000 mg) o <strong>Fenitoína 20 mg/kg EV</strong> (con monitor ECG!).</li>
+              <li><strong>&gt;40 min (Refractario → UCI/IOT):</strong> Infusión anestésica continua (midazolam, propofol o ketamina) + monitoreo EEG. <em>Nota: Epilepsia adulto = GES N° 60.</em></li>
+            </ul>
+          </div>
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Cefaleas Específicas</div>
+            <ul>
+              <li><strong>Migraña:</strong> Crisis: AINEs/paracetamol + antiemético; moderada-severa: <strong>triptanes</strong> (sumatriptán; contraindicados en cardiopatía coronaria/ACV/HTA no controlada). Profilaxis (≥4 días/mes): <span class="cloze">propranolol, amitriptilina o topiramato</span>.</li>
+              <li><strong>Cefalea en Racimos (Cluster):</strong> Crisis: <span class="cloze">O₂ 100% 12–15 L/min mascarilla reservorio</span> + <span class="cloze">Sumatriptán 6 mg SC</span>. Profilaxis de elección: <span class="cloze">Verapamilo</span> (control ECG por bloqueo AV).</li>
+              <li><strong>Arteritis Células Gigantes:</strong> Iniciar <strong>INMEDIATAMENTE</strong> sin esperar biopsia: sin compromiso visual → <strong>Prednisona 40–60 mg/d VO</strong>; con amaurosis/diplopía → <span class="cloze">Metilprednisolona 500–1.000 mg/d EV × 3 d</span>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Neuromuscular: SGB y Miastenia Gravis</div>
+            <ul>
+              <li><strong>SGB:</strong> Hospitalizar SIEMPRE con monitoreo respiratorio seriado (regla 20/30/40: <span class="cloze">CVF &lt;20 mL/kg</span> o falla bulbar → UCI/IOT precoz) y telemetría (disautonomía). Terapia específica equivalente: <span class="cloze">IGIV 0,4 g/kg/d × 5 d</span> o <strong>Plasmaféresis</strong>. <strong>⛔ NO corticoides!</strong></li>
+              <li><strong>Miastenia Gravis:</strong> Sintomático: <span class="cloze">Piridostigmina</span> (anticolinesterásico). Inmunomodulación: corticoides/azatioprina + timectomía si timoma o generalizada anti-RACh+. <strong>Crisis miasténica</strong> (falla respiratoria): IOT precoz + <strong>IGIV o Plasmaféresis</strong> (suspender temporalmente piridostigmina al intubar).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Vértigo, Parálisis de Bell y Parkinson</div>
+            <ul>
+              <li><strong>VPPB:</strong> <span class="cloze">Maniobra de reposición de Epley</span> (curativa! Evitar sedantes vestibulares prolongados como difenidol/cinarizina).</li>
+              <li><strong>Neuritis vestibular:</strong> Sintomáticos solo 48–72 h + corticoides breves + rehabilitación vestibular precoz.</li>
+              <li><strong>Parálisis de Bell (Periférica):</strong> <span class="cloze">Prednisona 60 mg/d (o 1 mg/kg/d) iniciada &lt;72 h</span> (5–10 d) + <strong>protección ocular obligatoria</strong> (lágrimas artificiales + ungüento y oclusión nocturna para prevenir úlcera corneal). Aciclovir/valaciclovir solo como coadyuvante en casos severos o Ramsay-Hunt (vesículas óticas).</li>
+              <li><strong>Parkinson (GES N° 62):</strong> Fármaco más eficaz = <span class="cloze">Levodopa / Carbidopa</span> (en jóvenes considerar agonistas dopaminérgicos/iMAO-B para diferir disquinesias; en &gt;65–70 a o limitación funcional iniciar levodopa).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Código ACV (PA / Reperfusión) &amp; Vértigo HINTS / SNOOP4</div>
+          <div class="seg-group">
+            <button id="btnModeAcv" type="button" class="btn-active">A. Código ACV &amp; Ventana PA</button>
+            <button id="btnModeHints" type="button">B. Vértigo HINTS &amp; Cefalea SNOOP4</button>
+          </div>
+        </div>
+
+        <!-- MODO A: CODIGO ACV -->
+        <div id="modeAcvBox" class="stack-sm">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Horas desde última vez visto normal</label>
+              <input id="acvHrs" type="number" min="0.5" max="48" step="0.5" value="2.5" />
+            </div>
+            <div>
+              <label class="fw-semi">HGT capilar (mg/dL)</label>
+              <input id="acvHgt" type="number" min="20" max="600" value="115" />
+            </div>
+            <div>
+              <label class="fw-semi">TAC cerebro SIN contraste</label>
+              <select id="acvTac">
+                <option value="isq" selected>Sin hemorragia (normal o isquemia precoz)</option>
+                <option value="hic">Hemorragia Intracerebral (HIC)</option>
+                <option value="hsa">Hemorragia Subaracnoidea (HSA)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">PA Sistólica (mmHg)</label>
+              <input id="acvPas" type="number" min="70" max="280" value="196" />
+            </div>
+            <div>
+              <label class="fw-semi">PA Diastólica (mmHg)</label>
+              <input id="acvPad" type="number" min="40" max="160" value="104" />
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:center;">
+              <label class="check-row"><input id="acvLvo" type="checkbox" /><span>Oclusión Gran Vaso en AngioTAC (ACI / M1)</span></label>
+              <label class="check-row"><input id="acvCi" type="checkbox" /><span>Contraindicación trombólisis (cirugía/sangrado reciente, INR &gt;1,7, ACOD &lt;48 h)</span></label>
+            </div>
+          </div>
+          <div id="acvTiles" class="grid grid-4"></div>
+          <div id="acvPlan" class="box-tint tint-error stack-sm"></div>
+        </div>
+
+        <!-- MODO B: HINTS & SNOOP4 -->
+        <div id="modeHintsBox" class="stack-sm hidden">
+          <div class="grid grid-2">
+            <div class="subcard stack-sm">
+              <div class="fw-bold txt-primary">1. Protocolo HINTS (Solo en Vértigo Agudo CONTINUO)</div>
+              <div>
+                <label class="fw-semi">Tipo de síndrome vestibular</label>
+                <select id="vhTipo">
+                  <option value="continuo" selected>Vértigo agudo continuo (horas/días + nistagmo espontáneo)</option>
+                  <option value="episodico">Vértigo episódico posicional breve (&lt;1 min al girar en cama)</option>
+                </select>
+              </div>
+              <label class="check-row"><input id="vhHiNorm" type="checkbox" /><span><strong>H</strong>ead Impulse Test <strong>NORMAL</strong> (sin sacada correctora)</span></label>
+              <label class="check-row"><input id="vhNistBi" type="checkbox" /><span><strong>N</strong>istagmo <strong>bidireccional</strong> o vertical puro</span></label>
+              <label class="check-row"><input id="vhSkew" type="checkbox" /><span><strong>T</strong>est of <strong>S</strong>kew POSITIVO (desviación ocular vertical)</span></label>
+              <label class="check-row"><input id="vhAtaxia" type="checkbox" /><span>Ataxia troncal severa (no logra sentarse/caminar) o focalidad</span></label>
+              <div id="hintsOut" class="box-tint tint-success stack-sm" style="margin-top:6px;"></div>
+            </div>
+            <div class="subcard stack-sm">
+              <div class="fw-bold txt-error">2. Red Flags de Cefalea (SNOOP4 / HSA / ACG)</div>
+              <label class="check-row"><input id="snTrueno" type="checkbox" /><span>Inicio en <strong>trueno</strong> (máximo dolor &lt;1 min)</span></label>
+              <label class="check-row"><input id="snAcg" type="checkbox" /><span>Edad <strong>&gt;50 años</strong> + dolor temporal / claudicación mandibular / VHS↑</span></label>
+              <label class="check-row"><input id="snFocal" type="checkbox" /><span>Fiebre + rigidez nucal, focalidad neurológica o papiledema</span></label>
+              <label class="check-row"><input id="snCluster" type="checkbox" /><span>Dolor periorbitario unilateral severo + lagrimeo/rinorrea ipsilateral + agitación</span></label>
+              <div id="snoopOut" class="box-tint tint-primary stack-sm" style="margin-top:6px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Práctica Hospitalaria UC vs Guías EUNACOM / MINSAL / GES Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto de Decisión</th>
+                <th class="only-uc">Enfoque UC / Hospital Alta Complejidad</th>
+                <th class="only-eunacom">Criterio Clave EUNACOM / MINSAL / GES Chile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trombólisis EV: Alteplasa vs Tenecteplasa</strong></td>
+                <td class="only-uc">En centros terciarios y guías AHA recientes se adopta cada vez más <strong>Tenecteplasa 0,25 mg/kg bolo único</strong> por simplicidad y eficacia en oclusión de gran vaso (≤4,5 h).</td>
+                <td class="only-eunacom">Las preguntas clásicas MINSAL/GES N° 37 siguen nombrando <strong>Alteplasa (rt-PA 0,9 mg/kg)</strong> en ventana <strong>≤4,5 h</strong> como estándar; ambas son válidas con meta PA <strong>&lt;185/110</strong> antes y <strong>&lt;180/105</strong> después.</td>
+              </tr>
+              <tr>
+                <td><strong>Manejo de PA en ACV Isquémico NO trombolizado</strong></td>
+                <td class="only-uc">Evaluación individualizada si hay comorbilidad cardiaca/aórtica o trombectomía exitosa (evitar hipotensión para proteger colaterales).</td>
+                <td class="only-eunacom">Trampa #1 de examen: <strong>NO bajar la PA</strong> salvo que alcance <strong>≥220/120 mmHg</strong> (hipertensión permisiva) o exista disección aórtica / IAM / EPA concomitante.</td>
+              </tr>
+              <tr>
+                <td><strong>Estatus Epiléptico 2ª Línea</strong></td>
+                <td class="only-uc">Tras ensayo ESETT, se prefiere <strong>Levetiracetam 60 mg/kg EV</strong> o <strong>Ácido Valproico 40 mg/kg EV</strong> por mejor perfil de seguridad hemodinámica que fenitoína.</td>
+                <td class="only-eunacom">En EUNACOM las tres opciones (<strong>Levetiracetam, Valproato y Fenitoína</strong>) tienen eficacia equivalente (~45–47%) tras fracaso de 1ª línea BZD (lorazepam EV / midazolam IM).</td>
+              </tr>
+              <tr>
+                <td><strong>Uso de Corticoides en Neurología Urgente</strong></td>
+                <td class="only-uc">Uso dirigido según fisiopatología: pulso EV en recaída EM/ACG visual, VO en Bell precoz y profilaxis puente breve en Cluster.</td>
+                <td class="only-eunacom">Regla binaria EUNACOM: <strong>SÍ inmediatos</strong> en <strong>ACG</strong> (sin esperar biopsia) y <strong>Parálisis de Bell (&lt;72 h)</strong>; <strong>NO usar JAMÁS</strong> en <strong>Guillain-Barré</strong> (dar IGIV o plasmaféresis) ni en ACV isquémico/HIC.</td>
+              </tr>
+              <tr>
+                <td><strong>Vértigo Agudo: HINTS vs Imágenes</strong></td>
+                <td class="only-uc">Un HINTS bien ejecutado por examinador entrenado tiene mayor sensibilidad que una RM DWI temprana (&lt;24–48 h) para ACV de fosa posterior.</td>
+                <td class="only-eunacom">EUNACOM evalúa distinguir <strong>VPPB</strong> (episódico → Dix-Hallpike + Epley) vs <strong>HINTS central</strong> (Head Impulse normal, nistagmo bidireccional o Skew +) → derivar/RM por sospecha de ACV posterior.</td>
+              </tr>
+              <tr>
+                <td><strong>Numeración GES Neurológica Vigente</strong></td>
+                <td class="only-uc">En clínica se activa la constancia GES por diagnóstico sindromático sin memorizar necesariamente el índice exacto del decreto.</td>
+                <td class="only-eunacom">Números GES oficiales MINSAL: <strong>ACV Isquémico ≥15 a = GES N° 37</strong> · <strong>HSA aneurismática = GES N° 42</strong> · <strong>Epilepsia ≥15 a = GES N° 60</strong> (1–14 a = GES 22) · <strong>Parkinson = GES N° 62</strong> (ojo: GES 38 es Fibrosis Quística!).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes clínicas y normativas:</strong> Guías Clínicas GES MINSAL Chile (ACV N° 37, HSA N° 42, Epilepsia N° 60, Parkinson N° 62) · AHA/ASA Acute Ischemic Stroke &amp; ICH Guidelines · ESETT Trial (<em>NEJM</em>) · HINTS Protocol (Kattah et al.) · Perfil EUNACOM v3 (ASOFAMECH).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS (8 TRAMPAS) ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Trampa Calibrados (NEU-00 · Imp 6 · 8 Casos)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 8</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeAcv = document.getElementById('btnModeAcv');
+    const btnModeHints = document.getElementById('btnModeHints');
+    const modeAcvBox = document.getElementById('modeAcvBox');
+    const modeHintsBox = document.getElementById('modeHintsBox');
+    btnModeAcv.addEventListener('click', () => {
+      btnModeAcv.classList.add('btn-active'); btnModeHints.classList.remove('btn-active');
+      modeAcvBox.classList.remove('hidden'); modeHintsBox.classList.add('hidden');
+    });
+    btnModeHints.addEventListener('click', () => {
+      btnModeHints.classList.add('btn-active'); btnModeAcv.classList.remove('btn-active');
+      modeHintsBox.classList.remove('hidden'); modeAcvBox.classList.add('hidden');
+    });
+
+    function calcAcv() {
+      const hrs = Math.max(0.5, parseFloat(document.getElementById('acvHrs').value) || 2.5);
+      const hgt = Math.max(10, parseFloat(document.getElementById('acvHgt').value) || 115);
+      const tac = document.getElementById('acvTac').value;
+      const pas = Math.max(60, parseFloat(document.getElementById('acvPas').value) || 190);
+      const pad = Math.max(30, parseFloat(document.getElementById('acvPad').value) || 100);
+      const lvo = document.getElementById('acvLvo').checked;
+      const ci = document.getElementById('acvCi').checked;
+
+      const lines = [];
+      let rep = 'NO candidato', repCls = 'txt-warning', paMeta = '<220/120 (permisiva)', aas = 'Inmediato (160–325 mg)', ges = 'GES N° 37 (ACV Isq)';
+      let boxCls = 'tint-warning';
+
+      if (hgt < 60) {
+        rep = 'DESCARTAR HIPOGLICEMIA'; repCls = 'txt-error'; paMeta = 'Corregir HGT primero'; aas = 'Diferir'; ges = 'Simulador ACV'; boxCls = 'tint-error';
+        lines.push(`<strong>🚨 HGT ${hgt} mg/dL (&lt;60):</strong> Administrar <strong>glucosa EV (SG 30% o 10%) INMEDIATA</strong> y reevaluar déficit neurológico antes de trombolizar.`);
+      } else if (tac === 'hic') {
+        rep = 'CONTRAINDICADA (HIC)'; repCls = 'txt-error'; paMeta = 'PAS ~140 mmHg'; aas = 'CONTRAINDICADO'; ges = 'Urgencia Neuro / UCI'; boxCls = 'tint-error';
+        lines.push('<strong>🩸 HEMORRAGIA INTRACEREBRAL (HIC):</strong> Contraindicación absoluta de trombólisis y antiagregantes.');
+        lines.push(`<strong>Meta PA (${pas}/${pad} mmHg):</strong> ${pas > 150 ? 'Descenso controlado EV (labetalol/nicardipino) hacia <strong>PAS ~140 mmHg</strong> (evitar caídas bruscas &gt;60 mmHg).' : 'Mantener estable en rango seguro (~140 mmHg).'}`);
+        lines.push('<strong>Medidas clave:</strong> Revertir anticoagulantes de inmediato; evaluar neurocirugía si HIC cerebelosa &gt;3 cm o hidrocefalia.');
+      } else if (tac === 'hsa') {
+        rep = 'CONTRAINDICADA (HSA)'; repCls = 'txt-error'; paMeta = 'PAS <160 (pre-clipaje)'; aas = 'CONTRAINDICADO'; ges = 'GES N° 42 (HSA)'; boxCls = 'tint-error';
+        lines.push('<strong>🩸 HEMORRAGIA SUBARACNOIDEA (GES N° 42):</strong> Activar notificación GES 42 y derivación urgente a neurocirugía (coiling/clipaje &lt;24–72 h).');
+        lines.push('<strong>Fármaco obligatorio:</strong> Iniciar <strong>Nimodipino 60 mg VO c/4 h × 21 días</strong> (previene isquemia diferida por vasoespasmo) + mantener euvolemia.');
+        lines.push(`<strong>PA actual (${pas}/${pad} mmHg):</strong> ${pas >= 160 ? 'Controlar a PAS &lt;160 mmHg antes de asegurar el aneurisma para evitar resangrado.' : 'Dentro de rango seguro pre-exclusión aneurismática.'}`);
+      } else {
+        const canLysis = (hrs <= 4.5 && !ci);
+        const canTm = (lvo && hrs <= 24);
+        if (canLysis) {
+          rep = canTm ? 'Trombólisis + Trombectomía' : 'TROMBÓLISIS EV (≤4,5 h)';
+          repCls = 'txt-success';
+          paMeta = '<185/110 (post <180/105)';
+          aas = 'ESPERAR 24 h + TAC';
+          boxCls = (pas >= 185 || pad >= 110) ? 'tint-error' : 'tint-success';
+          if (pas >= 185 || pad >= 110) {
+            lines.push(`<strong>⚠️ PA ${pas}/${pad} supera umbral pre-trombólisis (&lt;185/110):</strong> Bajar activamente con <strong>Labetalol EV</strong> (o nicardipino) a <strong>&lt;185/110 mmHg</strong> ANTES del bolo. Luego mantener <strong>&lt;180/105 mmHg</strong> por 24 h.`);
+          } else {
+            lines.push(`<strong>✅ PA ${pas}/${pad} en meta (&lt;185/110):</strong> Iniciar <strong>Alteplasa 0,9 mg/kg</strong> (máx 90 mg) o <strong>Tenecteplasa 0,25 mg/kg bolo único</strong>. Mantener PA &lt;180/105 por 24 h.`);
+          }
+          lines.push('<strong>⛔ Antiagregación/Anticoagulación:</strong> Estrictamente prohibida por <strong>24 horas</strong>; iniciar AAS solo tras TAC control sin hemorragia.');
+        } else {
+          rep = canTm ? 'TROMBECTOMÍA MECÁNICA' : 'Manejo Conservador';
+          repCls = canTm ? 'txt-primary' : 'txt-warning';
+          paMeta = 'NO bajar salvo ≥220/120';
+          aas = 'AAS 160–325 mg HOY';
+          boxCls = (pas >= 220 || pad >= 120) ? 'tint-error' : 'tint-primary';
+          lines.push(`<strong>⏱️ Sin trombólisis EV (${hrs > 4.5 ? hrs + ' h > 4,5 h' : 'contraindicación activa'}):</strong> Iniciar <strong>AAS precoz (160–325 mg)</strong> + estatina alta intensidad + activar <strong>GES N° 37</strong>.`);
+          if (pas >= 220 || pad >= 120) {
+            lines.push(`<strong>⚠️ PA ${pas}/${pad} ≥220/120 mmHg:</strong> Reducir con cautela máximo <strong>15% en las primeras 24 h</strong>.`);
+          } else {
+            lines.push(`<strong>✅ HIPERTENSIÓN PERMISIVA (PA ${pas}/${pad} &lt; 220/120):</strong> <strong>NO bajar la presión arterial</strong> en las primeras 24–72 h (salvo IAM/EPA/disección aórtica) para perfundir penumbra isquémica.`);
+          }
+        }
+        if (canTm) {
+          lines.push(`<strong>🧲 Oclusión de Gran Vaso (${hrs} h):</strong> Candidato a <strong>trombectomía mecánica</strong> (${hrs <= 6 ? 'ventana estándar ≤6 h' : 'ventana extendida 6–24 h según penumbra DAWN/DEFUSE-3'}).`);
+        }
+      }
+
+      document.getElementById('acvTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Conducta Reperfusión</div><div class="stat-val ${repCls}">${rep}</div><div class="txt-muted">Evolución: ${hrs} h · HGT ${hgt}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Meta de PA</div><div class="stat-val txt-primary">${paMeta}</div><div class="txt-muted">Actual: ${pas}/${pad} mmHg</div></div>
+        <div class="stat-tile"><div class="txt-muted">Aspirina (AAS)</div><div class="stat-val ${aas.includes('24') || aas.includes('CONTRA') ? 'txt-error' : 'txt-success'}">${aas}</div><div class="txt-muted">Según TAC y trombólisis</div></div>
+        <div class="stat-tile"><div class="txt-muted">Garantía GES</div><div class="stat-val txt-primary">${ges}</div><div class="txt-muted">Notificación obligatoria</div></div>
+      `;
+      const plan = document.getElementById('acvPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">🧠 PLAN CÓDIGO ACV EN VIVO</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcHintsSnoop() {
+      const tipo = document.getElementById('vhTipo').value;
+      const hiN = document.getElementById('vhHiNorm').checked;
+      const nBi = document.getElementById('vhNistBi').checked;
+      const sk = document.getElementById('vhSkew').checked;
+      const atx = document.getElementById('vhAtaxia').checked;
+
+      const hBox = document.getElementById('hintsOut');
+      if (tipo === 'episodico') {
+        hBox.className = 'box-tint tint-success stack-sm txt-xs';
+        hBox.innerHTML = '<div class="fw-bold txt-success">✅ Sospecha VPPB (NO aplicar HINTS)</div><p>Realizar <strong>Maniobra de Dix-Hallpike</strong>; si es positiva (latencia + nistagmo torsional agotable) → tratar con <strong>Maniobra de Epley</strong>. No requiere neuroimagen de rutina ni sedantes crónicos.</p>';
+      } else if (hiN || nBi || sk || atx) {
+        hBox.className = 'box-tint tint-error stack-sm txt-xs';
+        hBox.innerHTML = '<div class="fw-bold txt-error">🚨 HINTS CENTRAL → SOSPECHA ACV DE FOSA POSTERIOR</div><p>Basta <strong>UN solo hallazgo central</strong> (Head Impulse normal, nistagmo bidireccional/vertical, Test of Skew + o ataxia troncal severa) para activar <strong>Código ACV / estudio neurovascular urgente (RM DWI / AngioTAC)</strong>. ¡Un TAC normal NO descarta ACV de tronco/cerebelo!</p>';
+      } else {
+        hBox.className = 'box-tint tint-primary stack-sm txt-xs';
+        hBox.innerHTML = '<div class="fw-bold txt-primary">🌀 HINTS PERIFÉRICO (Neuritis Vestibular)</div><p>Head Impulse alterado (sacada correctora) + nistagmo unidireccional + Skew ausente + marcha conservada → sugiere <strong>neuritis vestibular</strong>: sintomáticos breves (&lt;72 h), corticoides cortos y rehabilitación vestibular.</p>';
+      }
+
+      const trueno = document.getElementById('snTrueno').checked;
+      const acg = document.getElementById('snAcg').checked;
+      const foc = document.getElementById('snFocal').checked;
+      const clu = document.getElementById('snCluster').checked;
+
+      const sBox = document.getElementById('snoopOut');
+      const sl = [];
+      if (trueno) sl.push('<strong>🚨 CEFALEA EN TRUENO → HSA (GES N° 42):</strong> TAC sin contraste urgente (&lt;6 h); si TAC negativo con alta sospecha → <strong>Punción Lumbar (xantocromía)</strong>.');
+      if (acg) sl.push('<strong>🚨 SOSPECHA ARTERITIS CÉLULAS GIGANTES (&gt;50 a):</strong> Pedir VHS/PCR e iniciar <strong>CORTICOIDES INMEDIATOS</strong> (prednisona 40–60 mg/d o metilprednisolona EV si síntoma visual) <strong>SIN esperar biopsia temporal</strong>.');
+      if (foc) sl.push('<strong>🚨 SNOOP4 ACTIVO (Fiebre/Focalidad/Papiledema):</strong> Descartar meningitis, tumor, absceso o trombosis venosa cerebral → neuroimagen urgente ± hemocultivos/ATB empíricos.');
+      if (clu && !trueno && !acg && !foc) sl.push('<strong>⚡ CEFALEA EN RACIMOS (CLUSTER):</strong> Agudo: <strong>O₂ 100% 12–15 L/min reservorio + Sumatriptán 6 mg SC</strong>. Profilaxis: <strong>Verapamilo</strong>.');
+      if (!sl.length) {
+        sBox.className = 'box-tint tint-success stack-sm txt-xs';
+        sBox.innerHTML = '<div class="fw-bold txt-success">✅ Sin Banderas Rojas SNOOP4</div><p>Orientar a cefalea primaria (Migraña vs Tensional) según duración, carácter pulsátil/opresivo y síntomas acompañantes.</p>';
+      } else {
+        sBox.className = `box-tint ${(trueno || acg || foc) ? 'tint-error' : 'tint-warning'} stack-sm txt-xs`;
+        sBox.innerHTML = `<div class="fw-bold ${(trueno || acg || foc) ? 'txt-error' : 'txt-warning'}">📋 CONDUCTA CEFALEA</div><ul>${sl.map(x => `<li>${x}</li>`).join('')}</ul>`;
+      }
+    }
+
+    ['acvHrs','acvHgt','acvTac','acvPas','acvPad','acvLvo','acvCi'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcAcv);
+      document.getElementById(id).addEventListener('change', calcAcv);
+    });
+    ['vhTipo','vhHiNorm','vhNistBi','vhSkew','vhAtaxia','snTrueno','snAcg','snFocal','snCluster'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcHintsSnoop);
+      document.getElementById(id).addEventListener('change', calcHintsSnoop);
+    });
+    calcAcv();
+    calcHintsSnoop();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_MINSAL',
+        stem: 'Varón de 68 años hipertenso llega a urgencia con hemiparesia faciobraquial derecha y afasia de 8 horas de evolución (última vez visto normal anoche). HGT 124 mg/dL. TAC de cerebro sin contraste descarta hemorragia y AngioTAC descarta oclusión de gran vaso. PA 204/108 mmHg, sin dolor torácico ni disnea. ¿Cuál es la conducta correcta respecto a la presión arterial y antiagregación?',
+        options: [
+          'Bajar de inmediato la PA a <140/90 mmHg con nifedipino sublingual y administrar alteplasa EV.',
+          'Mantener hipertensión permisiva (NO bajar la PA porque está bajo 220/120 mmHg), administrar Aspirina precoz + estatina y activar notificación GES N° 37.',
+          'Bajar la PA a <185/110 mmHg con labetalol EV y diferir la Aspirina por 24 horas.',
+          'Iniciar heparina no fraccionada en bomba de infusión para evitar progresión del infarto.'
+        ],
+        correct: 1,
+        explain: 'Al estar fuera de ventana de trombólisis (>4,5 h) y sin oclusión de gran vaso para trombectomía, rige la hipertensión permisiva: NO bajar la PA salvo que alcance ≥220/120 mmHg (para preservar la penumbra isquémica). Descartada la hemorragia en TAC y sin trombólisis, se inicia AAS precoz y se activa GES N° 37.',
+        errEscenario: 'ACV isquemico de 8h fuera de ventana con PA 204/108 mmHg y TAC sin hemorragia',
+        errPerla: 'ACV isquemico SIN trombolisis: NO bajar PA salvo >=220/120 mmHg (hipertension permisiva) + iniciar AAS precoz + GES 37'
+      },
+      {
+        id: 2, tag: 'LECTURA',
+        stem: 'Mujer de 62 años consulta a las 2 horas de iniciar hemiparesia izquierda brusca (NIHSS 10). HGT 110 mg/dL, TAC cerebro sin contraste normal, sin contraindicaciones de trombólisis. Su PA es 194/114 mmHg. ¿Cuál es la secuencia inmediata más adecuada?',
+        options: [
+          'Descartar trombólisis definitivamente porque la PA supera 185/110 mmHg.',
+          'Administrar Aspirina 300 mg VO inmediatamente y luego pasar alteplasa EV.',
+          'Descender la PA a <185/110 mmHg con labetalol EV titulable, iniciar trombólisis EV (alteplasa o tenecteplasa), mantener PA <180/105 mmHg y NO administrar AAS durante 24 horas.',
+          'Solicitar RM cerebral diferida para confirmar la zona de infarto antes de decidir trombólisis.'
+        ],
+        correct: 2,
+        explain: 'Dentro de las 4,5 horas sin hemorragia en TAC, una PA >185/110 mmHg NO descarta de entrada la trombólisis: debe bajarse de forma controlada con fármacos EV titulables (labetalol/nicardipino) a <185/110 mmHg antes de trombolizar, mantener <180/105 mmHg post-trombólisis y evitar estrictamente AAS/anticoagulantes por 24 h hasta TAC de control.',
+        errEscenario: 'ACV isquemico de 2h candidato a trombolisis con PA 194/114 mmHg y TAC normal',
+        errPerla: 'ACV <=4,5 h con PA >185/110: bajar PA a <185/110 con labetalol EV -> trombolisis -> mantener PA <180/105 y NO dar AAS por 24 h'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Mujer de 49 años consulta por "la peor cefalea de su vida", de inicio súbito en segundos mientras hacía ejercicio hace 14 horas, acompañada de vómitos y rigidez nucal leve. Un TAC de cerebro sin contraste resulta informado como normal. ¿Cuál es la conducta inmediata obligatoria?',
+        options: [
+          'Dar de alta con analgesia oral porque un TAC normal a las 14 horas descarta por completo hemorragia subaracnoidea.',
+          'Realizar punción lumbar (PL) para buscar xantocromía y glóbulos rojos persistentes; confirmada la HSA (GES N° 42), iniciar nimodipino 60 mg VO c/4 h y derivar a neurocirugía.',
+          'Iniciar sumatriptán 6 mg subcutáneo por sospecha de cefalea en racimos.',
+          'Solicitar electroencefalograma ambulatorio.'
+        ],
+        correct: 1,
+        explain: 'La sensibilidad del TAC sin contraste en HSA es ~98–100% en las primeras 6 horas, pero cae progresivamente después. Ante cefalea en trueno con TAC negativo >6 h es OBLIGATORIO realizar PL buscando xantocromía (>12 h). Confirmada la HSA aneurismática (GES N° 42), nimodipino 60 mg VO c/4 h reduce la isquemia por vasoespasmo y se requiere exclusión aneurismática urgente.',
+        errEscenario: 'Cefalea en trueno de 14h con TAC cerebro sin contraste negativo',
+        errPerla: 'HSA: si TAC >6 h es negativo con alta sospecha -> Punción Lumbar (xantocromia); confirmada HSA (GES 42) -> nimodipino 60 mg c/4h + neurocirugia'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Varón de 38 años es traído por crisis tónico-clónica generalizada continua hace 12 minutos. Tiene vía venosa permeable y HGT 98 mg/dL. Recibe 2 dosis de lorazepam 4 mg EV sin ceder la crisis (lleva 22 minutos). ¿Cuál es el paso farmacológico de 2ª línea más adecuado?',
+        options: [
+          'Administrar una tercera y cuarta dosis de diazepam EV hasta completar 40 minutos.',
+          'Administrar carga endovenosa de levetiracetam (60 mg/kg), ácido valproico (40 mg/kg) o fenitoína (20 mg/kg) bajo monitoreo.',
+          'Iniciar prednisona oral y observar evolución clínica.',
+          'Solicitar TAC de cerebro antes de administrar cualquier anticonvulsivante adicional.'
+        ],
+        correct: 1,
+        explain: 'En el estatus epiléptico adulto (t1 = 5 min), tras fracasar 1ª línea con BZD (hasta 2 dosis), se escala de inmediato a 2ª línea con carga EV de levetiracetam 60 mg/kg, ácido valproico 40 mg/kg o fenitoína 20 mg/kg (ensayo ESETT mostró eficacia equivalente; evitar >2 dosis de BZD por riesgo de depresión respiratoria sin eficacia adicional).',
+        errEscenario: 'Estatus epileptico adulto de 22 min que persiste tras 2 dosis de lorazepam EV',
+        errPerla: 'Estatus epileptico: t1 = 5 min -> 1a BZD (lorazepam EV / midazolam IM) -> 2a linea carga EV de levetiracetam 60 mg/kg, valproico 40 mg/kg o fenitoina 20 mg/kg'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Mujer de 72 años consulta por cefalea temporal derecha de 3 semanas de evolución, dolor al masticar carne (claudicación mandibular), febrícula y un episodio transitorio de pérdida visual en el ojo derecho esta mañana. VHS 96 mm/h y PCR muy elevada. ¿Cuál es la conducta prioritaria?',
+        options: [
+          'Agendar biopsia de arteria temporal en 5 días y NO dar corticoides hasta tener el informe histológico para no alterar la muestra.',
+          'Iniciar corticoides sistémicos de INMEDIATO (metilprednisolona EV 500–1.000 mg/d × 3 días por síntoma visual) sin esperar la biopsia temporal.',
+          'Indicar propranolol profiláctico y AINEs por migraña de inicio tardío.',
+          'Administrar oxígeno al 100% y verapamilo.'
+        ],
+        correct: 1,
+        explain: 'Cuadro clásico de Arteritis de Células Gigantes (>50 a, cefalea temporal, claudicación mandibular, VHS↑↑, amaurosis fugax). El riesgo de ceguera permanente bilateral exige iniciar corticoides INMEDIATAMENTE (pulsos de metilprednisolona EV si hay compromiso visual) SIN esperar la biopsia, la cual sigue siendo útil hasta 1–2 semanas después.',
+        errEscenario: 'Mujer 72a con cefalea temporal, claudicacion mandibular, VHS 96 y amaurosis fugax',
+        errPerla: 'Arteritis de celulas gigantes (>50a, VHS alta, claudicacion mandibular): iniciar corticoides INMEDIATOS (EV si sintoma visual) SIN esperar biopsia'
+      },
+      {
+        id: 6, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Varón de 32 años consulta por debilidad progresiva en extremidades inferiores iniciada hace 4 días (2 semanas tras diarrea aguda) que ahora compromete brazos. Al examen: fuerza 3/5 simétrica, arreflexia aquiliana y rotuliana global, sensibilidad conservada y disnea leve al hablar. LCR muestra proteínas 120 mg/dL y 2 leucocitos/mm³. ¿Cuál es la conducta correcta?',
+        options: [
+          'Iniciar metilprednisolona 1 g EV diario por 5 días como tratamiento de 1ª línea y dar de alta con kinesioterapia.',
+          'Hospitalizar para monitoreo estricto de mecánica ventilatoria (CVF) e iniciar inmunoglobulina EV (IGIV 0,4 g/kg/d × 5 d) o plasmaféresis; NO indicar corticoides.',
+          'Iniciar piridostigmina oral y solicitar TAC de tórax.',
+          'Indicar antibióticos para Campylobacter jejuni como único tratamiento.'
+        ],
+        correct: 1,
+        explain: 'Síndrome de Guillain-Barré clásico (post-GEA, debilidad ascendente simétrica, arreflexia y disociación albúmino-citológica en LCR). Prioridad vital: hospitalizar y vigilar falla respiratoria (CVF <20 mL/kg → UCI/IOT). Tratamiento inmunomodulador: IGIV o plasmaféresis. Los corticoides NO sirven en SGB (trampa clásica EUNACOM).',
+        errEscenario: 'Debilidad ascendente arreflexica post-diarrea con disociacion albumino-citologica en LCR y disnea leve',
+        errPerla: 'SGB: hospitalizar + vigilar CVF/falla respiratoria + IGIV o plasmaferesis; NUNCA corticoides (ineficaces)'
+      },
+      {
+        id: 7, tag: 'CONFUNDI_DX',
+        stem: 'Varón de 64 años hipertenso y diabético consulta por vértigo intenso continuo de 6 horas de evolución, vómitos e imposibilidad de caminar sin caerse. Al examen con protocolo HINTS presenta: Head Impulse Test NORMAL (sin sacada correctora), nistagmo horizontal bidireccional (cambia de dirección al mirar a izquierda vs derecha) y desviación ocular vertical en Test of Skew. ¿Cuál es su interpretación?',
+        options: [
+          'El Head Impulse normal descarta ACV y confirma neuritis vestibular periférica; alta con cinarizina.',
+          'Es un VPPB típico del canal posterior; realizar maniobra de Epley y dar de alta.',
+          'Patrón HINTS inequívocamente CENTRAL: alta probabilidad de ACV de fosa posterior (tronco/cerebelo) → activar estudio neurovascular urgente (RM/AngioTAC y manejo ACV).',
+          'Corresponde a enfermedad de Ménière en fase inicial; indicar dieta hiposódica.'
+        ],
+        correct: 2,
+        explain: 'En un síndrome vestibular agudo continuo, la mnemotecnia INFARCT (Impulse Normal, Fast-phase Alternating/bidireccional, Refixation on Cover Test/Skew) identifica origen CENTRAL (ACV de fosa posterior) con mayor sensibilidad que una RM temprana. Un Head Impulse normal en vértigo continuo es bandera roja, NO un hallazgo tranquilizador.',
+        errEscenario: 'Vertigo agudo continuo 6h con Head Impulse normal, nistagmo bidireccional y Skew positivo',
+        errPerla: 'HINTS central (INFARCT): Head Impulse NORMAL + Nistagmo bidireccional + Test of Skew (+) = ACV de fosa posterior -> manejo urgente'
+      },
+      {
+        id: 8, tag: 'CONFUNDI_DX',
+        stem: 'Mujer de 29 años consulta a las 24 horas de notar imposibilidad de cerrar el ojo izquierdo, desviación de la comisura labial a derecha e incapacidad para arrugar la hemifrente izquierda. Niega fiebre, vesículas en conducto auditivo, diplopía o déficit en extremidades. ¿Cuál es el diagnóstico y tratamiento de 1ª línea?',
+        options: [
+          'Parálisis facial central por ACV lacunar; iniciar Aspirina y solicitar trombólisis.',
+          'Parálisis facial periférica idiopática (de Bell): iniciar prednisona oral precoz (<72 h, 60 mg/d o 1 mg/kg/d) + protección ocular obligatoria (lágrimas artificiales y oclusión nocturna).',
+          'Síndrome de Ramsay-Hunt; tratar exclusivamente con aciclovir oral sin corticoides.',
+          'Miastenia Gravis ocular; iniciar piridostigmina oral.'
+        ],
+        correct: 1,
+        explain: 'El compromiso de la frente (incapacidad de arrugar hemifrente + lagoftalmo) confirma lesión periférica del VII par (la parálisis central respeta la frente por doble inervación cortical). Sin vesículas óticas ni focalidad de tronco, corresponde a Parálisis de Bell → prednisona iniciada <72 h + protección corneal obligatoria.',
+        errEscenario: 'Mujer 29a con paralisis facial izquierda de 24h que compromete la frente y cierre palpebral sin vesiculas',
+        errPerla: 'Paralisis facial que compromete frente = PERIFERICA (Bell) -> prednisona precoz <72 h + proteccion ocular (central respeta frente)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Medicina Interna - Neurologia" --subtema "Neurologia Urgente (NEU-00)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha NEU-00" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "NEU-00";
+  var SHEET_TITLE = "Mantencion Neurologia Urgente EUNACOM";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

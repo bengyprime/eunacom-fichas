@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-1b2f3930";
+const CACHE_NAME = "eunacom-fichas-v2-399213ab";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -12,6 +12,7 @@ const PRECACHE_URLS = [
   "./data/cases.json",
   "./data/flashcards.json",
   "./data/search.json",
+  "./Mantencion%20GyO%20Trampas%20EUNACOM.html",
   "./Asma%20bronquial.html",
   "./Bronquiolitis.html",
   "./Neumonia%20y%20complicaciones.html",
@@ -58,6 +59,13 @@ const PRECACHE_URLS = [
   "./Insuficiencia%20hepatica%20aguda.html",
   "./Hepatomegalia.html",
   "./Sindrome%20de%20malabsorcion.html",
+  "./Diabetes%20y%20cetoacidosis%20diabetica.html",
+  "./Cardiopatias%20congenitas%20frecuentes.html",
+  "./Insuficiencia%20cardiaca%20pediatrica.html",
+  "./Sincope%20pediatrico.html",
+  "./Sindrome%20purpurico.html",
+  "./Aspiracion%20de%20cuerpo%20extrano.html",
+  "./Maltrato%20infantil.html",
   "./Atencion%20inmediata%20del%20RN.html",
   "./Cuidados%20del%20RN%20en%20Puerperio.html",
   "./Reanimacion%20neonatal%20NRP%202025.html",
@@ -85,7 +93,10 @@ const PRECACHE_URLS = [
   "./Convulsiones%20neonatales.html",
   "./Enterocolitis%20necrotizante.html",
   "./Estridor%20congenito.html",
-  "./Malformaciones%20congenitas%20frecuentes.html"
+  "./Malformaciones%20congenitas%20frecuentes.html",
+  "./Mantencion%20Neurologia%20Urgente%20EUNACOM.html",
+  "./Mantencion%20Psiquiatria%20Trampas%20EUNACOM.html",
+  "./Mantencion%20Salud%20Publica%20y%20Ley%2021746.html"
 ];
 
 self.addEventListener('install', event => {

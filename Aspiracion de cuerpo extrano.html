@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-52" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Dr. P. Bertrand OVAS pp. 289–295) · AHA/AAP 2025 BLS-FBAO · ESPGHAN 2021 Pila Botón · HOSP-69" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-52 · Aspiración de Cuerpo Extraño — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-52 · Imp 4</span>
+            <h1>Aspiración de Cuerpo Extraño <span class="txt-muted txt-xs">(+ HOSP-69 Heimlich)</span></h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Inicial / Derivar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dr. P. Bertrand OVAS pp. 289–295) · AHA/AAP 2025 Pediatric BLS · ESPGHAN 2021 Pila Botón · Lee 2021</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Anatomía y Fases</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica, Imagen y Pila</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Heimlich y Broncoscopía</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor FBAO / CE</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave (UC p. 293):</strong> Emergencia respiratoria cuyo peak es entre <span class="cloze">1 y 3 años</span> (80% &lt;3 años), causada principalmente por alimentos orgánicos (<span class="cloze">maní / frutos secos #1</span>) que suelen alojarse en el <span class="cloze">bronquio fuente derecho</span>. Todo niño sano con inicio brusco de tos violenta/asfixia (<strong>síndrome de penetración</strong>) obliga a descartar cuerpo extraño, incluso tras un <strong>período silencioso</strong> y aunque la <strong>Rx de tórax sea normal</strong> (ocurre en 20–30%). El estándar diagnóstico y terapéutico es la <span class="cloze">broncoscopía rígida</span>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Edad peak aspiración</div>
+            <div class="stat-val txt-primary"><span class="cloze">1–3 años</span></div>
+            <div class="txt-xs txt-muted">Sin molares + deglución inmadura</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ubicación #1 (UC p. 293)</div>
+            <div class="stat-val txt-primary"><span class="cloze">Bronquio derecho</span></div>
+            <div class="txt-xs txt-muted">Más ancho, corto y vertical</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Agente orgánico #1</div>
+            <div class="stat-val txt-warning"><span class="cloze">Maní / frutos secos</span></div>
+            <div class="txt-xs txt-muted">Radiolúcidos + aceite inflamatorio</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Rx tórax NORMAL en CE</div>
+            <div class="stat-val txt-error"><span class="cloze">20–30%</span> de casos</div>
+            <div class="txt-xs txt-muted">¡Rx normal NO descarta CE!</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">OVAS grave &lt;1 año</div>
+            <div class="stat-val txt-error"><span class="cloze">5 golpes + 5 torác.</span></div>
+            <div class="txt-xs txt-muted"><strong>¡NUNCA abdominales!</strong></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">OVAS grave ≥1 año (2025)</div>
+            <div class="stat-val txt-error"><span class="cloze">5 golpes + 5 Heimlich</span></div>
+            <div class="txt-xs txt-muted">AHA/AAP 2025 BLS-FBAO</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Estándar oro definitivo</div>
+            <div class="stat-val txt-success"><span class="cloze">Broncoscopía rígida</span></div>
+            <div class="txt-xs txt-muted">Bajo anestesia general (pabellón)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Pila Botón en Esófago</div>
+            <div class="stat-val"><span class="cloze">EDA &lt;2 horas</span></div>
+            <div class="txt-xs txt-muted">Miel 10 mL (&gt;1 a, &lt;12 h)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (OVAS Aguda + Sospecha Bronquial)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Evalúa si la obstrucción es parcial o completa (UC p. 293):</strong> Si el niño <strong>tose fuerte, llora o habla</strong> = obstrucción parcial → <span class="cloze">estimular la tos y NO dar golpes ni Heimlich</span> (evitar convertir parcial en completa!), mantener en brazos de padres, sin exámenes invasivos ni sedación.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Si obstrucción GRAVE / silente y consciente (AHA/AAP 2025):</strong> Incapacidad de toser/hablar, cianosis o silencio auscultatorio → <strong>&lt;1 año:</strong> <span class="cloze">5 golpes interescapulares + 5 compresiones torácicas</span> (NUNCA abdominales!). <strong>≥1 año:</strong> <span class="cloze">5 golpes interescapulares + 5 compresiones abdominales (Heimlich)</span>. Repetir hasta expulsar o inconsciencia.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Si pierde la conciencia → RCP inmediato:</strong> Activa emergencia, inicia compresiones torácicas y antes de cada ventilación <strong>mira la boca</strong>; retira el objeto <strong>solo si es visible</strong> (<span class="cloze">NUNCA barrido digital a ciegas!</span>).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Niño estable con sospecha bronquial → Rx Tórax dinámica (UC p. 293):</strong> Solicita <strong>Rx tórax AP en inspiración y espiración</strong> (en &lt;4–5 años no cooperadores: <span class="cloze">decúbito lateral bilateral</span>). Busca signos indirectos: <strong>hiperinsuflación / atrapamiento aéreo unilateral</strong>, desviación mediastínica contralateral o atelectasia.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Resolución definitiva (Regla de oro):</strong> Ante <strong>síndrome de penetración claro</strong> o <strong>sibilancias/hipoventilación unilaterales</strong> (incluso con Rx normal!) → régimen cero, monitoreo, derivación urgente a pabellón para <span class="cloze">broncoscopía rígida</span> (diagnóstica y terapéutica). Si sospecha <strong>pila botón esofágica</strong> → miel (si ≥1 a y &lt;12 h) + EDA urgente &lt;2 h.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Dar de alta porque "la Rx de tórax está normal":</strong> Hasta <span class="cloze">20–30%</span> de los cuerpos extraños (maní/orgánicos radiolúcidos) tienen Rx inicial normal → la historia manda sobre la Rx (UC p. 293).</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Confiarse del "período silencioso":</strong> Tras la crisis de atoro inicial los reflejos tusígenos se fatigan y el niño parece sano por horas/días → <span class="cloze">NO descarta CE</span>; luego debuta con neumonía o atelectasia.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Realizar Heimlich abdominal en lactantes &lt;1 año:</strong> Prohibido por riesgo de <span class="cloze">rotura hepática / trauma visceral</span>; usar siempre 5 golpes interescapulares + 5 compresiones torácicas.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Dar golpes o barrido digital a ciegas en niño que tose bien:</strong> Puede impactar un objeto parcial en la glotis causando <span class="cloze">obstrucción completa y paro respiratorio</span> (UC p. 293).</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Confundir pila botón con moneda en Rx de tórax:</strong> La pila botón en esófago muestra signo del <span class="cloze">"doble halo / doble anillo"</span> (AP) y escalón lateral → causa necrosis por licuefacción en <strong>2 horas</strong> (fístula aortoesofágica mortal!).</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Tratar como "asma/SBO" un primer episodio con sibilancias unilaterales:</strong> En un preescolar 1–3 a previamente sano, <span class="cloze">sibilancias monofónicas unilaterales o asimetría del murmullo</span> = cuerpo extraño hasta demostrar lo contrario.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ANATOMÍA Y FASES ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Anatomía Pediátrica Crítica y Mecanismos de Obstrucción (UC pp. 289–293)</div>
+        <div class="grid grid-3">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Vulnerabilidad de la Vía Aérea Infantil</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Zona más estrecha en lactante:</strong> región subglótica a nivel del <span class="cloze">cartílago cricoides</span> (anillo completo rígido, UC p. 289).</li>
+              <li><strong>Predisposición 1–3 años:</strong> ausencia de molares posteriores (no trituran frutos secos), inmadurez deglutoria, exploración oral y correr/reír comiendo.</li>
+              <li><strong>Bronquio fuente derecho:</strong> más ancho, corto y en continuación más vertical con la tráquea → sitio más frecuente de impacto distal (UC p. 293).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Mecanismo Valvular (Por qué hay hiperinsuflación)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Válvula unidireccional (más común inicial):</strong> durante la inspiración el bronquio se dilata y entra aire; en espiración se colapsa alrededor del CE → <span class="cloze">atrapamiento aéreo (hiperinsuflación unilateral)</span>.</li>
+              <li><strong>Obstrucción completa (tardía / edema):</strong> el aire distal se reabsorbe → <span class="cloze">atelectasia unilateral</span> con retracción mediastínica ipsilateral.</li>
+              <li><strong>CE orgánicos (maní/semillas):</strong> absorben humedad (hinchan) y liberan aceites vegetales → intensa <strong>reacción inflamatoria química</strong>, granulación y neumonía post-obstructiva.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Nivel Anatómico y Peligro Vital</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Laríngeo / traqueal (10–15%):</strong> máxima mortalidad aguda; <strong>estridor bifásico</strong>, disfonía/afonía, asfixia súbita, silencio auscultatorio.</li>
+              <li><strong>Bronquial (80–85%):</strong> tos persistente, sibilancias localizadas, hipoventilación unilateral; puede pasar inadvertido por días o semanas.</li>
+              <li><strong>Esofágico (tercio superior, UC p. 294):</strong> comprime pared posterior membranosa de la tráquea → <strong>disfagia, sialorrea, vómitos + estridor fijo</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Las 3 Fases Clínicas de la Aspiración de Cuerpo Extraño (¡Ojo con la Fase 2!)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fase Evolutiva</th>
+                <th>Temporalidad</th>
+                <th>Presentación Clínica Clave</th>
+                <th>Error Frecuente en Urgencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fase 1: Síndrome de Penetración</strong></td>
+                <td>Inmediato (minutos)</td>
+                <td>Niño sano comiendo/jugando presenta <strong>tos paroxística violenta, sofocación, estridor, arcadas y cianosis</strong>. Es el dato anamnéstico con mayor sensibilidad/especificidad (<code>PMID 34264309</code>).</td>
+                <td>No interrogar activamente por episodio de atoro con frutos secos/juguetes si los padres consultan días después.</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-error">Fase 2: Período Silencioso / Asintomático</strong></td>
+                <td>Horas a días (hasta semanas)</td>
+                <td>El objeto se aloja en un bronquio y los receptores tusígenos se adaptan/fatigan → el niño queda <strong>transitoriamente asintomático o con tos mínima</strong>.</td>
+                <td><strong>Trampa mortal:</strong> dar el alta tranquila sin estudiar ni derivar porque "ya se le pasó el susto".</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-warning">Fase 3: Complicaciones / Fase Tardía</strong></td>
+                <td>Días a meses</td>
+                <td>Tos crónica, <strong>sibilancias unilaterales refractarias a salbutamol</strong>, <strong>neumonía recurrente en el mismo lóbulo</strong>, atelectasia persistente, absceso pulmonar o bronquiectasias.</td>
+                <td>Etiquetar como "asma de difícil manejo" o "neumonía mal tratada" sin sospechar CE retenido.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Diagnóstico Diferencial de OVAS Aguda (Tablas 1 y 2 UC pp. 291–294)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Entidad</th>
+                <th>Fiebre</th>
+                <th>Inicio y Signos Orientadores (UC)</th>
+                <th>Conducta Clave</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cuerpo Extraño Vía Aérea</strong></td>
+                <td><strong>No</strong> (salvo tardío)</td>
+                <td><strong>Inicio brusco</strong> en niño sano (1–3 a), síndrome penetración, estridor/afonía o sibilancias unilaterales.</td>
+                <td>Maniobras FBAO si grave; <strong>broncoscopía rígida</strong> si estable/sospecha.</td>
+              </tr>
+              <tr>
+                <td><strong>Laringitis Aguda Viral (Croup)</strong></td>
+                <td>Febrícula / leve</td>
+                <td>6 m–3 a, pródromo catarral 24–48 h, tos de perro, disfonía, estridor inspiratorio (Westley).</td>
+                <td><strong>Dexametasona 0,3–0,6 mg/kg</strong> ± adrenalina nebulizada (UC p. 292).</td>
+              </tr>
+              <tr>
+                <td><strong>Epiglotitis (<em>H. influenzae</em> b)</strong></td>
+                <td><strong>Fiebre alta</strong></td>
+                <td>Aspecto tóxico, <strong>sialorrea, posición en trípode</strong>, estridor baja tonalidad ("signo del pulgar").</td>
+                <td><strong>NO examinar orofaringe ni pedir Rx antes de asegurar vía aérea</strong> en pabellón + cefalosporina 3ª gen.</td>
+              </tr>
+              <tr>
+                <td><strong>Traqueítis Bacteriana</strong></td>
+                <td><strong>Fiebre alta</strong></td>
+                <td>Simula croup grave que <strong>NO responde a adrenalina/corticoides</strong>, secreciones purulentas (<em>S. aureus</em>).</td>
+                <td>Asegurar vía aérea + ATB EV (cefalosporina 3ª gen / amoxi-clav + cobertura estafilocócica).</td>
+              </tr>
+              <tr>
+                <td><strong>Anafilaxis / Angioedema</strong></td>
+                <td>No</td>
+                <td>Inicio brusco, <strong>edema labial/facial, urticaria/rash</strong>, exposición a alérgeno.</td>
+                <td><strong>Adrenalina IM 0,01 mg/kg</strong> (1:1000) inmediata + vía aérea (UC p. 294).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA, IMAGEN Y PILA ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Examen Físico e Imagenología Dinámica (UC p. 293 + Lee 2021)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Hallazgos Clínicos de Mayor Valor Predictivo</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Tríada clásica (presente en &lt;40–50%):</strong> tos súbita + sibilancias unilaterales + disminución localizada del murmullo pulmonar.</li>
+              <li><strong>Estridor vs Sibilancia (UC p. 292):</strong> estridor se genera en laringe y se oye <strong>sin fonendoscopio</strong> (si es bifásico = obstrucción fija extratorácica); sibilancia es bronquial y se ausculta con fonendoscopio.</li>
+              <li><strong>Signos de falla inminente:</strong> <span class="cloze">desaparición del estridor por fatiga</span>, apneas, cianosis o compromiso de conciencia = emergencia inmediata (UC p. 292).</li>
+              <li><strong>Predictores más fuertes (Meta-análisis Lee 2021, <code>PMID 34264309</code>):</strong> antecedente presenciado de atoro/penetración, disminución unilateral del murmullo pulmonar y atrapamiento aéreo en Rx.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Radiografía de Tórax: Cómo Pedirla y Qué Buscar</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Niños cooperadores (≥4–5 años):</strong> Rx tórax AP en <span class="cloze">inspiración y espiración forzada</span>.</li>
+              <li><strong>Lactantes / preescolares (&lt;4–5 años):</strong> Rx en <span class="cloze">decúbito lateral derecho e izquierdo</span> (el pulmón declive normal se colapsa; si hay CE <strong>permanece hiperinsuflado</strong>!).</li>
+              <li><strong>Hallazgo indirecto #1:</strong> <span class="cloze">hiperinsuflación / atrapamiento aéreo unilateral</span> (más evidente en espiración) con <strong>desviación mediastínica hacia el lado sano</strong>.</li>
+              <li><strong>Otros hallazgos:</strong> atelectasia (en fases tardías), neumonía persistente, neumomediastino o visualización directa si radioopaco (&lt;10–20% de los CE bronquiales!).</li>
+              <li><strong>Regla de oro:</strong> <strong>Rx normal en 20–30%</strong> → jamás descarta CE; TC tórax baja dosis solo en casos crónicos dudosos sin atoro claro (nunca retrasar broncoscopía si alta sospecha!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Alerta Especial: Cuerpo Extraño Esofágico y PILA BOTÓN (ESPGHAN 2021, PMID 33555169)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">🔋 Pila Botón en Esófago = EMERGENCIA EXTREMA (&lt;2 h)</div>
+            <ul>
+              <li><strong>Fisiopatología:</strong> genera corriente eléctrica tisular → hidrólisis y formación de <strong>hidróxido (álcali cáustico)</strong> en el polo negativo → <span class="cloze">necrosis por licuefacción en &lt;2 horas</span> (perforación esofágica, mediastinitis, estenosis, <strong>fístula traqueoesofágica o aortoesofágica fatal</strong> incluso días después de extraída!).</li>
+              <li><strong>Diferenciación radiológica (Pila vs Moneda):</strong> en Rx AP la pila botón muestra el signo del <span class="cloze">doble halo / doble contorno</span>; en Rx lateral muestra un <strong>"escalón" (step-off)</strong> por la unión de sus 2 polos (la moneda tiene bordes lisos uniformes).</li>
+              <li><strong>Clínica:</strong> disfagia, sialorrea, vómitos, rechazo alimentario, dolor retroesternal y <strong>estridor fijo</strong> por compresión traqueal (UC p. 294).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">🍯 Protocolo Miel / Sucralfato + Endoscopía Urgente (ESPGHAN / NASPGHAN)</div>
+            <ul>
+              <li><strong>¿Cuándo dar miel ANTES de llegar a EDA?</strong> Solo si se cumplen TODAS las condiciones: (1) ingesta confirmada o sospechada <strong>&lt;12 horas</strong>, (2) niño <span class="cloze">≥1 año de edad</span> (prohibida en &lt;1 año por riesgo de <strong>botulismo infantil</strong>!), y (3) capaz de deglutir sin sospecha de perforación.</li>
+              <li><strong>Dosis exacta:</strong> <span class="cloze">10 mL (2 cucharaditas) de miel VO cada 10 minutos</span> (hasta 6 dosis) o sucralfato 10 mL c/10 min (hasta 3 dosis) mientras se coordina pabellón — <strong>NUNCA retrasar el traslado ni la EDA!</strong></li>
+              <li><strong>Extracción definitiva:</strong> <strong>Endoscopía digestiva alta (EDA) de emergencia en &lt;2 horas</strong> si está en esófago (sin esperar ayuno de 6 h!).</li>
+              <li><strong>Otras alertas digestivas urgentes:</strong> <strong>múltiples imanes</strong> (o imán + metal → necrosis/perforación intestinal por atrapamiento de asas) y objetos punzocortantes en esófago.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Comparación Radiológica Rápida: Vía Aérea vs Esófago</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ubicación del CE</th>
+                <th>Orientación de objeto plano (moneda/pila) en Rx AP</th>
+                <th>Signos Radiológicos Clave</th>
+                <th>Procedimiento de Extracción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Esófago</strong> (generalmente estrechez cricofaríngea)</td>
+                <td>Se ve <span class="cloze">de frente (circular) en Rx AP</span> y de perfil en Rx lateral.</td>
+                <td>Pila botón: <strong>doble halo</strong> (AP) y <strong>escalón</strong> (lateral). Descartar aire mediastínico/retrofaríngeo.</td>
+                <td><strong>EDA urgente</strong> (&lt;2 h si pila botón o síntomas obstructivos; &lt;24 h si moneda asintomática en esófago).</td>
+              </tr>
+              <tr>
+                <td><strong>Tráquea / Laringe</strong> (cuerdas vocales)</td>
+                <td>Se ve <span class="cloze">de perfil (sagital) en Rx AP</span> y de frente en Rx lateral.</td>
+                <td>Estrechamiento subglótico / columna aérea interrumpida. ¡No retrasar manejo si distress!</td>
+                <td><strong>Broncoscopía rígida de emergencia</strong> (pabellón con anestesia y OTL/cirugía).</td>
+              </tr>
+              <tr>
+                <td><strong>Bronquio</strong> (derecho &gt; izquierdo)</td>
+                <td>80–90% son orgánicos <strong>radiolúcidos</strong> (no se ven directamente).</td>
+                <td><strong>Hiperinsuflación unilateral en espiración</strong>, desvío mediastínico contralateral, atelectasia o <strong>Rx normal (20–30%)</strong>.</td>
+                <td><strong>Broncoscopía rígida</strong> bajo anestesia general (estándar oro diagnóstico y terapéutico).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: HEIMLICH Y BRONCOSCOPÍA ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Protocolo de Desobstrucción Aguda FBAO / Heimlich (AHA/AAP 2025, PMID 41122891)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Escenario Clínico</th>
+                <th>Lactante (&lt;1 año, excluye RN)</th>
+                <th>Niño (≥1 año hasta pubertad)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Obstrucción PARCIAL</strong><br>(tos fuerte, llora, habla, buena entrada de aire)</td>
+                <td colspan="2"><strong class="txt-success">NO intervenir con golpes ni compresiones!</strong> Mantener al niño cómodo con sus padres, <strong>estimular la tos</strong>, administrar O₂ no intimidante solo si requiere y vigilar por deterioro (UC pp. 292–293).</td>
+              </tr>
+              <tr>
+                <td><strong>Obstrucción GRAVE / COMPLETA CONSCIENTE</strong><br>(tos silente/inefectiva, incapaz de hablar/llorar, cianosis)</td>
+                <td><strong class="txt-error">Ciclos alternados de 5 golpes interescapulares + 5 compresiones torácicas</strong> (en decúbito prono/supino sobre antebrazo/muslo, cabeza más baja que tronco; 2 dedos o talón de mano en mitad inferior del esternón).<br><strong>⛔ PROHIBIDO compresiones abdominales!</strong></td>
+                <td><strong class="txt-error">AHA/AAP 2025: Ciclos alternados de 5 golpes interescapulares + 5 compresiones abdominales (Heimlich)</strong> (de pie/arrodillado detrás del niño, puño sobre ombligo y bajo apéndice xifoides, empuje rápido hacia adentro y arriba).</td>
+              </tr>
+              <tr>
+                <td><strong>INCONSCIENTE / NO RESPONDE</strong></td>
+                <td colspan="2"><strong class="txt-error">Activar sistema de emergencia + iniciar RCP inmediato</strong> (empezar con compresiones torácicas). Cada vez que abra la vía aérea para ventilar, <strong>mirar la cavidad oral</strong>: retirar el objeto <strong>solo si es claramente visible</strong>. <strong>⛔ NUNCA barrido digital a ciegas!</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Manejo Hospitalario y Broncoscopía Rígida (Nivel Tx: Inicial / Derivar)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Estabilización Pre-Pabellón (UC pp. 292–293)</div>
+            <ul>
+              <li><strong>Tranquilidad y posición de confort:</strong> dejar con los padres, evitar llanto/agitación (el llanto aumenta turbulencia y colapso dinámico de la vía aérea!).</li>
+              <li><strong>Régimen cero (NPO)</strong> y monitoreo continuo (SpO₂, FR, FC, conciencia).</li>
+              <li><strong>Oxigenoterapia no invasiva:</strong> solo si hipoxemia y sin forzar mascarilla (flujo libre).</li>
+              <li><strong>NO sedar</strong> antes de tener vía aérea asegurada en pabellón, ni realizar kinesioterapia respiratoria (puede movilizar un CE bronquial hacia la tráquea y causar asfixia!).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Broncoscopía Rígida vs Flexible</div>
+            <ul>
+              <li><strong>Broncoscopía RÍGIDA (estándar oro):</strong> permite <strong>ventilación simultánea</strong> durante el procedimiento, control seguro de la vía aérea y extracción con pinzas ópticas especializadas (tasa de éxito &gt;95%).</li>
+              <li><strong>Broncoscopía flexible:</strong> reservada solo para evaluación diagnóstica en casos de baja sospecha/dudosos o CE muy distales en subsegmentos, con equipo rígido disponible de respaldo.</li>
+              <li><strong>Post-extracción:</strong> observar 12–24 h por riesgo de <strong>edema subglótico/laríngeo</strong> (puede requerir dexametasona EV o adrenalina nebulizada) y descartar <strong>segundo fragmento</strong> (siempre revisar todo el árbol bronquial!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Prevención Primaria (Educación Obligatoria en Control Sano y Alta)</div>
+        <div class="subcard">
+          <ul>
+            <li><strong>Regla de los 4–5 años:</strong> <span class="cloze">prohibir frutos secos enteros (maní, nueces, almendras), palomitas de maíz, caramelos duros, uvas enteras y salchichas en rodajas</span> en menores de 4–5 años (cortar uvas/tomates cherry en cuartos longitudinales).</li>
+            <li><strong>Supervisión alimentaria:</strong> comer siempre sentados, sin correr, saltar ni jugar con objetos en la boca; evitar juguetes con piezas desmontables &lt;3 cm y asegurar compartimientos de <strong>pilas botón con tornillo</strong> (controles remotos, juguetes, llaves de auto).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Obstrucción Aguda (FBAO 2025) &amp; Sospecha CE / Pila Botón</div>
+          <div class="seg-group">
+            <button id="btnModeFbao" type="button" class="btn-active">A. Obstrucción Aguda (Heimlich 2025)</button>
+            <button id="btnModeCe" type="button">B. Triaje CE Bronquial &amp; Pila Botón</button>
+          </div>
+        </div>
+
+        <!-- MODO A: FBAO AGUDA -->
+        <div id="modeFbaoBox" class="stack-sm">
+          <div class="grid grid-2">
+            <div>
+              <label class="fw-semi">Edad del paciente</label>
+              <select id="fbAge">
+                <option value="lt1">Lactante &lt;1 año (excluye RN)</option>
+                <option value="ge1" selected>Niño ≥1 año hasta pubertad</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Estado de la vía aérea y conciencia</label>
+              <select id="fbState">
+                <option value="parcial">Consciente · Tos fuerte / llora / habla (Parcial)</option>
+                <option value="grave" selected>Consciente · Tos silente / no habla / cianosis (Grave)</option>
+                <option value="incons">Inconsciente / No responde</option>
+              </select>
+            </div>
+          </div>
+          <div id="fbTiles" class="grid grid-4"></div>
+          <div id="fbPlan" class="box-tint tint-error stack-sm"></div>
+        </div>
+
+        <!-- MODO B: CE BRONQUIAL + PILA BOTON -->
+        <div id="modeCeBox" class="stack-sm hidden">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Escenario principal</label>
+              <select id="ceTipo">
+                <option value="bronq" selected>Sospecha CE Vía Aérea / Bronquial</option>
+                <option value="pila">Ingesta Sospechada / Confirmada Pila Botón</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Edad del niño</label>
+              <select id="ceAge">
+                <option value="lt1">&lt;1 año</option>
+                <option value="ge1" selected>≥1 año (1–3 a peak)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Tiempo desde evento (horas)</label>
+              <input id="ceHrs" type="number" min="0" max="240" value="3" />
+            </div>
+          </div>
+
+          <div id="ceBronqChecks" class="grid grid-2">
+            <div class="subcard">
+              <div class="fw-bold txt-primary">Clínica Respiratoria</div>
+              <label class="check-row"><input id="cePen" type="checkbox" checked /><span>Síndrome de penetración presenciado (atoro/tos súbita)</span></label>
+              <label class="check-row"><input id="ceAsim" type="checkbox" checked /><span>Sibilancias unilaterales o asimetría del murmullo pulmonar</span></label>
+              <label class="check-row"><input id="ceRec" type="checkbox" /><span>Tos persistente &gt;2 sem o neumonía recurrente en mismo lóbulo</span></label>
+            </div>
+            <div class="subcard">
+              <div class="fw-bold txt-warning">Hallazgo Radiografía de Tórax</div>
+              <select id="ceRx" style="margin-top:6px;">
+                <option value="normal" selected>Rx de tórax NORMAL</option>
+                <option value="trap">Hiperinsuflación unilateral / atrapamiento aéreo o atelectasia</option>
+                <option value="opaco">Imagen radioopaca en vía aérea</option>
+              </select>
+              <label class="check-row" style="margin-top:10px;"><input id="ceSil" type="checkbox" /><span>Actualmente asintomático (posible "período silencioso")</span></label>
+            </div>
+          </div>
+
+          <div id="cePilaChecks" class="subcard hidden">
+            <div class="fw-bold txt-error">Variables Críticas Pila Botón (ESPGHAN 2021)</div>
+            <div class="grid grid-2" style="margin-top:6px;">
+              <div>
+                <label class="fw-semi">Localización en Rx (AP + Lateral)</label>
+                <select id="pilaLoc">
+                  <option value="esofago" selected>Esófago (signo doble halo / escalón)</option>
+                  <option value="pend">Aún sin Rx / en traslado a urgencia</option>
+                  <option value="estomago">Estómago (niño asintomático)</option>
+                </select>
+              </div>
+              <div>
+                <label class="check-row" style="margin-top:16px;"><input id="pilaPerf" type="checkbox" /><span>Sospecha de perforación, hematemesis, shock o incapacidad de tragar</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div id="ceTiles" class="grid grid-4"></div>
+          <div id="cePlan" class="box-tint tint-warning stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC vs EUNACOM / Guías Internacionales 2025</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto de Decisión</th>
+                <th class="only-uc">Criterio Manual UC 3ª Ed. (Dr. P. Bertrand pp. 289–295)</th>
+                <th class="only-eunacom">Actualización EUNACOM / AHA-AAP 2025 / ESPGHAN 2021</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Maniobra OVAS grave en niño ≥1 año</strong></td>
+                <td class="only-uc">Cita guía PALS previa (p. 293): <em>"maniobra de Heimlich en niños mayores o compresión esternal-golpe espalda en niños menores"</em>.</td>
+                <td class="only-eunacom"><strong>Actualización AHA/AAP 2025 (<code>PMID 41122891</code>):</strong> ahora en <strong>niños ≥1 año</strong> se recomiendan ciclos alternados de <strong>5 golpes interescapulares + 5 compresiones abdominales (Heimlich)</strong> (armonizado con ERC). En &lt;1 año sigue: 5 golpes + 5 compresiones torácicas.</td>
+              </tr>
+              <tr>
+                <td><strong>Obstrucción parcial (niño que tose o habla)</strong></td>
+                <td class="only-uc"><strong>Explícito (p. 293):</strong> evitar maniobras de extracción si el niño habla o tose, pues pueden convertir OVAS parcial en completa.</td>
+                <td class="only-eunacom">100% concordante: <strong>trampa EUNACOM clásica</strong> — nunca elegir Heimlich ni golpes de espalda cuando la tos es efectiva; estimular la tos y observar.</td>
+              </tr>
+              <tr>
+                <td><strong>Valor de la Rx de tórax normal</strong></td>
+                <td class="only-uc">Pedir <strong>Rx en inspiración y espiración</strong> (p. 293) buscando hiperinsuflación asimétrica o atelectasia; <strong>Rx normal NO descarta CE</strong>.</td>
+                <td class="only-eunacom"><strong>Lee et al. <em>JAMA Otolaryngol</em> 2021 (<code>PMID 34264309</code>):</strong> Rx normal en 20–30% de CE confirmados; en &lt;4–5 a usar <strong>decúbito lateral bilateral</strong>. Si atoro presenciado o asimetría clínica → <strong>broncoscopía rígida</strong> sin importar Rx normal.</td>
+              </tr>
+              <tr>
+                <td><strong>Tratamiento definitivo de CE bronquial</strong></td>
+                <td class="only-uc">Derivación a centro con capacidad de manejo endoscópico de vía aérea crítica sin sedar previamente.</td>
+                <td class="only-eunacom"><strong>Broncoscopía rígida bajo anestesia general</strong> es el estándar de oro único (diagnóstico y extracción con control ventilatorio); la flexible no es primera línea terapéutica.</td>
+              </tr>
+              <tr>
+                <td><strong>Pila botón en esófago (protocolo pre-EDA)</strong></td>
+                <td class="only-uc">Destaca que CE esofágico produce disfagia, sialorrea, vómitos y estridor fijo (p. 294); Rx útil si radioopaco.</td>
+                <td class="only-eunacom"><strong>ESPGHAN 2021 (<code>PMID 33555169</code>) / NASPGHAN:</strong> <strong>miel 10 mL c/10 min</strong> (máx 6 dosis) si ≥1 año y &lt;12 h + <strong>EDA de emergencia &lt;2 horas</strong> (doble halo en Rx AP). Prohibida miel en &lt;1 año (botulismo).</td>
+              </tr>
+              <tr>
+                <td><strong>Período silencioso y kinesioterapia</strong></td>
+                <td class="only-uc">Enfatiza alto índice de sospecha ante inicio brusco con o sin síndrome de penetración (p. 290).</td>
+                <td class="only-eunacom"><strong>Trampas de examen:</strong> jamás dar de alta porque cesó la tos inicial (fase silenciosa) ni indicar <strong>kinesioterapia respiratoria</strong> (puede desplazar CE a tráquea y obstruir glotis).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> AHA/AAP 2025 Pediatric BLS Guidelines <em>Circulation</em> 2025 (<code>PMID 41122891</code>) · Lee et al. Clinical Prediction Models Pediatric FBA <em>JAMA Otolaryngol Head Neck Surg</em> 2021 (<code>PMID 34264309</code>) · Mubarak et al. ESPGHAN Button Battery Position Paper <em>JPGN</em> 2021 (<code>PMID 33555169</code>) · Eskander et al. Acute Upper Airway Obstruction <em>NEJM</em> 2019 (<code>PMID 31722154</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-52 · Imp 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeFbao = document.getElementById('btnModeFbao');
+    const btnModeCe = document.getElementById('btnModeCe');
+    const modeFbaoBox = document.getElementById('modeFbaoBox');
+    const modeCeBox = document.getElementById('modeCeBox');
+    btnModeFbao.addEventListener('click', () => {
+      btnModeFbao.classList.add('btn-active'); btnModeCe.classList.remove('btn-active');
+      modeFbaoBox.classList.remove('hidden'); modeCeBox.classList.add('hidden');
+    });
+    btnModeCe.addEventListener('click', () => {
+      btnModeCe.classList.add('btn-active'); btnModeFbao.classList.remove('btn-active');
+      modeCeBox.classList.remove('hidden'); modeFbaoBox.classList.add('hidden');
+    });
+
+    function calcFbao() {
+      const age = document.getElementById('fbAge').value;
+      const state = document.getElementById('fbState').value;
+      let sev = 'OBSTRUCCIÓN GRAVE';
+      let maniobra = '';
+      let prohib = 'Barrido digital a ciegas';
+      let boxCls = 'tint-error';
+      let sevCls = 'txt-error';
+      const lines = [];
+
+      if (state === 'parcial') {
+        sev = 'OBSTRUCCIÓN PARCIAL';
+        sevCls = 'txt-success';
+        boxCls = 'tint-success';
+        maniobra = 'Estimular tos (NO golpes)';
+        prohib = 'Golpes / Heimlich / Sedación';
+        lines.push('<strong>✅ NO realizar maniobras invasivas ni golpes (UC p. 293):</strong> mientras el niño pueda toser con fuerza, hablar o llorar, <strong>estimular la tos</strong> y permitir postura cómoda con sus padres.');
+        lines.push('<strong>Por qué:</strong> los golpes o compresiones en OVAS parcial pueden impactar el objeto en la glotis y convertirla en obstrucción completa.');
+        lines.push('<strong>Siguiente paso:</strong> vigilancia estrecha; si el objeto no se expulsa, organizar estudio y derivación para <strong>broncoscopía rígida</strong> en pabellón.');
+      } else if (state === 'incons') {
+        sev = 'PARO / INCONSCIENTE';
+        maniobra = 'Iniciar RCP inmediato';
+        prohib = 'Barrido digital a ciegas';
+        lines.push('<strong>🚨 ACTIVAR EMERGENCIA + INICIAR RCP DE INMEDIATO (AHA/AAP 2025):</strong> colocar en superficie firme y comenzar compresiones torácicas sin buscar pulso.');
+        lines.push('<strong>Manejo de la vía aérea:</strong> cada vez que abras la vía aérea para dar 2 ventilaciones, <strong>observa la boca</strong>; retira el cuerpo extraño <strong>SOLO si lo ves claramente</strong>. <strong>NUNCA hagas barrido digital a ciegas</strong>.');
+        lines.push('<strong>En hospital:</strong> laringoscopía directa + pinza de Magill si visible en hipofaringe/laringe, o intubación / broncoscopía rígida de emergencia.');
+      } else {
+        if (age === 'lt1') {
+          maniobra = '5 golpes + 5 comp. torácicas';
+          prohib = '⛔ Compresiones abdominales!';
+          lines.push('<strong>🚨 LACTANTE &lt;1 AÑO — SECUENCIA AHA/AAP 2025:</strong> sostén al lactante boca abajo sobre tu antebrazo (cabeza más baja que tronco, sujetando mandíbula) y aplica <strong>5 golpes interescapulares secos</strong> con el talón de la mano.');
+          lines.push('<strong>Alternancia:</strong> gira al lactante boca arriba sobre tu muslo (cabeza más baja) y realiza <strong>5 compresiones torácicas</strong> en la mitad inferior del esternón (2 dedos o 2 pulgares/talón).');
+          lines.push('<strong>⛔ PROHIBIDO Heimlich abdominal en &lt;1 año</strong> por alto riesgo de rotura hepática y trauma visceral. Repetir ciclos 5+5 hasta expulsar o inconsciencia.');
+        } else {
+          maniobra = '5 golpes + 5 Heimlich';
+          prohib = 'Barrido digital a ciegas';
+          lines.push('<strong>🚨 NIÑO ≥1 AÑO — ACTUALIZACIÓN AHA/AAP 2025 (PMID 41122891):</strong> colócate al lado/detrás, inclina al niño hacia adelante y aplica <strong>5 golpes interescapulares</strong> firmes.');
+          lines.push('<strong>Alternancia inmediata:</strong> rodea la cintura desde atrás, coloca el puño cerrado sobre el ombligo (bajo el apéndice xifoides) y realiza <strong>5 compresiones abdominales rápidas hacia adentro y arriba (Heimlich)</strong>.');
+          lines.push('<strong>Continuidad:</strong> repetir ciclos 5 golpes + 5 abdominales hasta desobstruir o si pierde la conciencia → iniciar RCP inmediato. Si fue sometido a compresiones abdominales, evaluar por médico tras desobstrucción.');
+        }
+      }
+
+      document.getElementById('fbTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Clasificación</div><div class="stat-val ${sevCls}">${sev}</div><div class="txt-muted">${age === 'lt1' ? 'Lactante <1 año' : 'Niño ≥1 año'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Maniobra 1ª Línea</div><div class="stat-val txt-primary">${maniobra}</div><div class="txt-muted">AHA/AAP 2025</div></div>
+        <div class="stat-tile"><div class="txt-muted">⛔ Prohibido</div><div class="stat-val txt-error">${prohib}</div><div class="txt-muted">Evitar iatrogenia</div></div>
+        <div class="stat-tile"><div class="txt-muted">Si Deterioro</div><div class="stat-val txt-warning">${state === 'incons' ? 'Laringoscopía / Magill' : 'RCP si inconsciente'}</div><div class="txt-muted">Sin barrido a ciegas</div></div>
+      `;
+      const plan = document.getElementById('fbPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 PROTOCOLO OBSTRUCCIÓN AGUDA (${age === 'lt1' ? '<1 AÑO' : '≥1 AÑO'})</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcCe() {
+      const tipo = document.getElementById('ceTipo').value;
+      const age = document.getElementById('ceAge').value;
+      const hrs = Math.max(0, Math.min(240, parseFloat(document.getElementById('ceHrs').value) || 0));
+      document.getElementById('ceBronqChecks').classList.toggle('hidden', tipo !== 'bronq');
+      document.getElementById('cePilaChecks').classList.toggle('hidden', tipo !== 'pila');
+
+      const lines = [];
+      let risk = '';
+      let action = '';
+      let tile3Label = '';
+      let tile3Val = '';
+      let tile4Val = '';
+      let boxCls = 'tint-warning';
+      let riskCls = 'txt-warning';
+
+      if (tipo === 'bronq') {
+        const pen = document.getElementById('cePen').checked;
+        const asim = document.getElementById('ceAsim').checked;
+        const rec = document.getElementById('ceRec').checked;
+        const rx = document.getElementById('ceRx').value;
+        const sil = document.getElementById('ceSil').checked;
+
+        const high = pen || asim || rx !== 'normal';
+        risk = high ? 'ALTA SOSPECHA CE' : (rec ? 'SOSPECHA INTERMEDIA' : 'BAJA SOSPECHA');
+        riskCls = high ? 'txt-error' : (rec ? 'txt-warning' : 'txt-success');
+        boxCls = high ? 'tint-error' : (rec ? 'tint-warning' : 'tint-success');
+        action = high ? 'BRONCOSCOPÍA RÍGIDA' : (rec ? 'Broncoscopía / Broncopulm.' : 'Observación + Reconsulta');
+        tile3Label = 'Valor de Rx';
+        tile3Val = rx === 'normal' ? 'NO descarta (20–30%)' : 'Hallazgo POSITIVO';
+        tile4Val = 'NPO + NO kinesio';
+
+        if (high) {
+          lines.push('<strong>🚨 INDICACIÓN DE BRONCOSCOPÍA RÍGIDA (estándar oro):</strong> ante síndrome de penetración, asimetría auscultatoria o hallazgos en Rx, derivar en <strong>régimen cero (NPO)</strong> a centro con pabellón y broncoscopía rígida bajo anestesia general.');
+          if (rx === 'normal') lines.push('<strong>⚠️ Trampa clásica (UC p. 293):</strong> la <strong>Rx de tórax normal ocurre en 20–30%</strong> de los CE bronquiales (orgánicos radiolúcidos como maní) y <strong>NO descarta el diagnóstico</strong>. Si aún no se hace Rx dinámica, pedir espirada (≥4–5 a) o decúbito lateral bilateral (&lt;4–5 a) sin retrasar derivación.');
+          if (sil) lines.push('<strong>⚠️ Alerta Período Silencioso:</strong> estar transitoriamente asintomático tras una crisis de atoro NO descarta CE retenido; proceder igual a evaluación endoscópica.');
+        } else if (rec) {
+          lines.push('<strong>⚠️ Sospecha diferida (Fase 3):</strong> neumonía recurrente en el mismo lóbulo o tos refractaria amerita evaluación por broncopulmonar infantil para descartar CE oculto (TC baja dosis / broncoscopía).');
+        } else {
+          lines.push('<strong>✅ Baja probabilidad actual:</strong> sin atoro presenciado, examen simétrico y Rx normal. Educar signos de alarma (tos persistente, sibilancias, fiebre) y reevaluar.');
+        }
+        lines.push('<strong>⛔ Contraindicado:</strong> kinesioterapia respiratoria (riesgo de movilizar el CE a tráquea) y sedación previa al pabellón.');
+      } else {
+        const loc = document.getElementById('pilaLoc').value;
+        const perf = document.getElementById('pilaPerf').checked;
+        const mielOk = age === 'ge1' && hrs < 12 && !perf && loc !== 'estomago';
+
+        risk = (loc === 'esofago' || loc === 'pend' || perf) ? 'EMERGENCIA EXTREMA' : 'VIGILANCIA / EVALUACIÓN';
+        riskCls = (loc === 'esofago' || loc === 'pend' || perf) ? 'txt-error' : 'txt-warning';
+        boxCls = (loc === 'esofago' || loc === 'pend' || perf) ? 'tint-error' : 'tint-warning';
+        action = (loc === 'esofago' || perf) ? 'EDA URGENTE <2 H' : (loc === 'pend' ? 'Rx cuello-tórax-abd YA' : 'Evaluar tamaño/síntomas');
+        tile3Label = 'Miel 10 mL c/10m';
+        tile3Val = mielOk ? 'SÍ (hasta 6 dosis)' : 'NO administrar';
+        tile4Val = loc === 'esofago' ? 'Sin esperar ayuno!' : 'Seguir protocolo';
+
+        if (loc === 'esofago' || loc === 'pend') {
+          lines.push('<strong>🚨 PILA BOTÓN EN ESÓFAGO (ESPGHAN 2021, PMID 33555169):</strong> produce necrosis alcalina por licuefacción en <strong>&lt;2 horas</strong> → trasladar de inmediato para <strong>EDA de emergencia en &lt;2 h</strong> (sin esperar ayuno de 6 h!).');
+          if (mielOk) {
+            lines.push(`<strong>🍯 Neutralización puente aprobada (&ge;1 año y ${hrs} h &lt; 12 h):</strong> administrar <strong>10 mL (2 cdas té) de miel VO cada 10 minutos</strong> (máx 6 dosis) o sucralfato 10 mL c/10 min (máx 3 dosis) <strong>en camino a pabellón, SIN retrasar la EDA</strong>.`);
+          } else {
+            const motivo = age === 'lt1' ? 'menor de 1 año (riesgo de botulismo infantil!)' : (perf ? 'sospecha de perforación/disfagia severa' : '≥12 horas desde la ingesta');
+            lines.push(`<strong>⛔ NO administrar miel (${motivo}):</strong> mantener NPO estricto y acelerar EDA de emergencia.`);
+          }
+          if (loc === 'pend') lines.push('<strong>Imagen inmediata:</strong> Rx AP y lateral de cuello, tórax y abdomen (buscar signo de <strong>doble halo</strong> y <strong>escalón</strong>).');
+        } else {
+          lines.push('<strong>🟡 Pila botón en estómago (asintomático):</strong> si co-ingesta de imán, síntomas digestivos o ≥20 mm en &lt;5 a → considerar EDA; si asintomático y pasó el píloro, control ambulatorio de deposiciones y Rx de control en 7–14 días (ESPGHAN 2021). Si dudas de tiempo en esófago o síntomas → EDA.');
+        }
+      }
+
+      document.getElementById('ceTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Nivel de Riesgo</div><div class="stat-val ${riskCls}">${risk}</div><div class="txt-muted">${tipo === 'bronq' ? 'Vía aérea' : 'Pila botón'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Conducta Clave</div><div class="stat-val txt-primary">${action}</div><div class="txt-muted">Prioridad</div></div>
+        <div class="stat-tile"><div class="txt-muted">${tile3Label}</div><div class="stat-val ${tile3Val.startsWith('NO') ? 'txt-error' : 'txt-success'}">${tile3Val}</div><div class="txt-muted">Regla clínica</div></div>
+        <div class="stat-tile"><div class="txt-muted">Seguridad</div><div class="stat-val txt-warning">${tile4Val}</div><div class="txt-muted">Pre-procedimiento</div></div>
+      `;
+      const plan = document.getElementById('cePlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 PLAN DE MANEJO (${tipo === 'bronq' ? 'SOSPECHA CE BRONQUIAL' : 'ALERTA PILA BOTÓN'})</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['fbAge','fbState'].forEach(id => {
+      document.getElementById(id).addEventListener('change', calcFbao);
+    });
+    ['ceTipo','ceAge','ceHrs','cePen','ceAsim','ceRec','ceRx','ceSil','pilaLoc','pilaPerf'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcCe);
+      document.getElementById(id).addEventListener('change', calcCe);
+    });
+    calcFbao();
+    calcCe();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Preescolar de 2 años previamente sano estaba comiendo maní en una reunión familiar cuando presentó súbitamente tos paroxística violenta, sofocación y cianosis perioral de 1 minuto. Al llegar a urgencia 3 horas después está tranquilo, afebril, SatO₂ 97%, con leve disminución del murmullo pulmonar y sibilancias espiratorias localizadas en hemitórax derecho. La radiografía de tórax AP tomada en urgencia es informada como normal. ¿Cuál es la conducta más adecuada?',
+        options: [
+          'Dar de alta con salbutamol inhalado y control SOS, ya que la radiografía normal descarta aspiración.',
+          'Indicar kinesioterapia respiratoria de urgencia para ayudar a expulsar el maní.',
+          'Dejar en régimen cero, monitorizar y derivar para broncoscopía rígida bajo anestesia general (estándar oro diagnóstico y terapéutico).',
+          'Iniciar amoxicilina oral y repetir la radiografía en 7 días.'
+        ],
+        correct: 2,
+        explain: 'Manual UC p. 293 y Lee et al. (PMID 34264309): un síndrome de penetración típico + sibilancias/hipoventilación unilaterales en un niño de 1–3 años comiendo maní tiene altísima probabilidad de cuerpo extraño en bronquio fuente derecho. Hasta 20–30% tienen Rx inicial normal (maní es radiolúcido) y el niño puede estar en "período silencioso". La kinesioterapia está contraindicada; el tratamiento definitivo es la broncoscopía rígida.',
+        errEscenario: 'Preescolar 2a con atoro comiendo mani, sibilancias unilaterales derechas y Rx torax normal',
+        errPerla: 'Rx torax normal ocurre en 20-30% de CE bronquiales y NO descarta aspiracion; ante penetracion o asimetria unilateral -> NPO y broncoscopia rigida (nunca kinesioterapia)'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 8 meses está jugando con un juguete pequeño cuando súbitamente deja de emitir sonidos, abre la boca con esfuerzo respiratorio intenso, tos completamente silente y presenta cianosis facial progresiva, manteniéndose consciente. Según las guías AHA/AAP 2025 y el Manual UC, ¿cuál es la maniobra inmediata correcta?',
+        options: [
+          'Realizar 5 compresiones abdominales (maniobra de Heimlich) enérgicas.',
+          'Introducir el dedo índice en la boca a ciegas para intentar enganchar el objeto.',
+          'Alternar ciclos de 5 golpes interescapulares secos (en prono con cabeza más baja) y 5 compresiones torácicas (en supino sobre mitad inferior del esternón).',
+          'Estimular la tos y esperar 2 minutos para ver si lo expulsa espontáneamente.'
+        ],
+        correct: 2,
+        explain: 'En obstrucción grave/silente en un lactante <1 año consciente (AHA/AAP 2025, PMID 41122891; UC p. 293), se aplican ciclos alternados de 5 golpes interescapulares + 5 compresiones torácicas. Las compresiones abdominales (Heimlich) están estrictamente contraindicadas en <1 año (riesgo de rotura hepática) y el barrido digital a ciegas está prohibido en todas las edades.',
+        errEscenario: 'Lactante 8m consciente con obstruccion severa silente y cianosis por juguete',
+        errPerla: 'OVAS grave en lactante <1 ano consciente: 5 golpes interescapulares + 5 compresiones toracicas (PROHIBIDO compresiones abdominales y barrido digital a ciegas)'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Niño de 3 años acude a urgencia porque su madre lo vio tragarse una pila botón de un control remoto hace 45 minutos. Presenta sialorrea y llanto al intentar tragar. La radiografía de tórax AP muestra un objeto circular metálico en el esófago superior con signo de "doble halo". ¿Cuál es la conducta inmediata más apropiada según ESPGHAN 2021 / NASPGHAN?',
+        options: [
+          'Dar de alta con vigilancia de deposiciones porque la mayoría de los cuerpos extraños digestivos se eliminan espontáneamente.',
+          'Esperar 6 horas de ayuno estricto antes de programar endoscopía digestiva electiva mañana.',
+          'Administrar miel 10 mL VO cada 10 minutos (≥1 año y <12 h) mientras se coordina extracción inmediata mediante endoscopía digestiva alta (EDA) en menos de 2 horas.',
+          'Inducir el vómito con jarabe de ipecacuana y dar abundante agua.'
+        ],
+        correct: 2,
+        explain: 'Una pila botón en esófago (signo de doble halo AP / escalón lateral) genera necrosis alcalina por licuefacción en <2 horas con riesgo de perforación y fístula aortoesofágica mortal (ESPGHAN 2021, PMID 33555169). Requiere EDA de emergencia en <2 horas (sin esperar ayuno) y, en niños ≥1 año con ingesta <12 h sin perforación, se recomienda dar miel 10 mL c/10 min (máx 6 dosis) en camino al procedimiento sin retrasarlo.',
+        errEscenario: 'Nino 3a con pila boton en esofago (doble halo en Rx) hace 45 min con sialorrea',
+        errPerla: 'Pila boton en esofago = emergencia <2h (EDA inmediata sin esperar ayuno); en >=1 ano y <12h dar miel 10 mL c/10 min mientras se traslada a pabellon'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Preescolar de 2 años y 6 meses está comiendo un trozo de manzana cuando comienza a toser intensamente. Al evaluarlo usted observa que está rosado, llorando en brazos de su madre y presentando accesos de tos sonora y enérgica con buena entrada de aire. ¿Cuál es la indicación inmediata correcta?',
+        options: [
+          'Aplicar de inmediato 5 golpes interescapulares y 5 compresiones abdominales (Heimlich).',
+          'No realizar golpes ni compresiones; mantenerlo tranquilo con su madre, estimular la tos efectiva y vigilar estrechamente.',
+          'Administrar midazolam intranasal para calmar el llanto y examinar la faringe con bajalenguas.',
+          'Iniciar compresiones torácicas de RCP preventiva.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 292–293 y AHA/AAP 2025: si el niño es capaz de toser con fuerza, llorar o hablar, se trata de una obstrucción parcial. NO se deben aplicar golpes de espalda ni maniobra de Heimlich (podrían enclavar el objeto en la glotis causando obstrucción completa) ni sedar al niño antes de asegurar la vía aérea.',
+        errEscenario: 'Preescolar 2.5a con atoro por manzana pero tos fuerte, rosado y llorando en brazos de madre',
+        errPerla: 'Obstruccion parcial con tos efectiva/llanto: estimular tos y vigilar; NO golpes ni Heimlich (riesgo de convertir obstruccion parcial en completa)'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Niño de 18 meses es llevado por tos seca persistente de 10 días y fiebre intermitente, con antecedente no comentado inicialmente de un episodio breve de tos violenta mientras comía semillas de maravilla hace 2 semanas. Al examen hay hipoventilación en base izquierda. Como el niño no coopera para sostener una espiración forzada, ¿qué estudio radiológico inicial tiene mayor rendimiento para detectar atrapamiento aéreo?',
+        options: [
+          'Radiografía de tórax exclusivamente en inspiración profunda.',
+          'Radiografía de tórax en decúbito lateral derecho e izquierdo (el hemitórax con cuerpo extraño NO se colapsa al quedar declive y permanece hiperinsuflado).',
+          'Radiografía cervical lateral buscando signo del pulgar.',
+          'Ecografía pleural de rutina como único examen.'
+        ],
+        correct: 1,
+        explain: 'En niños menores de 4–5 años incapaces de cooperar con placas en inspiración y espiración forzada, las radiografías en decúbito lateral bilateral reemplazan a la placa espirada: normalmente el pulmón declive pierde volumen; si existe un cuerpo extraño con efecto valvular, ese hemitórax permanece hiperinsuflado. Aun si resulta normal, la sospecha clínica manda a broncoscopía rígida.',
+        errEscenario: 'Lactante 18m con sospecha de CE bronquial hace 2 semanas incapaz de cooperar con Rx espirada',
+        errPerla: 'En <4-5 anos no cooperadores: pedir Rx torax en decubito lateral bilateral (el pulmon declive con CE no colapsa y muestra hiperinsuflacion); ante sospecha, broncoscopia rigida'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Aspiracion de cuerpo extrano (HOSP-52)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-52" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "HOSP-52";
+  var SHEET_TITLE = "Aspiracion de cuerpo extrano";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

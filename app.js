@@ -23,7 +23,13 @@
       ]
     },
     'Ginecología y Obstetricia': { icon: '🤰', desc: '16% EUNACOM (29 preg.)', subfolders: [] },
-    'Medicina Interna': { icon: '🫀', desc: '37% EUNACOM (67 preg.)', subfolders: [] },
+    'Medicina Interna': {
+      icon: '🫀',
+      desc: '37% EUNACOM (67 preg.)',
+      subfolders: [
+        { name: 'Neurología', icon: '⚡', desc: 'ACV GES 37 · Estatus · Cefalea · HINTS (3%)' }
+      ]
+    },
     'Cirugía': { icon: '🔪', desc: '12% EUNACOM (20 preg.)', subfolders: [] },
     'Urgencias': { icon: '🚑', desc: 'ACLS · ATLS · Toxicología · Shock', subfolders: [] },
     'Psiquiatría': { icon: '🧠', desc: '8% EUNACOM (14 preg.)', subfolders: [] },
