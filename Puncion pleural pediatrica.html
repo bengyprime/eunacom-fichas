@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-71" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (NAC y Empiema pp. 278–282) · BTS Pleural Guidelines · APSA Empyema · Fibrinolíticos 2025 · POCUS" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-71 · Punción Pleural Pediátrica — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-71 · Proc 🧰</span>
+            <h1>Punción Pleural / Toracocentesis Pediátrica</h1>
+            <span class="pill pill-round tint-primary txt-primary">Realizar / Realizar / Realizar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dra. A. Oyarzún pp. 278–282) · BTS Pleural Guidelines · APSA Empyema · Fibrinolíticos 2025 · POCUS</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Anatomía e Indicaciones</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Técnica y Seguridad</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">🧪 Light, Empiema y Manejo</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Light + Vol</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave:</strong> La toracocentesis pediátrica se indica en derrame paraneumónico moderado/grande (<span class="cloze">&gt;10 mm</span> en eco o Rx decúbito lateral), sospecha de empiema, etiología no aclarada o alivio respiratorio. Debe realizarse <strong>SIEMPRE bajo guía ecográfica (POCUS)</strong>, con sistema cerrado (llave de 3 pasos) y entrando estrictamente por el <span class="cloze">borde superior de la costilla inferior</span> (evita paquete VAN intercostal). Un líquido con <span class="cloze">pH &lt;7,20</span>, glucosa &lt;40 mg/dL, LDH &gt;1.000 U/L, Gram/cultivo (+) o pus define <strong>derrame complicado / empiema</strong> que exige drenaje pleural ± fibrinolíticos o VATS.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Corte derrame puncionable</div>
+            <div class="stat-val txt-primary"><span class="cloze">&gt;10 mm</span></div>
+            <div class="txt-xs txt-muted">Eco o Rx decúbito lateral (UC p. 281)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Borde costal seguro</div>
+            <div class="stat-val txt-success"><span class="cloze">Superior</span> costilla inf.</div>
+            <div class="txt-xs txt-muted">Paquete VAN corre en borde inferior</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Límite caudal de seguridad</div>
+            <div class="stat-val txt-warning">Nunca bajo <span class="cloze">8°–9° EIC</span></div>
+            <div class="txt-xs txt-muted">Riesgo hígado / bazo / diafragma</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Volumen máximo a evacuar</div>
+            <div class="stat-val txt-primary"><span class="cloze">10–20 mL/kg</span></div>
+            <div class="txt-xs txt-muted">Tope 1–1,5 L (evita edema reexpansión)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Criterios de Light (Exudado)</div>
+            <div class="stat-val txt-primary">Prot <span class="cloze">&gt;0,5</span> · LDH <span class="cloze">&gt;0,6</span></div>
+            <div class="txt-xs txt-muted">O LDH LP &gt;⅔ LSN sérico (≥1 criterio)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Corte empiema / complicado</div>
+            <div class="stat-val txt-error">pH <span class="cloze">&lt;7,20</span> · Gluc <span class="cloze">&lt;40</span></div>
+            <div class="txt-xs txt-muted">O LDH &gt;1.000 / pus / Gram+ / tabiques</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Líquido pleural normal (UC)</div>
+            <div class="stat-val txt-primary"><span class="cloze">0,3 mL/kg</span></div>
+            <div class="txt-xs txt-muted">~40% NAC hosp. derrame · 2% empiema</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Tos intensa / Dolor torácico</div>
+            <div class="stat-val"><span class="cloze">DETENER YA</span></div>
+            <div class="txt-xs txt-muted"><strong>Riesgo edema por reexpansión</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Toracocentesis Segura)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Confirma indicación y evalúa con Ecografía Pleural (POCUS):</strong> Mide espesor del derrame (<span class="cloze">&gt;10 mm</span>), busca <strong>tabicaciones/loculaciones</strong> y marca el bolsillo seguro lejos de diafragma, hígado y bazo (<code>PMID 39375782</code>). Nota BTS (<code>PMID 15681514</code>): si el niño pequeño claramente requiere tubo pleural bajo sedación/anestesia general, <strong>punciona en el mismo acto</strong> para evitar doble procedimiento.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Descarta contraindicaciones relativas y prepara analgesia:</strong> Revisa plaquetas (<span class="cloze">≥50.000/mm³</span>) y coagulación, piel sin infección local y si está en VM con PEEP alto. Monitor SpO₂/FC, analgesia/sedación adecuada + infiltración con <strong>lidocaína 1%</strong> desde piel hasta pleura parietal.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Ubica el sitio anatómico seguro:</strong> <strong>Triángulo de Seguridad</strong> (borde anterior dorsal ancho, borde posterior pectoral mayor, línea horizontal mamilar ≈ 5° EIC línea axilar media/anterior) o línea escapular media 1–2 EIC bajo borde superior del derrame (<strong>jamás bajo 8°–9° EIC</strong>).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Punción estéril en sistema cerrado:</strong> Entra perpendicular estrictamente por el <span class="cloze">borde superior de la costilla inferior</span> con catéter sobre aguja (bránula 18–22G) conectado a <strong>llave de 3 pasos</strong>. Avanza aspirando suavemente; al obtener líquido, desliza la camisa plástica y retira la aguja metálica (impide lacerar pulmón).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Envía muestras completas y controla volumen:</strong> Tubo bioquímico (<strong>proteínas, LDH, glucosa</strong> + sangre simultánea para Light), jeringa <strong>heparinizada de gases en hielo para pH</strong> (NO pasar pus espeso por equipo de gases!), citoquímico, Gram/cultivo (inocular también frasco de hemocultivo aumenta rendimiento!) y PCR neumococo/TBC (ADA si sospecha). Evacua máx <span class="cloze">10–20 mL/kg</span> y detén si tos/dolor.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Puncionar por el borde inferior de una costilla:</strong> Lesionas el <span class="cloze">paquete vasculonervioso intercostal (VAN)</span> → hemotórax masivo por arteria intercostal! Siempre raspar borde <strong>superior</strong> de la costilla inferior.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Puncionar a ciegas o bajo el 8°–9° EIC:</strong> Alto riesgo de <span class="cloze">laceración hepática, esplénica o diafragmática</span> → guía ecográfica (POCUS) obligatoria.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Evacuar volumen excesivo o ignorar tos/dolor torácico:</strong> Riesgo de <span class="cloze">edema pulmonar por reexpansión</span> → tope estricto <strong>10–20 mL/kg</strong> (máx 1–1,5 L adolescentes) y suspender ante síntomas.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Abrir el catéter al aire sin llave de 3 pasos:</strong> La presión intrapleural negativa aspira aire al instante → <span class="cloze">neumotórax iatrogénico</span>! Mantener siempre sistema cerrado.</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Introducir pus macroscópico al analizador de gases:</strong> Si el líquido es francamente purulento ya es <strong>empiema confirmado</strong> (no necesitas pH y el pus obstruye/daña el equipo de gases!).</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Pedir TAC tórax de rutina en todo derrame paraneumónico:</strong> Manual UC (p. 280) y BTS/APSA desaconsejan TAC rutinario (radiación innecesaria) → usar <strong>ecografía pleural</strong> y reservar TAC para duda diagnóstica o pre-cirugía.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ANATOMÍA E INDICACIONES ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología del Derrame Paraneumónico y 3 Fases Evolutivas (Manual UC p. 280)</div>
+        <div class="grid grid-3">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Fase 1: Exudativa (48–72 h)</div>
+            <ul style="margin-top:4px;">
+              <li>Inflamación mesotelial y aumento de permeabilidad capilar → <strong>líquido libre, claro y estéril</strong>.</li>
+              <li>Bioquímica: pH &gt;7,20, glucosa &gt;40–60 mg/dL, LDH &lt;1.000 U/L, Gram/cultivo negativos.</li>
+              <li>Manejo: si &lt;10 mm suele resolver solo con <strong>antibióticos EV</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Fase 2: Fibrinopurulenta (1–2 sem)</div>
+            <ul style="margin-top:4px;">
+              <li>Invasión bacteriana, migración masiva de PMN, activación de coagulación y caída de fibrinolisis → formación de <span class="cloze">tabiques y loculaciones</span>.</li>
+              <li>Actividad metabólica de bacterias y PMN consume glucosa y libera ácido láctico → <span class="cloze">pH &lt;7,20</span>, <span class="cloze">glucosa &lt;40</span>, <span class="cloze">LDH &gt;1.000</span>.</li>
+              <li>Manejo: <strong>drenaje pleural + fibrinolíticos</strong> o <strong>VATS</strong> (UC p. 281–282).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Fase 3: Organización (2–4 sem)</div>
+            <ul style="margin-top:4px;">
+              <li>Proliferación de fibroblastos y depósito de colágeno → <strong>cáscara pleural engrosada</strong> que atrapa el pulmón.</li>
+              <li>Etiología pediátrica (UC p. 280): <strong><em>S. pneumoniae</em> (30–50%</strong>, serotipos 1 y 19A), <em>S. aureus</em> (2ª causa NAC complicada, incluye SAMR), <em>H. influenzae</em> b, <em>S. pyogenes</em>, <em>M. pneumoniae</em> en adolescentes.</li>
+              <li>Manejo: VATS o <strong>decorticación quirúrgica</strong> si falla drenaje/fibrinolisis.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Anatomía Torácica Segura y Triángulo de Seguridad</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Triángulo de Seguridad (Toracocentesis Lateral / Drenaje)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Límite posterior:</strong> borde anterior del músculo <span class="cloze">dorsal ancho</span> (<em>latissimus dorsi</em>).</li>
+              <li><strong>Límite anterior:</strong> borde lateral/posterior del <span class="cloze">pectoral mayor</span>.</li>
+              <li><strong>Base inferior:</strong> línea horizontal a la altura del <span class="cloze">pezón / 5° EIC</span> (línea axilar media o anterior).</li>
+              <li><strong>Vértice:</strong> hueco axilar. Evita tejido mamario, vasos mamarios internos y grandes músculos.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Abordaje Posterior y Regla del Paquete VAN</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Abordaje posterior (niño mayor sentado):</strong> línea escapular media o axilar posterior, <strong>1–2 EIC debajo del límite superior del derrame</strong> confirmado por eco/matidez; <strong>NUNCA bajo el 8°–9° EIC</strong> (diafragma, hígado a derecha, bazo a izquierda).</li>
+              <li><strong>Paquete vasculonervioso intercostal (VAN):</strong> vena, arteria y nervio corren en el <strong>surco costal del borde INFERIOR</strong> de cada costilla → puncionar <strong>SIEMPRE rasante al borde SUPERIOR de la costilla inferior</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Indicaciones, Regla BTS y Contraindicaciones Relativas</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Indicaciones de Punción Pleural</div>
+            <ul>
+              <li><strong>Derrame paraneumónico &gt;10 mm</strong> en ecografía o Rx decúbito lateral (o &gt;¼ hemitórax en eco, UC p. 281).</li>
+              <li><strong>Sospecha de empiema / derrame complicado:</strong> fiebre persistente &gt;48 h de ATB adecuado o evolución &gt;72 h con matidez y murmullo pulmonar abolido (UC p. 280).</li>
+              <li><strong>Derrame pleural de etiología no aclarada</strong> (descartar neoplasia, quilotórax, TBC, lupus, trasudado).</li>
+              <li><strong>Evacuación terapéutica urgente:</strong> derrame masivo con compromiso respiratorio o desviación mediastínica.</li>
+              <li><strong>Regla pediátrica BTS (<code>PMID 15681514</code>):</strong> evitar punciones diagnósticas repetidas; si el niño pequeño tiene derrame grande/tabicado que requerirá tubo pleural bajo sedación/anestesia, <strong>tomar la muestra al instalar el drenaje</strong>.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Contraindicaciones Relativas (Optimizar Antes)</div>
+            <ul>
+              <li><strong>Derrame pequeño (&lt;10 mm)</strong> sin compromiso respiratorio → no puncionar; manejar con ATB EV y controlar en 24–48 h (UC p. 281).</li>
+              <li><strong>Coagulopatía severa / INR &gt;1,5–2 o plaquetas &lt;50.000/mm³</strong> → corregir antes salvo emergencia vital.</li>
+              <li><strong>Infección cutánea local</strong> (celulitis, herpes zóster) en el sitio elegido → elegir otro bolsillo seguro bajo eco.</li>
+              <li><strong>Ventilación mecánica con PEEP elevado:</strong> aumenta riesgo de neumotórax a tensión si se lesiona pleura visceral → exigir operador experto + guía ecográfica en tiempo real.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TÉCNICA Y SEGURIDAD ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Rol Obligatorio de la Ecografía Pulmonar / Pleural (POCUS, PMID 39375782)</div>
+        <div class="grid grid-3">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">1. Diagnóstico y Cuantificación</div>
+            <p style="margin-top:4px;">Superior a la Rx tórax y auscultación para detectar derrames pequeños, diferenciar derrame de consolidación/atelectasia y estimar volumen (<code>PMID 39375782</code>; UC p. 280).</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">2. Caracterización de Tabiques</div>
+            <p style="margin-top:4px;">Identifica <strong>líquido anecogénico libre</strong> (fase exudativa) vs <strong>ecos internos, septos de fibrina o loculaciones</strong> (fase fibrinopurulenta/empiema) — hallazgo que cambia directo a drenaje + fibrinolíticos o VATS!</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-success">3. Seguridad Procedimental</div>
+            <p style="margin-top:4px;">Visualiza diafragma, hígado/bazo y pulmón colapsado en tiempo real; marca profundidad y ángulo exacto, reduciendo drásticamente neumotórax y punción visceral.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Técnica Estéril Paso a Paso y Regla de Volumen Seguro</div>
+        <div class="stack-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Posicionamiento y monitoreo:</strong> Monitor continuo SpO₂, ECG/FC y PA; O₂ suplementario disponible. Niño mayor sentado inclinado hacia adelante apoyando brazos sobre mesa con almohada (abordaje posterior) o <strong>decúbito supino/semisentado con brazo ipsilateral abducido detrás de la cabeza</strong> (Triángulo de Seguridad lateral, preferido en lactantes/niños sedados).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Analgesia y anestesia local escalonada:</strong> En lactantes/preescolares coordinar sedoanalgesia segura (ej. ketamina/fentanilo + monitorización). Asepsia con clorhexidina 2% y campo estéril. Infiltrar <span class="cloze">lidocaína 1%</span> (máx 4–4,5 mg/kg sin adrenalina): habón dérmico → avanzar perpendicularmente <strong>caminando sobre el borde superior de la costilla inferior</strong> → anestesiar periostio y <strong>pleura parietal</strong> aspirando siempre antes de inyectar hasta obtener el primer reflujo de líquido pleural.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Punción con sistema cerrado (llave de 3 pasos):</strong> Montar catéter sobre aguja (<strong>bránula 18–22G</strong> según edad y viscosidad esperada) acoplado a <span class="cloze">llave de 3 pasos</span> y jeringa de 10–20 mL. Insertar en el mismo trayecto sobre el <strong>borde superior costal</strong> aspirando suavemente con presión negativa constante.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Avance de camisa y recolección de muestras:</strong> Apenas refluye líquido, avanzar 1–2 mm, deslizar la <strong>camisa plástica</strong> hacia el espacio pleural y retirar la aguja metálica (cerrando inmediatamente la llave!). Obtener muestras para: (1) <strong>pH en jeringa heparinizada</strong> (en hielo, solo si NO es pus espeso), (2) <strong>Bioquímico</strong> (proteínas, LDH, glucosa + muestra venosa simultánea), (3) <strong>Recuento celular/diferencial</strong>, (4) <strong>Gram + cultivo aerobio/anaerobio</strong> (+ inocular frasco de hemocultivo) y PCR bacteriana.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Evacuación controlada y vigilancia post-punción:</strong> Si es terapéutica, drenar lentamente un máximo de <span class="cloze">10–20 mL/kg</span> (máx 1–1,5 L en adolescentes). <strong>DETENER DE INMEDIATO</strong> si aparece tos paroxística, dolor torácico retroesternal o disnea (prevención de <strong>edema pulmonar por reexpansión</strong>). Retirar el catéter al final de la espiración (o Valsalva), cubrir con apósito estéril y vigilar clínica/SpO₂; solicitar Rx tórax si hubo dificultad, aspiración de aire, tos/dolor o post-instalación de tubo pleural (UC p. 281).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Complicaciones de la Toracocentesis y Señales de Alarma</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-error">Complicaciones Mecánicas e Inmediatas</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Neumotórax iatrogénico:</strong> por entrada de aire (sistema abierto) o laceración visceral → disnea, desaturación, ausencia de deslizamiento pleural en POCUS → Rx tórax y tubo pleural si sintomático/grande.</li>
+              <li><strong>Hemotórax:</strong> por lesión de la <span class="cloze">arteria intercostal</span> (entrar por borde inferior costal) → taquicardia, hipotensión, líquido francamente hemático que coagula.</li>
+              <li><strong>Laceración hepática o esplénica:</strong> por punción muy baja (&gt;8°–9° EIC) o sin ecografía → dolor abdominal/hombro, shock hipovolémico.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Complicaciones Fisiológicas y Post-Procedimiento</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Edema pulmonar por reexpansión:</strong> hipoxemia progresiva, tos espumosa y crepitaciones unilaterales tras evacuar rápido un derrame grande/crónico → prevenir respetando tope <strong>10–20 mL/kg</strong> y parando ante tos/dolor.</li>
+              <li><strong>Síncope vasovagal / dolor pleurítico:</strong> frecuente en adolescentes sentados → buena anestesia de pleura parietal y posición cómoda.</li>
+              <li><strong>Escoliosis torácica reactiva (<code>PMID 17238191</code>):</strong> presente hasta en <strong>71%</strong> de niños con infección pleural (curva cóncava hacia el derrame); es transitoria y resuelve al seguimiento.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: LIGHT, EMPIEMA Y MANEJO ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Interpretación del Líquido Pleural: Criterios de Light + Empiema (UC pp. 280–282)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Paso 1: Trasudado vs Exudado — Criterios de Light</div>
+            <p>Basta <strong>≥1 de los 3 criterios</strong> para clasificar como <span class="cloze">EXUDADO</span> (si 0 de 3 = Trasudado: IC, síndrome nefrótico, cirrosis, hipoalbuminemia):</p>
+            <ul>
+              <li><strong>1. Proteínas LP / Proteínas séricas:</strong> <span class="cloze">&gt;0,5</span>.</li>
+              <li><strong>2. LDH LP / LDH sérica:</strong> <span class="cloze">&gt;0,6</span>.</li>
+              <li><strong>3. LDH LP:</strong> <span class="cloze">&gt;⅔ del límite superior normal (LSN)</span> de LDH sérica.</li>
+            </ul>
+            <div class="txt-muted"><em>Perla:</em> en pediatría casi todo derrame paraneumónico es exudado (predominio PMN); si predominio linfocítico crónico → pensar en <strong>TBC pleural</strong> (ADA &gt;40 U/L), neoplasia o quilotórax (aspecto lechoso, triglicéridos &gt;110 mg/dL).</div>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Paso 2: Derrame Paraneumónico Complicado / Empiema</div>
+            <p>Indican necesidad de <strong>drenaje pleural ± fibrinolíticos o VATS</strong> si presenta <strong>≥1 criterio</strong>:</p>
+            <ul>
+              <li><strong>Pus macroscópico</strong> (empiema por definición — UC p. 280).</li>
+              <li><strong>Tinción de Gram o cultivo bacteriano positivo</strong> (o PCR bacteriana en contexto supurativo).</li>
+              <li><strong>pH del líquido pleural:</strong> <span class="cloze">&lt;7,20</span> (jeringa heparinizada de gases, UC p. 281).</li>
+              <li><strong>Glucosa del líquido pleural:</strong> <span class="cloze">&lt;40 mg/dL</span> (o &lt;50% de glicemia simultánea).</li>
+              <li><strong>LDH del líquido pleural:</strong> <span class="cloze">&gt;1.000 U/L</span>.</li>
+              <li><strong>Ecografía pleural:</strong> presencia de <span class="cloze">tabiques / loculaciones</span> o ocupación &gt;½ hemitórax (UC p. 281).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Estrategias Terapéuticas del Derrame Paraneumónico y Empiema (UC pp. 279–282 · APSA · 2025)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Escenario (Eco / Líquido)</th>
+                <th>Intervención Pleural Recomendada</th>
+                <th>Antibiótico EV y Duración (UC pp. 279–281)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Derrame pequeño libre</strong> (&lt;10 mm Rx / &lt;¼ tórax en eco, sin tabiques)</td>
+                <td><strong class="txt-success">Sin punción ni drenaje</strong> → manejo médico con ATB EV; control clínico y radiológico en 24–48 h si no mejora.</td>
+                <td>Penicilina G / Ampicilina (vacunado sin gravedad) o Ceftriaxona EV; al estar ≥48 h afebril y sin O₂ → completar <strong>7–10 d VO</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Derrame moderado libre</strong> (&gt;10 mm / ¼–½ tórax sin tabiques)</td>
+                <td><strong>Toracocentesis diagnóstica</strong>; instalar <strong class="txt-primary">Tubo de drenaje pleural</strong> si pH &lt;7,20, pus o Gram+ (drenaje simple efectivo si no hay tabiques, UC p. 282).</td>
+                <td><span class="cloze">Ceftriaxona EV</span> en empiema/riesgo vital + asociar <span class="cloze">Clindamicina</span> (o Vancomicina) si sospecha <em>S. aureus</em>/SAMR (UC p. 279). Total <strong>14–21 días</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Empiema / Derrame tabicado</strong> (loculaciones en eco o &gt;½ tórax)</td>
+                <td><strong>Dos opciones de 1ª línea equivalentes (UC p. 281–282, APSA <code>PMID 23164006</code>, 2025 <code>PMID 40032245</code>):</strong><br>1) <strong>Tubo pleural pequeño calibre + Fibrinolíticos intrapleurales</strong> (<span class="cloze">Alteplasa / tPA</span> o <span class="cloze">Uroquinasa</span> × 3 días).<br>2) <strong>Videotoracoscopía (VATS)</strong> precoz (UC destaca menor reintervención si centro experto).</td>
+                <td><strong>Ceftriaxona EV (± Clindamicina/Vancomicina)</strong> ajustado por cultivo/PCR; pasar a VO tras ≥48 h afebril y sin O₂ hasta completar <span class="cloze">14–21 días</span> totales.</td>
+              </tr>
+              <tr>
+                <td><strong>Falla terapéutica (&gt;48 h febril o progresión Rx) o fase organizada</strong></td>
+                <td><strong>VATS de rescate</strong> (si falló drenaje + fibrinolisis) o <strong>Decorticación quirúrgica</strong> + revisar esquema antibiótico (descartar SAMR, neumonía necrosante, fístula broncopleural).</td>
+                <td>Ampliar cobertura según cultivo/antibiograma; duración ≥14–21 días según resolución clínica.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Seguimiento y Pronóstico a Largo Plazo (Manual UC p. 282)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-success">Evolución Radiológica y Funcional Excelente</div>
+            <ul style="margin-top:4px;">
+              <li>La gran mayoría de niños con empiema logra <strong>recuperación completa y función pulmonar normal</strong> sin secuelas crónicas (UC p. 282).</li>
+              <li>Normalización de la Rx de tórax (UC p. 282): <span class="cloze">60–80%</span> a los 3 meses, <span class="cloze">90%</span> a los 6 meses y <span class="cloze">100%</span> a los 18 meses.</li>
+              <li>Control clínico y radiográfico post-alta a las <strong>4–6 semanas</strong> (UC p. 279) para verificar reexpansión y descartar malformación subyacente.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Criterios de Retiro de Tubo Pleural y Paso a VO</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Retiro tubo pleural:</strong> débito seroso mínimo (&lt;1–2 mL/kg/día o &lt;40–50 mL/24 h), ausencia de fuga aérea y mejoría clínica/eco.</li>
+              <li><strong>Paso a antibiótico oral (UC p. 281):</strong> paciente <span class="cloze">afebril ≥48 horas</span>, sin requerimiento de oxígeno suplementario y con buena tolerancia oral.</li>
+              <li><strong>Toracotomía con decorticación:</strong> en desuso como 1ª línea; reservada solo para falla terapéutica o fase organizada tardía (UC p. 282).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Criterios de Light / Empiema &amp; Volumen Seguro</div>
+          <div class="seg-group">
+            <button id="btnModeLight" type="button" class="btn-active">A. Light + Clasificador Empiema</button>
+            <button id="btnModeVol" type="button">B. Volumen Seguro &amp; Checklist</button>
+          </div>
+        </div>
+
+        <!-- MODO A: LIGHT + EMPIEMA -->
+        <div id="modeLightBox" class="stack-sm">
+          <div class="grid grid-4">
+            <div>
+              <label class="fw-semi">Proteínas LP (g/dL)</label>
+              <input id="plProtLp" type="number" min="0" max="12" step="0.1" value="4.2" />
+            </div>
+            <div>
+              <label class="fw-semi">Proteínas Séricas (g/dL)</label>
+              <input id="plProtS" type="number" min="2" max="12" step="0.1" value="6.4" />
+            </div>
+            <div>
+              <label class="fw-semi">LDH LP (U/L)</label>
+              <input id="plLdhLp" type="number" min="0" max="20000" step="10" value="1450" />
+            </div>
+            <div>
+              <label class="fw-semi">LDH Sérica (U/L) / LSN 300</label>
+              <input id="plLdhS" type="number" min="50" max="5000" step="10" value="320" />
+            </div>
+          </div>
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">pH Líquido Pleural</label>
+              <input id="plPh" type="number" min="6.5" max="7.8" step="0.01" value="7.12" />
+            </div>
+            <div>
+              <label class="fw-semi">Glucosa LP (mg/dL)</label>
+              <input id="plGlucLp" type="number" min="0" max="400" step="1" value="32" />
+            </div>
+            <div>
+              <label class="fw-semi">LSN LDH Sérica Lab (U/L)</label>
+              <input id="plLsn" type="number" min="150" max="600" step="10" value="300" />
+            </div>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Hallazgos Macroscópicos, Microbiológicos y Ecográficos</div>
+            <div class="grid grid-3">
+              <label class="check-row"><input id="plPus" type="checkbox" /><span>Pus macroscópico (turbio purulento)</span></label>
+              <label class="check-row"><input id="plGram" type="checkbox" /><span>Gram o cultivo bacteriano (+)</span></label>
+              <label class="check-row"><input id="plTabiques" type="checkbox" /><span>Tabiques / loculaciones en Ecografía</span></label>
+            </div>
+          </div>
+          <div id="lightTiles" class="grid grid-4"></div>
+          <div id="lightPlan" class="box-tint tint-error stack-sm"></div>
+        </div>
+
+        <!-- MODO B: VOLUMEN SEGURO & CHECKLIST -->
+        <div id="modeVolBox" class="stack-sm hidden">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Peso del paciente (kg)</label>
+              <input id="volKg" type="number" min="3" max="80" step="1" value="16" />
+            </div>
+            <div>
+              <label class="fw-semi">Hallazgo Ecografía / Rx Decúbito</label>
+              <select id="volTam">
+                <option value="small">&lt;10 mm (o &lt;¼ hemitórax libre)</option>
+                <option value="mod" selected>&gt;10 mm (¼–½ hemitórax, líquido libre)</option>
+                <option value="tab">Tabicado / loculado o &gt;½ hemitórax</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Estado Clínico Respiratorio</label>
+              <select id="volResp">
+                <option value="est" selected>Estable (O₂ bajo flujo o sin O₂)</option>
+                <option value="dist">Distrés significativo / desviación mediastinal</option>
+              </select>
+            </div>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Checklist de Seguridad Pre-Toracocentesis</div>
+            <div class="grid grid-2">
+              <label class="check-row"><input id="volEco" type="checkbox" checked /><span>Guía ecográfica (POCUS) disponible al lado de la cama</span></label>
+              <label class="check-row"><input id="volCoag" type="checkbox" /><span>Plaquetas &lt;50.000/mm³ o coagulopatía no corregida</span></label>
+              <label class="check-row"><input id="volPiel" type="checkbox" /><span>Infección cutánea local en el sitio planificado</span></label>
+              <label class="check-row"><input id="volTubo" type="checkbox" /><span>Lactante/preescolar que requerirá tubo pleural inmediato bajo anestesia</span></label>
+            </div>
+          </div>
+          <div id="volTiles" class="grid grid-4"></div>
+          <div id="volPlan" class="box-tint tint-primary stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC vs BTS / APSA / Fibrinolíticos 2025 / EUNACOM</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto de Decisión</th>
+                <th class="only-uc">Criterio Manual UC 3ª Ed. (pp. 278–282)</th>
+                <th class="only-eunacom">Actualización EUNACOM / BTS / APSA / 2025</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Umbral de punción en derrame paraneumónico</strong></td>
+                <td class="only-uc">Figura 2 (p. 281): <strong>&lt;10 mm</strong> (o eco &lt;¼ tórax libre) → solo ATB EV; <strong>&gt;10 mm</strong> (o eco ¼–½ tórax) → toracocentesis diagnóstica ± tubo pleural.</td>
+                <td class="only-eunacom"><strong>BTS Guidelines (<code>PMID 15681514</code>):</strong> evita toracocentesis repetidas en niños pequeños; si el derrame grande/loculado claramente requerirá drenaje bajo anestesia, <strong>tomar muestra al instalar el tubo</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Imagen de elección para evaluar y guiar punción</strong></td>
+                <td class="only-uc">Dra. Oyarzún (p. 280): <strong>ecografía pleural</strong> cuantifica derrame, detecta tabiques y guía punción; <strong>TAC tórax NO de rutina</strong> (solo duda diagnóstica o pre-cirugía).</td>
+                <td class="only-eunacom"><strong>Lung Ultrasound Review 2024 (<code>PMID 39375782</code>):</strong> POCUS pleural es estándar obligatorio de seguridad antes/durante toda toracocentesis para evitar neumotórax y lesión visceral.</td>
+              </tr>
+              <tr>
+                <td><strong>1ª línea en empiema tabicado (Fibrinolisis vs VATS)</strong></td>
+                <td class="only-uc">Manual UC (p. 282): reconoce <strong>ambas como 1ª línea</strong>, pero en Puntos Clave sugiere que <strong>VATS</strong> tendría menor tasa de reintervención (considerando realidad local).</td>
+                <td class="only-eunacom"><strong>APSA (<code>PMID 23164006</code>) + Revisión 2025 (<code>PMID 40032245</code>):</strong> drenaje pleural pequeño calibre + <strong>fibrinolíticos (tPA/alteplasa o uroquinasa)</strong> tiene eficacia comparable a VATS, menor costo y evita pabellón inicial; reservar VATS para rescate o centros con disponibilidad inmediata.</td>
+              </tr>
+              <tr>
+                <td><strong>Sitio anatómico y borde costal (Pregunta Clásica!)</strong></td>
+                <td class="only-uc">Técnica estéril guiada por ecografía con control radiográfico post-drenaje (p. 281).</td>
+                <td class="only-eunacom"><strong>Clásico EUNACOM:</strong> entrar por el <strong>borde SUPERIOR de la costilla inferior</strong> (el paquete VAN corre en el borde inferior) en Triángulo de Seguridad o línea escapular media, <strong>nunca bajo 8°–9° EIC</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Cobertura antibiótica empírica y duración en empiema</strong></td>
+                <td class="only-uc">Manual UC (pp. 279–281): <strong>Ceftriaxona EV</strong> en empiema (+ <strong>Clindamicina</strong> si sospecha <em>S. aureus</em>); duración total <strong>14–21 días</strong> tras ≥48 h afebril y sin O₂.</td>
+                <td class="only-eunacom"><strong>EUNACOM / Pediatría Chile:</strong> en NAC complicada/empiema siempre escalar desde ampicilina a <strong>Cefalosporina 3ª generación (Ceftriaxona/Cefotaxima)</strong> ± antiestafilocócico si cuadro grave/necrosante.</td>
+              </tr>
+              <tr>
+                <td><strong>Criterios de derrame complicado y volumen máximo</strong></td>
+                <td class="only-uc">Figura 2 UC (p. 281): tubo pleural ante <strong>pH &lt;7,2</strong>, pus o Gram con bacterias; drenaje simple insuficiente si hay tabiques (p. 282).</td>
+                <td class="only-eunacom"><strong>Light + Empiema + Seguridad:</strong> además de pH &lt;7,20, glucosa &lt;40 y LDH &gt;1.000 definen complicado; evacuar máx <strong>10–20 mL/kg</strong> (tope 1–1,5 L) y detener ante tos/dolor (edema por reexpansión).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> BTS Guidelines for Pleural Infection in Children <em>Thorax</em> 2005 (<code>PMID 15681514</code>; editorial <code>PMID 15681493</code>) · APSA Comprehensive Review Pediatric Empyema <em>J Pediatr Surg</em> 2012 (<code>PMID 23164006</code>) · Fibrinolytics in Pediatric Parapneumonic Effusion Protocol <em>J Pediatr (Rio J)</em> 2025 (<code>PMID 40032245</code>) · Lung Ultrasound Review <em>Crit Care</em> 2024 (<code>PMID 39375782</code>) · Scoliosis in Pediatric Pleural Infection <em>Pediatr Pulmonol</em> 2007 (<code>PMID 17238191</code>) · Manual de Pediatría UC 3ª Ed. (2024) pp. 278–282.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Procedimentales y Clínicos (HOSP-71 · Proc 🧰)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeLight = document.getElementById('btnModeLight');
+    const btnModeVol = document.getElementById('btnModeVol');
+    const modeLightBox = document.getElementById('modeLightBox');
+    const modeVolBox = document.getElementById('modeVolBox');
+    btnModeLight.addEventListener('click', () => {
+      btnModeLight.classList.add('btn-active'); btnModeVol.classList.remove('btn-active');
+      modeLightBox.classList.remove('hidden'); modeVolBox.classList.add('hidden');
+    });
+    btnModeVol.addEventListener('click', () => {
+      btnModeVol.classList.add('btn-active'); btnModeLight.classList.remove('btn-active');
+      modeVolBox.classList.remove('hidden'); modeLightBox.classList.add('hidden');
+    });
+
+    function calcLight() {
+      const protLp = Math.max(0, parseFloat(document.getElementById('plProtLp').value) || 0);
+      const protS = Math.max(1, parseFloat(document.getElementById('plProtS').value) || 6);
+      const ldhLp = Math.max(0, parseFloat(document.getElementById('plLdhLp').value) || 0);
+      const ldhS = Math.max(1, parseFloat(document.getElementById('plLdhS').value) || 300);
+      const lsn = Math.max(100, parseFloat(document.getElementById('plLsn').value) || 300);
+      const ph = parseFloat(document.getElementById('plPh').value) || 7.35;
+      const gluc = Math.max(0, parseFloat(document.getElementById('plGlucLp').value) || 0);
+      const pus = document.getElementById('plPus').checked;
+      const gram = document.getElementById('plGram').checked;
+      const tab = document.getElementById('plTabiques').checked;
+
+      const rProt = Math.round((protLp / protS) * 100) / 100;
+      const rLdh = Math.round((ldhLp / ldhS) * 100) / 100;
+      const twoThirds = Math.round((lsn * 2 / 3));
+
+      const c1 = rProt > 0.5;
+      const c2 = rLdh > 0.6;
+      const c3 = ldhLp > twoThirds;
+      const lightCount = (c1 ? 1 : 0) + (c2 ? 1 : 0) + (c3 ? 1 : 0);
+      const isExudate = lightCount >= 1 || pus || gram || tab;
+
+      const compReasons = [];
+      if (pus) compReasons.push('pus macroscópico (empiema)');
+      if (gram) compReasons.push('Gram/cultivo positivo');
+      if (ph < 7.20) compReasons.push(`pH ${ph} (<7,20)`);
+      if (gluc < 40) compReasons.push(`glucosa ${gluc} mg/dL (<40)`);
+      if (ldhLp > 1000) compReasons.push(`LDH ${ldhLp} U/L (>1.000)`);
+      if (tab) compReasons.push('tabiques/loculaciones en ecografía');
+      const isComp = compReasons.length > 0;
+
+      let clasif = 'TRASUDADO';
+      let cls = 'txt-success';
+      let boxCls = 'tint-success';
+      let cond = 'Tratar causa base (IC / nefrótico)';
+      const lines = [];
+
+      if (isComp) {
+        clasif = pus ? 'EMPIEMA PLEURAL' : 'EXUDADO COMPLICADO';
+        cls = 'txt-error';
+        boxCls = 'tint-error';
+        cond = tab ? 'Tubo + Fibrinolíticos o VATS' : 'Tubo de drenaje pleural';
+        lines.push(`<strong>🚨 Criterios de complicación presentes:</strong> ${compReasons.join(' · ')}.`);
+        if (tab) {
+          lines.push('<strong>Conducta pleural (UC p. 281–282 · APSA · 2025):</strong> drenaje simple es insuficiente por tabiques → elegir <strong>Tubo pleural pequeño calibre + Fibrinolíticos (alteplasa/uroquinasa)</strong> o <strong>VATS</strong> según disponibilidad local.');
+        } else {
+          lines.push('<strong>Conducta pleural (UC p. 281):</strong> requiere instalación de <strong>tubo de drenaje pleural</strong> bajo guía ecográfica + control radiográfico post-instalación (evaluar fibrinolíticos/VATS si persiste fiebre &gt;48 h o aparecen tabiques).');
+        }
+        lines.push('<strong>Antibióticos EV (UC p. 279):</strong> <strong>Ceftriaxona EV</strong> (+ Clindamicina o Vancomicina si sospecha <em>S. aureus</em>/SAMR); completar <strong>14–21 días</strong> totales tras ≥48 h afebril y sin O₂.');
+        if (pus) lines.push('<strong>⚠️ Perla laboratorio:</strong> ante pus macroscópico NO inyectar al analizador de gases (tapa el equipo y el empiema ya está confirmado).');
+      } else if (isExudate) {
+        clasif = 'EXUDADO SIMPLE (No Complicado)';
+        cls = 'txt-warning';
+        boxCls = 'tint-warning';
+        cond = 'ATB EV + vigilancia (sin tubo inicial)';
+        lines.push(`<strong>🟠 EXUDADO PARANEUMÓNICO NO COMPLICADO:</strong> cumple ${lightCount}/3 criterios de Light, con pH ≥7,20, glucosa ≥40 mg/dL, LDH ≤1.000 U/L, sin pus ni tabiques.`);
+        lines.push('<strong>Conducta (UC p. 281):</strong> terapia antibiótica EV + vigilancia clínica/ecográfica en 24–48 h. Instalar tubo solo si hay compromiso respiratorio, reacumulación progresiva o persistencia febril &gt;48 h.');
+        lines.push('<strong>Diferencial no bacteriano:</strong> si predominio mononuclear crónico, solicitar ADA (&gt;40 U/L orienta a TBC), citología y triglicéridos si aspecto lechoso (quilotórax).');
+      } else {
+        lines.push('<strong>✅ TRASUDADO (0/3 criterios de Light):</strong> líquido secundario a desbalance de presiones hidrostáticas/oncóticas (insuficiencia cardíaca, síndrome nefrótico, hipoalbuminemia, cirrosis).');
+        lines.push('<strong>Conducta:</strong> tratar la patología sistémica de base (diuréticos, albúmina/manejo nefrótico); NO requiere antibióticos ni tubo pleural salvo compromiso ventilatorio.');
+      }
+
+      document.getElementById('lightTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Prot LP / Sérica</div><div class="stat-val ${c1 ? 'txt-warning' : 'txt-success'}">${rProt}</div><div class="txt-muted">Corte Light &gt;0,5</div></div>
+        <div class="stat-tile"><div class="txt-muted">LDH LP / Sérica</div><div class="stat-val ${c2 || c3 ? 'txt-warning' : 'txt-success'}">${rLdh}</div><div class="txt-muted">Corte &gt;0,6 · ⅔ LSN=${twoThirds}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Clasificación</div><div class="stat-val ${cls}">${clasif}</div><div class="txt-muted">Light: ${lightCount}/3 criterios</div></div>
+        <div class="stat-tile"><div class="txt-muted">Conducta Clave</div><div class="stat-val txt-primary">${cond}</div><div class="txt-muted">UC / BTS / APSA</div></div>
+      `;
+      const plan = document.getElementById('lightPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">🧪 RESULTADO: ${clasif}</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcVol() {
+      const kg = Math.max(3, Math.min(80, parseFloat(document.getElementById('volKg').value) || 16));
+      const tam = document.getElementById('volTam').value;
+      const resp = document.getElementById('volResp').value;
+      const eco = document.getElementById('volEco').checked;
+      const coag = document.getElementById('volCoag').checked;
+      const piel = document.getElementById('volPiel').checked;
+      const tubo = document.getElementById('volTubo').checked;
+
+      const vMin = Math.min(1000, Math.round(kg * 10));
+      const vMax = Math.min(1500, Math.round(kg * 20));
+      const lidoMg = Math.min(300, Math.round(kg * 4));
+      const lidoMl = Math.round((lidoMg / 10) * 10) / 10;
+
+      let act = 'TORACOCENTESIS GUIADA POR ECO';
+      let actCls = 'txt-primary';
+      let boxCls = 'tint-primary';
+      const lines = [];
+
+      if (coag || piel) {
+        act = 'PRECAUCIÓN / OPTIMIZAR ANTES';
+        actCls = 'txt-error';
+        boxCls = 'tint-error';
+        if (coag) lines.push('<strong>🚨 COAGULOPATÍA / PLAQUETAS &lt;50.000/mm³:</strong> corregir hemostasia antes de puncionar (salvo compromiso vital inminente).');
+        if (piel) lines.push('<strong>🚨 INFECCIÓN CUTÁNEA LOCAL:</strong> buscar otro bolsillo seguro bajo ecografía evitando atravesar piel infectada.');
+      } else if (tam === 'small' && resp === 'est') {
+        act = 'NO PUNCIONAR (ATB EV + CONTROL)';
+        actCls = 'txt-success';
+        boxCls = 'tint-success';
+        lines.push('<strong>✅ DERRAME PEQUEÑO (&lt;10 mm / &lt;¼ tórax libre) ESTABLE (UC p. 281):</strong> no requiere toracocentesis inicial; tratar con <strong>antibióticos EV</strong> y reevaluar en 24–48 h.');
+      } else if (tubo || tam === 'tab') {
+        act = 'MUESTRA AL INSTALAR TUBO / VATS';
+        actCls = 'txt-warning';
+        boxCls = 'tint-warning';
+        lines.push('<strong>🟠 REGLA BTS (<code>PMID 15681514</code>) + UC p. 281:</strong> ante derrame tabicado/&gt;½ tórax o niño pequeño que requerirá drenaje bajo anestesia/sedación, <strong>evitar doble punción</strong> — tomar muestras en el mismo acto de instalación del tubo pleural (+ fibrinolíticos) o VATS.');
+      } else {
+        lines.push('<strong>✅ INDICACIÓN DE TORACOCENTESIS DIAGNÓSTICA (± EVACUADORA):</strong> derrame libre &gt;10 mm o compromiso respiratorio.');
+      }
+
+      if (!eco) {
+        lines.push('<strong>⚠️ ALERTA POCUS:</strong> solicitar <strong>ecografía pleural</strong> al lado de la cama antes de puncionar para confirmar bolsillo libre, detectar tabiques y evitar lesión hepática/esplénica (<code>PMID 39375782</code>).');
+      }
+      lines.push(`<strong>Sitio seguro y técnica:</strong> Triángulo de Seguridad (5° EIC LAM/LAA) o línea escapular media (nunca bajo 8°–9° EIC), entrando por el <strong>borde SUPERIOR de la costilla inferior</strong> con <strong>llave de 3 pasos</strong>.`);
+      lines.push(`<strong>Límites de seguridad (${kg} kg):</strong> evacuar máximo <strong>${vMin}–${vMax} mL</strong> (10–20 mL/kg, tope 1–1,5 L) y <strong>detener al instante si tos intensa, dolor torácico o disnea</strong>. Lidocaína 1% máx <strong>${lidoMg} mg (${lidoMl} mL)</strong>.`);
+
+      document.getElementById('volTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Conducta</div><div class="stat-val ${actCls}">${act.split(' ')[0]} ${act.split(' ')[1] || ''}</div><div class="txt-muted">Según eco + seguridad</div></div>
+        <div class="stat-tile"><div class="txt-muted">Volumen Máx (${kg} kg)</div><div class="stat-val txt-primary">${vMin}–${vMax} mL</div><div class="txt-muted">10–20 mL/kg (tope 1,5 L)</div></div>
+        <div class="stat-tile"><div class="txt-muted">Lidocaína 1% Máx</div><div class="stat-val txt-primary">${lidoMg} mg (${lidoMl} mL)</div><div class="txt-muted">4 mg/kg sin epinefrina</div></div>
+        <div class="stat-tile"><div class="txt-muted">Borde Costal</div><div class="stat-val txt-success">SUPERIOR cost. inf.</div><div class="txt-muted">Evita paquete VAN</div></div>
+      `;
+      const plan = document.getElementById('volPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 CHECKLIST ANATÓMICO Y VOLUMEN (${kg} kg)</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['plProtLp','plProtS','plLdhLp','plLdhS','plLsn','plPh','plGlucLp','plPus','plGram','plTabiques'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcLight);
+      document.getElementById(id).addEventListener('change', calcLight);
+    });
+    ['volKg','volTam','volResp','volEco','volCoag','volPiel','volTubo'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcVol);
+      document.getElementById(id).addEventListener('change', calcVol);
+    });
+    calcLight();
+    calcVol();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Escolar de 8 años hospitalizado por neumonía derecha con derrame pleural libre de 18 mm en la ecografía. Se indica toracocentesis diagnóstica en el 6° espacio intercostal, línea axilar media/escapular. ¿Por qué sitio anatómico exacto debe introducirse la aguja para evitar un hemotórax iatrogénico?',
+        options: [
+          'Borde inferior de la 6ª costilla (surco costal).',
+          'Borde superior de la 7ª costilla (costilla inferior del espacio), idealmente bajo guía ecográfica.',
+          'Centro exacto del 10° espacio intercostal posterior.',
+          'Por vía paraesternal izquierda a 1 cm del esternón.'
+        ],
+        correct: 1,
+        explain: 'El paquete vasculonervioso intercostal (vena, arteria y nervio) transcurre protegido en el surco del borde INFERIOR de cada costilla. Por ello, toda punción pleural o instalación de tubo debe entrar estrictamente rasante al borde SUPERIOR de la costilla inferior, nunca bajo el 8°–9° EIC (riesgo hepático/esplénico) y siempre bajo guía ecográfica.',
+        errEscenario: 'Escolar 8a con indicacion de toracocentesis en 6 EIC derecho',
+        errPerla: 'Toracocentesis: entrar SIEMPRE por el borde SUPERIOR de la costilla inferior (paquete VAN va en borde inferior) y nunca bajo 8-9 EIC'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Preescolar de 4 años lleva 72 horas con ampicilina EV por NAC izquierda y persiste febril (39 °C) con matidez basal. La ecografía muestra derrame libre que ocupa ⅓ del hemitórax. La toracocentesis obtiene líquido turbio con proteínas LP 4,4 g/dL (séricas 6,2), LDH LP 1.380 U/L (sérica 310; LSN 300), pH 7,11 y glucosa 28 mg/dL. ¿Cuál es la interpretación y conducta adecuada?',
+        options: [
+          'Trasudado simple; mantener ampicilina y reevaluar en 5 días.',
+          'Exudado paraneumónico no complicado; solo rotar a amoxicilina oral.',
+          'Exudado paraneumónico complicado / empiema; escalar a Ceftriaxona EV (± cobertura anti-S. aureus si sospecha) e instalar tubo de drenaje pleural.',
+          'Quilotórax congénito; iniciar dieta con triglicéridos de cadena media.'
+        ],
+        correct: 2,
+        explain: 'Cumple 3/3 criterios de Light (exudado) y criterios categóricos de derrame paraneumónico complicado (pH <7,20, glucosa <40 mg/dL y LDH >1.000 U/L). Según Manual UC (pp. 279–281), exige instalación de tubo de drenaje pleural y escalamiento antibiótico a Ceftriaxona EV (± Clindamicina/Vancomicina si sospecha S. aureus) por 14–21 días totales.',
+        errEscenario: 'Preescolar 4a con NAC febril >72h y liquido pleural pH 7.11, glucosa 28, LDH 1380',
+        errPerla: 'Derrame paraneumonico complicado (pH <7.20, gluc <40, LDH >1000, pus o Gram+) exige drenaje pleural + Ceftriaxona EV (± anti-S. aureus) 14-21d (UC p.281)'
+      },
+      {
+        id: 3, tag: 'LECTURA',
+        stem: 'Adolescente de 15 años (55 kg) es sometido a toracocentesis evacuadora por un derrame pleural izquierdo voluminoso de 1 semana de evolución. Cuando se han aspirado 850 mL de líquido, el paciente comienza con tos paroxística intensa, opresión retroesternal y leve disnea. ¿Cuál es la conducta inmediata obligatoria?',
+        options: [
+          'Acelerar la aspiración para vaciar completamente el derrame antes de retirar el catéter.',
+          'Detener inmediatamente la evacuación y retirar el catéter manteniendo sistema cerrado, para prevenir edema pulmonar por reexpansión.',
+          'Abrir la llave de 3 pasos al aire ambiente para equilibrar la presión pleural.',
+          'Administrar furosemida EV y continuar evacuando hasta completar 2 litros.'
+        ],
+        correct: 1,
+        explain: 'La aparición de tos intensa, dolor torácico u opresión durante una toracocentesis es la señal de alarma clásica de presión intrapleural excesivamente negativa y riesgo inminente de edema pulmonar por reexpansión. Se debe respetar el límite de 10–20 mL/kg (tope 1–1,5 L en adolescentes) y DETENER de inmediato ante síntomas, sin abrir jamás el sistema al aire.',
+        errEscenario: 'Adolescente 15a con tos paroxistica y dolor toracico al evacuar 850 mL en toracocentesis',
+        errPerla: 'Tope seguro toracocentesis: 10-20 mL/kg (max 1-1.5 L); DETENER inmediatamente si tos intensa, dolor toracico o disnea por riesgo de edema pulmonar por reexpansion'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 2 años hospitalizado por neumonía con fiebre persistente al 4° día. La ecografía pleural evidencia derrame que ocupa >½ del hemitórax derecho con múltiples tabiques gruesos y loculaciones de fibrina. ¿Qué opción de manejo NO es suficiente como terapia única y cuáles son las dos alternativas de 1ª línea?',
+        options: [
+          'El drenaje pleural simple sin fibrinolíticos es suficiente; no se requiere otra medida.',
+          'El drenaje pleural simple solo es insuficiente ante tabiques; las dos alternativas de 1ª línea son tubo pleural + fibrinolíticos intrapleurales (alteplasa/uroquinasa) o videotoracoscopía (VATS), asociadas a ATB EV.',
+          'La toracotomía abierta con decorticación es el manejo obligatorio de 1ª línea en todo lactante.',
+          'Solicitar TAC de tórax con contraste antes de iniciar antibióticos endovenosos.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 281–282, APSA (PMID 23164006) y revisión 2025 (PMID 40032245): en derrame loculado/tabicado (fase fibrinopurulenta), el drenaje simple sin fibrinolíticos es insuficiente. Las dos opciones de 1ª línea con evidencia son tubo pleural pequeño calibre + fibrinolíticos (tPA/uroquinasa) o VATS (la toracotomía con decorticación está en desuso como 1ª línea y el TAC no es rutinario).',
+        errEscenario: 'Lactante 2a con derrame >1/2 hemitorax con multiples tabiques en ecografia pleural',
+        errPerla: 'Empiema tabicado: drenaje simple es insuficiente; 1a linea = tubo pleural + fibrinoliticos (tPA/uroquinasa) o VATS + ATB EV (UC p.282, APSA, 2025)'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 14 meses hospitalizado por NAC febril tiene en ecografía pleural un derrame derecho homogéneo, libre, sin tabiques, con espesor máximo de 7 mm (<¼ del hemitórax), saturando 96% ambiental y en buen estado general. Según el algoritmo del Manual UC (p. 281), ¿cuál es la conducta inicial recomendada?',
+        options: [
+          'Realizar toracocentesis diagnóstica inmediata de rutina.',
+          'Instalar tubo de drenaje pleural profiláctico con uroquinasa.',
+          'Mantener tratamiento antibiótico endovenoso sin punción pleural inicial y reevaluar clínica/radiológicamente en 24–48 horas si no mejora.',
+          'Realizar TAC de tórax de alta resolución y VATS diagnóstica.'
+        ],
+        correct: 2,
+        explain: 'Manual UC p. 281 (Figura 2): en derrames paraneumónicos pequeños (<10 mm en Rx decúbito lateral o <¼ del hemitórax libre y sin tabiques en eco) sin compromiso respiratorio, NO está indicada la punción pleural inicial; la mayoría resuelve con terapia antibiótica EV y control estrecho a las 24–48 h.',
+        errEscenario: 'Lactante 14m estable con NAC y derrame pleural libre de 7 mm sin tabiques',
+        errPerla: 'Derrame paraneumonico <10 mm (<1/4 torax libre sin tabiques) y estable: NO puncionar de entrada -> ATB EV y control en 24-48h (UC p.281)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Puncion pleural pediatrica (HOSP-71)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-71" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "HOSP-71";
+  var SHEET_TITLE = "Puncion pleural pediatrica";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

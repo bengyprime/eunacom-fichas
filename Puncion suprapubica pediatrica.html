@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-74" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (ITU pp. 435–441) · POCUS-SPA RCT PLoS One 2021 · BMJ US-SPA · SOCHIPE / AAP · EUNACOM Chile" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-74 · Punción Suprapúbica Pediátrica — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-74 · Proc 🧰</span>
+            <h1>Punción Suprapúbica Pediátrica (PSP)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Realizar / Realizar / Realizar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dra. A. Nardiello pp. 435–441) · POCUS-SPA RCT PLoS One 2021 · BMJ US-SPA · SOCHIPE / AAP</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Anatomía e Indicaciones</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Técnica y POCUS</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">🧪 Urocultivo y Complicaciones</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Orina + URC</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave:</strong> La punción suprapúbica (PSP) es el <span class="cloze">gold standard de muestra estéril de orina</span> (~0% contaminación perineal) en RN y lactantes menores (<code>&lt;6–12 meses</code>), posible porque a esta edad la vejiga es un órgano <span class="cloze">predominantemente intraabdominal</span> que asciende sobre la sínfisis púbica al llenarse. Su prerrequisito indispensable es confirmar <strong>vejiga llena</strong> (idealmente con <span class="cloze">POCUS vesical</span>) y en el urocultivo por PSP <strong>CUALQUIER recuento de bacilos Gram negativos</strong> (≥1 UFC/mL) confirma ITU!
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Edad ideal PSP</div>
+            <div class="stat-val txt-primary"><span class="cloze">&lt;6–12 meses</span></div>
+            <div class="txt-xs txt-muted">Vejiga es órgano intraabdominal</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Prerrequisito de éxito</div>
+            <div class="stat-val txt-success"><span class="cloze">Vejiga llena</span></div>
+            <div class="txt-xs txt-muted">POCUS o pañal seco ≥60 min</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Éxito POCUS vs A ciegas</div>
+            <div class="stat-val txt-success"><span class="cloze">~80–90%</span> vs ~50%</div>
+            <div class="txt-xs txt-muted">PMID 1903907 · 34265015 · 8142792</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Sitio exacto de punción</div>
+            <div class="stat-val txt-primary"><span class="cloze">1–2 cm</span> sobre pubis</div>
+            <div class="txt-xs txt-muted">Estrictamente en línea media</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Aguja y profundidad</div>
+            <div class="stat-val txt-primary"><span class="cloze">21–23G</span> · <span class="cloze">1,5–2,5 cm</span></div>
+            <div class="txt-xs txt-muted">Máximo 2 intentos (no a ciegas!)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Corte Urocultivo PSP</div>
+            <div class="stat-val txt-error"><span class="cloze">≥1 UFC/mL</span> BGN</div>
+            <div class="txt-xs txt-muted">O &gt;1.000 UFC/mL cocos Gram (+)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Corte Cateterismo / 2° Chorro</div>
+            <div class="stat-val txt-primary"><span class="cloze">&gt;10.000</span> / <span class="cloze">&gt;100.000</span></div>
+            <div class="txt-xs txt-muted">Manual UC p. 439 (AAP CV ≥50.000)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Bolsa Recolectora</div>
+            <div class="stat-val"><span class="cloze">NO diagnostica</span></div>
+            <div class="txt-xs txt-muted"><strong>Falsos (+) &gt;70–85% (solo VPN!)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (PSP Exitosa y Segura)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Confirma indicación y descarta contraindicaciones:</strong> RN/lactante <code>&lt;6–12 m</code> sin control de esfínter que requiere muestra estéril rápida (fiebre sin foco, urosepsis) especialmente ante <span class="cloze">fimosis extrema, sinequias labiales, balanitis o malformación genital</span>, o tras fracaso de sondeo vesical (UC p. 437). Descarta distensión abdominal/íleo, coagulopatía o infección cutánea suprapúbica.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Verifica VEJIGA LLENA (¡clave de éxito #1!):</strong> Idealmente confirma con <strong>POCUS suprapúbico</strong> (diámetro transversal/AP vesical ≥2 cm eleva éxito a &gt;80–90%, <code>PMID 34265015</code>, <code>PMID 1903907</code>). Sin eco: confirma <span class="cloze">pañal seco ≥60 min</span>, ofrece hidratación oral/lactancia 30–60 min antes y palpa/percute matidez suprapúbica.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Analgesia, inmovilización en "rana" y prevención de micción refleja:</strong> Aplica <strong>sacarosa 24% VO</strong> (± EMLA tópica si no urgente). Posición supina con piernas en rana inmovilizadas por asistente. Asistente listo con frasco estéril (por si orina al limpiar!) y realiza <strong>compresión suave de uretra peneana</strong> en varones (o presión perineal anterior suave en niñas) para evitar micción refleja.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Punción estéril en línea media:</strong> Asepsia con clorhexidina 2%. Punto exacto: <span class="cloze">1–2 cm por encima del borde superior de la sínfisis púbica</span>, estrictamente en <strong>línea media</strong>. Aguja <strong>21–23G</strong> en jeringa de 3–5 mL perpendicular (90°) o inclinada <span class="cloze">10–20° cefálica en RN</span> (10–20° caudal en lactante mayor). Avanza aspirando suavemente <strong>1,5–2,5 cm</strong> hasta obtener 1–3 mL de orina.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Límite de intentos y manejo de la muestra:</strong> <strong>Máximo 2 intentos</strong> (si falla sin eco, NO insistir a ciegas → esperar llenado/POCUS o realizar sondeo). Envía muestra fresca de inmediato (si demora, refrigerar a <span class="cloze">4 °C máx 24 h</span>, UC p. 439) para orina completa + urocultivo.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Puncionar con vejiga vacía / micción reciente (&lt;30–60 min):</strong> Principal causa de fracaso y de <span class="cloze">perforación intestinal iatrogénica</span> → confirmar llenado con POCUS o pañal seco ≥60 min!</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Diagnosticar ITU con bolsa recolectora positiva:</strong> Tiene <span class="cloze">&gt;70–85% de falsos positivos</span> (UC p. 437) → sirve solo para <strong>descartar</strong> si negativa; si sale alterada, confirmar SIEMPRE con PSP o cateterismo antes de dar ATB!</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Descartar ITU en PSP porque el recuento es &lt;100.000 UFC/mL:</strong> En PSP, <span class="cloze">CUALQUIER recuento de bacilos Gram negativos</span> (≥1 UFC/mL) confirma ITU (UC p. 439; BMJ <code>PMID 8142792</code>).</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Insistir con múltiples intentos a ciegas (&gt;2):</strong> Aumenta dolor, hematuria y riesgo de lesión visceral → máximo <strong>2 intentos</strong>; usar POCUS o cambiar a sondeo vesical.</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Forzar cateterismo vesical en fimosis puntiforme o hipospadias:</strong> Riesgo de trauma uretral y falsa vía → en anomalías genitales, fimosis extrema o balanitis severa la elección es <strong>PSP</strong> (UC p. 437).</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Olvidar el manejo hospitalario del lactante &lt;3 meses:</strong> Todo RN o &lt;3 m con ITU requiere hospitalización + <strong>Cefotaxima + Ampicilina EV</strong> (cubre <em>Enterococo</em>, UC p. 440) y estudio de imágenes completo (eco + UCG/DMSA).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ANATOMÍA E INDICACIONES ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fundamento Anatómico Pediátrico: Por Qué la PSP Funciona en Lactantes</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Vejiga Intraabdominal en RN y Lactantes &lt;6–12 Meses</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Posición anatómica:</strong> a diferencia del adulto y niño mayor (donde la vejiga yace protegida detrás de la sínfisis púbica dentro de la pelvis menor), en RN y lactantes <strong>&lt;6–12 meses</strong> la pelvis es estrecha y la vejiga es <span class="cloze">predominantemente intraabdominal</span>.</li>
+              <li><strong>Efecto del llenado:</strong> al distenderse con orina, la cúpula vesical asciende ampliamente por encima del borde superior del pubis, desplazando hacia arriba el peritoneo y las asas intestinales → ofrece una ventana directa y extraperitoneal en la <strong>línea media suprapúbica</strong>.</li>
+              <li><strong>Pérdida progresiva de ventana:</strong> después del año de vida la vejiga desciende a la pelvis → la PSP pierde facilidad y se prefiere <strong>cateterismo vesical</strong> (o segundo chorro al lograr control de esfínter).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Evidencia Microbiológica: Por Qué es el Gold Standard</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Cero contaminación perineal:</strong> evita el paso por uretra distal, prepucio o vulva, donde abundan enterobacterias colonizantes (especialmente en <span class="cloze">varones no circuncidados</span> con fimosis fisiológica).</li>
+              <li><strong>PSP vs Cateterismo (<code>PMID 26423890</code>):</strong> en 83 lactantes &lt;12 m con urocultivo positivo por cateterismo sometidos a PSP confirmatoria, solo <span class="cloze">28,9%</span> fueron verdaderamente positivos en PSP (alta contaminación en sondeo en lactantes muy pequeños!).</li>
+              <li><strong>PSP vs 2° Chorro vs Bolsa (<code>PMID 963408</code>):</strong> estudio clásico confirmó superioridad microbiológica estricta: <span class="cloze">PSP &gt;&gt; chorro limpio &gt;&gt; bolsa recolectora</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Indicaciones y Contraindicaciones de la Punción Suprapúbica (UC p. 437)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Indicaciones Precisas</div>
+            <ul>
+              <li><strong>Lactante febril &lt;6–12 meses</strong> (especialmente <strong>RN y &lt;2–3 meses</strong> con síndrome febril sin foco o sospecha urosepsis) cuando se requiere muestra estéril inmediata y el <strong>sondeo vesical fracasa o está contraindicado</strong>.</li>
+              <li><strong>Contraindicaciones anatómicas/locales al sondeo vesical (UC p. 437):</strong>
+                <ul>
+                  <li><span class="cloze">Fimosis fisiológica cerrada / extrema</span> (varón no circuncidado donde no se visualiza el meato).</li>
+                  <li><strong>Balanitis / balanopostitis</strong> o <strong>vulvovaginitis severa</strong>.</li>
+                  <li><span class="cloze">Sinequias de labios menores</span> o <span class="cloze">malformaciones uretrales / genitales</span> (ej. hipospadias).</li>
+                </ul>
+              </li>
+              <li><strong>Duda diagnóstica por cultivos contaminados previos</strong> o necesidad de máxima certeza microbiológica antes de iniciar ATB EV en ámbito hospitalario.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">⛔ Contraindicaciones Absolutas / Relativas</div>
+            <ul>
+              <li><strong>Vejiga vacía o micción reciente (<span class="cloze">&lt;30–60 min</span>):</strong> principal contraindicación práctica → esperar llenado o confirmar con POCUS (o realizar cateterismo si anatomía permite).</li>
+              <li><span class="cloze">Distensión abdominal marcada, íleo, megacolon</span>, ascitis o visceromegalia masiva: asas intestinales distendidas interpuestas → alto riesgo de perforación intestinal.</li>
+              <li><strong>Infección de piel / celulitis suprapúbica:</strong> riesgo de contaminación e infección perivesical.</li>
+              <li><span class="cloze">Coagulopatía severa / trombocitopenia grave</span>: riesgo de hemorragia vesical/hematoma pared.</li>
+              <li><strong>Anomalías de pared abdominal, extrofia vesical o cirugía abdominal/pélvica previa</strong> (adherencias de asas).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Comparativa Rápida de los 4 Métodos de Recolección de Orina (Manual UC pp. 437–439)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Método</th>
+                <th>Población Objetivo</th>
+                <th>Contaminación / Rendimiento</th>
+                <th>Cuándo Elegirlo (Algoritmo UC / SOCHIPE)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="txt-success">Punción Suprapúbica (PSP)</strong></td>
+                <td>RN y lactantes <strong>&lt;6–12 meses</strong> (ámbito hospitalario/urgencia).</td>
+                <td><span class="cloze">~0%</span> contaminación (Gold standard). Éxito 80–90% con POCUS.</td>
+                <td>Fimosis extrema, sinequias, malformación genital, fracaso de cateterismo o RN febril que requiere certeza máxima.</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-primary">Cateterismo Vesical (CV)</strong></td>
+                <td>Lactantes y niños <strong>sin control de esfínter</strong> (0–24 m).</td>
+                <td>Baja contaminación (si técnica estéril; mayor falso + en &lt;12 m varón no circuncidado, <code>PMID 26423890</code>).</td>
+                <td>Método invasivo más recomendado en urgencia/ambulatorio con personal capacitado (UC p. 437).</td>
+              </tr>
+              <tr>
+                <td><strong>Segundo Chorro (Clean Catch)</strong></td>
+                <td>Niños <strong>con control de esfínter</strong> (o técnica al acecho en lactantes no urgentes).</td>
+                <td>Aceptable con aseo genital previo y desechando 1er chorro.</td>
+                <td>Elección no invasiva en preescolares mayores, escolares y adolescentes (UC p. 437).</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-error">Bolsa Recolectora</strong></td>
+                <td>Solo tamizaje de <strong>descarte</strong> en lactante no urgente sin control esfínter.</td>
+                <td><strong>Falsos (+) &gt;70–85%</strong>; <strong>alto VPN</strong> si negativa (UC p. 437).</td>
+                <td><strong>NUNCA para diagnosticar ITU ni iniciar ATB!</strong> Si tira/sedimento alterado → confirmar con PSP o CV (UC p. 438).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TÉCNICA Y POCUS ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Prerrequisito #1 y Evidencia POCUS Vesical (PMID 34265015 · PMID 1903907 · PMID 8142792)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Por Qué el POCUS Transforma la PSP</div>
+            <ul>
+              <li><strong>RCT POCUS-SPA (<em>PLoS One</em> 2021, <code>PMID 34265015</code>):</strong> ensayo aleatorizado en 114 RN y lactantes demostró que integrar <strong>ecografía POCUS al lado de la cama</strong> eleva significativamente el éxito de obtener ≥1 mL de orina frente a PSP a ciegas.</li>
+              <li><strong>RCT Ecografía Portátil (<em>Ann Emerg Med</em> 1991, <code>PMID 1903907</code>):</strong> éxito de PSP aumentó de <span class="cloze">52% a 79%</span> (p=0,04; sensibilidad 90%, especificidad 86%), evitando punciones inútiles cuando la vejiga estaba vacía.</li>
+              <li><strong>Serie BMJ (<code>PMID 8142792</code>):</strong> 545 muestras obtenidas en 508 lactantes/niños febriles bajo guía ecográfica sin complicaciones relevantes.</li>
+              <li><strong>Criterio ecográfico práctico:</strong> visualizar imagen anecogénica redonda/ovoide suprapúbica con diámetro transversal/anteroposterior <span class="cloze">≥2 cm</span> (≈ &gt;2–5 mL volumen).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Qué Hacer Si NO Hay Ecógrafo Disponible</div>
+            <ul>
+              <li><strong>Verificar <span class="cloze">pañal seco ≥60 minutos</span></strong> (o al menos &gt;30–60 min desde última micción).</li>
+              <li><strong>Hidratación previa:</strong> ofrecer pecho materno, fórmula o hidratación oral/EV <span class="cloze">30–60 minutos antes</span> del procedimiento.</li>
+              <li><strong>Examen físico dirigido:</strong> buscar <span class="cloze">matidez suprapúbica</span> a la percusión suave o globo vesical palpable (UC p. 436) y examinar región genital/sacra (fimosis, balanitis, fosita pilonidal).</li>
+              <li><strong>Si el pañal está recién mojado:</strong> <strong>DIFERIR la PSP</strong> 30–60 min o elegir cateterismo vesical si no hay contraindicación!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Técnica Estéril Paso a Paso de la Punción Suprapúbica</div>
+        <div class="stack-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Preparación, analgesia y material:</strong> Consentimiento informado a padres. Analgesia obligatoria: <span class="cloze">sacarosa 24% VO</span> (0,5–2 mL) 2 min antes ± crema <span class="cloze">EMLA / lidocaína 4%</span> tópica 30–45 min antes (si el paciente está estable). Preparar jeringa estéril de <strong>3–5 mL</strong> con aguja <span class="cloze">21–23G</span> (1–1,5"), clorhexidina 2%, gasas, guantes estériles y <strong>frasco estéril abierto a mano</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Posicionamiento en "rana" y control de micción refleja:</strong> Niño en decúbito supino con caderas abducidas y rodillas flexionadas (<span class="cloze">posición de rana</span>), suavemente inmovilizado por un asistente. <strong>Truco práctico vital:</strong> el estímulo frío del antiséptico suele desencadenar micción refleja → el asistente mantiene el frasco estéril listo (para rescatar muestra al acecho si orina!) y realiza <span class="cloze">compresión suave de la uretra peneana</span> en varones o <strong>elevación suave del periné/meato</strong> en niñas.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Asepsia e identificación del punto exacto:</strong> Limpiar área suprapúbica con <strong>clorhexidina 2%</strong> en espiral centrífuga y dejar secar. Palpar el borde superior de la <strong>sínfisis púbica</strong> y ubicar el sitio <span class="cloze">1–2 cm cefálico al pubis, estrictamente en la línea media</span> (en el pliegue suprapúbico).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Ángulo, avance y aspiración suave:</strong> Introducir la aguja 21–23G montada en jeringa de 3–5 mL:
+              <ul>
+                <li><strong>Ángulo:</strong> perpendicular (<strong>90°</strong>) o inclinada <span class="cloze">10–20° hacia cefálico en RN</span> (porque la vejiga es más alta/abdominal) o <strong>10–20° hacia caudal en lactante mayor</strong> (hacia la pelvis).</li>
+                <li><strong>Avance:</strong> avanzar de forma continua aplicando suave presión negativa con el émbolo hasta sentir leve pérdida de resistencia al penetrar pared vesical y obtener reflujo de orina (~<span class="cloze">1,5–2,5 cm</span> de profundidad). Aspirar <span class="cloze">1–3 mL</span> (suficiente para sedimento + urocultivo!).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Retiro, límite de intentos y envío de muestra:</strong> Soltar aspiración al retirar, comprimir con gasa estéril y cubrir. Si no se obtiene orina al avanzar, retirar lentamente aspirando (a veces se sobrepasó la pared posterior!). <span class="cloze">MÁXIMO 2 INTENTOS</span> (nunca angular lateralmente dentro del abdomen ni insistir a ciegas!). Rotular explícitamente <strong>"ORINA POR PUNCIÓN SUPRAPÚBICA"</strong> para que microbiología informe cualquier recuento (≥1 UFC/mL) y enviar de inmediato (refrigerar a 4 °C máx 24 h si demora, UC p. 439).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: UROCULTIVO Y COMPLICACIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Interpretación Comparada del Urocultivo y Tira Reactiva (Manual UC pp. 437–439)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Método de Toma</th>
+                <th>Corte Manual UC / SOCHIPE (p. 437, 439)</th>
+                <th>Matiz AAP / Guías Internacionales</th>
+                <th>Trampa Clásica de Examen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="txt-success">Punción Suprapúbica (PSP)</strong></td>
+                <td><span class="cloze">&gt;1 UFC/mL</span> (<strong>cualquier recuento bacteriano</strong>; en práctica: ≥1 UFC/mL de BGN o <span class="cloze">&gt;1.000 UFC/mL</span> de cocos G+).</td>
+                <td>Concuerda 100%: cualquier crecimiento de patógeno urinario en PSP confirma ITU incluso con recuento bajo o sin piuria (BMJ <code>PMID 8142792</code>).</td>
+                <td>Rechazar urocultivo PSP porque dice "5.000 UFC/mL de <em>E. coli</em>" → ¡ES ITU CONFIRMADA! Siempre rotular el método en la orden.</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-primary">Cateterismo Vesical (CV)</strong></td>
+                <td><span class="cloze">&gt;10.000 UFC/mL</span> con síntomas de ITU (&gt;50.000 sin clínica, p. 437).</td>
+                <td><strong>AAP:</strong> ≥<span class="cloze">50.000 UFC/mL</span> de patógeno único <strong>+ piuria</strong> en orina completa (o ≥10.000 + síntomas/piuria en lactantes febriles).</td>
+                <td>Descartar piuria no es indispensable en RN/lactante muy precoz; flora polimicrobiana (&gt;2 gérmenes) sugiere contaminación.</td>
+              </tr>
+              <tr>
+                <td><strong>Segundo Chorro</strong></td>
+                <td><span class="cloze">&gt;100.000 UFC/mL</span> (solo con control de esfínter, p. 437, 439).</td>
+                <td>≥100.000 UFC/mL de germen único (+ leucocituria: &gt;5 GB/campo centrifugada o &gt;10/mm³ no centrifugada).</td>
+                <td>Muestras tomadas en domicilio no son válidas si no se refrigeraron a 4 °C (crecimiento bacteriano falso a T° ambiente, UC p. 439).</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-error">Bolsa Recolectora</strong></td>
+                <td><strong>NO usar para diagnóstico</strong> (Tabla 2 UC p. 439).</td>
+                <td>Solo sirve por su <strong>alto VPN</strong>: si tira reactiva y sedimento son normales en asintomático/bajo riesgo, descarta ITU.</td>
+                <td>Iniciar antibióticos o diagnosticar ITU con urocultivo positivo de bolsa recolectora → error clásico! Confirmar siempre con PSP o CV.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Conducta Posterior a la PSP: Tira Reactiva, Hospitalización y Estudio (Manual UC pp. 437–440)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Interpretación Tira Reactiva + Hospitalización (UC pp. 437, 440)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Leucocito esterasa (+) + Nitritos (+):</strong> enviar OC + URC e <strong>iniciar ATB empírico</strong> (alta probabilidad ITU).</li>
+              <li><strong>Leu (−) + Nitritos (+) en orina fresca:</strong> enviar OC + URC e iniciar ATB (nitritos tienen muy alta especificidad, pero pueden ser (−) en lactantes que vacían frecuentemente la vejiga o por <em>Enterococo</em>!).</li>
+              <li><strong>Hospitalización obligatoria (UC p. 440):</strong> <strong>RN y &lt;3 meses</strong>, compromiso estado general, urosepsis, vómitos/intolerancia oral, deshidratación, inmunosuprimidos.</li>
+              <li><strong>ATB empírico EV &lt;3 meses (UC p. 440):</strong> <span class="cloze">Cefotaxima 100–150 mg/kg/d</span> + <span class="cloze">Ampicilina 100 mg/kg/d</span> (cubre <em>Enterococo</em>!); en &gt;3 m ambulatorio: <strong>Cefadroxilo 30 mg/kg/d</strong> o Cefixima 8 mg/kg/d × <span class="cloze">7–10 días</span>.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Complicaciones de la PSP y Prevención</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Hematuria microscópica transitoria (<span class="cloze">~1–4%</span>):</strong> la complicación más frecuente; autolimitada y benigna (no requiere manejo).</li>
+              <li><strong>Hematuria macroscópica (&lt;1%):</strong> rara y generalmente autolimitada; descartar coagulopatía si persiste.</li>
+              <li><strong><span class="cloze">Perforación intestinal</span> / aspiración de contenido entérico (~0,1–0,3%):</strong> rara; ocurre casi siempre al <strong>puncionar con vejiga vacía o distensión abdominal</strong>. Si se aspira gas/contenido fecaloide → retirar aguja de inmediato, observar signos peritoneales (la punción con aguja fina 22–23G suele sellar espontáneamente, pero requiere observación hospitalaria y evaluación quirúrgica/ATB según evolución!).</li>
+              <li><strong>Hematoma de pared / infección local / fracaso de obtención:</strong> prevenibles con POCUS, asepsia estricta y límite de 2 intentos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Método de Recolección de Orina &amp; Intérprete URC</div>
+          <div class="seg-group">
+            <button id="btnModeMet" type="button" class="btn-active">A. Selector Método + Checklist PSP</button>
+            <button id="btnModeUrc" type="button">B. Intérprete Urocultivo</button>
+          </div>
+        </div>
+
+        <!-- MODO A: SELECTOR MÉTODO + CHECKLIST PSP -->
+        <div id="modeMetBox" class="stack-sm">
+          <div class="grid grid-4">
+            <div>
+              <label class="fw-semi">Edad / Control de esfínter</label>
+              <select id="spAge">
+                <option value="rn" selected>RN / Lactante &lt;3 meses (sin control)</option>
+                <option value="lact">Lactante 3–12 meses (sin control)</option>
+                <option value="todd">1–3 años (sin control de esfínter)</option>
+                <option value="ctrl">Controla esfínter (&gt;2–3 años)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Urgencia / Cuadro clínico</label>
+              <select id="spUrg">
+                <option value="urg" selected>Fiebre sin foco / alta sospecha / requiere ATB pronto</option>
+                <option value="low">Bajo riesgo / solo descartar ITU sin urgencia</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Anatomía genital / Sondeo</label>
+              <select id="spGen">
+                <option value="norm">Genitales normales (meato visible)</option>
+                <option value="fim" selected>Fimosis extrema / sinequia / hipospadias / fallo CV</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Estado vesical actual</label>
+              <select id="spVej">
+                <option value="pocus" selected>Confirmada llena por POCUS (≥2 cm)</option>
+                <option value="seco">Sin eco · Pañal seco ≥60 min + matidez</option>
+                <option value="vacia">Orinó recién (&lt;30 min) o vejiga vacía en eco</option>
+              </select>
+            </div>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Checklist Contraindicaciones de Punción Suprapúbica</div>
+            <div class="grid grid-3">
+              <label class="check-row"><input id="spDist" type="checkbox" /><span>Distensión abdominal / íleo / visceromegalia</span></label>
+              <label class="check-row"><input id="spCoag" type="checkbox" /><span>Coagulopatía o trombocitopenia severa</span></label>
+              <label class="check-row"><input id="spPiel" type="checkbox" /><span>Infección cutánea suprapúbica / anomalía pared</span></label>
+            </div>
+          </div>
+          <div id="metTiles" class="grid grid-4"></div>
+          <div id="metPlan" class="box-tint tint-success stack-sm"></div>
+        </div>
+
+        <!-- MODO B: INTÉRPRETE UROCULTIVO -->
+        <div id="modeUrcBox" class="stack-sm hidden">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Método de recolección usado</label>
+              <select id="urcMet">
+                <option value="psp" selected>Punción Suprapúbica (PSP)</option>
+                <option value="cv">Cateterismo Vesical (CV)</option>
+                <option value="2ch">Segundo Chorro (Clean Catch)</option>
+                <option value="bolsa">Bolsa Recolectora</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Microorganismo aislado</label>
+              <select id="urcBug">
+                <option value="bgn" selected>Bacilo Gram negativo único (ej. E. coli / Klebsiella)</option>
+                <option value="cgp">Coco Gram positivo único (ej. Enterococo / S. saprophyticus)</option>
+                <option value="poli">Polimicrobiano (≥2 especies / flora perineal)</option>
+                <option value="neg">Sin desarrollo bacteriano (Negativo)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Recuento de colonias (UFC/mL)</label>
+              <select id="urcUfc">
+                <option value="0">0 UFC/mL (Negativo)</option>
+                <option value="500" selected>500 UFC/mL (&lt;1.000)</option>
+                <option value="5000">5.000 UFC/mL (1.000–9.999)</option>
+                <option value="20000">20.000 UFC/mL (10.000–49.999)</option>
+                <option value="60000">60.000 UFC/mL (50.000–99.999)</option>
+                <option value="100000">≥100.000 UFC/mL</option>
+              </select>
+            </div>
+          </div>
+          <div class="subcard">
+            <div class="grid grid-3">
+              <label class="check-row"><input id="urcSint" type="checkbox" checked /><span>Síntomas compatibles de ITU (fiebre sin foco / disuria)</span></label>
+              <label class="check-row"><input id="urcPiu" type="checkbox" checked /><span>Piuria / leucocituria (&gt;5/campo) o nitritos (+)</span></label>
+              <label class="check-row"><input id="urcLt3" type="checkbox" /><span>Lactante &lt;3 meses (o aspecto tóxico / urosepsis)</span></label>
+            </div>
+          </div>
+          <div id="urcTiles" class="grid grid-4"></div>
+          <div id="urcPlan" class="box-tint tint-primary stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC / SOCHIPE vs AAP / Evidencia POCUS / EUNACOM</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto de Decisión</th>
+                <th class="only-uc">Criterio Manual UC 3ª Ed. (pp. 435–441) / SOCHIPE</th>
+                <th class="only-eunacom">Actualización EUNACOM / AAP / POCUS-SPA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Elección PSP vs Cateterismo en lactante febril</strong></td>
+                <td class="only-uc">Dra. Nardiello (p. 437): <strong>cateterismo vesical</strong> es el invasivo más usado; <strong>PSP</strong> en hospital para fimosis extrema, sinequias o malformaciones genitales.</td>
+                <td class="only-eunacom"><strong>Evidencia comparativa (<code>PMID 26423890</code>, <code>PMID 963408</code>):</strong> PSP es el <strong>gold standard microbiológico</strong> en &lt;12 m (evita falsos positivos del sondeo en varones no circuncidados); ambos métodos son válidos según experiencia y anatomía.</td>
+              </tr>
+              <tr>
+                <td><strong>Rol de la ecografía POCUS pre-PSP</strong></td>
+                <td class="only-uc">Enfatiza personal entrenado en ámbito hospitalario y palpación de globo vesical (pp. 436–437).</td>
+                <td class="only-eunacom"><strong>RCTs POCUS-SPA (<code>PMID 34265015</code>, <code>PMID 1903907</code>) + BMJ (<code>PMID 8142792</code>):</strong> verificar vejiga llena por ecografía sube éxito de ~50% a <strong>~80–90%</strong> y previene punciones fallidas o perforación intestinal.</td>
+              </tr>
+              <tr>
+                <td><strong>Corte de positividad en Punción Suprapúbica</strong></td>
+                <td class="only-uc">Tabla 2 (p. 439): <strong>&gt;1 UFC/mL</strong> (cualquier recuento bacteriano confirma ITU).</td>
+                <td class="only-eunacom"><strong>EUNACOM / Guías internacionales:</strong> <strong>CUALQUIER recuento de bacilos Gram negativos (≥1 UFC/mL)</strong> o <strong>&gt;1.000 UFC/mL de cocos Gram positivos</strong> (descarta contaminante cutáneo mínimo) confirma ITU.</td>
+              </tr>
+              <tr>
+                <td><strong>Corte de positividad en Cateterismo Vesical</strong></td>
+                <td class="only-uc">Manual UC / SOCHIPE (pp. 437, 439): <strong>&gt;10.000 UFC/mL</strong> en paciente con síntomas de ITU (o &gt;50.000 sin clínica).</td>
+                <td class="only-eunacom"><strong>AAP 2011/2016:</strong> exige <strong>≥50.000 UFC/mL</strong> de patógeno único <strong>+ piuria</strong> en 2–24 meses (en EUNACOM Chile recordar ambos cortes: ≥10.000 UC/SOCHIPE con clínica vs ≥50.000 AAP!).</td>
+              </tr>
+              <tr>
+                <td><strong>Uso de bolsa recolectora de orina</strong></td>
+                <td class="only-uc">Manual UC (pp. 437–439): <strong>&gt;70% falsos positivos</strong>; NO usar si alta sospecha/urgencia; Tabla 2: <em>"No usar para diagnóstico"</em>.</td>
+                <td class="only-eunacom"><strong>Trampa clásica EUNACOM:</strong> un urocultivo positivo por bolsa recolectora <strong>JAMÁS confirma ITU</strong> ni justifica iniciar ATB; solo sirve para <strong>descartar</strong> si el examen de orina es negativo.</td>
+              </tr>
+              <tr>
+                <td><strong>Esquema empírico en &lt;3 meses y profilaxis (ISP 2022)</strong></td>
+                <td class="only-uc">Manual UC (p. 440): &lt;3 m hospitalizar con <strong>Cefotaxima + Ampicilina EV</strong> (cubre <em>Enterococo</em>); profilaxis electiva con <strong>Cefadroxilo</strong> (no nitrofurantoína &gt;7 d por <strong>alerta ISP 2022</strong>!).</td>
+                <td class="only-eunacom"><strong>EUNACOM Chile:</strong> toda ITU febril en &lt;3 meses requiere hospitalización + esquema EV biasociado + ecografía renal/vesical (y UCG/DMSA según edad y atipias, pp. 439–440).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> POCUS-guided SPA Parallel RCT <em>PLoS One</em> 2021 (<code>PMID 34265015</code>) · Portable US for SPA RCT <em>Ann Emerg Med</em> 1991 (<code>PMID 1903907</code>) · US-guided SPA in Febrile Children <em>BMJ</em> 1994 (<code>PMID 8142792</code>) · Bladder Catheterization vs SPA in Infants <em>Clin Pediatr</em> 2016 (<code>PMID 26423890</code>) · Sterile Bag vs Clean Catch vs SPA <em>Br J Urol</em> 1976 (<code>PMID 963408</code>) · Manual de Pediatría UC 3ª Ed. (2024) pp. 435–441.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Procedimentales y Clínicos (HOSP-74 · Proc 🧰)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeMet = document.getElementById('btnModeMet');
+    const btnModeUrc = document.getElementById('btnModeUrc');
+    const modeMetBox = document.getElementById('modeMetBox');
+    const modeUrcBox = document.getElementById('modeUrcBox');
+    btnModeMet.addEventListener('click', () => {
+      btnModeMet.classList.add('btn-active'); btnModeUrc.classList.remove('btn-active');
+      modeMetBox.classList.remove('hidden'); modeUrcBox.classList.add('hidden');
+    });
+    btnModeUrc.addEventListener('click', () => {
+      btnModeUrc.classList.add('btn-active'); btnModeMet.classList.remove('btn-active');
+      modeUrcBox.classList.remove('hidden'); modeMetBox.classList.add('hidden');
+    });
+
+    function calcMet() {
+      const age = document.getElementById('spAge').value;
+      const urg = document.getElementById('spUrg').value;
+      const gen = document.getElementById('spGen').value;
+      const vej = document.getElementById('spVej').value;
+      const dist = document.getElementById('spDist').checked;
+      const coag = document.getElementById('spCoag').checked;
+      const piel = document.getElementById('spPiel').checked;
+
+      const contraPsp = dist || coag || piel;
+      let metodo = 'Punción Suprapúbica (PSP)';
+      let cls = 'txt-success';
+      let boxCls = 'tint-success';
+      let angulo = age === 'rn' ? '90° o 10–20° cefálica' : '90° o 10–20° caudal';
+      let corte = '≥1 UFC/mL BGN';
+      const lines = [];
+
+      if (age === 'ctrl') {
+        metodo = 'Segundo Chorro (Clean Catch)';
+        angulo = 'No invasivo';
+        corte = '>100.000 UFC/mL';
+        lines.push('<strong>✅ NIÑO CON CONTROL DE ESFÍNTER (UC p. 437):</strong> la elección no invasiva es <strong>orina de segundo chorro</strong> tras aseo genital cuidadoso. La PSP no está indicada (vejiga ya es pélvica).');
+        lines.push('<strong>Corte diagnóstico:</strong> &gt;100.000 UFC/mL de patógeno único; enviar fresca de inmediato (o refrigerar 4 °C máx 24 h).');
+      } else if (age === 'todd') {
+        metodo = gen === 'fim' ? 'Evaluar Sondeo Experto / POCUS-PSP' : 'Cateterismo Vesical (CV)';
+        cls = 'txt-primary';
+        boxCls = 'tint-primary';
+        angulo = 'Sonda 6–8 Fr estéril';
+        corte = '>10.000 UC / ≥50.000 AAP';
+        lines.push('<strong>🔎 1–3 AÑOS SIN CONTROL DE ESFÍNTER:</strong> la vejiga desciende progresivamente a la pelvis → el método invasivo preferido es el <strong>cateterismo vesical estéril</strong> (o bolsa solo para descartar si bajo riesgo y sin urgencia).');
+        if (gen === 'fim') lines.push('<strong>Nota anatómica:</strong> si fimosis extrema/sinequia impide sondeo, la PSP puede realizarse solo si <strong>POCUS confirma vejiga bien distendida sobre el pubis</strong> y sin contraindicaciones.');
+      } else if (urg === 'low' && gen === 'norm') {
+        metodo = 'Cateterismo Vesical (o Bolsa solo tamizaje)';
+        cls = 'txt-warning';
+        boxCls = 'tint-warning';
+        angulo = 'Sonda 5–6 Fr o tamizaje';
+        corte = 'Bolsa solo VPN!';
+        lines.push('<strong>🟠 BAJO RIESGO SIN URGENCIA (Algoritmo SOCHIPE UC p. 438):</strong> puede iniciarse con recolección por bolsa SOLO para descartar; si la tira reactiva o el sedimento resultan alterados, es <strong>obligatorio confirmar con cateterismo vesical o PSP</strong> antes de iniciar antibióticos!');
+      } else {
+        // RN or lactante <12m urgente o fimosis/fallo CV
+        if (gen === 'norm' && contraPsp) {
+          metodo = 'Cateterismo Vesical (PSP contraindicada)';
+          cls = 'txt-warning';
+          boxCls = 'tint-warning';
+          angulo = 'Sonda 5–6 Fr estéril';
+          corte = '>10.000 UC / ≥50.000 AAP';
+          lines.push('<strong>⚠️ PSP CONTRAINDICADA:</strong> distensión abdominal, coagulopatía o infección cutánea suprapúbica contraindican PSP → obtener muestra estéril mediante <strong>cateterismo vesical</strong> (genitales normales).');
+        } else if (contraPsp) {
+          metodo = '⛔ DIFERIR PSP / UROLOGÍA';
+          cls = 'txt-error';
+          boxCls = 'tint-error';
+          angulo = 'Contraindicación activa';
+          corte = 'Evaluar alternativa';
+          lines.push('<strong>🚨 CONTRAINDICACIÓN DE PSP + IMPEDIMENTO PARA SONDEO:</strong> distensión abdominal/íleo, coagulopatía o celulitis suprapúbica impiden puncionar con seguridad → corregir hemostasia o evaluar toma al acecho/urología pediátrica sin forzar cateterismo.');
+        } else if (vej === 'vacia') {
+          metodo = '⏳ ESPERAR LLENADO VESICAL (O CV)';
+          cls = 'txt-warning';
+          boxCls = 'tint-warning';
+          angulo = 'NO puncionar vacía!';
+          corte = 'Hidratar 30–60 min';
+          lines.push('<strong>⚠️ VEJIGA VACÍA / MICCIÓN RECIENTE:</strong> NO intentar PSP a ciegas (éxito bajísimo y riesgo de perforación intestinal!). Hidratar y reevaluar con <strong>POCUS vesical en 30–60 min</strong>, o realizar <strong>cateterismo vesical</strong> si genitales permiten.');
+        } else {
+          metodo = 'Punción Suprapúbica (PSP)';
+          cls = 'txt-success';
+          boxCls = 'tint-success';
+          lines.push(`<strong>✅ PSP INDICADA Y SEGURA (${vej === 'pocus' ? 'confirmada con POCUS — éxito 80–90%' : 'pañal seco ≥60 min'}):</strong> gold standard estéril en lactante &lt;12 meses (vejiga intraabdominal).`);
+          lines.push(`<strong>Técnica exacta:</strong> analgesia (sacarosa 24% ± EMLA), posición en "rana", compresión uretral suave por asistente, asepsia con clorhexidina, punto <strong>1–2 cm sobre sínfisis púbica en línea media</strong>, aguja <strong>21–23G</strong> a <strong>${angulo}</strong>, avanzar aspirando 1,5–2,5 cm (máx 2 intentos).`);
+          lines.push('<strong>Orden de laboratorio:</strong> rotular explícitamente <strong>"MUESTRA POR PUNCIÓN SUPRAPÚBICA"</strong> (≥1 UFC/mL de BGN o &gt;1.000 UFC/mL de cocos G+ = ITU confirmada).');
+        }
+      }
+
+      document.getElementById('metTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Método Recomendado</div><div class="stat-val ${cls}">${metodo.split('(')[0]}</div><div class="txt-muted">Algoritmo UC / SOCHIPE</div></div>
+        <div class="stat-tile"><div class="txt-muted">Ángulo / Material</div><div class="stat-val txt-primary">${angulo}</div><div class="txt-muted">Aguja 21–23G si PSP</div></div>
+        <div class="stat-tile"><div class="txt-muted">Punto / Límite</div><div class="stat-val txt-primary">1–2 cm · Máx 2 int.</div><div class="txt-muted">Línea media suprapúbica</div></div>
+        <div class="stat-tile"><div class="txt-muted">Corte Urocultivo</div><div class="stat-val txt-warning">${corte}</div><div class="txt-muted">Según método de toma</div></div>
+      `;
+      const plan = document.getElementById('metPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 DECISIÓN DE RECOLECCIÓN: ${metodo.toUpperCase()}</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcUrc() {
+      const met = document.getElementById('urcMet').value;
+      const bug = document.getElementById('urcBug').value;
+      const ufc = parseInt(document.getElementById('urcUfc').value, 10) || 0;
+      const sint = document.getElementById('urcSint').checked;
+      const piu = document.getElementById('urcPiu').checked;
+      const lt3 = document.getElementById('urcLt3').checked;
+
+      let interp = 'NEGATIVO / NO DIAGNÓSTICO';
+      let cls = 'txt-success';
+      let boxCls = 'tint-success';
+      let aapNote = 'Sin ITU';
+      const lines = [];
+
+      if (bug === 'neg' || ufc === 0) {
+        interp = 'UROCULTIVO NEGATIVO (Descarta ITU)';
+        lines.push('<strong>✅ SIN DESARROLLO BACTERIANO:</strong> descarta ITU (incluso si fue tomado por bolsa recolectora gracias a su alto VPN). Buscar otro foco febril.');
+      } else if (bug === 'poli') {
+        interp = 'CONTAMINACIÓN (Polimicrobiano)';
+        cls = 'txt-warning';
+        boxCls = 'tint-warning';
+        aapNote = 'Repetir con muestra estéril';
+        lines.push('<strong>⚠️ DESARROLLO POLIMICROBIANO (≥2 gérmenes):</strong> corresponde a <strong>contaminación de la muestra</strong> (salvo excepción extrema de uropatía compleja con catéter crónico). NO diagnosticar ITU; repetir recolección por método confiable (PSP o CV) si persiste sospecha.');
+      } else if (met === 'bolsa') {
+        interp = 'NO VÁLIDO PARA DIAGNÓSTICO (Bolsa)';
+        cls = 'txt-error';
+        boxCls = 'tint-error';
+        aapNote = 'Confirmar con PSP o CV';
+        lines.push('<strong>⛔ TRAMPA CLÁSICA (Manual UC pp. 437–439):</strong> un urocultivo positivo por <strong>bolsa recolectora</strong> tiene &gt;70–85% de falsos positivos y <strong>NO diagnostica ITU</strong>.');
+        lines.push('<strong>Conducta obligatoria:</strong> antes de iniciar o etiquetar ITU (y someter al niño a imágenes/profilaxis innecesarias), confirmar SIEMPRE con <strong>cateterismo vesical o punción suprapúbica</strong>!');
+      } else if (met === 'psp') {
+        const pos = (bug === 'bgn' && ufc >= 1) || (bug === 'cgp' && ufc > 1000);
+        if (pos) {
+          interp = 'ITU CONFIRMADA (Gold Standard PSP)';
+          cls = 'txt-error';
+          boxCls = 'tint-error';
+          aapNote = 'Positivo UC y AAP';
+          lines.push(`<strong>🚨 ITU CONFIRMADA POR PSP (UC p. 439):</strong> en punción suprapúbica <strong>cualquier recuento de bacilos Gram negativos (≥1 UFC/mL)</strong> o <strong>&gt;1.000 UFC/mL de cocos Gram positivos</strong> confirma infección urinaria verdadera (incluso con recuento bajo o piuria ausente, BMJ <code>PMID 8142792</code>).`);
+        } else {
+          interp = 'Cocos G+ ≤1.000 UFC/mL en PSP (Dudoso)';
+          cls = 'txt-warning';
+          boxCls = 'tint-warning';
+          aapNote = 'Correlacionar clínica/piuria';
+          lines.push('<strong>⚠️ RECUENTO BAJO DE COCOS GRAM POSITIVOS EN PSP:</strong> puede representar contaminación mínima de piel (<em>Staphylococcus</em> coagulasa negativo) vs infección real por <em>Enterococo</em>; correlacionar con piuria, clínica y repetir si duda.');
+        }
+      } else if (met === 'cv') {
+        const posUc = (sint && ufc >= 10000) || (!sint && ufc >= 50000);
+        const posAap = ufc >= 50000 && piu;
+        if (posUc) {
+          interp = 'ITU CONFIRMADA (Criterio UC / SOCHIPE)';
+          cls = 'txt-error';
+          boxCls = 'tint-error';
+          aapNote = posAap ? 'Positivo UC y AAP' : 'Positivo UC (&gt;10k); AAP pide ≥50k+piuria';
+          lines.push(`<strong>🚨 POSITIVO SEGÚN MANUAL UC / SOCHIPE (pp. 437, 439):</strong> cateterismo vesical con <strong>≥10.000 UFC/mL con síntomas</strong> (o ≥50.000 sin síntomas) confirma ITU. ${!posAap ? '<em>Matiz AAP:</em> la guía AAP exige ≥50.000 UFC/mL + piuria en 2–24 m.' : 'También cumple criterio estricto AAP (≥50.000 + piuria).'}`);
+        } else {
+          interp = 'Recuento Insuficiente en Cateterismo';
+          cls = 'txt-warning';
+          boxCls = 'tint-warning';
+          aapNote = 'Negativo / probable contaminación';
+          lines.push('<strong>🟠 RECUENTO &lt;10.000 UFC/mL EN CATETERISMO:</strong> en general no cumple criterio de ITU (probable arrastre uretral), salvo lactante que recibió ATB previo o diuresis diluida extrema → correlacionar con piuria y clínica.');
+        }
+      } else if (met === '2ch') {
+        if (ufc >= 100000) {
+          interp = sint ? 'ITU CONFIRMADA (2° Chorro)' : 'Bacteriuria Asintomática (NO tratar)';
+          cls = sint ? 'txt-error' : 'txt-warning';
+          boxCls = sint ? 'tint-error' : 'tint-warning';
+          aapNote = sint ? 'Positivo ≥100.000' : 'Sin síntomas → no dar ATB';
+          if (sint) {
+            lines.push('<strong>🚨 ITU CONFIRMADA POR SEGUNDO CHORRO (UC p. 439):</strong> ≥100.000 UFC/mL de patógeno único con clínica compatible.');
+          } else {
+            lines.push('<strong>⚠️ BACTERIURIA ASINTOMÁTICA (UC p. 435):</strong> urocultivo positivo sin síntomas ni inflamación urinaria → NO requiere tratamiento antibiótico en niños sanos (salvo embarazo/procedimiento urológico).');
+          }
+        } else {
+          interp = 'Recuento Bajo para 2° Chorro (&lt;100.000)';
+          cls = 'txt-warning';
+          boxCls = 'tint-warning';
+          aapNote = 'Repetir si alta sospecha';
+          lines.push('<strong>🟠 RECUENTO &lt;100.000 UFC/mL EN 2° CHORRO:</strong> no alcanza umbral clásico; si clínica fuerte o piuria intensa, repetir muestra con aseo estricto.');
+        }
+      }
+
+      if (interp.includes('ITU CONFIRMADA')) {
+        if (lt3) {
+          lines.push('<strong>💊 MANEJO &lt;3 MESES / TÓXICO (UC p. 440):</strong> <strong>HOSPITALIZAR</strong> + terapia EV biasociada: <strong>Cefotaxima 100–150 mg/kg/d + Ampicilina 100 mg/kg/d</strong> (cubre <em>Enterococo</em>) × 7–10 d totales + ecografía renal-vesical precoz y estudio UCG/DMSA.');
+        } else {
+          lines.push('<strong>💊 MANEJO &gt;3 MESES ESTABLE (UC p. 440):</strong> ajustar según antibiograma (empírico VO: <strong>Cefadroxilo 30 mg/kg/d c/12h</strong> o <strong>Cefixima 8 mg/kg/d c/24h</strong> × <strong>7–10 días</strong>; nitrofurantoína solo ITU baja en &gt;6 m y nunca profilaxis prolongada por alerta ISP 2022) + solicitar <strong>ecografía renal y vesical</strong> tras 1ª ITU.');
+        }
+      }
+
+      document.getElementById('urcTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Interpretación UC</div><div class="stat-val ${cls}">${interp.split('(')[0]}</div><div class="txt-muted">Manual UC pp. 437–439</div></div>
+        <div class="stat-tile"><div class="txt-muted">Criterio AAP / Nota</div><div class="stat-val txt-primary">${aapNote}</div><div class="txt-muted">Contraste guías</div></div>
+        <div class="stat-tile"><div class="txt-muted">Recuento / Método</div><div class="stat-val txt-primary">${ufc.toLocaleString('es-CL')} UFC/mL</div><div class="txt-muted">${met.toUpperCase()}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Destino</div><div class="stat-val ${lt3 ? 'txt-error' : 'txt-primary'}">${lt3 ? 'Hospitalizar EV' : 'Según clínica'}</div><div class="txt-muted">${lt3 ? 'Cefotax + Ampi' : '7–10 días total'}</div></div>
+      `;
+      const plan = document.getElementById('urcPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">🧪 INTERPRETACIÓN UROCULTIVO: ${interp.toUpperCase()}</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['spAge','spUrg','spGen','spVej','spDist','spCoag','spPiel'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcMet);
+      document.getElementById(id).addEventListener('change', calcMet);
+    });
+    ['urcMet','urcBug','urcUfc','urcSint','urcPiu','urcLt3'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcUrc);
+      document.getElementById(id).addEventListener('change', calcUrc);
+    });
+    calcMet();
+    calcUrc();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante varón de 6 semanas de vida (no circuncidado) consulta en urgencia por fiebre de 38,8 °C sin foco e irritabilidad. Al examen presenta fimosis fisiológica muy cerrada que impide visualizar el meato uretral; abdomen blando sin distensión. La ecografía vesical POCUS muestra vejiga llena de 2,8 cm sobre el pubis. ¿Cuál es el método de elección para obtener orina estéril y la técnica correcta?',
+        options: [
+          'Instalar bolsa recolectora estéril e iniciar antibiótico si el urocultivo de bolsa resulta positivo.',
+          'Forzar la retracción del prepucio y realizar sondeo vesical con sonda 10 Fr.',
+          'Punción suprapúbica: analgesia (sacarosa 24%), posición en rana, asepsia, puncionar 1–2 cm sobre sínfisis púbica en línea media con aguja 21–23G perpendicular/10–20° cefálica.',
+          'Diferir la toma de orina y administrar ceftriaxona IM sin cultivo previo.'
+        ],
+        correct: 2,
+        explain: 'Manual UC p. 437 + POCUS-SPA RCT (PMID 34265015): en lactante <6–12 m febril con fimosis extrema/imposibilidad de sondeo y vejiga confirmada llena por POCUS, la punción suprapúbica es el método de elección (gold standard estéril). Nunca diagnosticar ITU con bolsa recolectora ni forzar retracción/sondeo en fimosis cerrada.',
+        errEscenario: 'Lactante 6 sem varon febril sin foco con fimosis extrema y vejiga llena en POCUS',
+        errPerla: 'Fimosis extrema/sinequia/fallo CV en lactante <12m con vejiga llena = Puncion suprapubica (1-2 cm sobre pubis, linea media, aguja 21-23G, POCUS sube exito a 80-90%)'
+      },
+      {
+        id: 2, tag: 'LECTURA',
+        stem: 'Se recibe el resultado del urocultivo tomado por punción suprapúbica en una lactante febril de 2 meses de edad: desarrollo único de Escherichia coli con recuento de 2.000 UFC/mL. El residente sugiere descartar ITU porque el recuento es inferior a 100.000 UFC/mL. Según el Manual UC (p. 439), ¿cuál es la interpretación y conducta correcta?',
+        options: [
+          'Tiene razón el residente: toda ITU requiere ≥100.000 UFC/mL independientemente del método de toma.',
+          'ITU CONFIRMADA: en punción suprapúbica cualquier recuento de bacilos Gram negativos (≥1 UFC/mL) confirma ITU → hospitalizar (<3 meses) con Cefotaxima + Ampicilina EV.',
+          'Corresponde a contaminación cutánea por ser menor a 10.000 UFC/mL; repetir con bolsa recolectora.',
+          'Bacteriuria asintomática; alta sin antibióticos ni estudio de imágenes.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 439 (Tabla 2) y BMJ (PMID 8142792): en punción suprapúbica CUALQUIER recuento de bacilos Gram negativos (≥1 UFC/mL) o >1.000 UFC/mL de cocos Gram positivos confirma ITU (0% contaminación perineal). Por tener <3 meses, requiere hospitalización y esquema EV biasociado con Cefotaxima + Ampicilina (cubre Enterococo) + estudio de imágenes (UC p. 440).',
+        errEscenario: 'Lactante febril 2m con urocultivo por puncion suprapubica con 2.000 UFC/mL de E. coli',
+        errPerla: 'En puncion suprapubica CUALQUIER recuento de BGN (>=1 UFC/mL) o >1.000 UFC/mL cocos G+ confirma ITU; en <3m hospitalizar con Cefotaxima + Ampicilina EV (UC p.439-440)'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Lactante femenina de 8 meses acude a control en SAPU por fiebre de 38,5 °C sin foco claro. Se le colocó una bolsa recolectora de orina que informó leucocitos 15/campo y urocultivo a las 48 h con 100.000 UFC/mL de E. coli y Enterococcus faecalis. ¿Cuál es la interpretación correcta según Manual UC / SOCHIPE?',
+        options: [
+          'ITU mixta confirmada por recuento de 100.000 UFC/mL; completar 14 días de antibióticos y realizar UCG inmediata.',
+          'La bolsa recolectora NO sirve para diagnosticar ITU (>70–85% falsos positivos) y el cultivo polimicrobiano indica contaminación → confirmar con cateterismo vesical o PSP antes de etiquetar ITU.',
+          'Iniciar nitrofurantoína profiláctica por 6 meses de inmediato.',
+          'Solicitar cintigrama DMSA urgente porque la bolsa tiene 95% de especificidad.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 437–439: la bolsa recolectora tiene >70% (hasta 85%) de falsos positivos y NO debe usarse para diagnosticar ITU (solo descarta si negativa). Además, un desarrollo polimicrobiano confirma contaminación perineal. Si la sospecha persiste, se debe tomar una muestra confiable mediante cateterismo vesical o PSP.',
+        errEscenario: 'Lactante 8m febril con urocultivo por bolsa recolectora positivo para E. coli + Enterococcus',
+        errPerla: 'Bolsa recolectora NO diagnostica ITU (>70-85% falsos positivos, solo alto VPN); confirmar toda muestra alterada con cateterismo vesical o PSP (UC p.437-439)'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'Se decide realizar una punción suprapúbica a un recién nacido de 20 días con sospecha de sepsis urinaria. Al abrir el pañal para preparar el campo estéril, el bebé acaba de orinar abundantemente empapando la sabanilla y no hay ecógrafo disponible de inmediato. ¿Cuál es la conducta más segura en este momento?',
+        options: [
+          'Realizar igual la punción suprapúbica profundizando 4 cm para alcanzar la vejiga detrás del pubis.',
+          'Posponer la punción suprapúbica (vejiga vacía = fracaso y riesgo de perforación intestinal) → hidratar y esperar ≥60 min/POCUS o realizar cateterismo vesical si anatomía permite.',
+          'Realizar 4 intentos consecutivos en distintos ángulos laterales hasta obtener orina.',
+          'Cambiar a aguja 16G de gran calibre para asegurar aspiración.'
+        ],
+        correct: 1,
+        explain: 'El prerrequisito indispensable para la PSP es una VEJIGA LLENA (confirmada por POCUS o pañal seco ≥60 min). Puncionar tras micción reciente tiene altísima tasa de fracaso y riesgo de perforación intestinal (las asas descienden sobre la vejiga vacía). Jamás superar 2 intentos ni insistir a ciegas; esperar llenado con hidratación/POCUS o usar cateterismo vesical si la anatomía lo permite.',
+        errEscenario: 'RN 20 dias que acaba de orinar abundantemente antes de una puncion suprapubica sin ecografo',
+        errPerla: 'Prerrequisito PSP = vejiga llena (POCUS o panal seco >=60 min); NUNCA puncionar con vejiga vacia (fracaso y perforacion intestinal) ni superar 2 intentos'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: '¿Cuál es el fundamento anatómico que explica por qué la punción suprapúbica es técnicamente accesible y segura en recién nacidos y lactantes menores de 6–12 meses, y cuál es la complicación más frecuente del procedimiento?',
+        options: [
+          'La vejiga es retroperitoneal fija en la fosa ilíaca derecha; complicación más frecuente: peritonitis bacteriana.',
+          'En lactantes menores la vejiga es predominantemente intraabdominal y asciende sobre la sínfisis púbica al llenarse; complicación más frecuente: hematuria microscópica transitoria autolimitada (~1–4%).',
+          'La pelvis infantil carece de sínfisis púbica; complicación más frecuente: estenosis uretral.',
+          'El peritoneo no existe antes del año de vida; complicación más frecuente: fístula vesicocutánea.'
+        ],
+        correct: 1,
+        explain: 'En RN y lactantes <6–12 meses la pelvis es estrecha y la vejiga es predominantemente intraabdominal, por lo que al llenarse se eleva por encima del pubis ofreciendo acceso extraperitoneal seguro en la línea media. La complicación más frecuente es hematuria microscópica transitoria y autolimitada (~1–4%); la perforación intestinal es rara si se verifica vejiga llena.',
+        errEscenario: 'Fundamento anatomico pediatrico de la PSP y su complicacion mas frecuente',
+        errPerla: 'En <6-12 meses la vejiga es intraabdominal (asciende sobre el pubis al llenarse); la complicacion mas frecuente de la PSP es hematuria microscopica transitoria (~1-4%)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Puncion suprapubica pediatrica (HOSP-74)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-74" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "HOSP-74";
+  var SHEET_TITLE = "Puncion suprapubica pediatrica";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

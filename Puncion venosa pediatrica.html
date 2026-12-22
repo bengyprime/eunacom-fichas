@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-72" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (RCP pp. 556–560) · PALS AHA/AAP 2025 · Score DIVA · Manejo de Extravasación Pediátrica" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-72 · Punción Venosa y Acceso Venoso Periférico Pediátrico — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-72 · Proc 🧰</span>
+            <h1>Punción Venosa y Acceso Venoso Periférico (VVP) Pediátrico</h1>
+            <span class="pill pill-round tint-primary txt-primary">Realizar / Realizar / Realizar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dr. C. Scheu pp. 556–560) · PALS 2025 (PMID 41122885) · DIVA (PMID 31379251) · Extravasación (PMID 30175709 / 30616600)</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Anatomía y DIVA</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Técnica y Analgesia</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Extravasación y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor VVP / DIVA</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave:</strong> La punción venosa y canalización de vía venosa periférica (VVP) es el procedimiento invasivo más frecuente en pediatría hospitalaria. Su éxito seguro depende de <strong>4 pilares</strong>: (1) elegir el <strong>sitio y calibre (Gauge) adecuados</strong> preservando venas proximales (<span class="cloze">dorso de mano</span> 1ª línea; <span class="cloze">safena interna</span> en lactantes gorditos), (2) anticipar acceso difícil mediante el <strong>Score DIVA</strong> (<span class="cloze">≥4 pts</span> → POCUS/transiluminador precoz), (3) aplicar <strong>analgesia multimodal y técnica aséptica</strong>, y (4) respetar el límite <strong>PALS 2025</strong> en shock/PCR (<span class="cloze">60–90 s o ≤2 intentos</span> → saltar inmediato a <strong>Osteoclisis IO</strong> <code>HOSP-73</code>) y vigilar <strong>TLC horario</strong> contra extravasaciones.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Calibre RN / Lactante menor</div>
+            <div class="stat-val txt-primary"><span class="cloze">24G</span> (amarillo)</div>
+            <div class="txt-xs txt-muted">Venas finas; bajo flujo continuo</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Calibre Lactante mayor–Escolar</div>
+            <div class="stat-val txt-primary"><span class="cloze">22G</span> (azul)</div>
+            <div class="txt-xs txt-muted">Estándar hospitalización y bolos</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Adolescente / Shock / Transfusión</div>
+            <div class="stat-val txt-warning"><span class="cloze">20G–18G</span></div>
+            <div class="txt-xs txt-muted">Poiseuille: flujo ∝ <span class="cloze">r⁴/L</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Corte Score DIVA (Acceso difícil)</div>
+            <div class="stat-val txt-warning"><span class="cloze">≥4 puntos</span></div>
+            <div class="txt-xs txt-muted">&gt;50% falla 1° intento → POCUS</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ángulo inserción / avance</div>
+            <div class="stat-val txt-primary"><span class="cloze">15–30°</span></div>
+            <div class="txt-xs txt-muted">Bisel arriba; avanzar 1–2 mm tras reflujo</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Vigilancia VVP (Protocolo TLC)</div>
+            <div class="stat-val txt-success"><span class="cloze">Horaria</span></div>
+            <div class="txt-xs txt-muted">Touch · Look · Compare (apósito claro)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Límite PALS en Shock / PCR</div>
+            <div class="stat-val"><span class="cloze">60–90 s</span></div>
+            <div class="txt-xs txt-muted">Máx <span class="cloze">2 intentos</span> → Osteoclisis IO!</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Extravasación vesicante</div>
+            <div class="stat-val"><span class="cloze">DETENER YA</span></div>
+            <div class="txt-xs txt-muted">Aspirar, retirar, elevar, marcar bordes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Punción Venosa Segura)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Evalúa urgencia + Score DIVA antes de tocar al niño:</strong> ¿Está en shock descompensado o PCR? Activa cronómetro mental de <span class="cloze">60–90 segundos</span> (máx 2 intentos) y prepara <strong>Osteoclisis IO</strong> (<code>HOSP-73</code>) en paralelo. Si está estable pero tiene <strong>DIVA ≥4</strong> (venas no visibles/no palpables, &lt;1 año, ex-prematuro), pide <strong>transiluminador o POCUS</strong> desde el inicio.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Control del dolor y preparación completa:</strong> En lactantes usa <span class="cloze">sacarosa 24% VO</span> o lactancia materna 2 min antes; en punciones electivas aplica anestésico tópico (<span class="cloze">EMLA</span> 45–60 min o <span class="cloze">lidocaína liposomal 4%</span> 30 min) y permite presencia de padres/distracción. Purga llave de 3 pasos/alargador con SF antes de puncionar.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Selecciona sitio distal → proximal y Gauge apropiado:</strong> Prioriza <strong>dorso de la mano</strong> (1ª línea) o <strong>vena safena interna</strong> (1 cm anterior y superior al maléolo medial en lactantes). Usa <strong>24G</strong> en RN/lactante pequeño, <strong>22G</strong> en lactante mayor/escolar y <strong>20–18G</strong> en adolescente/reanimación (para <strong>adenosina</strong> en TPSV elige siempre acceso proximal en brazo/fosa antecubital, UC p. 560).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Técnica aséptica limpia y canalización suave:</strong> Asepsia con <span class="cloze">clorhexidina 2%</span> (dejar secar 30 s; cautela en RNPT extremo), tracción distal de la piel, punción a <strong>15–30° bisel arriba</strong>. Al ver reflujo en cámara, <strong>baja el ángulo a 5–10° y avanza 1–2 mm</strong> para ingresar la camisa de teflón antes de deslizarla; suelta ligadura y confirma permeabilidad con bolo de 2–5 mL SF.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Fijación transparente + vigilancia TLC horaria:</strong> Cubre el sitio de inserción con <strong>apósito estéril transparente</strong> (NUNCA vendas opacas sobre el punto de entrada) + férula suave si cruza articulación. Realiza evaluación <strong>TLC (Touch, Look, Compare)</strong> cada hora para detectar infiltración o extravasación en segundos.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Insistir con múltiples punciones en PCR o shock:</strong> Tras <span class="cloze">60–90 s o 2 intentos fallidos</span> en niño crítico, continuar buscando VVP retrasa adrenalina/fluidos y aumenta mortalidad → escalar inmediato a <strong>IO</strong> (UC p. 556, PALS 2025).</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Puncionar la arteria temporal superficial en cuero cabelludo:</strong> Antes de canalizar venas epicraneales en lactantes &lt;6–12 m, <strong>siempre palpar pulso</strong> y comprobar llenado centrífugo/retrógrado; si aparece sangre pulsátil rojo brillante → <span class="cloze">retirar y comprimir 5–10 min</span>!</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Ocultar el sitio de inserción con vendas opacas:</strong> Impide la inspección horaria <strong>TLC</strong> y permite que una extravasación de Ca²⁺, KCl o vasopresores progrese en silencio a <strong>necrosis cutánea o síndrome compartimental</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. No detener al instante una infusión vesicante extravasada:</strong> Ante edema, palidez, frialdad o dolor con gluconato de calcio, KCl, NaHCO₃, glucosa &gt;12,5% o vasopresores → <strong>DETENER de inmediato</strong>, aspirar suavemente si es posible, retirar, elevar y marcar bordes con plumón.</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Quemadura química por antiséptico en RN prematuro extremo:</strong> En RNPT extremos (&lt;28 sem o &lt;2 meses de piel inmadura), la <span class="cloze">clorhexidina alcohólica 2%</span> en exceso puede causar quemaduras graves → usar presentación acuosa/baja concentración o retirar excedente con SF estéril.</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Elegir catéter largo y fino para reanimación con volumen:</strong> Por la <strong>Ley de Poiseuille (Q ∝ r⁴/L)</strong>, duplicar el radio multiplica el flujo <span class="cloze">16 veces</span> → en shock hemorrágico o transfusión rápida usar siempre el catéter <strong>más corto y grueso</strong> posible.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ANATOMÍA, POISEUILLE Y DIVA ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Anatomía y Selección de Sitios Venosos Pediátricos por Edad</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sitio Anatómico</th>
+                <th>Edad / Indicación Ideal</th>
+                <th>Ventajas Clave</th>
+                <th>Precauciones / Trampas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="txt-primary">Dorso de la mano</strong><br>(Arco venoso dorsal)</td>
+                <td><strong>1ª línea en todas las edades</strong> (RN a adolescentes) para mantención EV.</td>
+                <td>Preserva venas proximales intactas; lejos de arterias mayores; fácil inspección TLC.</td>
+                <td>Requiere fijación suave con férula en lactantes móviles; evitar metacarpianas muy finas para vesicantes.</td>
+              </tr>
+              <tr>
+                <td><strong>Antebrazo</strong><br>(Venas cefálica / basílica)</td>
+                <td>Preescolares, escolares y adolescentes (infusión prolongada y fármacos irritantes).</td>
+                <td>Venas rectas de buen calibre, no cruzan articulaciones → menor riesgo de acodamiento/infiltración.</td>
+                <td>En lactantes suele haber abundante tejido adiposo subcutáneo (apoyarse con transiluminador/POCUS).</td>
+              </tr>
+              <tr>
+                <td><strong>Fosa antecubital</strong><br>(Mediana cubital / cefálica)</td>
+                <td><strong>Toma de exámenes</strong>, urgencias, contraste TAC y bolo rápido de <span class="cloze">adenosina</span> (UC p. 560).</td>
+                <td>Gran calibre, rápida ubicación y corta distancia al corazón (ideal para fármacos de vida media ultracorta).</td>
+                <td>Incómoda para mantención prolongada por flexión del codo; mayor riesgo de infiltración oculta (arteria braquial y nervio mediano vecinos!).</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-success">Vena safena interna</strong><br>(Tobillo medial)</td>
+                <td><strong>Gran aliada en lactantes "gorditos"</strong> (&lt;2 años) con brazos difíciles.</td>
+                <td>Trayecto anatómico constante: <span class="cloze">1 cm anterior y superior al maléolo medial</span>; fácil de palpar aunque no se vea!</td>
+                <td>Evitar si deambula o sospecha trauma abdominal/pélvico grave; inmovilizar tobillo sin comprimir irrigación distal.</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-warning">Venas epicraneales</strong><br>(Temporal / frontal / auricular post.)</td>
+                <td>Recurso de rescate en <strong>lactantes &lt;6–12 meses</strong> sin accesos en extremidades.</td>
+                <td>Visibles y superficiales; no limitan movimiento de brazos ni piernas.</td>
+                <td><strong>¡PELIGRO ARTERIAL!</strong> Siempre <strong>palpar pulso</strong> y vaciar vena para verificar llenado desde cefálico a caudal (no confundir con <span class="cloze">arteria temporal superficial</span>!). Impacto emocional familiar (explicar antes de rasurar si se requiere).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Ley de Poiseuille y Selección de Calibre (Gauge) Pediátrico</div>
+        <div class="box-tint tint-primary">
+          <strong>Física del flujo vascular:</strong> Según la <strong>Ley de Poiseuille</strong>, el flujo laminar es <code>Q = (π · ΔP · r⁴) / (8 · η · L)</code>. El <strong>radio elevado a la 4ª potencia</strong> domina sobre la longitud → un catéter <strong>corto y grueso</strong> (ej. 18–20G corto) entrega flujos muy superiores a un catéter central largo del mismo calibre; fundamental en reanimación y transfusión!
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Calibre (Color)</th>
+                <th>Flujo Aprox.</th>
+                <th>Población Objetivo</th>
+                <th>Uso Clínico Principal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="txt-warning">24G · Amarillo</strong></td>
+                <td>~20–24 mL/min</td>
+                <td><strong>Recién nacidos y lactantes pequeños</strong> (&lt;6–12 m) o venas muy frágiles.</td>
+                <td>Hidratación de mantención, antibióticos EV, infusiones continuas lentas (acepta transfusión lenta de GR en RN).</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-primary">22G · Azul</strong></td>
+                <td>~35–40 mL/min</td>
+                <td><strong>Lactantes mayores, preescolares y escolares</strong> (caballo de batalla pediátrico).</td>
+                <td>Bolos de cristaloides, antibióticos, hemoderivados y mayoría de hospitalizaciones pediátricas.</td>
+              </tr>
+              <tr>
+                <td><strong>20G · Rosado</strong></td>
+                <td>~60–65 mL/min</td>
+                <td><strong>Escolares mayores y adolescentes</strong>; urgencias y pabellón.</td>
+                <td>Reanimación rápida con volumen, contraste TAC inyector automático (menor riesgo extravasación que 24G), transfusión rápida.</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-success">18G · Verde</strong></td>
+                <td>~95–105 mL/min</td>
+                <td><strong>Adolescentes</strong> en trauma grave, shock hemorrágico o cirugía mayor.</td>
+                <td>Reposición masiva de fluidos y hemoderivados en emergencia.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Predicción de Acceso Venoso Difícil: Score DIVA y Evidencia en Urgencia (PMID 31379251)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Score DIVA Pediátrico (4–5 Variables)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Vena NO visible</strong> (tras torniquete): <span class="cloze">+2 pts</span></li>
+              <li><strong>Vena NO palpable</strong> (tras torniquete): <span class="cloze">+2 pts</span></li>
+              <li><strong>Edad:</strong> &lt;1 año = <span class="cloze">+3 pts</span> · 1–2 años = <span class="cloze">+1 pt</span> · ≥3 años = 0 pts</li>
+              <li><strong>Antecedente de prematurez:</strong> <span class="cloze">+3 pts</span></li>
+              <li><strong>Tono de piel oscuro</strong> (versión 5 variables): <strong>+1 pt</strong></li>
+              <li><strong>Interpretación:</strong> Puntaje <span class="cloze">≥4 puntos</span> predice <strong>&gt;50% probabilidad de falla</strong> en el 1° intento → activar precozmente <strong>POCUS / transiluminador / operador experto</strong>!</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Factores de Riesgo en Urgencia Pediátrica (PMID 31379251)</div>
+            <ul style="margin-top:4px;">
+              <li>En cohorte de urgencia pediátrica (n=925), el acceso difícil (&gt;1 intento) ocurrió en <span class="cloze">8,32%</span> de los pacientes.</li>
+              <li>Predictores independientes significativos: <strong>menor edad</strong> (OR 0,91 por año) e <strong>historia de prematurez</strong> (OR <span class="cloze">2,31</span>).</li>
+              <li>Otros FR clínicos que cambian conducta: deshidratación/vasoconstricción periférica, obesidad, edema, hospitalizaciones previas múltiples y enfermedad crónica/oncológica → <strong>nunca hacer "punciones ciegas repetidas"</strong> (máx 2 intentos por operador!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TÉCNICA Y ANALGESIA ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Control Multimodal del Dolor Procedimental (Estándar UC / Pediatría Amigable)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Medidas No Farmacológicas (Aplicar en TODOS los niños)</div>
+            <ul>
+              <li><strong>Lactantes &lt;6–12 meses:</strong> <span class="cloze">sacarosa 24% VO</span> (0,5–2 mL en chupete/jeringa 2 min antes) o <strong>lactancia materna directa</strong> durante la punción (analgesia probada y segura).</li>
+              <li><strong>Preescolares y escolares:</strong> presencia activa de padres/cuidadores (posición de confort sentado en regazo si estable), explicación honesta adaptada a la edad, distracción activa (burbujas, videos, respiración profunda).</li>
+              <li><strong>Confort ambiental:</strong> tibiar la extremidad previamente (vasodilatación local), evitar sujeción brusca y hablar con calma.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Anestesia Tópica en Procedimientos Electivos</div>
+            <ul>
+              <li><strong>EMLA (lidocaína 2,5% + prilocaína 2,5%):</strong> aplicar bajo apósito oclusivo <span class="cloze">45–60 min antes</span>. <strong>Precaución:</strong> riesgo de <span class="cloze">metahemoglobinemia</span> por prilocaína en RN/lactantes &lt;3 meses o uso en áreas extensas/piel dañada!</li>
+              <li><strong>Lidocaína liposomal 4% (LMX4):</strong> inicio más rápido (<span class="cloze">30 min</span>), sin prilocaína (menor riesgo de metahemoglobinemia) y menor vasoconstricción local.</li>
+              <li><strong>Sprays fríos (vapocoolant):</strong> efecto inmediato en escolares/adolescentes (efecto breve, no usar en RN/lactantes).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Técnica Aséptica Paso a Paso de Instalación de VVP</div>
+        <div class="stack-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Preparación de insumos:</strong> Lavado clínico de manos, guantes de procedimiento, 2 catéteres del Gauge elegido, ligadura pediátrica, clorhexidina 2%, gasas, alargador/llave de 3 pasos <strong>ya purgado con SF 0,9%</strong>, jeringa 5 mL con SF, apósito estéril transparente, telas cortadas y férula acolchada si corresponde.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Localización e inmovilización segura:</strong> Aplicar ligadura suave proximal (sin abolir pulso arterial!) y palpar trayectoria venosa elástica y recta. En lactantes usar <strong>transiluminador LED frío</strong> (nunca fuentes que quemen!) o <strong>POCUS</strong> lineal de alta frecuencia si DIVA ≥4.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Asepsia cutánea:</strong> Limpiar con <span class="cloze">clorhexidina 2%</span> (en alcohol 70% para niños mayores; precaución/acuosa en RNPT extremo) y <strong>esperar secado completo (~30 segundos)</strong> sin soplar ni volver a palpar el punto de punción.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Tracción de piel e inserción:</strong> Con la mano no dominante <strong>traccionar firmemente la piel hacia distal</strong> (fija la vena para evitar que "ruede"). Puncionar con <strong>bisel hacia arriba</strong> en ángulo de <span class="cloze">15–30°</span> (más plano en venas muy superficiales de RN).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>El milímetro decisivo tras el reflujo:</strong> Al observar <strong>reflujo de sangre</strong> en la cámara, <strong>NO deslizar el teflón inmediatamente</strong> (solo entró la punta metálica!). Bajar el ángulo a <span class="cloze">5–10°</span> y <strong>avanzar 1–2 mm adicionales</strong> para introducir el borde del catéter de teflón dentro del lumen; recién entonces deslizar suavemente la camisa de teflón manteniendo fijo el mandril metálico.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">6</span>
+            <div><strong>Retiro de guía, prueba de permeabilidad y fijación:</strong> <strong>Soltar la ligadura</strong>, comprimir suavemente la vena proximal a la punta del catéter, retirar la guía metálica (desechar de inmediato en caja cortopunzante!), conectar el alargador purgado y administrar <strong>bolo de prueba de 2–5 mL SF</strong> palpando que NO haya resistencia ni aumento de volumen. Fijar con <strong>apósito transparente estéril</strong> dejando visible el sitio de inserción y rotular fecha, hora, calibre y operador.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Reglas Prácticas de Toma de Muestras Venosas (Sin Hemólisis ni Contaminación)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Evitar Hemólisis y Pseudohiperkalemia</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Tiempo de torniquete:</strong> retirar o aflojar en cuanto fluye la sangre (<span class="cloze">&lt;60 segundos</span> → torniquete prolongado eleva K⁺, lactato y hemoconcentra!).</li>
+              <li><strong>Succión suave:</strong> evitar jeringas grandes (&gt;5 mL) o tracción brusca en agujas 24G; dejar caer gota a gota si es necesario o usar mariposa 23G.</li>
+              <li><strong>Orden de tubos estándar:</strong> (1) <strong>Hemocultivos</strong> (primero y máxima asepsia!), (2) Celeste (citrato/coagulación — llenar exacto hasta la marca!), (3) Rojo/Amarillo (bioquímica), (4) Verde (heparina), (5) Lila (EDTA/hemograma).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Precauciones en Pacientes Especiales</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Trombocitopenia / Hemofilia / Coagulopatía:</strong> evitar venas profundas; preferir dorso de mano con compresión firme continua <span class="cloze">5–10 minutos</span> post-retiro.</li>
+              <li><strong>No tomar muestras desde una VVP con infusión activa</strong> de glucosa, K⁺ o antibióticos sin protocolo validado (falsos resultados graves por dilución/contaminación!).</li>
+              <li><strong>Límite humano:</strong> en paciente estable, cada operador realiza máximo <span class="cloze">2 intentos</span>; si falla, cambiar de operador o escalar a POCUS/equipo vascular.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: EXTRAVASACIÓN Y COMPLICACIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Vigilancia Horaria TLC y Diferencia entre Infiltración y Extravasación</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Protocolo TLC (Horario en Toda Infusión EV Pediátrica)</div>
+            <ul>
+              <li><strong>T — Touch (Tocar):</strong> palpar sitio y zona proximal buscando <span class="cloze">frialdad, induración, tensión o dolor</span>.</li>
+              <li><strong>L — Look (Mirar):</strong> inspeccionar a través del <strong>apósito transparente</strong> (nunca cubierto con venda opaca!) buscando eritema, palidez, blanqueamiento, fuga o flictenas.</li>
+              <li><strong>C — Compare (Comparar):</strong> comparar simetría, volumen y llenado capilar con la <strong>extremidad contralateral</strong>!</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Infiltración vs Extravasación (PMID 30175709 / 30616600)</div>
+            <ul>
+              <li><strong>Infiltración:</strong> fuga accidental de solución <strong>NO vesicante</strong> (ej. SF 0,9%, suero glucosalino isotónico) al espacio perivascular → edema local, usualmente resuelve con retiro y elevación.</li>
+              <li><strong>Extravasación:</strong> fuga accidental de fármaco <strong>VESICANTE</strong> (pH extremo, hiperosmolaridad &gt;600–900 mOsm/L o vasoconstrictor) capaz de causar <strong>isquemia, ampollas, necrosis tisular y síndrome compartimental</strong>!</li>
+              <li><strong>Contraste radiológico TAC (PMID 37991500):</strong> incidencia pediátrica ~<span class="cloze">0,3%</span> (11/3.638), pero puede producir lesión severa o síndrome compartimental si se usa inyector a alta presión en catéter distal/fino.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Protocolo de Acción Inmediata ante Extravasación en 5 Pasos (PMID 30175709 / 30616600)</div>
+        <div class="stack-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong class="txt-error">DETENER la infusión al instante</strong> y desconectar la línea (NO hacer flush con SF a través del catéter extravasado → empuja aún más vesicante al tejido!).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Aspirar suavemente y retirar catéter:</strong> Con una jeringa pequeña estéril intentar <span class="cloze">aspirar suavemente</span> el remanente de fármaco antes de retirar la VVP (salvo protocolo específico que requiera administrar antídoto por el mismo catéter), y luego retirar sin comprimir el tejido.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Elevar la extremidad</strong> por sobre el nivel del corazón para disminuir edema hidrostático y mejorar retorno venoso.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Marcar bordes y documentar:</strong> Delimitar el perímetro exacto del edema/eritema/palidez con <span class="cloze">plumón indeleble</span>, registrar hora, fármaco, concentración, volumen estimado, estado neurovascular distal y reevaluar seriadamente.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Terapia específica / Antídoto e Interconsulta precoz:</strong> Aplicar antídoto según agente (tabla abajo) o <strong>técnica de irrigación salina (saline flush-out)</strong> cuando corresponda, y activar evaluación urgente por <strong>Cirugía Plástica / Cirugía Pediátrica</strong> ante palidez persistente, flictenas, necrosis, alteración perfusión o sospecha de síndrome compartimental!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Matriz de Vesicantes Pediátricos y Manejo Específico</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Grupo / Fármaco Vesicante</th>
+                <th>Mecanismo de Daño</th>
+                <th>Antídoto / Medida Local Específica</th>
+                <th>Compresa y Criterios Cirugía</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="txt-error">Vasopresores</strong><br>(Adrenalina, Noradrenalina, Dopamina)</td>
+                <td>Vasoconstricción alfa-adrenérgica extrema → isquemia y necrosis cutánea rápida.</td>
+                <td><span class="cloze">Fentolamina</span> SC infiltrada en múltiples puntos del área pálida (0,1–0,2 mg/kg, máx 5 mg; dilución 0,5–1 mg/mL) dentro de &lt;12 h (o nitroglicerina tópica 2% si no disponible).</td>
+                <td><strong>Compresa TIBIA</strong> (vasodilatación; ¡NUNCA fría!). Avisar Cirugía si persiste palidez/cianosis.</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-warning">Hiperosmolares / Electrolitos</strong><br>(Gluconato de Ca²⁺, KCl, NaHCO₃, Glucosa &gt;12,5%, NPT)</td>
+                <td>Daño osmótico celular, precipitación cálcica (calcinosis cutis) y pH alcalino/ácido.</td>
+                <td><span class="cloze">Hialuronidasa</span> SC (15–150 U en 5 alícuotas alrededor del borde, ideal &lt;60 min) para dispersar el agente y/o <strong>irrigación salina (flush-out)</strong> (PMID 30175709 / 30616600).</td>
+                <td>Elevación + compresa tibia o fría según protocolo local (evitar frío prolongado en RN). Cirugía si flictenas o lesión grado 3–4.</td>
+              </tr>
+              <tr>
+                <td><strong>Antimicrobianos / Otros</strong><br>(Vancomicina, Aciclovir, Fenitoína, Contraste TAC)</td>
+                <td>pH extremo (vancomicina ácido; aciclovir/fenitoína muy alcalinos) o volumen a presión.</td>
+                <td>Retiro inmediato, elevación, considerar hialuronidasa en extravasación severa no vasopresora y analgesia; contraste TAC voluminoso: vigilancia compartimental (PMID 37991500).</td>
+                <td>Compresa tibia (fenitoína/alcalinos) o fría suave (contraste/inflamación). <strong>Evaluación neurovascular c/15–30 min</strong>!</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-error">Citotóxicos / Quimioterapia</strong><br>(Antraciclinas, alcaloides de la vinca)</td>
+                <td>Necrosis progresiva profunda (unión a ADN o daño microtubular).</td>
+                <td>Activar de inmediato <strong>protocolo oncológico institucional</strong> (dexrazoxano EV en antraciclinas; hialuronidasa + calor en vincristina).</td>
+                <td>Interconsulta <strong>Cirugía Plástica + Oncología</strong> inmediata. Administrar siempre por CVC/catéter implantable!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">4. Criterios de Retiro y Prevención de Complicaciones</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Cuándo Retirar una VVP en Pediatría</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Regla pediátrica moderna:</strong> <strong>NO reemplazar rutinariamente cada 72–96 h</strong> si funciona bien y sin inflamación; retirar por <strong>indicación clínica</strong> (dolor, eritema/flebitis, induración, fuga, obstrucción o fin de necesidad EV).</li>
+              <li><strong>Escalamiento a CVC / PICC:</strong> si se requieren infusiones prolongadas (&gt;5–7 d), NPT hiperosmolar (&gt;900 mOsm/L), glucosa &gt;12,5%, vasopresores continuos o quimioterapia vesicante!</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Punción Arterial Accidental (Qué Hacer)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Signos de alarma:</strong> sangre <span class="cloze">rojo brillante pulsátil</span>, reflujo que empuja el émbolo de la jeringa o palidez distal súbita al inyectar.</li>
+              <li><strong>Conducta:</strong> <strong>NO inyectar fármacos</strong> (riesgo espasmo/necrosis distal grave), retirar inmediatamente el catéter y aplicar <strong>compresión firme directa 5–10 minutos</strong> verificando pulso y llene capilar distal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Calibre VVP / Score DIVA &amp; Manejo de Extravasación</div>
+          <div class="seg-group">
+            <button id="btnModeDiva" type="button" class="btn-active">A. Sitio, Calibre y Score DIVA</button>
+            <button id="btnModeExt" type="button">B. Manejo de Extravasación</button>
+          </div>
+        </div>
+
+        <!-- MODO A: CALIBRE, SITIO Y SCORE DIVA -->
+        <div id="modeDivaBox" class="stack-sm">
+          <div class="grid grid-2">
+            <div>
+              <label class="fw-semi">Grupo Etario</label>
+              <select id="vvpEdad">
+                <option value="rn">Recién nacido (&lt;1 mes)</option>
+                <option value="lact_m" selected>Lactante menor (1–11 meses)</option>
+                <option value="lact_g">Lactante mayor (1–2 años)</option>
+                <option value="preesc">Preescolar (3–5 años)</option>
+                <option value="esc">Escolar (6–11 años)</option>
+                <option value="adol">Adolescente (≥12 años)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Escenario Clínico / Urgencia</label>
+              <select id="vvpUrg">
+                <option value="electivo" selected>Estable / Hospitalización / Exámenes</option>
+                <option value="urgencia">Urgencia moderada (deshidratación / ATB precoz)</option>
+                <option value="shock_pcr">EMERGENCIA: Shock descompensado o PCR (PALS 2025)</option>
+                <option value="adenosina">TPSV estable que requiere Adenosina EV (UC p. 560)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Variables Score DIVA (Difficult Intravenous Access)</div>
+            <div class="grid grid-2">
+              <label class="check-row"><input id="divaNoVis" type="checkbox" /><span>Vena <strong>NO visible</strong> tras torniquete (+2 pts)</span></label>
+              <label class="check-row"><input id="divaNoPalp" type="checkbox" /><span>Vena <strong>NO palpable</strong> tras torniquete (+2 pts)</span></label>
+              <label class="check-row"><input id="divaPrem" type="checkbox" /><span>Antecedente de <strong>prematurez</strong> (+3 pts; OR 2,31)</span></label>
+              <label class="check-row"><input id="divaPiel" type="checkbox" /><span><strong>Tono de piel oscuro</strong> (+1 pt, versión 5 var.)</span></label>
+            </div>
+          </div>
+
+          <div id="vvpTiles" class="grid grid-4"></div>
+          <div id="vvpPlan" class="box-tint tint-primary stack-sm"></div>
+        </div>
+
+        <!-- MODO B: DECISOR EXTRAVASACIÓN -->
+        <div id="modeExtBox" class="stack-sm hidden">
+          <div class="grid grid-2">
+            <div>
+              <label class="fw-semi">Fármaco / Solución Extravasada</label>
+              <select id="extDrug">
+                <option value="isotono">Solución isotónica no vesicante (SF 0,9%, SG 5%)</option>
+                <option value="vasopresor" selected>Vasopresor (Adrenalina, Noradrenalina, Dopamina)</option>
+                <option value="calcio_hiper">Gluconato Ca²⁺, KCl, NaHCO₃, Glucosa &gt;12,5% o NPT</option>
+                <option value="vanco_acicl">Vancomicina, Aciclovir o Fenitoína EV</option>
+                <option value="contraste">Contraste yodado TAC (bomba a presión)</option>
+              </select>
+            </div>
+            <div class="subcard">
+              <div class="fw-bold txt-error">Signos de Alarma Locales / Neurovasculares</div>
+              <label class="check-row"><input id="extBlanco" type="checkbox" /><span>Piel pálida/blanquecina, fría o llene capilar distal &gt;3 s</span></label>
+              <label class="check-row"><input id="extAmpolla" type="checkbox" /><span>Flictenas, ampollas, piel violácea o esfacelo</span></label>
+              <label class="check-row"><input id="extTenso" type="checkbox" /><span>Compartimento tenso, dolor desproporcionado o pulso distal débil</span></label>
+            </div>
+          </div>
+
+          <div id="extTiles" class="grid grid-4"></div>
+          <div id="extPlan" class="box-tint tint-error stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC vs EUNACOM / PALS 2025 / Evidencia Clínica</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto de Decisión</th>
+                <th class="only-uc">Criterio Manual Pediatría UC (pp. 556–560)</th>
+                <th class="only-eunacom">Actualización EUNACOM / PALS 2025 / Evidencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Límite de intentos VVP en PCR o Shock</strong></td>
+                <td class="only-uc">Dr. C. Scheu (p. 556): ante la dificultad del acceso venoso en niños en PCR, <strong>plantear rápidamente acceso intraóseo</strong> si no se logra VVP de manera rápida (adrenalina &lt;5 min, p. 557).</td>
+                <td class="only-eunacom"><strong>PALS AHA/AAP 2025 (<code>PMID 41122885</code>) / EUNACOM:</strong> regla operativa estricta de <strong>máximo 60–90 segundos o 2 intentos</strong> de VVP → escalar de inmediato a <strong>Osteoclisis IO</strong> (<code>HOSP-73</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Sitio VVP para Adenosina en TPSV</strong></td>
+                <td class="only-uc">Manual UC p. 560: administrar <strong>adenosina (0,1 mg/kg, máx 6 mg; 2ª dosis 0,2 mg/kg, máx 12 mg)</strong> en bolo rápido por acceso venoso <strong>cerca del corazón (cuello o brazos)</strong> por vida media de ~5 s.</td>
+                <td class="only-eunacom"><strong>EUNACOM / PALS 2025:</strong> usar fosa antecubital / extremidad superior con técnica de doble jeringa (llave 3 pasos: adenosina rápida + flush inmediato 5–10 mL SF); evitar venas del pie/safena si hay acceso superior.</td>
+              </tr>
+              <tr>
+                <td><strong>Acceso difícil en niño estable (DIVA)</strong></td>
+                <td class="only-uc">Enfoque pediátrico humanizado UC: minimizar punciones traumáticas, preparar adecuadamente, involucrar a los padres y escalar a experto oportunamente.</td>
+                <td class="only-eunacom"><strong>Evidencia Urgencia Pediátrica (<code>PMID 31379251</code>):</strong> 8,3% presenta acceso difícil (OR 2,31 si prematurez; menor edad). Con <strong>Score DIVA ≥4</strong> (&gt;50% falla) usar precozmente <strong>POCUS / transiluminador</strong> y tope de 2 intentos/operador.</td>
+              </tr>
+              <tr>
+                <td><strong>Asepsia cutánea en RNPT extremo vs niño mayor</strong></td>
+                <td class="only-uc">Asepsia rigurosa con clorhexidina 2% previo a punción venosa o hemocultivos para prevenir bacteriemia intrahospitalaria.</td>
+                <td class="only-eunacom"><strong>Seguridad Neonatal / EUNACOM:</strong> en niños mayores clorhexidina alcohólica 2% con secado 30 s; en <strong>RNPT extremos (&lt;28 sem)</strong> precaución estricta por quemadura química (usar acuosa/baja concentración o limpiar excedente con SF estéril).</td>
+              </tr>
+              <tr>
+                <td><strong>Control del dolor en punción venosa electiva</strong></td>
+                <td class="only-uc">Integrar analgesia no farmacológica (lactancia/sacarosa, presencia parental) y tópica (EMLA / lidocaína) como estándar de calidad en pediatría UC.</td>
+                <td class="only-eunacom"><strong>EUNACOM / Perla de seguridad:</strong> recordar que <strong>EMLA</strong> requiere 45–60 min y contiene prilocaína (riesgo de <strong>metahemoglobinemia en &lt;3 meses</strong>); preferir sacarosa 24% / lactancia en lactantes pequeños o lidocaína liposomal 4% (30 min).</td>
+              </tr>
+              <tr>
+                <td><strong>Fijación y manejo de extravasación vesicante</strong></td>
+                <td class="only-uc">Inspección permanente del sitio de inserción y protocolo de detención inmediata ante signos de infiltración en hospitalizados.</td>
+                <td class="only-eunacom"><strong>Revisiones UK NHS / HTA (<code>PMID 30175709</code>, <code>PMID 30616600</code>):</strong> apósito transparente + vigilancia <strong>TLC horaria</strong>; ante extravasación: detener, aspirar, retirar, elevar, marcar bordes + <strong>fentolamina</strong> (vasopresores) o <strong>hialuronidasa / flush-out salino</strong> (Ca²⁺/hiperosmolares).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> AHA/AAP 2025 PALS Guidelines <em>Circulation</em> 2025 (<code>PMID 41122885</code>) · Difficult IV Access in Pediatric ED <em>J Vasc Access</em> 2020 (<code>PMID 31379251</code>) · Extravasation Injuries Scoping Review &amp; Survey <em>Health Technol Assess</em> 2018 (<code>PMID 30175709</code>) &amp; <em>BMC Pediatr</em> 2019 (<code>PMID 30616600</code>) · Pediatric CT Contrast Extravasation <em>Pediatr Radiol</em> 2024 (<code>PMID 37991500</code>) · Manual de Pediatría UC 3ª Ed. (2024) pp. 556–560.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Calibrados (HOSP-72 · Proc 🧰)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeDiva = document.getElementById('btnModeDiva');
+    const btnModeExt = document.getElementById('btnModeExt');
+    const modeDivaBox = document.getElementById('modeDivaBox');
+    const modeExtBox = document.getElementById('modeExtBox');
+    btnModeDiva.addEventListener('click', () => {
+      btnModeDiva.classList.add('btn-active'); btnModeExt.classList.remove('btn-active');
+      modeDivaBox.classList.remove('hidden'); modeExtBox.classList.add('hidden');
+    });
+    btnModeExt.addEventListener('click', () => {
+      btnModeExt.classList.add('btn-active'); btnModeDiva.classList.remove('btn-active');
+      modeExtBox.classList.remove('hidden'); modeDivaBox.classList.add('hidden');
+    });
+
+    function calcVvp() {
+      const edad = document.getElementById('vvpEdad').value;
+      const urg = document.getElementById('vvpUrg').value;
+      const noVis = document.getElementById('divaNoVis').checked ? 2 : 0;
+      const noPalp = document.getElementById('divaNoPalp').checked ? 2 : 0;
+      const prem = document.getElementById('divaPrem').checked ? 3 : 0;
+      const piel = document.getElementById('divaPiel').checked ? 1 : 0;
+
+      let agePts = 0;
+      if (edad === 'rn' || edad === 'lact_m') agePts = 3;
+      else if (edad === 'lact_g') agePts = 1;
+      const diva = agePts + noVis + noPalp + prem + piel;
+
+      let gauge = '22G (Azul)';
+      let sitio = 'Dorso de mano / Antebrazo';
+      if (edad === 'rn') { gauge = '24G (Amarillo)'; sitio = 'Dorso mano / Safena interna / Epicraneal'; }
+      else if (edad === 'lact_m') { gauge = '24G (o 22G si urg.)'; sitio = 'Dorso mano / Safena interna (1 cm ant-sup maléolo)'; }
+      else if (edad === 'lact_g') { gauge = '22G (o 24G)'; sitio = 'Dorso mano / Safena interna'; }
+      else if (edad === 'preesc' || edad === 'esc') { gauge = '22G (o 20G shock)'; sitio = 'Dorso mano / Antebrazo (cefálica)'; }
+      else if (edad === 'adol') { gauge = urg === 'shock_pcr' ? '18G–20G (Verde/Rosa)' : '20G (o 22G)'; sitio = 'Antebrazo / Fosa antecubital'; }
+
+      if (urg === 'adenosina') {
+        sitio = 'Fosa antecubital / Brazo (PROXIMAL)';
+        if (edad === 'lact_m' || edad === 'rn') gauge = '24G–22G proximal';
+      } else if (urg === 'shock_pcr' && (edad === 'preesc' || edad === 'esc')) {
+        gauge = '20G–22G (corto/grueso)';
+      }
+
+      const divaAlto = diva >= 4;
+      let lim = divaAlto ? 'POCUS / Transiluminador YA' : 'Máx 2 intentos / operador';
+      let boxCls = 'tint-primary';
+      let limCls = divaAlto ? 'txt-warning' : 'txt-success';
+      const lines = [];
+
+      if (urg === 'shock_pcr') {
+        lim = '60–90 s o ≤2 intentos → IO!';
+        limCls = 'txt-error';
+        boxCls = 'tint-error';
+        lines.push('<strong>🚨 REGLA CRÍTICA PALS 2025 (PMID 41122885 / UC p. 556):</strong> límite estricto de <strong>60–90 segundos o máximo 2 intentos</strong> de VVP. Si falla, escalar <strong>DE INMEDIATO a Osteoclisis / Acceso Intraóseo</strong> (<code>HOSP-73</code>) para no retrasar adrenalina (&lt;5 min) ni cristaloides.');
+        lines.push(`<strong>Ley de Poiseuille (Q ∝ r⁴/L):</strong> priorizar el catéter más corto y grueso factible (${gauge}) en sitio accesible sin interrumpir compresiones.`);
+      } else if (urg === 'adenosina') {
+        boxCls = 'tint-warning';
+        lines.push('<strong>⚡ ACCESO PARA ADENOSINA (Manual UC p. 560):</strong> elegir siempre una vena <strong>lo más cercana al corazón posible (fosa antecubital / brazo)</strong> porque la vida media de la adenosina es de ~5 segundos.');
+        lines.push('<strong>Técnica:</strong> conectar llave de 3 pasos con 2 jeringas (adenosina 0,1 mg/kg máx 6 mg + flush rápido 5–10 mL SF inmediatamente detrás) y monitorizar trazado ECG continuo.');
+      } else {
+        if (divaAlto) {
+          boxCls = 'tint-warning';
+          lines.push(`<strong>⚠️ SCORE DIVA ALTO (${diva} pts ≥ 4 · PMID 31379251):</strong> probabilidad de falla &gt;50% al 1° intento. <strong>NO realizar punciones ciegas repetidas</strong>; solicitar precozmente <strong>ecografía POCUS, transiluminador frío o enfermera/médico experto</strong>.`);
+        } else {
+          boxCls = 'tint-success';
+          lines.push(`<strong>✅ SCORE DIVA BAJO (${diva} pts &lt; 4):</strong> buen pronóstico de canalización periférica convencional (máx 2 intentos por operador antes de escalar).`);
+        }
+      }
+
+      if (edad === 'rn' || edad === 'lact_m') {
+        lines.push('<strong>Analgesia y seguridad lactante:</strong> ofrecer <strong>sacarosa 24% VO o lactancia materna</strong> 2 min antes. Evitar EMLA en &lt;3 meses (metahemoglobinemia por prilocaína) y tener cautela con clorhexidina alcohólica 2% en RNPT extremos (quemadura química).');
+        lines.push('<strong>Si usas vena epicraneal:</strong> palpar pulso y comprobar dirección de flujo retrógrado para <strong>NO puncionar arteria temporal superficial</strong>.');
+      } else {
+        lines.push('<strong>Analgesia y fijación:</strong> en procedimiento electivo considerar <strong>EMLA (45–60 min) o lidocaína liposomal 4% (30 min)</strong> + presencia de padres/distracción. Fijar siempre con <strong>apósito transparente</strong> para vigilancia horaria TLC.');
+      }
+
+      document.getElementById('vvpTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Calibre Sugerido</div><div class="stat-val txt-primary">${gauge}</div><div class="txt-muted">Según edad/flujo</div></div>
+        <div class="stat-tile"><div class="txt-muted">Sitio Preferente</div><div class="stat-val txt-primary">${sitio}</div><div class="txt-muted">Distal → proximal</div></div>
+        <div class="stat-tile"><div class="txt-muted">Score DIVA Total</div><div class="stat-val ${divaAlto ? 'txt-warning' : 'txt-success'}">${diva} pts</div><div class="txt-muted">${divaAlto ? '≥4 = Acceso difícil' : '<4 = Riesgo estándar'}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Regla de Escalamiento</div><div class="stat-val ${limCls}">${lim}</div><div class="txt-muted">Seguridad clínica</div></div>
+      `;
+      const plan = document.getElementById('vvpPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">🩺 CONDUCTA PROCEDIMENTAL VVP</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcExt() {
+      const drug = document.getElementById('extDrug').value;
+      const blanco = document.getElementById('extBlanco').checked;
+      const ampolla = document.getElementById('extAmpolla').checked;
+      const tenso = document.getElementById('extTenso').checked;
+
+      let sev = 'Moderada (Vesicante)';
+      let sevCls = 'txt-warning';
+      let boxCls = 'tint-warning';
+      let antidoto = 'Según agente';
+      let ic = 'Vigilancia TLC estricta';
+      const lines = [
+        '<strong>1. DETENER infusión al instante</strong> (no hacer flush con SF por el catéter extravasado!).',
+        '<strong>2. Aspirar suavemente</strong> con jeringa pequeña si es posible y luego retirar el catéter sin presionar el tejido.',
+        '<strong>3. Elevar extremidad</strong> sobre nivel cardíaco y <strong>marcar bordes con plumón indeleble</strong> (registrar hora, volumen y estado neurovascular).'
+      ];
+
+      if (drug === 'isotono') {
+        sev = 'Infiltración Leve';
+        sevCls = 'txt-success';
+        boxCls = 'tint-success';
+        antidoto = 'No requiere antídoto';
+        lines.push('<strong>Solución NO vesicante:</strong> usualmente autolimitada tras retiro, elevación y compresa tibia/fresca suave según confort.');
+      } else if (drug === 'vasopresor') {
+        sev = 'ALTA — Riesgo Isquemia';
+        sevCls = 'txt-error';
+        boxCls = 'tint-error';
+        antidoto = 'Fentolamina SC + Tibio';
+        ic = 'Cirugía si persiste palidez';
+        lines.push('<strong>Antídoto específico (vasopresores):</strong> infiltrar <strong>Fentolamina SC</strong> (0,1–0,2 mg/kg, máx 5 mg, en dilución 0,5–1 mg/mL) en varios puntos del área pálida dentro de &lt;12 h (o nitroglicerina tópica 2% si no disponible). Aplicar <strong>compresa TIBIA</strong> (¡NUNCA fría!).');
+      } else if (drug === 'calcio_hiper') {
+        sev = 'ALTA — Vesicante Osmótico';
+        sevCls = 'txt-error';
+        boxCls = 'tint-error';
+        antidoto = 'Hialuronidasa / Flush-out';
+        ic = 'Cirugía Plástica precoz';
+        lines.push('<strong>Manejo vesicante cálcico/hiperosmolar (PMID 30175709 / 30616600):</strong> considerar <strong>Hialuronidasa SC</strong> (15–150 U en 5 alícuotas perilesionales, ideal &lt;60 min) y/o <strong>técnica de irrigación salina (saline flush-out)</strong> según protocolo institucional.');
+      } else if (drug === 'vanco_acicl') {
+        sev = 'Moderada–Alta (pH extremo)';
+        sevCls = 'txt-warning';
+        boxCls = 'tint-warning';
+        antidoto = 'Hialuronidasa si severa';
+        ic = 'Reevaluar c/30 min';
+        lines.push('<strong>Daño por pH extremo:</strong> retiro, elevación, analgesia, compresa tibia (fenitoína/aciclovir) y evaluar hialuronidasa si edema extenso o dolor severo.');
+      } else if (drug === 'contraste') {
+        sev = 'Vigilancia Volumen (TAC)';
+        sevCls = 'txt-warning';
+        boxCls = 'tint-warning';
+        antidoto = 'Elevación + Frío suave';
+        ic = 'Cirugía si alto vol./tensión';
+        lines.push('<strong>Extravasación contraste TAC (PMID 37991500):</strong> aunque ocurre en ~0,3%, los volúmenes altos por inyector pueden causar <strong>síndrome compartimental</strong> → examen neurovascular seriado c/15–30 min y elevación.');
+      }
+
+      if (tenso) {
+        sev = '🚨 EMERGENCIA COMPARTIMENTAL';
+        sevCls = 'txt-error';
+        boxCls = 'tint-error';
+        ic = 'CIRUGÍA URGENTE YA!';
+        lines.push('<strong>🚨 ALERTA SÍNDROME COMPARTIMENTAL:</strong> extremidad tensa, dolor desproporcionado o pulso distal disminuido → <strong>interconsulta INMEDIATA a Cirugía Pediátrica / Traumatología</strong> para evaluar fasciotomía descompresiva!');
+      } else if (blanco || ampolla) {
+        sev = '🚨 LESIÓN SEVERA (Grado 3–4)';
+        sevCls = 'txt-error';
+        boxCls = 'tint-error';
+        ic = 'Cirugía Plástica INMEDIATA';
+        lines.push('<strong>🚨 SIGNO DE ISQUEMIA / NECROSIS INMINENTE:</strong> palidez persistente, llene capilar lento o flictenas requieren <strong>evaluación precoz por Cirugía Plástica</strong> y registro fotográfico seriado.');
+      }
+
+      document.getElementById('extTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Clasificación</div><div class="stat-val ${sevCls}">${sev}</div><div class="txt-muted">Gravedad clínica</div></div>
+        <div class="stat-tile"><div class="txt-muted">Acción Paso 1</div><div class="stat-val txt-error">DETENER INFUSIÓN</div><div class="txt-muted">Sin flush por catéter</div></div>
+        <div class="stat-tile"><div class="txt-muted">Medida Específica</div><div class="stat-val txt-primary">${antidoto}</div><div class="txt-muted">Protocolo local</div></div>
+        <div class="stat-tile"><div class="txt-muted">Escalamiento</div><div class="stat-val ${ic.includes('URGENTE') || ic.includes('INMEDIATA') ? 'txt-error' : 'txt-warning'}">${ic}</div><div class="txt-muted">Seguimiento</div></div>
+      `;
+      const plan = document.getElementById('extPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">🛡️ PROTOCOLO DE MANEJO DE EXTRAVASACIÓN</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['vvpEdad','vvpUrg','divaNoVis','divaNoPalp','divaPrem','divaPiel'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcVvp);
+      document.getElementById(id).addEventListener('change', calcVvp);
+    });
+    ['extDrug','extBlanco','extAmpolla','extTenso'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcExt);
+      document.getElementById(id).addEventListener('change', calcExt);
+    });
+    calcVvp();
+    calcExt();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 9 meses (8,5 kg) llega a urgencia en shock séptico descompensado (FC 185 lpm, PA 56/32 mmHg, llene capilar 5 s, letargia). Dos enfermeras experimentadas han realizado 2 intentos de punción venosa periférica durante 90 segundos sin lograr canalización por intensa vasoconstricción. Según el Manual UC y PALS 2025, ¿cuál es la conducta correcta inmediata?',
+        options: [
+          'Continuar intentando punción venosa en cuero cabelludo durante 5 minutos más para evitar procedimientos invasivos.',
+          'Escalar inmediatamente a instalación de acceso intraóseo (osteoclisis) en tibia proximal para iniciar cristaloides y antibióticos sin demora.',
+          'Instalar un catéter venoso central yugular interno guiado por ecografía como primer paso antes de administrar volumen.',
+          'Administrar fluidos por sonda nasogástrica mientras llega el equipo de cirugía vascular.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 556 y PALS AHA/AAP 2025 (PMID 41122885): en shock descompensado o PCR pediátrico, el límite estricto para lograr VVP es 60–90 segundos o máximo 2 intentos; tras ello se debe instalar de inmediato un acceso intraóseo (HOSP-73), rápido y no colapsable.',
+        errEscenario: 'Lactante 9m en shock septico descompensado con 2 intentos fallidos de VVP en 90 segundos',
+        errPerla: 'En shock descompensado o PCR pediatrico: limite 60-90 s o <=2 intentos de VVP -> escalar de inmediato a Osteoclisis IO (PALS 2025 / UC p.556)'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Lactante de 5 meses con antecedente de prematurez (30 semanas) ingresa estable a pediatría para estudio y antibióticos EV por pielonefritis aguda. Al colocar ligadura, las venas de dorso de mano y antebrazo NO son visibles ni palpables. ¿Qué puntaje DIVA aproximado presenta y cuál es la mejor estrategia?',
+        options: [
+          'DIVA bajo (2 pts); realizar hasta 5 intentos ciegos rápidos antes de pedir ayuda.',
+          'DIVA alto (≥4 pts; aquí 10 pts: edad <1 a +3, prematurez +3, no visible +2, no palpable +2); solicitar precozmente transiluminador / ecografía POCUS u operador experto y explorar vena safena interna.',
+          'Instalar inmediatamente osteoclisis intraósea porque todo lactante ex-prematuro tiene indicación de IO.',
+          'Aplicar crema EMLA en toda la extremidad y esperar 3 horas en un lactante con pielonefritis.'
+        ],
+        correct: 1,
+        explain: 'PMID 31379251: la menor edad y el antecedente de prematurez (OR 2,31) son predictores independientes de acceso venoso difícil. Un Score DIVA ≥4 predice >50% de falla al 1° intento → en paciente estable se debe activar precozmente transiluminador/POCUS, considerar safena interna (1 cm anterior y superior al maléolo medial) y limitar punciones ciegas.',
+        errEscenario: 'Lactante 5m ex-prematuro estable con venas no visibles ni palpables (DIVA alto)',
+        errPerla: 'Score DIVA >=4 (edad <1a +3, prematurez +3, no visible +2, no palpable +2) predice >50% falla -> pedir POCUS/transiluminador precoz y evitar punciones ciegas repetidas'
+      },
+      {
+        id: 3, tag: 'LECTURA',
+        stem: 'Durante la instalación de una vía venosa epicraneal (región temporal) en un lactante de 4 meses, al ingresar el catéter 24G aparece sangre rojo brillante que sale de forma rítmica y pulsátil. ¿Qué ocurrió y cuál es la conducta inmediata?',
+        options: [
+          'Corresponde a una excelente vena temporal con alto flujo; conectar la infusión y fijar con tela.',
+          'Se puncionó accidentalmente la arteria temporal superficial; NO inyectar ningún fármaco, retirar de inmediato el catéter y comprimir firmemente 5–10 minutos.',
+          'Administrar un bolo de 5 mL de suero fisiológico a presión para verificar si disminuye la pulsatilidad.',
+          'Dejar el catéter instalado para monitoreo de presión arterial invasiva sin aviso.'
+        ],
+        correct: 1,
+        explain: 'Las venas epicraneales en lactantes <6–12 meses corren vecinas a la arteria temporal superficial; antes de puncionar siempre se debe palpar pulso y confirmar llenado retrógrado. Ante sangre pulsátil rojo brillante se trata de punción arterial accidental → jamás inyectar fármacos (riesgo de espasmo/necrosis isquémica), retirar y comprimir firme 5–10 min.',
+        errEscenario: 'Puncion epicraneal en lactante 4m con salida de sangre rojo brillante pulsatil',
+        errPerla: 'En venas epicraneales siempre palpar pulso antes; sangre pulsatil rojo brillante = puncion arteria temporal superficial -> NO inyectar, retirar y comprimir 5-10 min'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'En el control horario de un lactante de 10 meses que recibe infusión periférica de gluconato de calcio al 10% en el dorso de la mano derecha, la enfermera nota aumento de volumen firme, piel pálida, fría y llanto al palpar la zona. ¿Cuál es la secuencia inicial OBLIGATORIA?',
+        options: [
+          'Inyectar un bolo de 10 mL de SF por la misma VVP para lavar el calcio residual y luego observar 2 horas.',
+          'Detener la infusión al instante, intentar aspirar suavemente y retirar el catéter, elevar la extremidad, marcar los bordes con plumón y evaluar hialuronidasa / irrigación salina + evaluación por cirugía plástica.',
+          'Aplicar compresa con hielo directo durante 1 hora y bajar la velocidad de infusión a la mitad.',
+          'Cubrir la mano con una venda elástica compresiva para reducir el edema.'
+        ],
+        correct: 1,
+        explain: 'PMID 30175709 / 30616600: el gluconato de calcio es un vesicante de alto riesgo de necrosis y calcinosis cutis. Jamás hacer flush por el catéter ni vendar compresivamente → detener al instante, aspirar suavemente si es posible, retirar, elevar, marcar perímetro con plumón y evaluar hialuronidasa SC / saline flush-out + cirugía plástica precoz.',
+        errEscenario: 'Extravasacion de gluconato de calcio 10% en dorso de mano con piel palida y fria',
+        errPerla: 'Extravasacion vesicante (Ca2+/KCl/NaHCO3/vasopresores): DETENER al instante (sin flush), aspirar y retirar, elevar, marcar bordes + antidoto (hialuronidasa o fentolamina) y cirugia plastica si isquemia'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Escolar de 7 años (24 kg) consulta en urgencia por palpitaciones y FC 220 lpm con QRS angosto regular, hemodinámicamente estable (diagnóstico: TPSV). Se indica administrar adenosina EV (0,1 mg/kg). Según el Manual de Pediatría UC, ¿qué sitio de acceso venoso periférico debe preferirse?',
+        options: [
+          'Vena dorsal del pie derecho con catéter 24G para evitar incomodar los brazos.',
+          'Vena safena interna en el tobillo con infusión lenta en 2 minutos.',
+          'Vena proximal cercana al corazón (fosa antecubital / extremidad superior) con bolo rápido seguido de flush inmediato de suero fisiológico.',
+          'Cualquier vena distal de la mano infundida en bomba durante 5 minutos.'
+        ],
+        correct: 2,
+        explain: 'Manual UC p. 560: la adenosina tiene una vida media ultracorta (~5 segundos), por lo que debe administrarse en bolo rápido por un acceso venoso cercano al corazón (fosa antecubital / brazos) con flush inmediato de SF (técnica de llave de 3 pasos). Una vena del pie o infusión lenta provoca inactivación antes de llegar al nodo AV.',
+        errEscenario: 'Escolar 7a con TPSV estable que requiere adenosina EV (0.1 mg/kg)',
+        errPerla: 'Adenosina en TPSV (UC p.560): vida media ~5 s -> administrar en bolo rapido + flush SF inmediato por acceso venoso proximal cercano al corazon (fosa antecubital/brazo)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Puncion venosa pediatrica (HOSP-72)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-72" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "HOSP-72";
+  var SHEET_TITLE = "Puncion venosa pediatrica";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

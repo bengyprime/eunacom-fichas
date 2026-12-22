@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-68" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Bronquiolitis pp. 272–277; NAC pp. 278–282) · CNAF Meta-análisis 2025 · EUNACOM / MINSAL Chile" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-68 · Oxigenoterapia Pediátrica — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-68 · Proc 🧰</span>
+            <h1>Oxigenoterapia Pediátrica (Procedimiento)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Realizar / Realizar / Realizar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dr. P. Bertrand pp. 272–277; Dra. A. Oyarzún pp. 278–282) · CNAF Meta-análisis 2025 · EUNACOM / MINSAL</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y Metas SpO₂</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Dispositivos y FiO₂</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Técnica, CNAF y Escalamiento</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor O₂ y CNAF</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave:</strong> El oxígeno es un <strong>fármaco con dosis, metas y toxicidad</strong> cuyo objetivo es corregir la hipoxemia (llevar PaO₂ <span class="cloze">&gt;60 mmHg</span>, Manual UC p. 275) sin inducir hiperoxia ni retención de CO₂. El médico general debe dominar la selección práctica entre sistemas de <strong>Bajo Flujo</strong> (naricera, mascarilla simple <span class="cloze">≥5 L/min</span>, reservorio <span class="cloze">10–15 L/min</span>) y <strong>Alto Flujo</strong> (Venturi, Halo <span class="cloze">≥5–7 L/min</span>, <strong>CNAF</strong> <span class="cloze">1–2 L/kg/min</span>), calibrar la <strong>meta de SpO₂</strong> según patología y detectar precozmente el fracaso en <span class="cloze">60–90 minutos</span>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta SpO₂ Pediatría General</div>
+            <div class="stat-val txt-primary"><span class="cloze">≥92–94%</span></div>
+            <div class="txt-xs txt-muted">NAC / Asma / Sala (MINSAL ≥93%)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta Bronquiolitis (AAP vs UC)</div>
+            <div class="stat-val txt-primary"><span class="cloze">≥90%</span> / <span class="cloze">90–93%</span></div>
+            <div class="txt-xs txt-muted">PaO₂ &gt;60 mmHg (UC p. 275)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta Prematuro / DBP</div>
+            <div class="stat-val txt-warning"><span class="cloze">90–95%</span></div>
+            <div class="txt-xs txt-muted">Evita ROP (&gt;95%) e HTP (&lt;90%)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Cardiopatía Cianótica</div>
+            <div class="stat-val txt-error"><span class="cloze">75–85%</span></div>
+            <div class="txt-xs txt-muted">O su basal · ¡No dar hiperoxia!</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Naricera Lactante (máx)</div>
+            <div class="stat-val txt-primary"><span class="cloze">≤2 L/min</span></div>
+            <div class="txt-xs txt-muted">Niño mayor hasta 4 L/min</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Mascarilla Simple (mín)</div>
+            <div class="stat-val txt-error"><span class="cloze">≥5 L/min</span></div>
+            <div class="txt-xs txt-muted">¡NUNCA &lt;5 L/min por CO₂!</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Reservorio No Reinhalación</div>
+            <div class="stat-val txt-success"><span class="cloze">10–15 L/min</span></div>
+            <div class="txt-xs txt-muted">FiO₂ ~80–95%; inflar bolsa antes</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Flujo Inicial CNAF (HFNC)</div>
+            <div class="stat-val"><span class="cloze">1–2 L/kg/min</span></div>
+            <div class="txt-xs txt-muted">37 °C + 100% HR · Reeval 60–90 m</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Ejecución en Cabecera)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Confirma hipoxemia real y define tu meta de SpO₂:</strong> Verifica buena curva pletismográfica en oxímetro de pulso + clínica (trabajo respiratorio, Tal/Westley, perfusión). Ajusta la meta según escenario: general <span class="cloze">≥92–94%</span>, DBP/prematuro <span class="cloze">90–95%</span>, cardiopatía cianótica <span class="cloze">75–85%</span>, trauma/shock/CO = FiO₂ máxima inicial.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Elige dispositivo según requerimiento de FiO₂ y trabajo respiratorio:</strong> Hipoxemia leve estable → <strong>naricera</strong> (0,25–2 L/min lactante; hasta 4 L/min niño). Necesidad de FiO₂ exacta → <strong>Venturi</strong> (24–50%). Emergencia/shock/CO → <strong>mascarilla con reservorio</strong> (10–15 L/min). Distrés moderado-grave o falla bajo flujo → <strong>CNAF</strong> (1–2 L/kg/min).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Prepara y verifica seguridad técnica ANTES de colocar:</strong> Chequea fuente de O₂, flujómetro y <strong>humidificación</strong> (UC p. 275: siempre humidificado; activa a 37 °C en CNAF/Halo). En mascarilla con reservorio, <span class="cloze">llena la bolsa presionando la válvula antes</span> de ponerla. En CNAF, selecciona cánula que ocluya <span class="cloze">≤50%</span> de la narina.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Instala sin agitar al niño y titula a la menor FiO₂ útil:</strong> Permite que permanezca en brazos de sus padres (UC p. 292). En 10–15 min verifica SpO₂, confort, sellado y ausencia de fugas o compresión cutánea. Evita sostener hiperoxia (SpO₂ 100% con FiO₂ alta) una vez estabilizado.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Reevalúa respuesta a los 60–90 min (regla de escalamiento):</strong> En CNAF espera descenso de FC y FR <span class="cloze">&gt;20%</span> y caída de FiO₂. Si no mejora en 60–90 min, requiere FiO₂ <span class="cloze">&gt;0,50–0,60</span>, presenta acidosis/fatiga o <strong>apneas</strong> (UC p. 276) → escala inmediatamente a <strong>VNI/CPAP o VMI (UCIP)</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Mascarilla simple a &lt;5 L/min (o Halo &lt;5 L/min):</strong> Flujo insuficiente para lavar el espacio muerto del dispositivo → provoca <span class="cloze">reinhalación de CO₂</span> e hipercapnia aguda. Si necesitas flujos bajos, usa naricera.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Dar O₂ al 100% para llevar a 98% a un RN/lactante con cardiopatía ductus-dependiente:</strong> La hiperoxia cierra el <span class="cloze">ductus arterioso</span> y vasodilata el lecho pulmonar causando robo sistémico y shock. Mantener SpO₂ <strong>75–85%</strong> (o basal).</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Hiperoxia sostenida (&gt;95%) en prematuros / DBP:</strong> Desencadena estrés oxidativo, <span class="cloze">retinopatía del prematuro (ROP)</span> y empeora daño pulmonar crónico.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Insistir con CNAF o VNI ante apneas recurrentes:</strong> Según Manual UC p. 276, la presencia de <strong>apneas</strong> en bronquiolitis grave es <span class="cloze">indicación absoluta de ventilación mecánica invasiva (VMI)</span>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Confiar ciegamente en SpO₂ 99% en incendio o cianosis refractaria:</strong> En intoxicación por <strong>CO</strong> el oxímetro lee falsamente normal (COHb) y en <strong>metahemoglobinemia</strong> se clava en ~85% → tratar con O₂ 100% reservorio y pedir co-oximetría.</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Cánula CNAF oclusiva (&gt;50% de la narina) o sin humidificación caliente:</strong> Bloquea la fuga espiratoria causando <strong>barotrauma/neumotórax</strong>, y el gas frío/seco destruye cilios y genera tapones mucosos e hipotermia.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FISIOLOGÍA Y METAS SpO2 ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiología Accionable de la Oxigenación y Curva de Disociación de la Hb</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Entrega de O₂ (DO₂) y Punto de Inflexión (UC p. 275)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Fórmula práctica:</strong> <strong>DO<sub>2</sub> = GC × CaO<sub>2</sub></strong> donde <strong>CaO<sub>2</sub> ≈ (Hb × 1,34 × SaO<sub>2</sub>) + (0,003 × PaO<sub>2</sub>)</strong>. El O₂ disuelto aporta casi nada: lo crítico es <strong>saturar la Hb</strong> y corregir anemia/shock (UC p. 275).</li>
+              <li><strong>Hombro de la curva sigmoidea:</strong> una <span class="cloze">PaO₂ = 60 mmHg</span> equivale a <span class="cloze">SpO₂ ~90%</span>. Bajo 90%, caídas mínimas de PaO₂ desploman abruptamente la saturación; sobre 94%, subir PaO₂ de 80 a 300 mmHg casi no añade O₂ útil pero sí <strong>toxicidad oxidativa</strong>.</li>
+              <li><strong>Respuesta según mecanismo de hipoxemia:</strong> excelente respuesta en desequilibrio <span class="cloze">V/Q</span> (bronquiolitis, NAC, asma) e hipoventilación; respuesta pobre en <span class="cloze">shunt verdadero</span> (cardiopatía cianótica, SDRA grave, atelectasia masiva).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Bajo Flujo vs Alto Flujo: ¿Cuál es la Diferencia Fisiológica Real?</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Sistemas de Bajo Flujo:</strong> entregan un flujo de O₂ <strong>menor al flujo inspiratorio pico</strong> del niño → el paciente arrastra aire ambiental (FiO₂ 0,21) alrededor del dispositivo, por lo que la <strong>FiO₂ real es variable</strong> (baja si el niño está muy taquipneico y sube si respira superficialmente).</li>
+              <li><strong>Sistemas de Alto Flujo (Venturi, Halo, CNAF):</strong> superan el flujo inspiratorio pico del paciente → entregan <strong>FiO₂ conocida y constante</strong> independiente del patrón ventilatorio.</li>
+              <li><strong>Efectos adicionales únicos de CNAF (<code>PMID 35721052</code>):</strong> (1) <span class="cloze">lavado del espacio muerto nasofaríngeo</span> (reduce reinhalación de CO₂), (2) <strong>CPAP leve (2–5 cmH₂O)</strong> que recluta alvéolos y vence resistencia vía aérea, (3) gas a <span class="cloze">37 °C y 100% humedad</span> que ahorra gasto metabólico y fluidifica secreciones.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Metas de SpO₂ y Conducta Diferenciada por Escenario Clínico</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Escenario Clínico Pediátrico</th>
+                <th>Meta de SpO₂</th>
+                <th>Fundamento Fisiológico y Precaución Crítica</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pediatría general / NAC / Asma / Croup</strong></td>
+                <td><strong class="txt-primary">≥92–94%</strong> (MINSAL ≥93%)</td>
+                <td>Asegura margen seguro sobre la parte empinada de la curva sin hiperoxia innecesaria. En crisis asmática grave titular a <strong>94–98%</strong> mientras broncodilata.</td>
+              </tr>
+              <tr>
+                <td><strong>Bronquiolitis aguda (&lt;1 año)</strong></td>
+                <td><strong>UC/MINSAL: 90–93% (≥93%)</strong><br>AAP: ≥90%</td>
+                <td>Manual UC p. 275 busca PaO₂ &gt;60 mmHg (SaO₂ 90–93%) interpretado según trabajo respiratorio y anemia. Evitar hospitalizaciones prolongadas innecesarias solo por SpO₂ 91–92% sin distrés (criterio <span class="cloze">AAP</span>).</td>
+              </tr>
+              <tr>
+                <td><strong>Prematuro / Displasia Broncopulmonar (DBP)</strong></td>
+                <td><strong class="txt-warning">90–95%</strong></td>
+                <td>SpO₂ &gt;95% aumenta riesgo de <span class="cloze">ROP</span> y estrés oxidativo; SpO₂ &lt;90% gatilla vasoconstricción pulmonar e <span class="cloze">hipertensión pulmonar (HTP)</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Cardiopatía cianótica / Ductus-dependiente</strong></td>
+                <td><strong class="txt-error">75–85%</strong> (o su basal)</td>
+                <td>La hiperoxia estimula el <strong>cierre del ductus arterioso</strong> y cae la RVP desviando gasto cardíaco al pulmón (edema pulmonar + hipoperfusión sistémica). ¡No "normalizar" a 98%!</td>
+              </tr>
+              <tr>
+                <td><strong>Shock / Trauma grave / PCR / Intoxicación CO</strong></td>
+                <td><strong class="txt-success">FiO₂ 100% inicial</strong> (luego 94–99%)</td>
+                <td>En emergencia vital o CO usar <strong>mascarilla con reservorio 10–15 L/min</strong> para maximizar DO₂ y acortar vida media de COHb. Post-ROSC titular a <strong>94–99%</strong> evitando hiperoxia cerebral.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISPOSITIVOS Y FIO2 ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Matriz Maestra de Dispositivos de Oxigenoterapia Pediátrica</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dispositivo</th>
+                <th>Tipo</th>
+                <th>Flujo (L/min)</th>
+                <th>FiO₂ Aprox.</th>
+                <th>Indicación Práctica y Regla de Seguridad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Naricera / Cánula nasal</strong></td>
+                <td>Bajo flujo</td>
+                <td><strong>0,25–2 L/min</strong> (lactante)<br><strong>1–4 L/min</strong> (niño)</td>
+                <td><span class="cloze">24–40%</span> (variable)</td>
+                <td>1ª línea en hipoxemia leve-moderada estable (permite comer y hablar). <strong>&gt;2 L/min en lactante</strong> seca mucosa, molesta y no aumenta mucho FiO₂ sin humidificación caliente.</td>
+              </tr>
+              <tr>
+                <td><strong>Mascarilla simple</strong></td>
+                <td>Bajo flujo</td>
+                <td><strong class="txt-error">5–10 L/min</strong></td>
+                <td><span class="cloze">35–55%</span> (variable)</td>
+                <td>Requerimiento moderado transitorio. <strong>¡PROHIBIDO &lt;5 L/min!</strong> (reinhalación de CO₂ en el volumen muerto de la máscara).</td>
+              </tr>
+              <tr>
+                <td><strong>Mascarilla con reservorio (No reinhalación)</strong></td>
+                <td>Bajo flujo (alta FiO₂)</td>
+                <td><strong class="txt-success">10–15 L/min</strong></td>
+                <td><span class="cloze">80–95%</span></td>
+                <td>Urgencia vital, shock, trauma, status convulsivo, intoxicación CO. <strong>Llenar bolsa antes de colocar</strong> y verificar que no colapse &gt;1/3 en inspiración (si colapsa, subir flujo).</td>
+              </tr>
+              <tr>
+                <td><strong>Halo / Campana cefálica</strong></td>
+                <td>Alto flujo</td>
+                <td><strong class="txt-warning">≥5–7 L/min</strong> (hasta 10–15)</td>
+                <td><span class="cloze">24–90%</span> (precisa con blender)</td>
+                <td>RN y lactante pequeño (&lt;6 m) que requiere FiO₂ alta estable sin invadir nariz. Gas <strong>siempre tibio y humidificado</strong>; flujo &lt;5 L/min acumula CO₂.</td>
+              </tr>
+              <tr>
+                <td><strong>Mascarilla Venturi</strong></td>
+                <td>Alto flujo</td>
+                <td>Según código de color (3–15 L/min)</td>
+                <td><span class="cloze">24–50%</span> (exacta)</td>
+                <td>Efecto <strong>Bernoulli</strong> arrastra aire en proporción fija → entrega FiO₂ exacta (24, 28, 31, 35, 40, 50%). Útil cuando se requiere controlar hiperoxia o evaluar gradiente (UC p. 275).</td>
+              </tr>
+              <tr>
+                <td><strong>CNAF / HFNC (Cánula Nasal Alto Flujo)</strong></td>
+                <td>Alto flujo + CPAP leve</td>
+                <td><strong>1–2 L/kg/min</strong><br>(máx 25–30 niño; 40–60 adol.)</td>
+                <td><span class="cloze">21–100%</span> (con blender)</td>
+                <td>Distrés moderado-grave (bronquiolitis, NAC, falla bajo flujo). Gas <strong>37 °C + 100% HR</strong>. Reduce intubación vs O₂ convencional (<strong>OR 0,55</strong>, <code>PMID 40467999</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Monitorización con Oximetría de Pulso: Trampas, Gases y Relación SpO₂/FiO₂</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Limitaciones y Falsas Lecturas del Oxímetro de Pulso</div>
+            <ul>
+              <li><strong>Falso normal (sobreestima):</strong> <span class="cloze">carboxihemoglobina (COHb)</span> en incendios/estufas (lee ~98–100% con hipoxia tisular grave!).</li>
+              <li><strong>Lectura fija en ~85%:</strong> <span class="cloze">metahemoglobinemia (MetHb)</span> (anestésicos tópicos/benzocaína, nitritos) que NO sube pese a O₂ 100% → sangre achocolatada.</li>
+              <li><strong>Falso bajo o sin señal:</strong> hipoperfusión/shock, extremidades frías, agitación/movimiento, anemia severa (&lt;5 g/dL), esmalte oscuro. Siempre verificar <strong>onda pletismográfica</strong> y concordancia con FC auscultada.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">¿Cuándo Pedir Gases y Cómo Usar SpO₂/FiO₂ (S/F)?</div>
+            <ul>
+              <li><strong>No se requieren gases de rutina</strong> en hipoxemia leve-moderada que responde a bajo flujo.</li>
+              <li><strong>Indicación de gases (venosos/capilares o arteriales):</strong> falta de respuesta a O₂/CNAF, fatiga muscular, sospecha de <strong>hipercapnia</strong> (pCO₂ &gt;50–55 mmHg o pH &lt;7,25), shock o compromiso de conciencia.</li>
+              <li><strong>Índice S/F (válido si SpO₂ ≤97%):</strong> reemplaza PaO₂/FiO₂ de forma no invasiva; <span class="cloze">S/F &lt;264</span> equivale a PaFi &lt;300 y <span class="cloze">S/F &lt;221</span> a PaFi &lt;200 (alerta SDRA/escalamiento UCIP).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TÉCNICA, CNAF Y ESCALAMIENTO ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Ejecución Técnica Paso a Paso y Protocolo CNAF (<code>PMID 35721052</code> · <code>40467999</code>)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Checklist de Instalación de Bajo Flujo y Reservorio</div>
+            <ol style="margin-top:4px;">
+              <li><strong>Verificar equipo:</strong> toma mural/balón de O₂ con presión suficiente, flujómetro calibrado (pediátrico de bajo flujo 0–3 L/min si lactante) y <strong>humidificador</strong> con agua destilada estéril (obligatorio si flujo &gt;1–2 L/min o uso prolongado; UC p. 275).</li>
+              <li><strong>Aseo nasal previo:</strong> en lactantes (respiradores nasales obligados), aspirar secreciones con SF suave antes de instalar naricera/CNAF → disminuye drásticamente el trabajo respiratorio (UC p. 276).</li>
+              <li><strong>Reservorio no reinhalación:</strong> conectar a <strong>10–15 L/min</strong>, ocluir válvula interna con el dedo hasta inflar completamente la bolsa, ajustar clip nasal y elástico evitando fuga hacia los ojos.</li>
+              <li><strong>Proteger piel y confort:</strong> usar parches hidrocoloides bajo fijación en mejillas/pabellones auriculares; administrar O₂ de la forma menos intimidante (técnica "blow-by" transitoria solo mientras se calma un niño con OVAS crítica, UC p. 292).</li>
+            </ol>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Protocolo Operativo de CNAF (HFNC) en Pediatría</div>
+            <ol style="margin-top:4px;">
+              <li><strong>Tamaño de cánula:</strong> diámetro externo debe ocupar <span class="cloze">≤50% del diámetro de la narina</span> (permitir fuga para prevenir presiones excesivas y barotrauma).</li>
+              <li><strong>Flujo inicial:</strong> <span class="cloze">1–2 L/kg/min</span> (en &lt;10–12 kg suele iniciarse en 2 L/kg/min; en &gt;10–12 kg: 2 L/kg/min primeros 10 kg + 0,5 L/kg/min por cada kg adicional, máx 25–30 L/min escolares / 40–60 L/min adolescentes).</li>
+              <li><strong>Acondicionamiento y FiO₂:</strong> temperatura <span class="cloze">37 °C</span> (34–37 °C) + <strong>100% humedad relativa</strong>; iniciar FiO₂ 0,30–0,50 (o 0,60 si distrés grave) y titular rápidamente para meta SpO₂.</li>
+              <li><strong>Monitoreo obligatorio:</strong> registrar FC, FR, SpO₂, FiO₂ y puntaje clínico (Tal) basal y a los <strong>30, 60 y 90 minutos</strong>. Mantener régimen cero inicial si distrés severo (evaluar SNG si distensión gástrica).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Criterios de Respuesta, Escalamiento a VNI/VMI y Desescalamiento (Weaning)</div>
+        <div class="grid grid-3">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">✅ Respuesta Favorable (60–90 min)</div>
+            <ul>
+              <li>Descenso de <strong>FC y FR &gt;20%</strong> respecto al basal (mejor predictor clínico de éxito).</li>
+              <li>Disminución de retracciones/puntaje de Tal y mayor confort/calma.</li>
+              <li>Estabilización de SpO₂ con requerimiento de <strong>FiO₂ &lt;0,40</strong>.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">🚨 Falla de CNAF → Escalar a VNI o VMI</div>
+            <ul>
+              <li>Sin descenso de FC/FR en <span class="cloze">60–90 min</span> o empeoramiento del trabajo respiratorio.</li>
+              <li>Requerimiento persistente de <span class="cloze">FiO₂ &gt;0,50–0,60</span> para sostener SpO₂ meta.</li>
+              <li><strong>Indicación absoluta de VMI:</strong> <span class="cloze">apneas recurrentes</span> (UC p. 276), agotamiento/bradicardia, pH &lt;7,25 / pCO₂ creciente, compromiso de conciencia o shock.</li>
+              <li>Post-extubación en UCIP: CNAF y CPAP reducen falla de extubación frente a O₂ convencional (<code>PMID 37273226</code>).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">📉 Protocolo de Destete (Weaning)</div>
+            <ul>
+              <li><strong>Paso 1 (FiO₂ primero):</strong> descender progresivamente FiO₂ manteniendo flujo hasta alcanzar <span class="cloze">FiO₂ ≤0,30–0,35</span> estable.</li>
+              <li><strong>Paso 2 (Flujo después):</strong> reducir flujo CNAF en bloques (ej. 50% o a 1 L/kg/min) y transicionar a naricera bajo flujo o aire ambiente.</li>
+              <li><strong>Criterio de suspensión / alta:</strong> mantener SpO₂ en meta durante <strong>12–24 horas</strong> en vigilia, <strong>sueño y alimentación</strong> sin aumento del trabajo respiratorio.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Complicaciones de la Oxigenoterapia y Prevención Activa</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-error">Complicaciones Pulmonares y Sistémicas</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Toxicidad por O₂ / Daño oxidativo:</strong> FiO₂ <span class="cloze">&gt;0,60 sostenida &gt;24–48 h</span> genera especies reactivas de O₂, traqueobronquitis, daño alveolar y <strong>ROP</strong> en prematuros.</li>
+              <li><strong>Atelectasias por reabsorción:</strong> FiO₂ cercanas a 100% desplazan el <span class="cloze">nitrógeno (N₂)</span> intraalveolar; al absorberse rápido el O₂ en unidades hipoventiladas, el alvéolo colapsa.</li>
+              <li><strong>Hipoventilación / hipercapnia:</strong> en pacientes con retención crónica de CO₂ (enfermedad neuromuscular, FQ avanzada, DBP severa), la hiperoxia suprime el estímulo hipóxico y altera V/Q (efecto Haldane).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Complicaciones Mecánicas y Locales del Dispositivo</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Barotrauma / Neumotórax / Distensión gástrica:</strong> en CNAF si la cánula ocluye &gt;50% de la narina o se usan flujos excesivos sin vigilancia.</li>
+              <li><strong>Lesión mucosa e hipotermia:</strong> gas frío y seco provoca sequedad nasal, epistaxis, disfunción mucociliar, tapones mucosos y pérdida de calor en lactantes.</li>
+              <li><strong>Úlceras por presión / Seguridad incendio:</strong> vigilar puente nasal, mejillas y orejas cada turno; el O₂ es comburente (prohibir chispas/equipos defectuosos o grasas/vaselina en mucosas).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Selector de Dispositivo / CNAF &amp; Evaluador de Escalamiento</div>
+          <div class="seg-group">
+            <button id="btnModeDev" type="button" class="btn-active">A. Selector Dispositivo + CNAF (kg)</button>
+            <button id="btnModeEsc" type="button">B. Respuesta 60–90 min &amp; Escalamiento</button>
+          </div>
+        </div>
+
+        <!-- MODO A: SELECTOR DE DISPOSITIVO + CNAF -->
+        <div id="modeDevBox" class="stack-sm">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Peso del paciente (kg)</label>
+              <input id="oxKg" type="number" min="2" max="70" step="0.5" value="8" />
+            </div>
+            <div>
+              <label class="fw-semi">Grupo Etario</label>
+              <select id="oxEdad">
+                <option value="lact" selected>Lactante (&lt;1 año)</option>
+                <option value="preesc">Preescolar / Escolar (1–12 años)</option>
+                <option value="adol">Adolescente (&gt;12 años)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">SpO₂ Actual (%)</label>
+              <input id="oxSpo2" type="number" min="50" max="100" step="1" value="88" />
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div>
+              <label class="fw-semi">Escenario Clínico</label>
+              <select id="oxEsc">
+                <option value="bronq" selected>Bronquiolitis aguda</option>
+                <option value="nac">NAC / Crisis asmática / Pediatría general</option>
+                <option value="shock">Shock / Trauma grave / PCR / Intoxicación CO</option>
+                <option value="cardio">Cardiopatía cianótica / Ductus-dependiente</option>
+                <option value="dbp">Prematuro / Displasia Broncopulmonar (DBP)</option>
+              </select>
+            </div>
+            <div class="subcard">
+              <div class="fw-bold txt-warning">Signos Clínicos que Cambian el Dispositivo</div>
+              <label class="check-row"><input id="oxDistr" type="checkbox" checked /><span>Distrés respiratorio moderado-grave (Tal ≥6 / retracción marcada / falla bajo flujo)</span></label>
+              <label class="check-row"><input id="oxApnea" type="checkbox" /><span>Apneas recurrentes o agotamiento / compromiso de conciencia</span></label>
+              <label class="check-row"><input id="oxExact" type="checkbox" /><span>Requiere FiO₂ fija y precisa sin necesidad de presión positiva (ej. control hiperoxia)</span></label>
+            </div>
+          </div>
+
+          <div id="oxDevTiles" class="grid grid-4"></div>
+          <div id="oxDevPlan" class="box-tint tint-primary stack-sm"></div>
+        </div>
+
+        <!-- MODO B: EVALUADOR DE RESPUESTA CNAF Y ESCALAMIENTO -->
+        <div id="modeEscBox" class="stack-sm hidden">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">FC Basal (lpm) → FC a 60–90 min</label>
+              <div style="display:flex;gap:6px;">
+                <input id="escFc0" type="number" min="60" max="240" value="175" title="FC basal" />
+                <input id="escFc1" type="number" min="60" max="240" value="165" title="FC 60-90 min" />
+              </div>
+            </div>
+            <div>
+              <label class="fw-semi">FR Basal (rpm) → FR a 60–90 min</label>
+              <div style="display:flex;gap:6px;">
+                <input id="escFr0" type="number" min="15" max="100" value="66" title="FR basal" />
+                <input id="escFr1" type="number" min="15" max="100" value="62" title="FR 60-90 min" />
+              </div>
+            </div>
+            <div>
+              <label class="fw-semi">FiO₂ actual requerida (%)</label>
+              <input id="escFio2" type="number" min="21" max="100" step="5" value="55" />
+            </div>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Criterios de Gravedad / Falla Inmediata</div>
+            <label class="check-row"><input id="escApnea" type="checkbox" /><span>Presencia de apneas recurrentes (UC p. 276: indicación absoluta de VMI)</span></label>
+            <label class="check-row"><input id="escAcid" type="checkbox" /><span>Acidosis respiratoria (pH &lt;7,25 o pCO₂ &gt;55 mmHg en ascenso) o fatiga progresiva</span></label>
+            <label class="check-row"><input id="escComa" type="checkbox" /><span>Compromiso de conciencia, inestabilidad hemodinámica o bradicardia</span></label>
+          </div>
+          <div id="escTiles" class="grid grid-4"></div>
+          <div id="escPlan" class="box-tint tint-warning stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC vs EUNACOM / MINSAL / Evidencia 2025</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto de Decisión</th>
+                <th class="only-uc">Criterio Manual UC 3ª Ed. (pp. 272–282)</th>
+                <th class="only-eunacom">Actualización EUNACOM / MINSAL / Evidencia Internacional</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Umbral de SpO₂ en Bronquiolitis</strong></td>
+                <td class="only-uc">Dr. P. Bertrand (p. 275): suplementar O₂ hasta PaO₂ &gt;60 mmHg, equivalente a <strong>SaO₂ 90–93%</strong>, interpretado según distrés y anemia.</td>
+                <td class="only-eunacom"><strong>MINSAL Chile (IRA Baja):</strong> meta operativa hospitalaria habitual <strong>≥93%</strong> (iniciar si &lt;93%). <strong>AAP:</strong> umbral conservador <strong>≥90%</strong> en lactante sin distrés severo para evitar sobre-hospitalización.</td>
+              </tr>
+              <tr>
+                <td><strong>Rol de la CNAF (HFNC) en Pediatría</strong></td>
+                <td class="only-uc">Reconoce evidencia creciente de CNAF y VNI en bronquiolitis grave para <strong>evitar ventilación mecánica invasiva</strong> (p. 276).</td>
+                <td class="only-eunacom"><strong>Meta-análisis 2025 (<code>PMID 40467999</code>, n=7.762):</strong> CNAF precoz reduce intubación vs O₂ convencional (<strong>OR 0,55</strong>; p=0,01). No usar en bronquiolitis leve que responde bien a naricera (evitar sobreuso).</td>
+              </tr>
+              <tr>
+                <td><strong>Límites de seguridad de Bajo Flujo</strong></td>
+                <td class="only-uc">Administrar O₂ <strong>siempre humidificado</strong> vía cánula nasal o, si se requiere mayor concentración, mascarilla tipo Venturi (p. 275).</td>
+                <td class="only-eunacom"><strong>Clásicos de examen EUNACOM:</strong> naricera en lactantes máximo <strong>2 L/min</strong>; mascarilla simple <strong>NUNCA &lt;5 L/min</strong> (reinhalación CO₂); mascarilla reservorio a <strong>10–15 L/min</strong> llenando bolsa antes.</td>
+              </tr>
+              <tr>
+                <td><strong>Oxigenoterapia en Cardiopatía Cianótica</strong></td>
+                <td class="only-uc">Interpretar siempre la oximetría en el contexto fisiológico del paciente y su patología cardiopulmonar de base (pp. 275, 279).</td>
+                <td class="only-eunacom"><strong>Regla EUNACOM / PALS:</strong> en sospecha de cardiopatía ductus-dependiente mantener <strong>SpO₂ 75–85%</strong> (o su basal) — <strong>jamás</strong> buscar 98–100% por riesgo de cierre ductal y robo sistémico.</td>
+              </tr>
+              <tr>
+                <td><strong>Apneas bajo CNAF / VNI</strong></td>
+                <td class="only-uc">Dr. P. Bertrand (p. 276): <em>"La excepción para CNAF y VNI la constituye la presencia de apneas, que es <strong>indicación absoluta de ventilación mecánica convencional</strong>."</em></td>
+                <td class="only-eunacom"><strong>100% concordante con PALS / UCIP:</strong> ante apneas recurrentes (típicas de VRS en &lt;6 meses o prematuros), fatiga o falta de respuesta a los 60–90 min en CNAF, no retrasar la intubación y traslado a UCIP.</td>
+              </tr>
+              <tr>
+                <td><strong>Trampas de la Oximetría de Pulso</strong></td>
+                <td class="only-uc">Herramienta indispensable junto al puntaje de Tal modificado para evaluar gravedad e indicación de hospitalización (pp. 273–274, 282).</td>
+                <td class="only-eunacom"><strong>Perla EUNACOM:</strong> SpO₂ falsamente normal en <strong>intoxicación por CO</strong> (COHb) y clavada en ~85% en <strong>metahemoglobinemia</strong>; siempre mirar clínica y confirmar con co-oximetría cuando no calza.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> Early HFNC in Pediatric Acute Respiratory Distress Meta-analysis <em>Eur J Pediatr</em> 2025 (<code>PMID 40467999</code>) · HFNC Physiological Mechanisms &amp; Clinical Applications in Children <em>Front Med</em> 2022 (<code>PMID 35721052</code>) · Postextubation Noninvasive Support Network Meta-Analysis <em>JAMA Pediatr</em> 2023 (<code>PMID 37273226</code>) · HFNC in the PICU <em>Expert Rev Respir Med</em> 2022 (<code>PMID 35240901</code>) · Manual de Pediatría UC 3ª Ed. (2024) pp. 272–282.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Clínicos Procedimentales (HOSP-68 · Proc 🧰)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModeDev = document.getElementById('btnModeDev');
+    const btnModeEsc = document.getElementById('btnModeEsc');
+    const modeDevBox = document.getElementById('modeDevBox');
+    const modeEscBox = document.getElementById('modeEscBox');
+    btnModeDev.addEventListener('click', () => {
+      btnModeDev.classList.add('btn-active'); btnModeEsc.classList.remove('btn-active');
+      modeDevBox.classList.remove('hidden'); modeEscBox.classList.add('hidden');
+    });
+    btnModeEsc.addEventListener('click', () => {
+      btnModeEsc.classList.add('btn-active'); btnModeDev.classList.remove('btn-active');
+      modeEscBox.classList.remove('hidden'); modeDevBox.classList.add('hidden');
+    });
+
+    function calcDevice() {
+      const kg = Math.max(2, Math.min(70, parseFloat(document.getElementById('oxKg').value) || 8));
+      const edad = document.getElementById('oxEdad').value;
+      const spo2 = Math.max(50, Math.min(100, parseFloat(document.getElementById('oxSpo2').value) || 88));
+      const esc = document.getElementById('oxEsc').value;
+      const distr = document.getElementById('oxDistr').checked;
+      const apnea = document.getElementById('oxApnea').checked;
+      const exact = document.getElementById('oxExact').checked;
+
+      let cnafLow = Math.round(kg * 1 * 10) / 10;
+      let cnafHigh = kg <= 12 ? Math.round(kg * 2 * 10) / 10 : Math.min(edad === 'adol' ? 50 : 30, Math.round((20 + (kg - 10) * 0.5) * 10) / 10);
+      if (cnafLow > cnafHigh) cnafLow = Math.round(cnafHigh * 0.7 * 10) / 10;
+
+      let meta = '≥92–94% (MINSAL ≥93%)';
+      let dev = 'Naricera (Cánula Nasal)';
+      let flujo = edad === 'lact' ? '0,5–2 L/min' : '1–4 L/min';
+      let alerta = 'Humidificar O₂';
+      let devCls = 'txt-primary';
+      let boxCls = 'tint-primary';
+      const lines = [];
+
+      if (apnea) {
+        dev = 'VMI (Intubación + BVM)';
+        flujo = 'BVM O₂ 15 L/min → TET';
+        alerta = '⛔ NO usar solo CNAF';
+        devCls = 'txt-error';
+        boxCls = 'tint-error';
+        meta = esc === 'cardio' ? '75–85% (Cardiopatía)' : '≥94% (estabilización)';
+        lines.push('<strong>🚨 APNEAS / AGOTAMIENTO / COMPROMISO DE CONCIENCIA:</strong> Según Manual UC p. 276, las apneas constituyen <strong>indicación absoluta de ventilación mecánica invasiva (VMI)</strong>.');
+        lines.push('<strong>Acción inmediata:</strong> apoyar ventilación con bolsa-mascarilla (BVM) con reservorio a 15 L/min, preparar secuencia de intubación y trasladar a UCIP.');
+      } else if (esc === 'shock') {
+        meta = 'FiO₂ 100% → luego 94–99%';
+        dev = 'Mascarilla con Reservorio';
+        flujo = '10–15 L/min (FiO₂ 80–95%)';
+        alerta = 'Inflar bolsa ANTES';
+        devCls = 'txt-error';
+        boxCls = 'tint-error';
+        lines.push('<strong>🚨 EMERGENCIA VITAL / SHOCK / TRAUMA / CO:</strong> iniciar inmediatamente <strong>mascarilla con reservorio de no reinhalación a 10–15 L/min</strong> (FiO₂ 80–95%).');
+        lines.push('<strong>Técnica clave:</strong> ocluir válvula para llenar la bolsa antes de colocar sobre la cara; verificar que la bolsa no colapse &gt;1/3 en inspiración. En intoxicación CO no confiar en SpO₂ normal.');
+      } else if (esc === 'cardio') {
+        meta = '75–85% (o su basal)';
+        alerta = '⛔ EVITAR HIPEROXIA';
+        if (spo2 >= 75 && !distr) {
+          dev = 'Sin O₂ / Observar basal';
+          flujo = 'Aire ambiental (FiO₂ 0,21)';
+          devCls = 'txt-warning';
+          boxCls = 'tint-warning';
+          lines.push(`<strong>⚠️ CARDIOPATÍA CIANÓTICA CON SpO₂ ${spo2}% EN META (75–85%):</strong> NO suplementar oxígeno innecesariamente para buscar &gt;94% por riesgo de cerrar el <strong>ductus arterioso</strong> y provocar robo sistémico.`);
+        } else {
+          dev = 'FiO₂ mínima titulada (Blender/Naricera)';
+          flujo = edad === 'lact' ? '0,25–1 L/min (titulado)' : '1–2 L/min (titulado)';
+          devCls = 'txt-error';
+          boxCls = 'tint-error';
+          lines.push(`<strong>🚨 HIPOXEMIA BAJO SU BASAL (SpO₂ ${spo2}%):</strong> titular O₂ mínimo solo para volver a <strong>75–85%</strong>, iniciar evaluación urgente por cardiología/PGE1 si RN ductus-dependiente y evitar hiperoxia.`);
+        }
+      } else if (esc === 'dbp') {
+        meta = '90–95% estricta';
+        alerta = 'Evitar >95% (ROP)';
+        if (spo2 >= 90 && spo2 <= 95 && !distr) {
+          dev = 'Mantener / Sin escalar';
+          flujo = 'Vigilar SpO₂ 90–95%';
+          devCls = 'txt-success';
+          boxCls = 'tint-success';
+          lines.push(`<strong>✅ PREMATURO / DBP EN RANGO SEGURO (${spo2}%):</strong> mantener entre <strong>90–95%</strong>; si sube &gt;95% con O₂ suplementario, descender FiO₂/flujo para prevenir <strong>ROP</strong> y daño oxidativo.`);
+        } else if (distr) {
+          dev = 'CNAF (con Blender O₂/aire)';
+          flujo = `${cnafLow}–${cnafHigh} L/min (37 °C)`;
+          devCls = 'txt-warning';
+          boxCls = 'tint-warning';
+          lines.push(`<strong>🟠 DBP CON DISTRÉS (${kg} kg):</strong> iniciar <strong>CNAF ${cnafLow}–${cnafHigh} L/min</strong> (1–2 L/kg/min) con mezclador (blender) titulando FiO₂ estrictamente para <strong>SpO₂ 90–95%</strong>.`);
+          lines.push('<strong>Seguridad:</strong> cánula ≤50% diámetro narina, 37 °C + 100% HR, reevaluar a los 60–90 min.');
+        } else {
+          dev = 'Naricera bajo flujo (flujómetro micro)';
+          flujo = '0,25–1 L/min (humidificado)';
+          devCls = 'txt-primary';
+          boxCls = 'tint-primary';
+          lines.push('<strong>🔵 DBP CON HIPOXEMIA LEVE:</strong> suplementar con naricera en flujómetro de bajo flujo (0,25–1 L/min) titulando para <strong>90–95%</strong> sin exceder 95%.');
+        }
+      } else {
+        meta = esc === 'bronq' ? 'UC/MINSAL ≥93% (90–93%) · AAP ≥90%' : '≥92–94% (MINSAL ≥93%)';
+        if (spo2 >= 93 && !distr) {
+          dev = 'No requiere O₂ suplementario';
+          flujo = 'Aire ambiental (FiO₂ 0,21)';
+          alerta = 'Aseo nasal + vigilar';
+          devCls = 'txt-success';
+          boxCls = 'tint-success';
+          lines.push(`<strong>✅ SpO₂ ${spo2}% EN META SIN DISTRÉS:</strong> no indicar O₂ de rutina; priorizar aseo nasal, hidratación y reevaluación clínica.`);
+        } else if (distr || spo2 < 88) {
+          dev = 'CNAF (HFNC) 1–2 L/kg/min';
+          flujo = `${cnafLow}–${cnafHigh} L/min · FiO₂ 0,30–0,50`;
+          alerta = 'Reevaluar 60–90 min';
+          devCls = 'txt-warning';
+          boxCls = 'tint-warning';
+          lines.push(`<strong>🟠 DISTRÉS MODERADO-GRAVE / HIPOXEMIA SIGNIFICATIVA (${kg} kg):</strong> iniciar <strong>CNAF a ${cnafLow}–${cnafHigh} L/min</strong> (gas a <strong>37 °C + 100% humedad</strong>) con FiO₂ inicial 0,30–0,50 titulada a meta (<code>PMID 40467999</code>: OR intubación 0,55 vs O₂ convencional).`);
+          lines.push('<strong>Verificación técnica:</strong> aseo nasal previo, cánula ≤50% de la narina para fuga segura, registrar FC/FR/Tal basal y reevaluar a los <strong>60–90 minutos</strong>.');
+        } else if (exact) {
+          dev = 'Mascarilla Venturi';
+          flujo = 'Según código color (FiO₂ 28–40%)';
+          alerta = 'FiO₂ exacta sin PEEP';
+          devCls = 'txt-primary';
+          boxCls = 'tint-primary';
+          lines.push('<strong>🔵 REQUERIMIENTO DE FiO₂ PRECISA (UC p. 275):</strong> utilizar <strong>mascarilla tipo Venturi</strong> (24–50% según adaptador de color y flujo exacto indicado en el conector) con gas humidificado.');
+        } else {
+          dev = 'Naricera (Cánula Nasal)';
+          flujo = edad === 'lact' ? '0,5–2 L/min (máx 2 L/min)' : '1–4 L/min';
+          alerta = 'Nunca masc. simple <5 L/min';
+          devCls = 'txt-primary';
+          boxCls = 'tint-primary';
+          lines.push(`<strong>🔵 HIPOXEMIA LEVE ESTABLE (${kg} kg):</strong> iniciar <strong>naricera a ${flujo}</strong> (humidificada, UC p. 275) y titular a meta. Si requiere escalar a mascarilla simple, usar siempre <strong>≥5 L/min</strong> para evitar reinhalación de CO₂.`);
+        }
+      }
+
+      document.getElementById('oxDevTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Meta de SpO₂</div><div class="stat-val txt-primary">${meta}</div><div class="txt-muted">Objetivo terapéutico</div></div>
+        <div class="stat-tile"><div class="txt-muted">Dispositivo Óptimo</div><div class="stat-val ${devCls}">${dev}</div><div class="txt-muted">Selección clínica</div></div>
+        <div class="stat-tile"><div class="txt-muted">Flujo / Parámetro (${kg} kg)</div><div class="stat-val txt-primary">${flujo}</div><div class="txt-muted">CNAF ref: ${cnafLow}–${cnafHigh} L/min</div></div>
+        <div class="stat-tile"><div class="txt-muted">Alerta de Seguridad</div><div class="stat-val ${alerta.includes('⛔') ? 'txt-error' : 'txt-warning'}">${alerta}</div><div class="txt-muted">Chequeo obligatorio</div></div>
+      `;
+      const plan = document.getElementById('oxDevPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">🧰 INDICACIÓN OPERATIVA (${kg} kg · SpO₂ ${spo2}%)</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcEsc() {
+      const fc0 = Math.max(40, parseFloat(document.getElementById('escFc0').value) || 175);
+      const fc1 = Math.max(40, parseFloat(document.getElementById('escFc1').value) || 165);
+      const fr0 = Math.max(10, parseFloat(document.getElementById('escFr0').value) || 66);
+      const fr1 = Math.max(10, parseFloat(document.getElementById('escFr1').value) || 62);
+      const fio2 = Math.max(21, Math.min(100, parseFloat(document.getElementById('escFio2').value) || 55));
+      const apnea = document.getElementById('escApnea').checked;
+      const acid = document.getElementById('escAcid').checked;
+      const coma = document.getElementById('escComa').checked;
+
+      const dFc = Math.round(((fc0 - fc1) / fc0) * 100);
+      const dFr = Math.round(((fr0 - fr1) / fr0) * 100);
+      const goodResp = (dFc >= 20 || dFr >= 20) && dFc > 0 && dFr > 0 && fio2 <= 50;
+
+      let state = 'MANTENER CNAF';
+      let dest = 'Sala / Intermedio';
+      let stCls = 'txt-success';
+      let boxCls = 'tint-success';
+      const lines = [];
+
+      if (apnea || coma) {
+        state = 'INTUBACIÓN / VMI INMEDIATA';
+        dest = 'UCIP (Urgente)';
+        stCls = 'txt-error';
+        boxCls = 'tint-error';
+        lines.push('<strong>🚨 CRITERIO ABSOLUTO DE VMI (Manual UC p. 276):</strong> la presencia de <strong>apneas recurrentes</strong>, compromiso de conciencia o shock contraindica persistir con CNAF o VNI.');
+        lines.push('<strong>Acción:</strong> avisar inmediatamente a UCIP/anestesia, preparar vía aérea avanzada y soporte ventilatorio invasivo con estrategia gentil.');
+      } else if (acid || fio2 > 50 || (dFc < 10 && dFr < 10)) {
+        state = 'FALLA DE CNAF → ESCALAR';
+        dest = 'VNI (CPAP/BiPAP) o VMI · UCIP';
+        stCls = 'txt-error';
+        boxCls = 'tint-error';
+        lines.push(`<strong>🚨 NO RESPONDE A CNAF EN 60–90 MIN:</strong> descenso FC = <strong>${dFc}%</strong>, descenso FR = <strong>${dFr}%</strong> (meta &gt;20%), FiO₂ actual = <strong>${fio2}%</strong>${acid ? ' + acidosis/fatiga' : ''}.`);
+        lines.push('<strong>Conducta:</strong> verificar primero permeabilidad nasal, posición de cánula y descartar neumotórax/atelectasia (Rx/POCUS); solicitar gases venosos y <strong>escalar sin demora a VNI (CPAP/BiPAP) o VMI en UCIP</strong>.');
+      } else if (goodResp) {
+        state = 'RESPUESTA FAVORABLE';
+        dest = 'Continuar y planificar weaning';
+        stCls = 'txt-success';
+        boxCls = 'tint-success';
+        lines.push(`<strong>✅ BUENA RESPUESTA A CNAF:</strong> descenso clínico significativo (FC -${dFc}%, FR -${dFr}%) con FiO₂ ${fio2}%.`);
+        lines.push('<strong>Plan de destete:</strong> primero bajar FiO₂ progresivamente hasta <strong>≤30–35%</strong> manteniendo flujo; luego reducir flujo y pasar a naricera bajo flujo o aire ambiente.');
+      } else {
+        state = 'RESPUESTA PARCIAL — VIGILAR';
+        dest = 'Reevaluar en 30 min + Gases';
+        stCls = 'txt-warning';
+        boxCls = 'tint-warning';
+        lines.push(`<strong>🟠 ZONA GRIS (FC -${dFc}%, FR -${dFr}%, FiO₂ ${fio2}%):</strong> mejoría menor al 20%. Optimizar aseo nasal, revisar ajuste de cánula (≤50% narina) y verificar que el flujo esté en 2 L/kg/min.`);
+        lines.push('<strong>Límite:</strong> si en 30 min adicionales no cae FC/FR &gt;20% o FiO₂ supera 50–60%, escalar a VNI/UCIP.');
+      }
+
+      document.getElementById('escTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Cambio FC (60–90 m)</div><div class="stat-val ${dFc >= 20 ? 'txt-success' : 'txt-warning'}">${dFc >= 0 ? '-' + dFc : '+' + Math.abs(dFc)}%</div><div class="txt-muted">Meta éxito: bajar &gt;20%</div></div>
+        <div class="stat-tile"><div class="txt-muted">Cambio FR (60–90 m)</div><div class="stat-val ${dFr >= 20 ? 'txt-success' : 'txt-warning'}">${dFr >= 0 ? '-' + dFr : '+' + Math.abs(dFr)}%</div><div class="txt-muted">Meta éxito: bajar &gt;20%</div></div>
+        <div class="stat-tile"><div class="txt-muted">Estado CNAF</div><div class="stat-val ${stCls}">${state}</div><div class="txt-muted">FiO₂ actual: ${fio2}%</div></div>
+        <div class="stat-tile"><div class="txt-muted">Destino / Soporte</div><div class="stat-val txt-primary">${dest}</div><div class="txt-muted">Escalamiento oportuno</div></div>
+      `;
+      const plan = document.getElementById('escPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📊 EVALUACIÓN DE RESPUESTA CNAF (60–90 MIN)</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['oxKg','oxEdad','oxSpo2','oxEsc','oxDistr','oxApnea','oxExact'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcDevice);
+      document.getElementById(id).addEventListener('change', calcDevice);
+    });
+    ['escFc0','escFc1','escFr0','escFr1','escFio2','escApnea','escAcid','escComa'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcEsc);
+      document.getElementById(id).addEventListener('change', calcEsc);
+    });
+    calcDevice();
+    calcEsc();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Preescolar de 3 años hospitalizado por neumonía adquirida en la comunidad presenta SpO₂ de 90% con leve taquipnea. Para no incomodarlo con la naricera, en el turno deciden colocarle una mascarilla simple de oxígeno conectada a 3 L/min. A los 40 minutos está somnoliento y más taquipneico. ¿Cuál fue el error técnico cometido?',
+        options: [
+          'La mascarilla simple nunca debe utilizarse a flujos menores de 5 L/min porque no logra lavar el espacio muerto del dispositivo y provoca reinhalación de CO₂.',
+          'Debió conectarse la mascarilla simple a 1 L/min sin humidificador.',
+          'Debió indicarse inmediatamente intubación endotraqueal sin probar naricera.',
+          'El error fue no dar broncodilatador nebulizado con oxígeno a 2 L/min.'
+        ],
+        correct: 0,
+        explain: 'La mascarilla simple requiere un flujo mínimo de 5 L/min (rango 5–10 L/min) para barrer el CO₂ espirado acumulado dentro de la máscara. Flujos <5 L/min generan reinhalación de CO₂ e hipercapnia. Si el niño solo necesita aportes bajos de O₂, el dispositivo correcto es la naricera (1–4 L/min en niños; máx 2 L/min en lactantes).',
+        errEscenario: 'Preescolar 3a con NAC puesto en mascarilla simple a 3 L/min evoluciona con somnolencia por hipercapnia',
+        errPerla: 'Mascarilla simple NUNCA <5 L/min (rango 5-10 L/min) por riesgo de reinhalacion de CO2; para flujos bajos usar naricera'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 3 meses (6 kg), antecedente de prematurez de 34 semanas, hospitalizado por bronquiolitis por VRS. Está en CNAF a 12 L/min (2 L/kg/min) con FiO₂ 0,60 desde hace 90 minutos. Persiste con FC 182 lpm, FR 68 rpm (sin descenso respecto al ingreso) y en los últimos 20 minutos presenta dos episodios de apnea de 20 segundos con bradicardia que requieren estimulación. Según el Manual UC, ¿cuál es la conducta correcta?',
+        options: [
+          'Subir el flujo de CNAF a 20 L/min y FiO₂ a 1,0 para observar 2 horas más en sala.',
+          'Cambiar de CNAF a CPAP nasal en sala básica y agregar salbutamol nebulizado.',
+          'Indicación absoluta de ventilación mecánica invasiva (intubación) y manejo en UCIP, por presencia de apneas y falla de respuesta a CNAF.',
+          'Bajar FiO₂ a 0,30 porque la saturación entre episodios llega a 94%.'
+        ],
+        correct: 2,
+        explain: 'Manual de Pediatría UC p. 276 (Dr. P. Bertrand): aunque la CNAF y VNI son útiles para evitar intubación en bronquiolitis grave, la presencia de apneas constituye una indicación absoluta de ventilación mecánica invasiva (además presenta falla de CNAF a los 90 min sin descenso de FC/FR >20% y FiO₂ 0,60).',
+        errEscenario: 'Lactante 3m con bronquiolitis VRS en CNAF 2 L/kg/min FiO2 0.60 sin mejoria a 90 min y 2 apneas de 20 s',
+        errPerla: 'Falla de CNAF a 60-90 min (sin baja FC/FR >20% o FiO2 >0.5-0.6) y especialmente APNEAS = indicacion absoluta de VMI (UC p.276)'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Recién nacido de 9 días consulta en urgencia por cianosis central progresiva, polipnea leve sin distrés severo y SpO₂ de 79% en extremidad superior derecha. Se ausculta soplo cardíaco y se sospecha cardiopatía congénita cianótica ductus-dependiente. Respecto a la oxigenoterapia en este paciente, ¿cuál es la conducta más segura?',
+        options: [
+          'Administrar oxígeno al 100% por mascarilla con reservorio hasta lograr SpO₂ ≥98%.',
+          'Evitar la hiperoxia: mantener meta de SpO₂ 75–85% (evitando O₂ innecesario o titulando la mínima FiO₂) y priorizar estabilización con PGE1 y cardiología, ya que la hiperoxia puede cerrar el ductus arterioso y generar robo sistémico.',
+          'Instalar Halo cefálico a 3 L/min con FiO₂ 0,80 para evitar la cianosis.',
+          'Iniciar CNAF a 3 L/kg/min con FiO₂ 1,0 de forma inmediata.'
+        ],
+        correct: 1,
+        explain: 'En cardiopatías congénitas cianóticas y lesiones ductus-dependientes la meta segura es 75–85% (o el basal del paciente). La hiperoxia estimula el cierre del ductus arterioso y disminuye bruscamente la resistencia vascular pulmonar, provocando hiperflujo pulmonar y shock por hipoperfusión sistémica.',
+        errEscenario: 'RN 9 dias con cianosis central, SpO2 79% y sospecha de cardiopatia ductus-dependiente',
+        errPerla: 'Cardiopatia cianotica / ductus-dependiente: meta SpO2 75-85% (NO buscar >95% por riesgo de cierre ductal y robo sistemico)'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Escolar de 6 años es rescatado de un incendio domiciliario con inhalación de humo. Ingresa agitado, con cefalea intensa, náuseas y hollín en fosas nasales. El oxímetro de pulso marca SpO₂ 99% a aire ambiental. ¿Cuál es la conducta inmediata respecto a la oxigenoterapia?',
+        options: [
+          'No administrar oxígeno porque la saturación de 99% descarta hipoxemia tisular.',
+          'Colocar naricera a 1 L/min para confort mientras se toma radiografía de tórax.',
+          'Administrar de inmediato oxígeno en alta concentración con mascarilla con reservorio de no reinhalación a 10–15 L/min (llenando la bolsa antes de colocar) y solicitar gases con co-oximetría.',
+          'Administrar mascarilla Venturi al 24% para evitar atelectasias por reabsorción.'
+        ],
+        correct: 2,
+        explain: 'La intoxicación por monóxido de carbono (CO) produce carboxihemoglobina (COHb), que el oxímetro de pulso convencional no distingue de la oxihemoglobina, arrojando una SpO₂ falsamente normal (99%). Requiere O₂ al 100% inmediato mediante mascarilla con reservorio de no reinhalación a 10–15 L/min (bolsa previamente inflada) para desplazar el CO de la hemoglobina y confirmar por co-oximetría.',
+        errEscenario: 'Escolar 6a rescatado de incendio con agitacion, hollin nasal y SpO2 99% en oximetro convencional',
+        errPerla: 'Intoxicacion por CO da SpO2 falsamente normal -> indicar mascarilla con reservorio 10-15 L/min (bolsa inflada antes) + co-oximetria'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 7 meses (8 kg) con bronquiolitis moderada-grave (Tal 8, SpO₂ 87%, sin apneas) no mejora con naricera a 2 L/min. Decides iniciar CNAF (HFNC). ¿Qué configuración técnica inicial es la correcta?',
+        options: [
+          'Cánula que selle el 90% de la narina, flujo 4 L/min con gas frío y FiO₂ 1,0 fija.',
+          'Cánula que ocluya ≤50% del diámetro de la narina, gas calentado a 37 °C y humidificado al 100%, flujo inicial 8–16 L/min (1–2 L/kg/min), titulando FiO₂ a meta y reevaluando FC/FR en 60–90 minutos.',
+          'Cánula pediátrica estándar a 25 L/min sin humidificación activa para evitar condensación.',
+          'Flujo de 0,5 L/kg/min (4 L/min) por 12 horas antes de controlar signos vitales.'
+        ],
+        correct: 1,
+        explain: 'El procedimiento seguro de CNAF (PMID 35721052, PMID 40467999) exige: aseo nasal previo, cánula que ocluya ≤50% de la narina (permite fuga y evita barotrauma), gas acondicionado a 37 °C y 100% HR, flujo inicial 1–2 L/kg/min (8–16 L/min en 8 kg) con FiO₂ titulada a meta (UC/MINSAL 90–93% / ≥93%) y reevaluación estricta a los 60–90 min buscando caída >20% de FC y FR.',
+        errEscenario: 'Lactante 7m (8 kg) con bronquiolitis Tal 8 SpO2 87% que requiere inicio de CNAF',
+        errPerla: 'CNAF segura: canula <=50% narina, 37C + 100% HR, flujo 1-2 L/kg/min, titular FiO2 a meta y reevaluar FC/FR a 60-90 min'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Oxigenoterapia pediatrica (HOSP-68)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-68" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "HOSP-68";
+  var SHEET_TITLE = "Oxigenoterapia pediatrica";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

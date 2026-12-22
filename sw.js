@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-49e49088";
+const CACHE_NAME = "eunacom-fichas-v2-3c1e5662";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -80,6 +80,15 @@ const PRECACHE_URLS = [
   "./Arritmias%20pediatricas.html",
   "./Endocarditis%20infecciosa%20pediatrica.html",
   "./Ideacion%20suicida%20en%20pediatria.html",
+  "./Oxigenoterapia%20pediatrica.html",
+  "./Maniobra%20de%20Heimlich%20pediatrica.html",
+  "./Puncion%20lumbar%20pediatrica.html",
+  "./Puncion%20pleural%20pediatrica.html",
+  "./Puncion%20venosa%20pediatrica.html",
+  "./Osteoclisis%20pediatrica.html",
+  "./Puncion%20suprapubica%20pediatrica.html",
+  "./Proctoclisis%20pediatrica.html",
+  "./Procedimiento%20RCP%20pediatrica%20PALS.html",
   "./Atencion%20inmediata%20del%20RN.html",
   "./Cuidados%20del%20RN%20en%20Puerperio.html",
   "./Reanimacion%20neonatal%20NRP%202025.html",

@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="HOSP-70" />
+  <meta name="eunacom-area" content="Pediatría Hospitalaria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Infecciones SNC pp. 403–415) · NeoCLEAR RCT Lancet 2023 · POCUS PL · EUNACOM Chile" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HOSP-70 · Punción Lumbar Pediátrica — Ficha Interactiva EUNACOM / UC</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .span-2-sm { grid-column: span 2; }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">HOSP-70 · Proc 🧰</span>
+            <h1>Punción Lumbar Pediátrica (PL)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Realizar / Realizar / Realizar</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dra. C. Vizcaya pp. 403–415) · NeoCLEAR RCT Lancet Child Adolesc Health 2023 · POCUS &amp; Analgesia PL</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Anatomía e Indicaciones</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Técnica y NeoCLEAR</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">🧪 LCR y Complicaciones</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor PL + LCR</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave:</strong> La punción lumbar (PL) es el procedimiento diagnóstico de referencia para confirmar infecciones del SNC (meningitis/encefalitis), sepsis neonatal tardía, HSA con TC negativa o hipertensión intracraneana idiopática. En RN y lactantes el cono medular termina en <span class="cloze">L3</span> (vs L1–L2 en adultos), por lo que siempre se punciona en <span class="cloze">L3–L4 o L4–L5</span> con aguja espinal <strong>CON estilete</strong> y analgesia previa. <strong>REGLA DE ORO:</strong> <span class="cloze">NUNCA retrasar antibiótico empírico EV</span> esperando la PL o un TC cerebral.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Cono medular en RN / Sitio PL</div>
+            <div class="stat-val txt-primary"><span class="cloze">L3</span> → <span class="cloze">L3–L4 / L4–L5</span></div>
+            <div class="txt-xs txt-muted">Línea intercrestal de Tuffier ≈ L4</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Posición óptima RN (NeoCLEAR)</div>
+            <div class="stat-val txt-success"><span class="cloze">Sentada</span> (vs lateral)</div>
+            <div class="txt-xs txt-muted">Mayor éxito 1er intento; sin hiperflexión</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Aguja espinal pediátrica</div>
+            <div class="stat-val txt-primary"><span class="cloze">22G con estilete</span></div>
+            <div class="txt-xs txt-muted">1,5" lactante · 2,5" escolar</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Umbral plaquetas seguro</div>
+            <div class="stat-val txt-warning"><span class="cloze">&ge;50.000/mm³</span></div>
+            <div class="txt-xs txt-muted">Coagulopatía severa contraindica PL</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Leucocitos anormales LCR (UC)</div>
+            <div class="stat-val txt-primary"><span class="cloze">&gt;28</span> RNT · <span class="cloze">&gt;5</span> &gt;3 m</div>
+            <div class="txt-xs txt-muted">RNPT &gt;30 · 29–90 d &gt;9 cel/µL</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Razón Glucosa LCR / Sangre</div>
+            <div class="stat-val txt-warning"><span class="cloze">&lt;0,5–0,6</span></div>
+            <div class="txt-xs txt-muted">Glicemia simultánea obligatoria</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Corrección PL traumática (UC)</div>
+            <div class="stat-val txt-primary"><span class="cloze">1 GB / 1.000 GR</span></div>
+            <div class="txt-xs txt-muted">Y 1 mg/dL prot / 1.000 GR (orientativo)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Contraindicación de PL</div>
+            <div class="stat-val"><span class="cloze">HC + ATB EV YA</span></div>
+            <div class="txt-xs txt-muted"><strong>¡TC primero, nunca diferir ATB!</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de bolsillo en 5 pasos (PL Segura en Pediatría)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Descarta contraindicaciones absolutas antes de puncionar:</strong> Evalúa signos de <strong>HTEC</strong> (coma/GCS &lt;9–10, papiledema, focalidad neurológica excepto VI/VII par, tríada de Cushing), <strong>inestabilidad cardiorrespiratoria/shock</strong>, coagulopatía/plaquetas <span class="cloze">&lt;50.000/mm³</span> o infección cutánea lumbar. Si hay cualquiera → <strong>toma hemocultivos e inicia ATB EV inmediato</strong> (diferir PL tras TC/estabilización).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Prepara analgesia, monitorización y toma glicemia simultánea:</strong> Monitor SpO₂/FC continuo; aplica analgesia obligatoria (crema <span class="cloze">EMLA / lidocaína 4%</span> + <span class="cloze">sacarosa 24%</span> en RN/lactantes; lidocaína 1% SC en mayores); solicita consentimiento informado y toma <strong>glicemia capilar/venosa previa</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Posiciona sin comprometer vía aérea y ubica L3–L4 / L4–L5:</strong> En RN y lactantes prefiere <strong>posición sentada</strong> (NeoCLEAR RCT, <code>PMID 36460015</code>) o decúbito lateral flexionando tronco y caderas — <strong>NUNCA hiperflexionar el cuello</strong>! Traza la <span class="cloze">línea intercrestal de Tuffier</span> (≈ L4) y considera <strong>POCUS preprocedimental</strong> para marcar el espacio.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Punción estéril con aguja espinal CON estilete (22G):</strong> Asepsia con clorhexidina, campo estéril, bisel paralelo a las fibras durales (eje longitudinal), dirección perpendicular con leve inclinación cefálica hacia el ombligo. Retira el estilete tras piel/TCS (técnica Cincinnati) o al sentir el "pop" dural; <strong>jamás avances sin estilete</strong> en piel ni aspires con jeringa.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Recolecta 3–4 tubos por goteo libre e interpreta con cautela:</strong> Tubo 1 citoquímico, Tubo 2 Gram + cultivo, Tubo 3 PCR/FilmArray, Tubo 4 reserva congelada (UC p. 413). Si sale sanguinolenta, compara recuentos entre tubos y <strong>NUNCA descartes meningitis solo por corrección matemática</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Las 6 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Retrasar antibiótico empírico por esperar PL o TC:</strong> La MBA tiene mortalidad <span class="cloze">100% sin tto</span> → ante inestabilidad, shock o sospecha HTEC, dar <strong>ATB EV en &lt;1 hora</strong> tras hemocultivo (UC p. 406).</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Puncionar con signos de HTEC o shock séptico:</strong> Coma, focalidad, papiledema, tríada de Cushing o meningococcemia con shock → riesgo letal de <span class="cloze">herniación encefálica</span> o PCR durante el posicionamiento.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Hiperflexionar el cuello del RN o lactante:</strong> Comprime la tráquea blanda y provoca <span class="cloze">apnea, hipoxemia y bradicardia</span>; sujetar hombros y pelvis manteniendo la cabeza neutra.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Usar aguja sin estilete (ej. mariposa o aguja hipodérmica):</strong> Arrastra células epiteliales al canal raquídeo → riesgo tardío de <span class="cloze">tumor epidermoide intraespinal</span>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>5. Olvidar la glicemia simultánea al LCR:</strong> Sin glicemia en sangre es imposible calcular la <span class="cloze">razón glucosa LCR/sangre</span> (&lt;0,6 en MBA) e hipoglicemia sistémica puede falsear hipoglucorraquia.</div>
+          <div class="subcard" style="background:var(--card);"><strong>6. Excluir meningitis por "corrección matemática" en PL traumática:</strong> La regla 1 GB/1.000 GR es solo orientativa; en sospecha clínica o &lt;3 meses, <strong>tratar empíricamente hasta cultivos/PCR negativos</strong>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ANATOMÍA E INDICACIONES ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Anatomía Pediátrica del Canal Raquídeo y Planos Atravesados</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Diferencias Anatómicas Clave RN vs Niño Mayor</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Nivel del cono medular:</strong> en el RN y lactante menor termina a nivel de <span class="cloze">L3</span> (asciende progresivamente a <span class="cloze">L1–L2</span> hacia el año de vida/edad escolar).</li>
+              <li><strong>Sitio seguro de punción:</strong> siempre en <strong>L3–L4 o L4–L5</strong> (idealmente L4–L5 en RN/prematuros) por debajo del cono medular, donde solo flotan raíces de la <strong>cauda equina</strong>.</li>
+              <li><strong>Referencia superficial:</strong> la <strong>línea intercrestal de Tuffier</strong> (une bordes superiores de ambas crestas ilíacas) cruza el cuerpo vertebral de <span class="cloze">L4</span> o el espacio L4–L5 (en RN puede caer hasta L4–L5/L5–S1).</li>
+              <li><strong>Profundidad estimada:</strong> en lactantes ~<strong>1,5–2,5 cm</strong>; fórmulas orientativas: <span class="cloze">0,77 + 2,56 × ASC (m²)</span> o aprox. <code>1 + 0,1 × kg</code> cm (el POCUS preprocedimental mide la profundidad real con exactitud).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Planos Anatómicos Atravesados (Superficial → Profundo)</div>
+            <ol style="margin-top:4px;">
+              <li><strong>Piel</strong> y <strong>tejido celular subcutáneo (TCS)</strong>.</li>
+              <li><strong>Ligamento supraespinoso</strong> (une vértices de apófisis espinosas).</li>
+              <li><strong>Ligamento interespinoso</strong> (entre apófisis espinosas adyacentes).</li>
+              <li><strong>Ligamento amarillo (<em>ligamentum flavum</em>):</strong> tejido fibroso elástico; ofrece la mayor resistencia inicial antes del "pop".</li>
+              <li><strong>Espacio epidural</strong> (plexo venoso vertebral interno — causa frecuente de punción traumática si se desvía lateralmente o si se sobrepasa la pared anterior del saco dural!).</li>
+              <li><strong>Duramadre + membrana aracnoides</strong> → sensación de <strong>"pop"</strong> (sutil o ausente en RN/lactantes pequeños).</li>
+              <li><strong>Espacio subaracnoídeo</strong> (cisterna lumbar con LCR).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Indicaciones y Contraindicaciones de Punción Lumbar (Manual UC p. 406 + Evidencia)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Indicaciones Clínicas Principales</div>
+            <ul>
+              <li><strong>Sospecha de meningitis bacteriana o viral / encefalitis:</strong> todo niño con sospecha clínica sin contraindicaciones (UC pp. 406, 413).</li>
+              <li><strong>Sepsis neonatal tardía / lactante febril sin foco de alto riesgo:</strong> especialmente en <span class="cloze">&lt;21–28 días</span> o &lt;2–3 meses con bacteriemia/fiebre persistente (UC p. 406: incidencia MBA 80/100.000 en &lt;2 m!).</li>
+              <li><strong>Hemorragia subaracnoídea (HSA) con TC cerebral negativa</strong> y alta sospecha clínica (buscar xantocromía).</li>
+              <li><strong>Hipertensión intracraneana idiopática (pseudotumor cerebri):</strong> diagnóstico (presión apertura &gt;25–28 cmH₂O) y terapéutica — <strong>SIEMPRE tras neuroimagen normal</strong> (<code>PMID 42931093</code>).</li>
+              <li><strong>Otras seleccionadas:</strong> Síndrome de Guillain-Barré (disociación albúmino-citológica), estadificación/quimioterapia intratecal oncológica, PL de control en MBA por <span class="cloze">bacilos Gram negativos</span> (UC p. 409) o repetir PCR VHS al 3° día si alta sospecha encefalitis (UC p. 413).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">⛔ Contraindicaciones Absolutas / Diferir PL (Tabla 3 UC p. 406)</div>
+            <ul>
+              <li><strong>Signos de HTEC / riesgo de herniación (PEDIR TC PRIMERO!):</strong>
+                <ul>
+                  <li><strong>Coma</strong> o deterioro rápido de conciencia (<span class="cloze">GCS &lt;9–10</span>).</li>
+                  <li><strong>Edema de papila</strong> (papiledema verdadero, <code>PMID 42931093</code>) o <strong>tríada de Cushing</strong> (HTA + bradicardia + respiración irregular).</li>
+                  <li><strong>Déficit neurológico focal</strong> (excepto paresia aislada de VI o VII par, UC p. 406).</li>
+                  <li><strong>Historia de hidrocefalia, shunt de LCR, trauma reciente del SNC o neurocirugía reciente</strong> (UC p. 406).</li>
+                </ul>
+              </li>
+              <li><strong>Inestabilidad cardiorrespiratoria / shock séptico / meningococcemia grave:</strong> priorizar ABC + fluidos + ATB EV inmediato.</li>
+              <li><strong>Infección cutánea local</strong> (celulitis, impétigo, absceso) en sitio de punción → riesgo inoculación directa.</li>
+              <li><strong>Coagulopatía severa / CID o plaquetas <span class="cloze">&lt;50.000/mm³</span></strong> → riesgo de hematoma epidural espinal compresivo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Cuándo Solicitar TC Cerebral Antes de la PL vs Proceder Directo</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Escenario Clínico</th>
+                <th>¿Requiere TC Cerebral Pre-PL?</th>
+                <th>Momento del Antibiótico Empírico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lactante/niño febril vigil (GCS normal), hemodinámicamente estable, sin focalidad ni papiledema</td>
+                <td><strong class="txt-success">NO requiere TC previo</strong> → proceder directo a PL (una TC normal no descarta HTEC incipiente pero en niño vigil estable la PL es segura).</td>
+                <td>Tras tomar HC + PL si demora &lt;30–60 min; si se retrasa &gt;1 h → dar ATB primero.</td>
+              </tr>
+              <tr>
+                <td>Coma/GCS &lt;9–10, focalidad motora, papiledema, shunt VP, trauma/neurocirugía reciente o convulsión focal persistente</td>
+                <td><strong class="txt-error">SÍ — TC cerebral urgente</strong> antes de PL para descartar efecto de masa/desplazamiento (UC p. 407).</td>
+                <td><strong class="txt-error">INMEDIATO tras hemocultivo</strong> (antes de llevar al escáner!).</td>
+              </tr>
+              <tr>
+                <td>Sospecha de encefalitis aguda con alteración de conciencia o focalidad</td>
+                <td><strong class="txt-warning">SÍ — TC previo</strong> (rápido sin sedación, UC p. 413) y luego RM cerebral (elección para encefalitis).</td>
+                <td><strong>Aciclovir EV + ATB empírico inmediato</strong> tras HC, sin esperar TC ni PL.</td>
+              </tr>
+              <tr>
+                <td>Papiledema asintomático detectado en fondo de ojo (sospecha HIC idiopática)</td>
+                <td><strong class="txt-warning">SÍ — Neuroimagen (RM/TC) obligatoria primero</strong> tras confirmar papiledema verdadero por oftalmología (<code>PMID 42931093</code>).</td>
+                <td>No aplica (salvo sospecha infecciosa); medir presión de apertura en decúbito lateral extendido.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TÉCNICA Y NEOCLEAR ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Preparación, Analgesia Obligatoria y Selección de Materiales</div>
+        <div class="grid grid-3">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Analgesia (PMID 30867175)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>RN y lactantes:</strong> crema tópica <span class="cloze">EMLA (lidocaína/prilocaína)</span> o lidocaína 4% (30–60 min antes si no es urgencia vital) + <span class="cloze">sacarosa 24% VO</span> (0,5–2 mL) con chupete 2 min antes.</li>
+              <li><strong>Niños mayores:</strong> EMLA previa + infiltración local con <strong>lidocaína 1% SC</strong> (máx 4 mg/kg) ± sedoanalgesia controlada (midazolam/óxido nitroso/ketamina) según cooperación.</li>
+              <li><strong>Evidencia:</strong> la analgesia local <strong>NO reduce el éxito</strong> de la PL y mejora resultados y estabilidad fisiológica (<code>PMID 30867175</code>).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Selección de Aguja Espinal</div>
+            <ul style="margin-top:4px;">
+              <li><strong>SIEMPRE aguja espinal CON estilete</strong> (Quincke o atraumática punta lápiz Sprotte/Whitacre en mayores).</li>
+              <li><strong>RN / Lactantes &lt;1 año:</strong> <span class="cloze">22G × 1,5 pulgadas</span> (3,8 cm).</li>
+              <li><strong>Preescolares / Escolares (1–12 a):</strong> <span class="cloze">22G × 2,5 pulgadas</span> (6,3 cm).</li>
+              <li><strong>Adolescentes:</strong> <strong>20–22G × 3,5 pulgadas</strong> (9 cm).</li>
+              <li><strong>PROHIBIDO:</strong> agujas huecas sin estilete (mariposa/hipodérmica) → implante epitelial y <span class="cloze">tumor epidermoide</span>!</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-success">Monitorización y POCUS Pre-PL</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Monitor continuo obligatorio:</strong> oximetría de pulso (SpO₂) y ECG/FC durante todo el procedimiento; O₂ y bolsa-mascarilla a mano.</li>
+              <li><strong>POCUS preprocedimental (<code>PMID 29645365</code>, <code>PMID 29397406</code>, <code>PMID 34862351</code>):</strong> útil en &lt;3 meses, obesidad o intentos fallidos previos — identifica línea media, espacio L4–L5, cono medular y profundidad piel-dura sin radiación (éxito 97,5% en serie radiológica).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Evidencia Pivotal: NeoCLEAR RCT (Lancet Child Adolesc Health 2023, PMID 36460015)</div>
+        <div class="grid grid-2">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Posición Sentada vs Decúbito Lateral en RN y Lactantes</div>
+            <ul>
+              <li><strong>Diseño NeoCLEAR:</strong> ECA factorial 2×2 en 21 unidades neonatales del Reino Unido (RN 27+0 a 44+0 sem EG corregida, ≥1.000 g).</li>
+              <li><strong>Hallazgo principal:</strong> la <span class="cloze">posición sentada</span> logró una tasa significativamente <strong>mayor de éxito en el 1er intento</strong> (LCR claro &lt;10.000 GR) en comparación con decúbito lateral, sin aumentar desaturación ni eventos adversos.</li>
+              <li><strong>Ventaja fisiológica:</strong> aumenta la presión hidrostática del LCR en la cisterna lumbar (abre el saco dural) y facilita mantener la vía aérea neutra sin hiperflexionar el cuello.</li>
+              <li><strong>Cuándo preferir decúbito lateral:</strong> cuando se requiere <strong>medir presión de apertura</strong> (ej. HIC idiopática, con piernas semiextendidas) o en niños mayores/sedados.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Retiro Precoz (Cincinnati) vs Tardío del Estilete</div>
+            <ul>
+              <li><strong>Retiro precoz (técnica Cincinnati):</strong> tras atravesar <strong>piel y TCS</strong> con estilete puesto, se retira el estilete y se avanza lentamente hasta ver reflujo inmediato de LCR (evita pasar de largo hacia el plexo venoso anterior en RN, donde el "pop" no se siente!).</li>
+              <li><strong>Retiro tardío (clásica):</strong> avanzar con estilete hasta sentir el "pop" dural o profundidad estimada y verificar goteo retirándolo periódicamente.</li>
+              <li><strong>Resultado NeoCLEAR (<code>PMID 36460015</code>):</strong> tasa de éxito similar entre retiro precoz vs tardío en RN → ambas técnicas son válidas, pero <strong>SIEMPRE atravesar piel/TCS con estilete</strong> y reinsertarlo si se reposiciona la aguja!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Técnica Estéril Paso a Paso (Checklist Operatorio)</div>
+        <div class="stack-sm">
+          <div class="subcard step-item">
+            <span class="step-num">1</span>
+            <div><strong>Posicionamiento asistido:</strong> Asistente experto sostiene hombros y caderas flexionando suavemente la columna lumbar en "C" (en posición sentada o lateral) manteniendo <strong>eje de hombros y caderas perpendicular a la camilla</strong> (sin rotar la columna!) y <strong>cuello en posición neutra</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">2</span>
+            <div><strong>Asepsia estricta y marcaje:</strong> Lavado quirúrgico de manos, gorro, mascarilla, bata y guantes estériles. Antisepsia amplia con <strong>clorhexidina alcohólica 2%</strong> (o acuosa en prematuros extremos) en espiral centrífuga y dejar secar. Palpar crestas ilíacas (<strong>línea de Tuffier ≈ L4</strong>) y elegir espacio <strong>L3–L4 o L4–L5</strong>.</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">3</span>
+            <div><strong>Inserción y orientación del bisel:</strong> Insertar aguja 22G con estilete estrictamente en línea media, <strong>bisel paralelo a las fibras longitudinales de la duramadre</strong> (en decúbito lateral, bisel hacia arriba; en sentado, bisel lateral → separa fibras en vez de cortarlas y reduce cefalea post-PL), apuntando ligeramente cefálico hacia el <span class="cloze">ombligo</span> (~10–15°).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">4</span>
+            <div><strong>Avance controlado y obtención de LCR:</strong> Avanzar milimétricamente (en lactantes ~1,5–2,5 cm). Si choca hueso superficial → retirar hasta TCS y reangular suavemente (nunca doblar la aguja adentro!). Al obtener goteo libre, recolectar <strong>3–4 tubos estériles</strong> (aprox. <strong>0,5–1 mL / 10–15 gotas por tubo</strong> en lactantes; 1–2 mL en mayores): (1) Citoquímico, (2) Gram y cultivo, (3) PCR/FilmArray, (4) Reserva congelada (UC p. 413).</div>
+          </div>
+          <div class="subcard step-item">
+            <span class="step-num">5</span>
+            <div><strong>Retiro seguro y cuidado post-PL:</strong> Reinsertar suavemente el estilete antes de retirar la aguja (en niños mayores reduce herniación aracnoídea/cefalea), retirar en un movimiento limpio, comprimir con gasa estéril, cubrir con apósito y registrar hora, espacio, aspecto del LCR, número de intentos y glicemia simultánea.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: LCR Y COMPLICACIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Valores Normales por Edad e Interpretación del LCR (Manual UC pp. 406–407, 413)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parámetro / Entidad</th>
+                <th>Aspecto</th>
+                <th>Leucocitos (/µL)</th>
+                <th>Predominio Celular</th>
+                <th>Proteínas (mg/dL)</th>
+                <th>Glucosa (mg/dL) y Razón</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Normal &gt;3 meses</strong> (UC p. 406–407)</td>
+                <td>Agua de roca</td>
+                <td><span class="cloze">0–5</span> (anormal &gt;5)</td>
+                <td>Mononucleares</td>
+                <td><span class="cloze">15–45</span></td>
+                <td>½–⅔ glicemia (razón ≥0,6)</td>
+              </tr>
+              <tr>
+                <td><strong>Normal Neonatal / &lt;3 meses</strong> (UC p. 406)</td>
+                <td>Claro (puede ser leve xantocrómico en RN)</td>
+                <td>RNPT ≤30 · RNT ≤<span class="cloze">28</span> · 29–90 d ≤<span class="cloze">9</span></td>
+                <td>Mononucleares</td>
+                <td>RN hasta 100–150 (desciende con edad)</td>
+                <td>≥60% glicemia</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-error">Meningitis Bacteriana Aguda</strong></td>
+                <td>Turbio o purulento</td>
+                <td><span class="cloze">&gt;100–1.000</span> (puede ser normal muy precoz!)</td>
+                <td><span class="cloze">PMN &gt;80%</span></td>
+                <td>Elevadas (<span class="cloze">&gt;100–500</span>)</td>
+                <td><strong>Baja (&lt;40 mg/dL)</strong> · razón <span class="cloze">&lt;0,5–0,6</span></td>
+              </tr>
+              <tr>
+                <td><strong class="txt-primary">Meningitis Viral / Encefalitis</strong></td>
+                <td>Normal u opaco</td>
+                <td>10–500 (usual 50–200)</td>
+                <td><strong>Mononucleares &gt;80%</strong> (PMN posible 1as 24–48 h!)</td>
+                <td>Normales o leve ↑ (50–80, &lt;150)</td>
+                <td><strong>Normal</strong> (&gt;40–50% glicemia; leve ↓ en VHS)</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-warning">Meningitis Tuberculosa (TBC)</strong></td>
+                <td>Normal u opaco (velo de fibrina)</td>
+                <td>&lt;300–500</td>
+                <td><strong>Mononucleares</strong></td>
+                <td>Muy elevadas (<span class="cloze">&gt;100–500</span>)</td>
+                <td><strong>Muy baja</strong> (hasta &lt;10 mg/dL, UC p. 413)</td>
+              </tr>
+              <tr>
+                <td><strong>Encefalitis por VHS</strong> (UC p. 413)</td>
+                <td>Claro o hemático</td>
+                <td>0–500 (3–5% LCR normal inicial!)</td>
+                <td>Mononucleares + <span class="cloze">eritrocitos elevados</span></td>
+                <td>Leve ↑ (&lt;150)</td>
+                <td>Normal o leve ↓ (repetir PCR día 3 si −)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Punción Traumática, Tinción de Gram y Tratamiento Empírico Inmediato (UC pp. 406–408)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Manejo de Punción Lumbar Traumática</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Diferenciar de HSA:</strong> en PL traumática el líquido <strong>se aclara progresivamente</strong> del tubo 1 al tubo 4 y el sobrenadante centrifugado es <strong>claro</strong> (sin xantocromía).</li>
+              <li><strong>Fórmulas de corrección (UC p. 406):</strong> restar <span class="cloze">1 leucocito por cada 1.000 GR/µL</span> (algunos textos usan 1:500–700) y restar <span class="cloze">1 mg/dL de proteínas por cada 1.000 GR/µL</span>.</li>
+              <li><strong>⚠️ Regla de oro de seguridad:</strong> las correcciones matemáticas <strong>NO tienen 100% sensibilidad</strong> → <strong>NUNCA descartar meningitis</strong> únicamente por una fórmula corregida; enviar igual Gram, cultivo y PCR/FilmArray y cubrir empíricamente si sospecha clínica.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Gram (Tabla 5 UC p. 407) y ATB Empírico (UC p. 408)</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Gram LCR:</strong> Diplococo G(+) = <em>S. pneumoniae</em> (90% vis.); Diplococo G(−) = <em>N. meningitidis</em> (80%); Bacilo G(+) = <em>Listeria</em>; Coco G(+) = SGB; Cocobacilo G(−) = <em>Hib</em>. Cultivo + 75–80% (baja con ATB previo); enviar al <strong>ISP</strong> si LCR bacteriano con cultivo negativo.</li>
+              <li><strong>ATB &lt;2 meses (UC p. 408):</strong> <span class="cloze">Cefotaxima 100 mg/kg/d</span> + <span class="cloze">Ampicilina 300 mg/kg/d</span> EV (cubre <em>Listeria</em> y SGB; evita ceftriaxona en &lt;1 m por espesamiento biliar/kernicterus).</li>
+              <li><strong>ATB &gt;2 meses (UC p. 408):</strong> <span class="cloze">Ceftriaxona 100 mg/kg/d</span> + <span class="cloze">Vancomicina 60 mg/kg/d</span> EV + evaluar <strong>Dexametasona 0,15 mg/kg c/6h</strong> antes o junto a 1ª dosis ATB (nunca tras &gt;1 h).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Complicaciones de la Punción Lumbar y Prevención</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Complicaciones Frecuentes / Leves</div>
+            <ul style="margin-top:4px;">
+              <li><strong>Cefalea post-PL (ortostática):</strong> empeora al sentarse/incorporarse y cede en decúbito; causada por fuga de LCR por el defecto dural. Prevención: <strong>aguja fina (22G)</strong>, <strong>bisel paralelo a fibras durales</strong> y reinsertar estilete. Manejo: hidratación, analgesia (paracetamol/cafeína); el reposo estricto prolongado en cama NO la previene; parche hemático epidural solo si refractaria.</li>
+              <li><strong>Dolor lumbar local / punción traumática ("bloody tap"):</strong> autolimitado; minimizar con analgesia adecuada, posición sentada (NeoCLEAR) y POCUS si anatomía difícil.</li>
+              <li><strong>Desaturación / apnea transitoria en RN:</strong> causada por flexión cervical excesiva → prevenir evitando hiperflexión y monitorizando SpO₂.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">🚨 Complicaciones Graves (Prevenibles con Checklist)</div>
+            <ul>
+              <li><strong>Herniación encefálica (transtentorial / amigdalina):</strong> la más letal; ocurre al puncionar con HTEC/efecto de masa no diagnosticado → prevenir aplicando <strong>Tabla 3 UC</strong> y pidiendo TC previo si signos de alarma.</li>
+              <li><strong>Hematoma epidural espinal:</strong> compresión medular aguda (dolor lumbar intenso, paraparesia, retención urinaria) → prevenir verificando coagulación y <strong>plaquetas ≥50.000/mm³</strong>.</li>
+              <li><strong>Tumor epidermoide intraespinal:</strong> complicación tardía evitable usando <strong>SIEMPRE aguja espinal con estilete</strong>.</li>
+              <li><strong>Meningitis iatrogénica / discitis:</strong> prevenir con asepsia rigurosa y evitando puncionar sobre piel infectada.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="sec-title" style="margin-bottom:0;">🧭 Decisor Interactivo: Seguridad Pre-PL &amp; Intérprete de LCR</div>
+          <div class="seg-group">
+            <button id="btnModePl" type="button" class="btn-active">A. Seguridad Pre-PL &amp; Aguja</button>
+            <button id="btnModeLcr" type="button">B. Intérprete de LCR</button>
+          </div>
+        </div>
+
+        <!-- MODO A: CHECKLIST SEGURIDAD PRE-PL -->
+        <div id="modePlBox" class="stack-sm">
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Grupo etario</label>
+              <select id="plEdad">
+                <option value="rn" selected>Recién nacido / Lactante &lt;2 meses</option>
+                <option value="lact">Lactante 2–12 meses</option>
+                <option value="nino">Preescolar / Escolar (1–12 años)</option>
+                <option value="adol">Adolescente (&gt;12 años)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Peso estimado (kg)</label>
+              <input id="plKg" type="number" min="1.5" max="80" step="0.5" value="4" />
+            </div>
+            <div>
+              <label class="fw-semi">Recuento plaquetas / Coagulación</label>
+              <select id="plCoag">
+                <option value="ok" selected>Normal (Plaquetas ≥50.000/mm³, sin CID)</option>
+                <option value="low">Trombocitopenia &lt;50.000/mm³ o CID/coagulopatía</option>
+              </select>
+            </div>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Checklist Contraindicaciones Absolutas (Tabla 3 UC p. 406)</div>
+            <div class="grid grid-2">
+              <label class="check-row"><input id="plHtec" type="checkbox" /><span>Coma (GCS &lt;9–10), papiledema, tríada Cushing o focalidad (≠ VI/VII)</span></label>
+              <label class="check-row"><input id="plShunt" type="checkbox" /><span>Hidrocefalia, shunt de LCR, trauma o neurocirugía reciente</span></label>
+              <label class="check-row"><input id="plShock" type="checkbox" /><span>Inestabilidad cardiorrespiratoria, shock séptico o púrpura fulminante</span></label>
+              <label class="check-row"><input id="plPiel" type="checkbox" /><span>Infección cutánea local en zona lumbar (celulitis/absceso)</span></label>
+            </div>
+          </div>
+          <div id="plTiles" class="grid grid-4"></div>
+          <div id="plPlan" class="box-tint tint-success stack-sm"></div>
+        </div>
+
+        <!-- MODO B: INTÉRPRETE DE LCR -->
+        <div id="modeLcrBox" class="stack-sm hidden">
+          <div class="grid grid-4">
+            <div>
+              <label class="fw-semi">Edad del paciente</label>
+              <select id="lcrEdad">
+                <option value="rnpt">RN Pretérmino (corte &gt;30)</option>
+                <option value="rnt">RN Término ≤28 d (corte &gt;28)</option>
+                <option value="29_90">Lactante 29–90 d (corte &gt;9)</option>
+                <option value="gt3m" selected>Mayor de 3 meses (corte &gt;5)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi">Leucocitos LCR (/µL)</label>
+              <input id="lcrGb" type="number" min="0" max="50000" step="1" value="850" />
+            </div>
+            <div>
+              <label class="fw-semi">% Polimorfonucleares (PMN)</label>
+              <input id="lcrPmn" type="number" min="0" max="100" step="1" value="88" />
+            </div>
+            <div>
+              <label class="fw-semi">Eritrocitos LCR (/µL)</label>
+              <input id="lcrGr" type="number" min="0" max="500000" step="100" value="0" />
+            </div>
+          </div>
+          <div class="grid grid-3">
+            <div>
+              <label class="fw-semi">Glucosa LCR (mg/dL)</label>
+              <input id="lcrGluc" type="number" min="0" max="300" step="1" value="28" />
+            </div>
+            <div>
+              <label class="fw-semi">Glicemia simultánea (mg/dL)</label>
+              <input id="lcrSangre" type="number" min="20" max="500" step="1" value="95" />
+            </div>
+            <div>
+              <label class="fw-semi">Proteínas LCR (mg/dL)</label>
+              <input id="lcrProt" type="number" min="0" max="2000" step="5" value="180" />
+            </div>
+          </div>
+          <div id="lcrTiles" class="grid grid-4"></div>
+          <div id="lcrPlan" class="box-tint tint-primary stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Explícito: Manual Pediatría UC vs Evidencia 2023–2026 / EUNACOM Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Punto de Decisión</th>
+                <th class="only-uc">Criterio Manual UC 3ª Ed. (pp. 403–415)</th>
+                <th class="only-eunacom">Actualización EUNACOM / NeoCLEAR 2023 / POCUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Posición de PL en RN y lactante menor</strong></td>
+                <td class="only-uc">Enfoque tradicional en decúbito lateral o sentado según operador, enfatizando estabilidad cardiorrespiratoria y evitar hiperflexión cervical.</td>
+                <td class="only-eunacom"><strong>NeoCLEAR RCT (<em>Lancet Child Adolesc Health</em> 2023, <code>PMID 36460015</code>):</strong> la <strong>posición sentada</strong> demostró mayor éxito en 1er intento en RN que el decúbito lateral, sin aumentar hipoxemia.</td>
+              </tr>
+              <tr>
+                <td><strong>Retiro del estilete (precoz vs tardío)</strong></td>
+                <td class="only-uc">Uso obligatorio de aguja espinal con estilete para evitar tumor epidermoide; retiro al sentir "pop" o avanzar tras piel/TCS.</td>
+                <td class="only-eunacom"><strong>NeoCLEAR RCT (<code>PMID 36460015</code>):</strong> retiro precoz (tras TCS, técnica Cincinnati) y retiro tardío obtuvieron tasas de éxito equivalentes en RN — nunca atravesar piel sin estilete.</td>
+              </tr>
+              <tr>
+                <td><strong>Umbrales de pleocitosis en LCR según edad</strong></td>
+                <td class="only-uc">Dra. Vizcaya (p. 406): anormal <strong>&gt;30 cel/µL en RNPT</strong>, <strong>&gt;28 en RNT</strong>, <strong>&gt;9 en 29–90 días</strong> y <strong>&gt;5 en &gt;3 meses</strong> (citando Zimmermann &amp; Curtis 2021).</td>
+                <td class="only-eunacom"><strong>EUNACOM Chile:</strong> pregunta clásica distinguir que el RN tolera hasta ~20–30 leucocitos/µL y proteínas más altas (&lt;100–150 mg/dL), mientras en &gt;3 meses &gt;5 cel/µL ya es anormal.</td>
+              </tr>
+              <tr>
+                <td><strong>Contraindicación de PL y oportunidad antibiótica</strong></td>
+                <td class="only-uc">Tabla 3 (p. 406): coma, edema papila, focalidad (excepto VI/VII par), hidrocefalia, shunt, trauma/neurocirugía → <strong>tomar HC, iniciar ATB &lt;1 h y pedir TC</strong>.</td>
+                <td class="only-eunacom"><strong>Regla de oro EUNACOM:</strong> en shock séptico, meningococcemia o HTEC <strong>NUNCA retrasar antibiótico EV</strong> esperando PL ni TC; además notificar inmediatamente a SEREMI (DS 7) y dar quimioprofilaxis a contactos.</td>
+              </tr>
+              <tr>
+                <td><strong>Analgesia y ecografía (POCUS) pre-PL</strong></td>
+                <td class="only-uc">Enfoque centrado en seguridad del procedimiento y rendimiento del LCR (cultivo + FilmArray + muestra congelada + ISP si cultivo negativo, pp. 407, 413).</td>
+                <td class="only-eunacom"><strong>Evidencia (<code>PMID 30867175</code>, <code>PMID 29645365</code>, <code>PMID 29397406</code>):</strong> analgesia tópica/SC obligatoria mejora resultados sin disminuir éxito; POCUS preprocedimental es muy útil en &lt;3 m, obesidad o fallos previos.</td>
+              </tr>
+              <tr>
+                <td><strong>Corrección de PL traumática</strong></td>
+                <td class="only-uc">Manual UC (p. 406): restar <strong>1 leucocito por cada 1.000 GR/µL</strong> y <strong>1 mg/dL de proteínas por cada 1.000 GR/µL</strong>.</td>
+                <td class="only-eunacom"><strong>Criterio clínico EUNACOM:</strong> la corrección (1:500 a 1:1.000) es solo orientativa — <strong>jamás descartar meningitis bacteriana solo por fórmula corregida</strong>; esperar cultivo/PCR bajo cobertura empírica.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Fuentes verificadas PubMed:</strong> NeoCLEAR RCT <em>Lancet Child Adolesc Health</em> 2023 (<code>PMID 36460015</code>) · Analgesia for Pediatric LP <em>Can Fam Physician</em> 2019 (<code>PMID 30867175</code>) · Preprocedural US Infant LP RCT <em>Acad Emerg Med</em> 2018 (<code>PMID 29645365</code>) · US-guided Pediatric LP <em>Pediatr Radiol</em> 2018 (<code>PMID 29397406</code>) · US-assisted LP Obese Pediatric Oncology <em>J Pediatr Hematol Oncol</em> 2022 (<code>PMID 34862351</code>) · Pediatric Papilledema &amp; LP <em>Pediatr Rep</em> 2026 (<code>PMID 42931093</code>) · Simulation Pediatric LP <em>Pediatr Emerg Care</em> 2026 (<code>PMID 41797583</code>) · Manual de Pediatría UC 3ª Ed. (2024) pp. 403–415.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="fw-bold txt-sm">Casos Procedimentales y Clínicos (HOSP-70 · Proc 🧰)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Exportar errores a Bitácora MiEUNACOM</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => { if (!recallOn) return; el.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const btnModePl = document.getElementById('btnModePl');
+    const btnModeLcr = document.getElementById('btnModeLcr');
+    const modePlBox = document.getElementById('modePlBox');
+    const modeLcrBox = document.getElementById('modeLcrBox');
+    btnModePl.addEventListener('click', () => {
+      btnModePl.classList.add('btn-active'); btnModeLcr.classList.remove('btn-active');
+      modePlBox.classList.remove('hidden'); modeLcrBox.classList.add('hidden');
+    });
+    btnModeLcr.addEventListener('click', () => {
+      btnModeLcr.classList.add('btn-active'); btnModePl.classList.remove('btn-active');
+      modeLcrBox.classList.remove('hidden'); modePlBox.classList.add('hidden');
+    });
+
+    function calcPl() {
+      const edad = document.getElementById('plEdad').value;
+      const kg = Math.max(1.5, Math.min(80, parseFloat(document.getElementById('plKg').value) || 4));
+      const coag = document.getElementById('plCoag').value;
+      const htec = document.getElementById('plHtec').checked;
+      const shunt = document.getElementById('plShunt').checked;
+      const shock = document.getElementById('plShock').checked;
+      const piel = document.getElementById('plPiel').checked;
+
+      let aguja = '22G × 1,5" (3,8 cm)';
+      let pos = 'Sentada (NeoCLEAR)';
+      let analg = 'EMLA + Sacarosa 24%';
+      let atb = 'Cefotaxima + Ampicilina EV';
+      let depth = `${Math.max(1.2, Math.min(2.5, Math.round((1 + 0.1 * kg) * 10) / 10))} cm`;
+      if (edad === 'lact') {
+        aguja = '22G × 1,5" (3,8 cm)';
+        pos = 'Sentada o Lateral';
+        analg = 'EMLA + Sacarosa 24% / Lidocaína SC';
+        atb = 'Ceftriaxona + Vancomicina EV';
+      } else if (edad === 'nino') {
+        aguja = '22G × 2,5" (6,3 cm)';
+        pos = 'Lateral o Sentada';
+        analg = 'EMLA + Lidocaína 1% SC ± sedación';
+        atb = 'Ceftriaxona + Vancomicina EV';
+        depth = `${Math.max(2.0, Math.min(5.5, Math.round((1.5 + 0.08 * kg) * 10) / 10))} cm`;
+      } else if (edad === 'adol') {
+        aguja = '20–22G × 3,5" (9 cm)';
+        pos = 'Decúbito Lateral';
+        analg = 'Lidocaína 1% SC (máx 4 mg/kg)';
+        atb = 'Ceftriaxona + Vancomicina EV';
+        depth = `${Math.max(4.0, Math.min(7.5, Math.round((2.5 + 0.06 * kg) * 10) / 10))} cm`;
+      }
+
+      const contra = htec || shunt || shock || piel || coag === 'low';
+      let dec = '✅ PROCEDER A PL SEGURA';
+      let decCls = 'txt-success';
+      let boxCls = 'tint-success';
+      const lines = [];
+
+      if (contra) {
+        dec = '⛔ DIFERIR PL → ATB EV YA';
+        decCls = 'txt-error';
+        boxCls = 'tint-error';
+        if (shock) lines.push('<strong>🚨 INESTABILIDAD / SHOCK:</strong> contraindicación absoluta inmediata de PL. Priorizar ABC, fluidos isotónicos, hemocultivo y <strong>ATB EV inmediato</strong>; realizar PL solo tras estabilización.');
+        if (htec || shunt) lines.push('<strong>🚨 RIESGO DE HERNIACIÓN (Tabla 3 UC p. 406):</strong> HTEC, coma, focalidad, papiledema o shunt/neurocirugía obligan a realizar <strong>TC cerebral ANTES de la PL</strong>. <strong>NUNCA retrasar ATB EV</strong> mientras se obtiene el TC.');
+        if (coag === 'low') lines.push('<strong>🚨 COAGULOPATÍA / PLAQUETAS &lt;50.000/mm³:</strong> riesgo de hematoma epidural espinal compresivo → diferir PL y corregir hemostasia (iniciar ATB EV sin demora).');
+        if (piel) lines.push('<strong>🚨 INFECCIÓN CUTÁNEA LOCAL:</strong> prohibido puncionar sobre piel infectada → riesgo de inoculación directa al espacio subaracnoídeo.');
+        lines.push(`<strong>Esquema empírico inmediato (UC p. 408 · ${kg} kg):</strong> <strong>${atb}</strong> (en &gt;2 m evaluar Dexametasona 0,15 mg/kg EV antes/junto a 1ª dosis ATB).`);
+      } else {
+        lines.push(`<strong>✅ SIN CONTRAINDICACIONES:</strong> obtener <strong>glicemia simultánea</strong>, conectar monitor SpO₂/FC y aplicar <strong>${analg}</strong>.`);
+        lines.push(`<strong>Sitio y técnica:</strong> línea intercrestal de Tuffier (≈ L4) → espacio <strong>L3–L4 o L4–L5</strong>; posición <strong>${pos}</strong> (<strong>¡NUNCA hiperflexionar el cuello!</strong>); aguja espinal <strong>${aguja} CON estilete</strong>, bisel paralelo a fibras durales, profundidad orientativa ~<strong>${depth}</strong>.`);
+        lines.push('<strong>Muestras:</strong> recolectar 3–4 tubos por goteo libre (citoquímico, Gram/cultivo, PCR/FilmArray, reserva congelada). Si demora &gt;30–60 min en cuadro grave, iniciar ATB EV primero.');
+      }
+
+      document.getElementById('plTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">Decisión Pre-PL</div><div class="stat-val ${decCls}">${dec}</div><div class="txt-muted">Checklist Tabla 3 UC</div></div>
+        <div class="stat-tile"><div class="txt-muted">Aguja Espinal</div><div class="stat-val txt-primary">${aguja}</div><div class="txt-muted">SIEMPRE con estilete</div></div>
+        <div class="stat-tile"><div class="txt-muted">Posición / Profundidad</div><div class="stat-val txt-primary">${pos}</div><div class="txt-muted">Aprox. ${depth} (o POCUS)</div></div>
+        <div class="stat-tile"><div class="txt-muted">ATB Empírico UC</div><div class="stat-val txt-warning">${atb}</div><div class="txt-muted">Si sospecha MBA</div></div>
+      `;
+      const plan = document.getElementById('plPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">📋 PLAN PROCEDIMENTAL PRE-PL (${kg} kg)</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    function calcLcr() {
+      const edad = document.getElementById('lcrEdad').value;
+      const gb = Math.max(0, parseFloat(document.getElementById('lcrGb').value) || 0);
+      const pmn = Math.max(0, Math.min(100, parseFloat(document.getElementById('lcrPmn').value) || 0));
+      const gr = Math.max(0, parseFloat(document.getElementById('lcrGr').value) || 0);
+      const gluc = Math.max(0, parseFloat(document.getElementById('lcrGluc').value) || 0);
+      const sangre = Math.max(20, parseFloat(document.getElementById('lcrSangre').value) || 90);
+      const prot = Math.max(0, parseFloat(document.getElementById('lcrProt').value) || 0);
+
+      const cutoffMap = { rnpt: 30, rnt: 28, '29_90': 9, gt3m: 5 };
+      const protNorm = (edad === 'rnpt' || edad === 'rnt') ? 120 : 45;
+      const cutoff = cutoffMap[edad];
+
+      const traumatica = gr >= 500;
+      const gbCorrUc = Math.max(0, Math.round(gb - gr / 1000));
+      const protCorrUc = Math.max(0, Math.round(prot - gr / 1000));
+      const ratio = Math.round((gluc / sangre) * 100) / 100;
+
+      const pleo = gbCorrUc > cutoff;
+      const hipogluc = gluc < 40 || ratio < 0.5;
+      const hiperprot = protCorrUc > protNorm;
+
+      let patron = 'LCR dentro de rangos normales';
+      let patCls = 'txt-success';
+      let boxCls = 'tint-success';
+      const lines = [];
+
+      if (pleo && (pmn >= 60 || hipogluc) && !(pmn < 40 && protCorrUc > 100 && gluc < 25)) {
+        patron = 'Compatible con Meningitis Bacteriana';
+        patCls = 'txt-error';
+        boxCls = 'tint-error';
+        lines.push('<strong>🚨 PERFIL BACTERIANO (UC p. 406–407):</strong> pleocitosis con predominio PMN y/o hipoglucorraquia (razón LCR/sangre baja) + hiperproteinorraquia.');
+        lines.push('<strong>Conducta inmediata:</strong> hospitalizar en UPC, iniciar/mantener <strong>ATB empírico EV según edad</strong> (Cefotaxima+Ampicilina en &lt;2 m; Ceftriaxona+Vancomicina en &gt;2 m), notificar <strong>SEREMI DS 7</strong> y esperar Gram, cultivo y PCR/FilmArray (enviar a ISP si cultivo negativo).');
+      } else if (pleo && pmn < 50 && hipogluc && protCorrUc >= 100) {
+        patron = 'Sospecha Meningitis TBC / Micótica / Bacteriana Parcial';
+        patCls = 'txt-warning';
+        boxCls = 'tint-warning';
+        lines.push('<strong>⚠️ PLEOCITOSIS MONONUCLEAR CON HIPOGLUCORRAQUIA E HIPERPROTEINORRAQUIA:</strong> sospechar <strong>meningitis tuberculosa</strong> (ADA, GeneXpert/PCR <em>M. tuberculosis</em>, baciloscopía/cultivo Koch), micótica (<em>Cryptococcus</em>) o meningitis bacteriana parcialmente tratada.');
+        lines.push('<strong>Conducta:</strong> cubrir empíricamente mientras se descarta etiología bacteriana/TBC y evaluar neuroimagen con contraste.');
+      } else if (pleo) {
+        patron = 'Compatible con Meningitis Viral / Encefalitis';
+        patCls = 'txt-primary';
+        boxCls = 'tint-primary';
+        lines.push('<strong>🔎 PERFIL VIRAL / ASÉPTICO (UC pp. 410–413):</strong> pleocitosis predominantemente mononuclear con glucosa conservada (razón ≥0,5–0,6) y proteínas normales o levemente elevadas (&lt;150 mg/dL).');
+        lines.push('<strong>Precaución clínica:</strong> en las primeras 24–48 h la meningitis viral puede tener predominio PMN y una MBA precoz puede presentar pocos leucocitos. Si alteración de conciencia, focalidad o eritrocitos altos → sospechar <strong>encefalitis por VHS</strong> e iniciar <strong>Aciclovir EV</strong>!');
+      } else {
+        lines.push(`<strong>✅ CITOQUÍMICO BÁSICO SIN PLEOCITOSIS (≤${cutoff} cel/µL para la edad):</strong> recordar que hasta 3–5% de encefalitis y meningitis bacterianas muy precoces pueden debutar con LCR inicial normal → interpretar siempre junto al cuadro clínico y esperar Gram/cultivo/PCR.`);
+      }
+
+      if (traumatica) {
+        lines.push(`<strong>⚠️ PUNCIÓN TRAUMÁTICA (${gr} GR/µL):</strong> corrección orientativa UC (1:1.000) da <strong>${gbCorrUc} GB/µL</strong> y <strong>${protCorrUc} mg/dL proteínas</strong> (con 1:500 sería ${Math.max(0, Math.round(gb - gr / 500))} GB/µL). <strong>NUNCA descartar meningitis solo por corrección matemática</strong> — esperar cultivo/PCR y mantener cobertura si sospecha clínica!`);
+      }
+      if (ratio < 0.6 && !hipogluc) {
+        lines.push(`<strong>Nota glucosa:</strong> razón LCR/sangre = <strong>${ratio}</strong> (&lt;0,6 límite inferior UC p. 406); vigilar evolución y correlación clínica.`);
+      }
+
+      document.getElementById('lcrTiles').innerHTML = `
+        <div class="stat-tile"><div class="txt-muted">GB ${traumatica ? 'Corregidos (1:1000)' : 'LCR'}</div><div class="stat-val ${pleo ? 'txt-error' : 'txt-success'}">${gbCorrUc} /µL</div><div class="txt-muted">Corte normal ≤${cutoff}</div></div>
+        <div class="stat-tile"><div class="txt-muted">Razón Glucosa LCR/S</div><div class="stat-val ${ratio < 0.6 ? 'txt-error' : 'txt-success'}">${ratio}</div><div class="txt-muted">${gluc} / ${sangre} mg/dL</div></div>
+        <div class="stat-tile"><div class="txt-muted">Proteínas ${traumatica ? 'Corr.' : 'LCR'}</div><div class="stat-val ${hiperprot ? 'txt-warning' : 'txt-success'}">${protCorrUc} mg/dL</div><div class="txt-muted">Ref. ≤${protNorm} mg/dL</div></div>
+        <div class="stat-tile"><div class="txt-muted">Orientación</div><div class="stat-val ${patCls}">${patron.split(' ')[0]} ${patron.split(' ')[1] || ''}</div><div class="txt-muted">PMN ${pmn}% · GR ${gr}</div></div>
+      `;
+      const plan = document.getElementById('lcrPlan');
+      plan.className = `box-tint ${boxCls} stack-sm txt-xs`;
+      plan.innerHTML = `<div class="fw-bold txt-sm">🧪 INTERPRETACIÓN LCR: ${patron.toUpperCase()}</div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    ['plEdad','plKg','plCoag','plHtec','plShunt','plShock','plPiel'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcPl);
+      document.getElementById(id).addEventListener('change', calcPl);
+    });
+    ['lcrEdad','lcrGb','lcrPmn','lcrGr','lcrGluc','lcrSangre','lcrProt'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcLcr);
+      document.getElementById(id).addEventListener('change', calcLcr);
+    });
+    calcPl();
+    calcLcr();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Preescolar de 3 años consulta por fiebre de 39,5 °C, vómitos explosivos y deterioro progresivo de conciencia hasta GCS 8, anisocoria leve y bradicardia con hipertensión arterial (PA 128/84 mmHg). Se sospecha meningitis bacteriana aguda. ¿Cuál es la conducta inmediata correcta respecto a la punción lumbar y los antibióticos?',
+        options: [
+          'Realizar punción lumbar de inmediato para asegurar cultivo positivo antes de iniciar antibióticos.',
+          'Tomar hemocultivos, iniciar de inmediato Ceftriaxona + Vancomicina EV (+ evaluar Dexametasona) y realizar TC cerebral antes de decidir la punción lumbar.',
+          'Solicitar TC cerebral urgente y esperar el resultado del radiólogo antes de administrar la primera dosis de antibiótico.',
+          'Indicar solo aciclovir EV porque el compromiso de conciencia descarta etiología bacteriana.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 406–408 (Tabla 3): coma (GCS <9–10), signos de HTEC (tríada de Cushing, anisocoria) o focalidad contraindican la PL inmediata por riesgo letal de herniación cerebral. La conducta obligatoria es tomar hemocultivo, iniciar terapia antibiótica empírica EV INMEDIATA (Ceftriaxona + Vancomicina en >2 m) y realizar TC cerebral antes de puncionar.',
+        errEscenario: 'Preescolar 3a febril en coma GCS 8 con triada de Cushing y sospecha de MBA',
+        errPerla: 'Signos de HTEC/coma/focalidad contraindican PL inmediata (riesgo herniacion): tomar HC + iniciar ATB EV INMEDIATO y luego pedir TC cerebral (UC p.406)'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Recién nacido de término de 18 días de vida (peso 3,6 kg), hemodinámicamente estable, consulta por fiebre 38,6 °C e irritabilidad, con indicación de PL. De acuerdo con la anatomía neonatal y la evidencia del ensayo NeoCLEAR (Lancet Child Adolesc Health 2023), ¿qué combinación técnica maximiza el éxito y la seguridad?',
+        options: [
+          'Posición en decúbito lateral con hiperflexión máxima del cuello, espacio L1–L2 y mariposa 23G sin estilete.',
+          'Posición sentada manteniendo el cuello neutro, analgesia previa (EMLA/sacarosa), espacio L3–L4 o L4–L5 (bajo L3) y aguja espinal 22G × 1,5" CON estilete.',
+          'Posición decúbito prono, espacio L2–L3 y aspiración activa con jeringa de 5 mL.',
+          'Posición decúbito lateral sin analgesia porque la lidocaína tópica disminuye la tasa de éxito.'
+        ],
+        correct: 1,
+        explain: 'En RN el cono medular termina en L3 → puncionar siempre en L3–L4 o L4–L5 (línea de Tuffier). El ensayo NeoCLEAR (PMID 36460015) demostró mayor éxito en 1er intento en posición sentada que lateral en RN. Nunca hiperflexionar el cuello (riesgo apnea/desaturación), usar siempre aguja espinal CON estilete (evita tumor epidermoide) y administrar analgesia (PMID 30867175).',
+        errEscenario: 'RN de 18 dias estable con indicacion de PL por fiebre sin foco',
+        errPerla: 'En RN cono medular en L3 -> puncionar L3-L4/L4-L5, aguja espinal 22G CON estilete, analgesia y posicion sentada con cuello neutro (NeoCLEAR PMID 36460015)'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'En un lactante de 14 días (RNT) se realiza una PL con una aguja mariposa 23G sin estilete porque no se disponía de aguja espinal. ¿Qué complicación tardía clásica está específicamente asociada al uso de agujas huecas sin estilete en la punción lumbar pediátrica?',
+        options: [
+          'Hidrocefalia normotensiva aguda.',
+          'Tumor epidermoide intraespinal por arrastre e implantación de células epiteliales cutáneas.',
+          'Trombosis del seno venoso longitudinal superior.',
+          'Síndrome de Guillain-Barré post-punción.'
+        ],
+        correct: 1,
+        explain: 'Atravesar la piel y tejido subcutáneo con una aguja sin estilete puede actuar como sacabocados e implantar células epiteliales epidérmicas en el canal raquídeo, generando años después un tumor epidermoide intraespinal compresivo. Por ello es mandatorio usar siempre aguja espinal con estilete bien ajustado al atravesar piel y TCS.',
+        errEscenario: 'Uso de aguja mariposa sin estilete para puncion lumbar en lactante menor',
+        errPerla: 'Usar SIEMPRE aguja espinal CON estilete al atravesar piel/TCS; agujas sin estilete se asocian a tumor epidermoide intraespinal'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Escolar de 7 años con fiebre, cefalea intensa y rigidez de nuca. Glicemia venosa simultánea: 100 mg/dL. PL muestra LCR turbio con 1.240 leucocitos/µL (90% PMN), proteínas 220 mg/dL, glucosa 26 mg/dL y tinción de Gram con diplococos Gram positivos. ¿Cuál es la interpretación y terapia empírica/dirigida inicial más apropiada según Manual UC?',
+        options: [
+          'Meningitis viral por enterovirus; manejo solo sintomático sin antibióticos.',
+          'Meningitis tuberculosa; iniciar esquema antituberculoso de 4 drogas sin cefalosporinas.',
+          'Meningitis bacteriana aguda altamente probable por S. pneumoniae; iniciar Ceftriaxona + Vancomicina EV (evaluar Dexametasona junto a 1ª dosis) y notificar SEREMI DS 7.',
+          'LCR normal para la edad; alta con paracetamol.'
+        ],
+        correct: 2,
+        explain: 'Manual UC pp. 406–408: LCR turbio, >1.000 GB/µL con 90% PMN, proteínas >100 mg/dL, glucosa <40 mg/dL (razón LCR/sangre 0,26 <0,6) y diplococos Gram (+) (Tabla 5) corresponde a MBA por S. pneumoniae. En >2 meses el esquema empírico hasta antibiograma es Ceftriaxona 100 mg/kg/d + Vancomicina 60 mg/kg/d EV, evaluando Dexametasona antes/simultánea a 1ª dosis, más notificación inmediata DS 7.',
+        errEscenario: 'Escolar 7a con LCR 1240 GB 90% PMN, prot 220, gluc 26/100 y diplococos Gram (+)',
+        errPerla: 'LCR PMN + hipoglucorraquia (razon <0.6) + diplococo G(+) = MBA neumococica -> Ceftriaxona + Vancomicina EV + Dexametasona simultanea + notif DS 7 (UC p.407-408)'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 25 días de vida febril con irritabilidad. Se realiza PL que resulta traumática: 18.000 eritrocitos/µL, 38 leucocitos/µL (70% PMN), proteínas 115 mg/dL, glucosa LCR 48 mg/dL (glicemia 90 mg/dL). Al aplicar la fórmula de corrección UC (1 GB por cada 1.000 GR) se obtienen 20 leucocitos/µL (bajo el corte RNT de 28). ¿Cuál es la conducta clínica más segura?',
+        options: [
+          'Descartar categóricamente meningitis bacteriana gracias a la corrección matemática y dar de alta sin antibióticos.',
+          'Considerar la corrección solo como orientativa, enviar Gram/cultivo/PCR y hospitalizar con cobertura empírica (Cefotaxima + Ampicilina EV) hasta descartar infección con cultivos.',
+          'Repetir inmediatamente 4 punciones lumbares en el mismo acto hasta obtener LCR transparente.',
+          'Indicar solo amoxicilina oral ambulatoria.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 406 señala la corrección orientativa de 1 GB y 1 mg/dL de proteínas por cada 1.000 GR/µL, pero las fórmulas matemáticas en PL traumática no excluyen meningitis bacteriana con seguridad (especialmente en RN <28 días con predominio PMN!). Se debe hospitalizar, enviar cultivo/PCR y cubrir empíricamente con Cefotaxima + Ampicilina EV hasta resultados negativos.',
+        errEscenario: 'RN 25 dias febril con PL traumatica (18.000 GR, 38 GB 70% PMN) cuya correccion matematica da 20 GB',
+        errPerla: 'En PL traumatica la correccion 1 GB/1000 GR es orientativa: NUNCA descartar meningitis solo por formula matematica; en <2m cubrir Cefotaxima + Ampicilina hasta cultivos'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="fw-bold txt-sm">Caso ${idx + 1}</span>
+            <span class="pill mono txt-muted">${c.tag}</span>
+          </div>
+          <p class="txt-sm">${c.stem}</p>
+          <div class="col-stack">${opts}</div>
+          ${fb}
+        `;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Hosp" --subtema "Puncion lumbar pediatrica (HOSP-70)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha HOSP-70" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "HOSP-70";
+  var SHEET_TITLE = "Puncion lumbar pediatrica";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
