@@ -3,228 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>EUNACOM 2027 · Fichas Interactivas</title>
+  <title>EUNACOM 2027 · PWA Estudio & Bolsillo Clínico</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon-180.png" />
   <meta name="theme-color" content="#0f2d7a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="EUNACOM" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --card-border: #e2e8f0;
-      --fg: #0f172a;
-      --muted: #475569;
-      --primary: #2563eb;
-      --primary-fg: #ffffff;
-      --success: #15803d;
-      --warning: #b45309;
-      --tint-primary-bg: rgba(37, 99, 235, 0.09);
-      --tint-primary-bd: rgba(37, 99, 235, 0.32);
-      --tint-success-bg: rgba(21, 128, 61, 0.09);
-      --tint-success-bd: rgba(21, 128, 61, 0.32);
-      --tint-muted-bg: rgba(100, 116, 139, 0.09);
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0b1120;
-        --card: #111827;
-        --border: #334155;
-        --card-border: #1e293b;
-        --fg: #f1f5f9;
-        --muted: #94a3b8;
-        --primary: #3b82f6;
-        --primary-fg: #ffffff;
-        --success: #22c55e;
-        --warning: #f59e0b;
-        --tint-primary-bg: rgba(59, 130, 246, 0.15);
-        --tint-primary-bd: rgba(59, 130, 246, 0.42);
-        --tint-success-bg: rgba(34, 197, 94, 0.14);
-        --tint-success-bd: rgba(34, 197, 94, 0.4);
-        --tint-muted-bg: rgba(148, 163, 184, 0.12);
-      }
-    }
-    :root[data-theme="dark"] {
-      --bg: #0b1120;
-      --card: #111827;
-      --border: #334155;
-      --card-border: #1e293b;
-      --fg: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-fg: #ffffff;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --tint-primary-bg: rgba(59, 130, 246, 0.15);
-      --tint-primary-bd: rgba(59, 130, 246, 0.42);
-      --tint-success-bg: rgba(34, 197, 94, 0.14);
-      --tint-success-bd: rgba(34, 197, 94, 0.4);
-      --tint-muted-bg: rgba(148, 163, 184, 0.12);
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0;
-      background: var(--bg); color: var(--fg);
-      font-family: var(--font-sans); font-size: 15px; line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      padding-top: calc(14px + env(safe-area-inset-top, 0px));
-      padding-bottom: 11px;
-    }
-    .top-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    h1 { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
-    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .actions { display: flex; align-items: center; gap: 6px; }
-    button {
-      font-family: inherit; font-size: 12.5px; cursor: pointer;
-      color: var(--fg); background: var(--card);
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 7px 10px; transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    button:hover { border-color: var(--primary); }
-    .search-box {
-      width: 100%; margin-top: 10px;
-      padding: 10px 13px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--card);
-      color: var(--fg); font-family: inherit; font-size: 15px;
-      outline: none;
-    }
-    .search-box:focus { border-color: var(--primary); }
-    .nav-strip {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; margin-top: 10px;
-    }
-    .seg {
-      display: inline-flex; padding: 2px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--card);
-    }
-    .seg button {
-      border: none; background: transparent; padding: 5px 11px;
-      border-radius: 8px; color: var(--muted); font-weight: 600; font-size: 12.5px;
-    }
-    .seg button.active { background: var(--primary); color: var(--primary-fg); }
-    .breadcrumbs {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
-      margin-bottom: 12px; font-size: 13px;
-    }
-    .crumb-btn {
-      padding: 4px 9px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
-      background: var(--card); border: 1px solid var(--border); color: var(--primary);
-    }
-    .crumb-sep { color: var(--muted); font-weight: 700; }
-    .crumb-cur { font-weight: 700; color: var(--fg); padding: 4px 4px; }
-    main { padding: 14px 0 calc(32px + env(safe-area-inset-bottom, 0px)); }
-    .status-row {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 12px; font-size: 12px; color: var(--muted);
-    }
-    .badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 12px; font-weight: 600; padding: 3px 9px;
-      border-radius: 999px; border: 1px solid var(--border);
-    }
-    .badge-ok { background: var(--tint-success-bg); border-color: var(--tint-success-bd); color: var(--success); }
-    .badge-pri { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); color: var(--primary); }
-    .badge-muted { background: var(--tint-muted-bg); border-color: var(--border); color: var(--muted); }
-    .install-tip {
-      display: none; margin-bottom: 14px; padding: 11px 13px; border-radius: 12px;
-      background: var(--tint-primary-bg); border: 1px solid var(--tint-primary-bd);
-      font-size: 12.5px;
-    }
-    .install-tip-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .list { display: grid; gap: 10px; }
-    .folder-grid { display: grid; gap: 11px; grid-template-columns: repeat(1, minmax(0, 1fr)); }
-    @media (min-width: 600px) {
-      .folder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    .folder-card {
-      display: flex; flex-direction: column; gap: 8px; text-align: left; width: 100%;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 15px; padding: 15px 16px;
-      cursor: pointer; transition: border-color 0.15s ease, transform 0.1s ease;
-    }
-    .folder-card:hover { border-color: var(--primary); }
-    .folder-card:active { transform: scale(0.99); }
-    .folder-card.is-empty { opacity: 0.72; }
-    .folder-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .folder-icon-row { display: flex; align-items: center; gap: 10px; }
-    .folder-icon {
-      width: 40px; height: 40px; border-radius: 11px;
-      display: flex; align-items: center; justify-content: center; font-size: 20px;
-      background: var(--tint-primary-bg); border: 1px solid var(--tint-primary-bd);
-      flex-shrink: 0;
-    }
-    .folder-title { font-size: 1.05rem; font-weight: 800; color: var(--fg); }
-    .folder-desc { font-size: 12px; color: var(--muted); margin-top: 1px; }
-    .sub-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-    .sub-pill {
-      font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
-      background: var(--bg); border: 1px solid var(--card-border); color: var(--muted);
-    }
-    .sub-pill.has-items {
-      background: var(--tint-success-bg); border-color: var(--tint-success-bd); color: var(--success);
-    }
-    .sheet-card {
-      display: block; text-decoration: none; color: inherit;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px 15px;
-      transition: border-color 0.15s ease, transform 0.1s ease;
-    }
-    .sheet-card:active { transform: scale(0.99); }
-    .sheet-card:hover { border-color: var(--primary); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-    .card-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .code-tag {
-      font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
-      padding: 2px 7px; border-radius: 6px;
-      background: var(--tint-primary-bg); border: 1px solid var(--tint-primary-bd); color: var(--primary);
-    }
-    .area-tag { font-size: 11.5px; font-weight: 600; color: var(--muted); }
-    .card-title { font-size: 1.05rem; font-weight: 700; margin: 2px 0; }
-    .card-sub { font-size: 12.5px; color: var(--muted); }
-    .arrow { font-size: 18px; color: var(--muted); font-weight: 600; }
-    .empty {
-      text-align: center; padding: 32px 16px; color: var(--muted); font-size: 14px;
-      border: 1px dashed var(--border); border-radius: 12px;
-    }
-    .hidden { display: none !important; }
-    footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 22px; }
-  </style>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header>
+  <header class="app-header">
     <div class="wrap">
       <div class="top-row">
-        <div>
+        <div class="brand">
           <h1>🩺 EUNACOM 2027</h1>
-          <div class="sub">Fichas Interactivas · PUC + MINSAL</div>
+          <div class="sub" id="headerSub">74 fichas · 370 casos · Bolsillo offline</div>
         </div>
         <div class="actions">
-          <button id="btnRefresh" type="button" title="Buscar fichas nuevas">🔄</button>
-          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
-        </div>
-      </div>
-      <input id="searchInput" class="search-box" type="search" placeholder="Buscar en todas las carpetas (ej. Asma, HOSP-01, Ictericia)..." autocomplete="off" />
-      <div class="nav-strip">
-        <div class="seg" role="group" aria-label="Modo de vista">
-          <button type="button" id="modeFolders" class="active">📁 Carpetas</button>
-          <button type="button" id="modeAll">📚 Todas (74)</button>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <button id="btnSort" type="button" style="padding:4px 9px;border-radius:999px;font-size:12px;font-weight:600;">↕️ Código</button>
-          <span id="offlineBadge" class="badge">⏳ Preparando offline...</span>
+          <span id="offlineBadge" class="badge badge-muted">⏳ Offline...</span>
+          <button id="btnRefresh" type="button" class="btn-sm" title="Buscar actualización">🔄</button>
+          <button id="btnTheme" type="button" class="btn-sm" title="Tema claro/oscuro">🌓</button>
         </div>
       </div>
     </div>
@@ -232,359 +31,95 @@
 
   <main class="wrap">
     <div id="installTip" class="install-tip">
-      <div class="install-tip-row">
+      <div class="row-between">
         <div>
-          <strong>Instálala como App en tu iPhone:</strong> toca el botón <strong>Compartir (↑)</strong> abajo en Safari y elige <strong>"Agregar a inicio"</strong>. Funcionará a pantalla completa y sin internet.
+          <strong>Instálala en tu iPhone:</strong> toca <strong>Compartir (↑)</strong> en Safari y elige <strong>"Agregar a inicio"</strong>. Funciona 100% sin internet en sala y turnos.
         </div>
-        <button id="btnCloseTip" type="button" style="padding:2px 7px;">✕</button>
+        <button id="btnCloseTip" type="button" class="btn-sm">✕</button>
       </div>
     </div>
 
-    <div id="breadcrumbBar" class="breadcrumbs hidden"></div>
-    <div class="status-row">
-      <span id="countLabel"></span>
-    </div>
+    <!-- VISTA 1: BIBLIOTECA DE FICHAS + FULL-TEXT SEARCH -->
+    <section id="view-fichas" class="app-view stack">
+      <div>
+        <div class="search-row">
+          <input id="searchInput" class="search-box" type="search"
+            placeholder="Buscar título o dentro de las fichas (ej. Parkland, Kocher, GES 55, ESETT)..."
+            autocomplete="off" />
+        </div>
+        <div class="chip-strip" id="fichasFilterChips">
+          <button type="button" class="chip active" data-filter="all">📚 Todas</button>
+          <button type="button" class="chip" data-filter="due">⏰ Repaso hoy</button>
+          <button type="button" class="chip" data-filter="review">🟡 Repasar</button>
+          <button type="button" class="chip" data-filter="mastered">🟢 Dominadas</button>
+          <button type="button" class="chip" data-filter="pending">⚪ Pendientes</button>
+          <button type="button" class="chip" data-filter="fav">⭐ Favoritas</button>
+          <button type="button" class="chip" data-filter="imp6">🔴 Imp 6</button>
+          <button type="button" class="chip" data-filter="imp5">🟠 Imp 5</button>
+          <button type="button" class="chip" data-filter="imp4">🔵 Imp 4</button>
+        </div>
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="Modo de vista">
+            <button type="button" id="modeFolders" class="active">📁 Carpetas</button>
+            <button type="button" id="modeAll">📄 Lista (74)</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button id="btnSort" type="button" class="btn-sm">↕️ Código</button>
+          </div>
+        </div>
+      </div>
 
-    <div id="contentRoot"></div>
+      <div id="breadcrumbBar" class="breadcrumbs hidden"></div>
+      <div class="txt-xs txt-muted" id="countLabel"></div>
+      <div id="contentRoot"></div>
+    </section>
 
-    <footer>Versión 135506cb · Actualizado 2026-12-19 21:18 · 100% anonimizado</footer>
+    <!-- VISTA 2: SIMULACRO MIXTO & FLASHCARDS -->
+    <section id="view-simulacro" class="app-view stack hidden">
+      <div class="row-between">
+        <div class="seg" role="group" aria-label="Modo entrenamiento">
+          <button type="button" id="simTabCases" class="active">🎯 Casos (370)</button>
+          <button type="button" id="simTabFlash">⚡ Flashcards (932)</button>
+        </div>
+        <span id="simStatsMini" class="badge badge-pri"></span>
+      </div>
+      <div id="simRoot" class="stack"></div>
+    </section>
+
+    <!-- VISTA 3: BOLSILLO CLÍNICO PEDIÁTRICO & URGENCIAS -->
+    <section id="view-bolsillo" class="app-view stack hidden">
+      <div id="bolsilloRoot" class="stack"></div>
+    </section>
+
+    <!-- VISTA 4: PROGRESO, REPASO ESPACIADO Y EXPORTACIÓN -->
+    <section id="view-progreso" class="app-view stack hidden">
+      <div id="progresoRoot" class="stack"></div>
+    </section>
+
+    <footer class="app-foot">
+      PWA 2.0 · v1b2f3930 · Actualizado 2026-12-21 21:00 · 100% offline y anonimizado
+    </footer>
   </main>
 
-  <script>
-    const SHEETS = [{"file": "Asma bronquial.html", "url": "Asma%20bronquial.html", "title": "Asma bronquial", "code": "HOSP-01", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (pp. 296–303) · MINSAL GES · GINA 2026", "updated": "2026-12-18"}, {"file": "Bronquiolitis.html", "url": "Bronquiolitis.html", "title": "Bronquiolitis", "code": "HOSP-02", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (pp. 272–277) · MINSAL · AAP/NICE · NIRSE-CL 2025", "updated": "2026-12-18"}, {"file": "Neumonia y complicaciones.html", "url": "Neumonia%20y%20complicaciones.html", "title": "Neumonia y complicaciones", "code": "HOSP-03", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (pp. 278–285 + Rx pp. 683–686) · MINSAL · PIDJ 2025 · Chest 2023", "updated": "2026-12-18"}, {"file": "Coqueluche.html", "url": "Coqueluche.html", "title": "Coqueluche", "code": "HOSP-04", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dra. M. E. Pizarro, pp. 304–307) · Vigilancia MINSAL · Critical Care 2025", "updated": "2026-12-18"}, {"file": "Sindrome febril agudo sin foco.html", "url": "Sindrome%20febril%20agudo%20sin%20foco.html", "title": "Sindrome febril agudo sin foco", "code": "HOSP-05", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dra. C. Perret, pp. 387–394) · AAP 2021 · Lancet CAH 2024 · JAMA 2026", "updated": "2026-12-18"}, {"file": "Meningitis bacteriana.html", "url": "Meningitis%20bacteriana.html", "title": "Meningitis bacteriana", "code": "HOSP-06", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dra. C. Vizcaya, pp. 403–415) · NICE NG240 2024 · DS 7/2019 · PNI 2026", "updated": "2026-12-18"}, {"file": "Hepatitis viral.html", "url": "Hepatitis%20viral.html", "title": "Hepatitis viral", "code": "HOSP-07", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. · MINSAL NT 0224 / GES 68-69 / DS 7/2019 · NASPGHAN PALF 2022–2024 · CDC 2023", "updated": "2026-12-18"}, {"file": "Deshidratacion.html", "url": "Deshidratacion.html", "title": "Deshidratacion", "code": "HOSP-08", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. · OMS/ESPGHAN · AAP 2018 Fluidos EV Isotónicos · Pediatrics 2020 / NEJM 2025 Ondansetrón", "updated": "2026-12-18"}, {"file": "Sindrome disenterico.html", "url": "Sindrome%20disenterico.html", "title": "Sindrome disenterico", "code": "HOSP-09", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Diarrea + SHU) · DS N° 7/2019 ISP · Lancet 2025 Shigella · Pediatr Nephrol 2024 STEC-SHU", "updated": "2026-12-18"}, {"file": "Infecciones por Salmonella.html", "url": "Infecciones%20por%20Salmonella.html", "title": "Infecciones por Salmonella", "code": "HOSP-10", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. · DS N° 7/2019 ENO/ISP · Lancet 2025 Fiebre Entérica · Red Book / CDC 2024–2025 (XDR)", "updated": "2026-12-18"}, {"file": "Enteroparasitosis.html", "url": "Enteroparasitosis.html", "title": "Enteroparasitosis", "code": "HOSP-11", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. · Guías ISP/SOCHINF Chile · AAP Red Book / CDC 2024 · Curr Pediatr Rev 2025", "updated": "2026-12-18"}, {"file": "Trastornos hidroelectroliticos.html", "url": "Trastornos%20hidroelectroliticos.html", "title": "Trastornos hidroelectroliticos", "code": "HOSP-12", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. · AAP 2018 · Curr Opin Pediatr 2024 (Na+ y K+) · KSN 2022 · ISPAD 2022", "updated": "2026-12-18"}, {"file": "Equilibrio acido base.html", "url": "Equilibrio%20acido%20base.html", "title": "Equilibrio acido base", "code": "HOSP-13", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (CAD, LRA, Intoxicaciones, TCA) · ISPAD 2022 · Winter / AG corregido / Delta-Delta", "updated": "2026-12-18"}, {"file": "Sindrome febril prolongado.html", "url": "Sindrome%20febril%20prolongado.html", "title": "Sindrome febril prolongado", "code": "HOSP-14", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dra. C. Perret) · Kawasaki/PIMS UC · Children 2023/2025 · Eur J Pediatr 2025 · FDG-PET/CT", "updated": "2026-12-18"}, {"file": "Crisis bronquial obstructiva.html", "url": "Crisis%20bronquial%20obstructiva.html", "title": "Crisis bronquial obstructiva", "code": "HOSP-15", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (pp. 296–303) · MINSAL GES IRA Baja <5a · PubMed 2025–2026", "updated": "2026-12-18"}, {"file": "Obstruccion via aerea superior.html", "url": "Obstruccion%20via%20aerea%20superior.html", "title": "Obstruccion via aerea superior", "code": "HOSP-16", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dr. P. Bertrand, pp. 289–295) · MINSAL Grados I–IV · Cochrane 2023 / Pediatr Rev 2025 / AFP 2026", "updated": "2026-12-18"}, {"file": "Paro cardiorrespiratorio.html", "url": "Paro%20cardiorrespiratorio.html", "title": "Paro cardiorrespiratorio", "code": "HOSP-17", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dr. C. Scheu, pp. 553–560) · Guías AHA/AAP PBLS & PALS 2025 (Circulation / Pediatrics)", "updated": "2026-12-18"}, {"file": "Insuficiencia cardiaca y edema pulmonar.html", "url": "Insuficiencia%20cardiaca%20y%20edema%20pulmonar.html", "title": "Insuficiencia cardiaca y edema pulmonar", "code": "HOSP-18", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (pp. 452–468, 485–492) · ISHLT 2025 · AHA ADHF 2026 · GES N° 2 MINSAL", "updated": "2026-12-18"}, {"file": "Emergencia hipertensiva.html", "url": "Emergencia%20hipertensiva.html", "title": "Emergencia hipertensiva", "code": "HOSP-19", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dra. M. S. Peredo pp. 447–451; GNAPS pp. 466–467; Anexo pp. 756–763) · OT MINSAL 2023 · Pediatr Nephrol 2023", "updated": "2026-12-18"}, {"file": "Quemaduras.html", "url": "Quemaduras.html", "title": "Quemaduras", "code": "HOSP-20", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Guía Clínica GES N° 55 Gran Quemado MINSAL · Manual Pediatría UC 3ª Ed. (pp. 290, 545–546, 730–733) · ABA 2024 · EMNA 2025", "updated": "2026-12-18"}, {"file": "Shock.html", "url": "Shock.html", "title": "Shock", "code": "HOSP-21", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (pp. 195–197, 238–241, 253–254, 731) · Phoenix Sepsis Criteria (JAMA 2024) · Surviving Sepsis Campaign Pediatrics 2026", "updated": "2026-12-18"}, {"file": "Insuficiencia respiratoria aguda.html", "url": "Insuficiencia%20respiratoria%20aguda.html", "title": "Insuficiencia respiratoria aguda", "code": "HOSP-22", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (pp. 274–282, 553–560, 730–731) · MINSAL/SOCHIPE CNAF · PALICC-2 (2023) · FIRST-ABC (2025)", "updated": "2026-12-18"}, {"file": "Politraumatismo.html", "url": "Politraumatismo.html", "title": "Politraumatismo", "code": "HOSP-23", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dr. F. Vuletin, pp. 730–733; Caídas pp. 561–566) · GES N° 48 MINSAL · PECARN IAI & Cervical 2024 (Lancet CAH) · ATLS", "updated": "2026-12-18"}, {"file": "Traumatismo encefalo craneano.html", "url": "Traumatismo%20encefalo%20craneano.html", "title": "Traumatismo encefalo craneano", "code": "HOSP-24", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dra. V. Morales pp. 561–566; TNA pp. 545, 696) · GES N° 49 MINSAL · PECARN 2024 · BTF · Ámsterdam 2023 · JAMA 2026", "updated": "2026-12-18"}, {"file": "Intoxicaciones.html", "url": "Intoxicaciones.html", "title": "Intoxicaciones", "code": "HOSP-25", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dr. J.C. Ríos / CITUC, pp. 532–542) · Consenso Paracetamol JAMA Netw Open 2023 · Carbón Activado CTRC 2026 · Cáusticos/Pilas/CO", "updated": "2026-12-18"}, {"file": "Sindrome convulsivo.html", "url": "Sindrome%20convulsivo.html", "title": "Sindrome convulsivo", "code": "HOSP-26", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dra. K. Acevedo pp. 605–611; Anexo p. 745) · GES N° 22 · ILAE 2015–2022 · ESETT · Cochrane 2025 · Guías CF 2024", "updated": "2026-12-18"}, {"file": "Compromiso de conciencia.html", "url": "Compromiso%20de%20conciencia.html", "title": "Compromiso de conciencia", "code": "HOSP-27", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Infecciones SNC pp. 405–415; Caídas/AVDI/GCS pp. 562–565; Ex. Neuro pp. 576–577) · AINP 2024 · Pediatrics 2024 · FOUR Score", "updated": "2026-12-18"}, {"file": "Hipertension endocraneana.html", "url": "Hipertension%20endocraneana.html", "title": "Hipertension endocraneana", "code": "HOSP-28", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Cefalea pp. 598–602; Cáncer SNC pp. 332–334; SNC pp. 406–409; Ex. Neuro pp. 576–577) · BTF 2019 · LARed 2025 · UK Delphi IIH 2024", "updated": "2026-12-18"}, {"file": "Muerte subita y BRUE.html", "url": "Muerte%20subita%20y%20BRUE.html", "title": "Muerte subita y BRUE", "code": "HOSP-29", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (RGE/BRUE pp. 337–339; LM pp. 85–86; QT Largo p. 498; Sueño pp. 615–619) · MINSAL/PARN · AAP BRUE 2016 · AAP SIDS 2022 · JAMA Pediatr 2026", "updated": "2026-12-18"}, {"file": "Meningococcemia.html", "url": "Meningococcemia.html", "title": "Meningococcemia", "code": "HOSP-30", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (pp. 371–386, 403–410, 744) · MINSAL DS 7/2019 · PNI 2026 · NICE NG240 2024", "updated": "2026-12-19"}, {"file": "Meningoencefalitis.html", "url": "Meningoencefalitis.html", "title": "Meningoencefalitis", "code": "HOSP-31", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dra. C. Vizcaya, pp. 403–415, 744–746) · BMS Nigrovic · Cellucci AE · FilmArray ME", "updated": "2026-12-19"}, {"file": "Celulitis periorbitaria.html", "url": "Celulitis%20periorbitaria.html", "title": "Celulitis periorbitaria", "code": "HOSP-32", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (pp. 265–268, 333, 417–422, 744) · Chandler I–V · Evidencia PubMed 2025–2026", "updated": "2026-12-19"}, {"file": "Infecciones osteoarticulares.html", "url": "Infecciones%20osteoarticulares.html", "title": "Infecciones osteoarticulares", "code": "HOSP-33", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dr. Cañete / Dr. Hodgson, pp. 507–518, 744) · PIDS/IDSA 2021 OAH & 2023 ABA · Kocher/Caird", "updated": "2026-12-19"}, {"file": "Neutropenia febril.html", "url": "Neutropenia%20febril.html", "title": "Neutropenia febril", "code": "HOSP-34", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (pp. 316, 326–334, 744–745) · PINDA Chile / Santolaya · Lehrnbecher JCO 2023 · GES N° 14", "updated": "2026-12-19"}, {"file": "Sindrome nefritico.html", "url": "Sindrome%20nefritico.html", "title": "Sindrome nefritico", "code": "HOSP-35", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (pp. 447–455, 464–468, 474–478) · NDT 2025 · KDIGO 2025 IgAN/IgAV · EUNACOM Chile", "updated": "2026-12-19"}, {"file": "Sindrome nefrotico.html", "url": "Sindrome%20nefrotico.html", "title": "Sindrome nefrotico", "code": "HOSP-36", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (pp. 454–463) · IPNA 2023 SNCS · KDIGO 2025 · Anti-nefrina 2025 · PREDNOS2", "updated": "2026-12-19"}, {"file": "Sindrome hemolitico uremico.html", "url": "Sindrome%20hemolitico%20uremico.html", "title": "Sindrome hemolitico uremico", "code": "HOSP-37", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dra. M. S. Peredo pp. 469–473) · DS N° 7 / ISP Chile · ECULISHU JASN 2023 · Expansión 2024", "updated": "2026-12-19"}, {"file": "Insuficiencia renal aguda.html", "url": "Insuficiencia%20renal%20aguda.html", "title": "Insuficiencia renal aguda", "code": "HOSP-38", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dra. A. Vogel pp. 442–446) · KDIGO Pediátrico/Neonatal · AWARE · ADQI 26 · NINJA · FST 2025", "updated": "2026-12-19"}, {"file": "Insuficiencia renal cronica.html", "url": "Insuficiencia%20renal%20cronica.html", "title": "Insuficiencia renal cronica", "code": "HOSP-39", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "KDIGO 2024 CKD · CKiD U25 · ESCAPE Trial · ESPN rhGH · GES N° 1 MINSAL Chile · Manual UC (pp. 22, 115, 177, 435, 446–450)", "updated": "2026-12-19"}, {"file": "Sindrome edematoso.html", "url": "Sindrome%20edematoso.html", "title": "Sindrome edematoso", "code": "HOSP-40", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dra. D. Carrillo / Dra. S. Márquez pp. 452–456; Nutrición p. 115) · Hedin SR 2022 · Underfill vs Overfill", "updated": "2026-12-19"}, {"file": "Abdomen agudo.html", "url": "Abdomen%20agudo.html", "title": "Abdomen agudo", "code": "HOSP-41", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Cirugía pp. 722–741; Imagen pp. 687–690) · WSES 2025 · APPY Lancet 2025 · TWIST · EUNACOM Chile", "updated": "2026-12-19"}, {"file": "Obstruccion intestinal.html", "url": "Obstruccion%20intestinal.html", "title": "Obstruccion intestinal", "code": "HOSP-42", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (pp. 350–353, 687–690, 726–741) · APSA 2021 · ERNICA 2025 Hirschsprung · EUNACOM Chile", "updated": "2026-12-19"}, {"file": "Hemorragia digestiva.html", "url": "Hemorragia%20digestiva.html", "title": "Hemorragia digestiva", "code": "HOSP-43", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dra. C. Cofré pp. 366–370; APLV p. 239; Meckel p. 740) · GIE 2023 · Ital J Pediatr 2024 · Tc-99m 2023", "updated": "2026-12-19"}, {"file": "Insuficiencia hepatica aguda.html", "url": "Insuficiencia%20hepatica%20aguda.html", "title": "Insuficiencia hepatica aguda", "code": "HOSP-44", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "NASPGHAN/ESPGHAN 2022 PALF · ISPGHAN 2024 · ISP/MINSAL Chile Urgencia Nacional Trasplante · Manual UC Paracetamol/VHS", "updated": "2026-12-19"}, {"file": "Hepatomegalia.html", "url": "Hepatomegalia.html", "title": "Hepatomegalia", "code": "HOSP-45", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Semiología / Cáncer p. 331 / Edema p. 453) · ESPGHAN 2026 MASLD · ESPGHAN 2024 AVB/CFHBI · GES N° 14", "updated": "2026-12-19"}, {"file": "Sindrome de malabsorcion.html", "url": "Sindrome%20de%20malabsorcion.html", "title": "Sindrome de malabsorcion", "code": "HOSP-46", "area": "Pediatría Hospitalaria", "folder": "Pediatría", "subfolder": "Hospitalario", "subtitle": "Manual Pediatría UC 3ª Ed. (Dr. G. Arancibia pp. 359–365; APLV p. 239) · ESPGHAN 2020 Celíaca · UEG/ESPGHAN 2025 · GES N° 51 FQ", "updated": "2026-12-19"}, {"file": "Atencion inmediata del RN.html", "url": "Atencion%20inmediata%20del%20RN.html", "title": "Atencion inmediata del RN", "code": "NEO-01", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 4–6) · Dossier EUNACOM Chile (PNI 2026 / NRP 2025)", "updated": "2026-12-16"}, {"file": "Cuidados del RN en Puerperio.html", "url": "Cuidados%20del%20RN%20en%20Puerperio.html", "title": "Cuidados del RN en Puerperio", "code": "NEO-02", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 4, 18, 72) · PNI 2026 · Pesquisa NT N° 251 · AAP 2025", "updated": "2026-12-12"}, {"file": "Reanimacion neonatal NRP 2025.html", "url": "Reanimacion%20neonatal%20NRP%202025.html", "title": "Reanimacion neonatal NRP 2025", "code": "NEO-03", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 13) · NRP 9ª Ed. (AHA/AAP 2025) · Dossier EUNACOM", "updated": "2026-12-16"}, {"file": "Termorregulacion neonatal.html", "url": "Termorregulacion%20neonatal.html", "title": "Termorregulacion neonatal", "code": "NEO-04", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 9) · Dossier EUNACOM Chile (Cap. 2) · OMS", "updated": "2026-12-12"}, {"file": "Poliglobulia neonatal.html", "url": "Poliglobulia%20neonatal.html", "title": "Poliglobulia neonatal", "code": "NEO-05", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 60) · Dossier EUNACOM Chile (Cap. 5)", "updated": "2026-12-16"}, {"file": "Hipoglicemia neonatal.html", "url": "Hipoglicemia%20neonatal.html", "title": "Hipoglicemia neonatal", "code": "NEO-06", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 19) · Dossier EUNACOM Chile (AAP / PES 2015)", "updated": "2026-12-16"}, {"file": "Hijo de madre diabetica.html", "url": "Hijo%20de%20madre%20diabetica.html", "title": "Hijo de madre diabetica", "code": "NEO-07", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 10) · Dossier EUNACOM Chile (Cap. 3)", "updated": "2026-12-12"}, {"file": "Hiperbilirrubinemia.html", "url": "Hiperbilirrubinemia.html", "title": "Hiperbilirrubinemia", "code": "NEO-08", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 57) · AAP 2022 · NASPGHAN 2025", "updated": "2026-12-17"}, {"file": "Prematuro tardio.html", "url": "Prematuro%20tardio.html", "title": "Prematuro tardio", "code": "NEO-09", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 8) · Dossier EUNACOM Chile (Cap. 3) · Compendio UC", "updated": "2026-12-12"}, {"file": "Taquipnea transitoria del RN.html", "url": "Taquipnea%20transitoria%20del%20RN.html", "title": "Taquipnea transitoria del RN", "code": "NEO-10", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 26 y 28) · Compendio SDR UC 2026", "updated": "2026-12-12"}, {"file": "Enfermedad de membrana hialina.html", "url": "Enfermedad%20de%20membrana%20hialina.html", "title": "Enfermedad de membrana hialina", "code": "NEO-11", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 27, 38, 43) · European RDS 2022/2023 · GES Chile", "updated": "2026-12-12"}, {"file": "Sindrome aspirativo meconial.html", "url": "Sindrome%20aspirativo%20meconial.html", "title": "Sindrome aspirativo meconial", "code": "NEO-12", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 29, 30, 33) · NRP 9ª Ed. 2025 · Compendio SDR UC", "updated": "2026-12-12"}, {"file": "Bronconeumonia neonatal.html", "url": "Bronconeumonia%20neonatal.html", "title": "Bronconeumonia neonatal", "code": "NEO-13", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 26 y 31) · Compendio SDR/Sepsis UC 2026", "updated": "2026-12-12"}, {"file": "Asfixia perinatal.html", "url": "Asfixia%20perinatal.html", "title": "Asfixia perinatal", "code": "NEO-14", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 12) · Consenso ACOG/AAP · Seminario UC", "updated": "2026-12-12"}, {"file": "Encefalopatia hipoxico isquemica.html", "url": "Encefalopatia%20hipoxico%20isquemica.html", "title": "Encefalopatia hipoxico isquemica", "code": "NEO-15", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 12) · Consenso MINSAL/SOCHIPE/NICHD · Hipotermia Terapéutica", "updated": "2026-12-12"}, {"file": "Sepsis neonatal.html", "url": "Sepsis%20neonatal.html", "title": "Sepsis neonatal", "code": "NEO-16", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 24) · EOS Calculator / AAP · Compendio UC 2026", "updated": "2026-12-12"}, {"file": "Apneas del recien nacido.html", "url": "Apneas%20del%20recien%20nacido.html", "title": "Apneas del recien nacido", "code": "NEO-17", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 25) · Guía AAP BRUE · Compendio UC 2026", "updated": "2026-12-12"}, {"file": "Recien nacido PEG y GEG.html", "url": "Recien%20nacido%20PEG%20y%20GEG.html", "title": "Recien nacido PEG y GEG", "code": "NEO-18", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 3 y 11) · Curvas Alarcón-Pittaluga Chile · Dossier EUNACOM", "updated": "2026-12-12"}, {"file": "Prematurez extrema.html", "url": "Prematurez%20extrema.html", "title": "Prematurez extrema", "code": "NEO-19", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 7, 34, 35, 51) · Red Neocosur UC · GES Prematurez Chile", "updated": "2026-12-12"}, {"file": "Hipocalcemia neonatal.html", "url": "Hipocalcemia%20neonatal.html", "title": "Hipocalcemia neonatal", "code": "NEO-20", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 20) · Homeostasis Ca/P/Mg · Dossier/EUNACOM", "updated": "2026-12-12"}, {"file": "Hipoalimentacion neonatal.html", "url": "Hipoalimentacion%20neonatal.html", "title": "Hipoalimentacion neonatal", "code": "NEO-21", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 17, 18, 68) · Seminario Hidratación UC · Dossier EUNACOM", "updated": "2026-12-13"}, {"file": "Cardiopatias congenitas neonatales.html", "url": "Cardiopatias%20congenitas%20neonatales.html", "title": "Cardiopatias congenitas neonatales", "code": "NEO-22", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 46, 49, 50) · Tamizaje Oximetría AAP 2025 · GES Chile", "updated": "2026-12-16"}, {"file": "Trisomia 21.html", "url": "Trisomia%2021.html", "title": "Trisomia 21", "code": "NEO-23", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 14) · AAP 2022 · Compendio UC 2026 · MINSAL Chile", "updated": "2026-12-13"}, {"file": "Infecciones congenitas TORCH.html", "url": "Infecciones%20congenitas%20TORCH.html", "title": "Infecciones congenitas TORCH", "code": "NEO-24", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 21–23) · Normativa MINSAL Chile (Sífilis, Chagas, VIH)", "updated": "2026-12-13"}, {"file": "Convulsiones neonatales.html", "url": "Convulsiones%20neonatales.html", "title": "Convulsiones neonatales", "code": "NEO-25", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 55) · Consenso ILAE Neonatal · Compendio UC 2026", "updated": "2026-12-13"}, {"file": "Enterocolitis necrotizante.html", "url": "Enterocolitis%20necrotizante.html", "title": "Enterocolitis necrotizante", "code": "NEO-26", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 66) · Criterios Bell Modificados · Compendio UC 2026", "updated": "2026-12-13"}, {"file": "Estridor congenito.html", "url": "Estridor%20congenito.html", "title": "Estridor congenito", "code": "NEO-27", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 26, 36) · Enfoque ORL/Neonato UC · EUNACOM v3", "updated": "2026-12-13"}, {"file": "Malformaciones congenitas frecuentes.html", "url": "Malformaciones%20congenitas%20frecuentes.html", "title": "Malformaciones congenitas frecuentes", "code": "NEO-28", "area": "Neonatología", "folder": "Pediatría", "subfolder": "Neonatología", "subtitle": "Manual Dr. Tapia 4ª Ed. (Cap. 14, 64, 65, 67) · Urgencias Quirúrgicas · GES Disrafias Chile", "updated": "2026-12-16"}];
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button type="button" class="nav-btn active" data-view="fichas">
+      <span class="nav-ico">📚</span><span>Fichas</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="simulacro">
+      <span class="nav-ico">🎯</span><span>Simulacro</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="bolsillo">
+      <span class="nav-ico">🩺</span><span>Bolsillo</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="progreso">
+      <span class="nav-ico">📊</span><span>Progreso</span>
+      <span id="navDueBadge" class="nav-dot hidden">0</span>
+    </button>
+  </nav>
 
-    // Catálogo de carpetas y subcarpetas predefinidas (escalable a todas las rotaciones)
-    const FOLDER_META = {
-      'Pediatría': {
-        icon: '🧒',
-        desc: 'Rotación activa · 16% EUNACOM (29 preg.)',
-        subfolders: [
-          { name: 'Neonatología', icon: '👶', desc: 'Manual Dr. Tapia 4ª Ed. · Dossier EUNACOM' },
-          { name: 'Hospitalario', icon: '🏥', desc: 'Manual Pediatría UC 3ª Ed. · MINSAL · Guías intl.' },
-          { name: 'Ambulatorio', icon: '🩺', desc: 'Control sano · IRA alta · PNI 2026 · Obesidad v3' }
-        ]
-      },
-      'Ginecología y Obstetricia': { icon: '🤰', desc: '16% EUNACOM (29 preg.)', subfolders: [] },
-      'Medicina Interna': { icon: '🫀', desc: '37% EUNACOM (67 preg.)', subfolders: [] },
-      'Cirugía': { icon: '🔪', desc: '12% EUNACOM (20 preg.)', subfolders: [] },
-      'Urgencias': { icon: '🚑', desc: 'ACLS · ATLS · Toxicología · Shock', subfolders: [] },
-      'Psiquiatría': { icon: '🧠', desc: '8% EUNACOM (14 preg.)', subfolders: [] },
-      'Especialidades Menores': { icon: '👁️', desc: 'Oftalmología · ORL · Dermatología (6%)', subfolders: [] },
-      'Salud Pública': { icon: '📊', desc: '5% EUNACOM · Ley 21.746 · Epidemiología', subfolders: [] }
-    };
+  <div id="toast" class="toast"></div>
 
-    let viewMode = 'folders'; // 'folders' | 'all'
-    let currentFolder = null;
-    let currentSubfolder = null;
-    let sortMode = 'code';
-
-    function norm(s) {
-      return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    }
-
-    function saveNavHash(push) {
-      let h = '';
-      if (viewMode === 'all') {
-        h = '#todas';
-      } else if (currentFolder && currentSubfolder) {
-        h = '#' + encodeURIComponent(currentFolder) + '/' + encodeURIComponent(currentSubfolder);
-      } else if (currentFolder) {
-        h = '#' + encodeURIComponent(currentFolder);
-      }
-      try { sessionStorage.setItem('eunacom-last-path', h); } catch (e) {}
-      if (location.hash !== h) {
-        try {
-          if (push) history.pushState(null, '', h || './index.html');
-          else history.replaceState(null, '', h || './index.html');
-        } catch (e) {}
-      }
-    }
-
-    function loadNavFromHash() {
-      const raw = (location.hash || '').replace(/^#/, '');
-      if (!raw) {
-        viewMode = 'folders'; currentFolder = null; currentSubfolder = null;
-        return;
-      }
-      if (raw === 'todas') {
-        viewMode = 'all'; currentFolder = null; currentSubfolder = null;
-        return;
-      }
-      const parts = raw.split('/').map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
-      viewMode = 'folders';
-      currentFolder = parts[0] || null;
-      currentSubfolder = parts[1] || null;
-    }
-
-    // Tema persistente
-    const rootEl = document.documentElement;
-    try {
-      const saved = localStorage.getItem('eunacom-theme');
-      if (saved === 'light' || saved === 'dark') rootEl.setAttribute('data-theme', saved);
-    } catch (e) {}
-    document.getElementById('btnTheme').addEventListener('click', () => {
-      const cur = rootEl.getAttribute('data-theme');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const next = (cur ? cur === 'dark' : prefersDark) ? 'light' : 'dark';
-      rootEl.setAttribute('data-theme', next);
-      try { localStorage.setItem('eunacom-theme', next); } catch (e) {}
-    });
-
-    // Tip instalación iPhone Safari
-    (function () {
-      const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
-      let dismissed = false;
-      try { dismissed = localStorage.getItem('eunacom-tip-closed') === '1'; } catch (e) {}
-      if (isIos && !isStandalone && !dismissed) {
-        document.getElementById('installTip').style.display = 'block';
-      }
-      document.getElementById('btnCloseTip').addEventListener('click', () => {
-        document.getElementById('installTip').style.display = 'none';
-        try { localStorage.setItem('eunacom-tip-closed', '1'); } catch (e) {}
-      });
-    })();
-
-    function getFoldersList() {
-      const names = [];
-      // Pediatría siempre primero, luego cualquier otra carpeta con fichas
-      if (!names.includes('Pediatría')) names.push('Pediatría');
-      SHEETS.forEach(s => {
-        const f = s.folder || 'General';
-        if (!names.includes(f)) names.push(f);
-      });
-      return names;
-    }
-
-    function getSubfoldersFor(folderName) {
-      const meta = FOLDER_META[folderName];
-      const subs = [];
-      const seen = new Set();
-      if (meta && meta.subfolders) {
-        meta.subfolders.forEach(sf => {
-          subs.push({ ...sf });
-          seen.add(sf.name);
-        });
-      }
-      SHEETS.filter(s => s.folder === folderName && s.subfolder).forEach(s => {
-        if (!seen.has(s.subfolder)) {
-          subs.push({ name: s.subfolder, icon: '📂', desc: 'Subcarpeta de ' + folderName });
-          seen.add(s.subfolder);
-        }
-      });
-      return subs;
-    }
-
-    function sortSheets(arr) {
-      const copy = arr.slice();
-      if (sortMode === 'alpha') {
-        copy.sort((a, b) => norm(a.title).localeCompare(norm(b.title)));
-      }
-      return copy;
-    }
-
-    function sheetCardHtml(s, showPath) {
-      const pathLabel = showPath
-        ? (s.subfolder ? `${s.folder} › ${s.subfolder}` : s.folder)
-        : (s.subfolder || s.area);
-      return `
-        <a class="sheet-card" href="./${s.url}">
-          <div class="card-top">
-            <div class="card-badges">
-              ${s.code ? `<span class="code-tag">${s.code}</span>` : ''}
-              <span class="area-tag">${pathLabel} · ${s.updated}</span>
-            </div>
-            <span class="arrow">›</span>
-          </div>
-          <div class="card-title">${s.title}</div>
-          <div class="card-sub">${s.subtitle}</div>
-        </a>
-      `;
-    }
-
-    function renderBreadcrumbs() {
-      const bar = document.getElementById('breadcrumbBar');
-      const q = document.getElementById('searchInput').value.trim();
-      if (q || viewMode === 'all' || !currentFolder) {
-        bar.classList.add('hidden');
-        bar.innerHTML = '';
-        return;
-      }
-      bar.classList.remove('hidden');
-      let html = `<button type="button" class="crumb-btn" id="crumbHome">🏠 Inicio</button>`;
-      if (currentFolder && !currentSubfolder) {
-        html += `<span class="crumb-sep">›</span><span class="crumb-cur">${(FOLDER_META[currentFolder]?.icon || '📁')} ${currentFolder}</span>`;
-      } else if (currentFolder && currentSubfolder) {
-        html += `<span class="crumb-sep">›</span><button type="button" class="crumb-btn" id="crumbFolder">${(FOLDER_META[currentFolder]?.icon || '📁')} ${currentFolder}</button>`;
-        html += `<span class="crumb-sep">›</span><span class="crumb-cur">${currentSubfolder}</span>`;
-      }
-      bar.innerHTML = html;
-      const btnHome = document.getElementById('crumbHome');
-      if (btnHome) btnHome.addEventListener('click', () => { currentFolder = null; currentSubfolder = null; render(true); });
-      const btnFolder = document.getElementById('crumbFolder');
-      if (btnFolder) btnFolder.addEventListener('click', () => { currentSubfolder = null; render(true); });
-    }
-
-    function render(push = false) {
-      saveNavHash(push);
-      document.getElementById('modeFolders').classList.toggle('active', viewMode === 'folders');
-      document.getElementById('modeAll').classList.toggle('active', viewMode === 'all');
-      renderBreadcrumbs();
-
-      const root = document.getElementById('contentRoot');
-      const countEl = document.getElementById('countLabel');
-      const q = norm(document.getElementById('searchInput').value.trim());
-
-      // 1. Búsqueda global instantánea (sobre todas las carpetas)
-      if (q) {
-        const hits = sortSheets(SHEETS.filter(s =>
-          norm(`${s.title} ${s.code} ${s.folder} ${s.subfolder} ${s.area} ${s.subtitle}`).includes(q)
-        ));
-        countEl.textContent = `${hits.length} ${hits.length === 1 ? 'resultado' : 'resultados'} en todas las carpetas`;
-        root.innerHTML = hits.length
-          ? `<div class="list">${hits.map(s => sheetCardHtml(s, true)).join('')}</div>`
-          : '<div class="empty">No hay fichas que coincidan con tu búsqueda.</div>';
-        return;
-      }
-
-      // 2. Modo plano "Todas"
-      if (viewMode === 'all') {
-        const all = sortSheets(SHEETS);
-        countEl.textContent = `${all.length} fichas interactivas en total`;
-        root.innerHTML = `<div class="list">${all.map(s => sheetCardHtml(s, true)).join('')}</div>`;
-        return;
-      }
-
-      // 3. Nivel 1: Carpetas de Especialidades
-      if (!currentFolder) {
-        const folders = getFoldersList();
-        countEl.textContent = `${folders.length} ${folders.length === 1 ? 'carpeta' : 'carpetas'} · ${SHEETS.length} fichas totales`;
-        root.innerHTML = `<div class="folder-grid">${folders.map(fName => {
-          const meta = FOLDER_META[fName] || { icon: '📁', desc: 'Especialidad', subfolders: [] };
-          const items = SHEETS.filter(s => s.folder === fName);
-          const subs = getSubfoldersFor(fName);
-          const subPills = subs.length
-            ? `<div class="sub-pills">${subs.map(sf => {
-                const cnt = items.filter(s => s.subfolder === sf.name).length;
-                return `<span class="sub-pill ${cnt > 0 ? 'has-items' : ''}">${sf.icon} ${sf.name} (${cnt})</span>`;
-              }).join('')}</div>`
-            : '';
-          return `
-            <button type="button" class="folder-card" data-open-folder="${fName}">
-              <div class="folder-head">
-                <div class="folder-icon-row">
-                  <div class="folder-icon">${meta.icon}</div>
-                  <div>
-                    <div class="folder-title">${fName}</div>
-                    <div class="folder-desc">${meta.desc}</div>
-                  </div>
-                </div>
-                <span class="badge ${items.length ? 'badge-pri' : 'badge-muted'}">${items.length}</span>
-              </div>
-              ${subPills}
-            </button>
-          `;
-        }).join('')}</div>`;
-        root.querySelectorAll('[data-open-folder]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            currentFolder = btn.dataset.openFolder;
-            currentSubfolder = null;
-            render(true);
-          });
-        });
-        return;
-      }
-
-      // 4. Nivel 2: Dentro de una Carpeta (Subcarpetas si tiene, si no fichas directas)
-      const folderSheets = SHEETS.filter(s => s.folder === currentFolder);
-      const subfolders = getSubfoldersFor(currentFolder);
-
-      if (subfolders.length && !currentSubfolder) {
-        countEl.textContent = `${currentFolder} · ${subfolders.length} subcarpetas · ${folderSheets.length} fichas`;
-        root.innerHTML = `<div class="folder-grid">${subfolders.map(sf => {
-          const cnt = folderSheets.filter(s => s.subfolder === sf.name).length;
-          return `
-            <button type="button" class="folder-card ${cnt === 0 ? 'is-empty' : ''}" data-open-sub="${sf.name}">
-              <div class="folder-head">
-                <div class="folder-icon-row">
-                  <div class="folder-icon">${sf.icon}</div>
-                  <div>
-                    <div class="folder-title">${sf.name}</div>
-                    <div class="folder-desc">${sf.desc}</div>
-                  </div>
-                </div>
-                <span class="badge ${cnt > 0 ? 'badge-ok' : 'badge-muted'}">${cnt > 0 ? cnt + (cnt === 1 ? ' ficha' : ' fichas') : 'Próximamente'}</span>
-              </div>
-            </button>
-          `;
-        }).join('')}</div>`;
-        root.querySelectorAll('[data-open-sub]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            currentSubfolder = btn.dataset.openSub;
-            render(true);
-          });
-        });
-        return;
-      }
-
-      // 5. Nivel 3: Fichas dentro de la Subcarpeta (o Carpeta sin subcarpetas)
-      const list = sortSheets(
-        currentSubfolder
-          ? folderSheets.filter(s => s.subfolder === currentSubfolder)
-          : folderSheets
-      );
-      const scopeLabel = currentSubfolder ? `${currentFolder} › ${currentSubfolder}` : currentFolder;
-      countEl.textContent = `${scopeLabel} · ${list.length} ${list.length === 1 ? 'ficha' : 'fichas'}`;
-      if (!list.length) {
-        root.innerHTML = `<div class="empty">📂 Aún no hay fichas interactivas en <strong>${scopeLabel}</strong>.<br/><span style="font-size:12.5px;">Se agregarán automáticamente aquí apenas las generemos.</span></div>`;
-        return;
-      }
-      root.innerHTML = `<div class="list">${list.map(s => sheetCardHtml(s, false)).join('')}</div>`;
-    }
-
-    document.getElementById('modeFolders').addEventListener('click', () => { viewMode = 'folders'; render(true); });
-    document.getElementById('modeAll').addEventListener('click', () => { viewMode = 'all'; render(true); });
-    document.getElementById('btnSort').addEventListener('click', () => {
-      sortMode = sortMode === 'code' ? 'alpha' : 'code';
-      document.getElementById('btnSort').textContent = sortMode === 'code' ? '↕️ Código' : '↕️ A–Z';
-      render(false);
-    });
-    document.getElementById('searchInput').addEventListener('input', () => render(false));
-    window.addEventListener('hashchange', () => { loadNavFromHash(); render(false); });
-    window.addEventListener('popstate', () => { loadNavFromHash(); render(false); });
-
-    loadNavFromHash();
-    render(false);
-
-    // Service Worker para funcionamiento 100% offline en iPhone
-    const badge = document.getElementById('offlineBadge');
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('./sw.js').then(reg => {
-        if (reg.active) {
-          badge.textContent = '✓ Listo sin conexión';
-          badge.className = 'badge badge-ok';
-        }
-        navigator.serviceWorker.ready.then(() => {
-          badge.textContent = '✓ Listo sin conexión';
-          badge.className = 'badge badge-ok';
-        });
-      }).catch(() => {
-        badge.textContent = 'Modo web activo';
-      });
-    } else {
-      badge.textContent = 'Vista local';
-      badge.className = 'badge badge-pri';
-    }
-
-    document.getElementById('btnRefresh').addEventListener('click', async () => {
-      try {
-        if ('serviceWorker' in navigator) {
-          const reg = await navigator.serviceWorker.getRegistration();
-          if (reg) await reg.update();
-        }
-      } catch (e) {}
-      location.reload();
-    });
-  </script>
+  <script src="./bolsillo.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

@@ -1,10 +1,17 @@
-const CACHE_NAME = "eunacom-fichas-135506cb";
+const CACHE_NAME = "eunacom-fichas-v2-1b2f3930";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./styles.css",
+  "./app.js",
+  "./bolsillo.js",
   "./manifest.webmanifest",
   "./icon-180.png",
   "./icon-512.png",
+  "./data/sheets.json",
+  "./data/cases.json",
+  "./data/flashcards.json",
+  "./data/search.json",
   "./Asma%20bronquial.html",
   "./Bronquiolitis.html",
   "./Neumonia%20y%20complicaciones.html",
@@ -97,7 +104,7 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Network-first con respaldo inmediato en caché (siempre actualizado con señal, 100% offline sin señal)
+// Network-first con respaldo inmediato en caché (ignoreSearch para soportar deep-links offline)
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
@@ -109,6 +116,9 @@ self.addEventListener('fetch', event => {
         }
         return resp;
       })
-      .catch(() => caches.match(event.request).then(hit => hit || caches.match('./index.html')))
+      .catch(() =>
+        caches.match(event.request, { ignoreSearch: true })
+          .then(hit => hit || caches.match('./index.html'))
+      )
   );
 });
