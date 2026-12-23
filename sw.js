@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-a724c70e";
+const CACHE_NAME = "eunacom-fichas-v2-84449ffc";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -38,6 +38,13 @@ const PRECACHE_URLS = [
   "./Enuresis.html",
   "./Sinequias%20vulvares.html",
   "./Epistaxis.html",
+  "./Lactancia%20materna.html",
+  "./Alimentacion%20normal.html",
+  "./Diagnostico%20nutricional.html",
+  "./Desarrollo%20psicomotor.html",
+  "./Inmunizaciones%20Chile%20PNI%20y%20extra%20PNI.html",
+  "./Salud%20oral.html",
+  "./Antropometria%20en%20la%20edad%20pediatrica.html",
   "./Mantencion%20GyO%20Trampas%20EUNACOM.html",
   "./Asma%20bronquial.html",
   "./Bronquiolitis.html",
