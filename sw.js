@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-24e4688e";
+const CACHE_NAME = "eunacom-fichas-v2-72520cdb";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -29,6 +29,11 @@ const PRECACHE_URLS = [
   "./Constipacion.html",
   "./Desnutricion.html",
   "./Anemia%20ferropriva.html",
+  "./Dermatitis%20atopica.html",
+  "./Dermatitis%20del%20panal%20y%20de%20contacto.html",
+  "./Infecciones%20micoticas%20de%20piel%20y%20fanereos.html",
+  "./Ectoparasitosis.html",
+  "./Candidiasis%20urogenital.html",
   "./Mantencion%20GyO%20Trampas%20EUNACOM.html",
   "./Asma%20bronquial.html",
   "./Bronquiolitis.html",
