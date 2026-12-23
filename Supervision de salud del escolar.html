@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="AMB-35" />
+  <meta name="eunacom-area" content="Pediatría Ambulatoria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 10–19, 181–190, 519–523) · Norma Técnica MINSAL 0–9 a (NT 218) · Tanner · Test de Adams / Escoliosis GES N° 10 · Salud Oral GES N° 23 · Lípidos · PA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AMB-35 · Supervisión de Salud del Escolar — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); } .txt-error { color: var(--error); }
+    .txt-muted { color: var(--muted); } .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">AMB-35 · Imp 6</span>
+            <h1>Supervisión de Salud del Escolar (6–10 años)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Gral / Gral / Gral</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (pp. 10–19, 181–190, 519–523) · Norma Técnica MINSAL 0–9 a (NT 218) · Tanner · Test de Adams / Escoliosis GES N° 10 · Salud Oral GES N° 23 · Lípidos · PA</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Crecimiento y Tanner</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Adams, Lípidos, Visión y EF</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Conducta, PNI y Guías</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Control Escolar</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Enfoque de esta ficha (Conoc. General Imp 6 · ASOFAMECH v3):</strong> La supervisión anual del escolar (<strong>6 a 10 años</strong>) prioriza el <strong>crecimiento prepuberal</strong> (5–6 cm/año), el <strong>riesgo cardiometabólico</strong> (IMC OMS2007 + <strong>perímetro de cintura ≥6 a</strong> + PA anual + tamizaje lipídico), la <strong>pesquisa precoz de pubertad (Tanner)</strong>, el <strong>examen de columna con Test de Adams</strong> (escoliosis quirúrgica &lt;25 a = <strong>GES N° 10</strong>), la <strong>agudeza visual Snellen 20/20</strong>, la <strong>Salud Oral GES N° 23 a los 6 años</strong>, las vacunas escolares <strong>PNI 2026</strong> y el desempeño escolar / salud mental.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Control Anual &amp; Crecimiento</div>
+            <div class="stat-val"><span class="cloze">5–6 cm/año</span> · &lt;<span class="cloze">3 kg/a</span></div>
+            <div class="txt-xs txt-muted">Controles anuales 6–9 a (+ 10 a transición Joven Sano)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Pubertad Precoz (Tanner)</div>
+            <div class="stat-val">&lt;<span class="cloze">8 a</span> niñas · &lt;<span class="cloze">9 a</span> niños</div>
+            <div class="txt-xs txt-muted">M2 botón mamario / G2 vol. testicular <span class="cloze">≥4 mL</span></div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Columna: Adams &amp; Escoliosis</div>
+            <div class="stat-val">Cobb ≥<span class="cloze">10°</span> · <span class="cloze">GES N° 10</span></div>
+            <div class="txt-xs txt-muted">25–40° corsé (BrAIST 72%) · ≥45–50° Qx &lt;25 a (270 d)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Nutrición &amp; Cintura (≥6 a)</div>
+            <div class="stat-val">IMC OMS07 · PC &gt;<span class="cloze">p90</span></div>
+            <div class="txt-xs txt-muted">Ajustar por Tanner si difiere &gt;1 a · WHtR ≥<span class="cloze">0,50</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Agudeza Visual (≥6 años)</div>
+            <div class="stat-val"><span class="cloze">Snellen 20/20</span> (5 m)</div>
+            <div class="txt-xs txt-muted">Derivar si &lt;<span class="cloze">20/30</span> o diferencia ≥2 líneas</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">Salud Oral 6 Años</div>
+            <div class="stat-val"><span class="cloze">GES N° 23</span> (1er molar)</div>
+            <div class="txt-xs txt-muted">Sellantes + barniz flúor + CERO anual</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">PNI Escolar Chile 2026</div>
+            <div class="stat-val">1°b <span class="cloze">dTpa</span> · 4°b <span class="cloze">VPH9</span></div>
+            <div class="txt-xs txt-muted"><strong>VPH9 dosis única</strong> (4° básico) + Influenza hasta 5°b</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Actividad Física &amp; Sueño</div>
+            <div class="stat-val"><span class="cloze">≥60 min/d</span> · <span class="cloze">9–12 h</span></div>
+            <div class="txt-xs txt-muted">OMS 2020 (<code>33239350</code>) · AASM 6–12 a (<code>27250809</code>)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">Algoritmo de bolsillo del Control Escolar (5 pasos)</div>
+          <div class="step-item"><span class="step-num">1</span><div class="txt-xs"><strong>Anamnesis dirigida al niño y padres:</strong> hábitos (desayuno, 4 comidas, pantallas ≤2 h, ≥60 min/d deporte, sueño 9–12 h), rendimiento escolar, amigos/bullying, quejas somáticas (cefalea, dolor abdominal) y síntomas puberales.</div></div>
+          <div class="step-item"><span class="step-num">2</span><div class="txt-xs"><strong>Antropometría + PA + Cardiometabólico:</strong> peso, talla (velocidad <strong>5–6 cm/a</strong>), <strong>IMC OMS2007</strong> (ajustar por Tanner si difiere &gt;1 a!), <strong>perímetro de cintura ≥6 a</strong> (Fernández p90), acantosis nigricans y <strong>PA anual</strong> (brazo derecho, tablas edad/sexo/talla).</div></div>
+          <div class="step-item"><span class="step-num">3</span><div class="txt-xs"><strong>Examen céfalo-caudal completo con padres presentes respetando pudor (UC p. 10):</strong> <strong>Snellen 20/20</strong>, audición, <strong>1er molar definitivo / GES N° 23 (6 a)</strong>, <strong>palpación de tiroides</strong> (UC p. 17), cardiopulmonar (pulsos carotídeo/radial), abdomen (<strong>hígado y bazo NO palpables!</strong>), <strong>Tanner</strong>.</div></div>
+          <div class="step-item"><span class="step-num">4</span><div class="txt-xs"><strong>Columna y EEII:</strong> <strong>Test de Adams</strong> (buscar giba costal/lumbar = escoliosis estructural), alineación hombros/pelvis, eje definitivo EEII (&gt;7 a: intercondilar ≤2 cm, intermaleolar ≤8 cm) y descartar pie plano rígido.</div></div>
+          <div class="step-item"><span class="step-num">5</span><div class="txt-xs"><strong>Tamizajes selectivos + PNI + Guías:</strong> perfil lipídico (MINSAL selectivo FR vs NHLBI/UC 9–11 a), vacunas 1°b/4°b/Influenza, prevención accidentes (alzador hasta 9 a / 135 cm / 33 kg, casco), higiene sueño y educación afectivo-corporal.</div></div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="sec-title txt-error">🚨 Banderas Rojas — "No te puedes equivocar" (UC pp. 17–19, 181–184, 521)</div>
+          <ul>
+            <li><strong>Pubertad precoz:</strong> botón mamario (M2) <strong>&lt;<span class="cloze">8 años</span></strong> en niñas o volumen testicular ≥4 mL (G2) <strong>&lt;<span class="cloze">9 años</span></strong> en niños (en varones ~50% tiene causa orgánica SNC!) → derivar Endocrinología con curva + Rx edad ósea + eco pélvica (niñas).</li>
+            <li><strong>Columna / Escoliosis:</strong> <strong>Test de Adams positivo (giba costal/lumbar)</strong>, asimetría de hombros/triángulo talla, dolor lumbar nocturno o focalidad neurológica → <strong>Rx columna total AP/L de pie</strong> (Cobb ≥10°; quirúrgica &lt;25 a = <strong>GES N° 10</strong>).</li>
+            <li><strong>Visceromegalia y Eje EEII:</strong> <strong>hígado o bazo palpable en escolar = SIEMPRE patológico</strong> (UC p. 18)! <strong>Distancia intercondilar &gt;<span class="cloze">2 cm</span></strong> o <strong>intermaleolar &gt;<span class="cloze">8 cm</span></strong> o asimétrica → estudiar/derivar.</li>
+            <li><strong>Crecimiento y Tiroides:</strong> velocidad de talla &lt;<span class="cloze">4–5 cm/año</span>, caída de carril T/E, bocio/nódulo tiroideo, o HTA persistente ≥p95.</li>
+            <li><strong>Salud mental / Escuela:</strong> <strong>baja abrupta en rendimiento escolar</strong>, quejas somáticas recurrentes, aislamiento, irritabilidad sostenida o sospecha de bullying/TDAH/trastorno aprendizaje → evaluar depresión escolar (UC p. 640) y activar PIE / salud mental.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CRECIMIENTO Y TANNER ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Crecimiento Prepúber, Semiología y Recambio Dentario (Manual UC pp. 10–19)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Ritmo de Crecimiento y Signos Vitales</div>
+            <ul>
+              <li><strong>Prepuberal (6–10 a):</strong> talla <span class="cloze">5–6 cm/año</span> y peso &lt;<span class="cloze">3 kg/año</span>; caída de velocidad &lt;4,5 cm/a obliga a estudiar talla baja (celíaca, hipotiroidismo, déficit GH, ERC).</li>
+              <li><strong>Signos vitales:</strong> FR <span class="cloze">18–30 rpm</span> (respiración pasa a torácica desde 6–7 a) · FC 60–140 lpm (2–10 a) · pulsos <strong>carotídeo y radial</strong> · T° bucal factible &gt;6 a.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Semiología Especial del Escolar</div>
+            <ul>
+              <li><strong>Tiroides:</strong> palpar en TODOS los controles escolares (bocio, nódulos, tiroiditis autoinmune; UC p. 17).</li>
+              <li><strong>Abdomen:</strong> en escolares <strong>NO es normal palpar hígado ni bazo</strong> bajo reborde costal (a diferencia del lactante/preescolar; UC p. 18).</li>
+              <li><strong>Eje EEII (&gt;7 a):</strong> definitivo (~7° valgo adulto); patológico si intercondilar &gt;2 cm, intermaleolar &gt;8 cm o asimétrico.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-success">Recambio Dentario y Salud Oral (6 años)</div>
+            <ul>
+              <li><strong>6 años:</strong> erupcionan los <strong><span class="cloze">4 primeros molares definitivos</span></strong> por detrás de las piezas temporales (los padres suelen no notarlo → altísimo riesgo de caries!; UC p. 17).</li>
+              <li><strong><span class="cloze">GES N° 23</span> (6 años):</strong> garantiza salud oral integral, sellantes de fosas/fisuras en 1ros molares y barniz de flúor + evaluación maloclusiones.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Desarrollo Puberal Normal, Escala de Tanner y Pubertad Precoz (Manual UC pp. 181–186 · <code>31041427</code> · <code>31158483</code>)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Estadio / Concepto</th><th>Niñas (Inicio normal: 8–13 años)</th><th>Niños (Inicio normal: 9–14 años)</th></tr></thead>
+            <tbody>
+              <tr><td class="fw-semi">Tanner I (Prepúber)</td><td>Sin tejido glandular mamario; sin vello púbico.</td><td>Volumen testicular &lt;4 mL (orquidómetro Prader); sin vello púbico.</td></tr>
+              <tr><td class="fw-semi">Tanner II (Inicio puberal)</td><td><strong><span class="cloze">Telarquia (M2)</span>:</strong> botón mamario palpable bajo areola (primer signo HHG!).</td><td><strong><span class="cloze">G2</span>:</strong> aumento volumen testicular <strong><span class="cloze">≥4 mL</span></strong> + piel escrotal más fina/rojiza (primer signo!).</td></tr>
+              <tr><td class="fw-semi">Tanner III–IV (Estirón)</td><td><strong>Estirón puberal temprano (M2–M3, ~23 cm total)</strong>; <strong>menarquia</strong> ocurre ~2–2,5 a tras telarquia (habitualmente M3–M4).</td><td>Crecimiento peneano (G3–G4); <strong>estirón puberal más tardío (G3–G4, ~28 cm total)</strong>; cambio de voz.</td></tr>
+              <tr><td class="fw-semi">Pubertad Precoz vs Variantes (UC p. 181)</td><td><strong>Precoz: &lt;8 años</strong> (95% PPC idiopática). <strong>Temprana:</strong> 8–9 a (vigilar). <strong>Variantes benignas:</strong> <em>telarquia precoz aislada</em> (sin avance VC ni EO; 50% remite en 3 m, 14–18% progresa) y <em>adrenarquia precoz</em> (&lt;6 a olor apocrino).</td><td><strong>Precoz: &lt;9 años</strong> (<strong><span class="cloze">~50% causa orgánica SNC!</span></strong> → RM cerebral obligatoria en PPC). <strong>Temprana:</strong> 9–10 a. <em>Adrenarquia precoz</em> (&lt;7 a, sin virilización ni avance EO).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ADAMS, LÍPIDOS, VISIÓN Y EF ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tamizaje de Columna — Test de Adams y Escoliosis (UC p. 19 · BrAIST <code>24047455</code> · USPSTF <code>29318283</code> · <code>34470867</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Técnica del Test de Adams (desde 5–6 años)</div>
+            <ul>
+              <li><strong>Inspección de pie (frontal, lateral, posterior):</strong> asimetría de hombros, escápulas, <strong>triángulo de la talla</strong> y altura de crestas ilíacas (descartar dismetría de EEII!).</li>
+              <li><strong>Maniobra de Adams:</strong> niño de pie, <strong>piernas juntas y rodillas extendidas</strong>, inclina tronco hacia adelante intentando tocar los pies (palmas juntas); observar espalda a nivel horizontal desde atrás.</li>
+              <li><strong>Positivo:</strong> aparece <strong><span class="cloze">giba costal dorsal o lumbar</span></strong> (= rotación vertebral = <strong>escoliosis estructural</strong>; si la asimetría desaparece al flexionar es <em>actitud escoliótica</em> no estructural!).</li>
+              <li><strong>Confirmación:</strong> <strong><span class="cloze">Rx de columna total AP y lateral de pie</span></strong> → medir <strong>Ángulo de Cobb</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Ángulo de Cobb, BrAIST y GES N° 10 Chile</div>
+            <ul>
+              <li><strong>&lt;10°:</strong> NO es escoliosis estructural (variante/postural → control habitual).</li>
+              <li><strong><span class="cloze">10°–25°</span> (Leve):</strong> seguimiento clínico-radiológico cada 6 meses durante crecimiento (2/3 progresan antes de madurez esquelética <code>29318283</code>).</li>
+              <li><strong><span class="cloze">25°–40°</span> (Moderada en crecimiento):</strong> <strong>corsé ortopédico (≥18 h/d)</strong>. Ensayo <strong>BrAIST (<em>NEJM</em> <code>24047455</code>)</strong> detenido precozmente por eficacia: éxito (&lt;50°) <strong><span class="cloze">72% vs 48%</span></strong> (ITT <strong>75% vs 42%</strong>, OR 4,11)!</li>
+              <li><strong><span class="cloze">≥45°–50°</span> (Severa):</strong> indicación quirúrgica (artrodesis) → <strong><span class="cloze">GES N° 10</span></strong> (Tratamiento quirúrgico de escoliosis en <strong>&lt;25 años</strong>: cirugía ≤<strong>270 días</strong>, 1er control post-Qx ≤10 d; <em>NO confundir con el N° 28 que es cáncer de próstata!</em>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Cardiometabólico, Visión, Audición y Salud Mental Escolar (<code>37462699</code> · <code>36321395</code> · <code>31570648</code>)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Área</th><th>Tamizaje / Herramienta</th><th>Criterio Normal vs Alterado</th><th>Conducta Clínica</th></tr></thead>
+            <tbody>
+              <tr><td class="fw-semi">Nutrición &amp; Dislipidemia</td><td><strong>IMC OMS2007</strong> (ajustar por Tanner si difiere &gt;1 a) + <strong>PCintura ≥6 a</strong> + Perfil lipídico.</td><td>Obesidad ≥+2 DE; PCintura &gt;<strong>p90 Fernández</strong>; WHtR ≥<strong>0,50</strong>. Colesterol total ≥200 / LDL ≥130 mg/dL alterado.</td><td><strong>MINSAL Chile:</strong> perfil lipídico <strong>selectivo</strong> (obesidad, sobrepeso+FR, AF ECV precoz H&lt;55/M&lt;65 o CT &gt;240, HTA, DM). <strong>UC/NHLBI:</strong> universal <strong>9–11 a</strong> (vs USPSTF 2023 Grado I <code>37462699</code>).</td></tr>
+              <tr><td class="fw-semi">Presión Arterial</td><td>Anual en brazo derecho, auscultatorio (<code>28827377</code>).</td><td>&lt;13 a: Normal &lt;p90 · Elevada p90–&lt;p95 · HTA I ≥p95 · HTA II ≥p95+12.</td><td>Confirmar en 3 visitas; MAPA disponible desde 5 a; buscar causa renal/obesidad/SAOS.</td></tr>
+              <tr><td class="fw-semi">Visión &amp; Audición</td><td><strong>Snellen</strong> monocular a 5 m (UC p. 16) + Hirschberg/Cover; audición clínica (AAP: audiometría 6-8-10 a <code>37635686</code>).</td><td>Esperado <strong><span class="cloze">20/20</span></strong> (&gt;6 a).</td><td>Derivar Oftalmología si &lt;20/30, diferencia ≥2 líneas, cefalea vespertina/acercamiento a pizarra o estrabismo (&lt;9 a <strong>GES N° 30</strong>). Ante bajo rendimiento escolar descartar SIEMPRE visión y audición!</td></tr>
+              <tr><td class="fw-semi">Escuela, TDAH y Ánimo</td><td>Indagar notas, lectoescritura, conducta, bullying y síntomas internalizantes (UC pp. 592, 640).</td><td><strong>TDAH (AAP 2019 <code>31570648</code>):</strong> síntomas ≥6 m en <strong>≥2 ambientes</strong> (hogar + escuela) + impacto funcional.</td><td>Depresión escolar se manifiesta como <strong>irritabilidad, baja abrupta de notas y quejas somáticas</strong> (cefalea/dolor abdominal UC p. 640) → evaluar a solas brevemente + red salud mental / PIE escolar.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CONDUCTA, PNI Y GUÍAS ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Estudio APS ante Hallazgos Frecuentes y PNI Escolar 2026 (UC pp. 183, 371 · <code>36622115</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Estudio Inicial antes de Derivar (APS Chile)</div>
+            <ul>
+              <li><strong>Sospecha Pubertad Precoz (UC p. 183):</strong> derivar a Endocrinología Pediátrica con <strong><span class="cloze">curva de crecimiento</span></strong> (velocidad talla), <strong><span class="cloze">Rx de edad ósea</span></strong> (mano y muñeca izquierda; alerta si EO &gt;1,5–2 a sobre EC) y <strong><span class="cloze">ecografía pélvica</span></strong> en niñas (útero &gt;3,5 cc / ovario &gt;2 cc).</li>
+              <li><strong>Obesidad Escolar (ASOFAMECH v3 Imp 6 · AAP 2023 <code>36622115</code>):</strong> manejo integral familiar (alimentación, actividad física, sueño, salud mental) + pesquisa comorbilidades (PA, perfil lipídico, glicemia/HbA1c, transaminasas MASLD, acantosis/SOP, SAOS, genu valgo).</li>
+              <li><strong>Talla Baja (≤−2 DE) o caída carril:</strong> calcular talla diana, velocidad talla, edad ósea, hemograma, VHS, TSH/T4L, IgA total + anti-tTG (celíaca), función renal/orina.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Calendario PNI Escolar Chile 2026 y Salud Oral</div>
+            <ul>
+              <li><strong>1° Básico (~6 años):</strong> <strong><span class="cloze">dTpa</span></strong> (difteria-tétanos-coqueluche acelular) + verificar 2 dosis de SRP y Varicela (si faltan por cohorte, catch-up inmediato!).</li>
+              <li><strong>4° Básico (~9–10 años):</strong> <strong><span class="cloze">VPH nonavalente (VPH9) dosis única</span></strong> universal para niñas y niños (PNI 2026 vigente; reemplaza el antiguo esquema de 2 dosis VPH4 4° y 5° básico).</li>
+              <li><strong>Influenza:</strong> vacunación anual gratuita PNI hasta <strong><span class="cloze">5° básico</span></strong> (y a cualquier edad si patología crónica).</li>
+              <li><strong>Salud Oral:</strong> <strong>GES N° 23 (6 años)</strong> + control <strong>CERO</strong> anual, pasta 1.000–1.500 ppm, cepillado ≥2×/d.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Guías Anticipatorias del Escolar (OMS 2020 <code>33239350</code> · AASM <code>27250809</code> · Seguridad)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-success">Actividad Física y Pantallas</div>
+            <ul>
+              <li><strong>OMS 2020 (<code>33239350</code>):</strong> promedio <strong><span class="cloze">≥60 min/día</span></strong> de actividad aeróbica moderada-vigorosa + fortalecimiento muscular/óseo ≥<strong>3 días/sem</strong>; reducir tiempo sedentario.</li>
+              <li><strong>Pantallas:</strong> ideal <strong><span class="cloze">≤2 h/día</span></strong> recreativas, con supervisión parental, sin pantallas en dormitorio ni comidas y apagar 30–60 min antes de dormir.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Sueño y Alimentación</div>
+            <ul>
+              <li><strong>Sueño AASM (6–12 años, <code>27250809</code>):</strong> <strong><span class="cloze">9–12 horas/noche</span></strong> (la privación crónica simula TDAH, irritabilidad y favorece obesidad!).</li>
+              <li><strong>Nutrición:</strong> 4 comidas diarias (siempre <strong>desayuno</strong> y colación saludable sin sellos), comidas en familia, 3 porciones lácteos descremados/semidescremados, agua (sin bebidas azucaradas/energéticas).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Seguridad y Prevención Violencia</div>
+            <ul>
+              <li><strong>Auto (Ley Tránsito Chile):</strong> <strong>alzador/SRI obligatorio hasta cumplir <span class="cloze">9 años</span></strong> (o estatura ≥135 cm y peso ≥33 kg); asiento trasero obligatorio hasta los <strong><span class="cloze">12 años</span></strong>!</li>
+              <li><strong>Otros:</strong> casco bicicleta/patines, natación/seguridad agua, protector solar, mochila &lt;10–15% peso corporal, prevención de <strong>bullying/ciberbullying</strong> y educación sobre autocuidado corporal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor del Control Sano Escolar (Tanner + Adams/Cobb + Dislipidemia + PNI/GES)</div>
+        <div class="grid grid-3 txt-xs">
+          <div>
+            <label class="fw-semi" for="escAge">Edad escolar:</label><br/>
+            <select id="escAge" style="width:100%;margin-top:4px;">
+              <option value="6">6 años (1° básico · GES 23)</option>
+              <option value="7">7 años (2° básico)</option>
+              <option value="8">8 años (3° básico)</option>
+              <option value="9" selected>9 años (4° básico · VPH9)</option>
+              <option value="10">10 años (5° básico / inicio adolesc.)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi" for="escSex">Sexo biológico:</label><br/>
+            <select id="escSex" style="width:100%;margin-top:4px;">
+              <option value="F" selected>Femenino (Niña)</option>
+              <option value="M">Masculino (Niño)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi" for="escTanner">Estadio de Tanner (Mamas / Genitales):</label><br/>
+            <select id="escTanner" style="width:100%;margin-top:4px;">
+              <option value="1" selected>Tanner I (Prepúber)</option>
+              <option value="2">Tanner II (M2 botón / G2 ≥4 mL)</option>
+              <option value="3">Tanner III o mayor</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-2 txt-xs" style="margin-top:8px;">
+          <div>
+            <label class="fw-semi" for="escCol">Examen de Columna (Test de Adams / Cobb):</label><br/>
+            <select id="escCol" style="width:100%;margin-top:4px;">
+              <option value="norm" selected>Adams negativo (columna simétrica)</option>
+              <option value="pos">Adams positivo (giba costal/lumbar) — sin Rx aún</option>
+              <option value="cobb15">Rx confirmada: Cobb 10°–24° (leve)</option>
+              <option value="cobb30">Rx confirmada: Cobb 25°–40° (moderada en crecimiento)</option>
+              <option value="cobb50">Rx confirmada: Cobb ≥45°–50° (severa)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi" for="escCv">Riesgo Cardiometabólico:</label><br/>
+            <select id="escCv" style="width:100%;margin-top:4px;">
+              <option value="low" selected>Eutrófico sin AF CV precoz</option>
+              <option value="high">Obesidad / PC &gt;p90 / HTA / DM / AF IAM precoz o CT &gt;240</option>
+            </select>
+          </div>
+        </div>
+        <div id="escOutput" class="box-tint tint-primary stack-sm txt-xs" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste: Manual UC / MINSAL Chile vs Guías Internacionales (USPSTF / NHLBI / AAP)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tema Clínico</th>
+                <th class="only-uc">Manual Pediatría UC 3ª Ed. / MINSAL Chile</th>
+                <th class="only-eunacom">Guías Internacionales (USPSTF / AAP / NHLBI)</th>
+                <th>Perla para Examen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semi">Tamizaje de Dislipidemia (9–11 años)</td>
+                <td class="only-uc"><strong>MINSAL Chile:</strong> tamizaje <strong>selectivo</strong> (obesidad, sobrepeso con FR, PC &gt;p90, AF ECV precoz H&lt;55/M&lt;65, CT padres &gt;240, HTA, DM). <strong>Manual UC p. 33</strong> adopta tabla AAP/NHLBI (universal 9–11 y 17–21 a).</td>
+                <td class="only-eunacom"><strong>USPSTF 2023 (<code>37462699</code>):</strong> <strong>Grado I</strong> (evidencia insuficiente para tamizaje universal en asintomáticos ≤20 a) vs <strong>NHLBI/AAP:</strong> universal 9–11 y 17–21 a.</td>
+                <td>Dominar las 3 posturas: en EUNACOM Chile siempre pedir perfil lipídico en obesidad/FR; recordar ventana universal NHLBI/UC 9–11 a y USPSTF 2023 Grado I!</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Tamizaje de Escoliosis (Adams vs USPSTF)</td>
+                <td class="only-uc"><strong>MINSAL NT 218 &amp; UC p. 19:</strong> realizar <strong>Test de Adams anual desde los 5–6 años</strong>; escoliosis quirúrgica &lt;25 a cubierta por <strong>GES N° 10</strong> (270 d).</td>
+                <td class="only-eunacom"><strong>USPSTF 2018 (<code>29318283</code>):</strong> <strong>Grado I</strong> para cribado poblacional masivo; pero confirma alta eficacia del corsé (<strong>BrAIST <em>NEJM</em> <code>24047455</code></strong>: 72% vs 48% éxito).</td>
+                <td>En control sano escolar SIEMPRE examinar columna + Test de Adams; si hay giba → <strong>Rx columna total AP/L de pie</strong>. Recordar <strong>GES N° 10</strong>!</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Vacuna VPH Escolar (4° Básico)</td>
+                <td class="only-uc">Manual UC 2024 p. 35 todavía cita el esquema antiguo (<strong>VPH4 2 dosis</strong> en 4° y 5° básico).</td>
+                <td class="only-eunacom"><strong>PNI Chile 2026 vigente:</strong> <strong>VPH nonavalente (VPH9) en DOSIS ÚNICA en 4° básico</strong> para ambos sexos (alineado a OMS).</td>
+                <td>En EUNACOM 2026–2027 responder siempre <strong>VPH9 dosis única en 4° básico</strong> (PNI 2026)!</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Evaluación Nutricional con Pubertad (Tanner)</td>
+                <td class="only-uc"><strong>MINSAL 2018 / UC Obesidad p. 110:</strong> en escolares/adolescentes evaluar IMC según <strong>edad biológica (Tanner)</strong> cuando difiere &gt;1 año de la edad cronológica!</td>
+                <td class="only-eunacom">Guías CDC/AAP grafican habitualmente por edad cronológica sin ajuste explícito por estadio de Tanner.</td>
+                <td>Niña de 9 años con Tanner M4 (edad biológica ~12 a): evaluar su IMC según edad biológica para evitar sobrediagnóstico nutricional!</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Tamizaje Auditivo Escolar</td>
+                <td class="only-uc"><strong>MINSAL Chile (UC p. 33):</strong> evaluación clínica y audiometría <strong>solo ante sospecha de hipoacusia, FR o bajo rendimiento escolar</strong>.</td>
+                <td class="only-eunacom"><strong>AAP 2023 (Bower <code>37635686</code>):</strong> audiometría universal de rutina a los <strong>6, 8 y 10 años</strong>.</td>
+                <td>Nunca etiquetar TDAH o trastorno del aprendizaje sin descartar antes <strong>déficit visual (Snellen) y auditivo</strong>!</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Presentación de Depresión Escolar</td>
+                <td class="only-uc"><strong>Manual UC p. 640:</strong> en el escolar predominan <strong>baja abrupta rendimiento escolar, irritabilidad, conductas disruptivas y quejas somáticas</strong> (cefalea, dolor abdominal) más que tristeza verbalizada.</td>
+                <td class="only-eunacom"><strong>USPSTF 2022:</strong> evidencia insuficiente para tamizaje universal de depresión en ≤11 años (tamizaje universal inicia a los <strong>12 años</strong>).</td>
+                <td>Un escolar que baja bruscamente notas + consulta por cefalea/dolor abdominal recurrente obliga a explorar ánimo, familia y bullying!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">📚 Fuentes Verificadas (Manual UC + MINSAL NT 218 + GES 10 &amp; 23 + PubMed)</div>
+        <ul>
+          <li><strong>Manual de Pediatría UC 3ª Ed. (2024):</strong> Dra. P. Valenzuela, Dra. A. Araya &amp; Dra. C. Pérez, <em>Semiología Pediátrica</em> (pp. 10–19); Dr. A. Martínez &amp; Dr. G. Domínguez, <em>Pubertad precoz y retraso puberal</em> (pp. 181–190); Dr. P. Murati &amp; Dr. F. Hodgson, <em>Patología ortopédica frecuente</em> (pp. 519–523); Dra. C. Inzunza, <em>Salud mental pediátrica</em> (pp. 637–646).</li>
+          <li><strong>Normativa Chile:</strong> MINSAL <em>Norma Técnica Supervisión de Salud Integral 0–9 años (NT N° 218, 2021)</em>; SuperSalud <strong>GES N° 10</strong> (Tratamiento quirúrgico escoliosis &lt;25 a), <strong>GES N° 23</strong> (Salud oral integral 6 años), <strong>GES N° 30</strong> (Estrabismo &lt;9 a); PNI Chile 2026; Ley de Tránsito (SRI hasta 9 a / asiento trasero hasta 12 a).</li>
+          <li><strong>Evidencia PubMed:</strong> Weinstein SL et al., <em>BrAIST Bracing in AIS</em>, <em>N Engl J Med</em> 2013, PMID <code>24047455</code>; Dunn J et al., <em>USPSTF Scoliosis Screening</em>, <em>JAMA</em> 2018, PMID <code>29318283</code>; Phillips WA et al., <em>Scoliosis Primary Care</em>, <em>Pediatr Rev</em> 2021, PMID <code>34470867</code>; USPSTF &amp; Guirguis-Blake JM, <em>Lipid Screening Children &amp; Adolescents</em>, <em>JAMA</em> 2023, PMID <code>37462699</code> / <code>37462700</code>; Schipper HS et al., <em>Cardiovascular Risk Assessment</em>, <em>Pediatrics</em> 2022, PMID <code>36321395</code>; Eugster EA, <em>Central Precocious Puberty</em>, <em>J Endocr Soc</em> 2019, PMID <code>31041427</code> / <code>31158483</code>; Bull FC et al., <em>WHO 2020 Physical Activity</em>, <em>Br J Sports Med</em> 2020, PMID <code>33239350</code>; Paruthi S et al., <em>AASM Sleep</em>, <em>J Clin Sleep Med</em> 2016, PMID <code>27250809</code>; Hampl SE et al., <em>AAP Obesity CPG</em>, <em>Pediatrics</em> 2023, PMID <code>36622115</code>; Wolraich ML et al., <em>AAP ADHD CPG</em>, <em>Pediatrics</em> 2019, PMID <code>31570648</code>; Flynn JT et al., <em>AAP High BP</em>, <em>Pediatrics</em> 2017, PMID <code>28827377</code>; Bower C et al., <em>AAP Hearing</em>, <em>Pediatrics</em> 2023, PMID <code>37635686</code>; Carr JB et al., <em>Pediatrics</em> 2016, PMID <code>26908688</code>; Baird DC et al., <em>Am Fam Physician</em> 2025, PMID <code>39964924</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin:0;">Evaluación Integrada (5 Casos UC + EUNACOM)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <span class="fw-bold txt-error txt-sm">📋 Comandos para registrar tus errores en la Bitácora</span>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btnTheme = document.getElementById('btnTheme');
+    btnTheme.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const next = cur ? (cur === 'dark' ? 'light' : 'dark') : (sysDark ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => {
+      if (!recallOn) return;
+      el.classList.toggle('revealed');
+      updateRecall();
+    }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function calcEsc() {
+      const age = Number(document.getElementById('escAge').value);
+      const sex = document.getElementById('escSex').value;
+      const tan = Number(document.getElementById('escTanner').value);
+      const col = document.getElementById('escCol').value;
+      const cv = document.getElementById('escCv').value;
+      const out = document.getElementById('escOutput');
+
+      let box = 'tint-primary';
+      const items = [];
+
+      // Puberty evaluation
+      if (tan >= 2) {
+        if ((sex === 'F' && age < 8) || (sex === 'M' && age < 9)) {
+          box = 'tint-error';
+          items.push(`🚨 <strong>PUBERTAD PRECOZ (${sex === 'F' ? '<8 a niñas' : '<9 a niños'}):</strong> Derivar a Endocrinología Pediátrica con <strong>curva de crecimiento</strong> + <strong>Rx edad ósea</strong>${sex === 'F' ? ' + <strong>ecografía pélvica</strong>' : ' (ojo: ~50% orgánica SNC en varones → requerirá RM cerebral!)'}.`);
+        } else if ((sex === 'F' && age === 8) || (sex === 'M' && age === 9)) {
+          if (box !== 'tint-error') box = 'tint-warning';
+          items.push(`⚠️ <strong>PUBERTAD TEMPRANA (${sex === 'F' ? '8–9 a F' : '9–10 a M'}):</strong> Dentro de límite normal pero vigilar velocidad de crecimiento y progresión (ajustar IMC por edad biológica Tanner si difiere &gt;1 a de la cronológica).`);
+        } else {
+          items.push(`✅ <strong>Desarrollo puberal acorde a edad (${age} a, Tanner ${tan}):</strong> recordar ajuste nutricional por edad biológica Tanner si difiere &gt;1 año.`);
+        }
+      } else {
+        items.push(`✅ <strong>Tanner I prepúber esperado a los ${age} años:</strong> velocidad de talla normal 5–6 cm/año, peso &lt;3 kg/año.`);
+      }
+
+      // Spine / Adams
+      if (col === 'pos') {
+        box = 'tint-error';
+        items.push('🚨 <strong>TEST DE ADAMS POSITIVO (Giba costal/lumbar):</strong> Solicitar <strong>Rx de columna total AP y lateral de pie</strong> para medir Ángulo de Cobb y derivar a Traumatología Infantil.');
+      } else if (col === 'cobb15') {
+        if (box !== 'tint-error') box = 'tint-warning';
+        items.push('⚠️ <strong>ESCOLIOSIS LEVE (Cobb 10°–24°):</strong> Control clínico-radiográfico seriado cada 6 meses durante el crecimiento para detectar progresión.');
+      } else if (col === 'cobb30') {
+        if (box !== 'tint-error') box = 'tint-warning';
+        items.push('⚠️ <strong>ESCOLIOSIS MODERADA EN CRECIMIENTO (Cobb 25°–40°):</strong> Manejo por Traumatología Infantil con <strong>corsé ≥18 h/d</strong> (BrAIST <em>NEJM</em> <code>24047455</code>: 72% vs 48% éxito evitando progresión a cirugía).');
+      } else if (col === 'cobb50') {
+        box = 'tint-error';
+        items.push('🚨 <strong>ESCOLIOSIS SEVERA (Cobb ≥45°–50°):</strong> Indicación quirúrgica → activar <strong>GES N° 10</strong> (Tratamiento quirúrgico de escoliosis en &lt;25 años; cirugía ≤270 d, control post-Qx ≤10 d).');
+      } else {
+        items.push('✅ <strong>Columna normal:</strong> repetir Test de Adams en cada control anual (clave en estirón puberal).');
+      }
+
+      // Lipids & CV
+      if (cv === 'high') {
+        if (box === 'tint-primary') box = 'tint-warning';
+        items.push('⚠️ <strong>RIESGO CARDIOMETABÓLICO:</strong> Solicitar <strong>perfil lipídico</strong> (indicado en MINSAL y UC/AAP) + glicemia/HbA1c si obesidad + <strong>perímetro cintura (p90 Fernández)</strong> + PA anual + manejo integral familiar.');
+      } else if (age >= 9) {
+        items.push('ℹ️ <strong>Dislipidemia (9–11 a):</strong> Eutrófico sin FR → <strong>MINSAL Chile</strong> NO solicita de rutina (selectivo) y <strong>USPSTF 2023 = Grado I</strong>; <strong>UC p. 33 / NHLBI</strong> sugiere 1 perfil lipídico universal entre 9–11 años.');
+      } else {
+        items.push('✅ <strong>Cardiometabólico:</strong> IMC OMS2007 + perímetro cintura ≥6 a + PA anual.');
+      }
+
+      // Age-specific PNI / GES
+      const pniMap = {
+        6: '<strong>6 años (1° básico):</strong> Activar <strong>GES N° 23 (Salud Oral Integral 6 a · 1er molar definitivo)</strong> + vacuna <strong>dTpa</strong> (verificar 2 dosis SRP/Varicela) + Influenza + Snellen 20/20.',
+        7: '<strong>7 años (2° básico):</strong> Eje EEII definitivo (intercondilar ≤2 cm, intermaleolar ≤8 cm) + Influenza anual + CERO + Snellen 20/20.',
+        8: '<strong>8 años (3° básico):</strong> Vigilancia inicio puberal niñas + rendimiento escolar/TDAH + Influenza anual + CERO.',
+        9: '<strong>9 años (4° básico):</strong> <strong>PNI 2026: VPH9 dosis única</strong> (ambos sexos) + Influenza anual + CERO + fin obligación alzador auto (si ≥135 cm y ≥33 kg; sigue atrás hasta 12 a).',
+        10: '<strong>10 años (5° básico):</strong> Transición a <strong>Control Joven Sano (Ficha CLAP / HEADDSSS)</strong> + último año Influenza universal escolar (hasta 5°b).'
+      };
+      items.push(pniMap[age]);
+
+      out.className = `box-tint ${box} stack-sm txt-xs`;
+      out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Plan Control Escolar — ${age} años (${sex === 'F' ? 'Niña' : 'Niño'})</span><span class="pill mono">NT 218 + PNI 2026</span></div><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    }
+
+    document.querySelectorAll('#escAge, #escSex, #escTanner, #escCol, #escCv').forEach(el => {
+      el.addEventListener('change', calcEsc);
+    });
+    calcEsc();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Niña de 7 años y 4 meses acude a control sano escolar. Su madre refiere crecimiento acelerado en el último año (9,2 cm/año) y aparición de botón mamario bilateral desde hace 4 meses. Al examen físico: Tanner M2 bilateral, vello púbico P1, eutrófica, resto normal. ¿Cuál es el diagnóstico de sospecha y el estudio inicial en APS antes de derivar a Endocrinología?',
+        options: [
+          'Pubertad temprana fisiológica; controlar clínicamente en 1 año sin exámenes.',
+          'Sospecha de pubertad precoz (<8 años en niñas con aceleración de velocidad de crecimiento); derivar a Endocrinología Pediátrica adjuntando curva de crecimiento, radiografía de edad ósea (mano-muñeca izquierda) y ecografía pélvica.',
+          'Telarquia precoz aislada benigna; solicitar solo prolactina y tranquilizar.',
+          'Iniciar análogos de GnRH inmediatamente en el CESFAM.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 181–184 (Dr. A. Martínez & Dr. G. Domínguez) y Eugster (PMID 31041427): la aparición de botón mamario (M2) antes de los 8 años en niñas acompañada de aceleración de la velocidad de crecimiento (>6 cm/a prepuberal) orienta a pubertad precoz verdadera (NO a telarquia aislada benigna, que cursa sin avance de VC ni EO). En APS se debe derivar a Endocrinología Pediátrica con resumen + curva de crecimiento + Rx de edad ósea + ecografía pélvica (en niñas).',
+        errEscenario: 'Nina 7a4m con boton mamario M2 bilateral y velocidad de talla 9,2 cm/ano',
+        errPerla: 'Pubertad precoz (<8a ninas / <9a ninos) con aceleracion VC -> derivar Endocrinologia con curva crecimiento + Rx edad osea + eco pelvica (ninas)'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'En el control sano de un escolar de 10 años, el Test de Adams evidencia una giba costal dorsal derecha clara. ¿Cuál es el examen confirmatorio inicial y qué garantía GES corresponde en Chile si la curva alcanza magnitud quirúrgica?',
+        options: [
+          'Resonancia magnética de columna total; cubierta por GES N° 28.',
+          'Radiografía de columna total AP y lateral de pie para medir el ángulo de Cobb; si cumple indicación quirúrgica (curva severa ≥45–50°), corresponde a GES N° 10 (Tratamiento quirúrgico de escoliosis en menores de 25 años).',
+          'Radiografía de columna lumbar en decúbito supino; no tiene cobertura GES en pediatría.',
+          'Ecografía paravertebral; corsé obligatorio desde Cobb 12°.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 19 + BrAIST NEJM (PMID 24047455) + SuperSalud Chile: un Test de Adams positivo (giba = rotación vertebral) confirma sospecha de escoliosis estructural y requiere Rx de columna total AP y lateral DE PIE para medir el ángulo de Cobb (<10° normal; 10–25° leve/observar; 25–40° en crecimiento = corsé ≥18 h/d; ≥45–50° = cirugía). En Chile la cirugía en <25 años es GES N° 10 (plazo 270 d; ¡NO es el N° 28, que corresponde a cáncer de próstata!).',
+        errEscenario: 'Escolar 10a con Test de Adams positivo (giba costal dorsal derecha) y numero GES Chile',
+        errPerla: 'Adams (+) -> Rx columna total AP/L de pie (Cobb: 10-25 observar, 25-40 corse BrAIST, >=45-50 Qx); escoliosis quirurgica <25 anos = GES N° 10 (NO 28)'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Escolar de 6 años (1° básico) sano acude a su control anual en APS. ¿Qué conjunto de hitos y garantías son PROPIOS de este control en Chile?',
+        options: [
+          'TEPSI, Tumbling E con meta 20/40, vacuna Varicela 2ª dosis y fin de controles odontológicos.',
+          'Activación de GES N° 23 (Salud Oral Integral 6 años por erupción del 1er molar definitivo), agudeza visual con Snellen (esperado 20/20), inicio de medición de perímetro de cintura, Test de Adams y vacuna dTpa de 1° básico.',
+          'Vacuna VPH9 dosis única, perfil lipídico universal MINSAL y palpación normal de hígado 2 cm BRC.',
+          'Rx de pelvis AP, retiro de silla alzadora del auto y entrevista HEADDSSS.'
+        ],
+        correct: 1,
+        explain: 'Norma Técnica MINSAL NT 218 + Manual UC pp. 11, 16–19 + PNI 2026: a los 6 años (1° básico) corresponde activar GES N° 23 (protección del 1er molar permanente con sellantes/barniz), evaluar visión con Snellen a 5 m (esperado 20/20), iniciar perímetro de cintura (Fernández p90), realizar Test de Adams, palpar tiroides y administrar dTpa de 1° básico (verificando SRP/Varicela). Además, el hígado ya NO es normal palparlo en escolares y VPH9 es en 4° básico.',
+        errEscenario: 'Hitos preventivos y garantias obligatorias en control escolar de 6 anos (1o basico) Chile',
+        errPerla: 'Control 6 anos Chile: GES N° 23 Salud Oral (1er molar permanente) + Snellen 20/20 + inicio perimetro cintura + Test de Adams + dTpa 1o basico'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Respecto al tamizaje de dislipidemia en un niño de 9 años y a la vacunación escolar en 4° básico en Chile (2026), ¿qué combinación refleja con precisión las guías vigentes?',
+        options: [
+          'MINSAL exige perfil lipídico universal a los 9 años; PNI 2026 administra VPH cuadrivalente en 2 dosis (4° y 5° básico).',
+          'MINSAL indica perfil lipídico selectivo (obesidad/PC >p90/AF CV precoz), UC/NHLBI sugiere tamizaje universal 9–11 años y USPSTF 2023 lo clasifica Grado I; en 4° básico el PNI 2026 administra VPH nonavalente (VPH9) en dosis única a niñas y niños.',
+          'No se solicita perfil lipídico nunca antes de los 18 años; la vacuna VPH solo se aplica a niñas.',
+          'USPSTF 2023 recomienda tamizaje universal de lípidos Grado A a los 6 años; VPH es en 8° básico.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 33–35 vs MINSAL/PNI 2026 + USPSTF 2023 (PMID 37462699): en lípidos coexisten 3 posturas clave (MINSAL selectivo por malnutrición por exceso/AF; UC/NHLBI universal 9–11 y 17–21 a; USPSTF 2023 Grado I evidencia insuficiente). En inmunizaciones, el Manual UC 2024 p. 35 quedó rezagado con VPH4 en 2 dosis, mientras el PNI Chile 2026 administra VPH nonavalente (VPH9) en DOSIS ÚNICA en 4° básico para ambos sexos.',
+        errEscenario: 'Tamizaje dislipidemia 9 anos (MINSAL vs UC vs USPSTF 2023) y vacuna VPH PNI 2026 4o basico',
+        errPerla: 'Lipidos: MINSAL selectivo (obesidad/AF) vs UC-NHLBI universal 9-11a vs USPSTF 2023 Grado I | PNI 2026 4o basico: VPH9 DOSIS UNICA ambos sexos'
+      },
+      {
+        id: 5, tag: 'CONFUNDI_DX',
+        stem: 'En el control sano de un escolar de 8 años asintomático encuentra el borde hepático palpable a 3 cm bajo el reborde costal derecho y, al examinar las extremidades inferiores de pie, un genu valgo con distancia intermaleolar medial de 10 cm (más marcado a derecha). ¿Cómo interpreta ambos hallazgos?',
+        options: [
+          'Ambos son hallazgos fisiológicos esperables hasta los 10 años; controlar en 1 año.',
+          'Ambos son PATOLÓGICOS a esta edad: en escolares el hígado NO debe palparse bajo el reborde costal y desde los 7–8 años el eje de EEII es definitivo, siendo patológica una distancia intermaleolar >8 cm o asimétrica → requiere estudio dirigido.',
+          'El hígado palpable es normal en escolares, pero el genu valgo requiere plantillas ortopédicas.',
+          'El genu valgo de 10 cm es fisiológico a los 8 años, solo estudiar el hígado.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 18–19 y 521–522: en el escolar ya NO es normal palpar el hígado (ni el bazo) bajo el reborde costal → obliga a estudiar hepatomegalia (HOSP-45). Asimismo, el genu valgo fisiológico se estabiliza después de los 7 años: desde edad escolar es patológica una distancia intermaleolar >8 cm (o intercondilar >2 cm) y SIEMPRE es patológica la asimetría → derivar a Traumatología (NO indicar plantillas!).',
+        errEscenario: 'Escolar 8a con higado palpable 3 cm BRC y genu valgo asimetrico intermaleolar 10 cm',
+        errPerla: 'En escolares NO es normal palpar higado ni bazo; eje EEII definitivo >7a -> patologico si intercondilar >2 cm, intermaleolar >8 cm o asimetrico'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Amb" --subtema "Supervision de salud escolar (AMB-35)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha AMB-35" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "AMB-35";
+  var SHEET_TITLE = "Supervision de salud del escolar";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

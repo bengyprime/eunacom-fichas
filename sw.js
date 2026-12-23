@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-84449ffc";
+const CACHE_NAME = "eunacom-fichas-v2-b4516087";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -44,6 +44,10 @@ const PRECACHE_URLS = [
   "./Desarrollo%20psicomotor.html",
   "./Inmunizaciones%20Chile%20PNI%20y%20extra%20PNI.html",
   "./Salud%20oral.html",
+  "./Supervision%20de%20salud%20del%20lactante.html",
+  "./Supervision%20de%20salud%20del%20preescolar.html",
+  "./Supervision%20de%20salud%20del%20escolar.html",
+  "./Supervision%20de%20salud%20del%20adolescente.html",
   "./Antropometria%20en%20la%20edad%20pediatrica.html",
   "./Mantencion%20GyO%20Trampas%20EUNACOM.html",
   "./Asma%20bronquial.html",

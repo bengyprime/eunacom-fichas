@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="AMB-36" />
+  <meta name="eunacom-area" content="Pediatría Ambulatoria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 29–48, 637–655) · MINSAL Control Joven Sano (Ficha CLAP) · HEADDSSS · Ley 20.584 / 21.430 / 20.418 / 19.779 · PHQ-9 / ASQ / CRAFFT · GES 10, 18, 21, 34, 53, 86" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AMB-36 · Supervisión de Salud del Adolescente — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); } .txt-error { color: var(--error); }
+    .txt-muted { color: var(--muted); } .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">AMB-36 · Imp 6 · Seminario</span>
+            <h1>Supervisión de Salud del Adolescente (10–19 años)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Gral / Gral / Gral</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (pp. 29–48, 637–655) · MINSAL Control Joven Sano (Ficha CLAP) · HEADDSSS · Ley 20.584 / 21.430 / 20.418 / 19.779 · PHQ-9 / ASQ / CRAFFT · GES 10, 18, 21, 34, 53, 86</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Marco Legal y Confidencialidad</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 HEADDSSS, CLAP y Tamizajes</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Salud Mental, MAC, PNI y Guías</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Joven Sano + Legal</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Enfoque de esta ficha (Seminario PUC · Conoc. General Imp 6 · ASOFAMECH v3):</strong> Dominar el <strong>Control Joven Sano anual (10–19 años)</strong> con <strong>Ficha CLAP</strong> y entrevista <strong>HEADDSSS</strong> en 3 tiempos, el <strong>marco jurídico chileno de confidencialidad y autonomía progresiva</strong> (<strong>Leyes 20.584, 21.430, 20.418, 19.779/20.987 y Art. 362 Código Penal</strong>), los tamizajes de <strong>depresión/suicidio (PHQ-9 ≥11, ASQ, GES 34)</strong>, <strong>sustancias (CRAFFT ≥2, GES 53)</strong>, <strong>salud sexual/MAC (LARC 1ª línea + doble protección)</strong>, <strong>PA ≥13 a (&lt;120/80)</strong>, <strong>Tanner/retraso puberal</strong>, <strong>anemia</strong>, <strong>lípidos</strong> y <strong>escoliosis (GES N° 10)</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Etapas &amp; Control Anual</div>
+            <div class="stat-val"><span class="cloze">10–19 a</span> (Ficha <span class="cloze">CLAP</span>)</div>
+            <div class="txt-xs txt-muted">Inicial 10–14 · Media 15–17 · Tardía 18–19 (UC p. 29)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Autonomía MAC &amp; VIH Chile</div>
+            <div class="stat-val">Corte legal: <span class="cloze">≥14 años</span></div>
+            <div class="txt-xs txt-muted">MAC confidencial (Ley 20.418) · Test VIH autónomo (Ley 20.987)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Depresión &amp; Suicidio</div>
+            <div class="stat-val">PHQ-9 ≥<span class="cloze">11</span> · <span class="cloze">GES N° 34</span></div>
+            <div class="txt-xs txt-muted">Tamizaje anual ≥12 a · ASQ S 100% · GES 34 desde ≥15 a</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Sustancias (CRAFFT)</div>
+            <div class="stat-val">≥<span class="cloze">2 puntos</span> · <span class="cloze">GES N° 53</span></div>
+            <div class="txt-xs txt-muted">Alto riesgo (S 76–92%) · GES &lt;20 a inicio Tx ≤<span class="cloze">10 d</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Presión Arterial (≥13 a)</div>
+            <div class="stat-val">Normal &lt;<span class="cloze">120/80</span></div>
+            <div class="txt-xs txt-muted">HTA I ≥<span class="cloze">130/80</span> · HTA II ≥140/90 · <strong>GES N° 21</strong> ≥15 a</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Retraso Puberal (UC p. 186)</div>
+            <div class="stat-val">F &gt;<span class="cloze">13 a</span> (M2) · M &gt;<span class="cloze">14 a</span> (G2)</div>
+            <div class="txt-xs txt-muted">O sin menarquia a los <span class="cloze">15 años</span> → estudiar HHG</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">MAC 1ª Línea (AAP)</div>
+            <div class="stat-val"><span class="cloze">LARC</span> + Preservativo</div>
+            <div class="txt-xs txt-muted">Implante / DIU seguros en nulíparas + doble protección</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Sueño &amp; Actividad Física</div>
+            <div class="stat-val"><span class="cloze">8–10 h</span> · ≥<span class="cloze">60 min/d</span></div>
+            <div class="txt-xs txt-muted">AASM 13–18 a (<code>27250809</code>) · PNI 8°b: <span class="cloze">dTpa</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">Algoritmo de bolsillo del Control Joven Sano (5 pasos)</div>
+          <div class="step-item"><span class="step-num">1</span><div class="txt-xs"><strong>Encuadre en 3 tiempos + Pacto de Confidencialidad (al INICIO, frente a ambos):</strong> (a) recibir juntos (indagar nombre social y motivos de ambos), (b) <strong>entrevista a solas</strong> con el adolescente, (c) cierre conjunto para acuerdos. Explicitar desde el comienzo los <strong>3 límites de la confidencialidad</strong>.</div></div>
+          <div class="step-item"><span class="step-num">2</span><div class="txt-xs"><strong>Entrevista HEADDSSS (concreto → confidencial) + Ficha CLAP:</strong> Hogar, Educación, Actividades/pantallas, Dieta, Drogas (<strong>CRAFFT</strong>), Sexualidad, Suicidio/ánimo (<strong>PHQ-9 / ASQ</strong>) y Seguridad; indagar fortalezas y <strong>agenda oculta</strong>!</div></div>
+          <div class="step-item"><span class="step-num">3</span><div class="txt-xs"><strong>Examen físico anual respetando pudor (con biombo, educativo, UC p. 33):</strong> IMC/T-E + PCintura si exceso, <strong>Tanner</strong>, <strong>PA anual</strong>, Snellen, piel (acné, acantosis, <strong>cortes/autoagresiones</strong>), tiroides, columna (<strong>Test de Adams / GES 10</strong>) y genito-mamario (ginecomastia/varicocele + autoexamen testicular; NO espéculo de rutina).</div></div>
+          <div class="step-item"><span class="step-num">4</span><div class="txt-xs"><strong>Tamizajes universales y selectivos:</strong> depresión anual ≥12 a, sustancias, anemia (mujeres post-menarquia/HMB/veganas), dislipidemia (FR MINSAL vs 9–11 &amp; 17–21 a UC), ITS/VIH anual si sexualmente activo/a, PAP recién ≥25 a Chile (GES 3).</div></div>
+          <div class="step-item"><span class="step-num">5</span><div class="txt-xs"><strong>Intervención breve + PNI + Plan compartido:</strong> <strong>dTpa 8° básico</strong> + catch-up VPH/SRP/VHA/Varicela/MenACWY, doble protección MAC, SBIRT sustancias, guías anticipatorias y seguimiento gradualmente autónomo.</div></div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="sec-title txt-error">🚨 Banderas Rojas y Quiebre Obligatorio de Confidencialidad (UC pp. 29, 641)</div>
+          <ul>
+            <li><strong>Riesgo suicida activo / autoagresiones graves:</strong> <strong><span class="cloze">NUNCA dejar solo</span></strong>, romper confidencialidad <em>informando con transparencia al adolescente</em>, activar familia/urgencia/plan de seguridad (<strong>GES N° 34</strong> ≥15 a; suicidio es 2ª causa de muerte 10–19 a y 4:1 hombres <code>38073403</code>).</li>
+            <li><strong>Actividad sexual en &lt;<span class="cloze">14 años</span> (Art. 362 Código Penal):</strong> delito de violación aunque refiera consentimiento → <strong>ENTREGAR PAE/MAC</strong> sin negar atención (Ley 20.418), informar a adulto responsable que designe y <strong>denunciar a Fiscalía</strong>.</li>
+            <li><strong>Agresión sexual aguda (cualquier edad):</strong> activar <strong><span class="cloze">GES N° 86</span></strong> + PAE + profilaxis ITS + <strong>nPEP VIH &lt;72 h</strong> (<code>40331832</code>) + constatación lesiones/denuncia.</li>
+            <li><strong>Test VIH positivo (14–17 años · Ley 20.987):</strong> si es negativo = estricta confidencialidad; si es <strong><span class="cloze">positivo</span></strong> = obligación legal informar representante legal y activar <strong>GES N° 18</strong>.</li>
+            <li><strong>Otras urgencias:</strong> maltrato grave/riesgo a terceros, IMC extremo o bradicardia &lt;50 lpm / hipotensión ortostática (TCA), psicosis inducida/esquizofrenia (<strong>GES N° 15</strong>), CRAFFT ≥2 + consumo adictivo (<strong>GES N° 53</strong>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MARCO LEGAL Y CONFIDENCIALIDAD ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Desarrollo Cognitivo-Emocional y Neurobiología Adolescente (Manual UC pp. 29–31, 40, 647)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Maduración Cerebral (~25 años)</div>
+            <ul>
+              <li>La <strong><span class="cloze">corteza prefrontal</span></strong> (juicio, planificación, control de impulsos, anticipar consecuencias) madura recién cerca de los <strong>25 años</strong>, mientras el sistema límbico/recompensa ya está hiperactivo → explica toma de riesgos y mayor vulnerabilidad a adicciones (UC p. 647).</li>
+              <li><strong>Edad inicio drogas Chile (SENDA 2021, UC p. 648):</strong> alcohol <strong>13,8 a</strong> (24% último mes) · tabaco <strong>13,9 a</strong> · marihuana <strong>14,5 a</strong> (18,8% último año).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">3 Subetapas de la Adolescencia</div>
+            <ul>
+              <li><strong>Inicial (10–14 a):</strong> foco en cambios corporales y pudor; pensamiento concreto iniciando abstracción; gran parte de la entrevista aún con padres, pero SIEMPRE reservar espacio a solas.</li>
+              <li><strong>Media (15–17 a):</strong> identidad, <strong>omnipotencia/invulnerabilidad</strong>, audiencia imaginaria, presión de pares, primeros pololeos y experimentación sexual/sustancias.</li>
+              <li><strong>Tardía (18–19 a):</strong> consolidación identidad, pensamiento abstracto, proyecto de vida y autonomía plena.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-success">Diversidad Sexual y Género (Ley N° 21.120 · UC pp. 39–42)</div>
+            <ul>
+              <li><strong>Variantes normales:</strong> sexo biológico, identidad de género (cis/trans/no binario), expresión de género y orientación sexual son dimensiones independientes.</li>
+              <li><strong>Trato afirmativo:</strong> preguntar y usar <strong><span class="cloze">nombre social y pronombres</span></strong> (UC p. 31); la comorbilidad psiquiátrica y mayor riesgo suicida en jóvenes LGBTQIA+ (<code>31611339</code>) derivan del estigma/rechazo, NO de la identidad.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Marco Jurídico Chileno de Confidencialidad y Autonomía Progresiva (EUNACOM Perfil v3 · <code>38646690</code> · <code>41724191</code>)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Norma Legal Chile</th><th>Derecho / Regla Operativa en Consulta</th><th>Límite / Excepción Obligatoria</th></tr></thead>
+            <tbody>
+              <tr><td class="fw-semi">Ley N° 20.584 (Derechos y Deberes)</td><td>Consagra dignidad, privacidad, información clara, <strong>confidencialidad de la ficha clínica</strong> y participación/asentimiento progresivo del adolescente.</td><td>Solo se levanta el secreto médico ante <strong>riesgo vital propio o de terceros</strong>, maltrato grave o mandato legal (delito).</td></tr>
+              <tr><td class="fw-semi">Ley N° 21.430 (Garantías Niñez 2022)</td><td>Consagra el <strong>interés superior del NNA</strong>, la <strong><span class="cloze">autonomía progresiva</span></strong> y el acceso sin discriminación a prestaciones integrales de salud física y mental.</td><td>Obliga a activar red de protección ante vulneración grave de derechos.</td></tr>
+              <tr><td class="fw-semi">Ley N° 20.418 (Regulación Fertilidad)</td><td><strong><span class="cloze">≥14 años</span>:</strong> consejería, información y entrega gratuita y <strong>estrictamente confidencial</strong> de MAC y PAE <strong>SIN autorización parental</strong>.</td><td><strong><span class="cloze">&lt;14 años</span> (Art. 362 CP):</strong> <strong>ENTREGAR PAE/MAC</strong> (jamás negar!), PERO obligación legal de informar posteriormente a padre/madre/adulto que designe + <strong>denunciar a Fiscalía</strong> (violación impropia).</td></tr>
+              <tr><td class="fw-semi">Ley N° 19.779 mod. Ley N° 20.987 (VIH)</td><td><strong><span class="cloze">≥14 años</span>:</strong> pueden consentir por sí mismos para realizarse el <strong>test de VIH</strong> (sin firma de padres) con consejería previa. Si <strong>negativo = confidencial</strong>.</td><td>Si test VIH es <strong><span class="cloze">positivo</span></strong> (14–17 a): obligación legal de informar al representante legal y vincular a tratamiento (<strong>GES N° 18</strong>). <strong>&lt;14 años:</strong> requiere autorización del representante legal.</td></tr>
+              <tr><td class="fw-semi">Regla Clínica de Quiebre (AAP 2024 <code>38646690</code>)</td><td>Explicitar los límites de confidencialidad al INICIO a adolescente y acompañante aumenta la honestidad clínica (<code>30651304</code>).</td><td>Si debes romper confidencialidad: <strong>comunícaselo primero al adolescente con empatía</strong>, explícalo como medida de cuidado y acuerda cómo informar a sus padres.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: HEADDSSS, CLAP Y TAMIZAJES ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Entrevista HEADDSSS (Manual UC pp. 31–32) + Instrumentos Validados (CLAP · PHQ-9 · ASQ · CRAFFT)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">8 Dominios HEADDSSS (De lo concreto → confidencial)</div>
+            <ul>
+              <li><strong>H — Hogar:</strong> ¿con quién vives?, comunicación, apoyo familiar, violencia/conflictos.</li>
+              <li><strong>E — Educación:</strong> rendimiento, asistencia, vínculo con pares/profesores, <strong>bullying</strong>, seguridad escolar.</li>
+              <li><strong>A — Actividades:</strong> deporte, amigos, hobbies, <strong>uso de pantallas y redes sociales</strong> (HEADS4 <code>29716979</code>; uso adictivo se asocia a conducta suicida <em>JAMA</em> 2025 <code>40531519</code>).</li>
+              <li><strong>D — Dieta:</strong> comidas en familia, imagen corporal, dietas restrictivas/vómitos (TCA), bebidas energéticas/azucaradas.</li>
+              <li><strong>D — Drogas:</strong> iniciar normalizando ("algunos jóvenes fuman/toman... ¿tus amigos?... ¿y tú?"): tabaco/vaper, OH, marihuana, fármacos → si consume, aplicar <strong>CRAFFT</strong>.</li>
+              <li><strong>S — Sexualidad:</strong> orientación/identidad, pareja, inicio sexual, consentimiento, uso de MAC/preservativo, historia menstrual, ITS/embarazo.</li>
+              <li><strong>S — Suicidio / Ánimo:</strong> ánimo 1–7, tristeza persistente/anhedonia, ideación de muerte, autoagresiones, intentos previos → <strong>PHQ-9 + ASQ</strong>.</li>
+              <li><strong>S — Seguridad:</strong> cinturón, casco, conducir/subir a auto con OH/drogas, violencia en pololeo, armas, sexting/ciberacoso.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Puntos de Corte Exactos de Tamizaje Psicosocial</div>
+            <ul>
+              <li><strong><span class="cloze">PHQ-9</span> (Validación Chile Borghero <code>29999123</code>, n=245, 15–19 a):</strong> punto de corte <strong><span class="cloze">≥11 puntos</span></strong> → <strong>S 86,2% / E 82,9% / LR+ 5,02</strong> para episodio depresivo (ítem 9 siempre evalúa ideación suicida aunque puntaje total sea bajo!).</li>
+              <li><strong><span class="cloze">ASQ</span> (Ask Suicide-Screening Questions · Aguinaldo <code>33310014</code>):</strong> 4 preguntas breves en APS (10–21 a) → <strong>S 100% / E 87,9% / VPN 100%</strong>; cualquier "Sí" exige pregunta 5 (agudeza actual) y evaluación inmediata de seguridad.</li>
+              <li><strong><span class="cloze">CRAFFT</span> (Knight <code>12038895</code> + MINSAL UC p. 653):</strong> Parte A (3 preg último año: OH, marihuana, otra droga) → si No a todas, solo preg C (<em>Car</em>); si Sí a ≥1 → Parte B (6 preg: <strong>C</strong>ar, <strong>R</strong>elax, <strong>A</strong>lone, <strong>F</strong>orget, <strong>F</strong>riends, <strong>T</strong>rouble). Corte <strong><span class="cloze">≥2 puntos</span> = Alto Riesgo</strong> (S 76–92%, E 80–94%, VPN 91–99%!).</li>
+              <li><strong>Técnica entrevista (UC p. 31):</strong> escucha activa, NO juzgar, <strong>evitar rol adolescente y rol parental</strong>, buscar <strong>agenda oculta</strong> (ej. consulta por dolor abdominal por bullying o miedo a embarazo).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Tamizajes Biomédicos Universales vs Selectivos en Adolescentes (UC pp. 33–34 · MINSAL · AAP)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tamizaje</th><th>Universal / Selectivo</th><th>Periodicidad y Herramienta</th><th>Corte / Conducta</th></tr></thead>
+            <tbody>
+              <tr><td class="fw-semi">Antropometría &amp; Tanner</td><td><strong>Universal</strong></td><td>Anual: IMC OMS2007, T/E, <strong>Tanner</strong> (PCintura si exceso).</td><td>Retraso puberal: <strong>F &gt;13 a sin M2 / &gt;15 a sin menarquia</strong>; <strong>M &gt;14 a sin G2 (≥4 mL)</strong> (<code>22296078</code>) → estudiar HHG!</td></tr>
+              <tr><td class="fw-semi">Presión Arterial (<code>28827377</code>)</td><td><strong>Universal</strong></td><td>Anual (brazo derecho, auscultatorio).</td><td><strong>≥13 años (cortes adultos):</strong> Normal &lt;120/80 · Elevada 120–129/&lt;80 · <strong>HTA I 130–139/80–89</strong> · <strong>HTA II ≥140/90</strong>. Confirmada ≥15 a = <strong>GES N° 21</strong>.</td></tr>
+              <tr><td class="fw-semi">Columna &amp; Visión</td><td><strong>Universal</strong></td><td>Columna (<strong>Test de Adams</strong> anual en estirón); Snellen 1× por etapa (inicial, media, tardía).</td><td>Adams (+) → Rx columna total AP/L (Cobb; Qx &lt;25 a = <strong>GES N° 10</strong>). Snellen &lt;20/30 → Oftalmología.</td></tr>
+              <tr><td class="fw-semi">Anemia (<code>42324084</code>)</td><td><strong>Selectivo</strong></td><td>Mujeres post-menarquia cada 5–10 a; <strong>anual si sangrado menstrual abundante</strong>, dietas vegetarianas/veganas, pérdida peso o déficit nutricional (UC p. 34).</td><td>Hemograma (+ ferritina): descartar ferropenia y coagulopatía (EvW) si HMB desde menarquia.</td></tr>
+              <tr><td class="fw-semi">Dislipidemia</td><td><strong>UC/NHLBI Univ. vs MINSAL Selectivo</strong></td><td>UC p. 33: 1× entre <strong>9–11 a</strong> y 1× entre <strong>17–21 a</strong>; anual si obesidad/DM/HTA/tabaco/AF CV precoz (H&lt;55 / M&lt;65 / CT &gt;240).</td><td>MINSAL Chile: selectivo por FR/exceso peso; USPSTF 2023: Grado I (<code>37462699</code>).</td></tr>
+              <tr><td class="fw-semi">ITS, VIH y PAP</td><td><strong>Selectivo (Actividad sexual)</strong></td><td><strong>ITS (<code>34292926</code>):</strong> anual si mujer sexualmente activa o varón con riesgo (<em>Chlamydia</em>/gonorrea PCR orina/flujo + VDRL/RPR) · <strong>VIH:</strong> AAP universal 15–18 a; anual si activo (≥14 a autónomo Ley 20.987).</td><td><strong>PAP:</strong> AAP/UC p. 33 desde <strong>21 años</strong> · <strong>MINSAL Chile desde <span class="cloze">25 años</span></strong> (25–64 a c/3 a, <strong>GES N° 3</strong>; NO antes!).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SALUD MENTAL, MAC, PNI Y GUÍAS ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Intervenciones Clave: Salud Mental, Sustancias (SBIRT) y Salud Sexual/MAC (UC pp. 641, 653 · <code>25266435</code> · <code>29483201</code>)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Depresión y Suicidio (GES N° 34 ≥15 a)</div>
+            <ul>
+              <li><strong>Leve-Moderada:</strong> <strong><span class="cloze">psicoterapia</span></strong> 1ª línea (<strong>TCC</strong> o <strong>Terapia Interpersonal TIP</strong>, UC p. 641; GLAD-PC <code>29483200</code>/<code>29483201</code>) + psicoeducación familiar.</li>
+              <li><strong>Persistente / Grave:</strong> agregar ISRS 1ª línea pediátrica: <strong><span class="cloze">Fluoxetina</span></strong> (vigilar activación/ideación al inicio; mantener 6–9 m tras remisión).</li>
+              <li><strong>Riesgo suicida (<code>38073403</code>):</strong> nunca dejar solo, <strong>restricción medios letales</strong> (fármacos/armas), plan de seguridad, informar familia y derivación urgente / hospitalización protectora.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Sustancias: SBIRT &amp; GES N° 53 (UC p. 653)</div>
+            <ul>
+              <li><strong>CRAFFT = 0 (Bajo riesgo):</strong> intervención mínima + refuerzo preventivo positivo (<code>27325634</code>).</li>
+              <li><strong>CRAFFT = 1 (Intermedio):</strong> <strong>intervención motivacional</strong> (hasta 2 sesiones) + prevención selectiva.</li>
+              <li><strong>CRAFFT ≥2 (Alto riesgo):</strong> entrevista motivacional (hasta 4 sesiones) + derivación asistida → activar <strong><span class="cloze">GES N° 53</span></strong> (consumo perjudicial/dependencia OH y drogas en <strong>&lt;20 años</strong>: inicio tratamiento ≤<strong><span class="cloze">10 días</span></strong>; plan ambulatorio básico ~6 m).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Anticoncepción (MAC) &amp; ITS (<code>25266435</code> · <code>32690805</code>)</div>
+            <ul>
+              <li><strong>Doble protección siempre:</strong> MAC altamente eficaz + <strong>preservativo</strong> (único que previene ITS/VIH).</li>
+              <li><strong>1ª línea AAP (<code>25266435</code>):</strong> <strong><span class="cloze">LARC</span></strong> (implante subdérmico etonogestrel / DIU LNG o cobre): eficacia &gt;99%, reversibles, <strong>seguros en adolescentes y nulíparas</strong>!</li>
+              <li><strong>Alternativas:</strong> ACO combinados (NO requieren examen pélvico previo!), progestágeno solo, inyectable, parche/anillo. <strong>PAE:</strong> levonorgestrel <strong><span class="cloze">1,5 mg DU</span></strong> (≤72–120 h).</li>
+              <li><strong>Agresión sexual:</strong> <strong>GES N° 86</strong> + PAE + ATB ITS + <strong>nPEP VIH &lt;72 h</strong> (<code>40331832</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Inmunizaciones Adolescentes (PNI 2026 + Catch-Up) y Guías Anticipatorias (UC pp. 34–37)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Vacunación en la Adolescencia (Chile 2026)</div>
+            <ul>
+              <li><strong>PNI Obligatoria:</strong> <strong><span class="cloze">8° básico (~13 años): dTpa</span></strong> (difteria-tétanos-coqueluche acelular).</li>
+              <li><strong>Catch-Up obligatorio en control joven sano:</strong> verificar <strong>VPH</strong> (PNI 2026 = VPH9 dosis única en 4° básico; si no la recibió: rescate según edad/inmunocompromiso), <strong>2 dosis SRP</strong>, <strong>VHA</strong> (incorporada 2018), <strong>VHB</strong> (desde 2005), <strong>Varicela</strong> (desde 2020/2022: 1 dosis ≤13 a o 2 dosis &gt;13 a), <strong>MenACWY</strong> (desde 2014) y <strong>MenB</strong> (extra-PNI 2 dosis si no recibida).</li>
+              <li><strong>Influenza:</strong> recomendada anual (gratuita PNI si enfermedad crónica o embarazo).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Guías Anticipatorias Prioritarias (UC pp. 36–37)</div>
+            <ul>
+              <li><strong>Sueño y Deporte:</strong> <strong><span class="cloze">8–10 h/noche</span></strong> (AASM <code>27250809</code>; apagar pantallas ≥30 min antes) + <strong><span class="cloze">≥60 min/día</span></strong> actividad física moderada-vigorosa (OMS <code>33239350</code>).</li>
+              <li><strong>Nutrición y Boca:</strong> 4–5 comidas (desayuno y cena en familia), 3 lácteos descremados, 6–8 vasos agua, evitar bebidas energéticas y dietas de moda; control dental c/6 m (CERO hasta 19 a).</li>
+              <li><strong>Seguridad:</strong> cinturón, casco, <strong>nunca conducir ni subir a auto con conductor bajo OH/drogas</strong>, protección auditiva (ruido extremo/conciertos), violencia en el pololeo, uso seguro redes sociales y autoexamen testicular en varones.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Integral Control Joven Sano (Marco Legal Chile + PHQ-9 + CRAFFT + Tamizajes)</div>
+        <div class="grid grid-3 txt-xs">
+          <div>
+            <label class="fw-semi" for="adAge">Edad del adolescente (10–19 a):</label><br/>
+            <input id="adAge" type="number" min="10" max="19" value="15" style="width:100%;margin-top:4px;" />
+          </div>
+          <div>
+            <label class="fw-semi" for="adPhq">Puntaje PHQ-9 (0–27 · Chile ≥11):</label><br/>
+            <input id="adPhq" type="number" min="0" max="27" value="6" style="width:100%;margin-top:4px;" />
+          </div>
+          <div>
+            <label class="fw-semi" for="adCrafft">Puntaje CRAFFT Parte B (0–6 · ≥2 alto):</label><br/>
+            <input id="adCrafft" type="number" min="0" max="6" value="0" style="width:100%;margin-top:4px;" />
+          </div>
+        </div>
+        <div class="grid grid-2 txt-xs" style="margin-top:6px;">
+          <label class="check-row"><input id="adMac" type="checkbox" checked /> <span>Solicita <strong>MAC o PAE</strong> sin presencia/permiso de padres</span></label>
+          <label class="check-row"><input id="adVih" type="checkbox" /> <span>Solicita <strong>Test de VIH</strong> sin autorización de padres</span></label>
+          <label class="check-row"><input id="adSuic" type="checkbox" /> <span>Refiere <strong>ideación suicida / ASQ (+) / autoagresión grave</strong></span></label>
+          <label class="check-row"><input id="adAbuse" type="checkbox" /> <span>Sospecha de <strong>agresión sexual aguda o maltrato grave</strong></span></label>
+        </div>
+        <div id="adOutput" class="box-tint tint-primary stack-sm txt-xs" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste: Manual Pediatría UC 3ª Ed. / AAP vs Normativa MINSAL Chile (EUNACOM v3)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tema Clínico</th>
+                <th class="only-uc">Manual Pediatría UC 3ª Ed. / Bright Futures AAP</th>
+                <th class="only-eunacom">Normativa MINSAL Chile / EUNACOM v3</th>
+                <th>Perla para Examen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semi">Edad de inicio de PAP (Displasia cervical)</td>
+                <td class="only-uc">Manual UC p. 33 (adaptado Bright Futures AAP/ACOG): tamizaje cervical con <strong>PAP desde los 21 años</strong>.</td>
+                <td class="only-eunacom"><strong>MINSAL Chile (GES N° 3):</strong> <strong>PAP desde los 25 años</strong> (25–64 a cada 3 años; NO tomar PAP en adolescentes &lt;21–25 a asintomáticas!).</td>
+                <td>En EUNACOM Chile: adolescente 17 a sexualmente activa asintomática → <strong>NO pedir PAP</strong>; sí ofrecer MAC/preservativo + tamizaje ITS/VIH!</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Vacuna VPH en Adolescentes</td>
+                <td class="only-uc">Manual UC 2024 p. 35 refiere <strong>VPH cuadrivalente (2 dosis)</strong> en 4° y 5° básico (y 3 dosis catch-up &gt;13 a).</td>
+                <td class="only-eunacom"><strong>PNI Chile 2026:</strong> <strong>VPH nonavalente (VPH9) dosis única</strong> en 4° básico (ambos sexos) + rescate en adolescentes no vacunados.</td>
+                <td>Diferencia directa por actualización PNI 2024–2026: en EUNACOM siempre <strong>VPH9 dosis única</strong> en 4° básico!</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Tamizaje de Dislipidemia y VIH</td>
+                <td class="only-uc"><strong>UC p. 33 / AAP:</strong> perfil lipídico universal <strong>9–11 a y 17–21 a</strong>; test <strong>VIH universal 1× entre 15–18 a</strong> (y anual si activo).</td>
+                <td class="only-eunacom"><strong>MINSAL Chile:</strong> lípidos <strong>selectivo</strong> (obesidad/FR; USPSTF 2023 = Grado I <code>37462699</code>); VIH <strong>voluntario autónomo desde ≥14 a</strong> (Ley 20.987) y anual si actividad sexual.</td>
+                <td>Recordar la regla exacta de <strong>Ley 20.987 (VIH ≥14 a)</strong>: negativo = confidencial; <strong>positivo = informar representante legal</strong> (GES N° 18)!</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Tamizaje de Riesgo Suicida Universal</td>
+                <td class="only-uc"><strong>AAP 2024 (Hua <code>38073403</code>) &amp; ASQ (<code>33310014</code>):</strong> recomiendan tamizaje universal de <strong>riesgo suicida desde los 12 años</strong> (S 100%, VPN 100%).</td>
+                <td class="only-eunacom"><strong>USPSTF 2022 (<code>36219440</code>):</strong> <strong>Grado B</strong> para tamizaje de <strong>depresión ≥12 a</strong>, pero <strong>Grado I</strong> para tamizaje universal aislado de suicidio en asintomáticos. <strong>MINSAL/UC</strong> pregunta siempre en HEADDSSS + PHQ-9 ítem 9.</td>
+                <td>Preguntar por ideación suicida <strong>NO induce el suicidio</strong> y salva vidas; ante riesgo activo siempre romper confidencialidad!</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Confidencialidad MAC en &lt;14 vs ≥14 años</td>
+                <td class="only-uc">AAP 2024 (<code>38646690</code>): enfatiza confidencialidad adolescente según madurez y leyes estatales variables.</td>
+                <td class="only-eunacom"><strong>Chile Ley 20.418 + Art. 362 CP:</strong> <strong>≥14 a</strong> confidencialidad plena MAC/PAE sin padres; <strong>&lt;14 a</strong> entregar PAE/MAC sin negar, pero informar adulto designado + denuncia Fiscalía.</td>
+                <td>Pregunta fija de ética/legalidad en EUNACOM: JAMÁS negar la PAE a una niña &lt;14 a, pero sí cumplir el deber posterior de información y denuncia!</td>
+              </tr>
+              <tr>
+                <td class="fw-semi">Tamizaje Auditivo Adolescente</td>
+                <td class="only-uc"><strong>AAP:</strong> audiometría 1× en adolescencia inicial, media y tardía (exposición a audífonos/ruido extremo).</td>
+                <td class="only-eunacom"><strong>MINSAL Chile (UC p. 33 nota al pie):</strong> se solicita audiometría <strong>solo ante sospecha de hipoacusia o FR</strong>.</td>
+                <td>Indagar siempre uso de audífonos a alto volumen y educar protección auditiva en fiestas/conciertos (UC p. 37).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">📚 Fuentes Verificadas (Manual UC + MINSAL Control Joven Sano + Leyes Chile + PubMed)</div>
+        <ul>
+          <li><strong>Manual de Pediatría UC 3ª Ed. (2024):</strong> Dra. T. Zubarew, <em>Supervisión de salud del adolescente</em> (pp. 29–38); Dra. M.L. Correa, <em>Diversidad sexual y género</em> (pp. 39–48) y <em>Consumo de alcohol y otras drogas en la adolescencia</em> (pp. 647–655); Dra. C. Inzunza, <em>Principales trastornos de salud mental</em> (pp. 637–646); Dr. A. Martínez &amp; Dr. G. Domínguez, <em>Retraso puberal</em> (pp. 186–190).</li>
+          <li><strong>Normativa y Leyes Chile:</strong> MINSAL <em>Orientaciones Técnicas Control de Salud Integral de Adolescentes (Ficha CLAP, 2021)</em>; <strong>Leyes N° 20.584, 21.430, 20.418, 19.779/20.987, 21.120</strong> y <strong>Art. 362 Código Penal</strong>; SuperSalud <strong>GES N° 3</strong> (Ca cervicouterino), <strong>GES N° 10</strong> (Escoliosis Qx &lt;25 a), <strong>GES N° 15</strong> (Esquizofrenia), <strong>GES N° 18</strong> (VIH), <strong>GES N° 21</strong> (HTA ≥15 a), <strong>GES N° 34</strong> (Depresión ≥15 a), <strong>GES N° 53</strong> (OH/drogas &lt;20 a), <strong>GES N° 86</strong> (Agresión sexual aguda).</li>
+          <li><strong>Evidencia PubMed:</strong> Klein DA et al., <em>Screening &amp; Counseling Adolescents</em>, <em>Am Fam Physician</em> 2020, PMID <code>32003959</code>; Clark DL et al., <em>HEADS4 Social Media</em>, <em>Pediatrics</em> 2018, PMID <code>29716979</code>; AAP, <em>Confidentiality in Care of Adolescents</em>, <em>Pediatrics</em> 2024/2026, PMID <code>38646690</code> / <code>41724191</code>; Santelli JS et al., <em>Pediatrics</em> 2019, PMID <code>30651304</code>; USPSTF, <em>Depression &amp; Suicide Screening</em>, <em>JAMA</em> 2022, PMID <code>36219440</code>; Hua LL et al., <em>AAP Suicide Risk Adolescents</em>, <em>Pediatrics</em> 2024, PMID <code>38073403</code>; Borghero F et al. (Chile), <em>PHQ-9 Validation</em>, <em>Rev Med Chil</em> 2018, PMID <code>29999123</code>; Aguinaldo LD et al., <em>ASQ Outpatient Validation</em>, <em>Gen Hosp Psychiatry</em> 2021, PMID <code>33310014</code>; Zuckerbrot RA &amp; Cheung AH, <em>GLAD-PC I &amp; II</em>, <em>Pediatrics</em> 2018, PMID <code>29483200</code> / <code>29483201</code>; Xiao Y et al., <em>Addictive Screen Use &amp; Suicidality</em>, <em>JAMA</em> 2025, PMID <code>40531519</code>; Thoma BC et al., <em>Pediatrics</em> 2019, PMID <code>31611339</code>; Knight JR et al., <em>CRAFFT Validation</em>, <em>Arch Pediatr Adolesc Med</em> 2002, PMID <code>12038895</code>; Levy SJ et al., <em>AAP SBIRT</em>, <em>Pediatrics</em> 2016, PMID <code>27325634</code>; Ott MA et al., <em>AAP Contraception/LARC</em>, <em>Pediatrics</em> 2014, PMID <code>25266435</code>; Grubb LK et al., <em>Barrier Protection</em>, <em>Pediatrics</em> 2020, PMID <code>32690805</code>; Workowski KA et al., <em>CDC STI 2021</em>, <em>MMWR</em> 2021, PMID <code>34292926</code>; Tanner MR et al., <em>CDC 2025 nPEP</em>, <em>MMWR</em> 2025, PMID <code>40331832</code>; Powers JM et al., <em>AAP Iron 2026</em>, <em>Pediatrics</em> 2026, PMID <code>42324084</code>; Flynn JT et al., <em>Pediatrics</em> 2017, PMID <code>28827377</code>; Palmert MR &amp; Dunkel L, <em>N Engl J Med</em> 2012, PMID <code>22296078</code>; USPSTF Lipids 2023, <em>JAMA</em> 2023, PMID <code>37462699</code>; Paruthi S et al., <em>J Clin Sleep Med</em> 2016, PMID <code>27250809</code>; Bull FC et al., <em>Br J Sports Med</em> 2020, PMID <code>33239350</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin:0;">Evaluación Integrada (5 Casos UC + EUNACOM)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <span class="fw-bold txt-error txt-sm">📋 Comandos para registrar tus errores en la Bitácora</span>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btnTheme = document.getElementById('btnTheme');
+    btnTheme.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const next = cur ? (cur === 'dark' ? 'light' : 'dark') : (sysDark ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(el => el.addEventListener('click', () => {
+      if (!recallOn) return;
+      el.classList.toggle('revealed');
+      updateRecall();
+    }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function calcAd() {
+      const age = Math.min(19, Math.max(10, Number(document.getElementById('adAge').value) || 15));
+      const phq = Math.min(27, Math.max(0, Number(document.getElementById('adPhq').value) || 0));
+      const crafft = Math.min(6, Math.max(0, Number(document.getElementById('adCrafft').value) || 0));
+      const mac = document.getElementById('adMac').checked;
+      const vih = document.getElementById('adVih').checked;
+      const suic = document.getElementById('adSuic').checked;
+      const abuse = document.getElementById('adAbuse').checked;
+      const out = document.getElementById('adOutput');
+
+      let box = 'tint-primary';
+      const lines = [];
+      const etapa = age <= 14 ? 'Adolescencia Inicial (10–14 a)' : (age <= 17 ? 'Adolescencia Media (15–17 a)' : 'Adolescencia Tardía (18–19 a)');
+
+      if (suic) {
+        box = 'tint-error';
+        lines.push('🚨 <strong>RIESGO SUICIDA ACTIVO / ASQ (+):</strong> <strong>ROMPER CONFIDENCIALIDAD</strong> (informar al adolescente con transparencia), <strong>NUNCA dejar solo</strong>, plan de seguridad + restricción medios letales + derivación urgente / hospitalización protectora' + (age >= 15 ? ' + activar <strong>GES N° 34</strong>.' : ' + derivar Psiquiatría Infanto-Juvenil.'));
+      }
+      if (abuse) {
+        box = 'tint-error';
+        lines.push('🚨 <strong>AGRESIÓN SEXUAL AGUDA / MALTRATO GRAVE:</strong> Activar <strong>GES N° 86</strong> (PAE + profilaxis ITS + <strong>nPEP VIH &lt;72 h</strong> <code>40331832</code>), constatar lesiones y <strong>denuncia obligatoria</strong> a Fiscalía / red protección.');
+      }
+      if (mac) {
+        if (age >= 14) {
+          lines.push(`✅ <strong>MAC / PAE (${age} años · Ley N° 20.418 + Ley N° 20.584):</strong> <strong>Confidencialidad plena SIN permiso parental</strong> (salvo coerción/abuso). Ofrecer <strong>LARC 1ª línea</strong> (implante/DIU) + preservativo (doble protección) + tamizaje ITS/VIH. NO requiere examen pélvico ni PAP (&lt;25 a Chile).`);
+        } else {
+          box = 'tint-error';
+          lines.push(`🚨 <strong>MAC / PAE en &lt;14 años (${age} años · Ley N° 20.418 + Art. 362 Código Penal):</strong> <strong>ENTREGAR PAE/MAC</strong> sin negar atención, PERO obligación legal de <strong>informar posteriormente a padre/madre/adulto responsable que designe</strong> y <strong>denunciar a Fiscalía</strong> por presunción de delito sexual.`);
+        }
+      }
+      if (vih) {
+        if (age >= 14) {
+          lines.push(`✅ <strong>Test VIH (${age} años · Ley N° 19.779 mod. Ley N° 20.987):</strong> Puede <strong>consentir solo/a sin padres</strong> (con consejería). Si <strong>NEGATIVO = confidencial</strong>; si <strong>POSITIVO = obligación legal informar representante legal</strong> y activar <strong>GES N° 18</strong>.`);
+        } else {
+          if (box !== 'tint-error') box = 'tint-warning';
+          lines.push(`⚠️ <strong>Test VIH en &lt;14 años (Ley N° 19.779):</strong> Requiere <strong>autorización de su representante legal</strong> (y evaluar siempre posible abuso sexual si hubo exposición sexual!).`);
+        }
+      }
+
+      if (phq >= 11) {
+        if (box !== 'tint-error') box = 'tint-warning';
+        lines.push(`⚠️ <strong>PHQ-9 = ${phq} (≥11 corte validado Chile <code>29999123</code>):</strong> Tamizaje positivo para episodio depresivo (S 86,2% / E 82,9% / LR+ 5,02). Confirmar clínicamente, descartar riesgo suicida (ASQ), iniciar psicoterapia TCC/TIP (+ Fluoxetina si persistente/grave) y ${age >= 15 ? 'activar <strong>GES N° 34</strong> (≥15 a).' : 'derivar equipo salud mental infanto-juvenil.'}`);
+      } else {
+        lines.push(`✅ <strong>PHQ-9 = ${phq} (&lt;11):</strong> Bajo riesgo depresivo (verificar SIEMPRE ítem 9 de ideación suicida!).`);
+      }
+
+      if (crafft >= 2) {
+        if (box !== 'tint-error') box = 'tint-warning';
+        lines.push(`⚠️ <strong>CRAFFT = ${crafft} (≥2 = ALTO RIESGO <code>12038895</code>):</strong> Entrevista motivacional (hasta 4 sesiones) + derivación asistida y activar <strong>GES N° 53</strong> (OH/drogas &lt;20 a, inicio tratamiento ≤10 días).`);
+      } else if (crafft === 1) {
+        lines.push('ℹ️ <strong>CRAFFT = 1 (Riesgo intermedio):</strong> Intervención motivacional breve (hasta 2 sesiones) + prevención selectiva.');
+      } else {
+        lines.push('✅ <strong>CRAFFT = 0 (Bajo riesgo):</strong> Intervención mínima y refuerzo positivo de conductas protectoras.');
+      }
+
+      const paTxt = age >= 13 ? 'PA ≥13 a usa cortes adultos (&lt;120/80 normal, ≥130/80 HTA I' + (age >= 15 ? ', GES N° 21 ≥15 a' : '') + ').' : 'PA &lt;13 a usa percentiles edad/sexo/talla.';
+      const pniTxt = age === 13 ? '<strong>PNI 8° básico:</strong> dTpa + verificar catch-up VPH/SRP/VHA/Varicela/MenACWY.' : 'Verificar carnet PNI (dTpa 8°b, VPH9, 2× SRP, VHA/VHB, Varicela, MenACWY).';
+      lines.push(`📋 <strong>Biomédico &amp; PNI:</strong> ${paTxt} ${pniTxt} Test de Adams (GES N° 10), Snellen, sueño 8–10 h, actividad física ≥60 min/d.`);
+
+      out.className = `box-tint ${box} stack-sm txt-xs`;
+      out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Control Joven Sano — ${age} años (${etapa})</span><span class="pill mono">CLAP + Leyes Chile</span></div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    document.querySelectorAll('#adAge, #adPhq, #adCrafft, #adMac, #adVih, #adSuic, #adAbuse').forEach(el => {
+      el.addEventListener('input', calcAd);
+      el.addEventListener('change', calcAd);
+    });
+    calcAd();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Adolescente mujer de 15 años acude sola al CESFAM solicitando un método anticonceptivo porque inició relaciones sexuales consensuadas con su pololo de 16 años; pide expresamente que no se informe a sus padres. Está sana, sin contraindicaciones y asintomática. ¿Cuál es la conducta legal y clínica correcta en Chile?',
+        options: [
+          'Rechazar la entrega de anticonceptivos hasta que acuda acompañada por uno de sus padres para firmar consentimiento.',
+          'Respetar estrictamente la confidencialidad (Ley N° 20.418 y Ley N° 20.584, ≥14 años), realizar consejería en doble protección ofreciendo LARC como 1ª línea (implante/DIU) + preservativos, ofrecer tamizaje ITS/VIH y NO tomar PAP por ser <25 años.',
+          'Entregar anticonceptivos orales pero llamar telefónicamente a su madre después de la consulta.',
+          'Exigir examen ginecológico con espéculo y PAP previo antes de prescribir cualquier método.'
+        ],
+        correct: 1,
+        explain: 'Ley N° 20.418 + Ley N° 20.584 + Ley N° 21.430 + AAP Contraception (Ott, PMID 25266435): en Chile desde los 14 años existe confidencialidad plena para consejería y entrega gratuita de MAC/PAE sin autorización parental (no existiendo abuso/coerción). Los LARC (implante/DIU) son 1ª línea segura incluso en nulíparas, siempre asociados a preservativo (doble protección). No se requiere examen pélvico para iniciar MAC y el PAP en Chile inicia recién a los 25 años (GES N° 3).',
+        errEscenario: 'Adolescente 15a acude sola pidiendo MAC sin permiso de padres con pareja de 16a',
+        errPerla: 'Chile >=14 anos (Ley 20.418): confidencialidad plena MAC sin padres, ofrecer LARC 1a linea + preservativo + tamizaje ITS/VIH, sin especulo ni PAP (<25a)'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Acude sola a un SAPU una niña de 13 años y 2 meses solicitando la píldora anticonceptiva de emergencia (PAE) tras haber tenido una relación sexual hace 18 horas con un joven de 17 años; dice que "fue voluntaria" y ruega que no se avise a nadie. ¿Cuál es la conducta legalmente obligatoria en Chile?',
+        options: [
+          'Mantener secreto médico absoluto y entregar la PAE sin avisar a nadie ni denunciar, porque refirió que fue voluntaria.',
+          'Negar la entrega de la PAE hasta que llegue un adulto responsable y llamar a Carabineros.',
+          'ENTREGAR de inmediato la PAE (levonorgestrel 1,5 mg DU) sin negar la atención, PERO por ser <14 años (Art. 362 Código Penal = delito de violación aunque medie consentimiento) informar posteriormente al adulto responsable que designe (Ley 20.418) y realizar denuncia obligatoria al Ministerio Público + evaluar GES N° 86.',
+          'Derivar al hospital sin administrar la PAE para que decida un juez de familia.'
+        ],
+        correct: 2,
+        explain: 'Ley N° 20.418 + Art. 362 del Código Penal de Chile: la edad de consentimiento sexual es 14 años; toda relación sexual con <14 años tipifica delito de violación impropia aun con consentimiento referido. La Ley 20.418 ordena NO negar jamás la PAE a una <14 años (entregarla de inmediato para proteger su salud), pero impone informar posteriormente al padre/madre o adulto responsable que ella designe y denunciar a Fiscalía (evaluando además protocolo agresión sexual GES N° 86 e ITS/VIH).',
+        errEscenario: 'Nina 13a2m solicita PAE sola tras relacion sexual hace 18h con joven de 17a',
+        errPerla: '<14 anos + actividad sexual (Art 362 CP): ENTREGAR PAE de inmediato (Ley 20.418), informar despues a adulto responsable que designe y DENUNCIA obligatoria a Fiscalia'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Adolescente varón de 16 años consulta acompañado por su madre por "dolor abdominal recurrente" hace 2 meses (examen físico normal). Al realizar la entrevista a solas (HEADDSSS) confiesa tristeza intensa hace 6 semanas, insomnio, deserción de fútbol, PHQ-9 = 16 e ideación suicida estructurada con acceso a medicamentos en su casa. ¿Cuál es la conducta inmediata?',
+        options: [
+          'Mantener confidencialidad estricta para no perder la alianza terapéutica y citarlo en 2 semanas con psicólogo.',
+          'Reconocer el riesgo suicida activo (excepción absoluta a la confidencialidad), comunicárselo al adolescente con empatía antes de informar a su madre, NO dejarlo solo, restringir medios letales, derivar de urgencia para evaluación/hospitalización protectora y activar GES N° 34 (Depresión ≥15 años).',
+          'Indicar fluoxetina ambulatoria y pedirle que avise a sus padres cuando se sienta listo.',
+          'Solicitar endoscopía digestiva alta y ecografía abdominal para descartar causa orgánica primero.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 29, 31, 641 + AAP Suicide Risk 2024 (Hua, PMID 38073403) + Borghero Chile (PHQ-9 ≥11, PMID 29999123): clásico ejemplo de "agenda oculta" (dolor somático enmascarando depresión grave). El riesgo suicida activo obliga a romper la confidencialidad (siempre explicándoselo primero al joven con transparencia), jamás dejarlo solo, asegurar restricción de medios letales/contención urgente y activar GES N° 34 (Depresión ≥15 años).',
+        errEscenario: 'Adolescente 16a con dolor abdominal (agenda oculta), PHQ-9 16 e ideacion suicida con plan',
+        errPerla: 'Ideacion suicida activa = limite absoluto de confidencialidad -> informar al joven antes de avisar padres, NUNCA dejar solo, urgencia/proteccion + GES N° 34 (>=15a)'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Adolescente de 16 años acude solo al CESFAM solicitando realizarse un test rápido de VIH porque tuvo una relación sexual sin preservativo hace 2 meses. Según la Ley N° 19.779 modificada por la Ley N° 20.987 en Chile, ¿qué regla aplica?',
+        options: [
+          'No puede realizarse el test sin autorización escrita de sus padres por ser menor de 18 años.',
+          'Desde los 14 años puede consentir por sí mismo para el test de VIH con consejería previa; si el resultado es NEGATIVO se mantiene estricta confidencialidad, pero si resulta POSITIVO existe obligación legal de informar a su representante legal y activar GES N° 18.',
+          'Puede realizarse el test solo, y tanto si sale negativo como positivo queda bajo secreto absoluto sin informar a sus padres.',
+          'Solo puede solicitar el test si ya cumplió 16 años y cuenta con orden judicial.'
+        ],
+        correct: 1,
+        explain: 'Ley N° 19.779 modificada por Ley N° 20.987 (Chile, 2017): los adolescentes de 14 a 17 años pueden consentir de forma autónoma para el examen de detección de VIH sin firma parental (siempre con consejería). Si el resultado es negativo rige confidencialidad absoluta; si el resultado es POSITIVO (confirmado), la ley exige informar al representante legal para resguardar acceso a tratamiento integral garantizado (GES N° 18).',
+        errEscenario: 'Adolescente 16a solicita test rapido VIH solo en CESFAM sin autorizacion parental',
+        errPerla: 'Ley 19.779 / 20.987 Chile: >=14 anos consienten solos test VIH; si NEGATIVO = confidencialidad total; si POSITIVO = obligacion legal informar representante legal + GES 18'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'En el Control Joven Sano de un adolescente de 15 años, al aplicar la encuesta CRAFFT refiere haber viajado en auto con un amigo ebrio (C), consumir alcohol/marihuana para relajarse (R) y haber olvidado lo ocurrido la última fiesta (F) (CRAFFT = 3 puntos). ¿Cómo se estratifica el riesgo y qué garantía GES aplica en Chile?',
+        options: [
+          'Riesgo bajo (el corte es ≥4 puntos); reforzar abstinencia y citar en 1 año.',
+          'Alto riesgo de trastorno por consumo de sustancias (CRAFFT ≥2 puntos); realizar intervención motivacional (hasta 4 sesiones), derivación asistida para confirmación diagnóstica y activar GES N° 53 (consumo perjudicial/dependencia OH y drogas en <20 años, inicio tratamiento ≤10 días).',
+          'Riesgo intermedio; entregar solo folleto educativo sin seguimiento.',
+          'Hospitalización psiquiátrica involuntaria inmediata y activación de GES N° 34.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 32, 653–655 + Knight CRAFFT (PMID 12038895) + Levy AAP SBIRT (PMID 27325634) + SuperSalud Chile: un puntaje CRAFFT ≥2 puntos identifica alto riesgo de trastorno por consumo de sustancias (S 76–92%, E 80–94%). El modelo MINSAL indica intervención motivacional (hasta 4 sesiones) + derivación asistida y cobertura por GES N° 53 (Consumo perjudicial o dependencia de riesgo bajo a moderado de alcohol y drogas en <20 años; garantía de oportunidad de inicio de tratamiento ≤10 días).',
+        errEscenario: 'Adolescente 15a con puntaje CRAFFT = 3 en Control Joven Sano',
+        errPerla: 'CRAFFT >=2 = ALTO RIESGO (0 bajo, 1 intermedio, >=2 alto) -> entrevista motivacional (hasta 4 sesiones) + derivacion asistida + GES N° 53 (<20a, inicio Tx <=10d)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Amb" --subtema "Supervision de salud adolescente (AMB-36)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha AMB-36" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "AMB-36";
+  var SHEET_TITLE = "Supervision de salud del adolescente";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
