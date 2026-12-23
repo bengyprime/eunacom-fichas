@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="AMB-41" />
+  <meta name="eunacom-area" content="Pediatría Ambulatoria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 9–10, 29–48, 109) · Triángulo Terapéutico · Ley 20.584 & Ley 21.372 (Ley Mila) · Ley 21.430 / 21.120 · AAP PFCC, Asentimiento & SDM · SPIKES" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AMB-41 · Relación Médico-Paciente-Familia en Pediatría — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); } .txt-error { color: var(--error); }
+    .txt-muted { color: var(--muted); } .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">AMB-41 · Imp 6</span>
+            <h1>Relación Médico-Paciente-Familia en Pediatría (Triángulo Terapéutico)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Gral / Gral / Gral</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (pp. 9–10, 29–48, 109) · Ley 20.584 &amp; Ley 21.372 (Ley Mila) · Ley 21.430 / 21.120 · AAP PFCC, Permiso Parental/Asentimiento &amp; SDM · SPIKES</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Triángulo Terapéutico y PFCC</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Entrevista por Edad y Bioética</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Malas Noticias, Conflictos y Leyes Chile</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Triángulo &amp; Bioética</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave (Manual UC pp. 9–10, 29–33 + AAP PFCC <code>22291118</code>):</strong> A diferencia de la medicina de adultos (díada), la pediatría se funda en una <strong><span class="cloze">relación triádica (Triángulo Terapéutico: Médico – Niño/Adolescente – Familia)</span></strong> que evoluciona dinámicamente desde dependencia total en el lactante hasta autonomía progresiva en el adolescente. En Chile se respalda por <strong>Ley N° 20.584</strong> (Derechos/Deberes del Paciente), <strong>Ley N° 21.372 ("Ley Mila")</strong>, <strong>Ley N° 21.430</strong> (derecho a ser oído y autonomía progresiva) y el principio bioético del <strong><span class="cloze">Interés Superior del Niño</span></strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y conceptos clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Marco Legal Base Chile</div>
+            <div class="stat-val"><span class="cloze">Ley N° 20.584</span></div>
+            <div class="txt-xs txt-muted">Trato digno, info clara, consentimiento, ficha y reserva</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">Acompañamiento NNA (Chile)</div>
+            <div class="stat-val"><span class="cloze">Ley Mila (21.372)</span></div>
+            <div class="txt-xs txt-muted">Permanente hosp./amb. · Única excepción: <span class="cloze">peligro real</span></div>
+          </div>
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Consentimiento en Pediatría</div>
+            <div class="stat-val"><span class="cloze">Permiso</span> + <span class="cloze">Asentimiento</span></div>
+            <div class="txt-xs txt-muted">Padres dan permiso; NNA asiente desde ~<span class="cloze">7 años</span> (<code>27456510</code>)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Entrevista Adolescente</div>
+            <div class="stat-val"><span class="cloze">3 tiempos</span> (UC p. 30)</div>
+            <div class="txt-xs txt-muted">Juntos → <strong>A solas</strong> → Cierre · Confidencialidad al inicio</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">4 Pilares PFCC (<code>22291118</code>)</div>
+            <div class="stat-val"><span class="cloze">Dignidad · Info · Part. · Colab.</span></div>
+            <div class="txt-xs txt-muted">Familia = fuente primaria de fortaleza del niño</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Malas Noticias Pediátricas</div>
+            <div class="stat-val"><span class="cloze">SPIKES</span> + Seguimiento</div>
+            <div class="txt-xs txt-muted">Evitar jerga y salas llenas de desconocidos (<code>33127614</code>)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Conflicto Padres vs Vida NNA</div>
+            <div class="stat-val"><span class="cloze">Interés Superior</span></div>
+            <div class="txt-xs txt-muted">Riesgo vital → tratar / solicitar <strong>recurso protección</strong></div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">Identidad / Nombre Social</div>
+            <div class="stat-val"><span class="cloze">Ley N° 21.120</span></div>
+            <div class="txt-xs txt-muted">Indagar y usar nombre social y pronombres (UC p. 31, 39)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Consulta Pediátrica Empática)</div>
+          <div class="step-item"><span class="step-num">1</span><div class="txt-xs"><strong>Saludar y dirigirse TAMBIÉN al niño desde el primer segundo (UC p. 9):</strong> Presentarse, mirarlo a los ojos a su altura, llamarlo por su nombre (o nombre social), observar el vínculo cuidador-hijo y explorar <strong>los motivos de consulta de ambos</strong> (suelen diferir!).</div></div>
+          <div class="step-item"><span class="step-num">2</span><div class="txt-xs"><strong>Adaptar entrevista y examen a la edad evolutiva:</strong> En &lt;2 a examinar en brazos de padres (corazón/pulmón primero, boca/oídos al final); en preescolares jugar/mostrar el fonendo; en escolares explicar cada paso; en adolescentes <strong>3 tiempos + espacio a solas + biombo</strong>.</div></div>
+          <div class="step-item"><span class="step-num">3</span><div class="txt-xs"><strong>Escucha activa, lenguaje sin jerga y agenda oculta:</strong> Preguntas abiertas, reflejo empático (<span class="cloze">"en espejo"</span>), cero juicios ni moralismos, evitando caer tanto en el <strong><span class="cloze">rol parental</span></strong> como en el <strong><span class="cloze">rol adolescente</span></strong> (UC p. 31).</div></div>
+          <div class="step-item"><span class="step-num">4</span><div class="txt-xs"><strong>Toma de decisiones compartida (SDM <code>36217896</code>) + Asentimiento (<code>27456510</code>):</strong> Explorar valores y temores de los padres, explicar opciones/incertidumbres con claridad, incluir la voz del niño según madurez y verificar comprensión ("<em>teach-back</em>").</div></div>
+          <div class="step-item"><span class="step-num">5</span><div class="txt-xs"><strong>Asegurar plan claro y seguimiento:</strong> Entregar indicaciones escritas simples, signos de alarma precisos y hora de control (especialmente tras noticias difíciles <code>33127614</code>).</div></div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="sec-title txt-error">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+          <ul>
+            <li><strong>Ignorar al niño/adolescente y hablar solo con los padres (o excluir a los padres por completo):</strong> Rompe el triángulo terapéutico, genera ansiedad y derrumba la adherencia al tratamiento.</li>
+            <li><strong>Negar el acompañamiento parental en hospitalización o procedimientos rutinarios:</strong> Vulnera la <strong><span class="cloze">Ley Mila (Ley 21.372)</span></strong>; solo se puede restringir ante un <strong>peligro real</strong> para el paciente u otros pacientes.</li>
+            <li><strong>Aceptar un rechazo parental a una terapia vitalmente necesaria (ej. transfusión, antibiótico en meningitis, quimioterapia GES 14):</strong> Los padres NO tienen derecho a exponer a un hijo a muerte o daño grave evitable → prima el <strong>Interés Superior del Niño</strong> (en urgencia vital actuar inmediatamente; en subagudo activar Comité de Ética + Recurso de Protección judicial).</li>
+            <li><strong>Usar paternalismo autoritario ante padres "dudosos de vacunas":</strong> La confrontación atrinchera el rechazo; usar <strong>comunicación presuntiva + escucha empática + entrevista motivacional</strong> (respetando la obligatoriedad del PNI sin humillar).</li>
+            <li><strong>Comunicar una mala noticia con jerga médica, de pie en el pasillo o sin agendar seguimiento:</strong> Son las barreras principales reportadas por padres en pediatría (Brouwer <em>Arch Dis Child</em> <code>33127614</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TRIÁNGULO TERAPÉUTICO Y PFCC ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Atención Centrada en el Paciente y la Familia (PFCC · AAP <code>22291118</code>)</div>
+        <div class="grid grid-4 txt-xs">
+          <div class="subcard tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="fw-bold txt-primary">1. Dignidad y Respeto</div>
+            <p style="margin-top:4px;">Escuchar y honrar perspectivas, valores, creencias culturales y pudor del niño y su familia en cada etapa del cuidado.</p>
+          </div>
+          <div class="subcard tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="fw-bold txt-success">2. Intercambio de Información</div>
+            <p style="margin-top:4px;">Comunicación completa, oportuna, veraz y sin jerga para que la familia participe efectivamente en las decisiones.</p>
+          </div>
+          <div class="subcard tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="fw-bold txt-warning">3. Participación</div>
+            <p style="margin-top:4px;">Fomentar que niños y cuidadores participen en el cuidado y decisiones al nivel evolutivo que elijan (asentimiento + SDM).</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold">4. Colaboración</div>
+            <p style="margin-top:4px;">Reconocer a los padres como expertos en su hijo y socios del equipo de salud (mejora adherencia, satisfacción y reduce costos <code>22184653</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Evolución del Triángulo Terapéutico y del Examen Físico Según la Edad (Manual UC pp. 9–10, 29–33)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Etapa</th><th>Peso en la Tríada</th><th>Estrategia de Vínculo y Examen Físico (UC pp. 9–10, 30–33)</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>RN y Lactante menor (&lt;7 m)</strong></td>
+                <td>Alianza centrada en <strong>díada cuidador-bebé</strong>.</td>
+                <td>Observar vínculo y contención parental. Llanto suele ser frío/hambre (ansiedad a extraños parte a los <strong><span class="cloze">7–8 m</span></strong>). Manos/fonendo tibios; calmar antes de examinar.</td>
+              </tr>
+              <tr>
+                <td><strong>Lactante mayor (7–24 m)</strong></td>
+                <td>Alta ansiedad de separación; padres como base segura.</td>
+                <td><strong><span class="cloze">Examinar en brazos o regazo parental</span></strong>; partir tocando mano/rodilla; auscultar <strong><span class="cloze">corazón y pulmones ANTES del llanto</span></strong>; dejar <span class="cloze">boca, oídos y peso/infantómetro al FINAL</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Preescolar (2–5 a)</strong></td>
+                <td>Pensamiento mágico / miedo al daño corporal.</td>
+                <td>Acercamiento lúdico; permitirle tocar el fonendo ("ayudarnos"); explicar con lenguaje simple qué se hará (evitar frases literales amenazantes como "te voy a sacar sangre"); nunca mentir ("no va a doler").</td>
+              </tr>
+              <tr>
+                <td><strong>Escolar (6–10 a)</strong></td>
+                <td>Cooperador; inicio de <strong>asentimiento (~7 a)</strong> y pudor.</td>
+                <td>Preguntarle directamente primero sobre sus síntomas/escuela y complementar con padres; examen <strong>céfalo-caudal</strong> siempre con padres presentes respetando pudor; explicar cambios puberales.</td>
+              </tr>
+              <tr>
+                <td><strong>Adolescente (10–19 a)</strong></td>
+                <td>Transición a <strong>protagonismo autónomo</strong> con red familiar.</td>
+                <td><strong>Entrevista en 3 tiempos</strong> (juntos → <strong><span class="cloze">a solas</span></strong> → acuerdos finales); pacto confidencialidad al inicio; indagar nombre social; <strong><span class="cloze">biombo</span></strong> y examen educativo sin padres si acuerdan (<span class="cloze">excepto abuso sexual</span>, UC p. 33).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BIOÉTICA, ASENTIMIENTO Y SDM ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Bioética Pediátrica: Permiso Parental, Asentimiento y Toma de Decisiones Compartida (<code>27456510</code>, <code>30385618</code>, <code>36217896</code>)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Permiso Parental vs Consentimiento (<code>27456510</code>)</div>
+            <ul>
+              <li>Estrictamente, los padres otorgan <strong><span class="cloze">permiso parental informado</span></strong> (autoridad fiduciaria guiada por el bienestar del hijo, NO propiedad sobre el niño).</li>
+              <li>Requiere 4 elementos: información clara, comprensión, voluntariedad y capacidad decisoria.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-success">Asentimiento y Disentimiento del Niño (<code>27456510</code>)</div>
+            <ul>
+              <li><strong>Asentimiento (desde ~<span class="cloze">7 años</span>):</strong> acuerdo afirmativo del menor tras explicar su condición y qué esperar según su madurez (<span class="cloze">Ley 21.430: derecho a ser oído</span>).</li>
+              <li><strong>Disentimiento (rechazo):</strong> tiene peso vinculante en <span class="cloze">investigación/procedimientos electivos</span> no urgentes, pero puede ser <strong>anulado éticamente</strong> en terapias esenciales para salvar la vida o evitar daño grave (explicándole con honestidad).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Toma de Decisiones Compartida (SDM · <code>36217896</code>)</div>
+            <ul>
+              <li><strong>Zona de preferencia (equipoise):</strong> varias opciones razonables (ej. observar vs ATB en OMA leve &gt;2 a) → máximo SDM explorando valores familiares.</li>
+              <li><strong>Alta eficacia / riesgo vital:</strong> recomendación clínica directiva clara + diálogo empático (ej. meningitis, CAD, RCP).</li>
+              <li>Panel Delphi <em>Pediatrics</em> 2022 (<code>36217896</code>): siempre preguntar <em>qué grado de directividad</em> desea la familia.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Brechas de Percepción sobre Confidencialidad y Entrevista Motivacional</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-warning">Confidencialidad: Expectativas de Padres vs Adolescentes (<code>30396723</code>, <code>36528361</code>)</div>
+            <ul>
+              <li>Encuesta nacional (Song <em>J Adolesc Health</em> <code>30396723</code>, n=1.209 díadas): los padres valoran más los controles preventivos (71% vs 48%) pero ambos piensan que el tiempo a solas debería iniciar recién a los <strong>16–18 años</strong> (muy tarde respecto a guías clínicas!).</li>
+              <li><strong>Solución clínica:</strong> normalizar el tiempo a solas desde los <strong><span class="cloze">10–12 años</span></strong> explicando a los padres que es un <em>entrenamiento en autocuidado adulto</em>, y reafirmar que el médico promueve la comunicación con la familia y SIEMPRE avisará ante peligro vital (<code>36528361</code>).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-success">Entrevista Motivacional (EM) en Pediatría (<code>25825539</code>, <code>30348753</code>)</div>
+            <ul>
+              <li><strong>Espíritu <span class="cloze">OARS</span>:</strong> preguntas abiertas (<em>Open</em>), afirmaciones (<em>Affirm</em>), escucha reflexiva (<em>Reflect</em>) y resúmenes (<em>Summarize</em>).</li>
+              <li>Útil en adherencia a crónicos (asma, DM1), estilos de vida/obesidad (Resnicow RCT <code>25825539</code>), dudas sobre vacunas y sustancias (SBIRT). Evita el "reflejo de enderezamiento" (sermonear).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MALAS NOTICIAS, CONFLICTOS Y LEYES CHILE ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Entrega de Malas Noticias en Pediatría — Protocolo SPIKES + Voz de los Padres (<code>33127614</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">6 Pasos SPIKES Adaptados a Pediatría</div>
+            <ul>
+              <li><strong>S (Setting):</strong> sala privada, sentados, sin apuro ni interrupciones, <strong><span class="cloze">evitar sala llena de profesionales desconocidos</span></strong> (barrera clave <code>33127614</code>); acordar si ambos padres están presentes y cómo/cuándo informar al niño según edad.</li>
+              <li><strong>P (Perception):</strong> "¿Qué les han explicado hasta ahora sobre lo que está pasando?"</li>
+              <li><strong>I (Invitation):</strong> explorar cuánta información desean recibir en ese momento y a qué ritmo.</li>
+              <li><strong>K (Knowledge):</strong> <span class="cloze">"disparo de advertencia"</span> ("me temo que los resultados no son los que esperábamos"), mensaje <strong>claro, sin jerga médica</strong>, en porciones cortas, expresando con honestidad las <strong>incertidumbres</strong>.</li>
+              <li><strong>E (Emotions):</strong> tolerar el silencio, validar llanto/rabia/culpa con empatía genuina (sin llenar silencios con tecnicismos).</li>
+              <li><strong>S (Strategy &amp; Summary):</strong> resumir próximos pasos concretos, asegurar no-abandono y <strong><span class="cloze">dejar agendada una reunión de seguimiento</span></strong> (otra barrera crítica <code>33127614</code>!).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Manejo de Conflictos Éticos (Padres que Rechazan Tratamiento)</div>
+            <ul>
+              <li><strong>Principio del <span class="cloze">Umbral de Daño (Harm Principle)</span>:</strong> se respeta la autonomía parental salvo cuando su decisión expone al NNA a <strong>riesgo significativo de muerte o daño grave prevenible</strong> mediante una intervención de eficacia probada.</li>
+              <li><strong>Paso 1:</strong> Escucha profunda de miedos/creencias religiosas/desconfianza (sin descalificar ni amenazar).</li>
+              <li><strong>Paso 2:</strong> Segunda opinión, apoyo psicosocial/mediación y <strong><span class="cloze">Comité de Ética Asistencial (Ley 20.584)</span></strong>.</li>
+              <li><strong>Paso 3 (Urgencia vital inmediata, ej. hemorragia exsanguinante en hijo de Testigos de Jehová):</strong> el médico <span class="cloze">actúa de inmediato para salvar la vida</span> del menor y notifica a Dirección/Tribunal.</li>
+              <li><strong>Paso 4 (Subagudo vital, ej. rechazo quimioterapia GES 14 o vacuna PNI obligatoria):</strong> interponer <strong><span class="cloze">Recurso de Protección / medida de protección judicial</span></strong> (Corte de Apelaciones / Tribunal de Familia) en favor del Interés Superior del Niño.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Normativa Chilena de Derechos del Paciente Pediátrico y Familia</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Ley Chilena</th><th>Disposición Clave en Pediatría</th><th>Excepción / Límite Legal</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong><span class="cloze">Ley N° 20.584</span></strong><br>Derechos y Deberes Pacientes</td>
+                <td>Derecho a trato digno, información oportuna/comprensible, consentimiento informado (o rechazo de tratamientos), reserva de ficha clínica y acceso a Comité de Ética.</td>
+                <td>En menores de edad el consentimiento lo otorga el representante legal, limitado siempre por el <strong>Interés Superior del Niño</strong> y urgencia vital.</td>
+              </tr>
+              <tr>
+                <td><strong><span class="cloze">Ley N° 21.372</span></strong><br>(<strong>"Ley Mila"</strong>, 2021)</td>
+                <td>Modifica Art. 6° Ley 20.584: garantiza <strong>acompañamiento permanente</strong> de NNA en hospitalización y atenciones ambulatorias (y en parto), trato digno y condiciones físicas adecuadas para acompañantes (padre, madre, cuidador o persona significativa).</td>
+                <td>Única restricción válida: cuando el acompañamiento derive en un <strong><span class="cloze">peligro real</span> para el propio paciente u otros pacientes</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong><span class="cloze">Ley N° 21.430</span></strong><br>Garantías Niñez</td>
+                <td>Reconoce <strong>autonomía progresiva</strong>, derecho del NNA a recibir información adaptada a su edad y derecho a <strong>ser oído</strong> en decisiones de salud.</td>
+                <td>Equilibrio con deber de protección estatal/parental y denuncia obligatoria ≤24 h ante delitos (Art. 63).</td>
+              </tr>
+              <tr>
+                <td><strong>Leyes <span class="cloze">20.418</span> / <span class="cloze">20.987</span> / <span class="cloze">21.120</span></strong></td>
+                <td>≥14 a: MAC/PAE confidencial (20.418) y test VIH autónomo (19.779/20.987). Identidad de género y uso obligatorio de <strong>nombre social</strong> en trato clínico (21.120).</td>
+                <td>&lt;14 a actividad sexual = Art. 362 CP (entregar PAE + informar adulto + denunciar); VIH positivo 14–17 a = informar representante legal (GES 18).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Interactivo: Triángulo Terapéutico, Asentimiento y Marco Legal Chile</div>
+        <p class="txt-xs txt-muted">Combina la etapa evolutiva del NNA y la situación relacional/ética para obtener la pauta exacta de entrevista, consentimiento/asentimiento y respaldo jurídico en Chile.</p>
+
+        <div class="grid grid-2">
+          <div class="subcard">
+            <label class="txt-xs fw-bold" for="rmAge">Etapa evolutiva del paciente</label>
+            <select id="rmAge">
+              <option value="inf">Lactante (&lt;2 años)</option>
+              <option value="pre">Preescolar (2–5 años)</option>
+              <option value="esc" selected>Escolar (6–10 años)</option>
+              <option value="ad1">Adolescente inicial (10–13 años)</option>
+              <option value="ad2">Adolescente medio/tardío (14–17 años)</option>
+            </select>
+          </div>
+          <div class="subcard">
+            <label class="txt-xs fw-bold" for="rmCase">Situación clínica o dilema ético-legal</label>
+            <select id="rmCase">
+              <option value="ctrl" selected>1. Control sano / consulta ambulatoria habitual</option>
+              <option value="mila">2. Hospitalización o procedimiento ambulatorio (acompañamiento)</option>
+              <option value="bad">3. Entrega de mala noticia (diagnóstico grave / crónico)</option>
+              <option value="refuse">4. Padres rechazan tratamiento vital (ej. transfusión / quimio / ATB meningitis)</option>
+              <option value="vac">5. Padres reticentes / dudas frente a vacunas PNI o tratamiento electivo</option>
+              <option value="conf">6. Solicitud de confidencialidad (MAC / test VIH / salud mental)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="rmOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Pediatría UC / AAP Bioética vs Normativa Chile / EUNACOM v3</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Dimensión</th><th class="only-uc">Enfoque UC / Evidencia Internacional (AAP)</th><th class="only-eunacom">Normativa Chile / MINSAL / EUNACOM v3</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>Acompañamiento en hospitalización/procedimientos</strong></td>
+                <td class="only-uc"><strong>AAP PFCC (<code>22291118</code>):</strong> presencia familiar recomendada incluso en urgencias y procedimientos como estándar de calidad (<code>25548335</code>).</td>
+                <td class="only-eunacom"><strong><span class="cloze">Ley N° 21.372 ("Ley Mila")</span> (modifica Ley 20.584):</strong> es un <strong>derecho legal exigible</strong> en todo hospital/clínica (salvo peligro real), con trato digno y condiciones adecuadas.</td>
+              </tr>
+              <tr>
+                <td><strong>Consentimiento vs Asentimiento</strong></td>
+                <td class="only-uc"><strong>AAP Katz (<code>27456510</code>):</strong> distingue explícitamente <strong>permiso parental</strong> + <strong>asentimiento infantil (~≥7 años)</strong>, dando mayor peso progresivo al joven.</td>
+                <td class="only-eunacom"><strong>Leyes 20.584 y 21.430:</strong> firma legal del representante, pero deber legal de informar al NNA en lenguaje comprensible y respetar su derecho a ser oído (autonomía progresiva).</td>
+              </tr>
+              <tr>
+                <td><strong>Confidencialidad y privacidad del adolescente</strong></td>
+                <td class="only-uc">Manual UC pp. 29–33: entrevista en <strong>3 tiempos</strong>, biombo, pacto de confidencialidad desde el inicio con 3 excepciones; evitar rol parental y rol adolescente.</td>
+                <td class="only-eunacom">Reglas etarias exactas en Chile: <strong>≥14 años</strong> confidencialidad MAC/PAE (Ley 20.418) y consentimiento autónomo test VIH (Ley 20.987; si positivo informar representante legal).</td>
+              </tr>
+              <tr>
+                <td><strong>Nombre social y diversidad</strong></td>
+                <td class="only-uc">Manual UC pp. 31, 39–48: indagar siempre nombre social y pronombres, crear espacio seguro libre de discriminación.</td>
+                <td class="only-eunacom"><strong><span class="cloze">Ley N° 21.120</span> + Programa Acompañamiento MINSAL 2021:</strong> derecho al reconocimiento de identidad de género y uso respetuoso del nombre social en salud.</td>
+              </tr>
+              <tr>
+                <td><strong>Rechazo parental de tratamiento vital</strong></td>
+                <td class="only-uc">Principio del daño (<em>Harm Principle</em>) y prioridad absoluta del Interés Superior del Niño por sobre creencias de los padres.</td>
+                <td class="only-eunacom">En Chile: en <strong>riesgo vital inminente</strong> actuar de inmediato para preservar la vida; en escenarios subagudos activar <strong>Comité de Ética (Ley 20.584)</strong> y <strong>Recurso de Protección</strong> judicial.</td>
+              </tr>
+              <tr>
+                <td><strong>Entrega de malas noticias</strong></td>
+                <td class="only-uc"><strong>Brouwer <em>Arch Dis Child</em> 2021 (<code>33127614</code>):</strong> evitar jerga, salas con desconocidos, demora y falta de seguimiento; aplicar <strong>SPIKES</strong> + expresar incertidumbre con honestidad.</td>
+                <td class="only-eunacom"><strong>Ley 20.584:</strong> obligación de entregar información veraz, oportuna y comprensible al paciente y su familia (y apoyo psicosocial/GES según patología, ej. GES 14 cáncer infantil).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="subcard txt-xs">
+          <strong>Referencias verificadas (PubMed &amp; Chile):</strong> Manual Pediatría UC 3ª Ed. (pp. 9–10, 29–48, 109, 544) · Leyes Chile N° 20.584, 21.372 (Ley Mila), 21.430, 20.418, 20.987, 21.120 · AAP PFCC <code>22291118</code>, <code>25548335</code> · Katz AAP Informed Consent &amp; Assent <code>27456510</code> · Kon Pediatric SDM <code>30385618</code> · Eaton Pediatric SDM Delphi 2022 <code>36217896</code> · Adams SDM <code>28562298</code> · Fiks SDM <code>22184653</code> · Brouwer Breaking Bad News 2021 <code>33127614</code> · Resnicow MI RCT <code>25825539</code> · Vallabhan MI <code>30348753</code> · Song Confidentiality <code>30396723</code> · Marks Confidentiality 2023 <code>36528361</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (Imp 6 · Relación Médico-Paciente-Familia)</div>
+          <div class="txt-xs txt-muted">Evalúa Ley Mila (21.372), permiso parental/asentimiento, conflicto ético vital, entrevista pediátrica y SPIKES.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pill tint-primary txt-primary mono" id="quizScoreText">0 / 5</span>
+          <button id="btnResetQuiz" type="button">Reiniciar</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card tint-warning box-tint stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-warning">📋 Comandos para registrar tus errores en la Bitácora</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btnTheme = document.getElementById('btnTheme');
+    btnTheme.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    function updateRecallStats() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(c => c.addEventListener('click', () => {
+      if (!document.body.classList.contains('recall-mode')) return;
+      c.classList.toggle('revealed');
+      updateRecallStats();
+    }));
+    btnRecall.addEventListener('click', () => {
+      document.body.classList.toggle('recall-mode');
+      const on = document.body.classList.contains('recall-mode');
+      btnRecall.classList.toggle('btn-active', on);
+      recallBanner.classList.toggle('hidden', !on);
+      updateRecallStats();
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecallStats(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecallStats(); });
+    updateRecallStats();
+
+    function calcRm() {
+      const age = document.getElementById('rmAge').value;
+      const sc = document.getElementById('rmCase').value;
+      const out = document.getElementById('rmOut');
+      let box = 'tint-primary';
+      const lines = [];
+
+      const ageMap = {
+        inf: 'Lactante (<2 a): permiso parental exclusivo; examinar en brazos de padres (corazón/pulmón antes de llanto, boca/oídos al final, UC p. 9).',
+        pre: 'Preescolar (2–5 a): permiso parental + información simple/lúdica al niño; no mentir sobre dolor; mostrar instrumentos antes.',
+        esc: 'Escolar (6–10 a): permiso parental + ASENTIMIENTO del niño (~≥7 a, AAP 27456510) + derecho a ser oído (Ley 21.430); examen céfalo-caudal con padres respetando pudor.',
+        ad1: 'Adolescente inicial (10–13 a): permiso parental + asentimiento fuerte; entrevista en 3 tiempos (siempre incluir espacio a solas); límite legal sexual/VIH <14 a.',
+        ad2: 'Adolescente (14–17 a): autonomía progresiva alta; entrevista en 3 tiempos con confidencialidad pactada al inicio; ≥14 a autonomía legal MAC (Ley 20.418) y test VIH (Ley 20.987).'
+      };
+      lines.push(`👤 <strong>Enfoque evolutivo:</strong> ${ageMap[age]}`);
+
+      if (sc === 'ctrl') {
+        box = 'tint-success';
+        lines.push('✅ <strong>PFCC (<code>22291118</code>) + SDM (<code>36217896</code>):</strong> Saludar y mirar al niño primero, indagar motivo de consulta de padres Y del menor, acordar plan comprensible y verificar dudas con <em>teach-back</em>.');
+      } else if (sc === 'mila') {
+        box = 'tint-success';
+        lines.push('🏥 <strong>LEY MILA (Ley N° 21.372 — modifica Art. 6° Ley 20.584):</strong> Garantizar <strong>acompañamiento permanente</strong> del padre, madre, cuidador o persona significativa durante hospitalización y atenciones ambulatorias, con trato digno y condiciones físicas adecuadas. Solo restringible ante <strong>peligro real</strong> para el paciente u otros.');
+      } else if (sc === 'bad') {
+        box = 'tint-warning';
+        lines.push('💬 <strong>PROTOCOLO SPIKES + Brouwer <em>Arch Dis Child</em> 2021 (<code>33127614</code>):</strong> Sala privada sin exceso de desconocidos, lenguaje llano sin jerga, "disparo de advertencia", validar emociones en silencio, comunicar incertidumbres con honestidad, acordar cómo informar al niño según edad y <strong>dejar agendada reunión de seguimiento</strong>.');
+      } else if (sc === 'refuse') {
+        box = 'tint-error';
+        lines.push('🚨 <strong>CONFLICTO ÉTICO CON RIESGO VITAL — INTERÉS SUPERIOR DEL NIÑO:</strong> Los padres dan permiso fiduciario, NO pueden exponer a su hijo a muerte o daño grave prevenible (<code>27456510</code>). Escuchar empáticamente sin hostilidad; si hay <strong>riesgo vital inmediato</strong> → tratar para salvar la vida y notificar Dirección/Tribunal; si es <strong>subagudo</strong> → Comité de Ética (Ley 20.584) + <strong>Recurso de Protección judicial</strong>.');
+      } else if (sc === 'vac') {
+        box = 'tint-warning';
+        lines.push('🤝 <strong>ENTREVISTA MOTIVACIONAL + SDM (<code>25825539</code>, <code>36217896</code>):</strong> Evitar confrontación/humillación; usar escucha reflexiva (OARS) para explorar temores específicos y ofrecer información clara basada en evidencia. En vacunas PNI obligatorias en Chile, si persiste rechazo tras consejería respetuosa, registrar en ficha, activar seguimiento APS/red protección según normativa MINSAL.');
+      } else {
+        if (age === 'ad2') {
+          box = 'tint-success';
+          lines.push('🔒 <strong>CONFIDENCIALIDAD PLENA ≥14 AÑOS (Leyes 20.418, 20.987 y 20.584):</strong> Acceso confidencial a MAC/PAE y test VIH autónomo (si VIH resulta POSITIVO → obligación legal informar representante + GES 18). Explicitar siempre los 3 límites de confidencialidad (suicidio, peligro vital/adicción grave, abuso).');
+        } else {
+          box = 'tint-error';
+          lines.push('⚠️ <strong>MENOR DE 14 AÑOS:</strong> Promover espacio de escucha segura, pero recordar límites legales en Chile: actividad sexual en &lt;14 a = Art. 362 CP (entregar PAE/atención sin negar ayuda + informar adulto responsable + denuncia Fiscalía) y test VIH en &lt;14 a requiere autorización de representante legal.');
+        }
+      }
+
+      out.className = `box-tint ${box} stack-sm txt-xs`;
+      out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Pauta del Triángulo Terapéutico</span><span class="pill mono">Ley 20.584 / 21.372 / 21.430</span></div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    document.querySelectorAll('#rmAge, #rmCase').forEach(el => el.addEventListener('change', calcRm));
+    calcRm();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Una niña de 4 años hospitalizada por neumonía requiere permanecer 4 días en sala de pediatría. El reglamento antiguo del servicio restringe las visitas de los padres a 2 horas diarias en la tarde y exige que se retiren durante los procedimientos de enfermería. La madre solicita quedarse las 24 horas acompañando a su hija. Según la legislación vigente en Chile, ¿cuál es la respuesta correcta?',
+        options: [
+          'Mantener el horario de 2 horas porque el reglamento interno del hospital prevalece sobre la solicitud familiar.',
+          'Garantizar el acompañamiento permanente de la madre, padre o persona significativa en todo momento durante la hospitalización y procedimientos (Ley N° 21.372 "Ley Mila", que modificó el Art. 6° de la Ley N° 20.584), brindándole trato digno y condiciones físicas adecuadas, pues solo puede restringirse ante un peligro real para el paciente u otros.',
+          'Autorizar solo a la madre biológica, prohibiendo que el padre o la abuela la reemplacen.',
+          'Permitir el acompañamiento diurno únicamente si firma una exención de responsabilidad legal.'
+        ],
+        correct: 1,
+        explain: 'Ley N° 21.372 ("Ley Mila", 2021) modificó el Art. 6° de la Ley N° 20.584 + AAP PFCC (PMID 22291118): todos los establecimientos públicos y privados deben permitir en todo momento el acompañamiento de NNA hospitalizados o en atenciones ambulatorias (padre, madre, cuidador o persona significativa), con trato digno y condiciones adecuadas; la única excepción legal es un peligro real para el propio paciente u otros.',
+        errEscenario: 'Hospital restringe visitas parentales a 2 horas diarias en nina de 4 anos hospitalizada',
+        errPerla: 'Ley Mila (Ley 21.372 / mod. Ley 20.584): acompanamiento permanente obligatorio de NNA (hospitalizado o ambulatorio) con trato digno; unica excepcion = peligro real'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un niño de 6 años llega a urgencia politraumatizado tras un atropello con shock hemorrágico clase IV y Hb 4,8 g/dL, con riesgo vital inminente. Sus padres, ambos conscientes y competentes, rechazan firmemente la transfusión de glóbulos rojos por motivos religiosos. ¿Cuál es la conducta ética y legalmente correcta en Chile?',
+        options: [
+          'Respetar la autonomía religiosa de los padres, no transfundir y documentar el rechazo firmado en la ficha clínica.',
+          'Esperar 24 horas a que el Comité de Ética Asistencial sesione antes de iniciar la transfusión.',
+          'Priorizar el Interés Superior del Niño y el derecho a la vida: explicar con respeto y empatía la situación crítica, transfundir de inmediato para salvar la vida del menor y notificar paralelamente a Dirección del hospital y Tribunal/autoridad judicial correspondiente.',
+          'Dar el alta voluntaria al niño bajo responsabilidad exclusiva de los padres.'
+        ],
+        correct: 2,
+        explain: 'AAP Informed Consent (Katz, PMID 27456510) + Ley 20.584 / Constitución y jurisprudencia chilena: los padres ejercen permiso fiduciario en favor del hijo, pero NO tienen facultad para rechazar una terapia vitalmente necesaria que exponga a un menor a muerte inminente. Ante urgencia vital inmediata se debe actuar para salvar la vida del niño con trato respetuoso hacia los padres, notificando en paralelo a Dirección y tribunales.',
+        errEscenario: 'Nino 6 anos con shock hemorragico vital cuyos padres rechazan transfusion por religion',
+        errPerla: 'Rechazo parental con riesgo vital inminente en NNA: prima el Interes Superior del Nino -> actuar/transfundir de inmediato con empatia y notificar Direccion/Tribunal'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Un escolar de 10 años debuta con leucemia linfoblástica aguda (confirmada por mielograma). Usted debe comunicar el diagnóstico a sus padres en el servicio de pediatría. Según el protocolo SPIKES y el estudio cualitativo de padres en Archives of Disease in Childhood (2021), ¿qué práctica optimiza la comunicación?',
+        options: [
+          'Reunir a todo el equipo de 10 personas (becados, internos y enfermeras) de pie al lado de la cama del niño para entregar todos los detalles histológicos y pronósticos de una sola vez.',
+          'Realizar la conversación en una sala privada, sentados, solo con los profesionales clave conocidos, explorar qué entienden primero, entregar la noticia sin jerga médica con "disparo de advertencia", validar emociones en silencio, transparentar incertidumbres, acordar cómo informar al niño de 10 años y dejar agendada una reunión de seguimiento.',
+          'Ocultarle completamente el diagnóstico al niño de 10 años diciéndole que solo tiene una "anemia pasajera" durante todo el tratamiento.',
+          'Entregarle el informe impreso del laboratorio a los padres para que lo lean tranquilos antes de hablar.'
+        ],
+        correct: 1,
+        explain: 'Brouwer Arch Dis Child 2021 (PMID 33127614) + SPIKES + AAP Katz (PMID 27456510): entre las 10 principales barreras reportadas por padres destacan el exceso de profesionales desconocidos, lenguaje técnico, falta de claridad/incertidumbres no verbalizadas, falta de seguimiento agendado y el temor sobre cómo decírselo al niño (un escolar de 10 años merece información honesta adaptada a su edad para construir confianza y asentimiento!).',
+        errEscenario: 'Comunicacion de diagnostico de leucemia aguda a padres de escolar de 10 anos',
+        errPerla: 'Malas noticias (SPIKES + Arch Dis Child 2021): sala privada sin desconocidos, sin jerga, validar emociones, acordar informacion adaptada al nino y agendar seguimiento'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'Al examinar en el box de APS a un lactante de 15 meses que viene a su control sano, el niño se aferra a su madre y comienza a lloriquear apenas usted se acerca con el bajalenguas y el otoscopio. ¿Cuál es la secuencia semiológica recomendada por el Manual de Pediatría UC?',
+        options: [
+          'Pedirle a la madre que salga del box para que el niño deje de llorar y acostarlo de inmediato en la camilla.',
+          'Comenzar por la boca y los oídos sujetándolo firmemente para "salir rápido de lo peor".',
+          'Acercarse paulatinamente hablando con voz calma a los padres mientras el niño permanece sentado en brazos de su madre, iniciar el examen tocando su mano/rodilla, auscultar tórax y corazón antes de que llore y dejar las maniobras molestas (otoscopía, cavidad oral y antropometría en infantómetro) para el final.',
+          'Diferir por completo el examen físico para el próximo control de los 18 meses.'
+        ],
+        correct: 2,
+        explain: 'Manual UC pp. 9–10 (Semiología Pediátrica): entre 7 y 24 meses predomina la ansiedad a extraños. Se debe examinar inicialmente en brazos/regazo de los padres, darse un tiempo de adaptación hablando suavemente, partir por áreas no amenazantes (mano/rodilla) y auscultación cardiopulmonar antes del llanto, dejando otoscopía, faringe y camilla/infantómetro para el final.',
+        errEscenario: 'Lactante 15 meses temeroso aferrado a su madre al inicio del examen fisico en control sano',
+        errPerla: 'Lactante 7-24m (UC p. 9-10): examinar en brazos de padres, iniciar por mano/rodilla y auscultacion cardiopulmonar antes de llanto; dejar oidos, boca e infantometro al final'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'En el marco bioético de la Academia Americana de Pediatría (Katz, Pediatrics 2016) y la Ley N° 21.430 en Chile, ¿cómo se define correctamente la participación de un niño de 9 años y sus padres frente a un procedimiento médico diagnóstico?',
+        options: [
+          'Los padres firman consentimiento informado y el niño no necesita explicación ni ser escuchado hasta los 18 años.',
+          'El niño de 9 años firma el consentimiento legal de forma autónoma sin necesidad de permiso parental.',
+          'Los padres otorgan el "permiso parental informado" (función fiduciaria por el bienestar del hijo) y se busca activamente el "asentimiento" del niño de 9 años entregándole información adaptada a su edad y respetando su derecho a ser oído.',
+          'Si el niño de 9 años rechaza cualquier examen vital, su negativa anula siempre el permiso parental.'
+        ],
+        correct: 2,
+        explain: 'AAP Informed Consent in Pediatric Practice (Katz, PMID 27456510) + Ley N° 21.430 Chile: en pediatría los padres otorgan permiso parental informado y, desde aproximadamente los 7 años, se solicita activamente el asentimiento del niño (explicación adaptada, validar dudas y escuchar su opinión). El disentimiento del niño pesa fuertemente en investigación/decisiones electivas, pero no anula intervenciones esenciales para su vida o salud grave.',
+        errEscenario: 'Rol de padres y escolar de 9 anos en la toma de decisiones sobre procedimiento diagnostico',
+        errPerla: 'Bioetica pediatrica (AAP Katz + Ley 21.430): padres = permiso parental informado; nino (~>=7 anos) = asentimiento + derecho a ser oido'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Amb" --subtema "Relacion medico paciente familia (AMB-41)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha AMB-41" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "AMB-41";
+  var SHEET_TITLE = "Relacion medico paciente familia";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

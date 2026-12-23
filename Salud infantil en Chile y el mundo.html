@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="AMB-42" />
+  <meta name="eunacom-area" content="Pediatría Ambulatoria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 49, 84, 106, 123–124, 341, 485, 730) · DEIS MINSAL / INE 2022–2024 · OMS / UN IGME 2024–2025 · ODS 3.2 · Transición Epidemiológica Chile" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AMB-42 · Salud Infantil en Chile y el Mundo — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); } .txt-error { color: var(--error); }
+    .txt-muted { color: var(--muted); } .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">AMB-42 · Imp 6</span>
+            <h1>Salud Infantil en Chile y el Mundo (Indicadores y Transición Epidemiológica)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Gral / Gral / Gral</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (pp. 49, 84, 106, 123–124, 341, 485, 730) · DEIS MINSAL / INE 2022–2024 · OMS / UN IGME 2024–2025 · ODS 3.2 · GES 2, 14, 19, 57–59</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fórmulas e Indicadores Clave</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Chile (DEIS/INE) vs Mundo (OMS)</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Transición, Políticas y Brechas</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Calculadora Indicadores + ODS 3.2</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave (DEIS MINSAL / INE + Manual UC pp. 49, 124, 730):</strong> Chile protagonizó una de las caídas más exitosas de mortalidad infantil del siglo XX (de &gt;120/1.000 NV en 1960 a <strong><span class="cloze">5,9–6,6 por 1.000 NV</span></strong> hoy, con <strong>~75% concentrado en el período neonatal</strong>), cumpliendo holgadamente las metas <strong>ODS 3.2</strong>. Sin embargo, vive una <strong>transición demográfica y epidemiológica extrema</strong>: <strong>fecundidad en mínimos históricos (TGF <span class="cloze">1,03</span>)</strong>, predominio de causas <strong>perinatales/congénitas en &lt;1 a</strong> y <strong>causas externas en 1–19 a</strong>, epidemia de <strong>obesidad escolar (50,9% JUNAEB)</strong>, carga de salud mental adolescente y brechas socioeconómicas persistentes en mortalidad posneonatal.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">TMI Chile (DEIS/INE)</div>
+            <div class="stat-val"><span class="cloze">5,9–6,6</span> / 1.000 NV</div>
+            <div class="txt-xs txt-muted">2022: 5,9 · 2023: 6,6 (UC p. 124: 5–6/1.000 NV)</div>
+          </div>
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Neonatal vs Posneonatal Chile</div>
+            <div class="stat-val">TMN <span class="cloze">~4,5</span> · TMPN <span class="cloze">~1,4</span></div>
+            <div class="txt-xs txt-muted">Neonatal = ~<span class="cloze">75%</span> TMI · Precoz (&lt;7 d) = 50,6% &lt;5 a</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Natalidad &amp; Fecundidad Chile</div>
+            <div class="stat-val">TGF <span class="cloze">1,03</span> · TBN <span class="cloze">7,7–8,7</span></div>
+            <div class="txt-xs txt-muted">2023: 1,16 / 8,7 · 2024 prov: 1,03 (reemplazo = 2,1!)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Causas Muerte &lt;1 a (Chile)</div>
+            <div class="stat-val">Perinat. <span class="cloze">~50%</span> · Malform. <span class="cloze">~39%</span></div>
+            <div class="txt-xs txt-muted">Suman ~88% · 1–19 a: <strong>causas externas</strong> (1ª)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Mundo UN IGME 2024–2025</div>
+            <div class="stat-val"><span class="cloze">4,9 mill.</span> &lt;5 a (<span class="cloze">37,4</span>‰)</div>
+            <div class="txt-xs txt-muted">Neonatal: <span class="cloze">2,3 mill.</span> (~47% de muertes &lt;5 a)</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">Metas ODS 3.2 (2030)</div>
+            <div class="stat-val">TMN ≤<span class="cloze">12</span> · &lt;5 a ≤<span class="cloze">25</span>‰</div>
+            <div class="txt-xs txt-muted">Por 1.000 NV · Chile cumple ambas ampliamente</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">Educación Materna (<code>34119000</code>)</div>
+            <div class="stat-val">-<span class="cloze">31,0%</span> mort. &lt;5 a</div>
+            <div class="txt-xs txt-muted">12 a escolaridad materna (-3,04%/año, <em>Lancet</em>)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Nueva Morbilidad Chile</div>
+            <div class="stat-val">Exceso peso <span class="cloze">50,9%</span></div>
+            <div class="txt-xs txt-muted">JUNAEB 2024 · LME 6 m: <span class="cloze">55,6%</span> (top 6 mundial)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">5 Claves de Oro para No Fallar en EUNACOM</div>
+          <div class="step-item"><span class="step-num">1</span><div class="txt-xs"><strong>Denominador SIEMPRE correcto:</strong> Todas las tasas de mortalidad infantil (TMI, TMN precoz/tardía, TMPN y &lt;5 a) usan <strong><span class="cloze">Nacidos Vivos (NV) × 1.000</span></strong> en el denominador — NUNCA población total! (La única que usa población total × 1.000 es la <strong>Tasa Bruta de Natalidad</strong>).</div></div>
+          <div class="step-item"><span class="step-num">2</span><div class="txt-xs"><strong>Identidad aditiva exacta:</strong> <strong><span class="cloze">TMI = TMN (&lt;28 d) + TMPN (28 d–11 m)</span></strong>, y <strong>TMN = Precoz (0–6 d) + Tardía (7–27 d)</strong>. A menor TMI de un país, <strong><span class="cloze">mayor proporción</span></strong> corresponde a mortalidad neonatal (~75% en Chile).</div></div>
+          <div class="step-item"><span class="step-num">3</span><div class="txt-xs"><strong>Qué refleja cada componente (Aguilera <code>32997709</code>):</strong> <strong>Neonatal</strong> depende de <span class="cloze">factores biológicos y atención obstétrico-neonatal</span> (peso al nacer, prematurez, malformaciones, UCI neo). <strong>Posneonatal</strong> refleja <strong><span class="cloze">determinantes sociales y ambientales</span></strong> (educación materna, pobreza, hacinamiento, infecciones).</div></div>
+          <div class="step-item"><span class="step-num">4</span><div class="txt-xs"><strong>Cambio de causas por edad en Chile:</strong> &lt;1 año = <strong><span class="cloze">afecciones perinatales + malformaciones congénitas</span></strong>; 1–14 años = <strong><span class="cloze">causas externas (tránsito, inmersión) + cáncer</span></strong>; 15–19 años = <strong>causas externas (&gt;<span class="cloze">50–60%</span>: tránsito, suicidio, agresiones)</strong>.</div></div>
+          <div class="step-item"><span class="step-num">5</span><div class="txt-xs"><strong>Chile vs Países de Bajos Ingresos:</strong> Mientras en el mundo aún matan neumonía, diarrea, malaria y desnutrición, en Chile predominan <strong>prematurez extrema (&lt;1.000 g), cardiopatías/anomalías congénitas, obesidad, salud mental y brechas comunales</strong> (<code>32730411</code>).</div></div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="sec-title txt-error">🚨 Banderas Rojas / Trampas Clásicas de Examen</div>
+          <ul>
+            <li><strong>Confundir denominador de TMI con población total o población &lt;1 año:</strong> En EUNACOM es la trampa #1 de Salud Pública: el denominador de TMI, TMN y TMPN son los <strong><span class="cloze">Nacidos Vivos (NV)</span></strong> del mismo período × 1.000!</li>
+            <li><strong>Decir que en Chile la primera causa de muerte en &lt;1 año son las infecciones respiratorias o diarrea:</strong> Falso hace décadas! Tras la transición epidemiológica son <strong>afecciones perinatales (~50%)</strong> y <strong>malformaciones congénitas (~39%)</strong>.</li>
+            <li><strong>Asumir que baja TMI nacional significa equidad territorial:</strong> Falso — estudios chilenos (<code>32730411</code>, <code>34751307</code>) muestran brechas intrarregionales marcadas (ej. Independencia 12,7‰ vs Las Condes/Vitacura) y persistencia de inequidad en <strong>mortalidad posneonatal</strong> (<code>32997709</code>).</li>
+            <li><strong>Confundir mortalidad perinatal con neonatal precoz:</strong> La <strong>mortalidad perinatal</strong> suma <strong><span class="cloze">mortinatos (≥22–28 sem) + defunciones neonatales precoces (0–6 días)</span></strong> sobre nacidos totales (vivos + mortinatos).</li>
+            <li><strong>Subestimar el impacto de la lactancia materna y educación materna global:</strong> Escalar LME evita <span class="cloze">~823.000 muertes infantiles/año</span> (Victora <em>Lancet</em> <code>26869575</code>) y 12 años de educación materna reduce <span class="cloze">31%</span> la mortalidad &lt;5 a (Balaj <em>Lancet</em> <code>34119000</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FÓRMULAS E INDICADORES CLAVE ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Diccionario de Fórmulas Demográficas y de Mortalidad Infantil (EUNACOM Bioestadística)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Indicador</th><th>Numerador</th><th>Denominador (× constante)</th><th>Valor Chile (DEIS/INE)</th><th>Interpretación Sanitaria</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>Tasa Mortalidad Infantil (TMI)</strong></td>
+                <td>Defunciones <strong>&lt;1 año</strong> (0–364 días)</td>
+                <td><strong><span class="cloze">Nacidos Vivos (NV)</span> × 1.000</strong></td>
+                <td><strong>5,9</strong> (2022) / <strong>6,6</strong> (2023)</td>
+                <td>Indicador trazador global de desarrollo socioeconómico y calidad del sistema de salud.</td>
+              </tr>
+              <tr>
+                <td><strong>Mortalidad Neonatal (TMN)</strong></td>
+                <td>Defunciones <strong>&lt;28 días</strong> (0–27 d)</td>
+                <td><strong>NV × 1.000</strong></td>
+                <td><strong>~4,5</strong> (~75% de TMI)</td>
+                <td>Refleja salud materna, control prenatal, prematurez, malformaciones y calidad de UCI neonatal.</td>
+              </tr>
+              <tr>
+                <td><strong>Neonatal Precoz / Tardía</strong></td>
+                <td>Precoz: <strong><span class="cloze">0–6 días</span></strong><br>Tardía: <strong><span class="cloze">7–27 días</span></strong></td>
+                <td><strong>NV × 1.000</strong></td>
+                <td>Precoz = <strong>50,6%</strong> de &lt;5 a (<code>32997709</code>)</td>
+                <td>Precoz = asfixia, prematurez extrema, malformaciones; Tardía = sepsis nosocomial/tardía, ECN.</td>
+              </tr>
+              <tr>
+                <td><strong>Mortalidad Posneonatal (TMPN)</strong></td>
+                <td>Defunciones <strong><span class="cloze">28 días a 11 meses</span></strong></td>
+                <td><strong>NV × 1.000</strong></td>
+                <td><strong>~1,4–1,5</strong> (~25% de TMI)</td>
+                <td><strong>Termómetro de inequidad social</strong>: ambiente, pobreza, educación materna, infecciones y SIDS.</td>
+              </tr>
+              <tr>
+                <td><strong>Mortalidad &lt;5 años (Niñez)</strong></td>
+                <td>Defunciones <strong>&lt;5 años</strong></td>
+                <td><strong>NV × 1.000</strong></td>
+                <td><strong>~4–7</strong> (ODS 3.2 ≤25)</td>
+                <td>Indicador central OMS/UNICEF para comparación internacional y Agenda 2030.</td>
+              </tr>
+              <tr>
+                <td><strong>Tasa Bruta Natalidad (TBN)</strong></td>
+                <td>Total Nacidos Vivos</td>
+                <td><strong><span class="cloze">Población total</span> × 1.000</strong></td>
+                <td><strong>9,6</strong> (2022) → <strong>8,7</strong> (2023) → <strong>~7,7</strong> (2024)</td>
+                <td>Mide velocidad de recambio poblacional; desplome acelerado en Chile.</td>
+              </tr>
+              <tr>
+                <td><strong>Tasa Global Fecundidad (TGF)</strong></td>
+                <td>Suma tasas específicas fecundidad 15–49 a</td>
+                <td><strong>Hijos promedio / mujer</strong></td>
+                <td><strong>1,16</strong> (2023) → <strong><span class="cloze">1,03</span></strong> (2024 prov.)</td>
+                <td>Muy bajo nivel de reemplazo (<strong><span class="cloze">2,1</span></strong>) → envejecimiento poblacional y menor cohorte pediátrica.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CHILE VS MUNDO ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Perfil Comparado: Salud Infantil en Chile (DEIS/INE) vs Mundo (OMS / UN IGME 2024–2025)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Dimensión</th><th>Chile (DEIS / INE / JUNAEB / UC)</th><th>Mundo (OMS / UNICEF UN IGME 2024–2025)</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>Mortalidad &lt;5 años y Neonatal</strong></td>
+                <td>TMI <strong>5,9–6,6‰</strong>; TMN <strong>~4,5‰</strong>; &lt;5 a ~4–7‰ (entre las más bajas de América junto a Canadá/Cuba). Cumple <strong>ODS 3.2</strong>.</td>
+                <td><strong>4,8–4,9 millones</strong> muertes &lt;5 a/año (<strong>37,4‰</strong> en 2024); <strong>2,3 millones neonatales (~47%)</strong>. Concentradas en África Subsahariana y Asia Meridional (<code>38492579</code>, <code>24853593</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Principales causas de muerte &lt;1 año</strong></td>
+                <td>1° <strong>Afecciones perinatales (~49–50%)</strong> (prematurez extrema &lt;1.000 g); 2° <strong>Malformaciones congénitas (~38–39%)</strong> (cardiopatías <span class="cloze">8‰ NV</span>, GES 2, UC p. 485).</td>
+                <td>Complicaciones parto prematuro (1ª), eventos intraparto/asfixia, sepsis neonatal, <strong>neumonía</strong>, <strong>diarrea</strong> (&gt;500.000/a, UC p. 341), <strong>malaria</strong> y <span class="cloze">desnutrición subyacente (~45%)</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Causas de muerte 1–19 años</strong></td>
+                <td>1° <strong>Causas externas</strong> (tránsito, inmersión, quemaduras en 1–14 a; &gt;50–60% en 15–19 a con <strong>tránsito + suicidio</strong>); 2° Tumores/cáncer (GES 14).</td>
+                <td>En países de bajos ingresos persisten infecciones + lesiones; en ingresos medios/altos predominan lesiones viales, suicidio y neoplasias.</td>
+              </tr>
+              <tr>
+                <td><strong>Estado nutricional infantil</strong></td>
+                <td>Desnutrición infantil prácticamente erradicada (&lt;1–5% según definición); <strong>epidemia de exceso de peso: 50,9% escolares</strong> (JUNAEB 2024–2025; pico 5° básico ~60%).</td>
+                <td><strong>Doble carga de malnutrición (<em>Lancet</em> 2024 <code>38432237</code>):</strong> obesidad ya supera a delgadez en 63–67% de países, mientras desnutrición aguda/crónica persiste en Sur de Asia y África.</td>
+              </tr>
+              <tr>
+                <td><strong>Lactancia y Vacunación</strong></td>
+                <td><strong>LME 6° mes = 55,6%</strong> (sector público 2022, top 6 mundial, UC p. 84); PNI gratuito y universal + <strong>Nirsevimab VRS</strong> (cobertura histórica).</td>
+                <td>Solo <strong>~37–48%</strong> LME 6 m en países de ingresos bajos/medios (<code>26869575</code>); brechas de vacunación post-pandemia generan reemergencia de sarampión y coqueluche.</td>
+              </tr>
+              <tr>
+                <td><strong>Natalidad y Estructura Familiar</strong></td>
+                <td><strong>TGF 1,03 (2024)</strong>, nacimientos cayeron de ~250.000 (2010) a 174.067 (2023) y menos en 2024; maternidad postergada (30–34 a) y caída marcada de embarazo adolescente.</td>
+                <td>Fecundidad global ~2,2–2,3 (alta heterogeneidad: &gt;4 en África Subsahariana vs &lt;1,3 en Asia Oriental, Europa y Cono Sur).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRANSICIÓN, POLÍTICAS Y BRECHAS ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Historia de Éxito en Chile: Políticas Públicas que Redujeron la TMI &gt;95% (<code>34751307</code>, <code>32997709</code>)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="fw-bold txt-success">1950–1980: Combate a Infecciones y Desnutrición</div>
+            <ul>
+              <li>Creación del <strong>SNS (1952)</strong> y APS universal.</li>
+              <li><strong>PNAC (leche gratuita)</strong> + CONIN (erradicación desnutrición grave).</li>
+              <li>Agua potable y alcantarillado urbano (&gt;98%).</li>
+              <li><strong>PNI (1978)</strong> y expansión de control prenatal + parto profesional (&gt;99%).</li>
+            </ul>
+          </div>
+          <div class="subcard tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="fw-bold txt-primary">1990–2015: Tecnología Neonatal, IRA y GES</div>
+            <ul>
+              <li><strong>Programa IRA / Salas IRA (1990)</strong> → desplome mortalidad posneonatal por neumonía.</li>
+              <li><strong>Fortificación harina con ácido fólico (<span class="cloze">2000</span>)</strong> → caída <span class="cloze">~50%</span> defectos tubo neural (GES 9).</li>
+              <li><strong>GES/AUGE (2005):</strong> Cardiopatías congénitas (<strong><span class="cloze">GES 2</span></strong>), Prematurez (<strong><span class="cloze">GES 57/58/59</span></strong>), IRA (<strong><span class="cloze">GES 19</span></strong>), Cáncer &lt;15 a (<strong><span class="cloze">GES 14</span></strong>).</li>
+              <li><strong>Chile Crece Contigo (2007)</strong> + Postnatal 6 meses (2011) → LME 6 m a 55,6%.</li>
+            </ul>
+          </div>
+          <div class="subcard tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="fw-bold txt-warning">2016–2026: Nueva Morbilidad e Innovación</div>
+            <ul>
+              <li><strong>Ley 20.606 (2016):</strong> etiquetado sellos (reducción causal exceso peso, <em>Lancet</em> 2026 <code>42276088</code>).</li>
+              <li><strong>Nirsevimab universal VRS (2024–2026)</strong> + PCV20 + Pesquisa Neonatal Ampliada (NT 251).</li>
+              <li><strong>Ley 21.430 / Mejor Niñez / GES 86</strong> (protección integral niñez).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Brechas Pendientes y Determinantes Sociales (Chile y Global)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-error">Desigualdades Persistentes en Chile (<code>32997709</code>, <code>32730411</code>)</div>
+            <ul>
+              <li><strong>Estancamiento de la TMN:</strong> aumento de nacidos vivos extremos <strong>&lt;1.000 g</strong> (sobrevida límite) y postergación de maternidad (&gt;35 a → mayor riesgo cromosomopatías y prematurez).</li>
+              <li><strong>Brechas comunales ocultas bajo el promedio:</strong> en la RM, comunas vulnerables duplican la TMI y mortalidad infantil tardía frente a comunas de altos ingresos (Independencia 12,7‰ vs Las Condes/Vitacura <code>32730411</code>).</li>
+              <li><strong>Equidad posneonatal:</strong> aunque la brecha por escolaridad materna disminuyó gracias al acceso universal, las variables sociales siguen dominando la mortalidad entre 28 días y 11 meses (<code>32997709</code>).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Palancas Globales de Mayor Impacto (<em>Lancet</em>)</div>
+            <ul>
+              <li><strong>Cobertura universal del parto y RN (Every Newborn <code>24853600</code>):</strong> evitaría hasta <strong><span class="cloze">71%</span></strong> de las muertes neonatales mundiales.</li>
+              <li><strong>Educación parental (Balaj <em>Lancet</em> 2021 <code>34119000</code>, 300 estudios / 92 países):</strong> 12 años de educación materna reducen la mortalidad &lt;5 a en <strong>31,0%</strong> (y paterna en <strong>17,3%</strong>), incluso ajustando por ingresos!</li>
+              <li><strong>Lactancia materna universal (Victora <em>Lancet</em> <code>26869575</code>):</strong> la intervención preventiva aislada más costo-efectiva para supervivencia infantil.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CALCULADORA INTERACTIVA ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Calculadora de Indicadores Infantiles (TMI / TMN / TMPN / &lt;5 a / TBN) y Diagnóstico Epidemiológico</div>
+        <p class="txt-xs txt-muted">Ingresa los datos vitales anuales de una comuna o país (precargado con cifras aproximadas de Chile 2022–2023) para calcular automáticamente las tasas y evaluar cumplimiento ODS 3.2.</p>
+
+        <div class="grid grid-3">
+          <div class="subcard">
+            <label class="txt-xs fw-bold" for="indPop">Población total (habitantes)</label>
+            <input type="number" id="indPop" value="19800000" min="1000" step="1000" />
+          </div>
+          <div class="subcard">
+            <label class="txt-xs fw-bold" for="indNV">Nacidos vivos (NV) en el año</label>
+            <input type="number" id="indNV" value="189303" min="1" step="10" />
+          </div>
+          <div class="subcard">
+            <label class="txt-xs fw-bold" for="indNeoP">Defunciones 0–6 días (Neo precoz)</label>
+            <input type="number" id="indNeoP" value="650" min="0" />
+          </div>
+          <div class="subcard">
+            <label class="txt-xs fw-bold" for="indNeoT">Defunciones 7–27 días (Neo tardía)</label>
+            <input type="number" id="indNeoT" value="202" min="0" />
+          </div>
+          <div class="subcard">
+            <label class="txt-xs fw-bold" for="indPos">Defunciones 28 d–11 m (Posneonatal)</label>
+            <input type="number" id="indPos" value="265" min="0" />
+          </div>
+          <div class="subcard">
+            <label class="txt-xs fw-bold" for="ind14">Defunciones 1–4 años</label>
+            <input type="number" id="ind14" value="180" min="0" />
+          </div>
+        </div>
+
+        <div id="indOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Pediatría UC / OMS vs DEIS MINSAL / EUNACOM v3</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Dimensión</th><th class="only-uc">Manual Pediatría UC / OMS Global</th><th class="only-eunacom">DEIS MINSAL / INE / EUNACOM v3</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>Cifra de Mortalidad Infantil en Chile</strong></td>
+                <td class="only-uc">Manual UC p. 124 cita rango de referencia: TMI <strong>5–6/1.000 NV</strong>, con <strong>4–5/1.000 NV</strong> neonatales.</td>
+                <td class="only-eunacom"><strong>DEIS / INE consolidado:</strong> 2022 = <strong>5,9‰</strong> (TMN 4,5‰; TMPN ~1,4‰); 2023 provisional = <strong>6,6‰</strong> (1.147–1.149 defunciones / 174.067 NV).</td>
+              </tr>
+              <tr>
+                <td><strong>Causas neonatales globales vs Chile</strong></td>
+                <td class="only-uc">Manual UC p. 124 (países en desarrollo): 1° partos prematuros (25%), 2° infecciones (25%), 3° asfixia.</td>
+                <td class="only-eunacom"><strong>DEIS Chile (&lt;1 año):</strong> 1° <strong>afecciones perinatales (~49–50%)</strong>, 2° <strong>malformaciones congénitas (~38–39%)</strong>; asfixia e infecciones han caído drásticamente, pero prematurez extrema &lt;1.000 g sube.</td>
+              </tr>
+              <tr>
+                <td><strong>Tendencia demográfica (Natalidad / TGF)</strong></td>
+                <td class="only-uc">Nivel de reemplazo poblacional teórico = <strong>2,1 hijos/mujer</strong>.</td>
+                <td class="only-eunacom"><strong>INE 2023–2024:</strong> Chile cayó a <strong>TGF 1,16 (2023) → 1,03 (2024 prov.)</strong> y TBN 8,7 → ~7,7‰ (una de las fecundidades más bajas del mundo).</td>
+              </tr>
+              <tr>
+                <td><strong>Metas globales ODS 3.2 vs prioridad local</strong></td>
+                <td class="only-uc"><strong>OMS/ONU Agenda 2030:</strong> neonatal ≤12‰ y &lt;5 a ≤25‰ (foco mundial aún en África Subsahariana y Asia Meridional, 4,9 millones/a).</td>
+                <td class="only-eunacom">Chile ya superó ODS 3.2; su agenda 2026–2030 se enfoca en <strong>reducir inequidad posneonatal comunal</strong>, frenar <strong>obesidad escolar (50,9% JUNAEB)</strong>, salud mental adolescente y prematurez extrema.</td>
+              </tr>
+              <tr>
+                <td><strong>Definición de tasas en examen</strong></td>
+                <td class="only-uc">Bioestadística clínica OMS: tasas de mortalidad infantil sobre NV × 1.000.</td>
+                <td class="only-eunacom"><strong>EUNACOM Salud Pública:</strong> distingue con rigor <strong>TMI = TMN + TMPN</strong> (denominador NV), <strong>TBN</strong> (denominador población total) y <strong>mortalidad perinatal</strong> (mortinatos + &lt;7 d).</td>
+              </tr>
+              <tr>
+                <td><strong>Transición epidemiológica pediátrica</strong></td>
+                <td class="only-uc">Manual UC p. 49: rol creciente de enfermedades genéticas/malformativas y crónicas (NANEAS) en hospitalizados pediátricos.</td>
+                <td class="only-eunacom"><strong>Perfil v3 ASOFAMECH:</strong> incorpora obesidad manejo completo, TEA/neurodesarrollo, salud mental infanto-juvenil y causas externas como ejes prioritarios del médico general.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="subcard txt-xs">
+          <strong>Referencias verificadas (PubMed &amp; Chile):</strong> Manual Pediatría UC 3ª Ed. (pp. 49, 84, 106, 123–124, 341, 485, 730) · DEIS MINSAL / INE Estadísticas Vitales 2022–2024 · JUNAEB Mapa Nutricional 2024–2025 · OMS / UNICEF UN IGME 2024–2025 · Aguilera Chile 1990–2016 <em>PLoS One</em> 2020 <code>32997709</code> · Llorca-Jaña Chile 1909–2017 <em>Rev Med Chil</em> 2021 <code>34751307</code> · González RM Chile <code>32730411</code> · Balaj Parental Education <em>Lancet</em> 2021 <code>34119000</code> · Azevedo Under-5 Mortality <em>Lancet</em> 2024 <code>38492579</code> · Lawn Every Newborn <em>Lancet</em> <code>24853593</code> · Dickson Every Newborn <code>24853600</code> · Blencowe <em>Lancet</em> 2024 <code>39510109</code> · Victora Breastfeeding <em>Lancet</em> 2016 <code>26869575</code> · NCD-RisC <em>Lancet</em> 2024 <code>38432237</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos / Epidemiológicos Calibrados (Imp 6 · Salud Infantil Chile y Mundo)</div>
+          <div class="txt-xs txt-muted">Evalúa cálculo exacto de TMI/TMN/TMPN, transición epidemiológica, causas de muerte por edad, ODS 3.2 y determinantes sociales.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pill tint-primary txt-primary mono" id="quizScoreText">0 / 5</span>
+          <button id="btnResetQuiz" type="button">Reiniciar</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card tint-warning box-tint stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-warning">📋 Comandos para registrar tus errores en la Bitácora</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btnTheme = document.getElementById('btnTheme');
+    btnTheme.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    function updateRecallStats() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(c => c.addEventListener('click', () => {
+      if (!document.body.classList.contains('recall-mode')) return;
+      c.classList.toggle('revealed');
+      updateRecallStats();
+    }));
+    btnRecall.addEventListener('click', () => {
+      document.body.classList.toggle('recall-mode');
+      const on = document.body.classList.contains('recall-mode');
+      btnRecall.classList.toggle('btn-active', on);
+      recallBanner.classList.toggle('hidden', !on);
+      updateRecallStats();
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecallStats(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecallStats(); });
+    updateRecallStats();
+
+    function calcInd() {
+      const pop = Math.max(1, parseFloat(document.getElementById('indPop').value) || 1);
+      const nv = Math.max(1, parseFloat(document.getElementById('indNV').value) || 1);
+      const np = Math.max(0, parseFloat(document.getElementById('indNeoP').value) || 0);
+      const nt = Math.max(0, parseFloat(document.getElementById('indNeoT').value) || 0);
+      const pos = Math.max(0, parseFloat(document.getElementById('indPos').value) || 0);
+      const d14 = Math.max(0, parseFloat(document.getElementById('ind14').value) || 0);
+
+      const neo = np + nt;
+      const inf = neo + pos;
+      const u5 = inf + d14;
+
+      const tmi = (inf / nv) * 1000;
+      const tmn = (neo / nv) * 1000;
+      const tmnp = (np / nv) * 1000;
+      const tmnt = (nt / nv) * 1000;
+      const tmpn = (pos / nv) * 1000;
+      const tu5 = (u5 / nv) * 1000;
+      const tbn = (nv / pop) * 1000;
+      const pctNeo = inf > 0 ? (neo / inf) * 100 : 0;
+
+      const odsNeo = tmn <= 12;
+      const odsU5 = tu5 <= 25;
+      const box = (odsNeo && odsU5) ? 'tint-success' : 'tint-warning';
+      const fase = pctNeo >= 60 && tmi < 12
+        ? 'Transición epidemiológica AVANZADA (patrón Chile/países desarrollados): predomina mortalidad neonatal (causas perinatales y malformaciones congénitas).'
+        : 'Transición INCOMPLETA o rezago social: proporción relevante de mortalidad posneonatal/niñez (sensible a saneamiento, vacunas, IRA/diarrea y educación materna).';
+
+      const out = document.getElementById('indOut');
+      out.className = `box-tint ${box} stack-sm txt-xs`;
+      out.innerHTML = `
+        <div class="row-between"><span class="fw-bold txt-sm">Resultados Calculados (Denominador = ${nv.toLocaleString('es-CL')} NV)</span><span class="pill mono">ODS 3.2: ${odsNeo && odsU5 ? 'CUMPLE' : 'NO CUMPLE'}</span></div>
+        <div class="grid grid-4">
+          <div class="stat-tile"><div class="txt-muted">TMI (&lt;1 a)</div><div class="stat-val txt-primary">${tmi.toFixed(2)} ‰</div></div>
+          <div class="stat-tile"><div class="txt-muted">TMN (&lt;28 d)</div><div class="stat-val">${tmn.toFixed(2)} ‰ (${pctNeo.toFixed(0)}%)</div></div>
+          <div class="stat-tile"><div class="txt-muted">TMPN (28 d–11 m)</div><div class="stat-val">${tmpn.toFixed(2)} ‰</div></div>
+          <div class="stat-tile"><div class="txt-muted">Mort. &lt;5 años</div><div class="stat-val">${tu5.toFixed(2)} ‰</div></div>
+        </div>
+        <ul>
+          <li><strong>Desglose neonatal:</strong> Precoz (0–6 d) = <strong>${tmnp.toFixed(2)}‰</strong> · Tardía (7–27 d) = <strong>${tmnt.toFixed(2)}‰</strong> · <strong>TBN</strong> = <strong>${tbn.toFixed(2)}</strong> / 1.000 hab.</li>
+          <li><strong>Metas ODS 3.2 (2030):</strong> Neonatal ≤12‰ (<strong>${odsNeo ? '✓ Cumple' : '✗ Supera'}</strong>) · Menores 5 años ≤25‰ (<strong>${odsU5 ? '✓ Cumple' : '✗ Supera'}</strong>).</li>
+          <li><strong>Lectura epidemiológica:</strong> ${fase}</li>
+        </ul>`;
+    }
+
+    document.querySelectorAll('#indPop, #indNV, #indNeoP, #indNeoT, #indPos, #ind14').forEach(el => {
+      el.addEventListener('input', calcInd);
+    });
+    calcInd();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'En una región de Chile de 500.000 habitantes nacieron 5.000 niños vivos en un año. Durante ese mismo año fallecieron 16 recién nacidos entre 0–6 días, 6 entre 7–27 días y 8 lactantes entre 28 días y 11 meses. ¿Cuál es la Tasa de Mortalidad Infantil (TMI) y qué porcentaje corresponde a mortalidad neonatal?',
+        options: [
+          'TMI = 0,06 por 1.000 hab.; neonatal = 50%.',
+          'TMI = 6,0 por 1.000 nacidos vivos (30 / 5.000 × 1.000); mortalidad neonatal = 4,4 por 1.000 NV (73,3% de la TMI) y posneonatal = 1,6 por 1.000 NV.',
+          'TMI = 4,4 por 1.000 nacidos vivos; posneonatal = 1,6 por 1.000 NV.',
+          'TMI = 30 por 1.000 nacidos vivos; neonatal = 22%.'
+        ],
+        correct: 1,
+        explain: 'Fórmula clásica EUNACOM: el denominador de TMI, TMN y TMPN son SIEMPRE los Nacidos Vivos (5.000 NV × 1.000), NO los 500.000 habitantes! Defunciones <1 año = 16 + 6 + 8 = 30 → TMI = (30/5.000)×1.000 = 6,0‰. Neonatal (<28 d) = 22 → TMN = 4,4‰ (22/30 = 73,3%). Posneonatal = 8 → TMPN = 1,6‰. TMI = TMN + TMPN (4,4 + 1,6 = 6,0‰).',
+        errEscenario: 'Calculo de TMI, TMN y TMPN con 500.000 hab, 5.000 NV y 30 muertes <1 ano (22 neo + 8 posneo)',
+        errPerla: 'Denominador TMI/TMN/TMPN = Nacidos Vivos x 1.000 (NUNCA poblacion total!); TMI = TMN + TMPN; en Chile ~75% es neonatal'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Al analizar la mortalidad en menores de 1 año en Chile según los registros oficiales DEIS/INE, ¿cuáles son las DOS principales causas de muerte actuales (que concentran casi el 90% del total) y cuál es la primera causa entre los 1 y 19 años?',
+        options: [
+          'En <1 año: neumonía y diarrea aguda; en 1–19 años: cardiopatías congénitas.',
+          'En <1 año: afecciones originadas en el período perinatal (~49–50%) y malformaciones congénitas (~38–39%); en 1–19 años: causas externas (accidentes de tránsito, inmersión, y suicidio/agresiones en adolescentes).',
+          'En <1 año: síndrome de muerte súbita y desnutrición; en 1–19 años: infecciones meningocócicas.',
+          'En <1 año: cáncer infantil y accidentes domésticos; en 1–19 años: diabetes mellitus.'
+        ],
+        correct: 1,
+        explain: 'DEIS MINSAL / INE 2022–2024 + Aguilera PLoS One (PMID 32997709) + Manual UC p. 730: tras completar la transición epidemiológica, en Chile <1 año mueren principalmente por afecciones perinatales (~49–50%, lideradas por prematurez extrema) y malformaciones congénitas (~38–39%, cardiopatías/DTN). Desde el 1er año hasta los 19 años la 1ª causa absoluta son las causas externas (tránsito, ahogamiento y suicidio en 15–19 a).',
+        errEscenario: 'Principales causas de muerte en Chile en <1 ano vs 1-19 anos segun DEIS',
+        errPerla: 'Chile DEIS: <1 ano = afecciones perinatales (~50%) + malformaciones congenitas (~39%); 1-19 anos = causas externas (transito, inmersion, suicidio)'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Un equipo de salud municipal compara dos comunas vecinas de la Región Metropolitana: la Comuna A tiene TMI 4,5‰ (TMN 3,9‰, TMPN 0,6‰) y la Comuna B tiene TMI 9,2‰ (TMN 5,2‰, TMPN 4,0‰). ¿Qué componente explica proporcionalmente mejor la brecha socioeconómica y sobre qué determinantes es más sensible intervenir?',
+        options: [
+          'La mortalidad neonatal precoz es el único componente sensible a determinantes sociales y pobreza.',
+          'La mortalidad posneonatal (TMPN: 4,0‰ vs 0,6‰, casi 7 veces mayor) es el componente más sensible a determinantes sociales y ambientales (escolaridad materna, hacinamiento, calidad de vivienda, acceso APS, lactancia, prevención de infecciones/accidentes), tal como demuestran los estudios de inequidad en Chile.',
+          'La diferencia se debe exclusivamente a variaciones genéticas entre comunas y no es modificable desde APS.',
+          'La Comuna B solo requiere aumentar camas de cirugía cardíaca neonatal sin intervenir en APS ni determinantes sociales.'
+        ],
+        correct: 1,
+        explain: 'Aguilera PLoS One 2020 (PMID 32997709) + González RM Chile (PMID 32730411) + Balaj Lancet 2021 (PMID 34119000): mientras la mortalidad neonatal depende sobre todo del peso al nacer, edad gestacional, malformaciones y UCI neonatal, la mortalidad posneonatal (28 d–11 m) es el reflejo más directo de la inequidad social y ambiental, siendo el tramo donde la educación materna y la APS tienen mayor impacto protector.',
+        errEscenario: 'Comparacion de dos comunas de la RM con brecha marcada en mortalidad posneonatal',
+        errPerla: 'Neonatal = biologico/obstetrico-UCI; Posneonatal (28d-11m) = termometro mas sensible de inequidad social, educacion materna y acceso a APS'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Respecto a las metas de los Objetivos de Desarrollo Sostenible (ODS 3.2 para 2030) y la situación mundial según UN IGME (OMS/UNICEF 2024–2025), ¿cuál aseveración es CORRECTA?',
+        options: [
+          'El ODS 3.2 fija metas de mortalidad neonatal ≤25‰ y <5 años ≤50‰, y Chile aún no las cumple.',
+          'El ODS 3.2 establece reducir la mortalidad neonatal a ≤12‰ y la mortalidad <5 años a ≤25‰; en el mundo aún mueren ~4,9 millones de menores de 5 años al año (37,4‰, siendo ~47% neonatales), mientras Chile cumple ampliamente ambas metas.',
+          'A nivel global las muertes neonatales representan menos del 10% de las muertes en menores de 5 años.',
+          'El ODS 3.2 solo aplica a países de altos ingresos y no incluye indicadores neonatales.'
+        ],
+        correct: 1,
+        explain: 'OMS / UNICEF UN IGME 2024–2025 + Azevedo Lancet 2024 (PMID 38492579) + Lawn Every Newborn (PMID 24853593): el ODS 3.2 exige para 2030 una TMN ≤12/1.000 NV y mortalidad <5 años ≤25/1.000 NV. En 2024 murieron ~4,9 millones de <5 años globalmente (37,4‰), de los cuales 2,3 millones (~47%) fueron recién nacidos. Chile (TMN ~4,5‰, <5 a ~4–7‰) supera ampliamente el umbral ODS 3.2.',
+        errEscenario: 'Metas ODS 3.2 y panorama global de mortalidad infantil segun OMS / UN IGME',
+        errPerla: 'ODS 3.2 (2030): TMN <=12/1.000 NV y <5 anos <=25/1.000 NV; global ~4,9 millones/a (37,4‰, ~47% neonatales); Chile cumple holgadamente'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Un informe demográfico del INE muestra que en Chile la Tasa Global de Fecundidad (TGF) cayó a 1,16 en 2023 y ~1,03 hijos/mujer en 2024, y simultáneamente el Mapa Nutricional JUNAEB 2024–2025 reporta 50,9% de malnutrición por exceso en escolares. ¿Qué implicancia sanitaria tiene este fenómeno para la pediatría chilena actual?',
+        options: [
+          'Significa que ya no se requieren controles sanos ni programas de vacunación infantil en Chile.',
+          'Refleja una transición demográfica y epidemiológica avanzada: cohortes infantiles más pequeñas pero con madres de mayor edad (más prematurez y cromosomopatías) y alta carga de "nueva morbilidad" (obesidad escolar >50%, NANEAS, salud mental y conductas de riesgo), exigiendo reorientar la pediatría hacia calidad de vida, promoción precoz y seguimiento crónico.',
+          'La TGF de 1,03 supera el nivel de reemplazo poblacional (0,8), por lo que la población infantil crecerá rápidamente.',
+          'La obesidad escolar en Chile es menor al 15% y se concentra solo en colegios particulares de Santiago.'
+        ],
+        correct: 1,
+        explain: 'INE 2023–2024 + JUNAEB 2024–2025 + Manual UC pp. 49, 106 + NCD-RisC Lancet 2024 (PMID 38432237): una TGF de 1,03 (muy por debajo del reemplazo de 2,1) junto a maternidad más tardía (30–34 a) y 50,9% de exceso de peso escolar (más alto en 5° básico, sur de Chile y sectores vulnerables) marca la "nueva morbilidad" pediátrica: menos nacimientos pero mayor complejidad perinatal, enfermedades crónicas, neurodesarrollo y salud mental.',
+        errEscenario: 'Interpretacion sanitaria de TGF 1,03 (INE) y 50,9% exceso peso escolar (JUNAEB) en Chile',
+        errPerla: 'Chile 2024: TGF ~1,03 (reemplazo = 2,1) + 50,9% exceso peso JUNAEB -> nueva morbilidad pediatrica (obesidad, NANEAS, salud mental, prematurez extrema)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Amb" --subtema "Salud infantil Chile y el mundo (AMB-42)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha AMB-42" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "AMB-42";
+  var SHEET_TITLE = "Salud infantil en Chile y el mundo";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

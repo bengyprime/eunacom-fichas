@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-b4516087";
+const CACHE_NAME = "eunacom-fichas-v2-9aa3326a";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -48,6 +48,12 @@ const PRECACHE_URLS = [
   "./Supervision%20de%20salud%20del%20preescolar.html",
   "./Supervision%20de%20salud%20del%20escolar.html",
   "./Supervision%20de%20salud%20del%20adolescente.html",
+  "./Prevencion%20de%20accidentes.html",
+  "./Prevencion%20de%20maltrato%20y%20abuso%20infantil.html",
+  "./Prevencion%20de%20conductas%20de%20riesgo.html",
+  "./Promocion%20de%20salud%20y%20estilos%20de%20vida%20saludables.html",
+  "./Relacion%20medico%20paciente%20familia.html",
+  "./Salud%20infantil%20en%20Chile%20y%20el%20mundo.html",
   "./Antropometria%20en%20la%20edad%20pediatrica.html",
   "./Mantencion%20GyO%20Trampas%20EUNACOM.html",
   "./Asma%20bronquial.html",

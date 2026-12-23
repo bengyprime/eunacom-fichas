@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="AMB-39" />
+  <meta name="eunacom-area" content="Pediatría Ambulatoria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 29–48, 637–663) · SENDA 15° ENPE 2023 · CRAFFT / SBIRT · Pantallas JAMA 2025 · Vapeo JAMA 2024 · AAP 2025 MAC · GES 18, 34, 53, 86" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AMB-39 · Prevención de Conductas de Riesgo — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); } .txt-error { color: var(--error); }
+    .txt-muted { color: var(--muted); } .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">AMB-39 · Imp 6</span>
+            <h1>Prevención de Conductas de Riesgo (Sustancias, Pantallas y Sexualidad)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Gral / Gral / Gral</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (pp. 29–48, 637–663) · SENDA 15° ENPE 2023 · CRAFFT / SBIRT · Pantallas JAMA 2025 · Vapeo JAMA 2024 · AAP 2025 MAC · GES 18, 34, 53, 86</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Neurobiología y SENDA Chile</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Sustancias, Vapeo y CRAFFT</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Pantallas, Sexualidad y SBIRT</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor CRAFFT + Riesgo Integral</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto clave (Manual UC pp. 647–655 + SENDA 2023):</strong> La <strong><span class="cloze">corteza prefrontal</span></strong> madura recién cerca de los <strong><span class="cloze">25 años</span></strong>, mientras el sistema límbico/recompensa está hiperactivo → explica la tendencia a tomar riesgos y el <strong>clustering (agrupación)</strong> de conductas (sustancias + sexo sin protección + accidentes viales + uso adictivo de pantallas + autolesión). En la adolescencia <strong>todo consumo de alcohol o drogas es de riesgo</strong> (UC p. 650). La prevención combina <strong>refuerzo de factores protectores</strong>, tamizaje confidencial anual (<strong>HEADDSSS + CRAFFT</strong>), intervención motivacional <strong>SBIRT</strong> y acceso oportuno a <strong>GES N° 53</strong>, <strong>GES N° 34</strong> y <strong>LARC + preservativo</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">CRAFFT &amp; GES N° 53</div>
+            <div class="stat-val">≥<span class="cloze">2 puntos</span> · <span class="cloze">GES N° 53</span></div>
+            <div class="txt-xs txt-muted">Alto riesgo (S 76–92% <code>12038895</code>) · &lt;20 a Tx ≤<span class="cloze">10 d</span></div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">SENDA 15° ENPE 2023 (Chile)</div>
+            <div class="stat-val">OH <span class="cloze">22,7%</span> · THC <span class="cloze">19,1%</span></div>
+            <div class="txt-xs txt-muted">Tabaco diario <span class="cloze">1,3%</span> · <strong>Feminización</strong> (F &gt; M)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Alerta Vapeadores Chile</div>
+            <div class="stat-val"><span class="cloze">34,7%</span> vida · <span class="cloze">8,6%</span> mes</div>
+            <div class="txt-xs txt-muted">SENDA 2023 · RCT cese SMS: RR <span class="cloze">1,35</span> (<code>39110436</code>)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Cannabis Adolescente (<code>30758486</code>)</div>
+            <div class="stat-val">Intento suic. OR <span class="cloze">3,46</span></div>
+            <div class="txt-xs txt-muted">Depresión OR <span class="cloze">1,37</span> · Ideación OR <span class="cloze">1,50</span> (Gobbi)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Uso Adictivo Pantallas (<code>40531519</code>)</div>
+            <div class="stat-val">Conducta suic. RR <span class="cloze">2,14–2,39</span></div>
+            <div class="txt-xs txt-muted"><em>JAMA</em> 2025: trayectoria adictiva &gt; tiempo total basal</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">MAC Adolescente (AAP 2025)</div>
+            <div class="stat-val"><span class="cloze">LARC</span> + Preservativo</div>
+            <div class="txt-xs txt-muted"><code>40518137</code> · Ley 20.418 confidencial desde <span class="cloze">≥14 a</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Edades de Inicio Chile (UC p. 648)</div>
+            <div class="stat-val">OH <span class="cloze">13,8 a</span> · THC <span class="cloze">14,5 a</span></div>
+            <div class="txt-xs txt-muted">Tabaco 13,9 a · Menor edad = mayor adicción adulta</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Depresión &amp; Suicidio Chile</div>
+            <div class="stat-val">PHQ-9 ≥<span class="cloze">11</span> · <span class="cloze">GES N° 34</span></div>
+            <div class="txt-xs txt-muted"><code>29999123</code> (LR+ 5,02) · <strong>GES 86</strong> si agresión sexual</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Prevención + SBIRT)</div>
+          <div class="step-item"><span class="step-num">1</span><div class="txt-xs"><strong>Garantizar entrevista a solas + pacto de confidencialidad (al inicio):</strong> Sin privacidad no hay sinceridad en sustancias, sexo ni pantallas; explicitar los 3 límites (suicidio, riesgo vital/adicción grave, abuso/&lt;14 a).</div></div>
+          <div class="step-item"><span class="step-num">2</span><div class="txt-xs"><strong>Pesquisa anual estructurada (HEADDSSS + CRAFFT + pantallas/ánimo):</strong> Indagar desde los <strong>10–12 años</strong> por alcohol, <strong>vapeadores</strong>, marihuana, uso adictivo de redes/videojuegos, vida sexual, ánimo (<strong>PHQ-9 ≥11</strong>) y violencia/bullying.</div></div>
+          <div class="step-item"><span class="step-num">3</span><div class="txt-xs"><strong>Estratificar por CRAFFT y patrón de consumo (UC pp. 650, 653):</strong> <strong>0 pts</strong> = refuerzo positivo; <strong>1 pt</strong> = intervención motivacional breve (hasta 2 sesiones) + prevención selectiva; <strong>≥2 pts</strong> = entrevista motivacional (hasta 4 sesiones) + derivación asistida + <strong>GES N° 53</strong>.</div></div>
+          <div class="step-item"><span class="step-num">4</span><div class="txt-xs"><strong>Abordar sexualidad segura, pantallas y salud mental sin prejuicios:</strong> Ofrecer <strong>LARC + preservativo</strong> (≥14 a confidencial), tamizaje ITS/VIH, <em>Plan Familiar de Medios</em> (sin pantallas en dormitorio/comidas) y pesquizar comorbilidad (TDAH, ansiedad, TCA, estrés de minorías LGBTQIA+).</div></div>
+          <div class="step-item"><span class="step-num">5</span><div class="txt-xs"><strong>Potenciar factores protectores familiares y escolares (UC pp. 39, 647):</strong> Conexión emocional con padres, supervisión cálida, <strong>comidas en familia</strong>, deporte/grupos sanos, comunicación abierta y retrasar lo máximo posible el inicio de consumo.</div></div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="sec-title txt-error">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+          <ul>
+            <li><strong>Creer que "consumo solo de fin de semana" no es riesgoso:</strong> Falsa percepción de control (Arbex, UC p. 650); <strong>2 de cada 3</strong> escolares chilenos que beben en el mes tienen episodios de embriaguez (<em>binge</em>) → accidentes viales, trauma y agresiones sexuales.</li>
+            <li><strong>Subestimar vapeadores ("es solo vapor con sabor"):</strong> Contienen altas dosis de <strong>nicotina</strong> (daño cerebro adolescente + puerta a cigarrillo dual <code>34635583</code>) y riesgo de lesión pulmonar (EVALI); <strong>34,7%</strong> de escolares chilenos los ha probado!</li>
+            <li><strong>Medir solo "horas totales de pantalla" ignorando el patrón adictivo:</strong> En <em>JAMA</em> 2025 (<code>40531519</code>), el tiempo total basal NO predijo suicidio, pero el <strong>uso adictivo creciente/alto</strong> (pérdida de control, abstinencia, conflicto, privación de sueño) multiplicó ×2,14–2,39 las conductas suicidas.</li>
+            <li><strong>Omitir comorbilidad psiquiátrica / consumo autoterapéutico:</strong> Muchos jóvenes consumen cannabis o alcohol para automedicar ansiedad, depresión o TDAH (Marcelli, UC p. 650) → tratar solo la sustancia fracasa si no se trata el ánimo (<strong>GES 34</strong>).</li>
+            <li><strong>Población LGBTQIA+ (UC p. 42):</strong> Mayor riesgo de sustancias, depresión y suicidio NO por su orientación/identidad sino por <strong>estigma, bullying y rechazo familiar</strong> (45% varones gay / 20% lesbianas agredidos en media) → acogida afirmativa + apoyo familiar salvan vidas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: NEUROBIOLOGÍA Y EPIDEMIOLOGÍA SENDA ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Vulnerabilidad Neurobiológica Adolescente y Clustering de Riesgos (UC pp. 40, 647–649)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Desbalance Cerebral Evolutivo</div>
+            <ul>
+              <li><strong>Sistema límbico/recompensa (dopamina):</strong> hiperreactivo desde la pubertad → búsqueda intensa de novedad y aprobación de pares.</li>
+              <li><strong>Corteza prefrontal (juicio, freno de impulsos):</strong> culmina maduración recién a los <strong><span class="cloze">~25 años</span></strong>.</li>
+              <li><strong>Regla de oro:</strong> menor edad del 1er consumo = mayor riesgo de adicción severa en adultez (drogas "puerta de entrada": tabaco/vapeo, alcohol, cannabis).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-warning">SENDA 15° ENPE Chile 2023 (8°b a 4°m)</div>
+            <ul>
+              <li><strong>Tabaco diario:</strong> mínimo histórico <strong><span class="cloze">1,3%</span></strong> (era 15,8% en 2003; percepción riesgo &gt;80%).</li>
+              <li><strong>Vapeadores / e-cig:</strong> <strong><span class="cloze">34,7%</span></strong> alguna vez y <strong><span class="cloze">8,6%</span></strong> último mes (emergencia sanitaria escolar!).</li>
+              <li><strong>Alcohol último mes:</strong> <strong><span class="cloze">22,7%</span></strong> (baja desde 38,9% en 2001; pico en 4° medio y colegios particulares).</li>
+              <li><strong>Marihuana último año:</strong> estable en <strong><span class="cloze">19,1%</span></strong> (baja percepción de riesgo ~30%).</li>
+              <li><strong>Brecha de género:</strong> <strong><span class="cloze">feminización</span></strong> del consumo (mujeres superan a hombres en OH, tabaco y cannabis).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Determinantes y Factores Protectores</div>
+            <ul>
+              <li><strong>FR individuales/familiares:</strong> impulsividad/TDAH, <strong>ACEs ≥4</strong> (<code>12612237</code>, <code>9635069</code>), padres permisivos o muy autoritarios, consumo parental, depresión/ansiedad, rechazo familiar LGBTQIA+.</li>
+              <li><strong>Protectores de alto impacto:</strong> <strong>vínculo cercano con ≥1 adulto significativo</strong>, monitoreo parental cálido, normas claras sobre alcohol/pantallas, pertenencia escolar/deportiva y ≥3–5 comidas familiares/sem.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Clasificación Clínica del Consumo (Marcelli &amp; Braconnier, UC p. 650) y DSM-5 (UC p. 651)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tipo de Consumo (UC p. 650)</th><th>Finalidad Buscada</th><th>Contexto y Escolaridad</th><th>Riesgo y Conducta</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>1. Recreativo</strong></td>
+                <td>Euforia leve, socialización / presión de pares.</td>
+                <td>En grupo (fines de semana); escolaridad y actividades conservadas; sin FR mayores.</td>
+                <td>Riesgo agudo de intoxicación/accidente/sexo inseguro. <strong>Prevención + intervención motivacional breve</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Autoterapéutico</strong></td>
+                <td>Efecto <strong><span class="cloze">ansiolítico</span></strong> / alivio malestar emocional.</td>
+                <td>En solitario o grupo; inicio de baja escolar, conflictos, accidentes o problemas legales. FR individuales (+).</td>
+                <td>Riesgo alto de escalamiento y comorbilidad psiquiátrica. <strong>Entrevista motivacional + tratar causa de base + GES 53</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Adictivo</strong></td>
+                <td>Efecto <strong><span class="cloze">anestesiante</span></strong> (tolerancia + abstinencia).</td>
+                <td>Solitario/marginal; deserción escolar; deterioro biopsicosocial severo. FR individuales y familiares (+).</td>
+                <td><strong>Trastorno por Consumo (DSM-5: ≥2/11 criterios en 12 m</strong> — leve 2–3, mod 4–5, severo ≥6). <strong>GES 53 intensivo / residencial</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SUSTANCIAS, VAPEO Y CRAFFT ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tamizaje CRAFFT (Manual UC pp. 32, 652–653 · Knight <code>12038895</code>) y Daños Específicos</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-primary">Estructura CRAFFT (Parte A + Parte B)</div>
+            <ul>
+              <li><strong>Parte A (últimos 12 meses):</strong> ¿consumió alcohol, marihuana u otra droga/fármaco para drogarse? Si responde <strong>NO a las 3</strong> → hacer <strong>SOLO pregunta C (Car)</strong>! Si responde <strong>SÍ a cualquiera</strong> → aplicar las <strong>6 preguntas Parte B</strong>:</li>
+              <li><strong>C (Car):</strong> ¿Anduviste en auto manejado por alguien (o tú) bajo OH/drogas?</li>
+              <li><strong>R (Relax):</strong> ¿Usaste OH/drogas para relajarte o encajar?</li>
+              <li><strong>A (Alone):</strong> ¿Consumiste estando solo/a?</li>
+              <li><strong>F (Forget):</strong> ¿Olvidaste cosas hechas bajo OH/drogas?</li>
+              <li><strong>F (Friends/Family):</strong> ¿Familia/amigos te dijeron que bajes el consumo?</li>
+              <li><strong>T (Trouble):</strong> ¿Te metiste en problemas bajo OH/drogas?</li>
+              <li><strong>Corte:</strong> <strong>0</strong> = bajo riesgo; <strong>1</strong> = intermedio; <strong><span class="cloze">≥2</span> = ALTO RIESGO</strong> (S 76–92%, E 80–94%, VPN 96–99% <code>12038895</code>).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-error">Daños Basados en Evidencia (Cannabis, Vapeo, Alcohol)</div>
+            <ul>
+              <li><strong>Marihuana / THC (UC p. 651 + Gobbi <em>JAMA Psychiatry</em> <code>30758486</code>):</strong> corto plazo: falla memoria de trabajo/rendimiento, accidentes viales, <strong>psicosis aguda</strong> por alta potencia THC; largo plazo: deterioro neuropsicológico/CI, mayor riesgo psicosis/esquizofrenia (GES 15), <strong>depresión OR 1,37</strong>, <strong>ideación suicida OR 1,50</strong> e <strong>intento suicida OR 3,46</strong>.</li>
+              <li><strong>Vapeadores / Nicotina (<code>40383536</code>, <code>34635583</code>, <code>39110436</code>):</strong> alta adictividad en cerebro en desarrollo, transición a tabaquismo dual, irritación bronquial/EVALI y nuevos productos orales (bolsas de nicotina). En Chile prohibida su venta a &lt;18 años.</li>
+              <li><strong>Alcohol + Conducción / Binge:</strong> principal catalizador de mortalidad por accidentes viales, trauma, violencia y agresiones sexuales; riesgo de síndrome alcohólico fetal en embarazo adolescente.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Modelo de Intervención Motivacional MINSAL (UC p. 653) y Garantía GES N° 53</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Puntaje CRAFFT</th><th>Nivel de Riesgo</th><th>Intervención APS (MINSAL / SBIRT <code>27325634</code>)</th><th>Derivación / Garantía Chile</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>0 puntos</strong></td>
+                <td>Bajo riesgo</td>
+                <td><strong>Intervención mínima:</strong> refuerzo positivo de abstinencia y habilidades de resistencia ante pares.</td>
+                <td>Control Joven Sano anual.</td>
+              </tr>
+              <tr>
+                <td><strong>1 punto</strong></td>
+                <td>Riesgo intermedio</td>
+                <td><strong>Intervención motivacional breve</strong> (máximo <strong><span class="cloze">2 sesiones</span></strong>): explorar ambivalencia, feedback personalizado sin sermones.</td>
+                <td>Derivar a <strong>prevención selectiva/indicada</strong> en colegio/barrio (SENDA Previene).</td>
+              </tr>
+              <tr>
+                <td><strong>≥2 puntos</strong></td>
+                <td><strong>Alto riesgo</strong></td>
+                <td><strong>Intervención motivacional intensificada</strong> (hasta <strong><span class="cloze">4 sesiones</span></strong>) + evaluar comorbilidad (ánimo/suicidio/TDAH) + involucrar familia progresivamente.</td>
+                <td><strong>Derivación asistida</strong> para confirmación diagnóstica y activar <strong><span class="cloze">GES N° 53</span></strong> (&lt;20 a, inicio tratamiento <strong>≤10 días</strong>; Plan Ambulatorio Básico ~6 meses, UC p. 655).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PANTALLAS, SEXUALIDAD Y PREVENCIÓN ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="grid grid-2">
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">1. Pantallas, Redes Sociales y Salud Digital (<code>40531519</code>, <code>40531495</code>, <code>41763546</code>)</div>
+          <ul>
+            <li><strong>Cambio de paradigma 2025 (ABCD Study, <em>JAMA</em> <code>40531519</code>):</strong> en 4.285 preadolescentes/adolescentes, <strong>el tiempo total basal NO se asoció a suicidio</strong>, pero las <strong>trayectorias de uso ADICTIVO</strong> (pérdida de control, abstinencia, conflicto, uso compulsivo) de redes sociales, celular o videojuegos elevaron la <strong>conducta suicida (RR 2,14–2,39)</strong> y síntomas internalizantes/externalizantes!</li>
+            <li><strong>Riesgos digitales específicos:</strong> <strong>ciberbullying</strong>, comparación corporal/TCA, <strong>sexting no consentido</strong>, <em>grooming</em>, exposición a contenido autolesivo y <strong>desplazamiento del sueño/actividad física</strong>.</li>
+            <li><strong>Herramienta clínica:</strong> ampliar HEADDSSS con <strong>preguntas digitales</strong> (¿puedes parar cuando quieres? ¿te quita horas de sueño? ¿has sufrido acoso o presiones por fotos? ¿sabe tu familia cómo usas redes?, UC p. 31) + crear un <strong>Plan Familiar de Medios</strong> (zonas libres: dormitorio nocturno y comidas; apagar 1 h antes de dormir; co-visualización/reglas pactadas).</li>
+          </ul>
+        </div>
+
+        <div class="card stack-sm txt-xs">
+          <div class="sec-title">2. Sexualidad Segura, ITS, Suicidio y Cese de Vapeo</div>
+          <ul>
+            <li><strong>Anticoncepción adolescente (AAP 2025 <code>40518137</code> + Ley 20.418):</strong> en Chile desde los <strong><span class="cloze">≥14 años</span></strong> existe acceso confidencial y gratuito sin permiso parental. Ofrecer <strong><span class="cloze">LARC 1ª línea</span></strong> (implante subdérmico / DIU) + <strong>preservativo (doble protección)</strong> + consejería en PAE y consentimiento.</li>
+            <li><strong>Prevención ITS/VIH:</strong> tamizaje anual si sexualmente activo (<em>Chlamydia</em>, gonorrea, sífilis, <strong>VIH autónomo ≥14 a</strong> Ley 20.987 — positivo obliga informar representante legal + <strong>GES N° 18</strong>); catch-up <strong>VPH9</strong> y VHB; ante agresión sexual ≤72 h → <strong>GES N° 86</strong> + <strong>nPEP VIH 2025</strong> (<code>40331832</code>).</li>
+            <li><strong>Cese de vapeo (RCT <em>JAMA</em> 2024 <code>39110436</code>):</strong> consejería conductual + apoyo por mensajería interactiva demostró mayor abstinencia a 7 meses (<strong><span class="cloze">37,8% vs 28,0%</span></strong>, RR 1,35, sin migración a tabaco combustible).</li>
+            <li><strong>Prevención del suicidio (AAP 2024 <code>38073403</code>):</strong> tamizaje anual depresión desde 12 años (<strong>PHQ-9 Chile ≥11</strong> <code>29999123</code>), preguntar ideación directamente (NO induce suicidio!), <strong>restricción de medios letales</strong> (fármacos bajo llave — CITUC registró 5.460 intentos adolescentes/año, UC p. 533!), plan de seguridad y <strong>GES N° 34</strong> (≥15 a).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card stack-sm txt-xs">
+        <div class="sec-title">3. Criterios de Internación / Escalamiento en Conductas de Riesgo (Manual UC pp. 654–655)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <strong>¿Cuándo hospitalizar en consumo de sustancias?</strong>
+            <ul>
+              <li>Intoxicación aguda grave o síndrome de privación severo (OH, opioides, BZD).</li>
+              <li>Comorbilidad psiquiátrica aguda (ideación/intento suicida, <strong>psicosis inducida</strong> — GES 15).</li>
+              <li>Fracaso de tratamiento ambulatorio, poliadicción grave o red familiar precaria que impide sostener abstinencia ambulatoria.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <strong>¿Cuándo derivar de inmediato en TCA / Salud Mental?</strong>
+            <ul>
+              <li>Baja de peso brusca (&gt;15% o IMC &lt;75% promedio), bradicardia &lt;50 lpm, ortostatismo/síncope o hipokalemia/QT largo (UC p. 658).</li>
+              <li>Ideación suicida estructurada o autoagresión severa → <strong>NUNCA dejar solo</strong>, romper confidencialidad informando al joven y activar urgencia/protección.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Interactivo: CRAFFT en Vivo + Vapeo, Pantallas Adictivas y Riesgo Sexual/Ánimo</div>
+        <p class="txt-xs txt-muted">Marca las respuestas positivas del adolescente en consulta a solas para calcular puntaje CRAFFT, sesiones motivacionales MINSAL y derivaciones/GES exactas.</p>
+
+        <div class="grid grid-2">
+          <div class="subcard">
+            <div class="txt-xs fw-bold txt-primary">Encuesta CRAFFT (Parte B — 6 ítems)</div>
+            <label class="check-row txt-xs"><input type="checkbox" class="cr-item" id="crC" /> <strong>C (Car):</strong> Viajó/manejó en auto con OH o drogas</label>
+            <label class="check-row txt-xs"><input type="checkbox" class="cr-item" id="crR" /> <strong>R (Relax):</strong> Usa OH/drogas para relajarse o encajar</label>
+            <label class="check-row txt-xs"><input type="checkbox" class="cr-item" id="crA" /> <strong>A (Alone):</strong> Consume estando solo/a</label>
+            <label class="check-row txt-xs"><input type="checkbox" class="cr-item" id="crF1" /> <strong>F (Forget):</strong> Olvidó hechos bajo efectos de OH/drogas</label>
+            <label class="check-row txt-xs"><input type="checkbox" class="cr-item" id="crF2" /> <strong>F (Friends):</strong> Familia/amigos le pidieron bajar consumo</label>
+            <label class="check-row txt-xs"><input type="checkbox" class="cr-item" id="crT" /> <strong>T (Trouble):</strong> Problemas legales/escolares/accidentes por consumo</label>
+          </div>
+          <div class="subcard">
+            <div class="txt-xs fw-bold txt-warning">Otros Dominios de Riesgo (Edad y Alertas)</div>
+            <div style="margin-top:6px;">
+              <label class="txt-xs" for="rkAge">Edad del adolescente (años):</label>
+              <input type="number" id="rkAge" min="10" max="19" value="15" />
+            </div>
+            <label class="check-row txt-xs"><input type="checkbox" id="rkVape" /> Vapeo / cigarrillo electrónico en último mes</label>
+            <label class="check-row txt-xs"><input type="checkbox" id="rkScreen" /> Uso adictivo de redes/celular (no puede parar, roba sueño, ciberbullying)</label>
+            <label class="check-row txt-xs"><input type="checkbox" id="rkSex" /> Actividad sexual sin doble protección</label>
+            <label class="check-row txt-xs"><input type="checkbox" id="rkSuic" /> Ánimo depresivo grave (PHQ-9 ≥11) o ideación suicida</label>
+          </div>
+        </div>
+
+        <div id="rkOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Pediatría UC / AAP vs Normativa Chile / SENDA / EUNACOM v3</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Dimensión</th><th class="only-uc">Enfoque UC / Evidencia Internacional (AAP / JAMA)</th><th class="only-eunacom">Normativa Chile / SENDA / EUNACOM v3</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>Epidemiología escolar sustancias</strong></td>
+                <td class="only-uc">Manual UC pp. 647–648 cita <strong>SENDA 14° ENPE 2021</strong> (OH 24%, marihuana 18,8%, tabaco diario 1,9%).</td>
+                <td class="only-eunacom"><strong>SENDA 15° ENPE 2023 (actualización):</strong> tabaco diario cae a <strong><span class="cloze">1,3%</span></strong>, OH <strong>22,7%</strong>, marihuana <strong>19,1%</strong>, explosión de <strong>vapeadores (34,7% vida / 8,6% mes)</strong> y <strong>feminización</strong> del consumo.</td>
+              </tr>
+              <tr>
+                <td><strong>Manejo de tamizaje positivo en consumo</strong></td>
+                <td class="only-uc"><strong>AAP SBIRT (<code>27325634</code>):</strong> tamizaje universal (CRAFFT/S2BI) + consejería breve + derivación según severidad.</td>
+                <td class="only-eunacom"><strong>MINSAL (UC p. 653) + <span class="cloze">GES N° 53</span>:</strong> CRAFFT 1 pt → hasta 2 sesiones + prevención selectiva; <strong>CRAFFT ≥2 pts</strong> → hasta 4 sesiones + derivación asistida + <strong>GES 53 (&lt;20 a, inicio Tx ≤10 d)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Evaluación de pantallas y redes sociales</strong></td>
+                <td class="only-uc"><strong><em>JAMA</em> 2025 (<code>40531519</code>, <code>40531495</code>):</strong> evaluar <strong>patrón adictivo</strong> (pérdida control/abstinencia/sueño) más que solo minutos totales.</td>
+                <td class="only-eunacom"><strong>UC p. 31 + MINSAL Control Joven Sano:</strong> incluir preguntas de redes/supervisión en HEADDSSS y limitar pantallas recreativas &lt;2 h/d sin dispositivos en dormitorio.</td>
+              </tr>
+              <tr>
+                <td><strong>Vapeadores / nicotina adolescente</strong></td>
+                <td class="only-uc"><strong><em>JAMA</em> 2024 RCT (<code>39110436</code>) + AAP 2025 (<code>40383536</code>):</strong> consejería conductual + apoyo digital estructurado aumenta abstinencia a 7 m (37,8% vs 28,0%).</td>
+                <td class="only-eunacom">En Chile está prohibida la venta de cigarrillos electrónicos/vapeadores a menores de 18 años; pesquisar explícitamente (muchos jóvenes no lo consideran "fumar tabaco"!).</td>
+              </tr>
+              <tr>
+                <td><strong>Anticoncepción y VIH adolescente</strong></td>
+                <td class="only-uc"><strong>AAP 2025 (<code>40518137</code>):</strong> LARC 1ª línea + preservativo; tamizaje universal VIH 15–18 a.</td>
+                <td class="only-eunacom"><strong>Ley 20.418 (≥14 a):</strong> MAC/PAE confidencial sin padres (&lt;14 a entregar PAE + informar adulto + denuncia Art. 362 CP). <strong>Ley 20.987 (≥14 a):</strong> test VIH autónomo (si positivo informar representante + <strong>GES 18</strong>).</td>
+              </tr>
+              <tr>
+                <td><strong>Tamizaje depresión y suicidio</strong></td>
+                <td class="only-uc"><strong>AAP 2024 (<code>38073403</code>):</strong> tamizaje anual desde 12 años + restricción de medios letales + plan de seguridad.</td>
+                <td class="only-eunacom"><strong>PHQ-9 validado Chile ≥11</strong> (<code>29999123</code>); <strong>GES N° 34</strong> (Depresión) desde los <strong>15 años</strong>; en &lt;15 a derivar equipo salud mental infanto-juvenil.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="subcard txt-xs">
+          <strong>Referencias verificadas (PubMed &amp; Chile):</strong> Manual Pediatría UC 3ª Ed. (pp. 29–48, 637–663) · SENDA 15° ENPE 2023 · SuperSalud GES 15, 18, 34, 53, 86 · Leyes 20.418, 20.987, Art. 362 CP · Knight CRAFFT <code>12038895</code> · Levy AAP SBIRT <code>27325634</code> · Graham Vaping RCT <em>JAMA</em> 2024 <code>39110436</code> · Jenssen Vaping 2025 <code>40383536</code> · Audrain-McGovern Dual Use <code>34635583</code> · Gobbi Cannabis <em>JAMA Psychiatry</em> <code>30758486</code> · Xiao Addictive Screen Use <em>JAMA</em> 2025 <code>40531519</code> · Nagata <code>40531495</code> · Moreno 2026 <code>41763546</code> · Ott AAP Contraception 2025 <code>40518137</code> · Hua AAP Suicide 2024 <code>38073403</code> · Borghero PHQ-9 Chile <code>29999123</code> · Tanner CDC nPEP 2025 <code>40331832</code> · Dube ACEs Drug Use <code>12612237</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="row-between card">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (Imp 6 · Conductas de Riesgo)</div>
+          <div class="txt-xs txt-muted">Evalúa CRAFFT/GES 53, vapeadores, cannabis/salud mental, pantallas adictivas y sexualidad segura.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pill tint-primary txt-primary mono" id="quizScoreText">0 / 5</span>
+          <button id="btnResetQuiz" type="button">Reiniciar</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card tint-warning box-tint stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-warning">📋 Comandos para registrar tus errores en la Bitácora</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btnTheme = document.getElementById('btnTheme');
+    btnTheme.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    const btnRecall = document.getElementById('btnRecall');
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    function updateRecallStats() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(c => c.addEventListener('click', () => {
+      if (!document.body.classList.contains('recall-mode')) return;
+      c.classList.toggle('revealed');
+      updateRecallStats();
+    }));
+    btnRecall.addEventListener('click', () => {
+      document.body.classList.toggle('recall-mode');
+      const on = document.body.classList.contains('recall-mode');
+      btnRecall.classList.toggle('btn-active', on);
+      recallBanner.classList.toggle('hidden', !on);
+      updateRecallStats();
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecallStats(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecallStats(); });
+    updateRecallStats();
+
+    function calcRisk() {
+      const crScore = Array.from(document.querySelectorAll('.cr-item')).filter(el => el.checked).length;
+      const age = parseInt(document.getElementById('rkAge').value, 10) || 15;
+      const vape = document.getElementById('rkVape').checked;
+      const screen = document.getElementById('rkScreen').checked;
+      const sex = document.getElementById('rkSex').checked;
+      const suic = document.getElementById('rkSuic').checked;
+      const out = document.getElementById('rkOut');
+
+      let box = 'tint-success';
+      const lines = [];
+
+      if (suic) {
+        box = 'tint-error';
+        lines.push(`🚨 <strong>SALUD MENTAL / RIESGO SUICIDA (AAP <code>38073403</code> · PHQ-9 Chile <code>29999123</code>):</strong> Evaluar ideación/plan ahora; si riesgo activo → <strong>romper confidencialidad informando al joven</strong>, nunca dejar solo, restringir fármacos/medios letales y derivar urgencia + ${age >= 15 ? '<strong>GES N° 34</strong> (Depresión ≥15 a).' : 'equipo salud mental infanto-juvenil.'}`);
+      }
+
+      if (crScore >= 2) {
+        box = 'tint-error';
+        lines.push(`⚠️ <strong>CRAFFT = ${crScore}/6 (ALTO RIESGO · <code>12038895</code>):</strong> Realizar <strong>intervención motivacional (hasta 4 sesiones)</strong> + derivación asistida para confirmación diagnóstica y activar <strong>GES N° 53</strong> (OH/drogas &lt;20 a, inicio tratamiento <strong>≤10 días</strong>). Evaluar si patrón es autoterapéutico o adictivo (UC p. 650).`);
+      } else if (crScore === 1) {
+        if (box !== 'tint-error') box = 'tint-warning';
+        lines.push(`⚠️ <strong>CRAFFT = 1/6 (Riesgo intermedio · MINSAL UC p. 653):</strong> Intervención motivacional breve (<strong>máx. 2 sesiones</strong>) + derivación a prevención selectiva escolar/comunal (SENDA Previene).`);
+      } else {
+        lines.push('✅ <strong>CRAFFT = 0/6 (Bajo riesgo sustancias):</strong> Intervención mínima + refuerzo positivo de abstinencia (recordar preguntar siempre pregunta C aunque no consuma!).');
+      }
+
+      if (vape) {
+        if (box === 'tint-success') box = 'tint-warning';
+        lines.push('💨 <strong>VAPEO ACTIVO (SENDA 2023: 34,7% vida / 8,6% mes):</strong> Educar sobre nicotina/daño cerebral y riesgo de uso dual (<code>34635583</code>). Ofrecer entrevista motivacional + plan de cese conductual/digital (RCT <em>JAMA</em> 2024 <code>39110436</code>: +35% abstinencia a 7 m).');
+      }
+      if (screen) {
+        if (box !== 'tint-error') box = 'tint-warning';
+        lines.push('📱 <strong>USO ADICTIVO DE PANTALLAS/REDES (<em>JAMA</em> 2025 <code>40531519</code>):</strong> Alta alerta por aumento de conducta suicida (RR 2,14–2,39) y privación de sueño! Pactar <strong>Plan Familiar de Medios</strong> (sin pantallas en dormitorio nocturno/comidas, apagar 1 h antes de dormir) y descartar ciberbullying/depresión.');
+      }
+      if (sex) {
+        if (age < 14) {
+          box = 'tint-error';
+          lines.push('🚨 <strong>ACTIVIDAD SEXUAL EN &lt;14 AÑOS (Art. 362 CP + Ley 20.418):</strong> Entregar atención/MAC/PAE sin negar ayuda, pero <strong>obligación legal</strong> de informar a adulto responsable que designe y <strong>denunciar a Fiscalía</strong> + evaluar abuso/GES 86.');
+        } else {
+          if (box === 'tint-success') box = 'tint-warning';
+          lines.push(`🛡️ <strong>SEXUALIDAD SEGURA (${age} años · Ley 20.418 confidencial):</strong> Ofrecer <strong>LARC 1ª línea</strong> (implante/DIU, AAP 2025 <code>40518137</code>) + preservativo (doble protección) + tamizaje anual ITS y <strong>test VIH autónomo</strong> (Ley 20.987; si positivo informar representante + GES 18).`);
+        }
+      }
+
+      out.className = `box-tint ${box} stack-sm txt-xs`;
+      out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Perfil Preventivo — ${age} años · CRAFFT ${crScore}/6</span><span class="pill mono">SBIRT + GES Chile</span></div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    }
+
+    document.querySelectorAll('.cr-item, #rkAge, #rkVape, #rkScreen, #rkSex, #rkSuic').forEach(el => {
+      el.addEventListener('input', calcRisk);
+      el.addEventListener('change', calcRisk);
+    });
+    calcRisk();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Adolescente mujer de 16 años consulta por cefalea tensional. En la entrevista a solas refiere fumar marihuana "casi todos los días para bajar la ansiedad y poder dormir", ha bajado sus notas y sus amigas le dijeron que está fumando demasiado; niega conducción bajo sustancias y niega síntomas psicóticos (CRAFFT = 2 puntos). ¿Cómo clasifica este patrón de consumo y qué conducta corresponde en Chile?',
+        options: [
+          'Consumo recreativo de bajo riesgo; tranquilizar porque la marihuana no genera dependencia ni trastornos del ánimo.',
+          'Consumo de tipo autoterapéutico con CRAFFT ≥2 (alto riesgo); iniciar intervención motivacional (hasta 4 sesiones), evaluar comorbilidad ansiosa/depresiva (PHQ-9), derivación asistida y activar GES N° 53 (OH/drogas <20 años, inicio tratamiento ≤10 días).',
+          'Consumo de riesgo intermedio; entregar folleto educativo y citar en 1 año.',
+          'Hospitalización psiquiátrica involuntaria inmediata sin intentar entrevista motivacional ni tratamiento ambulatorio.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 650–655 + Knight CRAFFT (PMID 12038895) + Gobbi JAMA Psychiatry (PMID 30758486): usar cannabis para aliviar ansiedad ("relax") con impacto escolar corresponde a un patrón autoterapéutico, y un CRAFFT ≥2 define ALTO RIESGO (además el cannabis adolescente se asocia a depresión OR 1,37 e intento suicida OR 3,46). Corresponde intervención motivacional (hasta 4 sesiones), evaluar salud mental y activar GES N° 53 (inicio tratamiento ≤10 días).',
+        errEscenario: 'Adolescente 16a fuma marihuana diaria para bajar ansiedad con baja escolar y CRAFFT = 2',
+        errPerla: 'Consumo para calmar ansiedad = autoterapeutico + CRAFFT >=2 = alto riesgo -> motivacional (<=4 sesiones) + evaluar comorbilidad + GES N° 53 (<20a, <=10d)'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'En el Control Joven Sano de un adolescente de 15 años, al preguntarle si fuma cigarrillos responde que "nunca ha tocado un cigarro", pero al indagar específicamente reconoce usar vapeador con sabor a menta casi todos los días desde 8° básico (en la mañana a los 20 min de despertar) y dice querer dejarlo. ¿Cuál afirmación es más precisa según la evidencia actual?',
+        options: [
+          'El vapeo en adolescentes no produce dependencia nicotínica ni requiere consejería porque no quema tabaco.',
+          'En Chile (SENDA 15° ENPE 2023) los vapeadores alcanzan 34,7% de uso vida y 8,6% mensual; vapear a los 20 min de despertar indica dependencia a nicotina y mayor riesgo de uso dual; se debe ofrecer entrevista motivacional y estrategias conductuales/digitales de cese (RCT JAMA 2024 demostró mayor abstinencia a 7 meses, RR 1,35).',
+          'Debe indicarse de inmediato vareniclina o cigarrillos tradicionales bajos en alquitrán para sustituir el vapeo.',
+          'Solo corresponde prohibírselo frente a sus padres rompiendo la confidencialidad de inmediato.'
+        ],
+        correct: 1,
+        explain: 'SENDA 15° ENPE 2023 + Graham JAMA 2024 (PMID 39110436) + Jenssen Pediatrics 2025 (PMID 40383536) + Audrain-McGovern (PMID 34635583): los escolares no asocian "vapear" con "fumar", por lo que debe preguntarse explícitamente. Vapear dentro de los primeros 30 min al despertar refleja dependencia nicotínica; la consejería conductual + programas interactivos por SMS aumentan abstinencia (37,8% vs 28,0%, RR 1,35) sin migración a cigarrillo combustible.',
+        errEscenario: 'Adolescente 15a niega tabaco pero vapea a diario a los 20 min de despertar y quiere dejarlo',
+        errPerla: 'Preguntar explicitamente por vapeadores (SENDA 2023: 34,7% vida / 8,6% mes); vapear <30 min al despertar = dependencia -> motivacional + cese conductual/digital (JAMA 2024)'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Una madre trae a su hija de 13 años preocupada por bajo rendimiento escolar e irritabilidad. Al entrevistar a la adolescente a solas, cuenta que pasa hasta las 02:30 AM en TikTok/Instagram, siente angustia intensa si le quitan el celular, no logra detenerse aunque quiere dormir y ha tenido pensamientos de "desaparecer" tras comentarios ofensivos en redes. ¿Qué hallazgo de la evidencia 2025 orienta mejor la evaluación de riesgo?',
+        options: [
+          'Solo importa si supera 4 horas totales al día; si usa el celular 3 horas no existe riesgo de salud mental.',
+          'Según la cohorte ABCD publicada en JAMA 2025, las trayectorias de USO ADICTIVO de redes sociales/celular (pérdida de control, abstinencia, privación de sueño) —más que el tiempo total basal— duplican el riesgo de conductas suicidas (RR 2,14–2,39); requiere tamizaje inmediato de depresión/suicidio, abordaje de ciberbullying y Plan Familiar de Medios sacando pantallas del dormitorio.',
+          'Recomendar que siga usando el celular de noche con filtro de luz azul porque la privación de redes empeora el ánimo.',
+          'Es una conducta esperable de los 13 años que no requiere tamizaje de ánimo ni intervención familiar.'
+        ],
+        correct: 1,
+        explain: 'Xiao JAMA 2025 (PMID 40531519) + Nagata JAMA 2025 (PMID 40531495) + Moreno Pediatr Rev 2026 (PMID 41763546): en 4.285 jóvenes seguidos 4 años, el tiempo total basal de pantalla NO predijo suicidio, pero el uso adictivo alto o creciente multiplicó el riesgo de conductas suicidas (RR 2,14–2,39). Además hay ideación pasiva ("desaparecer") y ciberbullying → evaluar riesgo suicida (ASQ/PHQ-9), involucrar familia con transparencia si hay riesgo y sacar pantallas del dormitorio.',
+        errEscenario: 'Adolescente 13a con uso compulsivo nocturno de redes, ciberbullying e ideacion de desaparecer',
+        errPerla: 'JAMA 2025: trayectoria de uso ADICTIVO (no solo horas basales) multiplica x2,1-2,4 conducta suicida -> tamizaje suicidio/depresion + ciberbullying + retirar celular del dormitorio'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'En el Control Joven Sano, un adolescente de 15 años responde "NO" a las 3 preguntas de la Parte A del CRAFFT (no ha bebido alcohol, fumado marihuana ni consumido otras drogas en el último año). Según el protocolo MINSAL / Manual UC, ¿qué debe hacer el médico a continuación?',
+        options: [
+          'Dar por terminado el CRAFFT sin hacer ninguna pregunta de la Parte B.',
+          'Realizar obligatoriamente la pregunta C (Car) de la Parte B ("¿has viajado en auto manejado por alguien que haya consumido alcohol o drogas?"), ya que un adolescente abstemio igualmente puede exponerse a riesgo vital como pasajero.',
+          'Aplicar de todas formas las 6 preguntas completas de la Parte B y activar GES N° 53.',
+          'Solicitar un test de drogas en orina confirmatorio sin consentimiento.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 653 (Figura Modelo de Intervención Motivacional MINSAL 2015) + Knight CRAFFT (PMID 12038895): incluso cuando el adolescente responde NO a las 3 preguntas de la Parte A, SIEMPRE debe hacerse la pregunta B1/C (Car), porque viajar con un conductor (amigo o familiar) bajo alcohol/drogas es un factor de riesgo mortal frecuente (si responde SÍ = CRAFFT 1 pt → consejería de plan de retorno seguro con padres!).',
+        errEscenario: 'Adolescente 15a responde NO a las 3 preguntas de Parte A del CRAFFT',
+        errPerla: 'Si CRAFFT Parte A = NO a todo, SIEMPRE hacer pregunta C (Car) de Parte B: riesgo de viajar con conductor bajo OH/drogas'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Un adolescente varón de 16 años que se identifica como gay consulta a solas por episodios de embriaguez los fines de semana y síntomas depresivos, relatando ser víctima de hostigamiento verbal y físico en el liceo por su orientación sexual y temor a que sus padres lo rechacen. Según el Manual de Pediatría UC, ¿cuál enfoque clínico es correcto?',
+        options: [
+          'Explicarle que los trastornos depresivos y de consumo son consecuencia biológica inherente a su orientación sexual.',
+          'Reconocer que la mayor vulnerabilidad a depresión, sustancias y suicidio en jóvenes LGBTQIA+ deriva del estigma, bullying y hostilidad social (estrés de minorías); ofrecer atención afirmativa libre de prejuicios, evaluar riesgo suicida/PHQ-9/CRAFFT, activar GES N° 34/53 según criterios, abordar protección escolar y trabajar gradualmente el apoyo familiar sin revelar su orientación sin su consentimiento.',
+          'Llamar de inmediato a sus padres para revelarles su orientación sexual sin pedirle permiso.',
+          'Derivar a terapia orientada a cambiar su orientación sexual para disminuir el bullying.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 42–46 (Dra. L. Correa): la diversidad sexual es una variación normal humana; la mayor carga de depresión, consumo y suicidio responde al estigma y violencia (45% varones gay agredidos en enseñanza media). El equipo de salud debe brindar acogida afirmativa, resguardar la confidencialidad de la orientación sexual (nunca "sacar del clóset" sin consentimiento), evaluar riesgo suicida/sustancias y fomentar entornos escolares y familiares seguros.',
+        errEscenario: 'Adolescente gay 16a con binge drinking y depresion secundarios a bullying escolar',
+        errPerla: 'LGBTQIA+: mayor riesgo sustancias/suicidio proviene de estigma y bullying (NO orientacion); acogida afirmativa, no revelar orientacion sin permiso, evaluar PHQ-9/CRAFFT'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Amb" --subtema "Prevencion de conductas de riesgo (AMB-39)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha AMB-39" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "AMB-39";
+  var SHEET_TITLE = "Prevencion de conductas de riesgo";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
