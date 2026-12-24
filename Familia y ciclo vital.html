@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="AMB-51" />
+  <meta name="eunacom-area" content="Pediatría Ambulatoria" />
+  <meta name="eunacom-subtitle" content="Modelo Salud Familiar MAIS MINSAL Chile · Manual Pediatría UC 3ª Ed. (p. 200, 30, 647) · Genograma · APGAR Familiar (Smilkstein) · Círculo Familiar (Thrower) · Ciclo Vital Duvall" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AMB-51 · Familia, Enfoque Familiar APS y Ciclo Vital — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); } .txt-error { color: var(--error); }
+    .txt-muted { color: var(--muted); } .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">AMB-51 · Imp 5 · General</span>
+            <h1>Familia, Enfoque Familiar APS y Ciclo Vital</h1>
+            <span class="pill pill-round tint-primary txt-primary">Gral / Gral / Gral</span>
+          </div>
+          <div class="subtitle">Modelo Salud Familiar MAIS MINSAL Chile · Manual Pediatría UC 3ª Ed. · Genograma · APGAR Familiar (Smilkstein) · Círculo Familiar (Thrower) · Ciclo Vital Duvall</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 MAIS, Sistemas y Tipos</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Instrumentos Familiares APS</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Ciclo Vital Duvall y Crisis</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Calculadora APGAR &amp; Crisis</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Enfoque APS Chile (MAIS MINSAL · Dois PUC <code>29182196</code> · Smilkstein <code>660126</code> · Thrower <code>7108459</code>):</strong> En el <strong>Modelo de Atención Integral de Salud Familiar y Comunitaria (MAIS)</strong> chileno (3 principios irrenunciables: <strong>Centrado en las Personas, Integralidad y Continuidad del Cuidado</strong>), la familia es un <strong>sistema abierto</strong> cuya estructura, funcionalidad y momento evolutivo determinan la salud del niño. Los 5 conceptos ultra-preguntados en EUNACOM son: (1) <strong>Genograma</strong> (mínimo <strong>3 generaciones</strong>, estructura + salud + relaciones), (2) <strong>APGAR Familiar de Smilkstein</strong> (0–10 pts: <strong>8–10 funcional</strong>, <strong>4–7 mod/leve</strong>, <strong>0–3 severa</strong>), (3) <strong>Círculo Familiar de Thrower</strong> (percepción subjetiva de cercanía/poder), (4) <strong>Ciclo Vital de Duvall</strong> (<strong>8 etapas</strong> en 4 fases; se define por la edad del <strong>hijo mayor</strong>!), y (5) <strong>Crisis Normativas</strong> (esperables) vs <strong>No Normativas / Paranormativas</strong> (inesperadas).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y claves de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">3 Principios del MAIS (Chile)</div>
+            <div class="stat-val"><span class="cloze">Personas · Integ. · Cont.</span></div>
+            <div class="txt-xs txt-muted">Dois PUC <code>29182196</code> · Unidad básica = familia</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">Genograma (Estándar)</div>
+            <div class="stat-val">Mínimo <span class="cloze">3 generaciones</span></div>
+            <div class="txt-xs txt-muted">Estructura + biomédico + líneas relacionales (<code>7354276</code>)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">APGAR Familiar (Smilkstein)</div>
+            <div class="stat-val"><span class="cloze">0–10</span> pts (5 ítems)</div>
+            <div class="txt-xs txt-muted"><span class="cloze">8–10</span> func. · <span class="cloze">4–7</span> leve/mod · <span class="cloze">0–3</span> severa</div>
+          </div>
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Círculo Familiar (Thrower)</div>
+            <div class="stat-val"><span class="cloze">2–3 min</span> · Proyectivo</div>
+            <div class="txt-xs txt-muted">Tamaño/distancia = <span class="cloze">cercanía, poder y límites</span> (<code>7108459</code>)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ciclo Vital de Duvall</div>
+            <div class="stat-val"><span class="cloze">8 etapas</span> (4 fases)</div>
+            <div class="txt-xs txt-muted">Definido por edad del <span class="cloze">hijo mayor</span> (o transición)</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">Crisis Normativas</div>
+            <div class="stat-val"><span class="cloze">Predecibles / Evolutivas</span></div>
+            <div class="txt-xs txt-muted">Nacimiento, escolarización, adolescencia, nido vacío</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Crisis No Normativas</div>
+            <div class="stat-val"><span class="cloze">Inesperadas / Accidentales</span></div>
+            <div class="txt-xs txt-muted">Divorcio, muerte precoz, cesantía, cáncer infantil, migración</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Redes Externas (APS)</div>
+            <div class="stat-val"><span class="cloze">Ecomapa</span> + <span class="cloze">VDI</span></div>
+            <div class="txt-xs txt-muted">Conecta familia con colegio, CESFAM, trabajo, red social</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">Algoritmo de Enfoque Familiar en 5 pasos (MAIS MINSAL / CESFAM)</div>
+          <div class="step-item"><span class="step-num">1</span><div class="txt-xs"><strong>Identificar estructura y momento evolutivo:</strong> Construir <strong>Genograma (&ge;3 generaciones)</strong> (encerrar convivientes en línea punteada) y ubicar la <strong>etapa del Ciclo Vital de Duvall</strong> (determinada por el hijo mayor) para anticipar tareas evolutivas.</div></div>
+          <div class="step-item"><span class="step-num">2</span><div class="txt-xs"><strong>Tamizar funcionalidad familiar:</strong> Aplicar <strong>APGAR Familiar (Smilkstein)</strong> (5 ítems, 0–2 pts c/u; validado desde ~10 años <code>7097168</code>). Si sugiere disfunción (&le;7) o síntoma psicosomático/rebeldía → profundizar percepción subjetiva con <strong>Círculo Familiar (Thrower)</strong>.</div></div>
+          <div class="step-item"><span class="step-num">3</span><div class="txt-xs"><strong>Mapear redes de apoyo y riesgos (Ecomapa + Crisis):</strong> Dibujar <strong>Ecomapa</strong> (relación con escuela, CESFAM, familia extensa, trabajo) y distinguir si hay <strong>crisis normativa</strong> (guías anticipatorias) o <strong>crisis no normativa</strong> (mayor vulnerabilidad → activar red).</div></div>
+          <div class="step-item"><span class="step-num">4</span><div class="txt-xs"><strong>Formular hipótesis sistémica (Estudio de Familia):</strong> Comprender cómo un síntoma pediátrico (ej. dolor abdominal recurrente, asma mal controlada, fracaso escolar, policonsultante) puede reflejar un conflicto o sobrecarga del sistema familiar (<strong>"paciente índice"</strong>).</div></div>
+          <div class="step-item"><span class="step-num">5</span><div class="txt-xs"><strong>Plan de Intervención Familiar y VDI:</strong> Acordar metas con la familia (consejería familiar, <strong>Visita Domiciliaria Integral [VDI]</strong> por equipo de cabecera CESFAM, derivación a salud mental / programa Chile Crece Contigo / OLN si vulneración).</div></div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="sec-title txt-error">🚨 Trampas Clásicas EUNACOM ("No te puedes equivocar")</div>
+          <ul>
+            <li><strong>Confundir Ecomapa con Genograma o Círculo Familiar:</strong> <strong>Genograma</strong> = historia y estructura interna (&ge;3 generaciones); <strong>Ecomapa</strong> = vínculos con redes EXTERNAS (escuela, trabajo, iglesia, CESFAM); <strong>Círculo Familiar</strong> = dibujo subjetivo de cercanía/poder de UN miembro.</li>
+            <li><strong>Creer que el APGAR Familiar mide "funcionalidad objetiva de toda la familia":</strong> Mide exclusivamente la <strong>percepción de satisfacción de QUIEN LO RESPONDE</strong> en ese momento (es un tamizaje subjetivo, NO un diagnóstico definitivo; puede diferir entre padre, madre y adolescente!).</li>
+            <li><strong>Clasificar el divorcio o la enfermedad grave infantil como "crisis normativa":</strong> Son <strong>crisis NO normativas (paranormativas)</strong>, porque aunque frecuentes, NO forman parte universal esperable del ciclo evolutivo.</li>
+            <li><strong>Confundir límites difusos (aglutinamiento) con límites rígidos (desligamiento):</strong> En familia <strong>aglutinada</strong> hay sobreinvolucramiento y nula autonomía (frecuente en trastornos alimentarios/psicosomáticos); en familia <strong>desligada</strong> hay frialdad/aislamiento y poca respuesta de protección ante crisis.</li>
+            <li><strong>Tratar la crisis normativa como patología médica:</strong> Las crisis normativas (ej. nacimiento del primer hijo o entrada a la adolescencia) son esperables y representan oportunidades de crecimiento que se acompañan con <strong>guías anticipatorias</strong> (<code>7854878</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MAIS Y SISTEMAS ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Teoría General de Sistemas Aplicada a la Familia y Tipología Familiar (MAIS MINSAL)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Conceptos Sistémicos Fundamentales (Minuchin / MAIS)</div>
+            <ul>
+              <li><strong>Totalidad y Circularidad:</strong> El todo es más que la suma de las partes; un cambio en un integrante (ej. diagnóstico DM1 en un niño) afecta a todo el sistema y viceversa.</li>
+              <li><strong>Subsistemas y Jerarquía:</strong> Conyugal (pareja), parental (crianza/límites) y fraternal (hermanos). La inversión jerárquica (<strong><span class="cloze">hijo parentalizado</span></strong>) o la <strong><span class="cloze">triangulación</span></strong> (niño atrapado en conflicto conyugal) generan síntomas clínicos.</li>
+              <li><strong>Límites (Fronteras):</strong> <strong><span class="cloze">Claros</span></strong> (funcional: afecto + autonomía), <strong><span class="cloze">Difusos</span></strong> (familia <em><span class="cloze">aglutinada</span></em>: intrusión, poca individuación) o <strong><span class="cloze">Rígidos</span></strong> (familia <em><span class="cloze">desligada</span></em>: aislamiento, falta de apoyo).</li>
+              <li><strong><span class="cloze">Homeostasis vs Morfogénesis</span>:</strong> Equilibrio entre mantener estabilidad y adaptarse flexiblemente a los cambios de cada etapa del ciclo vital.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Clasificación Estructural de Familias (APS Chile)</div>
+            <ul>
+              <li><strong><span class="cloze">Nuclear</span>:</strong> Padres (o pareja) e hijos (biparental o <strong>monoparental</strong>, con o sin hijos).</li>
+              <li><strong><span class="cloze">Extensa</span>:</strong> Conviven más de 2 generaciones (abuelos, tíos, primos bajo el mismo techo).</li>
+              <li><strong><span class="cloze">Reconstituida / Ensamblada</span>:</strong> Uno o ambos miembros de la pareja traen hijos de uniones previas ("los tuyos, los míos, los nuestros").</li>
+              <li><strong>Unipersonal / Equivalente familiar:</strong> Persona sola o grupo con vínculo afectivo/cuidado sin lazo consanguíneo directo.</li>
+              <li><em>Perla MAIS:</em> <strong><span class="cloze">La estructura familiar NO determina la funcionalidad</span></strong> (una familia monoparental o reconstituida puede ser 100% funcional con APGAR 10!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: INSTRUMENTOS FAMILIARES APS ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Batería de Instrumentos de Evaluación Familiar en Chile (MAIS MINSAL)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Instrumento</th><th>Qué Evalúa</th><th>Cómo se Aplica / Simbología Clave</th><th>Cuándo Usarlo en Pediatría APS</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong><span class="cloze">Genograma</span></strong> (<code>7354276</code>, <code>30241331</code>)</td>
+                <td>Estructura, <strong>&ge;3 generaciones</strong>, enfermedades crónicas/genéticas y <strong>relaciones vinculares</strong>.</td>
+                <td><strong><span class="cloze">Cuadrado</span></strong> = varón · <strong><span class="cloze">Círculo</span></strong> = mujer · <strong><span class="cloze">Doble borde</span></strong> = caso índice · <strong>X</strong> = fallecido · <strong><span class="cloze">Línea punteada</span></strong> = quienes viven juntos · Líneas: doble (estrecha), zigzag (conflictiva), cortada (quiebre).</td>
+                <td>En toda familia nueva de CESFAM, enfermedades crónicas/genéticas (UC p. 200), salud mental, maltrato o Estudio de Familia.</td>
+              </tr>
+              <tr>
+                <td><strong><span class="cloze">APGAR Familiar</span></strong> (Smilkstein <code>660126</code>, <code>7097168</code>)</td>
+                <td>Tamizaje rápido de <strong>satisfacción subjetiva con funcionalidad familiar</strong>.</td>
+                <td>5 preguntas (0 = casi nunca, 1 = a veces, 2 = casi siempre; máx 10): <strong><span class="cloze">Adaptación</span></strong>, <strong><span class="cloze">Participación</span></strong>, <strong><span class="cloze">Gradiente de crecimiento</span></strong>, <strong><span class="cloze">Afecto</span></strong>, <strong><span class="cloze">Resolución/Recursos</span></strong>.</td>
+                <td>Controles de salud, gestantes, adolescentes (&ge;10 a), policonsultantes, baja adherencia, síntomas psicosomáticos.</td>
+              </tr>
+              <tr>
+                <td><strong><span class="cloze">Círculo Familiar</span></strong> (Thrower <code>7108459</code>)</td>
+                <td>Percepción subjetiva de <strong>cercanía, poder, alianzas y límites</strong> en 2–3 minutos.</td>
+                <td>Gran círculo = familia; la persona dibuja círculos (propio y otros) dentro o fuera; <strong>tamaño = importancia/poder</strong>, <strong>distancia = cercanía afectiva</strong>.</td>
+                <td>Niños mayores, adolescentes, baja escolaridad o cuando cuesta verbalizar conflictos; excelente para abrir conversación.</td>
+              </tr>
+              <tr>
+                <td><strong><span class="cloze">Ecomapa</span></strong></td>
+                <td>Vínculos de la familia con <strong>redes externas y recursos comunitarios</strong>.</td>
+                <td>Familia al centro rodeada de sistemas externos (escuela, trabajo, CESFAM, amigos, deporte); flechas indican flujo de apoyo o estrés.</td>
+                <td>Aislamiento social, familias migrantes (<code>31507636</code>), crisis no normativas, planificación de VDI y activación de redes.</td>
+              </tr>
+              <tr>
+                <td><strong><span class="cloze">PRACTICE / FIRO</span></strong></td>
+                <td>Evaluación en profundidad de una crisis o problema específico (nivel equipo familiar).</td>
+                <td>PRACTICE (Problema, Roles, Afecto, Comunicación, Tiempo/ciclo, Enfermedad, Enfrentamiento, Ecología); FIRO (Inclusión, Control, Intimidad).</td>
+                <td>Estudio de Familia complejo, familias en crisis grave o multiproblemáticas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Interpretación Exacta del APGAR Familiar de Smilkstein (5 Ítems · 0–10 pts)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="fw-bold txt-success"><span class="cloze">8 a 10 puntos</span> (o 7–10)</div>
+            <p style="margin-top:4px;"><strong>Familia Altamente Funcional:</strong> Buena percepción de apoyo, resolución y afecto. Mantener factores protectores y guías anticipatorias.</p>
+          </div>
+          <div class="subcard tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="fw-bold txt-warning"><span class="cloze">4 a 7 puntos</span> (6–7 leve / 4–5 mod)</div>
+            <p style="margin-top:4px;"><strong>Disfunción Familiar Leve a Moderada:</strong> Explorar el ítem bajo, aplicar Círculo Familiar/Genograma, evaluar crisis actual y ofrecer consejería familiar.</p>
+          </div>
+          <div class="subcard tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error"><span class="cloze">0 a 3 puntos</span></div>
+            <p style="margin-top:4px;"><strong>Disfunción Familiar Severa:</strong> Alto riesgo de depresión (GES 34/89), violencia intrafamiliar, maltrato o descompensación crónica → <strong>Estudio de Familia + VDI + equipo psicosocial</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CICLO VITAL Y CRISIS ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Las 8 Etapas del Ciclo Vital Familiar de Evelyn Duvall (Agrupadas en 4 Fases · <code>7854878</code>)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Fase Global</th><th>Etapa de Duvall (Definida por Hijo Mayor)</th><th>Tareas Evolutivas Clave</th><th>Riesgos / Guías Anticipatorias en Pediatría</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>I. Formación</strong></td><td><strong>1. <span class="cloze">Pareja sin hijos</span></strong> (comienzo familia)</td><td>Formar identidad de pareja, renegociar límites con familias de origen.</td><td>Planificación familiar, ácido fólico preconcepcional.</td></tr>
+              <tr><td rowspan="2"><strong>II. Extensión</strong></td><td><strong>2. <span class="cloze">Crianza inicial / RN y lactante</span></strong> (0–30 m)</td><td>Transición a rol parental, apego seguro, redistribuir tiempo/sueño/finanzas.</td><td><strong>Depresión postparto (Edimburgo 2–6 m)</strong>, agotamiento, lactancia, red de apoyo.</td></tr>
+              <tr><td><strong>3. Familia con hijos preescolares</strong> (2,5–6 años)</td><td>Fomentar autonomía segura y socialización (jardín), poner límites sin violencia.</td><td>Prevención accidentes, berrinches, adaptación escolar inicial, manejo pantallas.</td></tr>
+              <tr><td rowspan="3"><strong>III. Consolidación y Apertura</strong></td><td><strong>4. Familia con hijos escolares</strong> (6–13 años)</td><td>Abrir el sistema a escuela/pares, promover hábitos saludables y autoestima.</td><td>Trastornos aprendizaje/TDAH, bullying, obesidad, deportes/sueño.</td></tr>
+              <tr><td><strong>5. Familia con hijos adolescentes</strong> (13–20 años)</td><td><strong><span class="cloze">Flexibilizar límites</span></strong>, pasar de control a guía, tolerar individuación y privacidad.</td><td>Conflictos de poder, conductas de riesgo (SENDA/CRAFFT), salud mental/suicidio.</td></tr>
+              <tr><td><strong>6. <span class="cloze">Plataforma de lanzamiento</span></strong> (salida 1er hijo → último)</td><td>Aceptar partidas/entradas (parejas de hijos), reconstruir vínculo conyugal.</td><td>Transición a medicina de adultos (especialmente en patologías crónicas!).</td></tr>
+              <tr><td rowspan="2"><strong>IV. Contracción</strong></td><td><strong>7. Edad madura / "<span class="cloze">Nido vacío</span>"</strong></td><td>Reencuentro de pareja, rol de abuelos, cuidado de padres ancianos.</td><td>Síndrome del nido vacío, sobrecarga del cuidador (generación sándwich).</td></tr>
+              <tr><td><strong>8. Familia anciana</strong> (jubilación → fallecimiento)</td><td>Afrontar envejecimiento, jubilación, duelos y pérdida de autonomía.</td><td>Redes de apoyo, prevención caídas/aislamiento.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Crisis Familiares: Normativas vs No Normativas y Niveles de Intervención (MAIS)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="fw-bold txt-success">Crisis Normativas (Evolutivas / Esperables)</div>
+            <ul>
+              <li>Ocurren al transitar de una etapa de Duvall a la siguiente (nacimiento 1er hijo, ingreso escolar, pubertad, salida del hogar, jubilación).</li>
+              <li><strong>Son universales y transitorias:</strong> su resolución exitosa fortalece a la familia.</li>
+              <li><strong>Intervención APS:</strong> <strong>Guías anticipatorias</strong> en controles sanos y educación parental.</li>
+            </ul>
+          </div>
+          <div class="subcard tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">Crisis No Normativas (Paranormativas / Accidentales)</div>
+            <ul>
+              <li>Eventos imprevistos por <strong><span class="cloze">desmembramiento</span></strong> (muerte precoz, divorcio), <strong><span class="cloze">incremento</span></strong> (embarazo adolescente no planificado, allegamiento), <strong><span class="cloze">desmoralización</span></strong> (VIF, abuso, adicción, cárcel) o <strong><span class="cloze">desorganización</span></strong> (cáncer infantil, cesantía, migración forzada).</li>
+              <li><strong>Intervención APS:</strong> Mayor riesgo de desbordar recursos → <strong>Estudio de Familia, consejería en crisis, Ecomapa y Visita Domiciliaria Integral (VDI)</strong> por equipo multidisciplinario del CESFAM.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CALCULADORA APGAR & DECISOR ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Calculadora en Vivo: APGAR Familiar (Smilkstein) + Etapa Duvall y Crisis</div>
+        <div class="grid grid-3 txt-xs">
+          <div>
+            <label class="fw-semi" for="apA"><strong>A</strong>daptación (ayuda familiar en crisis)</label>
+            <select id="apA"><option value="2" selected>2 — Casi siempre</option><option value="1">1 — A veces</option><option value="0">0 — Casi nunca</option></select>
+          </div>
+          <div>
+            <label class="fw-semi" for="apP"><strong>P</strong>articipación (decisiones/problemas)</label>
+            <select id="apP"><option value="2" selected>2 — Casi siempre</option><option value="1">1 — A veces</option><option value="0">0 — Casi nunca</option></select>
+          </div>
+          <div>
+            <label class="fw-semi" for="apG"><strong>G</strong>radiente de crecimiento (apoyo cambios)</label>
+            <select id="apG"><option value="2" selected>2 — Casi siempre</option><option value="1">1 — A veces</option><option value="0">0 — Casi nunca</option></select>
+          </div>
+          <div>
+            <label class="fw-semi" for="apAf"><strong>A</strong>fecto (cariño y respuesta emocional)</label>
+            <select id="apAf"><option value="2" selected>2 — Casi siempre</option><option value="1">1 — A veces</option><option value="0">0 — Casi nunca</option></select>
+          </div>
+          <div>
+            <label class="fw-semi" for="apR"><strong>R</strong>esolución/Recursos (tiempo, espacio, dinero)</label>
+            <select id="apR"><option value="2" selected>2 — Casi siempre</option><option value="1">1 — A veces</option><option value="0">0 — Casi nunca</option></select>
+          </div>
+          <div>
+            <label class="fw-semi" for="famCrisis">Tipo de crisis presente hoy</label>
+            <select id="famCrisis">
+              <option value="none" selected>Sin crisis aguda / Transición estable</option>
+              <option value="norm">Crisis Normativa (ej. RN, ingreso escolar, adolescencia)</option>
+              <option value="nonorm">Crisis No Normativa (ej. divorcio, duelo, cesantía, enfermedad grave)</option>
+            </select>
+          </div>
+        </div>
+        <div id="famOutput" class="box-tint tint-success stack-sm txt-xs" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Pediatría UC vs MAIS MINSAL Chile &amp; EUNACOM</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Dimensión</th><th class="only-uc">Enfoque Pediatría &amp; Medicina Familiar UC (Dois / Moore / Bravo)</th><th class="only-eunacom">Normativa MAIS MINSAL Chile &amp; Clave EUNACOM</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>Ejes del MAIS Chile</strong></td>
+                <td class="only-uc">Delphi nacional PUC (Dois <code>29182196</code>): 3 principios centrales (<strong>Atención centrada en el usuario, Integralidad, Continuidad del cuidado</strong>) con enfoque biopsicosocial y guías anticipatorias.</td>
+                <td class="only-eunacom">Estándar de acreditación de <strong>CESFAM</strong> en Chile (<code>36767844</code>): equipos de cabecera sectorizados, cartera familiar, Estudios de Familia y Visita Domiciliaria Integral (VDI).</td>
+              </tr>
+              <tr>
+                <td><strong>Cortes del APGAR Familiar</strong></td>
+                <td class="only-uc">Smilkstein original (<code>660126</code>, <code>7097168</code>): <strong>7–10</strong> altamente funcional, <strong>4–6</strong> moderada, <strong>0–3</strong> severa (con énfasis en interpretación cualitativa por ítem).</td>
+                <td class="only-eunacom">En guías APS Chile/EUNACOM frecuentemente se usa <strong>8–10 funcional</strong>, <strong>6–7 disfunción leve</strong>, <strong>4–5 moderada</strong> y <strong>0–3 severa</strong> (ambas coinciden: &le;3 es severa y &ge;8 es funcional!).</td>
+              </tr>
+              <tr>
+                <td><strong>Uso del Genograma en Clínica Pediátrica</strong></td>
+                <td class="only-uc">Manual UC p. 200 (y Salud Mental) lo integra para historia genética/biomédica y patrones familiares (<code>30241331</code>: detección de distancia emocional en riesgo suicida adolescente).</td>
+                <td class="only-eunacom">En EUNACOM evaluar: mínimo <strong>3 generaciones</strong>, línea punteada para convivientes, simbología estándar (cuadrado/círculo/X/doble borde) y líneas relacionales.</td>
+              </tr>
+              <tr>
+                <td><strong>Determinación de Etapa de Duvall con Múltiples Hijos</strong></td>
+                <td class="only-uc">Se considera el entramado simultáneo de tareas de todos los hijos, pero el eje normativo lo marca la etapa más avanzada.</td>
+                <td class="only-eunacom"><strong>Regla clásica EUNACOM:</strong> La etapa del ciclo vital de Duvall se clasifica siempre según la edad del <strong>HIJO MAYOR</strong> (ej. familia con hijos de 14 y 3 años = etapa "Familia con hijos adolescentes").</td>
+              </tr>
+              <tr>
+                <td><strong>Visita Domiciliaria Integral (VDI)</strong></td>
+                <td class="only-uc">Herramienta de evaluación contextual de factores protectores y de riesgo en el hogar (Chile Crece Contigo).</td>
+                <td class="only-eunacom">No confundir con visita epidemiológica o de rescate: la <strong>VDI</strong> tiene objetivo biopsicosocial consensuado con la familia, planificada por el equipo de cabecera (riesgo perinatal, depresión postparto, disfunción severa, enfermedad crónica compleja).</td>
+              </tr>
+              <tr>
+                <td><strong>Relación con Patologías GES Familiares</strong></td>
+                <td class="only-uc">Identificar sobrecarga parental y salud mental del cuidador en cada control (Edimburgo 2 y 6 m).</td>
+                <td class="only-eunacom">Activar oportunamente <strong>GES N° 34</strong> (Depresión &ge;15 a, incluyendo depresión postparto materna), <strong>GES N° 53</strong> (Consumo sustancias &lt;20 a), <strong>GES N° 89</strong> (Depresión grave refractaria &lt;15 a) o <strong>GES N° 86</strong> (Agresión sexual aguda).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="subcard txt-xs txt-muted" style="margin-top:8px;">
+          <strong>Referencias PubMed verificadas:</strong> <code>660126</code> (Smilkstein 1978 Original Family APGAR) · <code>7097168</code> (Smilkstein 1982 Validity &amp; Reliability) · <code>8513994</code> (Smilkstein 1993 Analyzed) · <code>7108459</code> (Thrower SM 1982 Family Circle Method) · <code>7354276</code> (Jolly 1980 The Genogram) · <code>7854878</code> (Gellerstedt Pediatr Clin North Am 1995 Family Life Cycle) · <code>29182196</code> (Dois A PUC Rev Med Chil 2017 MAIS Chile) · <code>36767844</code> (Coss-Mandiola 2023 CESFAM Chile) · <code>31507636</code> (Chepo 2019 Migrants PHC Chile) · <code>31942835</code> (Moore P PHC Chile 2020) · <code>30241331</code> (Genogram Adolescent Suicide/Violence) · <code>33735037</code> (Family APGAR Confirmatory Analysis) · <code>32640771</code> (Genogram Physician Involvement).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (Imp 5 · Salud Familiar APS)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para registrar errores en Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function calcFam() {
+      const score = Number(document.getElementById('apA').value)
+        + Number(document.getElementById('apP').value)
+        + Number(document.getElementById('apG').value)
+        + Number(document.getElementById('apAf').value)
+        + Number(document.getElementById('apR').value);
+      const crisis = document.getElementById('famCrisis').value;
+      const out = document.getElementById('famOutput');
+
+      let cls = 'tint-success', cat = 'FAMILIA FUNCIONAL (8–10 pts)', plan = 'Reforzar factores protectores, entregar guías anticipatorias según etapa de Duvall y mantener controles habituales.';
+      if (score <= 3) {
+        cls = 'tint-error';
+        cat = `DISFUNCIÓN FAMILIAR SEVERA (${score}/10 pts)`;
+        plan = '<strong>Prioridad alta en CESFAM:</strong> Realizar <strong>Estudio de Familia completo</strong> (Genograma &ge;3 gen + Círculo Familiar + Ecomapa), programar <strong>Visita Domiciliaria Integral (VDI)</strong>, activar equipo psicosocial y pesquisar VIF/maltrato o depresión materna/adolescente (GES N° 34 / 89).';
+      } else if (score <= 7) {
+        cls = 'tint-warning';
+        cat = score >= 6 ? `DISFUNCIÓN FAMILIAR LEVE (${score}/10 pts)` : `DISFUNCIÓN FAMILIAR MODERADA (${score}/10 pts)`;
+        plan = 'Explorar los ítems específicos puntuados en 0–1, aplicar <strong>Círculo Familiar (Thrower)</strong> y <strong>Genograma</strong> para detectar conflictos/sobrecarga, y programar consejería familiar en APS.';
+      } else {
+        cat = `FAMILIA ALTAMENTE FUNCIONAL (${score}/10 pts)`;
+      }
+
+      const crisisTxt = crisis === 'nonorm'
+        ? '<li><strong>🚨 Crisis No Normativa (Paranormativa):</strong> Evento inesperado de alto impacto → incluso con buen APGAR previo, requiere <strong>Ecomapa</strong> (activar redes externas), apoyo psicosocial oportuno y evaluación de VDI.</li>'
+        : (crisis === 'norm'
+          ? '<li><strong>📘 Crisis Normativa (Evolutiva):</strong> Transición esperable del ciclo vital de Duvall → acompañar con <strong>guías anticipatorias</strong>, normalizar la adaptación y fortalecer las tareas evolutivas de la etapa.</li>'
+          : '<li><strong>Contexto:</strong> Recordar que el APGAR Familiar refleja la <strong>percepción subjetiva de quien responde</strong> en este momento; si hay discrepancias clínicas, aplicarlo también a otro integrante o al adolescente.</li>');
+
+      out.className = `box-tint ${cls} stack-sm txt-xs`;
+      out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Puntaje APGAR Familiar: ${score} / 10 — ${cat}</span><span class="pill ${cls}">MAIS APS</span></div>
+        <ul>
+          <li><strong>Conducta sugerida:</strong> ${plan}</li>
+          ${crisisTxt}
+        </ul>`;
+    }
+
+    document.querySelectorAll('#apA, #apP, #apG, #apAf, #apR, #famCrisis').forEach(el => {
+      el.addEventListener('input', calcFam);
+      el.addEventListener('change', calcFam);
+    });
+    calcFam();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'En un CESFAM evalúas a una familia biparental compuesta por ambos padres y 3 hijos de 15 años, 9 años y 2 años. Recientemente los padres discuten mucho porque el hijo de 15 años exige mayor privacidad y permisos con amigos, lo que los padres viven con angustia. Según el Ciclo Vital Familiar de Evelyn Duvall, ¿en qué etapa se encuentra esta familia y qué tipo de crisis cursa?',
+        options: [
+          'Etapa de familia con hijos preescolares (definida por el hijo menor) y crisis no normativa.',
+          'Etapa de familia con hijos adolescentes (definida por el hijo MAYOR de 15 años) cursando una crisis NORMATIVA propia de la transición hacia la individuación y flexibilización de límites.',
+          'Etapa de plataforma de lanzamiento y crisis paranormativa por desmoralización.',
+          'Familia disfuncional severa que requiere separación inmediata de subsistemas.'
+        ],
+        correct: 1,
+        explain: 'En el modelo de Evelyn Duvall, la etapa del ciclo vital familiar se determina por la edad del HIJO MAYOR (15 años = Familia con hijos adolescentes). La tensión por mayor privacidad y renegociación/flexibilización de límites es una crisis NORMATIVA (esperable y evolutiva) que se acompaña con guías anticipatorias (Gellerstedt PMID 7854878).',
+        errEscenario: 'Familia con hijos de 15, 9 y 2 anos en conflicto por autonomia y permisos del hijo de 15 anos',
+        errPerla: 'Etapa de Duvall la define el HIJO MAYOR (15a = familia con adolescentes) y el conflicto por flexibilizacion de limites es una crisis NORMATIVA'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Una escolar de 10 años consulta repetidamente en el CESFAM por cefalea y dolor abdominal recurrente sin causa orgánica. Al entrevistar a la madre, refiere que hace 4 meses falleció abruptamente el padre en un accidente de tránsito y quedaron sin apoyo económico. ¿Cómo se clasifica esta crisis y cuál instrumento es el MÁS adecuado para mapear las redes de apoyo externas (escuela, familia extensa, municipio, CESFAM) disponibles para esta familia?',
+        options: [
+          'Crisis normativa; instrumento ideal: APGAR familiar.',
+          'Crisis NO normativa (paranormativa por desmembramiento); instrumento ideal para redes externas: Ecomapa (complementado con Genograma y VDI).',
+          'Crisis normativa de contracción; instrumento ideal: Círculo familiar exclusivo.',
+          'No corresponde a una crisis familiar sino a un trastorno somatomorfo aislado.'
+        ],
+        correct: 1,
+        explain: 'La muerte precoz e inesperada de un progenitor es una crisis NO normativa (paranormativa por desmembramiento). El Ecomapa es el instrumento del MAIS diseñado específicamente para graficar la interacción de la familia con sus redes y recursos EXTERNOS (colegio, trabajo, red social, CESFAM), orientando la intervención y VDI.',
+        errEscenario: 'Nina 10a con somatizaciones 4 meses tras muerte accidental del padre y apremio economico',
+        errPerla: 'Muerte precoz = crisis NO normativa (desmembramiento). Redes de apoyo EXTERNAS se mapean con ECOMAPA (no confundir con Genograma ni APGAR)'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'En el control de una adolescente de 14 años con diabetes tipo 1 mal controlada por mala adherencia, le pides que dibuje un gran círculo que represente a su familia y dentro (o fuera) círculos más pequeños para ella y los demás miembros según cercanía e importancia. Ella dibuja un círculo enorme para su abuela junto al suyo, y deja a su madre en un círculo diminuto fuera del gran círculo. ¿Qué instrumento aplicaste y qué evalúa?',
+        options: [
+          'Genograma; evalúa antecedentes genéticos de 3 generaciones.',
+          'Círculo Familiar (Thrower); instrumento proyectivo breve que evalúa la percepción subjetiva de cercanía afectiva, poder, alianzas y límites de la adolescente.',
+          'APGAR Familiar (Smilkstein); mide objetivamente el ingreso económico familiar.',
+          'Ecomapa; mide la relación con el colegio.'
+        ],
+        correct: 1,
+        explain: 'El Círculo Familiar (Thrower SM, PMID 7108459) toma solo 2–3 minutos y permite visualizar gráficamente cómo UN miembro percibe la cercanía/distancia emocional, poder/centralidad (tamaño del círculo) y límites/exclusión en su sistema familiar, siendo especialmente útil en niños mayores y adolescentes.',
+        errEscenario: 'Adolescente 14a con DM1 mal controlada dibuja circulos de distintos tamanos y distancias para su familia',
+        errPerla: 'Circulo Familiar (Thrower): tecnica proyectiva rapida (2-3 min) que muestra percepcion subjetiva de cercania (distancia), poder (tamano) y limites'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'En el control de niño sano de 2 meses, aplicas a la madre la Escala de Edimburgo (puntaje 14, sospecha depresión postparto) y el APGAR Familiar de Smilkstein, obteniendo 2 puntos sobre 10. ¿Cuál es la interpretación correcta del APGAR Familiar y la conducta en el CESFAM?',
+        options: [
+          'El puntaje de 2/10 diagnostica definitivamente psicopatología en el padre y la madre.',
+          'Puntaje 2/10 indica percepción materna de DISFUNCIÓN FAMILIAR SEVERA (0–3 pts); activar manejo integral de depresión postparto (GES N° 34 si >=15 a), Estudio de Familia (Genograma/Ecomapa) y Visita Domiciliaria Integral (VDI) por equipo de cabecera.',
+          'Puntaje 2/10 corresponde a familia altamente funcional y no requiere intervención.',
+          'El APGAR familiar no sirve en madres de lactantes; solo se aplica en adultos mayores.'
+        ],
+        correct: 1,
+        explain: 'Un APGAR Familiar de 0–3 puntos (Smilkstein PMID 660126, 7097168) traduce percepción de disfunción familiar severa por parte de quien responde (es tamizaje subjetivo, no diagnóstico objetivo). Asociado a sospecha de depresión postparto en la madre (GES N° 34 en >=15 a) obliga a intervención del equipo multidisciplinario de cabecera, Estudio de Familia y VDI.',
+        errEscenario: 'Madre en control 2m con Edimburgo 14 y APGAR familiar de 2/10 puntos',
+        errPerla: 'APGAR Familiar 0-3 pts = percepcion de disfuncion familiar severa (tamizaje subjetivo) -> Estudio de Familia + VDI + GES N 34 si depresion postparto >=15a'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: '¿Cuál de los siguientes requisitos estructurales es OBLIGATORIO al construir un Genograma estándar en Atención Primaria (MAIS MINSAL) y cuál es su interpretación correcta respecto a la tipología familiar?',
+        options: [
+          'Debe incluir al menos 3 generaciones, diferenciar quiénes viven bajo el mismo techo con una línea punteada e incorporar información biomédica y relacional; además, la estructura familiar (ej. monoparental o extensa) NO determina por sí sola si la familia es funcional o disfuncional.',
+          'Basta con incluir 1 generación (padres e hijos), y toda familia monoparental o reconstituida se clasifica automáticamente como disfuncional.',
+          'Solo registra enfermedades hereditarias mendelianas y excluye relaciones conflictivas o convivientes no biológicos.',
+          'Los círculos representan a los varones y los cuadrados a las mujeres.'
+        ],
+        correct: 0,
+        explain: 'El Genograma estándar (Jolly PMID 7354276; MAIS MINSAL) exige al menos 3 generaciones (cuadrado = varón, círculo = mujer, doble borde = caso índice, línea punteada = convivientes), integra datos biomédicos y líneas relacionales, y un principio central de Salud Familiar es que la ESTRUCTURA (monoparental, extensa, reconstituida) jamás equivale a disfuncionalidad.',
+        errEscenario: 'Principios de construccion e interpretacion del Genograma estandar en APS',
+        errPerla: 'Genograma: >=3 generaciones, cuadrado=varon/circulo=mujer, linea punteada=convivientes, datos biomedicos + relacionales; estructura NO equivale a disfuncion'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Amb" --subtema "Familia y ciclo vital (AMB-51)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha AMB-51" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "AMB-51";
+  var SHEET_TITLE = "Familia y ciclo vital";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

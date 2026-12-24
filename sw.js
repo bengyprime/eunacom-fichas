@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-9aa3326a";
+const CACHE_NAME = "eunacom-fichas-v2-75da28a4";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -54,6 +54,15 @@ const PRECACHE_URLS = [
   "./Promocion%20de%20salud%20y%20estilos%20de%20vida%20saludables.html",
   "./Relacion%20medico%20paciente%20familia.html",
   "./Salud%20infantil%20en%20Chile%20y%20el%20mundo.html",
+  "./Infeccion%20urinaria.html",
+  "./Estridor.html",
+  "./Criptorquidia.html",
+  "./Fimosis.html",
+  "./Hernia%20inguinal.html",
+  "./Leucorrea%20y%20vulvovaginitis.html",
+  "./Acne.html",
+  "./Entrevista%20y%20comunicacion%20efectiva.html",
+  "./Familia%20y%20ciclo%20vital.html",
   "./Antropometria%20en%20la%20edad%20pediatrica.html",
   "./Mantencion%20GyO%20Trampas%20EUNACOM.html",
   "./Asma%20bronquial.html",
