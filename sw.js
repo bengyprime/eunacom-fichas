@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-eead3f40";
+const CACHE_NAME = "eunacom-fichas-v2-19d57307";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -87,6 +87,16 @@ const PRECACHE_URLS = [
   "./Patologia%20de%20columna.html",
   "./Fracturas.html",
   "./Testiculo%20agudo.html",
+  "./Conjuntivitis%20aguda.html",
+  "./Estrabismo.html",
+  "./Vicios%20de%20refraccion.html",
+  "./Hipertrofia%20adenoidea%20y%20amigdalina.html",
+  "./Absceso%20amigdalino.html",
+  "./Hipoacusia.html",
+  "./Otitis%20media%20recurrente.html",
+  "./Alteraciones%20pigmentarias.html",
+  "./Malformaciones%20vasculares%20cutaneas.html",
+  "./Psiquiatria%20de%20enlace.html",
   "./Antropometria%20en%20la%20edad%20pediatrica.html",
   "./Mantencion%20GyO%20Trampas%20EUNACOM.html",
   "./Asma%20bronquial.html",

@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="AMB-85" />
+  <meta name="eunacom-area" content="Pediatría Ambulatoria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Dr. J. Bronstein pp. 673–681 &amp; Dra. C. Inzunza pp. 637–646) · Ley Mila 21.372 · GES N° 34 &amp; N° 89 · PANDEM 2022 · AAP 2024" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AMB-85 · Psiquiatría de Enlace en Pediatría — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); } .txt-error { color: var(--error); }
+    .txt-muted { color: var(--muted); } .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">AMB-85 · Imp 4 · Salud Mental / Enlace</span>
+            <h1>Psiquiatría de Enlace en Pediatría y Hospitalización</h1>
+            <span class="pill pill-round tint-primary txt-primary">Gral / Gral / Gral</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dr. J. Bronstein pp. 673–681 &amp; Dra. C. Inzunza pp. 637–646) · Ley Mila 21.372 · GES N° 34 &amp; N° 89 · PANDEM 2022</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Modelo Biopsicosocial y Crónicos</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Somatización, TNF y Delirium</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo, Duelo, Ley Mila y GES</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Psiquiatría de Enlace</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Enfoque Imp 4 (Conocimiento General · Interfase Pediatría–Psiquiatría):</strong> La <strong>Psiquiatría de Enlace Pediátrica</strong> (Manual UC Dr. J. Bronstein pp. 673–681; Bronstein &amp; Inzunza PUC <code>34479239</code>) aborda la dimensión psicosocial de niños/adolescentes con enfermedad médica aguda, crónica u hospitalización: (1) <strong>somatización, TSS y trastorno neurológico funcional (TNF)</strong> con <strong><span class="cloze">diagnóstico en positivo</span></strong> y evaluación paralela (sin "descarte primero"), (2) <strong>delirium pediátrico</strong> (tamizaje <strong><span class="cloze">CAPD ≥9</span></strong>), (3) <strong>adherencia terapéutica adolescente</strong>, (4) <strong>duelo infantil</strong>, (5) protección del vínculo con <strong><span class="cloze">Ley Mila N° 21.372</span></strong> y (6) derivación/GES (<strong>GES N° 34 ≥15 a</strong> y <strong>GES N° 89 &lt;15 a</strong>)!
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Síntomas Somáticos (UC p. 673)</div>
+            <div class="stat-val"><span class="cloze">10–30%</span> niños/adol.</div>
+            <div class="txt-xs txt-muted">En APS con comorbilidad médica sube a <strong>25%</strong>; Chile vida 3,5%</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Delirium Pediátrico (CAPD)</div>
+            <div class="stat-val">Corte <span class="cloze">≥9 puntos</span></div>
+            <div class="txt-xs txt-muted">S <strong>94,1%</strong> / E <strong>79,2%</strong> (0–21 a; Traube <code>24145848</code> · Esp <code>30951003</code>)</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">Acompañamiento Chile</div>
+            <div class="stat-val"><span class="cloze">Ley Mila 21.372</span></div>
+            <div class="txt-xs txt-muted">Acompañamiento <strong>24/7</strong> NNA hasta <strong>19a 11m 29d</strong> (NT 222)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">GES Salud Mental Chile</div>
+            <div class="stat-val"><span class="cloze">GES 34</span> ≥15a · <span class="cloze">GES 89</span> &lt;15a</div>
+            <div class="txt-xs txt-muted">GES 34 Depresión ≥15a (Tx inmed / esp 30d); GES 89 Hosp. grave &lt;15a</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Salud Mental Chile (UC p. 638)</div>
+            <div class="stat-val"><span class="cloze">22,5%</span> NNA 4–18 a</div>
+            <div class="txt-xs txt-muted">De la Barra / Vicente: ansiosos 8,3%, afectivos 5,1% (<code>22646991</code>)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Enfermedad Crónica (MA)</div>
+            <div class="stat-val">↑ Depresión (<span class="cloze">d=0,19</span>)</div>
+            <div class="txt-xs txt-muted">340 estudios: mayor en fatiga crónica, fibromialgia, fisura, epilepsia (<code>21088072</code>)</div>
+          </div>
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Tx Depresión / Ansiedad</div>
+            <div class="stat-val"><span class="cloze">TCC</span> + <span class="cloze">Fluoxetina</span></div>
+            <div class="txt-xs txt-muted">TADS (<code>15315995</code>): combinación superior; vigilar activación (<code>17440145</code>)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Regla de Oro Bronstein UC</div>
+            <div class="stat-val">"También tiene <span class="cloze">apendicitis</span>"</div>
+            <div class="txt-xs txt-muted">Somatización coexiste con enfermedad orgánica → nunca perder vínculo!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Manual UC pp. 673–681 · Ibeziako <code>30782623</code>)</div>
+          <div class="step-item"><span class="step-num">1</span><div class="txt-xs"><strong>Integrar evaluación médica y psicosocial EN PARALELO desde el inicio:</strong> abandonar la falsa dualidad "orgánico vs psicológico"; en hospitalización activar al equipo de <strong>Psiquiatría de Enlace temprano</strong> (evita sensación de "no me creen" y <em>doctor shopping</em>; UC p. 680)!</div></div>
+          <div class="step-item"><span class="step-num">2</span><div class="txt-xs"><strong>Validar el síntoma y entregar un diagnóstico EN POSITIVO:</strong> jamás decir <em>"su hijo no tiene nada"</em>! Explicar con un modelo fisiológico simple (eje <strong>HPA / cortisol / catecolaminas</strong> alterando vías del dolor; UC p. 680) y que los síntomas son reales e involuntarios.</div></div>
+          <div class="step-item"><span class="step-num">3</span><div class="txt-xs"><strong>Pesquisar activamente estresores, comorbilidad y delirium:</strong> indagar acoso escolar/<em>bullying</em>, trauma/abuso sexual (fuerte asociación con TNF; UC p. 676), ansiedad/depresión a solas con escolares/adolescentes (UC p. 640), y en hospitalizados críticos aplicar escala <strong><span class="cloze">CAPD</span></strong>!</div></div>
+          <div class="step-item"><span class="step-num">4</span><div class="txt-xs"><strong>Foco en rehabilitación funcional gradual + familia + Ley Mila:</strong> garantizar acompañamiento parental 24/7 (<strong>Ley 21.372</strong>), reducir ganancia secundaria, pactar retorno <strong>escolar progresivo</strong> y trabajar con kinesiología/psicología/terapia ocupacional (<code>35450664</code>, <code>36884038</code>).</div></div>
+          <div class="step-item"><span class="step-num">5</span><div class="txt-xs"><strong>Derivar oportunamente a Psiquiatría Infantil y activar GES:</strong> riesgo suicida / depresión grave refractaria o psicótica &lt;15 a (<strong>GES N° 89</strong>), depresión ≥15 a (<strong>GES N° 34</strong>), esquizofrenia (<strong>GES N° 15</strong>), bipolar ≥15 a (<strong>GES N° 75</strong>), consumo sustancias &lt;20 a (<strong>GES N° 53</strong>) o agresión sexual aguda (<strong>GES N° 86</strong>)!</div></div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="sec-title txt-error">🚨 Banderas Rojas y Trampas EUNACOM ("No te puedes equivocar")</div>
+          <ul>
+            <li><strong>¡PROHIBIDO decir "los exámenes están normales, no tiene nada" o "es maña"!</strong> Invalida al niño y su familia, destruye la alianza terapéutica y cristaliza el trastorno con <em>doctor shopping</em> (Manual UC pp. 677, 680).</li>
+            <li><strong>¡NO confundir Somatización / TNF con Trastorno Facticio ni Simulación!</strong> En TSS y TNF los síntomas son <strong><span class="cloze">inconscientes e involuntarios</span></strong>; en <strong>Trastorno Facticio por Poder (Münchausen)</strong> el cuidador provoca los síntomas (<strong>es MALTRATO INFANTIL!</strong> UC p. 676); en <strong>Simulación</strong> hay engaño consciente por incentivo externo!</li>
+            <li><strong>¡Delirium Hipoactivo en UCI/Hospitalización!</strong> Es el subtipo más frecuente y más subdiagnosticado en niños (parece "tranquilo/deprimido"): aplicar <strong>CAPD ≥9</strong>; <strong>EVITAR benzodiacepinas</strong> (empeoran el delirium!) y priorizar reorientación, sueño y presencia parental (<strong>PANDEM 2022 <code>35119438</code></strong>)!</li>
+            <li><strong>¡Error de edad en GES Depresión!</strong> <strong>GES N° 34</strong> cubre Depresión ambulatoria/integral desde los <strong><span class="cloze">15 años y más</span></strong>; para <strong>&lt;15 años</strong> rige <strong><span class="cloze">GES N° 89</span></strong> (hospitalización por depresión grave refractaria o psicótica con riesgo suicida)!</li>
+            <li><strong>¡Nunca dejar de evaluar síntomas nuevos en un paciente que somatiza!</strong> Manual UC p. 680: <em>"El paciente con síntomas somáticos también puede tener una APENDICITIS."</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MODELO BIOPSICOSOCIAL Y CRÓNICOS ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Impacto de Enfermedad Crónica, Hospitalización y Adherencia Adolescente (Pinquart <code>21088072</code> · Pai <code>24952359</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Enfermedad Crónica y Hospitalización</div>
+            <ul>
+              <li><strong>Riesgo psiquiátrico elevado:</strong> meta-análisis de 340 estudios (Pinquart <code>21088072</code>) confirma mayor sintomatología depresiva en niños con enfermedad física crónica (especialmente fibromialgia, fatiga crónica, fisura labiopalatina, migraña y epilepsia; en DM1, cáncer o fibrosis quística el estrés crónico y hospitalización prolongada son precipitantes mayores de depresión; UC p. 639).</li>
+              <li><strong>Regresión en hospitalizados:</strong> en preescolares/escolares el estrés hospitalario gatilla ansiedad de separación, enuresis/encopresis secundaria e irritabilidad (UC p. 640 Tabla 3) → prevenir con juego terapéutico, rutinas y <strong>acompañamiento parental 24/7 (Ley Mila 21.372)</strong>.</li>
+              <li><strong>Factores psicológicos que influyen en afecciones médicas (DSM-5, UC p. 679):</strong> ej. adolescente con DM1 y estrés/ansiedad que omite insulina → riesgo de CAD recurrente!</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Adherencia Terapéutica en Adolescentes</div>
+            <ul>
+              <li>La no adherencia supera el <strong><span class="cloze">50%</span></strong> en adolescentes con enfermedades crónicas (asma, DM1, epilepsia, trasplante, VIH) por búsqueda de autonomía, pensamiento concreto ("no me va a pasar nada"), estigma ante pares y depresión comórbida.</li>
+              <li><strong>Intervenciones efectivas (Pai <code>24952359</code>, Schaefer <code>28619271</code>):</strong> <strong><span class="cloze">entrevista motivacional</span></strong> (sin sermones ni culpa!), educación + componentes conductuales (alarmas, simplificar esquemas), entrevista a solas en confidencialidad y <strong><span class="cloze">transición gradual</span> estructurada</strong> hacia cuidados adultos!</li>
+              <li><strong>Cuidado de los padres (UC p. 63, 645):</strong> el agotamiento y depresión parental empeoran directamente el control clínico del niño → evaluar salud mental de cuidadores!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SOMATIZACIÓN, TNF Y DELIRIUM ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Espectro Somatomorfo, TNF y Diferenciales (Manual UC Dr. J. Bronstein pp. 674–679)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Cuadro Clínico (DSM-5)</th><th>Esencia Clínica</th><th>Intencionalidad</th><th>Claves de Reconocimiento y Manejo</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Trastorno de Síntomas Somáticos (TSS)</strong></td><td>≥1 síntoma físico discapacitante (cefalea, dolor abdominal, fatiga, mialgias) + preocupación/conductas excesivas</td><td><strong><span class="cloze">Involuntario</span></strong> (inconciente; <span class="cloze">alexitimia</span> frecuente)</td><td>No es de exclusión (coexiste con orgánico!); perfil niño autoexigente/perfeccionista + estresor escolar/bullying + amplificación familiar</td></tr>
+              <tr><td><strong>Trastorno de Síntomas Neurológicos Funcionales (TNF)</strong> (ex Conversivo)</td><td>Déficit motor/sensitivo o <strong><span class="cloze">pseudocrisis (PNES)</span></strong> incompatible con vías anatómicas conocidas (signo <span class="cloze">Hoover +</span>, distracción +)</td><td><strong><span class="cloze">Involuntario</span></strong></td><td>Asociado a trauma / <strong><span class="cloze">abuso sexual infantil</span></strong> (UC p. 676); explicar que "el hardware cerebral está sano pero el software está desregulado" + <strong>rehabilitación kinésica y psicoterapéutica</strong> (<code>35450664</code>, <code>36884038</code>)!</td></tr>
+              <tr><td><strong>Trastorno Facticio / Por Poder (<span class="cloze">Münchausen</span>)</strong></td><td>Falsificación/inducción deliberada de signos/síntomas sin incentivo económico (asumir rol de enfermo)</td><td><strong><span class="cloze">Intencional</span></strong> (en niños: el <strong>cuidador</strong> da/omite fármacos!)</td><td><strong><span class="cloze">MALTRATO INFANTIL GRAVE</span></strong> (UC p. 676) → hospitalizar para proteger al menor, separar evaluación y activar denuncia legal / OLN!</td></tr>
+              <tr><td><strong>Simulación</strong></td><td>Invención consciente de síntomas para evitar algo concreto (ej. faltar a una prueba)</td><td><strong>Intencional con incentivo externo</strong></td><td>No es trastorno psiquiátrico en sí; abordar estresor escolar/conductual sin confrontación punitiva</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Delirium Pediátrico (CAPD · SCCM PANDEM 2022 <code>35119438</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-error">Reconocimiento y Tamizaje (CAPD <code>24145848</code>, <code>30951003</code>)</div>
+            <ul>
+              <li>Disfunción cerebral <strong>aguda y fluctuante</strong> de la atención y conciencia secundaria a enfermedad médica, hipoxia, sepsis, dolor, abstinencia o fármacos (frecuencia 20–30% en UCIP!).</li>
+              <li><strong>Subtipos:</strong> hiperactivo (agitado), <strong><span class="cloze">hipoactivo</span> (#1 y más subdiagnosticado: apático, somnoliento)</strong> y mixto.</li>
+              <li><strong>Escala CAPD (Cornell Assessment of Pediatric Delirium):</strong> válida de <strong>0 a 21 años</strong> (adaptada al español <code>30951003</code>); puntaje <strong><span class="cloze">≥9</span></strong> positivo (S 94,1%, E 79,2%).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-success">Manejo Basado en Evidencia (PANDEM 2022)</div>
+            <ul>
+              <li><strong>1° Tratar causa médica reversible</strong> (hipoxemia, infección, trastorno electrolítico, dolor, retención urinaria, síndrome de abstinencia).</li>
+              <li><strong>2° Medidas no farmacológicas (pilar central!):</strong> presencia parental continua (<strong>Ley Mila</strong>), ciclo luz-oscuridad/higiene de sueño, lentes/audífonos puestos, objetos familiares y movilización precoz!</li>
+              <li><strong>3° Fármacos:</strong> <strong>RETIRAR <span class="cloze">benzodiacepinas</span> y anticolinérgicos</strong> (causan/agravan delirium!); antipsicóticos atípicos (ej. quetiapina/risperidona/haloperidol) SOLO por especialista si agitación severa refractaria con riesgo físico (vigilar QTc!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DUELO, LEY MILA Y GES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Duelo Infantil (AAP 2024 <code>38881360</code>), Ley Mila y Derivación GES Salud Mental</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Duelo Infantil según Etapa Evolutiva (Schonfeld AAP 2024 <code>38881360</code>)</div>
+            <ul>
+              <li><strong>Preescolar (2–5 a):</strong> pensamiento mágico/egocéntrico; cree que la muerte es <strong><span class="cloze">reversible</span></strong> o que ocurrió "por su culpa" (se portó mal). <strong>Clave:</strong> usar palabras claras y concretas ("murió, su cuerpo dejó de funcionar"), <strong>EVITAR eufemismos</strong> ("<span class="cloze">se durmió</span>" → miedo a dormir; "se fue de viaje" → sensación de abandono!).</li>
+              <li><strong>Escolar (6–11 a):</strong> comprende gradualmente irreversibilidad y universalidad; teme por la muerte de otros seres queridos o propia; puede expresar tristeza mediante quejas somáticas o bajo rendimiento.</li>
+              <li><strong>Adolescente:</strong> comprensión adulta + angustia existencial; puede ocultar dolor para "proteger a los padres" o mostrar conductas de riesgo → evaluar depresión y riesgo suicida (UC p. 641)!</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Marco Legal y GES Salud Mental Chile (SuperSalud)</div>
+            <ul>
+              <li><strong>Ley Mila N° 21.372 (2021 · <span class="cloze">NT 222</span>):</strong> modifica Ley 20.584 garantizando <strong>acompañamiento continuo 24/7</strong> de NNA (hasta 19a 11m 29d) hospitalizados y ambulatorios por madre/padre/persona significativa (excepción solo por peligro real, VIF del acompañante o emergencia invasiva puntual).</li>
+              <li><strong>GES N° 34 (Depresión ≥15 años):</strong> tratamiento inmediato desde confirmación; consulta especialista ≤<strong><span class="cloze">30 días</span></strong> desde derivación.</li>
+              <li><strong><span class="cloze">GES N° 89</span> (Depresión grave &lt;15 años):</strong> garantiza <strong>hospitalización inmediata</strong> y continuidad en menores de 15 años con depresión grave refractaria o psicótica con riesgo suicida!</li>
+              <li><strong>Otros GES clave:</strong> <strong><span class="cloze">GES N° 15</span></strong> Esquizofrenia (toda edad) · <strong><span class="cloze">GES N° 53</span></strong> Alcohol/drogas &lt;20 a (inicio ≤10 d) · <strong><span class="cloze">GES N° 75</span></strong> Bipolar ≥15 a · <strong><span class="cloze">GES N° 86</span></strong> Agresión sexual aguda (&lt;72 h).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Clínico — Psiquiatría de Enlace, Somatización, Delirium y Derivación GES</div>
+        <div class="grid grid-3 txt-xs">
+          <div>
+            <label class="fw-semi" for="enCase">Escenario Clínico</label>
+            <select id="enCase">
+              <option value="ssrd">Somatización / TSS / TNF (dolor discapacitante o pseudocrisis)</option>
+              <option value="delir">Hospitalizado / UCIP con confusión fluctuante o apatía aguda</option>
+              <option value="adh">Adolescente con enfermedad crónica y mala adherencia terapéutica</option>
+              <option value="grief">Niño / familia enfrentando duelo reciente por fallecimiento</option>
+              <option value="munch">Sospecha cuidador provoca/induce síntomas (Facticio por poder)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi" for="enAge">Edad del Paciente</label>
+            <select id="enAge">
+              <option value="lt15">&lt;15 años (Lactante / Preescolar / Escolar / Púber)</option>
+              <option value="ge15">≥15 años (Adolescente)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi">Alertas de Urgencia Psiquiátrica</label>
+            <label class="check-row"><input type="checkbox" id="enSuic" /> Ideación suicida activa / intento / psicosis / depresión grave refractaria</label>
+            <label class="check-row"><input type="checkbox" id="enSubst" /> Consumo perjudicial de alcohol/drogas (&lt;20 años)</label>
+          </div>
+        </div>
+        <div id="enOutput" class="box-tint tint-primary stack-sm txt-xs" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste UC vs EUNACOM / Normativa Salud Mental Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tema Clave</th><th class="only-uc">Enfoque UC (Manual pp. 637–646, 673–681)</th><th class="only-eunacom">Enfoque EUNACOM / MINSAL / Guías Vigentes</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>Momento de Involucrar Psiquiatría de Enlace en TSS/TNF</strong></td>
+                <td class="only-uc">Dr. J. Bronstein (UC p. 680 &amp; <code>34479239</code>): incorporar a Psiquiatría de Enlace <strong>EN PARALELO desde el inicio</strong> del estudio médico (modelo biopsicosocial), NO al final "por descarte".</td>
+                <td class="only-eunacom">Ibeziako <em>Hosp Pediatr</em> (<code>30782623</code>): protocolo estandarizado en 5 pasos con diagnóstico en positivo, validación del síntoma y retorno escolar gradual → reduce hospitalizaciones y <em>doctor shopping</em>!</td>
+              </tr>
+              <tr>
+                <td><strong>GES Depresión en Pediatría (&lt;15 vs ≥15 a)</strong></td>
+                <td class="only-uc">Dra. C. Inzunza (UC pp. 637–641): depresión afecta 1–2% prepúberes y 5–8% adolescentes; 1ª línea TCC/TIP y Fluoxetina en moderada-grave/persistente.</td>
+                <td class="only-eunacom"><strong>Actualización crítica SuperSalud:</strong> <strong>GES N° 34</strong> es Depresión en <strong>≥15 años</strong> (Tx inmediato, esp ≤30 d); y el nuevo <strong>GES N° 89</strong> garantiza <strong>hospitalización en &lt;15 años</strong> con depresión grave refractaria o psicótica con riesgo suicida!</td>
+              </tr>
+              <tr>
+                <td><strong>Acompañamiento Parental Hospitalario</strong></td>
+                <td class="only-uc">Fomentar vínculo y participación activa de padres en el cuidado del niño hospitalizado (UC p. 63).</td>
+                <td class="only-eunacom"><strong>Ley Mila N° 21.372 (NT 222):</strong> derecho legal exigible en todo hospital público y privado chileno al acompañamiento continuo <strong>24/7</strong> de NNA hasta 19a 11m 29d!</td>
+              </tr>
+              <tr>
+                <td><strong>Delirium Pediátrico: Manejo Farmacológico vs No Farmacológico</strong></td>
+                <td class="only-uc">Descartar causas orgánicas/metabólicas y trabajar en conjunto con equipo de enlace y familia.</td>
+                <td class="only-eunacom"><strong>SCCM PANDEM 2022 (<code>35119438</code>):</strong> tamizar con <strong>CAPD ≥9</strong> (<code>24145848</code>); 1ª línea = medidas no farmacológicas + <strong>suspender benzodiacepinas</strong> (evitar haloperidol/antipsicóticos de rutina!).</td>
+              </tr>
+              <tr>
+                <td><strong>Entrevista del Escolar/Adolescente en Salud Mental</strong></td>
+                <td class="only-uc">UC p. 640 y p. 33: entrevistar al escolar/adolescente <strong>a solas</strong> (resguardando confidencialidad) para detectar síntomas internalizantes e ideación suicida que los padres no perciben.</td>
+                <td class="only-eunacom"><strong>Límite legal de confidencialidad:</strong> ante riesgo vital inminente (ideación/plan suicida activo), abuso sexual o maltrato grave se <strong>debe romper confidencialidad</strong> informando con transparencia al joven para proteger su vida!</td>
+              </tr>
+              <tr>
+                <td><strong>Uso de ISRS y Riesgo Suicida Adolescente</strong></td>
+                <td class="only-uc">UC p. 641 destaca <strong>Fluoxetina</strong> como el ISRS con mejor respaldo eficacia/seguridad (mantener 6–9 meses post-remisión + psicoterapia ≥12 m).</td>
+                <td class="only-eunacom">TADS (<code>15315995</code>) + Bridge <em>JAMA</em> (<code>17440145</code>): el beneficio de ISRS supera ampliamente el riesgo; la vigilancia estrecha las primeras 4 semanas evita eventos de activación (el no tratar la depresión conlleva mayor riesgo suicida!).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="subcard txt-xs txt-muted" style="margin-top:8px;">
+          <strong>Referencias PubMed verificadas:</strong> <code>34479239</code> (Bronstein &amp; Inzunza PUC <em>Andes Pediatr</em> 2021 Child &amp; Adolescent Liaison Psychiatry Chile) · <code>30782623</code> (Ibeziako <em>Hosp Pediatr</em> 2019 SSRD Clinical Pathway) · <code>36884038</code> (Kozlowska <em>Harv Rev Psychiatry</em> 2023 Mind-Body Interventions Pediatric FND) · <code>35370394</code> (Vassilopoulos 2022 Treatment Pediatric FND) · <code>35450664</code> (Kim 2022 Physiotherapy in Pediatric FND) · <code>24145848</code> (Traube <em>Crit Care Med</em> 2014 CAPD) · <code>30951003</code> (Fernández-Carrión <em>Pediatr Crit Care Med</em> 2019 Spanish CAPD) · <code>35119438</code> (Smith 2022 SCCM PANDEM Pediatric Delirium Guidelines) · <code>34534165</code> (Dervan 2022 HRQoL Post-Delirium PICU) · <code>21088072</code> (Pinquart &amp; Shen 2011 Chronic illness depressive symptoms MA) · <code>24952359</code> (Pai &amp; McGrady 2014 Adherence interventions MA) · <code>28619271</code> (Schaefer 2017 Motivational interviewing adolescents) · <code>38881360</code> (Schonfeld AAP <em>Pediatrics</em> 2024 Supporting the Grieving Child) · <code>22646991</code> (Vicente &amp; de la Barra 2012 Chile Child/Adolescent Psychiatric Epidemiology) · <code>15315995</code> (March TADS <em>JAMA</em> 2004 Fluoxetine+CBT) · <code>17440145</code> (Bridge <em>JAMA</em> 2007 Pediatric Antidepressants &amp; Suicidal Ideation).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (Imp 4 · Psiquiatría de Enlace Pediátrica)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para registrar errores en Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function evalEnlace() {
+      const c = document.getElementById('enCase').value;
+      const age = document.getElementById('enAge').value;
+      const suic = document.getElementById('enSuic').checked;
+      const subst = document.getElementById('enSubst').checked;
+      const out = document.getElementById('enOutput');
+
+      if (suic) {
+        const ges = age === 'lt15'
+          ? '<strong>GES N° 89</strong> (Hospitalización inmediata para &lt;15 años con depresión grave refractaria o psicótica con riesgo suicida)'
+          : '<strong>GES N° 34</strong> (Depresión ≥15 años — inicio tratamiento inmediato / evaluación psiquiátrica de urgencia)';
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🚨 URGENCIA PSIQUIÁTRICA — PROTECCIÓN VITAL INMEDIATA</span><span class="pill tint-error">${age === 'lt15' ? 'GES N° 89 (&lt;15a)' : 'GES N° 34 (≥15a)'}</span></div>
+          <ul>
+            <li><strong>Garantía aplicable:</strong> ${ges}.</li>
+            <li>No dejar solo al paciente, retirar objetos letales, informar a padres rompiendo confidencialidad con empatía (prioridad vida), acompañamiento <strong>Ley Mila 21.372</strong> y evaluación urgente por Psiquiatría Infantil!</li>
+          </ul>`;
+        return;
+      }
+
+      if (c === 'munch') {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🚨 SOSPECHA TRASTORNO FACTICIO POR PODER (MÜNCHAUSEN) — MALTRATO INFANTIL</span><span class="pill tint-error">Proteger al menor + Art. 175 CPP</span></div>
+          <ul>
+            <li>Es una forma grave de <strong>maltrato infantil</strong> (Manual UC p. 676): hospitalizar para proteger al niño, verificar síntomas bajo observación directa del equipo, activar Comité de Maltrato / Psiquiatría de Enlace y denuncia judicial/OLN (excepción legal a Ley Mila si el acompañante es el agresor!).</li>
+          </ul>`;
+        return;
+      }
+
+      if (c === 'delir') {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🚨 SOSPECHA DELIRIUM PEDIÁTRICO — TAMIZAR CON CAPD (CORTE ≥9)</span><span class="pill tint-error">PANDEM 2022 · Sin BZD!</span></div>
+          <ul>
+            <li><strong>Paso 1:</strong> descartar y corregir causa orgánica reversible (hipoxia, sepsis, ELP, hipoglicemia, dolor, abstinencia).</li>
+            <li><strong>Paso 2 (1ª línea):</strong> medidas no farmacológicas (presencia padres <strong>Ley Mila</strong>, ciclo luz-día/noche, lentes/audífonos, reorientación) + <strong>retirar benzodiacepinas y anticolinérgicos</strong> (<code>35119438</code>).</li>
+            <li><strong>Paso 3:</strong> interconsulta Psiquiatría de Enlace si agitación refractaria con riesgo físico.</li>
+          </ul>`;
+        return;
+      }
+
+      if (c === 'ssrd') {
+        out.className = 'box-tint tint-warning stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">⚠️ TRASTORNO DE SÍNTOMAS SOMÁTICOS / TNF — ABORDAJE PARALELO BIOPSICOSOCIAL</span><span class="pill tint-warning">Diagnóstico en Positivo</span></div>
+          <ul>
+            <li><strong>Reglas UC pp. 679–680 (Dr. Bronstein):</strong> validar el síntoma como real e involuntario, <strong>NUNCA decir "no tiene nada"</strong>, explicar modelo eje HPA/estrés, evitar exámenes repetidos innecesarios y activar <strong>Psiquiatría de Enlace EN PARALELO</strong> si hay alta disfuncionalidad u hospitalización!</li>
+            <li><strong>Meta terapéutica:</strong> disminuir ganancia secundaria y <strong>rehabilitación psicosocial + retorno escolar gradual</strong> (kinesiología/psicología/familia). Investigar <em>bullying</em> y abuso sexual.</li>
+            ${subst ? '<li><strong>⚠️ Consumo asociado (&lt;20 a):</strong> activar además <strong>GES N° 53</strong> (inicio tratamiento ≤10 días).</li>' : ''}
+          </ul>`;
+        return;
+      }
+
+      if (c === 'adh') {
+        out.className = 'box-tint tint-primary stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">💬 ADHERENCIA TERAPÉUTICA ADOLESCENTE — ENTREVISTA MOTIVACIONAL</span><span class="pill tint-primary">Sin culpa · A solas</span></div>
+          <ul>
+            <li>Entrevistar a solas (confidencialidad + HEADDSSS), explorar barreras reales (efectos adversos, vergüenza ante pares, depresión comórbida → <strong>GES N° 34</strong> si ≥15 a) y usar <strong>entrevista motivacional + estrategias conductuales</strong> (<code>28619271</code>, <code>24952359</code>).</li>
+            ${subst ? '<li><strong>⚠️ Consumo de sustancias &lt;20 a:</strong> aplicar CRAFFT y activar <strong>GES N° 53</strong>!</li>' : ''}
+          </ul>`;
+        return;
+      }
+
+      out.className = 'box-tint tint-success stack-sm txt-xs';
+      out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🕊️ APOYO AL DUELO INFANTIL — GUÍA AAP 2024 (Schonfeld)</span><span class="pill tint-success">Lenguaje claro · Sin eufemismos</span></div>
+        <ul>
+          <li>Usar lenguaje honesto acorde a edad (<strong>evitar "se durmió" o "se fue de viaje"</strong>), aliviar culpa mágica, mantener rutinas protectoras y permitir despedida si el niño desea (<code>38881360</code>).</li>
+          <li>Derivar a salud mental si duelo complicado persistente, depresión mayor o síntomas de TEPT (<strong>GES N° 34</strong> ≥15 a / <strong>GES N° 89</strong> si grave/riesgo suicida &lt;15 a).</li>
+        </ul>`;
+    }
+    document.querySelectorAll('#enCase, #enAge, #enSuic, #enSubst').forEach(el => {
+      el.addEventListener('change', evalEnlace);
+    });
+    evalEnlace();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Escolar de 11 años, perfeccionista y de alto rendimiento, lleva 4 meses hospitalizada por 3ª vez debido a parálisis fluctuante de piernas y episodios similares a convulsiones con video-EEG ictal completamente normal, RM cerebral normal y signo de Hoover positivo. Sus padres exigen una nueva RM y temen una enfermedad degenerativa oculta. Según el Manual de Pediatría UC (Dr. Bronstein pp. 679–680), ¿cuál es el abordaje MÁS efectivo?',
+        options: [
+          'Decir directamente a los padres que todos los exámenes son normales, que la niña no tiene nada físico y que debe dejar de fingir.',
+          'Completar primero una batería exhaustiva de exámenes genéticos y punciones lumbares para recién al final derivarla a psiquiatría por descarte.',
+          'Entregar un diagnóstico en positivo de Trastorno Neurológico Funcional validando que el síntoma es real e involuntario, involucrar en paralelo a Psiquiatría de Enlace + kinesiología/psicología y pactar rehabilitación funcional y retorno escolar gradual.',
+          'Iniciar tratamiento anticonvulsivante doble y reposo absoluto en cama por 6 meses.'
+        ],
+        correct: 2,
+        explain: 'Manual UC pp. 679–680 (Dr. J. Bronstein) y Ibeziako (PMID 30782623): el éxito en el Trastorno Neurológico Funcional (TNF) exige (1) validar los síntomas como reales e involuntarios (jamás decir "no tiene nada" o "finge"), (2) hacer diagnóstico EN POSITIVO (signos funcionales + video-EEG normal), (3) integrar Psiquiatría de Enlace EN PARALELO desde el inicio evitando escalada iatrogénica de exámenes, y (4) rehabilitación física + psicoterapia + retorno escolar progresivo.',
+        errEscenario: 'Escolar 11a con paralisis fluctuante y pseudocrisis con video-EEG normal y Hoover positivo; padres piden mas examenes',
+        errPerla: 'TNF/Somatizacion (UC pp. 679-680): validar sintoma involuntario + diagnostico EN POSITIVO + Psiquiatria de Enlace EN PARALELO + rehabilitacion funcional/escolar gradual!'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Lactante de 2 años hospitalizado hace 6 días en UCIP por neumonía grave post-extubación, recibiendo infusión de midazolam y morfina, comienza a estar alternadamente muy apático (no hace contacto visual con su madre) y luego irritable con inversión del ciclo sueño-vigilia. La escala CAPD marca 14 puntos (corte ≥9). Tras descartar hipoxemia, sepsis y trastornos metabólicos, ¿cuál es la conducta prioritaria según las guías SCCM PANDEM 2022?',
+        options: [
+          'Aumentar la infusión de midazolam para mantenerlo tranquilo y sedado.',
+          'Diagnosticar delirium pediátrico (CAPD ≥9): implementar medidas no farmacológicas (presencia continua parental Ley Mila, luz día/oscuridad noche, objetos familiares) y reducir/suspender benzodiacepinas.',
+          'Iniciar fluoxetina oral de inmediato por depresión mayor aguda.',
+          'Restringir la entrada de los padres a 30 minutos diarios para evitar sobreestimulación.'
+        ],
+        correct: 1,
+        explain: 'CAPD ≥9 confirma delirium pediátrico (Traube PMID 24145848; validación española PMID 30951003), muy frecuentemente subtipo hipoactivo/mixto y fuertemente precipitado por benzodiacepinas! Las guías SCCM PANDEM 2022 (PMID 35119438) indican medidas no farmacológicas (acompañamiento parental 24/7 bajo Ley Mila 21.372, ciclo sueño-vigilia, movilización precoz) y suspender/evitar benzodiacepinas.',
+        errEscenario: 'Lactante 2a en UCIP con midazolam, apatia fluctuante/inversion sueno-vigilia y CAPD 14',
+        errPerla: 'Delirium pediatrico (CAPD >=9): 1a linea medidas no farmacologicas (Ley Mila, sueno, reorientacion) + SUSPENDER benzodiacepinas (PANDEM 2022)!'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un niño de 13 años con diabetes mellitus tipo 1 mal controlada presenta episodio depresivo grave con síntomas psicóticos e ideación suicida estructurada con plan letal, requiriendo hospitalización psiquiátrica inmediata. Una colega afirma que en Chile "no tiene cobertura GES porque es menor de 15 años". ¿Es correcta esta afirmación según la normativa SuperSalud vigente?',
+        options: [
+          'Sí, en Chile ninguna patología depresiva tiene cobertura GES en menores de 15 años.',
+          'No: si bien GES N° 34 cubre depresión integral desde los 15 años, el GES N° 89 garantiza el tratamiento hospitalario para personas menores de 15 años con depresión grave refractaria o psicótica con riesgo suicida.',
+          'No: corresponde activar GES N° 75 de Trastorno Bipolar independientemente de la edad.',
+          'Sí, solo puede atenderse con copago particular sin garantías de oportunidad.'
+        ],
+        correct: 1,
+        explain: '¡Actualización imprescindible de SuperSalud Chile! Mientras el GES N° 34 corresponde a Depresión en personas de 15 años y más, el decreto GES vigente incorporó el GES N° 89: "Tratamiento hospitalario para personas menores de 15 años con depresión grave refractaria o psicótica con riesgo suicida" (Copago Cero FONASA).',
+        errEscenario: 'Adolescente 13a (<15a) con depresion grave psicotica y riesgo suicida que requiere hospitalizacion',
+        errPerla: 'GES N 34 = Depresion >=15 anos; GES N 89 = Hospitalizacion depresion grave refractaria/psicotica con riesgo suicida en <15 anos (SuperSalud)!'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'La madre de un preescolar de 4 años consulta porque falleció el abuelo con quien vivían y pregunta cómo explicárselo al niño. Ella pensaba decirle que "el abuelo se quedó dormido para siempre" o que "se fue a un viaje largo". Según la guía clínica AAP 2024 sobre duelo infantil (Schonfeld), ¿qué consejo es el más adecuado?',
+        options: [
+          'Respaldar la frase "se quedó dormido" para suavizar el impacto emocional.',
+          'Recomendar palabras claras, honestas y concretas ("el abuelo murió, su cuerpo dejó de funcionar y ya no siente dolor"), evitando eufemismos como "se durmió" o "se fue de viaje" que generan miedo a dormir o fantasías de abandono/culpa.',
+          'Ocultar el fallecimiento hasta que el niño cumpla 8 años.',
+          'Iniciar psicofármacos preventivos (sertralina) durante los primeros 3 meses de duelo normal.'
+        ],
+        correct: 1,
+        explain: 'La guía clínica AAP 2024 (Schonfeld Pediatrics PMID 38881360) enfatiza usar lenguaje directo y concreto acorde al desarrollo: los preescolares tienen pensamiento literal y mágico, por lo que decir "se durmió" genera fobia nocturna y "se fue de viaje" genera espera ansiosa y culpa ("no vuelve porque me porté mal"). El duelo normal NO requiere psicofármacos.',
+        errEscenario: 'Madre de preescolar 4a pregunta si decirle que su abuelo fallecido "se durmio" o "se fue de viaje"',
+        errPerla: 'Duelo infantil (AAP 2024): usar lenguaje claro y concreto ("murio"), EVITAR eufemismos ("se durmio" / "se fue de viaje") que generan miedo al sueno o culpa magica!'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'En un servicio de pediatría hospitalaria, el jefe de turno restringe el horario de visitas permitiendo que la madre de un niño de 6 años hospitalizado por neumonía solo pueda quedarse de 14:00 a 18:00 horas, sin existir riesgo de seguridad ni violencia intrafamiliar. ¿Qué normativa chilena vigente se está vulnerando?',
+        options: [
+          'Ninguna, los horarios de visita quedan a criterio exclusivo de cada servicio.',
+          'La Ley N° 21.372 ("Ley Mila", que modifica la Ley 20.584), que garantiza el derecho de niños, niñas y adolescentes hasta los 19 años 11 meses y 29 días al acompañamiento continuo 24/7 durante su hospitalización.',
+          'La Ley N° 21.746 de licencias médicas.',
+          'Exclusivamente la Ley TEA 21.545.'
+        ],
+        correct: 1,
+        explain: 'La Ley N° 21.372 ("Ley Mila", promulgada en 2021 y operacionalizada por NT N° 222 MINSAL) modificó la Ley 20.584 de derechos y deberes de los pacientes, estableciendo el derecho legal al acompañamiento continuo diurno y nocturno (24/7) para todo NNA (0 a 19 años 11 meses 29 días) y gestantes en recintos públicos y privados, con excepciones muy acotadas (peligro real, VIF del acompañante o procedimiento invasivo agudo).',
+        errEscenario: 'Hospital restringe acompañamiento de madre de niño de 6a hospitalizado a solo 4 horas diarias sin causa legal',
+        errPerla: 'Ley Mila N 21.372 (modifica Ley 20.584): garantiza acompañamiento continuo 24/7 a todo NNA (<20 anos) hospitalizado en sistema publico y privado!'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Amb" --subtema "Psiquiatria de enlace (AMB-85)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha AMB-85" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "AMB-85";
+  var SHEET_TITLE = "Psiquiatria de enlace";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
