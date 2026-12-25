@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-bf6a72f1";
+const CACHE_NAME = "eunacom-fichas-v2-4db3efcb";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -68,6 +68,13 @@ const PRECACHE_URLS = [
   "./Talla%20baja.html",
   "./Alteraciones%20del%20desarrollo%20puberal.html",
   "./Hipotiroidismo.html",
+  "./Ictericia%20del%20primer%20trimestre.html",
+  "./Diarrea%20cronica.html",
+  "./Dolor%20abdominal%20recurrente.html",
+  "./Soplos.html",
+  "./Hipertension%20arterial.html",
+  "./Hematuria.html",
+  "./Adenopatias.html",
   "./Antropometria%20en%20la%20edad%20pediatrica.html",
   "./Mantencion%20GyO%20Trampas%20EUNACOM.html",
   "./Asma%20bronquial.html",
