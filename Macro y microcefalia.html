@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="AMB-65" />
+  <meta name="eunacom-area" content="Pediatría Ambulatoria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 11, 15, 569, 573, 586) · Curvas OMS/Nellhaus · Weaver · AAP Plagiocefalia · AAN Microcefalia · GES N° 9/14/77" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AMB-65 · Macro y Microcefalia — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); } .txt-error { color: var(--error); }
+    .txt-muted { color: var(--muted); } .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">AMB-65 · Imp 4</span>
+            <h1>Macro y Microcefalia</h1>
+            <span class="pill pill-round tint-primary txt-primary">Esp / Ini / Der</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (pp. 11, 15, 569, 573, 586) · Curvas OMS/Nellhaus · Weaver · AAP Plagiocefalia · AAN Microcefalia · GES N° 9/14/77</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Crecimiento CC, Fontanelas y Etiología</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Macro vs Micro vs Plagiocefalia</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Algoritmo Imagen, Manejo y Derivación</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Calculadora CC Parental &amp; Decisor</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Enfoque Imp 4 (Dx Específico / Tx Inicial / Derivar):</strong> La circunferencia craneana (CC) refleja directamente el volumen cerebral y del LCR, debiendo medirse en todo control hasta los <strong><span class="cloze">3 años</span></strong> (UC p. 11). La clave en APS es graficar la <strong>tendencia longitudinal</strong> (OMS 0–5 a / Nellhaus 0–18 a): <strong>macrocefalia (&gt;<span class="cloze">+2 DE</span>)</strong> exige siempre <strong>medir la CC de ambos padres</strong> (50% familiar, Weaver <code>7189556</code>) y descartar <strong>hidrocefalia/HIC</strong>; <strong>microcefalia (&lt;<span class="cloze">−2 DE</span>)</strong> asocia patología neurológica en <strong><span class="cloze">80%</span></strong> (UC p. 586) y obliga a descartar <strong>TORCH/Zika, genética y craneosinostosis</strong>!
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Definición OMS / Nellhaus</div>
+            <div class="stat-val">Macro &gt;<span class="cloze">+2 DE</span> · Micro &lt;<span class="cloze">−2 DE</span></div>
+            <div class="txt-xs txt-muted">Grave: &gt;+3 DE / &lt;−3 DE (AAN <code>19752457</code>) · Corregir EG en RNPT</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">Crecimiento Normal CC (UC)</div>
+            <div class="stat-val">+<span class="cloze">2 cm</span>/1m · +<span class="cloze">12 cm</span>/12m</div>
+            <div class="txt-xs txt-muted">+7 cm a 7 m · <strong>+<span class="cloze">14 cm</span> en 24 m</strong> y solo +7 cm hasta adultez (pp. 569, 573)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Cierre de Fontanelas (UC p. 15)</div>
+            <div class="stat-val">FA <span class="cloze">6–18 m</span> · FP &lt;<span class="cloze">3 m</span></div>
+            <div class="txt-xs txt-muted">FA normal ~2,5 cm (1–3 cm RN) · palpar niño sentado y tranquilo</div>
+          </div>
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Herencia CC Parental (Weaver)</div>
+            <div class="stat-val">~<span class="cloze">50%</span> variación familiar</div>
+            <div class="txt-xs txt-muted">Medir padre + madre: <code>(P + M) / 2</code> (<code>7189556</code>) · BESSI autolimitado</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Riesgo en Microcefalia</div>
+            <div class="stat-val"><span class="cloze">80%</span> patología neurológica</div>
+            <div class="txt-xs txt-muted">Descartar <strong>CMV/TORCH/Zika</strong>, genética, SAF y craneosinostosis (UC p. 586)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Craneosinostosis #1</div>
+            <div class="stat-val">Sutura <span class="cloze">sagital</span> → Escafocefalia</div>
+            <div class="txt-xs txt-muted">Eco suturas / Rx inicial · Pre-Qx: <strong><span class="cloze">TAC cráneo 3D</span></strong> (UC p. 569)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Plagiocefalia Posicional</div>
+            <div class="stat-val">Oreja ipsilateral <span class="cloze">ANTERIOR</span></div>
+            <div class="txt-xs txt-muted">Forma <strong>paralelogramo</strong> + prominencia frontal ipsilateral (UC p. 569)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Cobertura GES Asociada</div>
+            <div class="stat-val"><span class="cloze">GES 9</span> · <span class="cloze">GES 14</span> · <span class="cloze">GES 77</span></div>
+            <div class="txt-xs txt-muted">Disrafias (9) · Tumores SNC &lt;15 a (14) · Hipoacusia &lt;4 a (77)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Manual UC pp. 11, 15, 569 · AAN · AAP)</div>
+          <div class="step-item"><span class="step-num">1</span><div class="txt-xs"><strong>Medir con técnica impecable y repetir si discordante:</strong> huincha inextensible sobre <strong>protuberancia occipital externa</strong> y sobre <strong>reborde supraorbitario/ciliar</strong> buscando el <strong>mayor diámetro</strong> (no delegar en RN, UC p. 569); graficar en OMS (0–5 a) o Nellhaus (0–18 a), corrigiendo por EG en prematuros hasta 24 m.</div></div>
+          <div class="step-item"><span class="step-num">2</span><div class="txt-xs"><strong>Evaluar forma, suturas, fontanelas y signos de HIC:</strong> palpar <strong>fontanela anterior</strong> (sentado y tranquilo), suturas (¿diástasis = HIC vs cabalgamiento/cresta ósea = craneosinostosis?), forma craneal desde arriba (paralelogramo vs trapezoide), ojos en sol poniente y venas epicraneales.</div></div>
+          <div class="step-item"><span class="step-num">3</span><div class="txt-xs"><strong>En Macrocefalia (&gt;+2 DE o cruce rápido ≥2 canales):</strong> <strong><span class="cloze">medir SIEMPRE CC de ambos padres</span></strong>, revisar piel (≥6 manchas café con leche = <strong>NF1</strong>), talla (alta = <strong>Sotos</strong>), DSM y examen neurológico. Si fontanela abierta sin HIC urgente → <strong>ecografía cerebral</strong>; si HIC/focalidad/fontanela cerrada → <strong>RM cerebral</strong> (o TAC urgente).</div></div>
+          <div class="step-item"><span class="step-num">4</span><div class="txt-xs"><strong>En Microcefalia (&lt;−2 DE o desaceleración):</strong> distinguir <strong>congénita</strong> (TORCH/CMV/Zika, genética, teratógenos/SAF) vs <strong>adquirida</strong> (EHI, meningitis, <strong>Rett</strong>, craneosinostosis múltiple). Solicitar <strong>RM cerebral</strong>, fondo de ojo, tamizaje auditivo (<strong>GES N° 77</strong>), TORCH/PCR CMV orina (&lt;21 d) y derivar a Neurología/Genética.</div></div>
+          <div class="step-item"><span class="step-num">5</span><div class="txt-xs"><strong>En Asimetría Craneal:</strong> diferenciar <strong>plagiocefalia posicional</strong> (reposicionamiento + <em>tummy time</em> despierto + buscar tortícolis) de <strong>craneosinostosis</strong> (reborde óseo, forma fija → eco de suturas/Rx y derivación precoz a Neurocirugía para TAC 3D).</div></div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="sec-title txt-error">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+          <ul>
+            <li><strong>Signos de Hidrocefalia / HIC aguda en lactante:</strong> <strong>cruce rápido ascendente de percentiles</strong>, <strong><span class="cloze">fontanela anterior abombada y tensa</span></strong> (en reposo/sentado), <strong>diástasis de suturas</strong>, <strong>ojos en sol poniente</strong> (parálisis mirada vertical), ingurgitación venosa epicraneal, irritabilidad/vómitos o apneas → <strong>derivación URGENTE a Neurocirugía</strong>!</li>
+            <li><strong>Desaceleración de la CC tras crecimiento normal (6–18 m) + regresión + estereotipias manuales en niña:</strong> sospechar <strong><span class="cloze">Síndrome de Rett</span></strong> (<em>MECP2</em>) o enfermedad neurodegenerativa/metabólica.</li>
+            <li><strong>Macrocefalia + ≥6 manchas café con leche (&gt;5 mm prepuberal):</strong> sospechar <strong>Neurofibromatosis tipo 1 (NF1)</strong> (Legius 2021 <code>34012067</code>) — vigilar glioma vía óptica y tumores SNC (<strong>GES N° 14</strong>)!</li>
+            <li><strong>Macrocefalia + hematoma subdural crónico / hemorragias retinianas:</strong> aunque el <strong>BESSI</strong> puede predisponer a colecciones subdurales leves (<code>26942270</code>), SIEMPRE descartar <strong>trauma craneano abusivo (maltrato infantil)</strong> con fondo de ojo y serie esquelética!</li>
+            <li><strong>Cierre precoz de múltiples suturas o cráneo en trébol/braquicefalia sindrómica (Apert/Crouzon):</strong> alto riesgo de <strong>HIC, atrofia óptica y apnea obstructiva</strong> → derivación urgente a Neurocirugía craneofacial.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CRECIMIENTO CC, FONTANELAS Y ETIOLOGÍA ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Diagnóstico Etiológico de la Macrocefalia (&gt; +2 DE · Weaver <code>7189556</code> · BESSI <code>30279704</code>)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Categoría Fisiopatológica</th><th>Entidades Clave</th><th>Claves Clínicas en APS</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>Benignas / Familiares (#1)</strong></td>
+                <td><strong><span class="cloze">Macrocefalia familiar benigna</span></strong> (AD) · <strong><span class="cloze">Espacio subaracnoideo benigno (BESSI)</span></strong></td>
+                <td>Uno o ambos padres con CC &gt;+2 DE; en BESSI hay aceleración 3–12 m que luego corre paralela a la curva, <strong>DSM normal</strong> (o leve retraso motor transitorio), sin HIC; en eco/RM las <strong>venas corticales cruzan el espacio</strong> (distingue de higroma subdural!); autolimitado ~2 a (<code>30279704</code>, <code>42249945</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Aumento de LCR (Hidrocefalia)</strong></td>
+                <td>Estenosis acueducto de Silvio, hemorragia intraventricular RNPT, <strong>Chiari II / mielomeningocele (<span class="cloze">GES N° 9</span>)</strong>, Dandy-Walker, post-meningitis, tumor fosa posterior (<strong>GES N° 14</strong>).</td>
+                <td>Crecimiento acelerado cruzando carriles (&gt;2 cm/mes en lactante), <strong>fontanela tensa/abombada</strong>, suturas separadas, <strong>ojos en sol poniente</strong>, vómitos, irritabilidad, retraso motor/hipertonía EEII.</td>
+              </tr>
+              <tr>
+                <td><strong>Megalencefalia (↑ parénquima)</strong></td>
+                <td><strong><span class="cloze">NF1</span></strong> (<code>34012067</code>), <strong><span class="cloze">Síndrome de Sotos</span></strong> (<em>NSD1</em>, <code>16969376</code>), <strong>PTEN</strong> (asociado a TEA + macrocefalia &gt;+3 DE!), <strong>acondroplasia</strong>, esclerosis tuberosa, mucopolisacaridosis, aciduria glutárica tipo I.</td>
+                <td><strong>NF1:</strong> ≥6 manchas café con leche (&gt;5 mm prepub / &gt;15 mm postpub) + efélides axilares/inguinales + nódulos Lisch.<br/><strong>Sotos:</strong> macrocefalia + <strong>talla alta</strong> + frente prominente/mentón puntiagudo + RDSM/DI + edad ósea avanzada.<br/><strong>TEA + macrocefalia severa:</strong> estudiar gen <em>PTEN</em>!</td>
+              </tr>
+              <tr>
+                <td><strong>Colecciones / Engrosamiento óseo</strong></td>
+                <td><strong>Hematoma subdural crónico</strong> (trauma/maltrato), quiste aracnoideo, anemia hemolítica severa / raquitismo / osteopetrosis.</td>
+                <td>En hematoma subdural crónico: irritabilidad, vómitos, anemia, convulsiones o hemorragias retinianas → descartar maltrato infantil!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Diagnóstico Etiológico de la Microcefalia (&lt; −2 DE · AAN Ashwal <code>19752457</code> · UC p. 586)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard tint-warning stack-sm" style="border-color:var(--tint-warning-bd);">
+            <div class="fw-bold txt-warning">Microcefalia Congénita / Primaria (Presente al nacer)</div>
+            <ul>
+              <li><strong>Infecciones congénitas (<span class="cloze">TORCH / Zika</span>):</strong> <strong>CMV</strong> (#1 infecciosa: calcificaciones periventriculares, hipoacusia <strong>GES N° 77</strong>, petequias), Toxoplasma (calcificaciones difusas, coriorretinitis), Rubéola, <strong>Zika</strong> (<code>27074377</code>: microcefalia severa + secuencia disrupción cerebral fetal).</li>
+              <li><strong>Genéticas / Cromosómicas:</strong> <strong>Trisomías 21, 18, 13</strong>, microdeleciones (4p- Wolf-Hirschhorn, 5p- Cri-du-chat), microcefalia primaria autosómica recesiva (<em>ASPM</em>), Cornelia de Lange.</li>
+              <li><strong>Teratógenos / Malformaciones:</strong> <strong>Síndrome alcohólico fetal (SAF)</strong>, anticonvulsivantes/valproato, fenilcetonuria materna, radiación, holoprosencefalia/lisencefalia.</li>
+            </ul>
+          </div>
+          <div class="subcard tint-error stack-sm" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">Microcefalia Adquirida / Secundaria (Desacelera postnatal)</div>
+            <ul>
+              <li><strong>Daño hipóxico-isquémico / Infeccioso:</strong> <strong>EHI severa</strong>, hemorragia intracraneana RNPT, meningoencefalitis bacteriana/herpética, TEC grave / maltrato.</li>
+              <li><strong>Genético-neurodegenerativas:</strong> <strong><span class="cloze">Síndrome de Rett</span></strong> (niñas, <em>MECP2</em>, desaceleración CC + regresión 6–18 m), <strong>Síndrome de Angelman</strong> (microcefalia postnatal + risa fácil + ataxia + epilepsia), EIM.</li>
+              <li><strong>Nutricional / Craneosinostosis:</strong> desnutrición calórico-proteica grave temprana o <strong>craneosinostosis múltiples</strong> (cierre precoz restringe crecimiento cerebral!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MACRO VS MICRO VS PLAGIOCEFALIA ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Clave Clínica de Oro: Plagiocefalia Posicional vs Craneosinostosis (Manual UC pp. 15, 569 · AAP Laughlin <code>22123884</code>)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Hallazgo Semiológico</th><th>Plagiocefalia Posicional (Deformacional)</th><th>Craneosinostosis Verdadera (Ej. Lambdoidea / Coronal / Sagital)</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>Mecanismo y Momento</strong></td>
+                <td>Presión externa postnatal (<strong>sueño supino</strong>, preferencia postural, <strong>tortícolis congénita</strong>); suele notarse a las <strong>6–12 semanas</strong>.</td>
+                <td>Fusión prematura de ≥1 sutura craneana (habitualmente presente desde el <strong>nacimiento</strong> y progresiva).</td>
+              </tr>
+              <tr>
+                <td><strong>Vista desde arriba (Vértex)</strong></td>
+                <td>Forma de <strong><span class="cloze">PARALELOGRAMO</span></strong>: aplanamiento occipital unilateral + <strong>prominencia frontal IPSILATERAL</strong>.</td>
+                <td>Lambdoidea (muy rara &lt;3%): forma de <strong><span class="cloze">TRAPEZOIDE</span></strong> (prominencia mastoidea ipsilateral + prominencia frontal contralateral).<br/><strong>Sagital (#1, ~50%):</strong> <strong><span class="cloze">escafocefalia</span></strong> (largo AP, estrecho).</td>
+              </tr>
+              <tr>
+                <td><strong>Posición de la oreja ipsilateral</strong></td>
+                <td>Desplazada hacia <strong><span class="cloze">ADELANTE (anterior)</span></strong> del lado aplanado (UC p. 569)!</td>
+                <td>Desplazada hacia <strong><span class="cloze">ATRÁS / abajo (posterior)</span></strong> en sinostosis lambdoidea verdadera!</td>
+              </tr>
+              <tr>
+                <td><strong>Palpación de suturas</strong></td>
+                <td><strong>Permeables</strong>, sin cresta ósea; fontanela anterior normal.</td>
+                <td><strong><span class="cloze">Cresta o reborde óseo engrosado</span></strong> a lo largo de la sutura fusionada (UC p. 569); asimetría orbitaria ("ojo en arlequín" en coronal unilateral).</td>
+              </tr>
+              <tr>
+                <td><strong>Estudio y Manejo</strong></td>
+                <td><strong>Diagnóstico CLÍNICO</strong> (sin radiación!). <strong>Reposicionamiento activo + <em>tummy time</em></strong> supervisado + kinesioterapia si tortícolis; casco solo si mod-severa sin respuesta a 4–6 m (<code>22123884</code>).</td>
+                <td>Estudio inicial: <strong><span class="cloze">ecografía de suturas</span></strong> o Rx cráneo (UC p. 569) → derivar precoz a <strong>Neurocirugía</strong> para <strong><span class="cloze">TAC 3D</span></strong> prequirúrgico (ideal derivar &lt;3–6 m para opción endoscópica!).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Tipos de Craneosinostosis Primaria Simple (Preguntas Clásicas EUNACOM)</div>
+        <div class="grid grid-4 txt-xs">
+          <div class="subcard tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="fw-bold txt-primary">Sutura Sagital (~50% · #1)</div>
+            <p><strong><span class="cloze">Escafocefalia</span></strong> (dolicocefalia): cráneo alargado anteroposterior y angosto biparietal (UC p. 569).</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold">Sutura Metópica</div>
+            <p><strong><span class="cloze">Trigonocefalia</span></strong>: frente triangular en quilla + hipotelorismo.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold">Coronal Unilateral</div>
+            <p><strong>Plagiocefalia anterior:</strong> aplanamiento fronto-orbitario ipsilateral + elevación ceja ("órbita en arlequín").</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold">Coronal Bilateral</div>
+            <p><strong>Braquicefalia:</strong> cráneo ancho y corto AP (frecuente en sindrómicas: Apert, Crouzon, Pfeiffer → buscar sindactilia/proptosis!).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ALGORITMO IMAGEN, MANEJO Y DERIVACIÓN ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Algoritmo Escalonado de Estudio Imagenológico y Derivación en APS</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard tint-primary stack-sm" style="border-color:var(--tint-primary-bd);">
+            <div class="fw-bold txt-primary">Ruta Macrocefalia (&gt;+2 DE o cruce rápido carriles)</div>
+            <ol>
+              <li><strong>Paso 1:</strong> Confirmar medición + graficar curva + <strong>medir CC de ambos padres</strong> + examinar piel (NF1), talla (Sotos) y DSM.</li>
+              <li><strong>Macrocefalia familiar armónica (&lt;+3 DE, DSM normal, 0 HIC, padre/madre macrocefálico):</strong> observar con mediciones seriadas mensuales; <strong>NO requiere TAC/RM de rutina</strong>!</li>
+              <li><strong>Lactante con fontanela abierta y cruce de percentiles sin signos agudos de HIC:</strong> <strong><span class="cloze">Ecografía transfontanelar</span></strong> (1ª línea libre de radiación: diferencia <strong>BESSI</strong> de <strong>hidrocefalia</strong>!).</li>
+              <li><strong>Fontanela cerrada, signos de HIC, focalidad, RDSM, dismorfias o sospecha masa/NF1:</strong> <strong><span class="cloze">RM cerebral</span></strong> (o TAC si urgencia neuroquirúrgica) + derivación a <strong>Neurología / Neurocirugía</strong> (<strong>GES N° 14</strong> si sospecha tumor; <strong>GES N° 9</strong> si disrafia).</li>
+            </ol>
+          </div>
+          <div class="subcard tint-warning stack-sm" style="border-color:var(--tint-warning-bd);">
+            <div class="fw-bold txt-warning">Ruta Microcefalia (&lt;−2 DE o desaceleración)</div>
+            <ol>
+              <li><strong>Paso 1:</strong> Confirmar si es <strong>congénita vs adquirida</strong>, medir CC parental (microcefalia familiar leve aislada es rara pero existe) y evaluar proporción con peso/talla.</li>
+              <li><strong>Estudio 1ª línea APS/Derivación (AAN Ashwal <code>19752457</code>):</strong> <strong><span class="cloze">RM cerebral</span></strong> (detecta malformaciones corticales/calcificaciones en 43–80%, especialmente si &lt;−3 DE!), evaluación <strong>oftalmológica</strong> (coriorretinitis) y <strong>auditiva</strong> (<strong>GES N° 77</strong> / <strong>GES N° 59</strong> prematuro).</li>
+              <li><strong>Si sospecha congénita infecciosa:</strong> <strong>PCR CMV en orina/saliva &lt;21 días</strong> (luego serología/DBS), serologías TORCH/sífilis/Zika según epidemiología.</li>
+              <li><strong>Derivación temprana:</strong> <strong>Neurología + Genética</strong> (CMA/exoma) + <strong>Sala de Estimulación Chile Crece Contigo</strong> sin esperar resultado genético!</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Prevención y Consejería Anticipatoria en Control Sano</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="fw-bold txt-success">Prevención Plagiocefalia (UC p. 15 · AAP <code>22123884</code>)</div>
+            <p>Mantener <strong>sueño en supino</strong> (prevención SMSL!) alternando lado de la cabeza en la cuna + móviles a ambos lados + <strong><em>tummy time</em> (prono despierto y supervisado)</strong> diario desde RN.</p>
+          </div>
+          <div class="subcard tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="fw-bold txt-primary">Prevención Microcefalia / Defectos Tubo Neural</div>
+            <p><strong>Ácido fólico preconcepcional</strong> (harina fortificada Chile + suplemento), vacunación rubéola, control sífilis/VIH, <strong>cero alcohol/drogas en embarazo</strong> y evitar picadura <em>Aedes</em> en viajes a zonas Zika.</p>
+          </div>
+          <div class="subcard tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="fw-bold txt-warning">Ojo con Radiación Innecesaria</div>
+            <p>NO pedir TAC cerebral de rutina en plagiocefalia posicional ni en macrocefalia familiar benigna: la radiación craneal infantil se asocia a riesgo oncológico evitable (usar clínica, eco o RM).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CALCULADORA CC PARENTAL & DECISOR ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Calculadora de CC Media Parental (Weaver <code>7189556</code>) &amp; Decisor Macro/Micro/Asimetría</div>
+        <div class="grid grid-4 txt-xs">
+          <div>
+            <label class="fw-semi" for="mcType">Motivo / Hallazgo CC</label>
+            <select id="mcType">
+              <option value="macro" selected>Macrocefalia (&gt; +2 DE o cruce ↑ carriles)</option>
+              <option value="micro">Microcefalia (&lt; −2 DE o desaceleración)</option>
+              <option value="asym">Asimetría craneal (plagiocefalia / forma anómala)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi" for="mcPad">CC Padre (cm) [ref ~55–58]</label>
+            <input type="number" id="mcPad" value="59.5" min="48" max="66" step="0.5" />
+          </div>
+          <div>
+            <label class="fw-semi" for="mcMad">CC Madre (cm) [ref ~54–56]</label>
+            <input type="number" id="mcMad" value="56.5" min="48" max="64" step="0.5" />
+          </div>
+          <div>
+            <label class="fw-semi" for="mcFont">Estado Fontanela Anterior</label>
+            <select id="mcFont">
+              <option value="open" selected>Abierta y normotensa (lactante)</option>
+              <option value="bulge">Abombada / tensa / diástasis suturas</option>
+              <option value="closed">Cerrada (&gt;18 m o cierre precoz)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-3 txt-xs" style="margin-top:6px;">
+          <label class="check-row"><input type="checkbox" id="mcHic" /><span>Signos de HIC (vómitos, irritabilidad, sol poniente, papiledema)</span></label>
+          <label class="check-row"><input type="checkbox" id="mcRdsm" /><span>Retraso DSM, focalidad, convulsiones o dismorfias / ≥6 manchas café con leche</span></label>
+          <label class="check-row"><input type="checkbox" id="mcCrest" /><span>Cresta ósea palpable en sutura o deformidad en trapezoide / escafocefalia</span></label>
+        </div>
+        <div id="mcOutput" class="box-tint tint-primary stack-sm txt-xs" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Manual Pediatría UC 3ª Ed. vs OMS/MINSAL / AAP / AAN</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Punto Clave</th><th class="only-uc">Manual Pediatría UC 3ª Ed. (pp. 11, 15, 569, 576)</th><th class="only-eunacom">MINSAL Chile · AAP · AAN · EUNACOM</th></tr>
+            </thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>Curva de Referencia de CC</strong></td>
+                <td class="only-uc">UC Neurología (pp. 569, 576) recomienda las curvas compuestas de <strong>Nellhaus (0–18 años)</strong> (<code>5635472</code>), OMS o CDC corregidas por sexo y EG.</td>
+                <td class="only-eunacom">MINSAL APS usa oficialmente <strong>OMS 2006 (0–5 años)</strong> (medición obligatoria hasta los 3 a) y <strong>Nellhaus</strong> para niños &gt;5 años hasta los 18 a.</td>
+              </tr>
+              <tr>
+                <td><strong>Plagiocefalia Posicional vs Craneosinostosis</strong></td>
+                <td class="only-uc">UC p. 569 define la tríada clásica de plagiocefalia postural: aplanamiento occipital unilateral + prominencia frontal ipsilateral + <strong>oreja ipsilateral desplazada adelante</strong>.</td>
+                <td class="only-eunacom">AAP (<code>22123884</code>): diagnóstico clínico sin TAC de rutina; manejo con reposicionamiento + <em>tummy time</em> despierto + tratar tortícolis; jamás abandonar sueño supino!</td>
+              </tr>
+              <tr>
+                <td><strong>Imagen en Sospecha de Craneosinostosis</strong></td>
+                <td class="only-uc">UC p. 569: ante sospecha por sutura engrosada pedir <strong>Rx cráneo o ecografía</strong>; el <strong>TAC 3D</strong> se reserva para planificación prequirúrgica.</td>
+                <td class="only-eunacom">Guías pediátricas actuales priorizan <strong>ecografía de suturas</strong> (&lt;6–8 m, sin radiación!) como tamizaje inicial, reservando TAC 3D baja dosis solo si lo indica Neurocirugía.</td>
+              </tr>
+              <tr>
+                <td><strong>BESSI y Colecciones Subdurales</strong></td>
+                <td class="only-uc">Evaluación clínica + curva seriada + CC parental orientan a macrocefalia benigna evitando estudios invasivos innecesarios.</td>
+                <td class="only-eunacom">Estudios neuroquirúrgicos (<code>26942270</code>, <code>35636660</code>): BESSI se asocia a leve riesgo de colecciones subdurales; requiere distinguir <strong>venas corticales cruzando espacio</strong> (BESSI) vs hematoma subdural/maltrato.</td>
+              </tr>
+              <tr>
+                <td><strong>Criterios Diagnósticos NF1</strong></td>
+                <td class="only-uc">UC p. 569 menciona manchas café con leche y seguimiento por criterios clínicos + confirmación genética.</td>
+                <td class="only-eunacom">Consenso internacional Legius 2021 (<code>34012067</code>): actualizó criterios NF1 incorporando <strong>anomalías coroideas</strong>, <strong>variante patogénica <em>NF1</em></strong> y diagnóstico diferencial con <strong>síndrome de Legius (<em>SPRED1</em>)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Microcefalia: Estudio y GES Chile</strong></td>
+                <td class="only-uc">UC p. 586 remarca que <strong>80% de microcefalias</strong> tienen patología neurológica de base (genética o infección congénita) → riesgo alto de RDSM.</td>
+                <td class="only-eunacom">AAN (<code>19752457</code>): RM cerebral de elección (especialmente si &lt;−3 DE) + despistaje sensorial (<strong>GES N° 77</strong> hipoacusia &lt;4 a) + genética + estimulación precoz Chile Crece Contigo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="subcard txt-xs txt-muted" style="margin-top:8px;">
+          <strong>Referencias PubMed verificadas:</strong> <code>5635472</code> (Nellhaus <em>Pediatrics</em> 1968 Head Circumference 0–18y) · <code>7189556</code> (Weaver &amp; Christian <em>J Pediatr</em> 1980 Parental Head Circumference Adjustment) · <code>30279704</code> (Khosroshahi 2018 BESSI Review) · <code>26942270</code> (Tucker <em>J Neurosurg Pediatr</em> 2016 BESS &amp; Subdural Collections) · <code>35636660</code> (Alshareef 2022 BESSI Fast MRI) · <code>42249945</code> (Xu <em>Pediatr Radiol</em> 2026 Subarachnoid Space Systematic Review) · <code>19752457</code> (Ashwal AAN/CNS <em>Neurology</em> 2009 Microcephaly Evaluation) · <code>27074377</code> (Rasmussen <em>NEJM</em> 2016 Zika Virus Birth Defects) · <code>22123884</code> (Laughlin AAP <em>Pediatrics</em> 2011 Positional Skull Deformities) · <code>34012067</code> (Legius <em>Genet Med</em> 2021 Revised NF1 Criteria) · <code>16969376</code> (Tatton-Brown <em>EJHG</em> 2007 Sotos Syndrome) · <code>31479583</code> (Foster 2019 Sotos Syndrome).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (Imp 4 · Neurología Ambulatoria)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para registrar errores en Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function evalMacroMicro() {
+      const type = document.getElementById('mcType').value;
+      const pad = Number(document.getElementById('mcPad').value) || 57;
+      const mad = Number(document.getElementById('mcMad').value) || 55;
+      const font = document.getElementById('mcFont').value;
+      const hic = document.getElementById('mcHic').checked;
+      const rdsm = document.getElementById('mcRdsm').checked;
+      const crest = document.getElementById('mcCrest').checked;
+      const out = document.getElementById('mcOutput');
+
+      const midParent = ((pad + mad) / 2).toFixed(1);
+      const bigParent = (pad >= 59 || mad >= 57.5 || Number(midParent) >= 57.5);
+      const smallParent = (pad <= 53 || mad <= 52);
+
+      if (hic || font === 'bulge') {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🚨 URGENCIA NEUROLÓGICA — SOSPECHA HIDROCEFALIA / HIC</span><span class="pill tint-error">Derivación Inmediata</span></div>
+          <ul>
+            <li><strong>CC media parental (Weaver):</strong> ${midParent} cm (pero signos de HIC anulan cualquier hipótesis benigna!).</li>
+            <li><strong>Conducta:</strong> traslado urgente a centro con <strong>Neurocirugía</strong> para neuroimagen inmediata (<strong>RM cerebral</strong> o TAC urgente; Eco transfontanelar solo si inmediata sin demorar). Activar <strong>GES N° 14</strong> si sospecha masa SNC o <strong>GES N° 9</strong> si disrafia asociada.</li>
+          </ul>`;
+        return;
+      }
+
+      if (type === 'asym') {
+        if (crest) {
+          out.className = 'box-tint tint-error stack-sm txt-xs';
+          out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">⚠️ SOSPECHA DE CRANEOSINOSTOSIS VERDADERA</span><span class="pill tint-error">Derivar Neurocirugía</span></div>
+            <ul>
+              <li>Cresta ósea palpable / deformidad estructural fija (escafocefalia sagital #1, trigonocefalia metópica o trapezoide lambdoidea).</li>
+              <li><strong>Estudio inicial:</strong> <strong>Ecografía de suturas</strong> (sin radiación) o Rx cráneo (UC p. 569) y <strong>derivación precoz (&lt;3–6 m) a Neurocirugía</strong> para eventual TAC 3D prequirúrgico.</li>
+            </ul>`;
+        } else {
+          out.className = 'box-tint tint-success stack-sm txt-xs';
+          out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">✅ PROBABLE PLAGIOCEFALIA POSICIONAL (DEFORMACIONAL)</span><span class="pill tint-success">Manejo Conservador APS</span></div>
+            <ul>
+              <li>Verificar forma en <strong>paralelogramo</strong> + desplazamiento <strong>anterior de oreja ipsilateral</strong> + suturas permeables (UC p. 569).</li>
+              <li><strong>Conducta AAP (<code>22123884</code>):</strong> NO pedir TAC! Mantener <strong>sueño en supino</strong> (seguridad SMSL), alternar lado en cuna, <strong><em>tummy time</em></strong> supervisado frecuente y descartar/tratar <strong>tortícolis congénita</strong> con kinesioterapia.</li>
+            </ul>`;
+        }
+        return;
+      }
+
+      if (type === 'macro') {
+        if (rdsm) {
+          out.className = 'box-tint tint-warning stack-sm txt-xs';
+          out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">⚠️ MACROCEFALIA PATOLÓGICA / SINDRÓMICA — ESTUDIO OBLIGATORIO</span><span class="pill tint-warning">CC Parental ${midParent} cm</span></div>
+            <ul>
+              <li>Presencia de RDSM, focalidad, dismorfias o manchas café con leche obliga a descartar <strong>NF1, Sotos, PTEN, megalencefalia o hidrocefalia crónica</strong>.</li>
+              <li><strong>Imagen y derivación:</strong> <strong>RM cerebral</strong> (ideal; eco inicial si fontanela abierta sin demorar RM) + derivación a <strong>Neurología / Genética</strong> y Sala de Estimulación.</li>
+            </ul>`;
+        } else if (bigParent) {
+          out.className = 'box-tint tint-success stack-sm txt-xs';
+          out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">✅ ALTA PROBABILIDAD DE MACROCEFALIA FAMILIAR BENIGNA / BESSI</span><span class="pill tint-success">CC Parental ${midParent} cm (Alta)</span></div>
+            <ul>
+              <li><strong>Criterio Weaver (<code>7189556</code>):</strong> CC parental elevada (Padre ${pad} cm / Madre ${mad} cm · media ${midParent} cm) + DSM normal + sin HIC.</li>
+              <li><strong>Conducta:</strong> seguimiento seriado mensual de CC; si la curva cruza rápidamente ≥2 carriles con fontanela abierta, solicitar <strong>ecografía cerebral</strong> (confirmar BESSI vs hidrocefalia) sin exponer a TAC innecesario.</li>
+            </ul>`;
+        } else {
+          out.className = 'box-tint tint-primary stack-sm txt-xs';
+          out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🔍 MACROCEFALIA NO FAMILIAR SIN HIC — ESTUDIO INICIAL DIRIGIDO</span><span class="pill tint-primary">CC Parental ${midParent} cm</span></div>
+            <ul>
+              <li>Padres con CC habitual + hijo &gt;+2 DE: ${font === 'open' ? 'solicitar <strong>ecografía cerebral transfontanelar</strong> (descartar hidrocefalia/colección vs BESSI)' : 'fontanela cerrada → solicitar <strong>RM cerebral</strong>'} + vigilancia estrecha de curva de CC y DSM + derivar a Neurología si progresión.</li>
+            </ul>`;
+        }
+        return;
+      }
+
+      // Microcefalia
+      out.className = 'box-tint tint-error stack-sm txt-xs';
+      out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🚨 MICROCEFALIA (&lt; −2 DE) — 80% ASOCIA PATOLOGÍA NEUROLÓGICA (UC p. 586)</span><span class="pill tint-error">CC Parental ${midParent} cm${smallParent ? ' (Baja)' : ''}</span></div>
+        <ul>
+          <li><strong>Estudio prioritario (AAN <code>19752457</code>):</strong> <strong>RM cerebral</strong> (malformaciones corticales/calcificaciones), <strong>fondo de ojo</strong>, <strong>estudio auditivo (GES N° 77)</strong>, despistaje <strong>TORCH/CMV/Zika</strong> (PCR CMV orina si &lt;21 d) y descartar <strong>craneosinostosis múltiples</strong>${crest ? ' (cresta presente → Neurocirugía!)' : ''}.</li>
+          <li><strong>Derivación:</strong> <strong>Neurología Pediátrica + Genética</strong> (CMA/exoma) + ingreso inmediato a <strong>Sala de Estimulación Chile Crece Contigo</strong>.</li>
+        </ul>`;
+    }
+
+    document.querySelectorAll('#mcType, #mcPad, #mcMad, #mcFont, #mcHic, #mcRdsm, #mcCrest').forEach(el => {
+      el.addEventListener('input', evalMacroMicro);
+      el.addEventListener('change', evalMacroMicro);
+    });
+    evalMacroMicro();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Lactante de 7 meses acude a control sano. Su CC creció de p75 al nacer a +2,3 DE a los 6 meses y se mantiene paralela en +2,3 DE a los 7 meses. Fontanela anterior normotensa de 1,5 cm, desarrollo psicomotor completamente normal, sin manchas en piel ni signos de HIC. Usted mide a los padres: padre CC 60,5 cm (>+2 DE) y madre 56 cm. ¿Cuál es el diagnóstico más probable y la conducta inicial?',
+        options: [
+          'Hidrocefalia obstructiva; solicitar TAC cerebral con sedación hoy mismo.',
+          'Macrocefalia familiar benigna / probable espacio subaracnoideo benigno (BESSI); tranquilizar y controlar curva seriada de CC y DSM (eventual ecografía transfontanelar solo si sigue cruzando percentiles).',
+          'Síndrome de Sotos; solicitar estudio genético NSD1 de inmediato.',
+          'Craneosinostosis sagital; derivar urgente a neurocirugía.'
+        ],
+        correct: 1,
+        explain: 'Alrededor del 50% de la variación del tamaño craneal es familiar (Weaver, PMID 7189556). Un lactante eutrófico, con DSM normal, fontanela blanda, curva paralela y padre con CC >+2 DE corresponde a macrocefalia familiar benigna / BESSI (PMID 30279704): NO requiere TAC cerebral (evitar radiación/sedación innecesaria) y se maneja con seguimiento seriado.',
+        errEscenario: 'Lactante 7m con CC +2,3 DE paralela, fontanela normotensa, DSM normal y padre con CC 60,5 cm',
+        errPerla: 'Macrocefalia >+2 DE en lactante sano obliga a medir CC de ambos padres (Weaver): si padre >+2 DE + DSM normal + sin HIC -> macrocefalia familiar benigna / seguimiento seriado sin TAC'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Lactante de 3 meses acude porque su madre nota "la cabeza chueca" desde hace 1 mes. Al observar desde arriba (vértex), presenta aplanamiento occipital derecho, prominencia frontal derecha y desplazamiento anterior del pabellón auricular derecho (forma de paralelogramo), con suturas permeables y leve inclinación cervical izquierda. ¿Cuál es el diagnóstico y manejo correcto?',
+        options: [
+          'Craneosinostosis lambdoidea derecha; solicitar TAC 3D inmediato.',
+          'Plagiocefalia posicional (deformacional) probablemente asociada a tortícolis muscular congénita; manejo con reposicionamiento, tummy time despierto y kinesioterapia cervical, manteniendo sueño supino.',
+          'Indicar dormir en decúbito prono para redondear el occipucio.',
+          'Escafocefalia por sinostosis sagital; derivar a neurocirugía.'
+        ],
+        correct: 1,
+        explain: 'Manual UC pp. 15 y 569 + AAP (PMID 22123884): la plagiocefalia posicional muestra forma en PARALELOGRAMO (aplanamiento occipital + prominencia frontal ipsilateral + desplazamiento ANTERIOR de la oreja ipsilateral) y suturas permeables. Se trata con reposicionamiento, tummy time despierto y kinesiología para la tortícolis, NUNCA abandonando el sueño supino (prevención SMSL).',
+        errEscenario: 'Lactante 3m con aplanamiento occipital der, prominencia frontal der, oreja der desplazada adelante y suturas permeables',
+        errPerla: 'Plagiocefalia posicional = paralelogramo + oreja ipsilateral ANTERIOR + suturas permeables -> reposicionamiento + tummy time + tratar torticolis (NUNCA suspender sueno supino ni pedir TAC!)'
+      },
+      {
+        id: 3, tag: 'LECTURA',
+        stem: 'Lactante de 5 meses con antecedente de prematurez extrema (28 semanas) y hemorragia intraventricular neonatal presenta aumento de CC de 4 cm en el último mes (cruzando de p50 a >+2 DE). Al examen sentado y tranquilo la fontanela anterior está tensa y abombada, las suturas sagital y coronal están separadas y presenta desviación ocular hacia abajo ("ojos en sol poniente"). ¿Cuál es la conducta prioritaria?',
+        options: [
+          'Medir la CC de ambos padres y reevaluar en 1 mes.',
+          'Derivar de URGENCIA a Neurocirugía por sospecha de hidrocefalia posthemorrágica con hipertensión intracraneana activa.',
+          'Indicar fisioterapia y reposicionamiento postural.',
+          'Solicitar test de metilación de Prader-Willi.'
+        ],
+        correct: 1,
+        explain: 'Crecimiento acelerado de CC (>2 cm/mes) cruzando percentiles + fontanela anterior abombada/tensa en reposo + diástasis de suturas + ojos en sol poniente = hidrocefalia hipertensiva con HIC activa (UC p. 569). Es una urgencia neuroquirúrgica (evaluación para derivación ventricular / tercerventriculostomía).',
+        errEscenario: 'Lactante 5m ex-RNPT con HIV previa, aumento CC 4 cm/mes, fontanela abombada, diastasis suturas y ojos en sol poniente',
+        errPerla: 'Cruce rapido de CC + fontanela abombada + diastasis suturas + ojos en sol poniente = hidrocefalia con HIC -> derivacion URGENTE a Neurocirugia'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'Recién nacido de término con CC al nacer de 30,5 cm (< −3 DE), talla y peso normales, presenta petequias, hepatoesplenomegalia y calcificaciones periventriculares en la ecografía cerebral. ¿Qué etiología y exámenes iniciales son prioritarios en sus primeros 21 días de vida?',
+        options: [
+          'Infección congénita por Citomegalovirus (CMV); confirmar con PCR de CMV en orina o saliva antes de los 21 días, solicitar RM cerebral, fondo de ojo y evaluación auditiva (GES N° 77).',
+          'Macrocefalia familiar benigna; medir CC parental.',
+          'Síndrome de Rett; esperar hasta los 18 meses para evaluar regresión.',
+          'Plagiocefalia posicional; indicar tummy time.'
+        ],
+        correct: 0,
+        explain: 'Microcefalia severa (< −3 DE) congénita + petequias + HSM + calcificaciones periventriculares = cuadro clásico de CMV congénito (#1 causa infecciosa de microcefalia e hipoacusia neurosensorial). Debe confirmarse con PCR de CMV en orina/saliva <21 días de vida (después no distingue infección congénita de postnatal!) y completar RM, fondo de ojo y despistaje auditivo (GES N° 77 <4 a) + evaluar valganciclovir con Infectología.',
+        errEscenario: 'RNT con microcefalia <-3 DE + petequias + HSM + calcificaciones periventriculares',
+        errPerla: 'Microcefalia congenita + calcificaciones periventriculares = CMV congenito -> PCR CMV orina/saliva <21 dias + RM + fondo ojo + audicion (GES N 77)'
+      },
+      {
+        id: 5, tag: 'CONFUNDI_DX',
+        stem: 'Preescolar de 3 años acude por macrocefalia (+2,6 DE) y leve retraso del lenguaje. Al examen físico usted observa talla en p50, 7 manchas café con leche homogéneas de 7–12 mm en tronco y muslos, y múltiples efélides en ambas axilas. ¿Qué síndrome debe sospechar según el Manual UC (p. 569) y los criterios revisados 2021?',
+        options: [
+          'Esclerosis tuberosa (manchas hipocrómicas).',
+          'Neurofibromatosis tipo 1 (NF1); cumple ≥2 criterios clínicos (≥6 manchas café con leche >5 mm prepuberales + efélides axilares) y requiere evaluación oftalmológica/neurológica y confirmación genética.',
+          'Síndrome de Sturge-Weber.',
+          'Síndrome de Sotos (macrocefalia + talla alta).'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 569 y criterios internacionales revisados de NF1 (Legius 2021, PMID 34012067): ≥6 manchas café con leche >5 mm en prepúberes + efélides axilares/inguinales cumplen 2 criterios diagnósticos de NF1 (frecuente causa de macrocefalia por megalencefalia!). Requiere evaluación oftalmológica periódica (nódulos de Lisch/coroideos y glioma óptico), PA (feocromocitoma/estenosis renal), seguimiento neurodesarrollo y confirmación genética (diferenciar de síndrome de Legius SPRED1).',
+        errEscenario: 'Preescolar 3a con macrocefalia + 7 manchas cafe con leche >5 mm + efelides axilares',
+        errPerla: 'Macrocefalia + >=6 manchas cafe con leche (>5 mm prepuberal) + efelides axilares = NF1 (Legius 2021) -> derivar Neurologia/Oftalmo/Genetica'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Amb" --subtema "Macro y microcefalia (AMB-65)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha AMB-65" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "AMB-65";
+  var SHEET_TITLE = "Macro y microcefalia";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

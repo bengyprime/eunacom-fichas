@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-4db3efcb";
+const CACHE_NAME = "eunacom-fichas-v2-1e5c41b2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -75,6 +75,13 @@ const PRECACHE_URLS = [
   "./Hipertension%20arterial.html",
   "./Hematuria.html",
   "./Adenopatias.html",
+  "./Cefalea.html",
+  "./Macro%20y%20microcefalia.html",
+  "./Retraso%20del%20desarrollo%20psicomotor.html",
+  "./Sindrome%20hipotonico.html",
+  "./Sindrome%20hipertonico.html",
+  "./Sindrome%20de%20deficit%20atencional%20TDAH.html",
+  "./Trastornos%20del%20aprendizaje.html",
   "./Antropometria%20en%20la%20edad%20pediatrica.html",
   "./Mantencion%20GyO%20Trampas%20EUNACOM.html",
   "./Asma%20bronquial.html",
