@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="AMB-93" />
+  <meta name="eunacom-area" content="Pediatría Ambulatoria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 31–33, 637–641) · AACAP 2023 · USPSTF 2022 · GLAD-PC · TADS/Cipriani · PHQ-9 Chile · ASQ/C-SSRS · GES N° 34 &amp; 89 · Ley 21.331" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AMB-93 · Depresión Infanto-Juvenil — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); } .txt-error { color: var(--error); }
+    .txt-muted { color: var(--muted); } .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-success txt-success mono">AMB-93 · Imp 3 · Salud Mental (A/H)</span>
+            <h1>Depresión en Niños y Adolescentes</h1>
+            <span class="pill pill-round tint-primary txt-primary">Sosp / Ini / Der</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (pp. 31–33, 637–641) · AACAP 2023 · USPSTF 2022 · GLAD-PC · TADS/Cipriani · PHQ-9 Chile · ASQ/C-SSRS · GES N° 34 &amp; 89 · Ley 21.331</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Epidemiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica Atípica, PHQ-9 y Riesgo Suicida</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo Inicial, Fluoxetina y GES</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Estratificador Depresión y Riesgo</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Enfoque Imp 3 (Sospecha / Inicial / Derivar):</strong> En niños y adolescentes la depresión rara vez debuta como "tristeza clásica": sospecharla ante <strong>irritabilidad persistente ≥2 semanas</strong>, anhedonia, caída abrupta del rendimiento escolar y quejas somáticas recurrentes (Manual UC pp. 637–640). <strong>SIEMPRE entrevistar a solas al adolescente (HEADDSSS)</strong>, tamizar depresión (<strong>PHQ-9 ≥11</strong> en Chile) y evaluar sistemáticamente <strong>riesgo suicida (ASQ / C-SSRS)</strong> + descartar bipolaridad antes de prescribir <strong>Fluoxetina (1ª línea ISRS)</strong>. Cobertura Chile: <strong>GES N° 34 (≥15 a)</strong> y <strong>GES N° 89 (hospitalización &lt;15 a grave/refractaria/psicótica con riesgo suicida)</strong>!
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Prevalencia Chile</div>
+            <div class="stat-val"><span class="cloze">5,1%</span> Depresión Mayor</div>
+            <div class="txt-xs txt-muted">Prepúber 1–2% (1:1) · Adolescente 5–8% (<span class="cloze">2:1</span> M:H; UC pp. 637–638, <code>22646991</code>)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Tamizaje PHQ-9 Chile</div>
+            <div class="stat-val">Corte ≥<span class="cloze">11</span> puntos</div>
+            <div class="txt-xs txt-muted">S 86,2% · E 82,9% · LR+ 5,02 (Borghero <code>29999123</code>); USPSTF Grado B <span class="cloze">12–18 a</span> (<code>36219440</code>)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Tamizaje Suicida ASQ</div>
+            <div class="stat-val"><span class="cloze">4 preguntas</span> (S 96,9%)</div>
+            <div class="txt-xs txt-muted">VPN <span class="cloze">99,7%</span> (Horowitz <code>23027429</code>); ≥1 "Sí" → estratificar con <strong>C-SSRS</strong> (<code>22193671</code>)</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">1ª Línea Farmacológica</div>
+            <div class="stat-val"><strong><span class="cloze">Fluoxetina</span></strong> (≥8 a)</div>
+            <div class="txt-xs txt-muted">Único superior a placebo en red Cipriani (<code>27289172</code>); TADS + TCC = <span class="cloze">71%</span> respuesta (<code>15315995</code>)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Control FDA Black Box</div>
+            <div class="stat-val">Control <span class="cloze">semanal</span> × 4 sem</div>
+            <div class="txt-xs txt-muted">Ideación suicida inicial +0,7% (NNH <span class="cloze">143</span> vs NNT <span class="cloze">10</span>; Bridge <code>17440145</code>)</div>
+          </div>
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Duración Mantención</div>
+            <div class="stat-val"><span class="cloze">6–9 meses</span> tras remisión</div>
+            <div class="txt-xs txt-muted">Psicoterapia seguimiento ≥<span class="cloze">12 meses</span> para prevenir recaídas (UC p. 641)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">GES N° 34 vs GES N° 89</div>
+            <div class="stat-val"><strong><span class="cloze">≥15 a</span></strong> vs <strong><span class="cloze">&lt;15 a hosp.</span></strong></div>
+            <div class="txt-xs txt-muted">GES 34 (amb/hosp ≥15 a) · GES 89 (hosp. &lt;15 a grave/refractaria/psicótica + riesgo suicida)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Línea Prevención Chile</div>
+            <div class="stat-val">MINSAL <strong><span class="cloze">*4141</span></strong> (24/7)</div>
+            <div class="txt-xs txt-muted">Suicidio consumado H:M <span class="cloze">4:1</span>; 60% ideación / 30% intento en DM (UC p. 641)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Manual UC pp. 32, 637–641 · GLAD-PC <code>29483200</code>)</div>
+          <div class="step-item"><span class="step-num">1</span><div class="txt-xs"><strong>Entrevista HEADDSSS en 3 tiempos (a solas con adolescente):</strong> explicar confidencialidad y sus <strong>3 excepciones</strong> (riesgo suicida, riesgo a terceros, abuso sexual/maltrato); explorar ánimo (1–7), anhedonia, bullying, sustancias (CRAFFT) y sueño (UC pp. 31–32).</div></div>
+          <div class="step-item"><span class="step-num">2</span><div class="txt-xs"><strong>Tamizaje estructurado y descarte de riesgo suicida SIEMPRE:</strong> aplicar <strong>PHQ-9 adolescente</strong> (corte ≥11 Chile) + <strong>ASQ</strong> (4 preguntas); ante cualquier "Sí", aplicar <strong>Columbia C-SSRS</strong> y evaluar autolesiones no suicidas (NSSI) y acceso a medios letales!</div></div>
+          <div class="step-item"><span class="step-num">3</span><div class="txt-xs"><strong>Descartar causas médicas, bipolaridad y psicosis:</strong> hemograma, TSH (anemia/hipotiroidismo), preguntar por corticoides/drogas (<strong>GES N° 53</strong>) y <strong>descartar hipomanía/manía previa o AF bipolar</strong> (<strong>GES N° 75</strong> → prohibida monoterapia ISRS!).</div></div>
+          <div class="step-item"><span class="step-num">4</span><div class="txt-xs"><strong>Manejo calibrado por gravedad:</strong> <em>Leve</em> → psicoeducación familiar + plan de seguridad + psicoterapia <strong>TCC o TIP</strong>. <em>Moderada-grave</em> → <strong>TCC/TIP + Fluoxetina 1ª línea</strong> (10 → 20 mg/d) con <strong>control semanal primeras 4 sem</strong>!</div></div>
+          <div class="step-item"><span class="step-num">5</span><div class="txt-xs"><strong>Hospitalización protectora y garantías GES:</strong> ante riesgo suicida inminente, psicosis o falta de red → <strong>NO dejar solo</strong>, trasladar a urgencia/hospitalizar (<strong>GES N° 89</strong> si &lt;15 a, <strong>GES N° 34</strong> si ≥15 a, bajo salvaguardas de <strong>Ley N° 21.331</strong>).</div></div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="sec-title txt-error">🚨 Banderas Rojas — Derivación Urgente / Hospitalización</div>
+          <ul>
+            <li><strong>Ideación suicida activa con plan, intención o intento reciente</strong> (C-SSRS niveles 4–5): supervisión continua 1:1, retirar medios letales, activar red de urgencia y <strong>GES N° 89 (&lt;15 a) / GES N° 34 (≥15 a)</strong>.</li>
+            <li><strong>Síntomas psicóticos</strong> (alucinaciones auditivas comandatorias, delirios de culpa/ruina) → urgencia psiquiátrica (diferenciar depresión psicótica vs esquizofrenia <strong>GES N° 15</strong> vs bipolaridad <strong>GES N° 75</strong>).</li>
+            <li><strong>Trampa mortal 1 — Preguntar por suicidio NO induce ideas suicidas:</strong> al contrario, preguntar directa y empáticamente reduce la angustia y salva vidas (<code>22726518</code>).</li>
+            <li><strong>Trampa mortal 2 — Monoterapia ISRS en depresión bipolar:</strong> puede desencadenar <strong><span class="cloze">viraje maníaco</span></strong> o agitación/suicidalidad; siempre indagar episodios previos de euforia/insomnio sin fatiga y antecedentes familiares!</li>
+            <li><strong>Trampa mortal 3 — Evitar ATC (imipramina/amitriptilina) y venlafaxina/paroxetina en 1ª línea:</strong> menor eficacia/mayor toxicidad letal en sobredosis y mayor tasa de ideación suicida/descontinuación (Cipriani <code>27289172</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: EPIDEMIOLOGÍA Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Epidemiología Chile (Estudio Nacional De la Barra / Vicente) y Neurobiología (UC pp. 637–639)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Magnitud en Chile (n = 1.558 · UC p. 638 · <code>22646991</code>, <code>22854690</code>)</div>
+            <ul>
+              <li>Prevalencia anual de cualquier trastorno psiquiátrico con impedimento: <span class="cloze">22,5%</span> (Disruptivos 14,6%, Ansiosos 8,3%, Afectivos <span class="cloze">5,1%</span> [DM 5,1% vs distimia 0,1%]).</li>
+              <li><strong>Comorbilidad masiva:</strong> <span class="cloze">40–70%</span> de los jóvenes con depresión tiene otra patología psiquiátrica (ansiedad la más frecuente, luego disruptivos, TCA y abuso de sustancias, UC p. 640).</li>
+              <li><strong>Brecha asistencial y cronicidad:</strong> los episodios infanto-juveniles tienden a recurrir en la adultez (30 años); incluso la depresión subsindromática (5–10%) aumenta riesgo suicida y progresión a DM (UC p. 637).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Fisiopatología y Conducta Suicida / Autolesiones (UC pp. 639, 641)</div>
+            <ul>
+              <li><strong>Neurobiología:</strong> hipoactividad monoaminérgica (serotonina/noradrenalina), desregulación eje HPA (cortisol elevado) y maduración asincrónica sistema límbico vs corteza prefrontal en pubertad.</li>
+              <li><strong>Suicidio en adolescentes:</strong> 2ª causa de muerte en 10–19 años (<code>36219440</code>); los intentos son más frecuentes en mujeres, pero el <strong>suicidio consumado es <span class="cloze">4:1</span> en hombres</strong> por métodos más letales (UC p. 641).</li>
+              <li><strong>NSSI (autolesiones no suicidas):</strong> prevalencia comunitaria ~7–9% (hasta 17% metaanálisis Gillies <code>30274648</code>), más común en mujeres (cortes/quemaduras para regular angustia); <strong>NO minimizarlas</strong>: son el predictor más fuerte de intento suicida futuro!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo: Predisponentes, Precipitantes y Mantenedores (Manual UC Tabla 2 p. 639)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Predisponentes (Vulnerabilidad)</div>
+            <ul>
+              <li><strong>Genéticos:</strong> heredabilidad 15–80%; psicopatología familiar aumenta <span class="cloze">5,5×</span> el riesgo afectivo (UC p. 638).</li>
+              <li><strong>Adversidad temprana:</strong> maltrato, <strong>abuso sexual</strong> (<strong>GES N° 86</strong>), pobreza, conflicto/hostilidad parental.</li>
+              <li><strong>Temperamento:</strong> irritabilidad basal, alta autocrítica, ansiedad previa, pubertad femenina.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">Precipitantes (Gatillantes)</div>
+            <ul>
+              <li><strong>Eventos estresantes agudos:</strong> duelos, separación parental, violencia intrafamiliar.</li>
+              <li><strong>Escolar/pares:</strong> <strong>bullying/ciberbullying</strong>, rechazo afectivo, fracaso académico.</li>
+              <li><strong>Médicos:</strong> enfermedad crónica severa (DM1, epilepsia, cáncer) u hospitalización prolongada.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Mantenedores (Recurrencia)</div>
+            <ul>
+              <li>Persistencia de síntomas residuales sin remisión completa.</li>
+              <li>Secuelas escolares/sociales (deserción escolar ↑ 7× consumo drogas, UC p. 638).</li>
+              <li>Falta de tratamiento parental de depresión materna/paterna y persistencia de adversidad.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA, PHQ-9 Y RIESGO SUICIDA ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Presentación Atípica por Etapa del Desarrollo (Manual UC Tabla 3 p. 640)</div>
+        <div class="box-tint tint-primary txt-xs">
+          <strong>Criterios DSM-5 (≥5 síntomas durante ≥<span class="cloze">2 semanas</span> con deterioro funcional):</strong> obligatorio incluir ánimo depresivo (<strong>o <span class="cloze">ánimo irritable</span> en niños/adolescentes!</strong>) y/o <strong><span class="cloze">anhedonia</span></strong> + cambios peso/apetito, insomnio/hipersomnia, agitación/enlentecimiento, fatiga, culpa/inutilidad, menor concentración o ideación de muerte/suicidio. A menor capacidad de mentalización, mayor expresión somática y conductual!
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Etapa</th><th>Síntomas Predominantes (UC p. 640)</th><th>Trampa Diagnóstica Frecuente</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Preescolar (&lt;6 a)</strong></td>
+                <td>Ansiedad de separación, <strong>regresión hitos</strong>, insomnio, enuresis/encopresis, llanto e irritabilidad</td>
+                <td>Confundir con "mañas" o trastorno adaptativo tras pérdida/trauma</td>
+              </tr>
+              <tr>
+                <td><strong>Escolar (6–11 a)</strong></td>
+                <td><strong><span class="cloze">Irritabilidad/rabietas</span></strong>, baja abrupta rendimiento escolar, <strong>quejas somáticas</strong> (cefalea, dolor abdominal), baja autoestima</td>
+                <td>Confundir con TDAH, trastorno oposicionista desafiante o DAR funcional</td>
+              </tr>
+              <tr>
+                <td><strong>Adolescente (12–18 a)</strong></td>
+                <td>Irritabilidad/hostilidad, <strong>hipersomnia</strong>, aumento apetito/peso, sensibilidad extrema al rechazo, desesperanza, NSSI e ideación suicida</td>
+                <td>Atribuir todo a "rebeldía adolescente normal" y no entrevistar a solas</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Tamizaje APS (HEADDSSS / PHQ-9) y Evaluación Sistemática de Riesgo Suicida (ASQ / C-SSRS)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Tamizaje Depresión (UC pp. 32–33 · <code>29999123</code>, <code>21041282</code>)</div>
+            <ul>
+              <li><strong>HEADDSSS (UC pp. 31–32):</strong> Hogar, Educación, Actividades, Dieta, Drogas (+CRAFFT ≥2), Sexualidad, <strong>Suicidio</strong> (ánimo 1–7, tristeza, vida sin sentido, daño/dejar de vivir) y Seguridad.</li>
+              <li><strong>PHQ-9 Adolescente (9 ítems, 0–27 pts):</strong> validado en Santiago de Chile (Borghero <code>29999123</code>): corte <strong>≥<span class="cloze">11</span></strong> (S 86,2%, E 82,9%, LR+ 5,02). Gravedad orientativa: 10–14 moderada, 15–19 moderada-severa, ≥20 severa. <strong>Ítem 9 positivo siempre obliga a evaluar riesgo suicida!</strong></li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Tamizaje y Estratificación Suicida (<code>23027429</code>, <code>22193671</code>)</div>
+            <ul>
+              <li><strong>ASQ (4 preguntas · Horowitz <code>23027429</code>):</strong> (1) ¿Deseado estar muerto últimas semanas? (2) ¿Sentido que familia estaría mejor si murieras? (3) ¿Pensado en quitarte la vida? (4) ¿Intentado quitarte la vida alguna vez? → Si cualquiera es "Sí", pregunta 5: <em>"¿Estás pensando en matarte ahora mismo?"</em></li>
+              <li><strong>Columbia C-SSRS (Posner <code>22193671</code>):</strong> 1 = deseo muerte; 2 = ideación inespecífica; 3 = ideación con método sin intención; <strong><span class="cloze">4 = intención sin plan</span></strong>; <strong><span class="cloze">5 = intención + plan específico</span></strong> (niveles 4–5 o conducta reciente = riesgo alto → urgencia/hospitalización!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Diagnóstico Diferencial Obligatorio (Manual UC p. 641)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Diferencial</th><th>Claves para Distinguirlo</th><th>Implicancia Clínica / GES</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Duelo / Trastorno adaptativo</strong></td><td>Relacionado a pérdida/estresor reciente; autoestima preservada, oleadas de pena, mejora en semanas/meses con contención</td><td>Psicoeducación y acompañamiento; sin ISRS inicial salvo evolución a DM grave/suicidalidad</td></tr>
+              <tr><td><strong>Depresión Bipolar</strong></td><td>AF bipolar, manía/hipomanía previa (↓necesidad sueño + grandiosidad/verborrea), psicosis, inicio muy precoz o irritabilidad extrema</td><td><strong>PROHIBIDA monoterapia ISRS</strong> (viraje maníaco!) → derivar psiquiatría / <strong>GES N° 75 (≥15 a)</strong></td></tr>
+              <tr><td><strong>Causas médicas / fármacos</strong></td><td>Anemia, hipotiroidismo, desnutrición, enfermedades crónicas; <strong>corticoides</strong>, estimulantes, quimioterapia, <strong>THC/cocaína/OH</strong></td><td>Solicitar hemograma + TSH + tamizaje sustancias (CRAFFT → <strong>GES N° 53 &lt;20 a</strong>)</td></tr>
+              <tr><td><strong>Esquizofrenia / PEP</strong></td><td>Alteración juicio realidad, delirios/alucinaciones fuera de episodio anímico, desorganización crónica</td><td>Descartar orgánico + derivación urgente psiquiatría → <strong>GES N° 15</strong> (toda edad)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO, FLUOXETINA Y GES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Manejo Escalonado Basado en Evidencia (AACAP 2023 <code>36273673</code> · GLAD-PC <code>29483201</code> · TADS <code>15315995</code>)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Gravedad</th><th>1ª Línea Terapéutica</th><th>Seguimiento y Metas</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Leve / Subsindromática</strong></td>
+                <td>Psicoeducación (paciente + padres), higiene de sueño/actividad física, plan de seguridad + <strong>monitoreo activo</strong> (6–8 sem) y psicoterapia <strong><span class="cloze">TCC</span></strong> o <strong><span class="cloze">TIP</span></strong> (interpersonal adolescentes)</td>
+                <td>Reevaluar con PHQ-9 c/2–4 sem; si no responde en 6–8 sem → escalar a psicoterapia intensiva + ISRS</td>
+              </tr>
+              <tr>
+                <td><strong>Moderada a Severa (sin riesgo inminente)</strong></td>
+                <td><strong><span class="cloze">TCC/TIP + Fluoxetina</span></strong> (TADS <code>15315995</code>: combinada <strong>71,0%</strong> respuesta vs 60,6% fluoxetina vs 43,2% TCC vs 34,8% placebo; mejor reducción ideación suicida!)</td>
+                <td><strong>Control semanal primeras 4 sem</strong> (vigilar agitación/ideación suicida/viraje maníaco), luego c/2 sem hasta sem 8 y mensual</td>
+              </tr>
+              <tr>
+                <td><strong>Grave con riesgo suicida alto o psicosis</strong></td>
+                <td><strong>NO dejar solo</strong> → retirar medios letales → hospitalización protectora urgente + psiquiatría infanto-juvenil (<strong>GES N° 89 &lt;15 a</strong> · <strong>GES N° 34 ≥15 a</strong>)</td>
+                <td>Plan de seguridad escrito antes del alta + control psiquiátrico precoz (&lt;7 d) + red familiar y escolar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Farmacoterapia Segura: Fluoxetina 1ª Línea y Alerta FDA Black Box (<code>27289172</code>, <code>17440145</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Esquema ISRS Recomendado</div>
+            <ul>
+              <li><strong>1ª elección universal:</strong> <strong><span class="cloze">Fluoxetina</span></strong> (aprobada FDA ≥8 años; único ISRS significativamente superior a placebo en eficacia en Cipriani <em>Lancet</em> 2016 <code>27289172</code> SMD −0,51). Dosis inicio: <strong><span class="cloze">10 mg/día</span></strong> (1 sem) → <strong><span class="cloze">20 mg/día</span></strong> (máx 40–60 mg por especialista).</li>
+              <li><strong>Alternativas 2ª línea (adolescentes ≥12 a / especialista):</strong> <strong>Escitalopram</strong> (FDA ≥12 a) o <strong>Sertralina</strong> (si intolerancia o interacción CYP2D6 con fluoxetina).</li>
+              <li><strong>Evitar en 1ª línea:</strong> paroxetina, venlafaxina y antidepresivos tricíclicos (mayor riesgo de descontinuación/suicidalidad o letalidad en sobredosis, <code>27289172</code>).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Seguridad, Duración y Plan Anti-Suicidio</div>
+            <ul>
+              <li><strong>FDA Black Box (Bridge <em>JAMA</em> 2007 <code>17440145</code>):</strong> aumento pequeño de ideación/intento autoinformado (+0,7% global, NNH 143; <strong>0 suicidios consumados</strong>) vs gran beneficio clínico (NNT 10 en DM) → <strong>NO negar tratamiento</strong>, pero educar a padres y controlar <strong>semanalmente las primeras 4 semanas</strong>!</li>
+              <li><strong>Respuesta y mantención:</strong> respuesta clínica en 4–8 semanas; mantener ISRS <strong><span class="cloze">6–9 meses</span> tras remisión completa</strong> (UC p. 641) y retirar gradualmente; mantener psicoterapia ≥12 meses.</li>
+              <li><strong>Plan de Seguridad (Stanley-Brown):</strong> señales gatillantes, estrategias de afrontamiento, personas de apoyo, <strong>restricción de acceso a fármacos/armas</strong> y teléfonos de crisis (<strong>*4141</strong>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Garantías Explícitas en Salud (GES) y Marco Legal Chile (SuperSalud · Ley N° 21.331)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">🇨🇱 Cobertura GES Depresión Infanto-Juvenil</div>
+            <ul>
+              <li><strong>GES N° 34 (Depresión en personas de <span class="cloze">15 años y más</span>):</strong> cubre depresión leve, moderada y grave. Inicio tratamiento <strong>inmediato</strong> desde confirmación; consulta especialista <strong>≤<span class="cloze">30 días</span></strong> (FONASA copago $0).</li>
+              <li><strong>GES N° 89 (Tratamiento hospitalario en <span class="cloze">menores de 15 años</span>):</strong> cubre depresión <strong>grave, refractaria o psicótica con riesgo suicida</strong> que requiera hospitalización (inicio inmediato desde confirmación, especialista ≤30 d; continuidad ambulatoria/diurna al alta!).</li>
+              <li><strong>Ojo brecha &lt;15 a ambulatoria leve-moderada:</strong> no es GES 34 ni 89 → se maneja en APS (Programa Salud Mental CESFAM) / COSAM infanto-juvenil.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">⚖️ Ley N° 21.331 (Salud Mental) y Canales de Crisis</div>
+            <ul>
+              <li><strong>Ley N° 21.331 (Art. 13):</strong> la hospitalización psiquiátrica es medida excepcional y transitoria; si es involuntaria exige <strong>riesgo cierto e inminente</strong> + indicación de <strong><span class="cloze">2 profesionales</span></strong> (al menos 1 médico) + inexistencia de alternativa menos restrictiva + plazo determinado; en NNA considerar autonomía progresiva y <strong>Tribunal de Familia</strong> si hay conflicto.</li>
+              <li><strong>Línea Prevención del Suicidio MINSAL:</strong> <strong><span class="cloze">*4141</span></strong> (gratuita 24/7, psicólogos capacitados) y Salud Responde 600 360 7777.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Estratificador Clínico: Depresión Pediátrica, Riesgo Suicida y Activación GES</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm txt-xs">
+            <label class="fw-semi">Edad del paciente</label>
+            <select id="depAge">
+              <option value="lt15">Menor de 15 años (niño / adolescente temprano)</option>
+              <option value="ge15" selected>15 a 18 años (adolescente)</option>
+            </select>
+
+            <label class="fw-semi" style="margin-top:6px;display:block;">Puntaje PHQ-9 Adolescente (0–27 · corte Chile ≥11)</label>
+            <input id="depPhq" type="number" min="0" max="27" value="14" />
+
+            <label class="fw-semi" style="margin-top:6px;display:block;">Resultado ASQ / Columbia C-SSRS</label>
+            <select id="depSuic">
+              <option value="none">ASQ negativo (sin ideación ni intento previo)</option>
+              <option value="passive" selected>Ideación pasiva o NSSI sin plan ni intención actual (C-SSRS 1–2)</option>
+              <option value="high">Ideación con intención/plan (C-SSRS 4–5) o intento reciente</option>
+            </select>
+          </div>
+          <div class="subcard stack-sm txt-xs">
+            <div class="fw-semi">Modificadores Críticos</div>
+            <label class="check-row"><input id="depPsy" type="checkbox" /> <span>Síntomas psicóticos (alucinaciones, delirios) o deterioro grave</span></label>
+            <label class="check-row"><input id="depBip" type="checkbox" /> <span>Sospecha de bipolaridad (hipomanía/manía previa o AF bipolar fuerte)</span></label>
+            <label class="check-row"><input id="depSub" type="checkbox" /> <span>Consumo problemático de alcohol/drogas (CRAFFT ≥2)</span></label>
+            <label class="check-row"><input id="depNoNet" type="checkbox" /> <span>Sin red familiar protectora confiable en el hogar</span></label>
+          </div>
+        </div>
+        <div id="depOutput" class="box-tint tint-warning stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Criterio UC / HCUCC vs Normativa Chile / EUNACOM Perfil v3</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Punto Clínico</th><th class="only-uc">Criterio Manual UC 3ª Ed. / Guías Internacionales</th><th class="only-eunacom">Normativa Chile / MINSAL / EUNACOM v3</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tamizaje universal de depresión en adolescentes</strong></td>
+                <td class="only-uc">Manual UC p. 33 (Bright Futures) y <strong>USPSTF 2022 (<code>36219440</code>, Grado B)</strong>: tamizaje anual desde los <strong>12 años</strong> (HEADDSSS + PHQ-9); Grado I en ≤11 años.</td>
+                <td class="only-eunacom"><strong>APS Chile (Control Joven Sano / CLAP):</strong> entrevista HEADDSSS en 3 tiempos + <strong>PHQ-9 adolescente validado en Chile (corte ≥11</strong>, Borghero <code>29999123</code>) + evaluación directa de suicidalidad.</td>
+              </tr>
+              <tr>
+                <td><strong>Tamizaje universal de riesgo suicida</strong></td>
+                <td class="only-uc"><strong>USPSTF 2022 (<code>36219440</code>)</strong> calificó el tamizaje universal asintomático de suicidio como <strong>Grado I</strong>; en cambio AAP/GLAD-PC y urgencias usan <strong>ASQ</strong> (<code>23027429</code>).</td>
+                <td class="only-eunacom">En <strong>UC (p. 32) y EUNACOM</strong>: SIEMPRE preguntar por ideación suicida ante síntomas depresivos, autolesiones o en el dominio S de HEADDSSS; si positivo → <strong>C-SSRS</strong> y entregar línea <strong>*4141</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Cobertura GES según edad (&lt;15 vs ≥15 años)</strong></td>
+                <td class="only-uc">En la clínica universitaria todos los niños/adolescentes reciben manejo multidisciplinario equivalente (psicoterapia TCC/TIP ± ISRS).</td>
+                <td class="only-eunacom"><strong>¡TRAMPA CLÁSICA EUNACOM!</strong> <strong>GES N° 34</strong> cubre Depresión solo desde <strong>≥15 años</strong>; en <strong>&lt;15 años</strong> solo existe garantía <strong>GES N° 89</strong> para <em>hospitalización</em> por depresión grave, refractaria o psicótica con riesgo suicida!</td>
+              </tr>
+              <tr>
+                <td><strong>Elección de antidepresivo 1ª línea</strong></td>
+                <td class="only-uc">Manual UC p. 641, AACAP 2023 (<code>36273673</code>) y Cipriani <em>Lancet</em> 2016 (<code>27289172</code>): <strong>Fluoxetina</strong> es la 1ª elección indiscutida en niños/adolescentes (≥8 a), combinada con TCC en moderada-grave (TADS <code>15315995</code>).</td>
+                <td class="only-eunacom">Fluoxetina está disponible en arsenal GES/APS en Chile; recordar educar por <strong>FDA Black Box</strong> y citar a <strong>control semanal las primeras 4 semanas</strong> (descartando antes bipolaridad GES N° 75!).</td>
+              </tr>
+              <tr>
+                <td><strong>Duración del tratamiento antidepresivo</strong></td>
+                <td class="only-uc">Manual UC p. 641 y AACAP 2023: mantener fármaco <strong>6–9 meses tras alcanzar remisión</strong> (retiro gradual) y seguimiento psicoterapéutico ≥12 meses.</td>
+                <td class="only-eunacom">Error frecuente en preguntas: suspender Fluoxetina apenas el paciente "se siente mejor" al mes 2 provoca altísima tasa de recaída precoz.</td>
+              </tr>
+              <tr>
+                <td><strong>Hospitalización involuntaria en menores</strong></td>
+                <td class="only-uc">Priorizar alianza terapéutica, consentimiento informado de padres y asentimiento del adolescente; seguridad física 1:1 ante riesgo inminente.</td>
+                <td class="only-eunacom"><strong>Ley N° 21.331 (Art. 13):</strong> hospitalización involuntaria solo ante riesgo cierto e inminente, indicada por <strong>2 profesionales (≥1 médico)</strong>, plazo definido y apoyo de <strong>Tribunal de Familia</strong> en NNA si falta acuerdo parental.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (AMB-93 · Imp 3)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">↻ Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Comandos para registrar tus errores en BITACORA_ERRORES_MIEUNACOM.csv</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btnTheme = document.getElementById('btnTheme');
+    btnTheme.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const isDark = cur === 'dark' || (!cur && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function evalDep() {
+      const age = document.getElementById('depAge').value;
+      const phq = Number(document.getElementById('depPhq').value || 0);
+      const suic = document.getElementById('depSuic').value;
+      const psy = document.getElementById('depPsy').checked;
+      const bip = document.getElementById('depBip').checked;
+      const sub = document.getElementById('depSub').checked;
+      const noNet = document.getElementById('depNoNet').checked;
+      const out = document.getElementById('depOutput');
+
+      if (suic === 'high' || psy || (suic === 'passive' && noNet)) {
+        const gesTag = age === 'lt15'
+          ? 'GES N° 89 (Hospitalización <15 a depresión grave/refractaria/psicótica con riesgo suicida — inicio inmediato!)'
+          : 'GES N° 34 (Depresión ≥15 a — inicio inmediato, especialista ≤30 d)';
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🚨 ALTO RIESGO / DEPRESIÓN GRAVE — HOSPITALIZACIÓN PROTECTORA URGENTE</span><span class="pill tint-error">${age === 'lt15' ? 'GES N° 89' : 'GES N° 34'}</span></div>
+          <ul>
+            <li><strong>Seguridad inmediata:</strong> <strong>NO dejar solo al paciente</strong>, supervisión 1:1, retirar objetos peligrosos/fármacos, informar a padres (excepción a la confidencialidad) y derivar a Servicio de Urgencia / Psiquiatría Infanto-Juvenil.</li>
+            <li><strong>Garantía Chile:</strong> activar <strong>${gesTag}</strong> + resguardos <strong>Ley N° 21.331</strong>.${bip ? ' <strong>ALERTA BIPOLARIDAD:</strong> evitar monoterapia ISRS (evaluar GES N° 75 si ≥15 a)!' : ''}${sub ? ' Activar además <strong>GES N° 53</strong> (<20 a consumo sustancias).' : ''}</li>
+          </ul>`;
+        return;
+      }
+
+      if (bip) {
+        out.className = 'box-tint tint-warning stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">⚠️ SOSPECHA DEPRESIÓN BIPOLAR — PROHIBIDA MONOTERAPIA ISRS</span><span class="pill tint-warning">${age === 'ge15' ? 'GES N° 75' : 'Psiquiatría Infantil'}</span></div>
+          <ul>
+            <li>Iniciar Fluoxetina sola en depresión bipolar conlleva riesgo alto de <strong>viraje maníaco o agitación suicida</strong>.</li>
+            <li>Derivar preferentemente a <strong>Psiquiatría Infanto-Juvenil</strong> (${age === 'ge15' ? 'activar <strong>GES N° 75</strong> al confirmar diagnóstico — Tx ≤24 h' : 'COSAM/nivel secundario'}), entregar plan de seguridad, línea <strong>*4141</strong> y psicoeducación familiar.</li>
+          </ul>`;
+        return;
+      }
+
+      if (phq >= 11) {
+        const sev = phq >= 15 ? 'MODERADA-SEVERA' : 'LEVE-MODERADA';
+        const gesTxt = age === 'ge15'
+          ? 'Activar <strong>GES N° 34</strong> (≥15 a: inicio inmediato, especialista ≤30 d).'
+          : 'Menor de 15 a ambulatorio: manejo en Programa Salud Mental APS / COSAM (<strong>GES N° 89</strong> aplica solo si requiere hospitalización por depresión grave con riesgo suicida!).';
+        out.className = 'box-tint tint-warning stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🟠 TAMIZAJE POSITIVO (PHQ-9 = ${phq}) — DEPRESIÓN ${sev}</span><span class="pill tint-warning">${age === 'ge15' ? 'GES N° 34' : 'APS / COSAM'}</span></div>
+          <ul>
+            <li><strong>Descartar causas médicas:</strong> hemograma + TSH + revisión fármacos/sustancias.${sub ? ' Activar <strong>GES N° 53</strong> (CRAFFT ≥2, <20 a).' : ''}</li>
+            <li><strong>Manejo 1ª línea:</strong> psicoeducación + plan de seguridad + línea <strong>*4141</strong> + psicoterapia <strong>TCC o TIP</strong>.${phq >= 15 ? ' Por gravedad moderada-severa, asociar <strong>Fluoxetina 10 → 20 mg/d</strong> (TADS 71% respuesta) con <strong>control semanal las primeras 4 semanas</strong> (FDA Black Box)!' : ' Si no responde a TCC/TIP en 6–8 sem, evaluar agregar Fluoxetina.'}</li>
+            <li><strong>Cobertura Chile:</strong> ${gesTxt}</li>
+          </ul>`;
+        return;
+      }
+
+      out.className = 'box-tint tint-success stack-sm txt-xs';
+      out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">✅ TAMIZAJE BAJO (PHQ-9 = ${phq}) — SEGUIMIENTO PREVENTIVO</span><span class="pill tint-success">Control APS</span></div>
+        <ul>
+          <li>${suic === 'passive' ? '<strong>ATENCIÓN:</strong> aunque PHQ-9 &lt;11, existe ideación pasiva/NSSI → crear <strong>Plan de Seguridad</strong>, informar a familia, retirar medios letales, entregar <strong>*4141</strong> y derivar a Psicología/Salud Mental!' : 'Si existen síntomas subclínicos o duelo/estrés reciente, realizar psicoeducación, promover sueño/ejercicio y reevaluar en 4 semanas.'}</li>
+        </ul>`;
+    }
+    document.querySelectorAll('#depAge, #depPhq, #depSuic, #depPsy, #depBip, #depSub, #depNoNet').forEach(el => {
+      el.addEventListener('change', evalDep);
+      el.addEventListener('input', evalDep);
+    });
+    evalDep();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Adolescente de 16 años consulta por baja de notas, hipersomnia, irritabilidad marcada con su familia y pérdida total de interés en fútbol hace 2 meses. En entrevista HEADDSSS a solas refiere tristeza profunda, PHQ-9 = 17 puntos, ASQ negativo (sin ideación suicida ni autolesiones), sin episodios previos de euforia ni antecedentes familiares de bipolaridad. Hemograma y TSH normales. ¿Cuál es la conducta de 1ª línea MÁS adecuada?',
+        options: [
+          'Iniciar psicoterapia (TCC o TIP) asociada a Fluoxetina 10–20 mg/día, activar GES N° 34 y citar a control semanal las primeras 4 semanas vigilando ideación suicida emergente.',
+          'Prescribir paroxetina o amitriptilina en monoterapia y citar en 3 meses.',
+          'Tranquilizar a la madre indicando que es rebeldía adolescente normal sin tratamiento.',
+          'Hospitalizar involuntariamente bajo Ley N° 21.331 por el puntaje de PHQ-9.'
+        ],
+        correct: 0,
+        explain: 'Depresión moderada-severa (PHQ-9 17) sin riesgo suicida agudo ni bipolaridad en adolescente ≥15 a: la 1ª línea es terapia combinada TCC/TIP + Fluoxetina (TADS PMID 15315995: 71% respuesta; Cipriani Lancet PMID 27289172), con control semanal las primeras 4 semanas por alerta FDA (Bridge PMID 17440145) y activación de GES N° 34 (≥15 a). Evitar paroxetina/ATC en 1ª línea.',
+        errEscenario: 'Adolescente 16a con DM moderada-severa (PHQ-9 17), ASQ negativo, sin bipolaridad',
+        errPerla: 'DM moderada-severa adolescente >=15a -> TCC/TIP + Fluoxetina 1ª linea + control semanal 4 sem (FDA Black Box) + GES N° 34'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Niña de 13 años es traída a Urgencias tras ingerir 20 comprimidos de paracetamol con carta de despedida; refiere que escucha voces que le ordenan matarse y mantiene firme intención suicida. Tras estabilización toxicológica, ¿cuál es la conducta y cobertura GES correcta en Chile?',
+        options: [
+          'Dar de alta con Fluoxetina y hora a COSAM en 30 días bajo GES N° 34.',
+          'Mantener supervisión 1:1 (nunca dejar sola), hospitalización psiquiátrica/pediátrica protectora urgente y activar GES N° 89 (menores de 15 años con depresión grave/psicótica con riesgo suicida).',
+          'Indicar que en Chile no existe cobertura GES de depresión para menores de 15 años bajo ninguna circunstancia.',
+          'Mantener la confidencialidad estricta sin avisar a sus padres para no dañar el vínculo.'
+        ],
+        correct: 1,
+        explain: '¡Trampa clásica actualizada! Aunque GES N° 34 aplica desde los 15 años, Chile cuenta con el GES N° 89: Tratamiento hospitalario para personas menores de 15 años con depresión grave, refractaria o psicótica con riesgo suicida (inicio inmediato). El riesgo suicida inminente rompe la confidencialidad (informar a padres) y exige supervisión 1:1 + hospitalización protectora.',
+        errEscenario: 'Nina 13a con intento suicida grave, alucinaciones comandatorias e intencion activa',
+        errPerla: 'Menor de 15a con depresion grave/psicotica y riesgo suicida que requiere hospitalizacion -> supervision 1:1 + hospitalizar + activar GES N° 89 (NO GES 34)'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Escolar de 9 años consulta por 6 semanas de cefalea vespertina, dolor abdominal recurrente sin banderas rojas orgánicas, rabietas explosivas en casa, negativa a jugar con sus amigos y caída brusca del rendimiento escolar. Examen físico normal. Sus padres dicen "no parece triste, solo está muy enojón". ¿Cuál es la sospecha clínica prioritaria?',
+        options: [
+          'Depresión infantil (en escolares se manifiesta predominantemente por irritabilidad, quejas somáticas y caída escolar más que tristeza verbalizada).',
+          'Descartar depresión porque el paciente no refiere sentirse triste.',
+          'Trastorno de personalidad limítrofe ya consolidado.',
+          'Esquizofrenia paranoide.'
+        ],
+        correct: 0,
+        explain: 'Según el Manual de Pediatría UC (Tabla 3, p. 640) y DSM-5, en niños y adolescentes el ánimo IRRITABLE/disfórico reemplaza al ánimo depresivo clásico, acompañándose con frecuencia de quejas somáticas (cefalea, dolor abdominal), problemas conductuales y caída del rendimiento escolar debido a menor capacidad de mentalización verbal.',
+        errEscenario: 'Escolar 9a con 6 sem de irritabilidad, rabietas, cefalea/dolor abdominal, anhedonia y caida escolar',
+        errPerla: 'En ninos/escolares la depresion se presenta con IRRITABILIDAD + quejas somaticas + caida escolar (DSM-5 acepta irritabilidad en vez de tristeza)'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'Adolescente de 17 años consulta por episodio depresivo grave hace 1 mes. Al indagar antecedentes, refiere que 6 meses atrás tuvo un período de 10 días en que dormía solo 2 horas diarias sintiéndose llena de energía, hablaba sin parar y gastó sus ahorros impulsivamente; su madre tiene diagnóstico de Trastorno Bipolar tipo I. ¿Qué conducta terapéutica está CONTRAINDICADA como manejo inicial en APS?',
+        options: [
+          'Derivar prioritariamente a Psiquiatría (evaluando GES N° 75 Trastorno Bipolar ≥15 años).',
+          'Evaluar riesgo suicida sistemáticamente con ASQ / C-SSRS y elaborar plan de seguridad.',
+          'Iniciar Fluoxetina en monoterapia sin estabilizador del ánimo.',
+          'Descartar consumo concomitante de alcohol y sustancias con CRAFFT.'
+        ],
+        correct: 2,
+        explain: 'Antecedente de episodio maníaco/hipomaníaco previo (↓necesidad de sueño, verborrea, impulsividad) + madre bipolar orienta fuertemente a episodio depresivo de un Trastorno Bipolar (Manual UC p. 641). Prescribir monoterapia con ISRS (Fluoxetina) está contraindicado por alto riesgo de viraje maníaco y suicidalidad; derivar a psiquiatría (GES N° 75 en ≥15 a).',
+        errEscenario: 'Adolescente 17a con depresion actual + episodio previo de 10d de euforia/2h sueno + madre bipolar',
+        errPerla: 'SIEMPRE descartar bipolaridad antes de iniciar ISRS: monoterapia ISRS induce viraje maniaco -> derivar psiquiatria (GES N° 75 >=15a)'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Durante un control sano, una adolescente de 15 años muestra cortes superficiales recientes en antebrazos y explica que lo hace "para aliviar la rabia y la angustia, no para morirme". Su madre le resta importancia diciendo que "son solo llamadas de atención". ¿Cuál es la afirmación MÁS correcta según la evidencia actual?',
+        options: [
+          'Las autolesiones no suicidas (NSSI) no requieren evaluación de riesgo suicida porque no tienen intención letal.',
+          'Las NSSI son frecuentes en adolescentes (especialmente mujeres), reflejan sufrimiento emocional significativo y constituyen uno de los predictores más fuertes de futuros intentos de suicidio: siempre obligan a tamizar depresión/riesgo suicida (ASQ/C-SSRS), psicoeducar sin estigmatizar y derivar a salud mental.',
+          'Se debe indicar inmediatamente hospitalización involuntaria por 30 días en todos los casos de NSSI.',
+          'Preguntar directamente por ideación suicida en esta paciente está contraindicado porque podría implantar la idea.'
+        ],
+        correct: 1,
+        explain: 'Las autolesiones no suicidas (NSSI) ocurren en 7–9%+ de adolescentes (predominio femenino; UC p. 641; Gillies PMID 30274648; Hawton Lancet PMID 22726518). Aunque su intención inmediata sea regular emoción y no morir, aumentan drásticamente el riesgo de intento suicida futuro: jamás minimizarlas, siempre aplicar ASQ/C-SSRS, validar sin juzgar, involucrar a familia y derivar a salud mental.',
+        errEscenario: 'Adolescente 15a con cortes superficiales en antebrazos para aliviar angustia (NSSI)',
+        errPerla: 'NSSI nunca son "solo llamada de atencion": principal FR de intento suicida futuro -> siempre aplicar ASQ/C-SSRS, plan seguridad (*4141) y derivar salud mental'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Amb" --subtema "Depresion infanto-juvenil (AMB-93)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha AMB-93" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "AMB-93";
+  var SHEET_TITLE = "Depresion infanto-juvenil";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

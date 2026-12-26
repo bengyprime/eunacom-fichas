@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="AMB-96" />
+  <meta name="eunacom-area" content="Pediatría Ambulatoria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 588, 638, 641, 670) · AAN/ESSTS Tourette (CBIT) · POTS/CY-BOCS TOC · AAP 2025 PANS/PANDAS · NICE Psicosis · Anti-NMDA · GES N° 15" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AMB-96 · Trastornos Neuropsiquiátricos (Tourette, TOC/PANS y Psicosis Precoz) — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); } .txt-error { color: var(--error); }
+    .txt-muted { color: var(--muted); } .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-success txt-success mono">AMB-96 · Imp 3 · Neuropsiquiatría (A/H)</span>
+            <h1>Trastornos Neuropsiquiátricos: Tics/Tourette, TOC y Psicosis Precoz</h1>
+            <span class="pill pill-round tint-primary txt-primary">Sosp / Ini / Der</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (pp. 588, 638, 641, 670) · AAN/ESSTS Tourette (CBIT) · POTS/CY-BOCS TOC · AAP 2025 PANS/PANDAS · NICE Psicosis · Anti-NMDA · GES N° 15</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Tics y Síndrome de Tourette</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 TOC Pediátrico y PANDAS/PANS</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Psicosis Precoz, Anti-NMDA y GES 15</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Triaje Neuropsiquiátrico Pediátrico</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Enfoque Imp 3 (Sospecha / Inicial / Derivar — 3 pilares de alta rentabilidad):</strong> (1) <strong>Tics/Tourette:</strong> ≥2 tics motores + ≥1 fónico &gt;1 año con <strong>impulso premonitorio</strong> → tics leves solo observar, si molestan <strong>CBIT 1ª línea</strong> (antes que clonidina/guanfacina/aripiprazol) y siempre buscar <strong>TDAH/TOC</strong> comórbido; (2) <strong>TOC pediátrico:</strong> <strong>CY-BOCS</strong> + <strong>TCC con Exposición y Prevención de Respuesta (ERP)</strong> + ISRS; en sospecha de <strong>PANS/PANDAS</strong> (inicio explosivo) <strong>NO sobretratar con antibióticos</strong> sin faringitis + test SGA confirmado (AAP 2025 <code>39676248</code>); (3) <strong>Psicosis precoz (PEP):</strong> <strong>descarte orgánico OBLIGATORIO</strong> (cannabis/tóxicos, <strong>encefalitis anti-NMDA</strong>, SNC) → urgencia + activar <strong>GES N° 15 Esquizofrenia</strong> (toda edad)!
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Criterios Tourette (DSM-5)</div>
+            <div class="stat-val">≥<span class="cloze">2 motores</span> + ≥<span class="cloze">1 fónico</span></div>
+            <div class="txt-xs txt-muted">Duración &gt;<span class="cloze">1 año</span>, inicio &lt;<span class="cloze">18 a</span>; impulso premonitorio; pico 10–12 a (AAN <code>31061208</code>)</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">1ª Línea Tics Molestos</div>
+            <div class="stat-val"><strong><span class="cloze">CBIT</span></strong> (NNT <span class="cloze">3</span>)</div>
+            <div class="txt-xs txt-muted">52,5% vs 18,5% control; 87% mantiene a 6 m (Piacentini <em>JAMA</em> <code>20483969</code>); fármacos: α2 → aripiprazol</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Comorbilidad Tourette</div>
+            <div class="stat-val">TDAH <span class="cloze">50–60%</span> · TOC <span class="cloze">30–50%</span></div>
+            <div class="txt-xs txt-muted">~85% tiene comorbilidad; suele deteriorar MÁS que los tics (ESSTS <code>34244849</code>)</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">TOC Pediátrico (POTS)</div>
+            <div class="stat-val">TCC-ERP + ISRS = <span class="cloze">53,6%</span></div>
+            <div class="txt-xs txt-muted">Remisión CY-BOCS ≤10 vs 39,3% TCC vs 21,4% sertralina vs 3,6% placebo (<code>15507582</code>)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">PANS/PANDAS (AAP 2025)</div>
+            <div class="stat-val">ATB <strong><span class="cloze">SOLO si SGA+</span></strong></div>
+            <div class="txt-xs txt-muted">NO ASO/anti-DNasa B de rutina ni ATB profilácticos; 1ª línea = TCC-ERP + ISRS (<code>39676248</code>, <code>30996598</code>)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Cannabis Diario Alta Potencia</div>
+            <div class="stat-val">OR <span class="cloze">4,8</span> Psicosis</div>
+            <div class="txt-xs txt-muted">THC ≥10% diario (EU-GEI <em>Lancet Psych</em> <code>30902669</code>); activar <strong>GES N° 53</strong> (&lt;20 a)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Encefalitis Anti-NMDA</div>
+            <div class="stat-val"><span class="cloze">37%</span> son &lt;18 años</div>
+            <div class="txt-xs txt-muted">Psicosis subaguda + crisis + discinesias/catatonia + disautonomía → PL + Ac LCR (<code>31326280</code>, <code>31953309</code>)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">GES N° 15 Esquizofrenia</div>
+            <div class="stat-val"><strong><span class="cloze">Toda edad</span></strong> · Esp ≤<span class="cloze">20 d</span></div>
+            <div class="txt-xs txt-muted">Inicio tratamiento <strong>inmediato</strong> desde indicación especialista (SuperSalud Chile)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">Algoritmo de bolsillo en 5 pasos (AAN <code>31061208</code> · POTS <code>15507582</code> · NICE <code>23344308</code>)</div>
+          <div class="step-item"><span class="step-num">1</span><div class="txt-xs"><strong>Tics en niño/escolar:</strong> confirmar <strong>impulso premonitorio</strong> + supresibilidad (descartar estereotipias/corea). Si &lt;1 año = tic provisorio (observar); si &gt;1 año (≥2 motores + ≥1 fónico) = Tourette → <strong>psicoeducación + buscar TDAH/TOC</strong>; si molestan, <strong>CBIT 1ª línea</strong> antes que fármacos!</div></div>
+          <div class="step-item"><span class="step-num">2</span><div class="txt-xs"><strong>Obsesiones/compulsiones (TOC):</strong> cuantificar con <strong>CY-BOCS</strong> (≥16 significativo); iniciar derivación a <strong>TCC con Exposición y Prevención de Respuesta (ERP)</strong> + <strong>ISRS</strong> (sertralina/fluoxetina/fluvoxamina) si moderado-severo (POTS/POTS II).</div></div>
+          <div class="step-item"><span class="step-num">3</span><div class="txt-xs"><strong>Inicio hiperagudo explosivo de TOC o restricción alimentaria (PANS/PANDAS):</strong> buscar infección activa (test rápido/cultivo SGA <em>solo</em> si faringitis sintomática) y descartar encefalitis/corea Sydenham; <strong>NO indicar ATB empíricos ni ASO rutinario</strong> → manejar con TCC-ERP + ISRS!</div></div>
+          <div class="step-item"><span class="step-num">4</span><div class="txt-xs"><strong>Sospecha de Primer Episodio Psicótico (PEP):</strong> <strong>urgencia médica primero!</strong> Descartar tóxicos (panel orina + historia cannabis/estimulantes), <strong>encefalitis autoinmune anti-NMDA</strong> (banderas rojas neurológicas → RM + EEG + PL/Ac LCR), neuroinfección, tumor SNC y lupus/tiroides.</div></div>
+          <div class="step-item"><span class="step-num">5</span><div class="txt-xs"><strong>Manejo urgente y garantías Chile en PEP:</strong> resguardar seguridad (descartar riesgo suicida/heteroagresión, <strong>Ley N° 21.331</strong>), derivación urgente a psiquiatría infanto-juvenil y <strong>activar GES N° 15 Esquizofrenia</strong> (toda edad: especialista ≤20 d, Tx inmediato); diferenciar depresión psicótica (<strong>GES N° 34/89</strong>) y manía (<strong>GES N° 75</strong>).</div></div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="sec-title txt-error">🚨 Banderas Rojas — "No te puedes equivocar"</div>
+          <ul>
+            <li><strong>Psicosis subaguda (&lt;3 m) + crisis convulsivas, discinesias orofaciales, catatonia o disautonomía (fiebre/taquicardia/HTA lábil):</strong> pensar de inmediato en <strong><span class="cloze">Encefalitis Anti-NMDA</span></strong> → hospitalizar, RM + EEG + PL + Ac anti-NMDAR (80% mejora con inmunoterapia precoz, <code>31326280</code>)!</li>
+            <li><strong>Error #1 en Tourette:</strong> prescribir haloperidol/risperidona a un niño con tics leves que NO le molestan ni interfieren (¡los tics leves solo requieren psicoeducación y observación expectante!).</li>
+            <li><strong>Error #2 en PANDAS/PANS:</strong> pedir títulos ASO/anti-DNasa B seriados en niño asintomático y dar amoxicilina/azitromicina por meses o IGIV sin sustento (AAP Clinical Report 2025 <code>39676248</code>).</li>
+            <li><strong>Error #3 en PEP:</strong> dar de alta con diagnóstico de "estrés" o rotular esquizofrenia sin panel toxicológico, examen neurológico ni descarte orgánico.</li>
+            <li><strong>Estereotipias vs Tics:</strong> las estereotipias empiezan <strong>&lt;3 años</strong>, son rítmicas/bilaterales, <strong>SIN impulso premonitorio</strong>, placenteras y cesan al distraer (frecuentes en TEA y también en niños sanos).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TICS Y SÍNDROME DE TOURETTE ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Diagnóstico Diferencial de Tics, Tourette y Estereotipias (AAN 2019 <code>31061208</code> · ESSTS 2022 <code>34244849</code>)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Cuadro</th><th>Criterios / Semiología Clave</th><th>Diferencia Crítica</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trastorno de Tics Provisorio</strong></td>
+                <td>Tics motores y/o fónicos con duración <strong>&lt;<span class="cloze">1 año</span></strong> (inicio &lt;18 a)</td>
+                <td>Muy común (hasta 15–20% escolares); mayoría autolimitada → solo psicoeducación y observar</td>
+              </tr>
+              <tr>
+                <td><strong>Trastorno de Tics Motor o Vocal Persistente</strong></td>
+                <td>Solo tics motores <strong>O</strong> solo tics fónicos (no ambos) por <strong>&gt;1 año</strong></td>
+                <td>Mismo enfoque que Tourette según impacto funcional</td>
+              </tr>
+              <tr>
+                <td><strong>Síndrome de Tourette</strong></td>
+                <td><strong>≥<span class="cloze">2 tics motores</span> + ≥<span class="cloze">1 tic fónico</span></strong> (no necesariamente al mismo tiempo) por <strong>&gt;<span class="cloze">1 año</span></strong>, inicio &lt;18 a (típico 4–6 a, pico 10–12 a; mejora ~75% hacia adultez!)</td>
+                <td>Presenta <strong><span class="cloze">impulso premonitorio</span></strong> (tensión incómoda previa que alivia al hacer el tic), supresible transitoriamente y curso fluctuante. <em>Coprolalia ocurre solo en ~10–15%!</em></td>
+              </tr>
+              <tr>
+                <td><strong>Estereotipias motoras</strong></td>
+                <td>Aleteo, balanceo, giro de muñecas; inicio <strong>&lt;3 años</strong>, rítmicas, bilaterales, sin impulso premonitorio</td>
+                <td>Emocionantes/placenteras (no molestas), se detienen al llamar la atención; NO requieren fármacos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Manejo Escalonado de Tics y Comorbilidades (AAN <code>31061208</code> · Piacentini <em>JAMA</em> <code>20483969</code> · ESSTS <code>34757514</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">1° Psicoeducación → Observación → CBIT (1ª Línea)</div>
+            <ul>
+              <li><strong>Sin deterioro funcional:</strong> <strong>observación expectante</strong> + psicoeducación a familia y colegio (explicar que NO son voluntarios, no castigar ni retar por los tics, y pronóstico favorable tras pubertad!).</li>
+              <li><strong>Con malestar físico, dolor, bullying o deterioro:</strong> <strong><span class="cloze">CBIT</span> (Intervención Conductual Integral para Tics)</strong> es <strong>1ª línea absoluta</strong> (entrenamiento en reversión de hábito + respuesta competitiva): <strong>52,5%</strong> mejoría vs 18,5% control, <strong>NNT 3</strong>, 87% durable a 6 m (<code>20483969</code>, <code>34313861</code>).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Farmacoterapia (Solo si Persiste Deterioro / Falla CBIT)</div>
+            <ul>
+              <li><strong>1ª línea farmacológica (AAN 2019):</strong> <strong>agonistas α2-adrenérgicos</strong> (<strong><span class="cloze">Clonidina</span></strong> o <strong><span class="cloze">Guanfacina</span></strong>) — especialmente elegidos cuando coexiste <strong>TDAH</strong> (tratan ambos!); vigilar sedación, bradicardia e hipotensión (no suspender bruscamente por HTA de rebote!).</li>
+              <li><strong>2ª línea / tics severos:</strong> antipsicóticos — <strong><span class="cloze">Aripiprazol</span></strong> (perfil más favorable, ESSTS <code>34757514</code>), risperidona, pimozida o haloperidol (monitorizar peso/lípidos/glucemia, QTc y síntomas extrapiramidales).</li>
+              <li><strong>Perla TDAH + Tourette:</strong> el <strong>metilfenidato NO está contraindicado</strong> en niños con tics cuando el TDAH es incapacitante (se monitorizan los tics; muchas veces mejoran al reducir el estrés!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TOC PEDIÁTRICO Y PANDAS/PANS ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Trastorno Obsesivo-Compulsivo (TOC) Pediátrico (CY-BOCS <code>9183141</code> · POTS <code>15507582</code> · POTS II <code>21934055</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Clínica y Evaluación Estandarizada</div>
+            <ul>
+              <li><strong>DSM-5:</strong> obsesiones (pensamientos/imágenes intrusivos, recurrentes y angustiantes: contaminación, daño a padres, simetría, escrupulosidad) y/o compulsiones (lavado, chequeo, conteo, reaseguramiento repetitivo a padres) que consumen <strong>&gt;<span class="cloze">1 hora/día</span></strong> o causan deterioro.</li>
+              <li><strong>Particularidad pediátrica:</strong> los niños pueden tener <strong>pobre introspección (insight)</strong> y arrastrar a la familia a rituales ("acomodación familiar").</li>
+              <li><strong>Escala estándar:</strong> <strong><span class="cloze">CY-BOCS</span></strong> (0–40 pts; Scahill <code>9183141</code>): <strong>≥16</strong> clínicamente significativo, ≥24 severo, <strong>≤10</strong> remisión clínica.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Tratamiento Basado en Evidencia (POTS y POTS II)</div>
+            <ul>
+              <li><strong>Leve a moderado:</strong> <strong><span class="cloze">TCC con Exposición y Prevención de Respuesta (ERP)</span></strong> como 1ª línea (remisión <strong>39,3%</strong> en POTS vs 3,6% placebo, <code>15507582</code>) + trabajo familiar para retirar acomodación a rituales.</li>
+              <li><strong>Moderado a severo:</strong> <strong><span class="cloze">TCC-ERP + ISRS</span></strong> (Sertralina ≥6 a, Fluoxetina ≥7 a, Fluvoxamina ≥8 a): remisión <strong><span class="cloze">53,6%</span></strong> en POTS (superior a sertralina sola 21,4%)!</li>
+              <li><strong>Respuesta parcial a ISRS (POTS II <code>21934055</code>):</strong> sumar 14 sesiones de TCC-ERP formal logra <strong>68,6%</strong> de respuesta vs 30,0% solo fármaco (<strong>NNT 3</strong>)! <em>Nota:</em> el TOC suele requerir dosis medias-altas de ISRS y 8–12 semanas para evaluar respuesta.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Criterios Críticos de PANDAS / PANS y Postura AAP 2025 (<code>9464208</code>, <code>25325534</code>, <code>30996598</code>, <code>39676248</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">¿Qué Son PANS y PANDAS?</div>
+            <ul>
+              <li><strong>PANS (Chang <code>25325534</code>):</strong> inicio <strong><span class="cloze">abrupto y dramático</span></strong> (&lt;24–72 h, "de la noche a la mañana") de TOC o restricción alimentaria severa (ARFID) + <strong>≥2 síntomas neuropsiquiátricos</strong> (ansiedad/separación, labilidad emocional, irritabilidad/agresividad, regresión conductual, caída escolar/disgrafía, anomalías motoras/sensoriales, enuresis/poliaquiuria) sin otra explicación médica (descartar corea de Sydenham, encefalitis autoinmune, LES!).</li>
+              <li><strong>PANDAS (Swedo <code>9464208</code>):</strong> subconjunto prepuberal de PANS con asociación temporal a infección por <em>Streptococcus pyogenes</em> (SGA).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">⛔ Postura AAP Clinical Report 2025 (<code>39676248</code>) — NO Sobretratar!</div>
+            <ul>
+              <li><strong>Antibióticos:</strong> indicarlos <strong><span class="cloze">SOLO si existe infección clínica compatible</span></strong> (ej. faringoamigdalitis) <strong>Y prueba microbiológica confirmada de SGA</strong> (test rápido/cultivo) en esquema estándar; <strong>NO usar antibióticos profilácticos crónicos ni empíricos!</strong></li>
+              <li><strong>Laboratorio:</strong> <strong>NO solicitar ASO, anti-DNasa B ni paneles inmunológicos amplios de rutina</strong> sin infección activa (baja especificidad; alta portación faríngea en niños!).</li>
+              <li><strong>1ª línea terapéutica:</strong> <strong>TCC-ERP + ISRS</strong> estándar; inmunomoduladores (IGIV/plasmaféresis) reservados solo a casos graves refractarios por subespecialistas!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PSICOSIS PRECOZ, ANTI-NMDA Y GES 15 ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Primer Episodio Psicótico (PEP) en Niños/Adolescentes: Pródromos y Descarte Orgánico (NICE <code>23344308</code> · AACAP <code>23972700</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Banderas Rojas Prodrómicas y Clínica PEP</div>
+            <ul>
+              <li><strong>Pródromo (meses previos):</strong> <strong><span class="cloze">quiebre biográfico / caída escolar brusca</span></strong>, aislamiento social marcado, descuido de higiene, suspicacia, pensamiento mágico/extraño, alteración del sueño y labilidad afectiva.</li>
+              <li><strong>Psicosis franca:</strong> <strong>síntomas positivos</strong> (alucinaciones auditivas/visuales, delirios persecutorios/referenciales, lenguaje/conducta desorganizada) + <strong>síntomas negativos</strong> (aplanamiento afectivo, abulia, alogia).</li>
+              <li><em>Ojo pediátrico:</em> las alucinaciones visuales/táctiles intensas en niños pequeños orientan fuertemente a <strong>causa orgánica, delirium, fiebre, migraña o trauma</strong> antes que esquizofrenia!</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">Estudio Orgánico OBLIGATORIO en Todo PEP (Urgencia!)</div>
+            <ul>
+              <li><strong>1° Tóxicos y sustancias:</strong> screening toxicológico en orina + historia detallada (<strong><span class="cloze">cannabis diario THC ≥10%</span> OR 4,8</strong> Di Forti <code>30902669</code>, cocaína, anfetaminas, alucinógenos, corticoides → activar <strong>GES N° 53</strong> si &lt;20 a).</li>
+              <li><strong>2° Encefalitis Autoinmune Anti-NMDA (<code>31953309</code>, <code>26906964</code>, <code>31326280</code>):</strong> <strong>37% &lt;18 a</strong>, predominio femenino (8:2); sospechar ante psicosis subaguda (&lt;3 m) + <strong>crisis convulsivas, discinesias orofaciales/coreoatetosis, catatonia, mutismo o inestabilidad autonómica</strong> → <strong>RM cerebro + EEG + PL con Ac anti-NMDAR en LCR</strong> + buscar teratoma ovárico (eco/RM pélvica)!</li>
+              <li><strong>3° Otros descartes:</strong> hemograma, ELP, perfil hepático/renal, TSH, PCR/VHS, ANA (LES neuropsiquiátrico), ceruloplasmina/cobre (Wilson), neuroimagen (RM &gt; TC) y EEG según sospecha.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Manejo Urgente del PEP y Garantías GES Chile (GES N° 15 · Ley N° 21.331)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">🇨🇱 Activación GES N° 15 — Esquizofrenia (SuperSalud)</div>
+            <ul>
+              <li><strong>Beneficiarios:</strong> personas de <strong><span class="cloze">TODA EDAD</span></strong> con sospecha de Primer Episodio de Esquizofrenia!</li>
+              <li><strong>Garantía de Oportunidad:</strong> evaluación por <strong>médico especialista ≤<span class="cloze">20 días</span></strong> desde la derivación; <strong>inicio de tratamiento INMEDIATO</strong> desde indicación del especialista (FONASA copago $0).</li>
+              <li><strong>Diferencial afectivo con psicosis:</strong> si la psicosis ocurre solo en un episodio depresivo grave → <strong>GES N° 34 (≥15 a) / GES N° 89 (&lt;15 a hosp.)</strong>; si en episodio maníaco → <strong>GES N° 75 (≥15 a)</strong>!</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">Estabilización Inicial y Terapia Especializada (NICE <code>23344308</code>)</div>
+            <ul>
+              <li><strong>En APS / Urgencias:</strong> garantizar seguridad física (evaluar riesgo suicida/heteroagresión, ambiente calmo sin confrontar delirios, aplicar <strong>Ley N° 21.331</strong> si requiere hospitalización protectora), completar estudio orgánico inicial y <strong>derivar urgente a Psiquiatría Infanto-Juvenil</strong>.</li>
+              <li><strong>Manejo especializado:</strong> antipsicóticos atípicos (risperidona, aripiprazol, olanzapina — <strong>monitorizar peso, IMC, glicemia, lípidos y QTc</strong>; clozapina reservada para refractarios) + <strong>intervención familiar psicoeducativa + TCC adaptada</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Triaje Neuropsiquiátrico Pediátrico Interactivo (Tics · TOC/PANS · PEP)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm txt-xs">
+            <label class="fw-semi">Síndrome neuropsiquiátrico predominante</label>
+            <select id="npType">
+              <option value="tic_short">Tics motores/fónicos de &lt;1 año de evolución</option>
+              <option value="tourette" selected>≥2 tics motores + ≥1 fónico &gt;1 año con impulso premonitorio (Tourette)</option>
+              <option value="stereo">Movimientos rítmicos bilaterales (&lt;3 a), placenteros, sin impulso (Estereotipias)</option>
+              <option value="ocd">Obsesiones y compulsiones crónicas &gt;1 h/día (TOC pediátrico)</option>
+              <option value="pans">Inicio explosivo (&lt;72 h) de TOC o restricción alimentaria severa (Sospecha PANS/PANDAS)</option>
+              <option value="pep">Alucinaciones, delirios, desorganización o quiebre biográfico (Sospecha PEP)</option>
+            </select>
+
+            <label class="fw-semi" style="margin-top:6px;display:block;">Impacto funcional / Gravedad</label>
+            <select id="npSev">
+              <option value="mild">Leve (sin deterioro escolar/social ni malestar relevante)</option>
+              <option value="mod" selected>Moderado a severo (interferencia funcional, dolor, angustia o urgencia)</option>
+            </select>
+          </div>
+          <div class="subcard stack-sm txt-xs">
+            <div class="fw-semi">Modificadores y Banderas Rojas</div>
+            <label class="check-row"><input id="npNmda" type="checkbox" /> <span>Crisis convulsivas, discinesias orofaciales, catatonia, fiebre o disautonomía</span></label>
+            <label class="check-row"><input id="npDrug" type="checkbox" /> <span>Consumo de cannabis (alta potencia), estimulantes o sustancias</span></label>
+            <label class="check-row"><input id="npGas" type="checkbox" /> <span>Faringoamigdalitis aguda sintomática CON test rápido/cultivo SGA positivo</span></label>
+            <label class="check-row"><input id="npAdhd" type="checkbox" /> <span>Comorbilidad TDAH incapacitante asociada</span></label>
+          </div>
+        </div>
+        <div id="npOutput" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Criterio UC / Guías Internacionales vs Normativa Chile / EUNACOM</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Punto Clínico</th><th class="only-uc">Guías Internacionales (AAN / POTS / AAP 2025 / NICE)</th><th class="only-eunacom">Enfoque APS Chile / EUNACOM v3 / GES</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1ª línea en Síndrome de Tourette</strong></td>
+                <td class="only-uc"><strong>AAN 2019 (<code>31061208</code>) y ESSTS 2022 (<code>34313861</code>):</strong> tics leves → observación; tics molestos → <strong>CBIT 1ª línea (NNT 3, <code>20483969</code>)</strong> antes de fármacos (agonistas α2 → aripiprazol).</td>
+                <td class="only-eunacom">En APS Chile la disponibilidad de CBIT formal es limitada: el médico general educa a familia/colegio, <strong>NO inicia neurolépticos en tics leves</strong>, busca TDAH/TOC y deriva a Neurología/Psiquiatría si hay impacto funcional.</td>
+              </tr>
+              <tr>
+                <td><strong>Uso de estimulantes si coexiste TDAH + Tourette</strong></td>
+                <td class="only-uc">AAN 2019 y ESSTS 2022: <strong>clonidina/guanfacina</strong> tratan ambos; el metilfenidato <strong>NO está contraindicado</strong> si el TDAH es severo (vigilando evolución de tics).</td>
+                <td class="only-eunacom">Clásico distractor de examen: el TDAH comórbido (50–60%) suele ser más discapacitante que los tics; no privar al niño de tratamiento de TDAH por miedo absoluto a tics leves!</td>
+              </tr>
+              <tr>
+                <td><strong>Tratamiento del TOC pediátrico</strong></td>
+                <td class="only-uc"><strong>POTS (<code>15507582</code>) y POTS II (<code>21934055</code>):</strong> <strong>TCC con Exposición y Prevención de Respuesta (ERP)</strong> 1ª línea en leve-mod; <strong>TCC-ERP + ISRS</strong> en mod-severo (remisión 53,6% vs 21,4% ISRS solo).</td>
+                <td class="only-eunacom">TOC pediátrico <strong>NO es GES</strong> en Chile (derivar a Psicología/Psiquiatría COSAM); requiere evaluar comorbilidad depresiva/suicida y educar a la familia para no reforzar rituales.</td>
+              </tr>
+              <tr>
+                <td><strong>Antibióticos y ASO en PANDAS / PANS</strong></td>
+                <td class="only-uc"><strong>AAP Clinical Report 2025 (<code>39676248</code>) y Wilbur (<code>30996598</code>):</strong> <strong>NO pedir ASO/anti-DNasa B de rutina</strong> ni dar ATB profilácticos; ATB solo si faringitis sintomática + test SGA+; 1ª línea = TCC-ERP + ISRS.</td>
+                <td class="only-eunacom">Regla EUNACOM de medicina basada en evidencia: ante TOC explosivo, descartar orgánico (corea Sydenham/encefalitis) y <strong>NO sobretratar con antibióticos prolongados</strong> sin infección SGA confirmada!</td>
+              </tr>
+              <tr>
+                <td><strong>Descarte de Encefalitis Anti-NMDA en PEP</strong></td>
+                <td class="only-uc"><strong>Cellucci (<code>31953309</code>), Graus (<code>26906964</code>) y Dalmau (<code>31326280</code>):</strong> toda psicosis subaguda pediátrica con crisis, discinesias, catatonia o disautonomía exige RM + EEG + PL/Ac anti-NMDAR (37% &lt;18 a).</td>
+                <td class="only-eunacom">Nunca diagnosticar esquizofrenia en Urgencias sin descartar primero <strong>tóxicos (cannabis/estimulantes)</strong> y patología neurológica/autoinmune (anti-NMDA, tumores, infecciones SNC)!</td>
+              </tr>
+              <tr>
+                <td><strong>Garantía GES ante sospecha de Primer Episodio Psicótico</strong></td>
+                <td class="only-uc">NICE CG155 (<code>23344308</code>) recomienda derivación inmediata a equipos de intervención temprana en psicosis para acortar la duración de psicosis no tratada (DUP).</td>
+                <td class="only-eunacom"><strong>GES N° 15 Esquizofrenia (SuperSalud):</strong> cubre a personas de <strong>TODA EDAD</strong> desde la sospecha (evaluación especialista <strong>≤20 días</strong>, inicio tratamiento <strong>inmediato</strong>), más <strong>GES N° 53</strong> si consumo sustancias &lt;20 a y <strong>Ley N° 21.331</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (AMB-96 · Imp 3)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">↻ Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Comandos para registrar tus errores en BITACORA_ERRORES_MIEUNACOM.csv</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btnTheme = document.getElementById('btnTheme');
+    btnTheme.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const isDark = cur === 'dark' || (!cur && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function evalNp() {
+      const type = document.getElementById('npType').value;
+      const sev = document.getElementById('npSev').value;
+      const nmda = document.getElementById('npNmda').checked;
+      const drug = document.getElementById('npDrug').checked;
+      const gas = document.getElementById('npGas').checked;
+      const adhd = document.getElementById('npAdhd').checked;
+      const out = document.getElementById('npOutput');
+
+      if (nmda) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🚨 URGENCIA NEUROLÓGICA — SOSPECHA ENCEFALITIS AUTOINMUNE (ANTI-NMDA) / ORGÁNICO SNC</span><span class="pill tint-error">Hospitalizar Urgente</span></div>
+          <ul>
+            <li>Psicosis/conducta subaguda + <strong>crisis convulsivas, discinesias, catatonia o disautonomía</strong> exige <strong>descarte neurológico inmediato</strong> antes de rotular trastorno psiquiátrico primario (Cellucci <code>31953309</code>, Dalmau <code>31326280</code>).</li>
+            <li><strong>Estudio hospitalario urgente:</strong> RM cerebral + EEG + Punción lumbar (citoquímico, viral VHS + <strong>anticuerpos anti-NMDAR en LCR y suero</strong>) + panel toxicológico + búsqueda de teratoma ovárico en mujeres.</li>
+          </ul>`;
+        return;
+      }
+
+      if (type === 'pep') {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🚨 PRIMER EPISODIO PSICÓTICO (PEP) — ESTUDIO ORGÁNICO + GES N° 15</span><span class="pill tint-error">GES N° 15 (Toda Edad)</span></div>
+          <ul>
+            <li><strong>1° Seguridad y descarte orgánico obligatorio:</strong> evaluar riesgo suicida/heteroagresión (<strong>Ley N° 21.331</strong>), solicitar <strong>panel toxicológico</strong>${drug ? ' (<strong>PRIORIDAD:</strong> cannabis/sustancias detectado — activar <strong>GES N° 53</strong> &lt;20 a!)' : ''}, hemograma, ELP, hepáticas, TSH, ANA, neuroimagen (RM) y examen neurológico completo.</li>
+            <li><strong>2° Derivación urgente a Psiquiatría Infanto-Juvenil y activación GES N° 15:</strong> evaluación especialista <strong>≤20 días</strong> e inicio de antipsicótico atípico + intervención familiar <strong>inmediato</strong> (diferenciar de depresión psicótica GES 34/89 y bipolaridad GES 75).</li>
+          </ul>`;
+        return;
+      }
+
+      if (type === 'pans') {
+        out.className = 'box-tint tint-warning stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">⚡ SOSPECHA PANS / PANDAS — ENFOQUE AAP CLINICAL REPORT 2025 (<code>39676248</code>)</span><span class="pill tint-warning">TCC-ERP + ISRS · Criterio ATB</span></div>
+          <ul>
+            <li><strong>Antibióticos:</strong> ${gas ? '<strong>SÍ indicar esquema estándar de amoxicilina/penicilina</strong> porque existe infección clínica sintomática + prueba SGA confirmada.' : '<strong>NO indicar antibióticos empíricos ni profilácticos</strong> y NO pedir ASO/anti-DNasa B de rutina en ausencia de infección SGA activa confirmada!'}</li>
+            <li><strong>Descarte orgánico:</strong> evaluar corea de Sydenham (carditis/artritis), encefalitis autoinmune o LES; iniciar manejo psiquiátrico estándar <strong>TCC-ERP + ISRS</strong> con especialista.</li>
+          </ul>`;
+        return;
+      }
+
+      if (type === 'ocd') {
+        out.className = 'box-tint tint-primary stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🔁 TRASTORNO OBSESIVO-COMPULSIVO (TOC) PEDIÁTRICO</span><span class="pill tint-primary">${sev === 'mod' ? 'TCC-ERP + ISRS' : 'TCC-ERP 1ª Línea'}</span></div>
+          <ul>
+            <li>Cuantificar severidad con <strong>CY-BOCS</strong> (≥16 significativo) y educar a padres para reducir la acomodación familiar a rituales.</li>
+            <li><strong>1ª línea (POTS <code>15507582</code>):</strong> ${sev === 'mod' ? '<strong>TCC con Exposición y Prevención de Respuesta (ERP) + ISRS</strong> (Sertralina, Fluoxetina o Fluvoxamina — 53,6% remisión combinada!).' : '<strong>TCC-ERP</strong> individual/familiar (39,3% remisión) y reevaluar necesidad de ISRS si no responde.'}</li>
+          </ul>`;
+        return;
+      }
+
+      if (type === 'stereo') {
+        out.className = 'box-tint tint-success stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">✅ ESTEREOTIPIAS MOTORAS (NO SON TICS)</span><span class="pill tint-success">Sin Fármacos</span></div>
+          <ul>
+            <li>Inicio &lt;3 a, rítmicas, bilaterales, placenteras y sin impulso premonitorio: <strong>NO requieren antipsicóticos ni clonidina</strong>.</li>
+            <li>Tamizar <strong>TEA / desarrollo psicomotor</strong> si existen alteraciones de la comunicación social; si el desarrollo es normal, tranquilizar (estereotipias motoras primarias benignas).</li>
+          </ul>`;
+        return;
+      }
+
+      if (type === 'tic_short' || sev === 'mild') {
+        out.className = 'box-tint tint-success stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">✅ ${type === 'tic_short' ? 'TICS PROVISORIOS (&lt;1 AÑO)' : 'SÍNDROME DE TOURETTE LEVE SIN INTERFERENCIA'}</span><span class="pill tint-success">Psicoeducación + Observar</span></div>
+          <ul>
+            <li><strong>NO medicar tics leves:</strong> psicoeducación a padres y colegio (evitar retar al niño; curso fluctuante con mejoría en adolescencia tardía, AAN <code>31061208</code>).</li>
+            <li><strong>Pesquisar SIEMPRE comorbilidades (85%):</strong> TDAH (50–60%) y TOC (30–50%).${adhd ? ' <strong>TDAH incapacitante:</strong> puede tratarse con agonistas α2 (clonidina/guanfacina) o metilfenidato bajo control (NO está contraindicado!).' : ''}</li>
+          </ul>`;
+        return;
+      }
+
+      out.className = 'box-tint tint-warning stack-sm txt-xs';
+      out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🎯 SÍNDROME DE TOURETTE CON DETERIORO FUNCIONAL</span><span class="pill tint-warning">CBIT 1ª Línea → α2 / Aripiprazol</span></div>
+        <ul>
+          <li><strong>1ª línea (AAN 2019 / ESSTS 2022):</strong> <strong>CBIT (Intervención Conductual Integral para Tics)</strong> (52,5% respuesta, NNT 3 <code>20483969</code>) + psicoeducación escolar.</li>
+          <li><strong>Si persiste interferencia o sin acceso a CBIT:</strong> 1ª línea farmacológica = <strong>agonistas α2 (Clonidina o Guanfacina)</strong>${adhd ? ' — <strong>ELECCIÓN IDEAL</strong> por TDAH comórbido!' : ''}; 2ª línea = <strong>Aripiprazol</strong> (vigilar metabólico/QTc/SEP).</li>
+        </ul>`;
+    }
+    document.querySelectorAll('#npType, #npSev, #npNmda, #npDrug, #npGas, #npAdhd').forEach(el => {
+      el.addEventListener('change', evalNp);
+    });
+    evalNp();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Escolar de 10 años presenta desde hace 18 meses parpadeo brusco, sacudidas cervicales y carraspeo vocal repetitivo que empeoran con el estrés; refiere "una picazón incómoda en la garganta y cuello" justo antes de hacerlos que se alivia al ejecutarlos, y puede contenerlos unos minutos en clase. Los tics le producen dolor cervical y burlas escolares. Examen neurológico normal. ¿Cuál es el diagnóstico y tratamiento de 1ª LÍNEA?',
+        options: [
+          'Trastorno de tics provisorio; iniciar haloperidol en dosis crecientes.',
+          'Síndrome de Tourette; iniciar psicoeducación escolar y Terapia Conductual Integral para Tics (CBIT) como 1ª línea, evaluando comorbilidad TDAH/TOC (y agonistas α2 como clonidina/guanfacina si requiere fármaco).',
+          'Estereotipias motoras primarias; no existe impulso premonitorio.',
+          'Corea de Sydenham; iniciar penicilina benzatina mensual por 10 años.'
+        ],
+        correct: 1,
+        explain: '≥2 tics motores (parpadeo + cuello) + ≥1 tic fónico (carraspeo) por >1 año con inicio <18 a e impulso premonitorio = Síndrome de Tourette (AAN 2019 PMID 31061208). Por el impacto funcional/dolor, la 1ª línea basada en evidencia es CBIT (NNT 3, Piacentini JAMA PMID 20483969) antes de farmacoterapia (1ª línea farmacológica: clonidina/guanfacina; 2ª línea: aripiprazol).',
+        errEscenario: 'Escolar 10a con parpadeo, sacudidas cuello y carraspeo por 18m con impulso premonitorio y dolor cervical',
+        errPerla: 'Tourette (>=2 motores + >=1 fonico >1a + impulso premonitorio): leves -> observar; molestos -> CBIT 1ª linea (NNT 3) antes que clonidina/guanfacina/aripiprazol'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Niño de 9 años presenta de forma súbita en 48 horas obsesiones intensas de contaminación con lavado de manos 3 horas/día, ansiedad severa de separación y rechazo alimentario agudo. Está afebril, sin odinofagia, faringe normal sin exudado y test rápido estreptocócico negativo. Sus padres leyeron sobre PANDAS y exigen amoxicilina por 3 meses y títulos de ASO. Según el Clinical Report AAP 2025, ¿cuál es la conducta MÁS adecuada?',
+        options: [
+          'Indicar amoxicilina profiláctica por 3 meses, pedir ASO/anti-DNasa B y derivar para IGIV inmediata.',
+          'Descartar causas orgánicas/neurológicas (encefalitis/corea), NO indicar antibióticos ni pedir ASO rutinarios sin infección SGA confirmada, e iniciar derivación para manejo estándar de TOC (TCC-ERP + ISRS).',
+          'Tranquilizar diciendo que los síntomas obsesivos de inicio agudo desaparecen solos en 1 semana sin terapia.',
+          'Indicar corticoides orales en pulsos en APS antes de consultar a neurología.'
+        ],
+        correct: 1,
+        explain: 'El Clinical Report de la AAP sobre PANS/PANDAS (Pediatrics marzo 2025, PMID 39676248; Wilbur PMID 30996598) establece que los antibióticos solo se indican si hay infección clínica compatible Y prueba SGA positiva confirmada; desaconseja pedir ASO/anti-DNasa B de rutina o dar ATB profilácticos, y reafirma TCC con exposición y prevención de respuesta (ERP) + ISRS como 1ª línea terapéutica.',
+        errEscenario: 'Nino 9a con TOC explosivo en 48h, afebril, faringe normal y test rapido SGA negativo; padres piden ATB/ASO por PANDAS',
+        errPerla: 'AAP 2025 PANS/PANDAS: NO pedir ASO rutina ni dar ATB sin faringitis + SGA confirmado; descartar organico y tratar con TCC-ERP + ISRS!'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Adolescente mujer de 14 años previamente sana ingresa a Urgencias por 10 días de alucinaciones auditivas, delirios persecutorios e insomnio severo que evolucionan en las últimas 48 horas a mutismo alternado con agitación, movimientos repetitivos de masticación/chupeteo facial, taquicardia fluctuante con fiebre 38,2 °C y una crisis convulsiva tónico-clónica. ¿Cuál es el diagnóstico prioritario a descartar de URGENCIA?',
+        options: [
+          'Esquizofrenia paranoide primaria; trasladar directo a sala psiquiátrica sin neuroimagen ni PL.',
+          'Encefalitis autoinmune por anticuerpos anti-receptor NMDA (hospitalizar, RM cerebral, EEG, punción lumbar con anticuerpos anti-NMDAR en LCR y descartar teratoma ovárico).',
+          'Trastorno de ansiedad generalizada con ataques de pánico.',
+          'Trastorno neurológico funcional puro.'
+        ],
+        correct: 1,
+        explain: 'Psicosis subaguda en mujer adolescente (37% <18 a; 8:2 mujeres) seguida de mutismo/catatonia, discinesias orofaciales, crisis convulsivas e inestabilidad autonómica es la presentación clásica de Encefalitis Anti-NMDAR (Dalmau Lancet Neurol PMID 31326280; Cellucci PMID 31953309). Requiere RM + EEG + PL (Ac anti-NMDAR en LCR) + inmunoterapia precoz y búsqueda de teratoma ovárico (80% mejora!).',
+        errEscenario: 'Adolescente 14a con psicosis de 10d + mutismo + discinesias orofaciales + fiebre/taquicardia + crisis convulsiva',
+        errPerla: 'Psicosis subaguda + crisis/discinesias orofaciales/catatonia/disautonomia -> Encefalitis Anti-NMDA urgente (RM + EEG + PL/Ac LCR + eco pelvica teratoma)!'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Adolescente de 16 años presenta desde hace 4 meses quiebre escolar, aislamiento extremo, discurso disgregado, convicción delirante de que cámaras ocultas lo vigilan y alucinaciones auditivas comentadoras. Examen neurológico, laboratorio general, panel toxicológico y RM cerebral resultan normales. ¿Cuál es la conducta y cobertura GES en Chile?',
+        options: [
+          'Indicar solo psicoterapia en APS porque GES N° 15 Esquizofrenia aplica únicamente a mayores de 18 años.',
+          'Activar de inmediato sospecha de GES N° 15 (Esquizofrenia, cubre TODA EDAD: evaluación por especialista ≤20 días e inicio de tratamiento inmediato) y derivar prioritariamente a Psiquiatría Infanto-Juvenil.',
+          'Iniciar Fluoxetina 40 mg/día en APS y reevaluar en 6 meses.',
+          'Solicitar test de ASO y tratar con penicilina.'
+        ],
+        correct: 1,
+        explain: 'En Chile, el Problema de Salud GES N° 15 (Esquizofrenia) cubre a personas de TODA EDAD desde la sospecha de Primer Episodio Psicótico: garantiza consulta con especialista en ≤20 días e inicio de tratamiento (antipsicóticos atípicos + psicoeducación familiar) inmediato desde la indicación especialista (SuperSalud; NICE CG155 PMID 23344308).',
+        errEscenario: 'Adolescente 16a con 4m de quiebre escolar, delirios persecutorios y alucinaciones auditivas con estudio organico normal',
+        errPerla: 'Primer Episodio Psicotico (tras descartar toxicos y organico) -> derivacion urgente psiquiatria + activar GES N° 15 Esquizofrenia (TODA EDAD: esp <=20d, Tx inmediato)'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Niña de 11 años con TOC pediátrico moderado-severo (CY-BOCS = 26 puntos: rituales de chequeo y conteo de 3 horas diarias que impiden dormir y estudiar) inicia seguimiento especializado. Según el ensayo clínico POTS (JAMA), ¿qué alternativa logra la MAYOR tasa de remisión clínica (CY-BOCS ≤10)?',
+        options: [
+          'Terapia Cognitivo-Conductual con Exposición y Prevención de Respuesta (TCC-ERP) combinada con ISRS (Sertralina), que alcanza 53,6% de remisión.',
+          'Benzodiacepinas en horario fijo asociadas a reposo escolar.',
+          'Sertralina en monoterapia sin psicoterapia, que supera ampliamente a la terapia combinada.',
+          'Antipsicóticos típicos de 1ª generación como monoterapia inicial.'
+        ],
+        correct: 0,
+        explain: 'El ensayo POTS (JAMA PMID 15507582, n=112, 7–17 a) demostró tasas de remisión (CY-BOCS ≤10) de 53,6% para TCC-ERP + Sertralina, 39,3% para TCC-ERP sola, 21,4% para Sertralina sola y 3,6% para placebo. Además, POTS II (JAMA PMID 21934055) confirmó que agregar TCC-ERP formal a respondedores parciales de ISRS eleva la respuesta de 30% a 68,6% (NNT 3).',
+        errEscenario: 'Nina 11a con TOC moderado-severo (CY-BOCS 26) y gran deterioro funcional',
+        errPerla: 'TOC pediatrica mod-sev (CY-BOCS >=16): TCC-ERP + ISRS (Sertralina/Fluoxetina) logra mayor remision (53,6% POTS) vs monoterapia; POTS II agregar TCC = NNT 3'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Amb" --subtema "Trastornos neuropsiquiatricos (AMB-96)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha AMB-96" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "AMB-96";
+  var SHEET_TITLE = "Trastornos neuropsiquiatricos en pediatria";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

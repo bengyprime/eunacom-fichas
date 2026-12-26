@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="AMB-95" />
+  <meta name="eunacom-area" content="Pediatría Ambulatoria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (Dra. C. Inzunza pp. 642–646) · AACAP 2020 · USPSTF 2022 (8–18 a) · CAMS NEJM · Cochrane 2020 · SCARED / GAD-7 · Sin BZD crónicas" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AMB-95 · Trastornos de Ansiedad Generalizada y Espectro Ansioso — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); } .txt-error { color: var(--error); }
+    .txt-muted { color: var(--muted); } .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-success txt-success mono">AMB-95 · Imp 3 · Salud Mental (A/H)</span>
+            <h1>Trastornos de Ansiedad Generalizada y Espectro Ansioso</h1>
+            <span class="pill pill-round tint-primary txt-primary">Sosp / Ini / Der</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (Dra. C. Inzunza pp. 642–646) · AACAP 2020 · USPSTF 2022 (8–18 a) · CAMS NEJM · Cochrane 2020 · SCARED / GAD-7 · Sin BZD crónicas</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Miedos Normales, Etiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Espectro Ansioso, SCARED y Descarte Orgánico</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 TCC 1ª Línea, ISRS y Rechazo Escolar</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Clasificador Espectro Ansioso APS</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Enfoque Imp 3 (Sospecha / Inicial / Derivar):</strong> Los trastornos ansiosos son el <strong>2° grupo psiquiátrico más prevalente en Chile (8,3%)</strong> y suelen presentarse en pediatría como <strong>dolor abdominal matutino, cefalea, insomnio y rechazo escolar</strong> (Manual UC pp. 642–646). En el <strong>TAG</strong> las preocupaciones excesivas duran <strong>≥6 meses</strong> y en niños basta <strong>≥1 síntoma físico</strong> (vs ≥3 en adultos). Siempre <strong>descartar causas orgánicas/fármacos</strong> (hipertiroidismo, arritmias, asma, cafeína/estimulantes), tamizar con <strong>SCARED / GAD-7</strong> (USPSTF Grado B 8–18 a), iniciar <strong>psicoeducación + TCC (1ª línea)</strong>, agregar <strong>ISRS (Sertralina/Fluoxetina)</strong> si moderado-severo y <strong>EVITAR benzodiacepinas crónicas</strong>!
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Prevalencia Chile</div>
+            <div class="stat-val"><span class="cloze">8,3%</span> infanto-juvenil</div>
+            <div class="txt-xs txt-muted">Mujeres OR <span class="cloze">1,8</span>; TAG ~3% (pico 9–11 a); TAS más común en escolares (UC p. 638, 644, <code>22646991</code>)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Criterio Temporal TAG</div>
+            <div class="stat-val">≥<span class="cloze">6 meses</span> + ≥<span class="cloze">1</span> síntoma</div>
+            <div class="txt-xs txt-muted">Preocupación excesiva incontrolable en varias áreas (en niños basta ≥1 síntoma físico vs ≥3 adultos!)</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">USPSTF 2022 Tamizaje</div>
+            <div class="stat-val">Grado B: <span class="cloze">8–18 años</span></div>
+            <div class="txt-xs txt-muted">Grado I en ≤7 años (<code>36219403</code>); usar <strong>SCARED</strong> (≥<span class="cloze">25</span>) o <strong>GAD-7</strong> (≥<span class="cloze">11</span> mod / ≥17 sev)</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs fw-semi txt-success">TCC 1ª Línea (Cochrane)</div>
+            <div class="stat-val">Remisión <span class="cloze">49,4%</span> (NNT <span class="cloze">3</span>)</div>
+            <div class="txt-xs txt-muted">vs 17,8% lista espera (OR 5,45; James Cochrane 2020 <code>33196111</code>)</div>
+          </div>
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Ensayo CAMS (NEJM)</div>
+            <div class="stat-val">TCC + Sertralina = <span class="cloze">80,7%</span></div>
+            <div class="txt-xs txt-muted">vs TCC 59,7% vs Sertralina 54,9% vs Placebo 23,7% (Walkup <code>18974308</code>)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">ISRS Eficacia Ansiedad</div>
+            <div class="stat-val">NNT <span class="cloze">3</span> (Bridge JAMA)</div>
+            <div class="txt-xs txt-muted">Mejor respuesta que en depresión (NNT 10); evaluar respuesta en <span class="cloze">10–15 sem</span> (UC p. 645, <code>17440145</code>)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Fármaco a EVITAR</div>
+            <div class="stat-val"><strong><span class="cloze">Benzodiacepinas crónicas</span></strong></div>
+            <div class="txt-xs txt-muted">No recomendadas (AACAP <code>32439401</code>): dependencia, desinhibición y ↑fracturas (<code>32499386</code>)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Pronóstico Sin Tratar</div>
+            <div class="stat-val"><span class="cloze">2–5×</span> riesgo adulto</div>
+            <div class="txt-xs txt-muted">Mayor ansiedad, depresión, intentos suicidas y abuso de sustancias en adultez (UC p. 645)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Manual UC pp. 642–646 · AACAP <code>32439401</code>)</div>
+          <div class="step-item"><span class="step-num">1</span><div class="txt-xs"><strong>Distinguir ansiedad evolutiva normal vs trastorno:</strong> evaluar intensidad, persistencia, adecuación a la edad (Tabla 4 UC) y <strong>deterioro funcional</strong> (familiar, escolar, pares); entrevistar a padres <strong>y</strong> al niño/adolescente por separado (suele haber discordancia, UC p. 644!).</div></div>
+          <div class="step-item"><span class="step-num">2</span><div class="txt-xs"><strong>Descartar SIEMPRE causa médica, fármacos y sustancias (UC p. 645):</strong> examen físico (tiroides, FC/soplo, sibilancias, neurológico); solicitar <strong>TSH/T4L</strong> (hipertiroidismo), <strong>ECG</strong> si palpitaciones/pánico, revisar <strong>cafeína/bebidas energéticas, salbutamol, corticoides, estimulantes y drogas</strong> (CRAFFT → <strong>GES N° 53</strong>).</div></div>
+          <div class="step-item"><span class="step-num">3</span><div class="txt-xs"><strong>Clasificar el subtipo y tamizar comorbilidades:</strong> aplicar <strong>SCARED</strong> (8–18 a) o <strong>GAD-7</strong> adolescentes; evaluar SIEMPRE depresión/riesgo suicida (<strong>PHQ-9/ASQ</strong> → <strong>GES N° 34/89</strong>), trastorno del aprendizaje (causa oculta escolar!), TDAH, TEA (84% comorbilidad) y bullying/maltrato (<strong>GES N° 86</strong>).</div></div>
+          <div class="step-item"><span class="step-num">4</span><div class="txt-xs"><strong>Manejo inicial 1ª línea (leve-moderada):</strong> psicoeducación (explicar el circuito de la ansiedad y <strong>reducir la acomodación/sobreprotección parental</strong>!), higiene de sueño, derivación a <strong>TCC con exposición gradual</strong> y plan de <strong>retorno escolar progresivo</strong> si hay rechazo escolar!</div></div>
+          <div class="step-item"><span class="step-num">5</span><div class="txt-xs"><strong>Escalamiento en moderada-severa o refractaria:</strong> derivar a psiquiatría/salud mental para combinar <strong>TCC + ISRS</strong> (<strong>Sertralina</strong> o <strong>Fluoxetina</strong>, 80,7% respuesta CAMS <code>18974308</code>), controlando activación/ideación suicida al inicio y <strong>sin benzodiacepinas crónicas</strong>!</div></div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="sec-title txt-error">🚨 Banderas Rojas y Errores Frecuentes en APS</div>
+          <ul>
+            <li><strong>Error #1 — "Dar certificado médico para faltar al colegio indefinidamente":</strong> el ausentismo prolongado <strong>refuerza negativamente la evitación</strong> y cronifica el rechazo escolar; siempre coordinar retorno gradual con el colegio y TCC!</li>
+            <li><strong>Error #2 — Prescribir clonazepam/alprazolam crónico en niños:</strong> carece de evidencia de eficacia sostenida, genera dependencia, sedación, desinhibición conductual paradójica y mayor riesgo de fracturas (<code>32499386</code>, <code>31753258</code>)!</li>
+            <li><strong>Error #3 — No descartar hipertiroidismo ni arritmias (TPSV):</strong> taquicardia sostenida, baja de peso con buen apetito, temblor fino o bocio exigen TSH/T4L; palpitaciones súbitas de inicio/fin abrupto exigen ECG!</li>
+            <li><strong>Error #4 — Ignorar trastorno del aprendizaje o bullying oculto:</strong> muchos escolares con "dolor abdominal los domingos en la noche" esconden dislexia no diagnosticada o acoso escolar (UC p. 644).</li>
+            <li><strong>Comorbilidad depresiva / riesgo suicida:</strong> presente hasta en 40% → siempre preguntar con ASQ y entregar línea <strong>*4141</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MIEDOS NORMALES, ETIOLOGÍA Y FR ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Miedos Normales del Desarrollo vs Ansiedad Patológica (Manual UC Tabla 4 p. 642)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Etapa del Desarrollo</th><th>Temores Normales Esperados</th><th>Cuándo Sospechar Patología</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>9 meses – 3 años</strong></td><td>Separación de la figura de apego y temor a extraños</td><td>Si persiste intensa y paralizante en etapa escolar → <strong>Ansiedad de separación</strong></td></tr>
+              <tr><td><strong>3 – 6 años</strong></td><td>Animales, oscuridad, "monstruos", ruidos fuertes</td><td>Evitación extrema que impide dormir, salir o socializar → <strong>Fobia específica</strong></td></tr>
+              <tr><td><strong>6 – 12 años</strong></td><td>Lo desconocido/incierto, "a todo y nada", daño a sí mismo o familia</td><td>Preocupación incontrolable ≥6 m + quejas somáticas + insomnio → <strong>TAG</strong></td></tr>
+              <tr><td><strong>Adolescencia</strong></td><td>Exposición, evaluación negativa o mal desempeño social</td><td>Evitación escolar/social, aislamiento, ataques de pánico → <strong>Ansiedad social / Pánico</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Neurobiología, Genética y Factores Familiares Mantenedores (Manual UC p. 644)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Factores Biológicos y Temperamentales</div>
+            <ul>
+              <li><strong>Genética:</strong> heredabilidad de <strong><span class="cloze">30–40%</span></strong> en estudios de gemelos; psicopatología familiar aumenta casi <strong>3×</strong> el riesgo ansioso (UC pp. 638, 644).</li>
+              <li><strong>Circuito amígdala–corteza prefrontal:</strong> hiperreactividad amigdalina ante estímulos ambiguos/amenazas con menor regulación inhibitoria prefrontal.</li>
+              <li><strong>Inhibición conductual temprana:</strong> temperamento tímido, pasivo y evitativo frente a la novedad es el principal precursor temperamental.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Dinámica Familiar y Acomodación Parental</div>
+            <ul>
+              <li><strong>Ciclo de sobreprotección y acomodación:</strong> padres excesivamente controladores o ansiosos resuelven/evitan las situaciones temidas por el niño → alivio inmediato pero refuerzo de la creencia de peligro e impotencia!</li>
+              <li><strong>Adversidad / trauma:</strong> conflicto parental, estrés crónico, abuso sexual (<strong>GES N° 86</strong>) o eventos catastróficos (gatillan TEPT o exacerban ansiedad).</li>
+              <li><strong>Comorbilidades (UC p. 644):</strong> ≥1/3 tiene ≥2 trastornos ansiosos; hasta <strong>40%</strong> con depresión/TDAH/TOD/sustancias y hasta <strong><span class="cloze">84%</span></strong> en TEA!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ESPECTRO ANSIOSO, SCARED Y DESCARTE ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Espectro de Trastornos de Ansiedad Pediátricos (DSM-5 · Manual UC Tablas 5 y 6 pp. 643–644)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Trastorno</th><th>Edad Inicio / Sexo</th><th>Rasgo Nuclear DSM-5</th><th>Presentación Pediátrica Típica</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>TAG (Ansiedad Generalizada)</strong></td>
+                <td>Prepúber (<span class="cloze">9–11 a</span>) · 1:1 · 3%</td>
+                <td>Preocupación excesiva/incontrolable sobre múltiples áreas ≥<span class="cloze">6 meses</span> + ≥1 síntoma físico</td>
+                <td>Preocupación por finanzas familiares, rendimiento, salud, perfeccionismo, búsqueda constante de reaseguramiento, insomnio, cefalea/dolor abdominal</td>
+              </tr>
+              <tr>
+                <td><strong>Ansiedad de Separación (TAS)</strong></td>
+                <td>Preescolar / pico <span class="cloze">7 a</span> · 1:1 · 2–4%</td>
+                <td>Miedo excesivo a separarse de figuras de apego ≥<span class="cloze">4 semanas</span> (temor a daño/secuestro)</td>
+                <td>Más frecuente en escolares; pesadillas de separación, no duerme solo, vómitos/dolor abdominal al salir al colegio; mejor pronóstico (mayoría remite al año!)</td>
+              </tr>
+              <tr>
+                <td><strong>Ansiedad Social (Fobia Social)</strong></td>
+                <td><span class="cloze">11–16 a</span> · ↑Mujeres · 1–7%</td>
+                <td>Miedo intenso a evaluación negativa o escrutinio social ≥6 meses</td>
+                <td>Evita disertar, leer en voz alta, comer frente a otros o hacer amigos; timidez paralizante con deterioro escolar</td>
+              </tr>
+              <tr>
+                <td><strong>Trastorno de Pánico</strong></td>
+                <td>Adolescencia tardía · ↑Mujeres · 5%</td>
+                <td>Ataques de pánico recurrentes inesperados ("de la nada") + miedo a nuevos ataques ≥1 m</td>
+                <td>Pico súbito de palpitaciones, disnea, dolor torácico, mareos, miedo a morir/enloquecer; <strong>menor remisión espontánea</strong> (UC p. 645)!</td>
+              </tr>
+              <tr>
+                <td><strong>Mutismo Selectivo</strong></td>
+                <td>&lt;5 años (evidente al iniciar jardín/colegio)</td>
+                <td>Fracaso consistente para hablar en situaciones sociales específicas (colegio) ≥<span class="cloze">1 mes</span> (habla normal en casa)</td>
+                <td><strong>80%</strong> tiene otro trastorno ansioso (especialmente ansiedad social; Driessen <code>31650460</code>); diferenciar de TEA y TDL (Muris <code>33462750</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Tamizaje Estandarizado y Descarte Orgánico Obligatorio (UC p. 645 · USPSTF <code>36219403</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Instrumentos Validados en Pediatría</div>
+            <ul>
+              <li><strong>SCARED (41 ítems, 8–18 a · versión niño y padres · Birmaher <code>9100430</code>, <code>10517055</code>):</strong> evalúa 5 subescalas (pánico/somático, TAG, separación, ansiedad social y rechazo escolar); puntaje total <strong>≥<span class="cloze">25</span></strong> sugiere trastorno de ansiedad!</li>
+              <li><strong>GAD-7 (7 ítems, adolescentes · Mossman <code>29069107</code>):</strong> breve y gratuito en APS; puntaje <strong>≥<span class="cloze">11</span></strong> detecta ansiedad moderada y <strong>≥<span class="cloze">17</span></strong> severa (fuerte correlación con PARS, <em>R</em> = 0,65).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Descarte Orgánico y Farmacológico (Antes de Rotular Ansiedad)</div>
+            <ul>
+              <li><strong>Endocrino/metabólico:</strong> <strong><span class="cloze">hipertiroidismo</span></strong> (TSH/T4L), hipoglicemia, feocromocitoma (raro, HTA paroxística).</li>
+              <li><strong>Cardiopulmonar/neurológico:</strong> <strong><span class="cloze">arritmias/TPSV</span></strong> (ECG), <strong><span class="cloze">asma/disnea</span></strong>, crisis epilépticas focales (miedo ictal), migraña.</li>
+              <li><strong>Fármacos/sustancias (UC p. 645):</strong> <strong>cafeína/energéticas</strong>, salbutamol, corticoides, simpaticomiméticos/descongestionantes, metilfenidato/estimulantes, abstinencia de alcohol/cannabis (CRAFFT → <strong>GES N° 53</strong>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TCC, ISRS Y RECHAZO ESCOLAR ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tratamiento Basado en Evidencia: TCC 1ª Línea e ISRS (AACAP 2020 <code>32439401</code> · CAMS <code>18974308</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-success stack-sm">
+            <div class="fw-bold txt-success">1ª Línea: Psicoeducación + TCC (Con Exposición Gradual)</div>
+            <ul>
+              <li><strong>Evidencia de oro (Cochrane 2020 <code>33196111</code>, 87 estudios):</strong> TCC logra remisión primaria en <strong><span class="cloze">49,4%</span></strong> vs 17,8% sin tratamiento (OR 5,45, <strong>NNT 3</strong>), sin efectos adversos!</li>
+              <li><strong>Componentes clave (UC p. 645):</strong> psicoeducación del síntoma físico, técnicas de relajación/respiración, reestructuración cognitiva, <strong>exposición gradual</strong> al estímulo temido (componente más potente!) y <strong>entrenamiento parental</strong> (reducir acomodación y reforzar conductas valientes).</li>
+              <li><strong>Terapia familiar:</strong> clave en escolares pequeños y en padres con ansiedad propia para quebrar el ciclo sobreprotector.</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-primary stack-sm">
+            <div class="fw-bold txt-primary">Farmacoterapia (Moderada-Severa o Falla TCC)</div>
+            <ul>
+              <li><strong>CAMS Trial (<em>NEJM</em> <code>18974308</code>, n=488, 7–17 a):</strong> <strong><span class="cloze">TCC + Sertralina</span></strong> superior a todo (<strong>80,7%</strong> muy mejorado) vs TCC sola (59,7%) vs Sertralina sola (54,9%) vs Placebo (23,7%)!</li>
+              <li><strong>Fármacos 1ª línea:</strong> <strong><span class="cloze">ISRS</span></strong> — <strong>Sertralina</strong> (desde 25 mg/d) o <strong>Fluoxetina</strong> (10–20 mg/d) (Locher <code>28854296</code>; Wang <code>28859190</code>); respuesta progresiva en <strong><span class="cloze">10–15 semanas</span></strong> (UC p. 645); mantener 6–12 meses tras remisión.</li>
+              <li><strong>2ª línea (especialista):</strong> IRSN (duloxetina FDA ≥7 a TAG, venlafaxina) si falla a 2 ISRS; vigilar activación conductual, PA e ideación suicida inicial!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Qué EVITAR y Manejo del Rechazo Escolar / Mutismo Selectivo (<code>32499386</code>, <code>17720288</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">⛔ Por Qué Evitar Benzodiacepinas Crónicas</div>
+            <ul>
+              <li><strong>AACAP 2020 (<code>32439401</code>):</strong> NO recomienda BZD para el manejo de trastornos de ansiedad en niños y adolescentes (evidencia de eficacia pobre/inconsistente).</li>
+              <li><strong>Riesgos demostrados:</strong> sedación cognitiva que bloquea el aprendizaje de exposición en TCC, dependencia/abstinencia, <strong>desinhibición paradójica</strong> y aumento significativo del riesgo de <strong><span class="cloze">fracturas</span></strong> en jóvenes (Bushnell <em>Pediatrics</em> 2020 <code>32499386</code>).</li>
+            </ul>
+          </div>
+          <div class="box-tint tint-warning stack-sm">
+            <div class="fw-bold txt-warning">🏫 Rechazo Escolar y Red Chile (APS / Salud Mental)</div>
+            <ul>
+              <li><strong>Rechazo escolar ansioso (Kearney <code>17720288</code>):</strong> descartar bullying y trastornos del aprendizaje; <strong>NO dar licencias/certificados prolongados</strong> que perpetúan la evitación → plan de retorno gradual pactado con colegio + padres + TCC!</li>
+              <li><strong>Normativa Chile:</strong> los trastornos de ansiedad puros <strong>NO son GES</strong>; se derivan al Programa de Salud Mental en APS (psicólogo/médico) o COSAM si moderado-severo. Si existe <strong>depresión comórbida</strong> activar <strong>GES N° 34 (≥15 a) / GES N° 89 (&lt;15 a hosp.)</strong>; si consumo sustancias → <strong>GES N° 53</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Clasificador Interactivo del Espectro Ansioso y Conducta APS</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm txt-xs">
+            <label class="fw-semi">Foco principal de la ansiedad / síntoma dominante</label>
+            <select id="anxType">
+              <option value="gad" selected>Preocupación excesiva por múltiples áreas (≥6 m) + somáticos/insomnio</option>
+              <option value="sep">Miedo a separarse de padres / temor a que algo les pase + rechazo escolar</option>
+              <option value="soc">Miedo intenso a evaluación negativa / disertar / pares</option>
+              <option value="pan">Episodios súbitos de palpitaciones, disnea y miedo a morir ("de la nada")</option>
+              <option value="mut">Habla normal en casa pero NO habla en el colegio (≥1 mes)</option>
+            </select>
+
+            <label class="fw-semi" style="margin-top:6px;display:block;">Gravedad funcional / Escala (SCARED o GAD-7)</label>
+            <select id="anxSev">
+              <option value="mild">Leve a moderada (SCARED 25–34 / GAD-7 10–14; asiste al colegio con dificultad)</option>
+              <option value="sev" selected>Moderada-severa o refractaria a TCC (GAD-7 ≥15 / gran deterioro / rechazo escolar)</option>
+            </select>
+          </div>
+          <div class="subcard stack-sm txt-xs">
+            <div class="fw-semi">Banderas Orgánicas / Comorbilidades</div>
+            <label class="check-row"><input id="anxOrg" type="checkbox" /> <span>Baja de peso, bocio, taquicardia sostenida, sibilancias o consumo cafeína/energéticas</span></label>
+            <label class="check-row"><input id="anxSch" type="checkbox" /> <span>Rechazo escolar activo o ausentismo repetido los lunes/mañanas</span></label>
+            <label class="check-row"><input id="anxDep" type="checkbox" /> <span>Síntomas depresivos comórbidos o ideación suicida (PHQ-9 ≥11 / ASQ+)</span></label>
+            <label class="check-row"><input id="anxLearn" type="checkbox" /> <span>Dificultades de lectoescritura/rendimiento o sospecha de bullying</span></label>
+          </div>
+        </div>
+        <div id="anxOutput" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Criterio UC / HCUCC vs Guías Internacionales / EUNACOM Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Punto Clínico</th><th class="only-uc">Criterio Manual UC 3ª Ed. / AACAP 2020</th><th class="only-eunacom">Normativa Chile / USPSTF 2022 / EUNACOM v3</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tamizaje universal de ansiedad en niños sanos</strong></td>
+                <td class="only-uc">Manual UC p. 33 (tabla Bright Futures 2017) incluía tamizaje universal de depresión desde los 12 años, sin mencionar aún tamizaje universal de ansiedad.</td>
+                <td class="only-eunacom"><strong>Actualización USPSTF 2022 (<code>36219403</code>):</strong> recomienda con <strong>Grado B tamizaje universal de ansiedad de 8 a 18 años</strong> (SCARED / GAD-7) por alta prevalencia y beneficio neto moderado!</td>
+              </tr>
+              <tr>
+                <td><strong>Elección de ISRS (Paroxetina vs Sertralina/Fluoxetina)</strong></td>
+                <td class="only-uc">Manual UC p. 645 menciona históricamente estudios con fluoxetina, sertralina y paroxetina en TAG (respuesta ~50% a 10–15 sem).</td>
+                <td class="only-eunacom"><strong>AACAP 2020 (<code>32439401</code>) y CAMS (<code>18974308</code>):</strong> preferir <strong>Sertralina o Fluoxetina</strong> como 1ª elección; <strong>evitar Paroxetina</strong> por mayor riesgo de síndrome de discontinuación y señal de ideación suicida!</td>
+              </tr>
+              <tr>
+                <td><strong>Rol de Benzodiacepinas</strong></td>
+                <td class="only-uc">En niños/adolescentes no se usan como terapia de mantención por sedación y bloqueo del aprendizaje conductual.</td>
+                <td class="only-eunacom"><strong>Regla EUNACOM + AACAP 2020 + Bushnell (<code>32499386</code>):</strong> <strong>PROHIBIDO indicar benzodiacepinas crónicas</strong> en ansiedad pediátrica (dependencia, desinhibición paradójica, ↑fracturas).</td>
+              </tr>
+              <tr>
+                <td><strong>Conducta frente a rechazo escolar ansioso</strong></td>
+                <td class="only-uc">Manual UC p. 645: intervención TCC con exposición gradual + terapia familiar + coordinación escolar.</td>
+                <td class="only-eunacom"><strong>Error clásico en APS:</strong> otorgar certificados médicos prolongados para faltar al colegio cronifica la evitación; siempre indicar <strong>retorno escolar progresivo</strong> + descartar bullying/trastorno aprendizaje.</td>
+              </tr>
+              <tr>
+                <td><strong>Cobertura GES en Chile</strong></td>
+                <td class="only-uc">Derivación a psicología/psiquiatría infanto-juvenil y terapia familiar en red especializada.</td>
+                <td class="only-eunacom"><strong>¡TRAMPA EUNACOM!</strong> Los trastornos de ansiedad puros <strong>NO son GES</strong> (se manejan en Programa Salud Mental APS / COSAM); solo se activa GES si coexiste <strong>Depresión (GES 34 / GES 89)</strong> o <strong>Sustancias &lt;20 a (GES 53)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Descarte de patología orgánica en APS</strong></td>
+                <td class="only-uc">Manual UC p. 645 exige descartar hipertiroidismo, arritmias, epilepsia y fármacos (esteroides/simpaticomiméticos).</td>
+                <td class="only-eunacom">En EUNACOM: todo cuadro ansioso con taquicardia sostenida, pérdida de peso o temblor obliga a <strong>TSH/T4L</strong>; ataques con palpitaciones bruscas obligan a <strong>ECG</strong> y preguntar por bebidas energéticas/sustancias.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (AMB-95 · Imp 3)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">↻ Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Comandos para registrar tus errores en BITACORA_ERRORES_MIEUNACOM.csv</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btnTheme = document.getElementById('btnTheme');
+    btnTheme.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const isDark = cur === 'dark' || (!cur && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function evalAnx() {
+      const type = document.getElementById('anxType').value;
+      const sev = document.getElementById('anxSev').value;
+      const org = document.getElementById('anxOrg').checked;
+      const sch = document.getElementById('anxSch').checked;
+      const dep = document.getElementById('anxDep').checked;
+      const learn = document.getElementById('anxLearn').checked;
+      const out = document.getElementById('anxOutput');
+
+      const names = {
+        gad: 'Trastorno de Ansiedad Generalizada (TAG)',
+        sep: 'Trastorno de Ansiedad por Separación (TAS)',
+        soc: 'Trastorno de Ansiedad Social (Fobia Social)',
+        pan: 'Trastorno de Pánico',
+        mut: 'Mutismo Selectivo (Espectro Ansioso)'
+      };
+
+      const cls = (org || dep) ? 'box-tint tint-error stack-sm txt-xs' : (sev === 'sev' ? 'box-tint tint-warning stack-sm txt-xs' : 'box-tint tint-primary stack-sm txt-xs');
+      out.className = cls;
+
+      const items = [];
+      if (org) {
+        items.push('<li><strong>1° DESCARTE ORGÁNICO PRIORITARIO:</strong> solicitar <strong>TSH/T4L</strong> (hipertiroidismo), <strong>ECG</strong> (arritmias/TPSV), evaluar asma y suspender <strong>cafeína/bebidas energéticas/simpaticomiméticos</strong> antes de atribuir todo a ansiedad!</li>');
+      } else {
+        items.push('<li><strong>Descarte orgánico base:</strong> confirmar examen físico cardiopulmonar/tiroideo normal e indagar consumo de cafeína, salbutamol, corticoides o estimulantes.</li>');
+      }
+      if (dep) {
+        items.push('<li><strong>⚠️ COMORBILIDAD DEPRESIVA / RIESGO SUICIDA:</strong> aplicar de inmediato <strong>ASQ / C-SSRS</strong>, entregar línea <strong>*4141</strong> y activar <strong>GES N° 34 (≥15 a)</strong> o <strong>GES N° 89 (&lt;15 a hosp.)</strong> si cumple criterios!</li>');
+      }
+      if (sev === 'sev') {
+        items.push('<li><strong>Tratamiento Moderado-Severo (CAMS NEJM <code>18974308</code>):</strong> derivar a Salud Mental/Psiquiatría para <strong>TCC con exposición gradual + ISRS (Sertralina o Fluoxetina)</strong> (80,7% respuesta combinada). <strong>EVITAR benzodiacepinas crónicas!</strong></li>');
+      } else {
+        items.push('<li><strong>Tratamiento 1ª Línea (Leve-Moderado):</strong> psicoeducación familiar (reducir sobreprotección/acomodación) + derivar a <strong>TCC con exposición gradual</strong> (NNT 3 Cochrane <code>33196111</code>). Reevaluar con SCARED/GAD-7 en 8–12 sem.</li>');
+      }
+      if (sch) {
+        items.push('<li><strong>Rechazo escolar:</strong> <strong>NO emitir certificado de reposo prolongado</strong> (cronifica la evitación); diseñar plan de retorno escolar progresivo en alianza con colegio y familia.</li>');
+      }
+      if (learn) {
+        items.push('<li><strong>Escolaridad / Bullying:</strong> pesquisar trastorno específico del aprendizaje (dislexia/TDAH) y activar protocolo anti-bullying escolar.</li>');
+      }
+      if (type === 'mut') {
+        items.push('<li><strong>Nota Mutismo Selectivo:</strong> diferenciar de TEA y TDL; terapia conductual graduada en contexto escolar sin presionar punitivamente para hablar.</li>');
+      }
+
+      out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🧭 Sospecha: ${names[type]}</span><span class="pill ${sev === 'sev' ? 'tint-warning' : 'tint-primary'}">${sev === 'sev' ? 'TCC + ISRS (Derivar)' : 'TCC 1ª Línea'}</span></div><ul>${items.join('')}</ul>`;
+    }
+    document.querySelectorAll('#anxType, #anxSev, #anxOrg, #anxSch, #anxDep, #anxLearn').forEach(el => {
+      el.addEventListener('change', evalAnx);
+    });
+    evalAnx();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Escolar de 10 años consulta por 8 meses de preocupación constante y difícil de controlar por las notas, la salud de sus abuelos, la economía familiar y la posibilidad de terremotos. Presenta insomnio de conciliación, tensión muscular y dolor abdominal casi diario, con examen físico y TSH normales. Puntaje SCARED = 36 (severo) con importante deterioro familiar. ¿Cuál es la estrategia terapéutica con MAYOR evidencia de 1ª línea?',
+        options: [
+          'Clonazepam 0,5 mg cada 12 horas en forma continua por 6 meses.',
+          'Psicoeducación familiar + Terapia Cognitivo-Conductual (TCC) con exposición gradual asociada a un ISRS (Sertralina o Fluoxetina) por la severidad del cuadro (evitando benzodiacepinas crónicas).',
+          'Certificado médico para educación en casa durante todo el año escolar.',
+          'Propranolol diario más dieta sin azúcar como único tratamiento.'
+        ],
+        correct: 1,
+        explain: 'TAG pediátrico (≥6 meses de preocupación excesiva en múltiples áreas + síntomas somáticos/insomnio) de intensidad severa: el ensayo CAMS (NEJM PMID 18974308) y la guía AACAP 2020 (PMID 32439401) demuestran que TCC + Sertralina alcanza 80,7% de respuesta (superior a monoterapias). Las benzodiacepinas crónicas están desaconsejadas en niños (dependencia, desinhibición, ↑fracturas PMID 32499386).',
+        errEscenario: 'Escolar 10a con TAG severo de 8m (SCARED 36), TSH normal y gran deterioro',
+        errPerla: 'TAG pediatrica moderada-severa -> TCC con exposicion gradual + ISRS (Sertralina/Fluoxetina, CAMS 80,7%) y NUNCA benzodiacepinas cronicas'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Adolescente de 15 años consulta por 3 meses de "nerviosismo constante", palpitaciones frecuentes, sudoración excesiva, insomnio y dificultad para concentrarse. Su madre solicita derivación directa por "crisis de ansiedad por las pruebas". Al examen destaca FC 118 lpm en reposo, piel húmeda y caliente, temblor fino distal y baja de 4 kg pese a aumento del apetito. ¿Cuál es el PRIMER paso obligatorio?',
+        options: [
+          'Iniciar sertralina 50 mg/día hoy mismo y activar GES de ansiedad.',
+          'Solicitar estudio orgánico dirigido: TSH y T4 libre (para descartar hipertiroidismo) y ECG, antes de rotular trastorno de ansiedad primario.',
+          'Indicar alprazolam SOS y controlar en 3 meses.',
+          'Diagnosticar trastorno de pánico puro sin exámenes complementarios.'
+        ],
+        correct: 1,
+        explain: 'Manual UC p. 645: ante síntomas ansiosos es OBLIGATORIO descartar causas orgánicas miméticas. Taquicardia persistente en reposo (118 lpm) + baja de peso con hiperfagia + temblor fino + intolerancia al calor obligan a descartar HIPERTIROIDISMO (TSH/T4L) y arritmias (ECG). Además, la ansiedad pura no tiene GES propio en Chile.',
+        errEscenario: 'Adolescente 15a con nerviosismo, insomnio, FC 118 lpm, temblor fino y baja de 4 kg con apetito aumentado',
+        errPerla: 'Ansiedad con taquicardia sostenida + baja peso/temblor -> SIEMPRE descartar HIPERTIROIDISMO (TSH/T4L) y arritmias (ECG) antes de rotular TAG/panico'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Niña de 7 años presenta hace 2 meses llanto inconsolable, vómitos y dolor abdominal cada mañana al momento de ir al colegio, pero está completamente asintomática los fines de semana y vacaciones. Refiere miedo intenso a que "a su mamá la atropellen mientras ella está en clases" y exige dormir en la cama de sus padres. Examen físico normal. ¿Cuál es el diagnóstico y conducta inicial MÁS acertada?',
+        options: [
+          'Trastorno de Ansiedad por Separación; psicoeducación (evitar sobreprotección), TCC con exposición gradual y plan de retorno escolar progresivo (SIN dar reposo escolar prolongado).',
+          'Trastorno de Pánico con agorafobia; otorgar licencia para faltar 2 meses al colegio hasta que se le pase.',
+          'Gastritis crónica por Helicobacter pylori; indicar endoscopía digestiva alta.',
+          'Trastorno del Espectro Autista de inicio tardío.'
+        ],
+        correct: 0,
+        explain: 'Miedo intenso ≥4 sem a que ocurra daño a la figura de apego al separarse + síntomas somáticos matutinos exclusivos de días escolares + negativa a dormir sola es la presentación clásica del Trastorno de Ansiedad por Separación (más frecuente en escolares, pico 7 a, UC pp. 643–644). Clave: NO emitir certificados de reposo escolar prolongado (refuerza la evitación) → TCC + retorno gradual!',
+        errEscenario: 'Nina 7a con vomitos/dolor abdominal solo dias de colegio y miedo a que algo malo le pase a su madre',
+        errPerla: 'Ansiedad de separacion (pico 7a) con rechazo escolar -> TCC + retorno escolar progresivo + reducir acomodacion parental (NO certificado para faltar indefinidamente)'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Niña de 5 años recién ingresada a kínder lleva 3 meses sin emitir una sola palabra frente a su profesora ni compañeros, comunicándose solo con asentimientos de cabeza. Sin embargo, en su casa con sus padres y hermanos habla con total fluidez, vocabulario rico, excelente contacto visual, juego simbólico normal y sin conductas repetitivas. Audiometría normal. ¿Cuál es el diagnóstico MÁS probable?',
+        options: [
+          'Trastorno del Desarrollo del Lenguaje (TDL) mixto severo.',
+          'Trastorno del Espectro Autista grado 2.',
+          'Mutismo selectivo (trastorno del espectro ansioso fuertemente asociado a ansiedad social).',
+          'Hipoacusia neurosensorial progresiva.'
+        ],
+        correct: 2,
+        explain: 'El Mutismo Selectivo se define por la incapacidad persistente (≥1 mes, fuera del primer mes escolar) para hablar en situaciones sociales específicas (colegio) pese a hablar con total normalidad en otros contextos (hogar). Pertenece al espectro ansioso en DSM-5 (80% comorbilidad ansiosa, Driessen PMID 31650460; Muris PMID 33462750) y se diferencia de TEA/TDL porque en casa el lenguaje y la interacción son normales.',
+        errEscenario: 'Nina 5a no habla en el kinder hace 3m pero habla fluido y juega normal en su casa, audiometria normal',
+        errPerla: 'Mutismo selectivo = habla normal en casa pero no en colegio (>=1m) -> espectro ansioso (80% ansiedad social), NO es TDL ni TEA'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Respecto a las recomendaciones vigentes de tamizaje de ansiedad en atención primaria (USPSTF 2022) y el rol de los antidepresivos en niños con ansiedad, ¿cuál de las siguientes afirmaciones es CORRECTA?',
+        options: [
+          'La USPSTF 2022 recomienda tamizaje universal de ansiedad desde los 8 hasta los 18 años (Grado B), y la TCC es 1ª línea (NNT 3), reservando ISRS (sertralina/fluoxetina) para cuadros moderados-severos o refractarios.',
+          'La USPSTF 2022 recomienda tamizar ansiedad solo desde los 15 años y únicamente con pruebas de laboratorio.',
+          'En ansiedad pediátrica los ISRS tienen menor eficacia que en depresión mayor y están contraindicados antes de los 18 años.',
+          'El pronóstico de los trastornos ansiosos infantiles sin tratamiento es siempre benigno y no aumenta el riesgo de psicopatología adulta.'
+        ],
+        correct: 0,
+        explain: 'En octubre 2022 la USPSTF (JAMA PMID 36219403) estableció por primera vez recomendación Grado B para tamizaje universal de ansiedad en niños y adolescentes de 8 a 18 años (SCARED/GAD-7). La TCC es 1ª línea (NNT 3 Cochrane PMID 33196111) y los ISRS tienen excelente eficacia en ansiedad pediátrica (NNT 3 Bridge PMID 17440145); sin tratar, aumentan 2–5× ansiedad, depresión, suicidio y sustancias en la adultez (UC p. 645).',
+        errEscenario: 'Pregunta teorica sobre tamizaje USPSTF 2022 y eficacia de TCC/ISRS en ansiedad pediatrica',
+        errPerla: 'USPSTF 2022 Grado B = tamizaje ansiedad 8-18 anos (SCARED/GAD-7); TCC 1ª linea (NNT 3); ISRS en mod-sev (NNT 3); sin tratar aumenta 2-5x psicopatologia adulta'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Amb" --subtema "Trastornos de ansiedad generalizada (AMB-95)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha AMB-95" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "AMB-95";
+  var SHEET_TITLE = "Trastornos de ansiedad en pediatria";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

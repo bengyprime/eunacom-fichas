@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-8aa1ee81";
+const CACHE_NAME = "eunacom-fichas-v2-4f5dccbf";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -103,6 +103,11 @@ const PRECACHE_URLS = [
   "./Trastornos%20del%20lenguaje.html",
   "./Ojo%20rojo.html",
   "./Alteraciones%20menstruales.html",
+  "./Trastornos%20del%20desarrollo%20y%20TEA.html",
+  "./Depresion%20infanto-juvenil.html",
+  "./Trastornos%20de%20la%20conducta%20alimentaria.html",
+  "./Trastornos%20de%20ansiedad%20en%20pediatria.html",
+  "./Trastornos%20neuropsiquiatricos%20en%20pediatria.html",
   "./Antropometria%20en%20la%20edad%20pediatrica.html",
   "./Mantencion%20GyO%20Trampas%20EUNACOM.html",
   "./Asma%20bronquial.html",
