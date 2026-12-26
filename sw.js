@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-19d57307";
+const CACHE_NAME = "eunacom-fichas-v2-8aa1ee81";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -97,6 +97,12 @@ const PRECACHE_URLS = [
   "./Alteraciones%20pigmentarias.html",
   "./Malformaciones%20vasculares%20cutaneas.html",
   "./Psiquiatria%20de%20enlace.html",
+  "./Infecciones%20recurrentes.html",
+  "./Malformaciones%20urogenitales.html",
+  "./Hiperplasia%20suprarrenal%20congenita.html",
+  "./Trastornos%20del%20lenguaje.html",
+  "./Ojo%20rojo.html",
+  "./Alteraciones%20menstruales.html",
   "./Antropometria%20en%20la%20edad%20pediatrica.html",
   "./Mantencion%20GyO%20Trampas%20EUNACOM.html",
   "./Asma%20bronquial.html",

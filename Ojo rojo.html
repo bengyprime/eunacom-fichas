@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="AMB-90" />
+  <meta name="eunacom-area" content="Pediatría Ambulatoria" />
+  <meta name="eunacom-subtitle" content="Manual Pediatría UC 3ª Ed. (pp. 245, 249, 569) · GES N° 50 Trauma Ocular Grave · GES N° 63 AIJ · AAO PPP 2024 · ACR 2019 · Cronau AFP · Bizrah Eye" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AMB-90 · Ojo Rojo (Enfoque Sindromático de Urgencia en APS) — Ficha Completa Interactiva</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); }
+    .txt-warning { color: var(--warning); } .txt-error { color: var(--error); }
+    .txt-muted { color: var(--muted); } .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; }
+    .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; }
+    body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong   { background: var(--tint-error-bg);   border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim     { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-success txt-success mono">AMB-90 · Imp 3 · Oftalmología Urgencia</span>
+            <h1>Ojo Rojo Pediátrico y de Urgencia en APS</h1>
+            <span class="pill pill-round tint-primary txt-primary">Sosp / Ini / Der</span>
+          </div>
+          <div class="subtitle">Manual Pediatría UC 3ª Ed. (pp. 245, 249, 569) · MINSAL GES N° 50 Trauma Ocular Grave · GES N° 63 AIJ · AAO PPP 2024 · ACR 2019 · Cronau AFP</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Cambiar tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar el dato · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Superficial vs Profundo</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Urgencias y Diferenciales</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Manejo APS, Lavado y Prohibidos</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Triage Ojo Rojo APS</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Enfoque Imp 3 (Sospecha / Manejo Inicial / Derivar):</strong> Ante todo <strong>ojo rojo en APS</strong>, la decisión vital en &lt;2 minutos es separar <strong>ojo rojo superficial</strong> (conjuntivitis, hemorragia subconjuntival, epiescleritis) de <strong>ojo rojo profundo</strong> (dolor ocular profundo, fotofobia, baja agudeza visual, inyección periquerática/ciliar, pupila alterada, tinción fluoresceína (+)/úlcera corneal, hipopión/hifema → <strong>derivación oftalmológica urgente</strong>, <code>20082509</code>, <code>28372717</code>). En <strong>causticación</strong> irrigar ANTES de medir AV; en <strong>Trauma Ocular Grave activar GES N° 50</strong> (Dx ≤12 h, Tx ≤60 h); y recordar las 2 prohibiciones absolutas en APS: <strong>0 corticoides tópicos y 0 anestésicos tópicos al alta!</strong>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Trauma Ocular Grave (Chile)</div>
+            <div class="stat-val"><strong><span class="cloze">GES N° 50</span></strong></div>
+            <div class="txt-xs txt-muted">Dx ≤<span class="cloze">12 h</span> desde sospecha; Tx especialista ≤<span class="cloze">60 h</span> (SuperSalud, <code>36137864</code>)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Causticación Química</div>
+            <div class="stat-val">Lavar <span class="cloze">3–4 L SF</span> / <span class="cloze">15–30 min</span></div>
+            <div class="txt-xs txt-muted"><strong>Álcalis &gt; ácidos</strong>; irrigar ANTES de AV hasta <strong>pH <span class="cloze">7,0–7,4</span></strong> (<code>31086244</code>)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Prohibición #1 APS</div>
+            <div class="stat-val"><strong><span class="cloze">0 Corticoides</span></strong> tópicos</div>
+            <div class="txt-xs txt-muted">Perforan úlcera HSV/bacteriana, inducen glaucoma/catarata (<code>38349304</code>)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs fw-semi txt-error">Prohibición #2 APS</div>
+            <div class="stat-val"><strong><span class="cloze">0 Anestésicos</span></strong> al alta</div>
+            <div class="txt-xs txt-muted">Causan queratólisis (<em>corneal melt</em>) y perforación (<code>23617273</code>, <code>37555621</code>)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Uveítis AIJ (GES N° 63)</div>
+            <div class="stat-val">Ojo <span class="cloze">blanco asintomático</span></div>
+            <div class="txt-xs txt-muted">AIJ oligoarticular ANA (+): tamizaje lámpara hendidura c/<span class="cloze">3 meses</span> (<code>31021540</code>)</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs fw-semi txt-warning">Lente de Contacto + Dolor</div>
+            <div class="stat-val"><em><span class="cloze">Pseudomonas</span></em></div>
+            <div class="txt-xs txt-muted">Queratitis ulcerativa fulminante → retirar lente, <strong>NO parchar</strong>, derivar ya (<code>38349295</code>)</div>
+          </div>
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs fw-semi txt-primary">Celulitis Orbitaria</div>
+            <div class="stat-val"><span class="cloze">Proptosis + Oftalmoplejia</span></div>
+            <div class="txt-xs txt-muted">80% por sinusitis etmoidal → TAC c/C + ATB EV hospitalizado (<code>29248536</code>)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Globo Abierto (BETT)</div>
+            <div class="stat-val"><strong><span class="cloze">Escudo rígido</span></strong> · 0 gotas</div>
+            <div class="txt-xs txt-muted">Pupila en gota / prolapso uveal → NO presionar, NO gotas, <strong>GES N° 50</strong> (<code>12229228</code>)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card stack-sm">
+          <div class="sec-title">Algoritmo de bolsillo en 5 pasos (Cronau <code>20082509</code> · Tarff <code>28372717</code>)</div>
+          <div class="step-item"><span class="step-num">1</span><div class="txt-xs"><strong>¿Hubo contacto químico (causticación)?</strong> <strong>NO mida AV ni espere examen:</strong> aplique 1 gota de anestésico tópico, evierta párpados, retire partículas y haga <strong><span class="cloze">irrigación profusa continua con SF 0,9%</span> (3–4 L / ≥15–30 min)</strong> hasta pH 7,0–7,4 → activar <strong>GES N° 50</strong>!</div></div>
+          <div class="step-item"><span class="step-num">2</span><div class="txt-xs"><strong>¿Trauma ocular de alto impacto o sospecha de globo abierto?</strong> Buscar pupila en gota, hifema, cámara plana o prolapso uveal → <strong>NO instilar colirios, NO parchar compresivo, NO presionar</strong> → colocar <strong>escudo rígido</strong> + analgesia/antiemético EV + derivación urgente <strong>GES N° 50</strong>!</div></div>
+          <div class="step-item"><span class="step-num">3</span><div class="txt-xs"><strong>Medir Agudeza Visual (AV) y buscar signos de Ojo Rojo Profundo:</strong> evaluar dolor ocular profundo, <strong>fotofobia</strong>, <strong>baja AV</strong>, <strong>inyección periquerática</strong>, <strong>pupila</strong> (miosis/midriasis arreactiva) y motilidad/proptosis (celulitis orbitaria).</div></div>
+          <div class="step-item"><span class="step-num">4</span><div class="txt-xs"><strong>Examen dirigido con linterna + tinción con fluoresceína (si NO hay globo abierto):</strong> descartar defecto epitelial, <strong>úlcera dendrítica (HSV)</strong>, infiltrado blanco corneal, cuerpo extraño subtarsal (eversión palpebral!), <strong>hipopión</strong> o <strong>hifema</strong>.</div></div>
+          <div class="step-item"><span class="step-num">5</span><div class="txt-xs"><strong>Decidir conducta segura:</strong> si es <strong>ojo rojo profundo</strong> o usuario de lente de contacto → derivación urgente a Oftalmología; si es <strong>superficial puro</strong> → manejo en APS (ver <code>AMB-76</code> Conjuntivitis) con <strong>0 corticoides y 0 anestésicos tópicos al alta</strong> y control en 48 h!</div></div>
+        </div>
+
+        <div class="box-tint tint-error stack-sm txt-xs">
+          <div class="sec-title txt-error">🚨 Banderas Rojas de Derivación Oftalmológica INMEDIATA</div>
+          <ul>
+            <li><strong>Tríada de alarma de ojo rojo profundo:</strong> <strong><span class="cloze">dolor ocular profundo + fotofobia + disminución de AV</span></strong> (o cualquier compromiso corneal/fluoresceína positiva).</li>
+            <li><strong>Pupila alterada:</strong> <strong>miosis</strong> (uveítis/queratitis), <strong>midriasis media fija</strong> + ojo duro + vómitos (glaucoma agudo) o <strong>pupila en gota</strong> (herida penetrante!).</li>
+            <li><strong>Hipopión</strong> (nivel purulento cámara anterior) o <strong>hifema</strong> (sangre cámara anterior → riesgo resangrado/hipertensión ocular, GES N° 50!).</li>
+            <li><strong>Proptosis, dolor al mover el ojo, oftalmoplejia o baja AV con edema palpebral:</strong> <strong><span class="cloze">Celulitis Orbitaria</span></strong> → hospitalización urgente + TAC c/C + ATB EV (<code>20516236</code>).</li>
+            <li><strong>Fiebre ≥5 días + inyección conjuntival bulbar bilateral SIN exudado (respeta el limbo):</strong> sospechar <strong><span class="cloze">Enfermedad de Kawasaki</span></strong> (UC p. 249) → hospitalizar (riesgo aneurismas coronarios)!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SUPERFICIAL VS PROFUNDO ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Diferenciación Anatómica y Semiológica: Ojo Rojo Superficial vs Profundo (Leibowitz NEJM <code>10922425</code> · Cronau <code>20082509</code>)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Característica</th><th>Ojo Rojo Superficial (Benigno / APS)</th><th>Ojo Rojo Profundo (Urgencia Oftalmología)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Vasos dilatados</strong></td><td>Vasos <strong>conjuntivales superficiales</strong> (móviles, predominan en fondos de saco; blanquean con fenilefrina)</td><td>Vasos <strong>ciliares/epiesclerales profundos</strong> → <strong><span class="cloze">inyección periquerática</span></strong> (anillo rojo-violáceo perilímbico; NO blanquea)</td></tr>
+              <tr><td><strong>Dolor ocular</strong></td><td>Ausente (ardor, picazón o sensación de arenilla)</td><td><strong><span class="cloze">Moderado a severo</span></strong>, profundo, pulsátil o irradiado</td></tr>
+              <tr><td><strong>Agudeza visual (AV)</strong></td><td><strong>Normal</strong> (puede aclararse al parpadear por secreción)</td><td><strong><span class="cloze">Disminuida</span></strong> (visión borrosa persistente o halos)</td></tr>
+              <tr><td><strong>Fotofobia</strong></td><td>Ausente o mínima</td><td><strong><span class="cloze">Marcada</span></strong> (reflejo consensual doloroso en uveítis!)</td></tr>
+              <tr><td><strong>Córnea / Fluoresceína</strong></td><td>Transparente, brillante, fluoresceína <strong>negativa</strong></td><td>Opacidad/edema/infiltrado blanco o <strong>fluoresceína positiva</strong> (úlcera)</td></tr>
+              <tr><td><strong>Pupila y Cámara Anterior</strong></td><td>Isocórica reactiva; cámara limpia</td><td><strong>Miosis</strong> (uveítis/queratitis), <strong>midriasis fija</strong> (glaucoma), <strong>gota</strong> (globo abierto), <strong>hipopión/hifema</strong></td></tr>
+              <tr><td><strong>Ejemplos típicos</strong></td><td>Conjuntivitis (viral/bacteriana/alérgica), hemorragia subconjuntival, epiescleritis</td><td>Queratitis (bacteriana/HSV), uveítis anterior, glaucoma agudo, escleritis, trauma grave, endoftalmitis</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Claves de las Causas Superficiales y Trampas Pediátricas Frecuentes (<code>38349304</code> · UC p. 249)</div>
+        <div class="grid grid-3 txt-xs">
+          <div class="subcard">
+            <div class="fw-bold txt-success">💧 Conjuntivitis Aguda (Ver AMB-76)</div>
+            <ul>
+              <li><strong>Viral (AdV):</strong> acuosa + faringitis + ganglio preauricular → soporte sin ATB.</li>
+              <li><strong>Bacteriana:</strong> mucopurulenta + párpados pegados (<em>H. influenzae</em> #1 en niños; si + OMA → Amoxi-Clav).</li>
+              <li><strong>Alérgica:</strong> prurito bilateral → olopatadina/ketotifeno.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold txt-primary">🩸 Hemorragia Subconjuntival y Epiescleritis</div>
+            <ul>
+              <li><strong>Hemorragia subconjuntival:</strong> mancha rojo vivo plana, bien delimitada, indolora, AV normal (tos/vómitos/coqueluche). Resuelve sola en <strong>1–2 sem</strong>. <em>Alerta:</em> si hubo trauma contuso o es 360° con quemosis → descartar globo abierto!</li>
+              <li><strong>Epiescleritis:</strong> hiperemia sectorial superficial sin dolor severo (diferenciar de <strong>escleritis</strong> = dolor terebrante nocturno → derivar!).</li>
+            </ul>
+          </div>
+          <div class="subcard tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="fw-bold txt-warning">🫀 Ojo Rojo Sistémico en Pediatría</div>
+            <ul>
+              <li><strong>Enfermedad de Kawasaki (UC p. 249):</strong> inyección bulbar bilateral <strong>sin exudado</strong> respetando el limbo + fiebre ≥5 d (puede tener uveítis leve en lámpara de hendidura!).</li>
+              <li><strong>Síndrome de Stevens-Johnson / NET:</strong> ojo rojo membranoso + mucositis oral/cutánea → urgencia oftalmológica (prevenir simbléfaron/ceguera!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: URGENCIAS Y DIFERENCIALES ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Diagnóstico Diferencial de las 5 Grandes Emergencias de Ojo Rojo (<code>28435504</code> · <code>38349295</code> · <code>31021540</code>)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Patología de Urgencia</th><th>Clínica Cardinal y Signos Clave</th><th>Conducta Inicial APS / Especialista</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Queratitis Bacteriana / Lentes de Contacto</strong><br><span class="txt-muted">(AAO PPP 2024 <code>38349295</code>)</span></td>
+                <td>Dolor intenso, fotofobia, baja AV, <strong>infiltrado estromal blanco</strong>, fluoresceína (+), ± hipopión. En lentes de contacto: <strong><em><span class="cloze">Pseudomonas aeruginosa</span></em></strong> (progresa en horas!).</td>
+                <td>Retirar lente de contacto (guardar para cultivo), <strong>NO parchar</strong>, <strong>0 corticoides</strong>, derivación oftalmológica inmediata (fluoroquinolona/fortificados c/hora).</td>
+              </tr>
+              <tr>
+                <td><strong>Queratitis Herpética (HSV)</strong><br><span class="txt-muted">(Lobo <code>30317007</code> · Austin <code>28942073</code>)</span></td>
+                <td>Dolor/fotofobia unilateral, <strong>hipoestesia corneal</strong>, ± vesículas palpebrales; con fluoresceína: <strong><span class="cloze">úlcera dendrítica</span></strong> ramificada con bulbos terminales.</td>
+                <td>Derivación urgente Oftalmología (aciclovir/ganciclovir oftálmico o valaciclovir VO). <strong>¡Corticoides tópicos están PROHIBIDOS</strong> → úlcera geográfica/perforación!</td>
+              </tr>
+              <tr>
+                <td><strong>Uveítis Anterior (Aguda vs AIJ Crónica)</strong><br><span class="txt-muted">(ACR 2019 <code>31021540</code> · UC p. 245)</span></td>
+                <td><strong>Aguda (HLA-B27/trauma):</strong> dolor profundo, fotofobia, periquerática, <strong><span class="cloze">miosis</span></strong>, Tyndall/precipitados queráticos.<br><strong>AIJ oligoarticular ANA (+) (GES N° 63):</strong> <strong>crónica bilateral ASINTOMÁTICA ("ojo blanco")!</strong></td>
+                <td>Aguda: derivación urgente Oftalmología (corticoides tópicos + ciclopléjicos SOLO por oftalmólogo!). AIJ alto riesgo: <strong>tamizaje c/3 meses con lámpara de hendidura</strong> (<code>35638697</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Glaucoma Agudo / Glaucoma Congénito</strong><br><span class="txt-muted">(UC p. 569)</span></td>
+                <td><strong>Agudo (cierre angular):</strong> dolor severo, cefalea/vómitos, halos, córnea opaca, <strong><span class="cloze">midriasis media fija</span></strong>, globo pétreo.<br><strong>Congénito (RN/lactante, Sturge-Weber):</strong> <strong>epífora + fotofobia + blefaroespasmo</strong> + córnea grande (buftalmos).</td>
+                <td>Urgencia oftalmológica inmediata (acetazolamida/manitol/pilocarpina o cirugía según mecanismo por especialista).</td>
+              </tr>
+              <tr>
+                <td><strong>Celulitis Orbitaria vs Preseptal</strong><br><span class="txt-muted">(Tsirouki <code>29248536</code> · Hauser <code>20516236</code>)</span></td>
+                <td><strong>Preseptal:</strong> edema/eritema palpebral SIN compromiso visual ni motilidad.<br><strong>Orbitaria (80% sinusitis etmoidal):</strong> + <strong><span class="cloze">proptosis, oftalmoplejia, dolor al mover ojo, baja AV o DPAR</span></strong>!</td>
+                <td><strong>Orbitaria = hospitalizar urgente</strong> + <strong>TAC órbitas/SPN con contraste</strong> + ATB EV amplio espectro (ceftriaxona/ampicilina-sulbactam + cobertura MRSA) + evaluación Oftalmo/ORL!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Trauma Ocular Grave (GES N° 50) y Causticación Química (Kuhn BETT <code>12229228</code>, <code>34487225</code> · Bizrah <code>31086244</code>)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">💥 Trauma Mecánico Grave — Globo Abierto vs Cerrado</div>
+            <ul>
+              <li><strong>Signos de globo abierto (herida penetrante/perforante/estallido):</strong> <strong>pupila en gota (discoria)</strong> apuntando a la herida, tejido uveal/iris prolapsado, cámara anterior plana o muy profunda, quemosis hemorrágica 360°, hifema total o cuerpo extraño intraocular (CEIO).</li>
+              <li><strong>Trauma contuso cerrado grave:</strong> <strong>hifema</strong> (riesgo resangrado días 3–5 e hipertensión ocular), fractura piso orbitario (atrapamiento recto inferior + <strong>reflejo oculocardíaco con bradicardia/vómitos en niños = urgencia quirúrgica!</strong>), desprendimiento retina.</li>
+            </ul>
+          </div>
+          <div class="subcard tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="fw-bold txt-warning">🧪 Causticación Ocular (Álcalis vs Ácidos — Sharma <code>28935121</code>)</div>
+            <ul>
+              <li><strong>Álcalis (lejía/cloro concentrado, cal, cemento, soda cáustica, amoníaco):</strong> <strong>MÁS GRAVES que ácidos!</strong> Producen <strong><span class="cloze">necrosis por licuefacción y saponificación</span></strong> penetrando rápidamente al estroma y cámara anterior.</li>
+              <li><strong>Ácidos (batería, limpiadores):</strong> necrosis por coagulación que limita parcialmente la penetración (salvo ácido fluorhídrico!).</li>
+              <li><strong>Pronóstico:</strong> depende de la <strong>isquemia limbar</strong> (pérdida de células madre corneales) y opacidad corneal (grados 3–4 cubiertos explícitamente por <strong>GES N° 50</strong>!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO APS Y PROHIBIDOS ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Estabilización Inicial en APS Antes de Derivar (Nivel_Tx: Inicial · Nivel_Seg: Derivar)</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="fw-bold txt-primary">🚿 Protocolo de Irrigación en Causticación (MINSAL GES N° 50)</div>
+            <ol>
+              <li><strong>Iniciar lavado EN EL ACTO</strong> (sin retrasar por anamnesis ni AV!).</li>
+              <li>Aplicar <strong>1 gota de anestésico tópico</strong> (proparacaína) solo para tolerar el lavado; usar blefaróstato si se dispone.</li>
+              <li><strong>Evertir ambos párpados</strong> y barrer fondos de saco con tórula húmeda para retirar partículas sólidas (cal/cemento).</li>
+              <li>Irrigar profusamente con <strong><span class="cloze">SF 0,9% o Ringer Lactato 3.000–4.000 mL</span></strong> (o Diphoterine si disponible sin retrasar SF!) durante <strong>≥15–30 minutos</strong>.</li>
+              <li>Medir <strong>pH conjuntival</strong> 5 min post-lavado con tira reactiva: repetir hasta lograr <strong><span class="cloze">pH 7,0–7,4</span></strong> → lubricar y derivar urgente a UTO/Oftalmología (<strong>GES N° 50</strong>)!</li>
+            </ol>
+          </div>
+          <div class="subcard tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">🛡️ Protocolo Ante Sospecha de Globo Abierto (GES N° 50)</div>
+            <ol>
+              <li><strong>NO presionar el globo ocular</strong>, NO intentar extraer cuerpos extraños enclavados, NO tomar presión intraocular ni eversión forzada.</li>
+              <li><strong>NO instilar colirios, ungüentos ni fluoresceína!</strong> (riesgo de toxicidad intraocular y endoftalmitis).</li>
+              <li>Colocar <strong><span class="cloze">escudo protector rígido</span></strong> (o vaso desechable recortado apoyado en reborde óseo, <strong>SIN parche compresivo</strong>).</li>
+              <li><strong>Régimen cero</strong> (pabellón!), analgesia EV + <strong>antiemético EV (ondansetrón)</strong> para evitar Valsalva y extrusión intraocular, profilaxis antitetánica y <strong>derivación inmediata (GES N° 50: Dx ≤12 h, Tx ≤60 h)</strong>!</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm txt-xs">
+        <div class="sec-title txt-error">⛔ Las 3 Contraindicaciones Absolutas en APS Frente al Ojo Rojo</div>
+        <ul>
+          <li><strong>1. PROHIBIDO indicar CORTICOIDES TÓPICOS (ni combinaciones ATB + dexametasona/prednisolona):</strong> favorecen la replicación viral en queratitis HSV (úlcera geográfica y perforación), agravan úlceras bacterianas/micóticas, inducen hipertensión ocular/glaucoma (niños son hiperrespondedores!) y cataratas; su uso es <strong>exclusivo del oftalmólogo</strong> tras lámpara de hendidura.</li>
+          <li><strong>2. PROHIBIDO prescribir ANESTÉSICOS TÓPICOS (proparacaína/tetracaína) para uso domiciliario:</strong> son tóxicos directos del epitelio corneal y anulan el reflejo protector → producen retraso de cicatrización, infiltrados en anillo, <strong><span class="cloze">queratólisis (<em>corneal melt</em>) y perforación corneal</span></strong> (Patel <code>23617273</code>; Cochrane 2023 <code>37555621</code>). Solo 1 gota supervisada en box para examinar o irrigar!</li>
+          <li><strong>3. PROHIBIDO parchar el ojo en usuarios de lentes de contacto, trauma vegetal o sospecha de infección corneal:</strong> el parche crea una cámara cálida y húmeda que acelera la proliferación de <em>Pseudomonas</em>/hongos y agrava la úlcera (<code>38349295</code>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Triage de Urgencia de Ojo Rojo en APS (Superficial vs Profundo vs GES N° 50)</div>
+        <p class="txt-xs txt-muted">Marca los hallazgos del paciente para definir el diagnóstico sindromático, primeros auxilios y prioridad de derivación.</p>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard stack-sm">
+            <div class="fw-semi">Mecanismo / Contexto agudo:</div>
+            <label class="check-row"><input type="checkbox" id="orChem" /> <span>Exposición a químico (álcali / ácido / cemento / cloro)</span></label>
+            <label class="check-row"><input type="checkbox" id="orOpen" /> <span>Trauma grave / pupila en gota / prolapso uveal / hifema</span></label>
+            <label class="check-row"><input type="checkbox" id="orOrb" /> <span>Edema palpebral + proptosis / dolor al mover ojo / oftalmoplejia</span></label>
+            <label class="check-row"><input type="checkbox" id="orCl" /> <span>Usuario de lentes de contacto o úlcera corneal / fluoresceína (+)</span></label>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-semi">Signos de Ojo Rojo Profundo / Sistémico:</div>
+            <label class="check-row"><input type="checkbox" id="orDeep" /> <span>Dolor ocular profundo, fotofobia marcada, baja AV o inyección periquerática</span></label>
+            <label class="check-row"><input type="checkbox" id="orPupil" /> <span>Pupila alterada (miosis / midriasis fija) o hipopión</span></label>
+            <label class="check-row"><input type="checkbox" id="orKawa" /> <span>Fiebre ≥5 días + inyección bulbar bilateral SIN exudado + labios/exantema</span></label>
+            <label class="check-row"><input type="checkbox" id="orSubc" /> <span>Mancha rojo intenso bien delimitada, indolora, AV normal (sin trauma grave)</span></label>
+          </div>
+        </div>
+        <div id="orOutput" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: UC VS EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Criterio UC / HCUCC vs Normativa Chile / EUNACOM Perfil v3</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Punto Clínico</th><th class="only-uc">Criterio Manual UC 3ª Ed. / Especialidad</th><th class="only-eunacom">Normativa Chile / MINSAL / EUNACOM v3</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trauma Ocular Grave (N° GES y plazos)</strong></td>
+                <td class="only-uc">Evaluación inmediata por Oftalmología/UTO (escudo rígido en globo abierto; irrigación inmediata en causticaciones; clasificación BETT <code>12229228</code>).</td>
+                <td class="only-eunacom"><strong>GES N° 50 (Trauma Ocular Grave, cualquier edad):</strong> confirmación diagnóstica ≤<strong>12 horas</strong> desde sospecha y tratamiento por especialista ≤<strong>60 horas</strong> (cubre heridas penetrantes, estallido, hifema, causticaciones grados 3–4; referencia UTO Hospital del Salvador).</td>
+              </tr>
+              <tr>
+                <td><strong>Causticación: irrigación y corticoides</strong></td>
+                <td class="only-uc">Bizrah <code>31086244</code> / Sharma <code>28935121</code>: irrigación inmediata hasta pH neutro (7,0–7,4); los corticoides tópicos SOLO los maneja el oftalmólogo en fases precisas (riesgo perforación en semana 2).</td>
+                <td class="only-eunacom"><strong>Guía MINSAL Trauma Ocular Grave (GES N° 50):</strong> lavado profuso <strong>3.000–4.000 mL SF/RL (≥15–30 min)</strong> + eversión palpebral + neutralización pH + <strong>0 corticoides en APS</strong> + derivación urgente!</td>
+              </tr>
+              <tr>
+                <td><strong>Uveítis anterior en Artritis Idiopática Juvenil</strong></td>
+                <td class="only-uc">Manual UC p. 245: 50–70% de AIJ oligoarticular tiene <strong>ANA (+)</strong> con altísimo riesgo de <strong>uveítis anterior crónica asintomática</strong> ("ojo blanco") → control oftalmológico periódico obligatorio (ACR 2019 <code>31021540</code> c/3 m).</td>
+                <td class="only-eunacom"><strong>Artritis Idiopática Juvenil = GES N° 63</strong> (&lt;17 años; inicio tratamiento ≤7 d, rehabilitación ≤10 d). Las cataratas secundarias a uveítis/corticoides están cubiertas por <strong>GES N° 11</strong>!</td>
+              </tr>
+              <tr>
+                <td><strong>Ojo rojo febril bilateral sin exudado</strong></td>
+                <td class="only-uc">Manual UC p. 249: <strong>Enfermedad de Kawasaki</strong> produce inyección conjuntival bulbar bilateral sin exudado (respeta limbo) y puede cursar con uveítis en lámpara de hendidura.</td>
+                <td class="only-eunacom">Trampa clásica pediátrica EUNACOM: no tratar como conjuntivitis viral simple a un lactante con fiebre ≥5 d + ojos rojos sin secreción + labios fisurados/exantema → derivar a hospitalización (IgEV + AAS)!</td>
+              </tr>
+              <tr>
+                <td><strong>Anestésicos tópicos en erosión corneal</strong></td>
+                <td class="only-uc">Cochrane 2023 (<code>37555621</code>) y Patel (<code>23617273</code>): evidencia insuficiente de seguridad en uso domiciliario y riesgo real de queratólisis/perforación por abuso.</td>
+                <td class="only-eunacom">Regla inequívoca EUNACOM/APS: <strong>PROHIBIDO entregar gotas anestésicas (proparacaína) al paciente</strong> para el dolor en casa; usar solo 1 gota en box para examinar/lavar y dar analgesia VO!</td>
+              </tr>
+              <tr>
+                <td><strong>Corticoides tópicos en ojo rojo en APS</strong></td>
+                <td class="only-uc">AAO PPP 2024 (<code>38349304</code>, <code>38349295</code>): nunca iniciar corticoides tópicos sin descartar queratitis HSV o infecciosa en lámpara de hendidura.</td>
+                <td class="only-eunacom"><strong>Contraindicación absoluta en APS/EUNACOM:</strong> jamás prescribir colirios con esteroides ni combinados ATB+esteroide ante un ojo rojo no evaluado por oftalmólogo!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (AMB-90 · Imp 3)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">↻ Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <div class="fw-bold txt-error txt-sm">📋 Comandos para registrar tus errores en BITACORA_ERRORES_MIEUNACOM.csv</div>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btnTheme = document.getElementById('btnTheme');
+    btnTheme.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const isDark = cur === 'dark' || (!cur && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() {
+      const rev = clozes.filter(c => c.classList.contains('revealed')).length;
+      recallStats.textContent = `${rev} / ${clozes.length}`;
+    }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function evalOr() {
+      const chem = document.getElementById('orChem').checked;
+      const openG = document.getElementById('orOpen').checked;
+      const orb = document.getElementById('orOrb').checked;
+      const cl = document.getElementById('orCl').checked;
+      const deep = document.getElementById('orDeep').checked;
+      const pupil = document.getElementById('orPupil').checked;
+      const kawa = document.getElementById('orKawa').checked;
+      const subc = document.getElementById('orSubc').checked;
+      const out = document.getElementById('orOutput');
+
+      if (chem) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🚨 EMERGENCIA MÁXIMA — CAUSTICACIÓN QUÍMICA OCULAR</span><span class="pill tint-error">GES N° 50 · Irrigar YA</span></div>
+          <ul>
+            <li><strong>1° IRRIGAR ANTES DE MEDIR AV:</strong> 1 gota anestésico tópico + <strong>eversión palpebral</strong> (barrer partículas sólidas) + <strong>SF 0,9% o Ringer Lactato 3.000–4.000 mL continuos por ≥15–30 min</strong> hasta lograr <strong>pH 7,0–7,4</strong> (<code>31086244</code>).</li>
+            <li><strong>2° Derivación inmediata a UTO / Oftalmología (GES N° 50: Dx ≤12 h, Tx ≤60 h):</strong> NO indicar corticoides en APS ni anestésicos al alta!</li>
+          </ul>`;
+        return;
+      }
+      if (openG) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🚨 TRAUMA OCULAR GRAVE / SOSPECHA GLOBO ABIERTO</span><span class="pill tint-error">GES N° 50 · Escudo Rígido</span></div>
+          <ul>
+            <li><strong>NO instilar gotas/colirios/fluoresceína</strong>, NO presionar el globo, NO retirar cuerpos extraños enclavados ni poner parche compresivo.</li>
+            <li>Colocar <strong>escudo rígido protector</strong>, régimen cero, analgesia + antiemético EV (ondansetrón para evitar Valsalva), antitetánica y <strong>derivación inmediata a Oftalmología/UTO (GES N° 50: Dx ≤12 h, Tx ≤60 h)</strong>!</li>
+          </ul>`;
+        return;
+      }
+      if (orb) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🚨 SOSPECHA CELULITIS ORBITARIA (POSTSEPTAL)</span><span class="pill tint-error">Hospitalizar + TAC c/C + ATB EV</span></div>
+          <ul>
+            <li>Proptosis, dolor a la oculomotilidad u oftalmoplejia diferencian la celulitis orbitaria de la preseptal (80% secundaria a sinusitis etmoidal, <code>29248536</code>).</li>
+            <li><strong>Conducta:</strong> hospitalización urgente, <strong>TAC órbitas y SPN con contraste</strong>, antibióticos EV de amplio espectro y evaluación urgente por Oftalmología y ORL.</li>
+          </ul>`;
+        return;
+      }
+      if (cl || deep || pupil) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🚨 OJO ROJO PROFUNDO — DERIVACIÓN OFTALMOLÓGICA URGENTE</span><span class="pill tint-error">0 Corticoides · 0 Anestésicos</span></div>
+          <ul>
+            <li><strong>Sospechas prioritarias:</strong> queratitis bacteriana (<strong><em>Pseudomonas</em></strong> si lente de contacto!), queratitis herpética (úlcera dendrítica HSV), uveítis anterior (miosis/fotofobia) o glaucoma agudo (midriasis fija/dolor severo/vómitos).</li>
+            <li><strong>Conducta segura en APS:</strong> retirar lentes de contacto, <strong>PROHIBIDO parchar</strong>, <strong>PROHIBIDO corticoides tópicos</strong> y <strong>PROHIBIDO anestésicos tópicos al alta</strong>; derivación inmediata a Oftalmología para lámpara de hendidura!</li>
+          </ul>`;
+        return;
+      }
+      if (kawa) {
+        out.className = 'box-tint tint-warning stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">🫀 ALERTA SISTÉMICA — SOSPECHA ENFERMEDAD DE KAWASAKI</span><span class="pill tint-warning">Hospitalizar + Ecocardio</span></div>
+          <ul>
+            <li>Inyección conjuntival bulbar bilateral <strong>sin exudado</strong> respetando el limbo + fiebre ≥5 días + compromiso mucocutáneo = criterio mayor de <strong>Enfermedad de Kawasaki</strong> (Manual UC p. 249).</li>
+            <li>Derivar urgente a hospitalización para estudio inflamatorio, ecocardiografía y tratamiento con IgEV + AAS (prevenir aneurismas coronarios).</li>
+          </ul>`;
+        return;
+      }
+      if (subc) {
+        out.className = 'box-tint tint-success stack-sm txt-xs';
+        out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">✅ HEMORRAGIA SUBCONJUNTIVAL BENIGNA (OJO ROJO SUPERFICIAL)</span><span class="pill tint-success">Autolimitada 1–2 sem</span></div>
+          <ul>
+            <li>Sin trauma grave, con AV normal y sin dolor profundo: tranquilizar a la familia (reabsorbe espontáneamente en 1–2 semanas) y lágrimas artificiales SOS.</li>
+            <li>Evaluar gatillante (tos paroxística/coqueluche, vómitos, HTA en adolescentes, coagulopatía si recurrente).</li>
+          </ul>`;
+        return;
+      }
+      out.className = 'box-tint tint-primary stack-sm txt-xs';
+      out.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">👁️ SIN BANDERAS ROJAS SELECCIONADAS — PROBABLE OJO ROJO SUPERFICIAL</span><span class="pill tint-primary">Evaluar Conjuntivitis (AMB-76)</span></div>
+        <ul>
+          <li>Con AV normal, sin dolor profundo, sin fotofobia y fluoresceína negativa: orientar a <strong>conjuntivitis</strong> (viral = soporte; bacteriana = aseo + tobramicina/cloranfenicol; alérgica = olopatadina) o epiescleritis.</li>
+          <li><strong>Seguridad absoluta APS:</strong> <strong>0 corticoides tópicos</strong>, <strong>0 anestésicos al alta</strong> y derivar si no mejora en 48–72 h o aparecen signos de ojo rojo profundo!</li>
+        </ul>`;
+    }
+    document.querySelectorAll('#orChem, #orOpen, #orOrb, #orCl, #orDeep, #orPupil, #orKawa, #orSubc').forEach(el => {
+      el.addEventListener('change', evalOr);
+    });
+    evalOr();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Escolar de 11 años llega a SAPU traído de urgencia tras salpicarle limpiador destapacañerías (soda cáustica / álcali) en el ojo derecho hace 10 minutos. Presenta dolor urente severo, blefaroespasmo e hiperemia intensa. ¿Cuál es la PRIMERA acción inmediata que debe realizar?',
+        options: [
+          'Medir primero la agudeza visual con tabla de Snellen y realizar tinción con fluoresceína antes de lavar.',
+          'Aplicar 1 gota de anestésico tópico, evertir párpados e iniciar irrigación profusa y continua con Suero Fisiológico 0,9% (3–4 L por ≥15–30 min) hasta neutralizar el pH conjuntival (7,0–7,4), luego derivar activando GES N° 50.',
+          'Indicar colirio de dexametasona para neutralizar la inflamación química y parchar el ojo para traslado.',
+          'Lavar con una solución ácida débil (vinagre diluido) para neutralizar químicamente el álcali.'
+        ],
+        correct: 1,
+        explain: 'Las causticaciones por álcalis son más destructivas que los ácidos (necrosis por licuefacción/saponificación). La irrigación inmediata con SF 0,9% o Ringer Lactato (3–4 L, ≥15–30 min, eversión palpebral) hasta pH 7,0–7,4 NUNCA debe retrasarse por medir AV! Jamás usar ácidos neutralizantes (reacción exotérmica!) ni corticoides en APS; derivar urgente por GES N° 50 (Trauma Ocular Grave: Dx ≤12 h, Tx ≤60 h; PMID 31086244).',
+        errEscenario: 'Escolar 11a con salpicadura ocular por soda caustica (alcali) hace 10 min',
+        errPerla: 'Causticacion ocular (alcalis > acidos) -> IRRIGAR INMEDIATO antes de AV (3-4 L SF >=15-30 min + eversion + pH 7.0-7.4) -> derivar GES N° 50!'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Adolescente de 14 años sufre impacto directo en el ojo izquierdo con un alambre tensado. En urgencias presenta dolor ocular intenso, disminución marcada de visión, cámara anterior aplanada, sangre en cámara anterior (hifema) y pupila deformada "en forma de gota" apuntando hacia el limbo nasal. ¿Cuál es la conducta inmediata MÁS segura?',
+        options: [
+          'Instilar fluoresceína y proparacaína para evaluar la herida y colocar un parche ocular compresivo apretado.',
+          'Medir presión intraocular por aplanación y aplicar ungüento de cloranfenicol con dexametasona.',
+          'NO instilar gotas ni presionar el globo, proteger con escudo rígido (sin compresión), dejar régimen cero, analgesia + antiemético EV, profilaxis antitetánica y derivar de urgencia a Oftalmología activando GES N° 50.',
+          'Realizar lavado ocular con 2 litros de suero fisiológico para limpiar el hifema.'
+        ],
+        correct: 2,
+        explain: 'Pupila en gota + cámara anterior plana + hifema tras trauma = altísima sospecha de GLOBO ABIERTO (herida penetrante, BETT PMID 12229228). Está prohibido instilar gotas/ungüentos, lavar, tomar PIO o parchar compresivamente (extruye contenido intraocular!). Proteger con escudo rígido + régimen cero + antiemético EV + derivar urgente activando GES N° 50 (Dx ≤12 h, Tx ≤60 h).',
+        errEscenario: 'Adolescente con trauma ocular por alambre, hifema, camara plana y pupila en forma de gota',
+        errPerla: 'Sospecha globo abierto (pupila en gota / camara plana) -> escudo rigido SIN comprimir + 0 gotas + regimen cero + antiemetico EV + derivar GES N° 50'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Escolar de 8 años con antecedente de rinosinusitis aguda hace 5 días consulta por fiebre de 39 °C y marcado edema y eritema palpebral izquierdo. Al lograr abrir los párpados usted observa ojo rojo quemótico, leve proptosis del globo izquierdo, dolor intenso al intentar mirar hacia arriba y limitación de la abducción ocular. ¿Cuál es el diagnóstico y conducta prioritaria?',
+        options: [
+          'Celulitis preseptal simple; indicar amoxicilina/ácido clavulánico oral ambulatorio y control en 48 horas.',
+          'Celulitis orbitaria (postseptal); hospitalizar de urgencia, solicitar TAC de órbitas y senos paranasales con contraste e iniciar antibióticos endovenosos de amplio espectro + evaluación Oftalmo/ORL.',
+          'Conjuntivitis alérgica severa; indicar antihistamínico oral y compresas frías.',
+          'Glaucoma agudo de ángulo cerrado; administrar pilocarpina tópica en APS.'
+        ],
+        correct: 1,
+        explain: 'La presencia de proptosis, dolor al movimiento ocular y limitación de la oculomotilidad (oftalmoplejia) confirman compromiso POSTSEPTAL = Celulitis Orbitaria (80% secundaria a sinusitis etmoidal, PMID 29248536; PMID 20516236). Es una emergencia oftalmológica/infecciosa (riesgo de absceso subperióstico, ceguera y trombosis del seno cavernoso) → hospitalizar + TAC c/C + ATB EV!',
+        errEscenario: 'Escolar 8a con sinusitis previa, edema palpebral, proptosis y dolor/limitacion a la oculomotilidad',
+        errPerla: 'Edema palpebral + proptosis/oftalmoplejia/dolor al mover ojo/baja AV = Celulitis Orbitaria (no preseptal!) -> hospitalizar + TAC c/C + ATB EV'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Preescolar de 4 años con diagnóstico reciente de Artritis Idiopática Juvenil (AIJ) oligoarticular y anticuerpos antinucleares (ANA) positivos es traída a control. Sus ojos se ven completamente blancos, sin dolor ni fotofobia. Según el Manual de Pediatría UC y la guía ACR 2019, ¿qué conducta oftalmológica corresponde?',
+        options: [
+          'No derivar a oftalmología mientras no presente ojo rojo ni dolor ocular.',
+          'Derivar obligatoriamente a tamizaje oftalmológico con lámpara de hendidura cada 3 meses, porque la uveítis anterior asociada a AIJ oligoarticular ANA (+) suele ser crónica y asintomática ("ojo blanco").',
+          'Indicar colirio de prednisolona profiláctico diario desde APS.',
+          'Realizar solo test de rojo pupilar anual en APS.'
+        ],
+        correct: 1,
+        explain: 'Clásica trampa pediátrica: la uveítis anterior de la AIJ oligoarticular ANA (+) (GES N° 63; Manual UC p. 245) es clásicamente CRÓNICA Y ASINTOMÁTICA ("ojo blanco"), pudiendo causar sinequias, queratopatía en banda, catarata (GES N° 11) y ceguera silenciosa! La guía ACR 2019 (PMID 31021540) exige tamizaje con lámpara de hendidura cada 3 meses en niños de alto riesgo.',
+        errEscenario: 'Preescolar 4a con AIJ oligoarticular ANA(+) y ojos blancos asintomaticos',
+        errPerla: 'Uveitis anterior en AIJ oligoarticular ANA(+) (GES N° 63) es ASINTOMATICA ("ojo blanco") -> tamizaje lampara de hendidura cada 3 meses (ACR 2019)'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Adolescente de 16 años consulta en APS por ojo rojo derecho unilateral hace 24 horas con fotofobia marcada, sensación de cuerpo extraño y visión borrosa. Al teñir con fluoresceína se observa una lesión lineal ramificada con bulbos terminales en la córnea central (patrón dendrítico). ¿Qué indicación está ABSOLUTAMENTE CONTRAINDICADA en APS?',
+        options: [
+          'Derivar de urgencia a Oftalmología por sospecha de queratitis herpética (HSV).',
+          'Indicar analgesia oral (paracetamol/ibuprofeno) mientras acude al especialista.',
+          'Prescribir un colirio combinado de antibiótico con corticoide (dexametasona) o entregar gotas de proparacaína para aliviar el dolor en domicilio.',
+          'Evitar frotarse el ojo y no usar lentes de contacto.'
+        ],
+        correct: 2,
+        explain: 'Una úlcera dendrítica con fluoresceína es patognomónica de queratitis epitelial por Virus Herpes Simplex (HSV, PMID 30317007). Dos prohibiciones absolutas en APS: (1) los corticoides tópicos potencian la replicación viral provocando úlcera geográfica y perforación corneal, y (2) los anestésicos tópicos al alta (proparacaína) provocan queratólisis tóxica y perforación (PMID 23617273; Cochrane 2023 PMID 37555621).',
+        errEscenario: 'Adolescente con ojo rojo profundo, fotofobia y ulcera dendritica en fluoresceina',
+        errPerla: 'Ulcera dendritica (queratitis HSV) -> derivar urgente Oftalmo; PROHIBIDO corticoides topicos (perfora!) y PROHIBIDO anestesicos topicos al alta (corneal melt)'
+      }
+    ];
+
+    let answers = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const chosen = answers[c.id];
+        const card = document.createElement('div');
+        card.className = 'card stack-sm txt-xs';
+        const opts = c.options.map((o, oi) => {
+          let cls = 'quiz-opt';
+          if (chosen !== undefined) {
+            if (oi === c.correct) cls += ' opt-correct';
+            else if (oi === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" data-cid="${c.id}" data-oi="${oi}" class="${cls}"><strong class="mono">${String.fromCharCode(65 + oi)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = chosen !== undefined
+          ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'}"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'}</strong> — ${c.explain}</div>`
+          : '';
+        card.innerHTML = `<div class="row-between"><span class="fw-bold txt-sm">Caso ${idx + 1}</span><span class="pill mono txt-muted">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="col-stack">${opts}</div>${fb}`;
+        box.appendChild(card);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+        const cid = Number(btn.dataset.cid), oi = Number(btn.dataset.oi);
+        if (answers[cid] !== undefined) return;
+        answers[cid] = oi;
+        updateScore();
+        renderQuiz();
+      }));
+    }
+    function updateScore() {
+      let sc = 0; const wrongs = [];
+      CASES.forEach(c => { if (answers[c.id] === c.correct) sc++; else if (answers[c.id] !== undefined) wrongs.push(c); });
+      document.getElementById('quizScoreText').textContent = `${sc} / ${CASES.length}`;
+      document.getElementById('quizScoreBadge').textContent = `${sc}/${CASES.length}`;
+      const exp = document.getElementById('errorExportBox');
+      if (wrongs.length) {
+        exp.classList.remove('hidden');
+        document.getElementById('cliOutput').textContent = wrongs.map(c =>
+          `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Pediatria - Amb" --subtema "Ojo rojo (AMB-90)" --plataforma "Ficha Interactiva" --tipo ${c.tag} --escenario "${c.errEscenario}" --por-que "Error en caso ficha AMB-90" --perla "${c.errPerla}" --sync`
+        ).join('\n\n');
+      } else { exp.classList.add('hidden'); }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { answers = {}; updateScore(); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('cliOutput').textContent);
+        const b = document.getElementById('btnCopyCli'); b.textContent = '¡Copiado!';
+        setTimeout(() => { b.textContent = 'Copiar comandos'; }, 1500);
+      } catch (e) {}
+    });
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "AMB-90";
+  var SHEET_TITLE = "Ojo rojo";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
