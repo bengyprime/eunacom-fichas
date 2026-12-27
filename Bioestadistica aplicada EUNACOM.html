@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="SP-07" />
+  <meta name="eunacom-area" content="Salud Pública" />
+  <meta name="eunacom-folder" content="Salud Pública" />
+  <meta name="eunacom-subtitle" content="Escalas de Variables · Media/DE vs Mediana/RIC · Distribución Normal · Error α/β y Poder (1−β) · p-valor vs IC 95% · Tabla Maestra de Tests · Correlación, Regresión y Sobrevida" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>SP-07 · Bioestadística Aplicada EUNACOM — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="number"], select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">SP-07 · Imp 5</span>
+            <h1>Bioestadística Aplicada EUNACOM</h1>
+            <span class="pill pill-round tint-success txt-success">Selector de Tests + IC 95%</span>
+          </div>
+          <div class="subtitle">Escalas de Variables · Media/DE vs Mediana/RIC · Curva Normal · Error α/β y Poder (1−β) · p-valor vs IC 95% · Tests Paramétricos/No Paramétricos · Regresión y Sobrevida</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">Clínica/MBE</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Variables y Distribución</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Inferencia: α/β, p e IC 95%</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tabla de Tests y Sobrevida</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Selector de Test + IC 95%</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ Trampas Bioestadísticas</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto ganador EUNACOM:</strong> La bioestadística del examen NO exige cálculos integrales — exige dominar 4 decisiones rápidas: (1) describir datos según simetría (<strong>Media ± DE</strong> vs <strong>Mediana + RIC</strong>), (2) distinguir <strong>Error Tipo I (α)</strong>, <strong>Tipo II (β)</strong> y <strong>Poder (1−β)</strong>, (3) interpretar <strong>p-valor vs IC 95%</strong> (significancia ≠ relevancia clínica) y (4) elegir en 10 segundos el <strong>test estadístico exacto</strong> según variable, normalidad, número de grupos y apareamiento.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números, cortes y reglas de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Normal vs Asimétrica</div>
+            <div class="stat-val txt-primary">Sim.: <span class="cloze">Media ± DE</span></div>
+            <div class="txt-xs txt-muted">Asim./Outliers: <span class="cloze">Mediana + RIC</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Regla Curva Normal</div>
+            <div class="stat-val txt-success"><span class="cloze">68% · 95% · 99,7%</span></div>
+            <div class="txt-xs txt-muted">±1 DE · ±1,96 (~2) DE · ±3 DE</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Error Tipo I (α)</div>
+            <div class="stat-val txt-error"><span class="cloze">Falso Positivo</span> (5%)</div>
+            <div class="txt-xs txt-muted">Rechazar H₀ cuando es verdadera</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Error Tipo II (β) y Poder</div>
+            <div class="stat-val txt-warning">Poder = <span class="cloze">1 − β (≥80%)</span></div>
+            <div class="txt-xs txt-muted">β = <span class="cloze">Falso Negativo</span> (us. ≤20%)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">2 Grupos Independientes</div>
+            <div class="stat-val txt-primary"><span class="cloze">t Student</span> / <span class="cloze">Mann-Whitney</span></div>
+            <div class="txt-xs txt-muted">Paramétrico vs No paramétrico</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">≥3 Grupos Independientes</div>
+            <div class="stat-val txt-primary"><span class="cloze">ANOVA</span> / <span class="cloze">Kruskal-Wallis</span></div>
+            <div class="txt-xs txt-muted">Si p&lt;0,05 → test post-hoc</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Cualitativas (Tablas)</div>
+            <div class="stat-val txt-success"><span class="cloze">Chi²</span> · <span class="cloze">Fisher</span> (&lt;5)</div>
+            <div class="txt-xs txt-muted">Pareadas dicotómicas: <span class="cloze">McNemar</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Sobrevida (Tiempo-Evento)</div>
+            <div class="stat-val txt-warning"><span class="cloze">Kaplan-Meier</span> + <span class="cloze">Log-Rank</span></div>
+            <div class="txt-xs txt-muted">Multivariable: <span class="cloze">Regresión de Cox (HR)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo en 5 pasos para elegir el Test Estadístico sin fallar</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Identifica el tipo de variable DESENLACE (Y):</strong> ¿Cualitativa (sí/no, categorías), Cuantitativa (mmHg, días, mg/dL) o Tiempo-hasta-evento (sobrevida con censura)?</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Si Y es TIEMPO-HASTA-EVENTO:</strong> Curvas = <strong>Kaplan-Meier</strong> · Comparar 2+ curvas = <strong>Log-Rank</strong> · Ajustar confusores = <strong>Regresión de Cox (HR)</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Si Y es CUALITATIVA:</strong> Grupos independientes = <strong>Chi-cuadrado (χ²)</strong> (pero si &gt;20% de celdas tienen valor esperado <strong>&lt;5</strong> → <strong>Test exacto de Fisher</strong>). Mismos pacientes antes-después = <strong>McNemar</strong>. Multivariable binaria = <strong>Regresión Logística (OR)</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Si Y es CUANTITATIVA, revisa NORMALIDAD y N° GRUPOS:</strong> 2 grupos → <em>t de Student</em> (normal) vs <em>U de Mann-Whitney</em> (no normal/ordinal). ≥3 grupos → <em>ANOVA</em> vs <em>Kruskal-Wallis</em>.</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Revisa si son DATOS PAREADOS (mismo sujeto antes y después):</strong> 2 tiempos → <em>t pareada</em> vs <em>Wilcoxon rangos con signo</em>. ≥3 tiempos → <em>ANOVA medidas repetidas</em> vs <em>Friedman</em>. Correlación de 2 cuantitativas → <em>Pearson</em> (normal) vs <em>Spearman</em> (no normal/ordinal).</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Significancia estadística (p &lt;0,05) ≠ Relevancia clínica:</strong> Con <code>n = 50.000</code>, una baja de PAS de 0,8 mmHg puede dar <em>p</em> = 0,0001 siendo clínicamente irrelevante. Mira SIEMPRE la magnitud y el IC 95%!</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Datos asimétricos (ej. días de hospitalización, PCR, ingresos):</strong> La media es arrastrada por los valores extremos → reportar SIEMPRE <strong>Mediana + RIC (P25–P75)</strong> y usar test <strong>no paramétrico</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Estudio pequeño con p = 0,25 NO "prueba" igualdad:</strong> "Ausencia de evidencia ≠ evidencia de ausencia" — el resultado puede deberse a <strong>bajo poder estadístico (Error Tipo II, β)</strong> por tamaño muestral insuficiente.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Confundir DE con Error Estándar (EE = DE / √n):</strong> La <strong>DE</strong> describe la dispersión de los <em>pacientes individuales</em>; el <strong>EE</strong> mide la precisión de la <em>media muestral</em> y se usa para el IC 95% (<code>Media ± 1,96 × EE</code>).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VARIABLES Y DISTRIBUCIÓN ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Escalas de Medición de Variables (Stevens)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tipo</th><th>Escala</th><th>Definición</th><th>Ejemplos Clínicos</th><th>Resumen Descriptivo</th></tr></thead>
+            <tbody>
+              <tr><td rowspan="2"><strong>Cualitativa</strong></td><td><strong>Nominal</strong></td><td>Categorías sin orden jerárquico (dicotómica si solo 2 valores).</td><td>Grupo ABO, sexo, vivo/fallecido, diagnóstico.</td><td>Frecuencias absolutas (n) y porcentajes (%).</td></tr>
+              <tr><td><strong>Ordinal</strong></td><td>Categorías ordenadas, pero sin distancias iguales garantizadas.</td><td>Estadio TNM, clase funcional NYHA, escala Likert, dolor leve/mod/sev.</td><td>Porcentajes o <strong><span class="cloze">Mediana + RIC</span></strong> (tests no paramétricos).</td></tr>
+              <tr><td rowspan="2"><strong>Cuantitativa</strong></td><td><strong>Discreta</strong></td><td>Números enteros provenientes de conteos (sin decimales intermedios).</td><td>N° de hijos, N° de hospitalizaciones, N° de crisis convulsivas.</td><td>Media±DE (si simétrica) o Mediana+RIC.</td></tr>
+              <tr><td><strong>Continua</strong></td><td>Infinitos valores posibles en un rango (intervalo: °C; razón: cero real kg/cm).</td><td>PAS (mmHg), glicemia, talla, IMC, edad exacta.</td><td><strong><span class="cloze">Media ± DE</span></strong> (normal) o <strong><span class="cloze">Mediana + RIC</span></strong> (asimétrica).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Simetría, Asimetría y Propiedades de la Curva Normal</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Tendencia Central y Forma de la Distribución</div>
+            <ul>
+              <li><strong>Distribución Normal (Simétrica):</strong> <code>Media = Mediana = Moda</code>. Forma de campana (Gauss).</li>
+              <li><strong>Asimetría Positiva (cola a la derecha):</strong> <strong><span class="cloze">Moda &lt; Mediana &lt; Media</span></strong> (los outliers altos jalan la media a la derecha; ej. días de hospitalización, costos).</li>
+              <li><strong>Asimetría Negativa (cola a la izquierda):</strong> <strong><span class="cloze">Media &lt; Mediana &lt; Moda</span></strong> (outliers bajos jalan la media a la izquierda; ej. edad de muerte en país desarrollado).</li>
+              <li><strong>Pruebas de normalidad:</strong> <em>Shapiro-Wilk</em> (n &lt;50) y <em>Kolmogorov-Smirnov</em> (n ≥50); p &gt;0,05 sugiere distribución compatible con normal.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Dispersión, Puntaje Z y Coeficiente de Variación</div>
+            <ul>
+              <li><strong>Regla empírica Normal:</strong> Media ±1 DE = <strong>68,2%</strong> · ±1,96 DE (≈ ±2 DE) = <strong>95%</strong> · ±3 DE = <strong>99,7%</strong>.</li>
+              <li><strong>Puntaje Z:</strong> <code>Z = (X − μ) / DE</code> (cuántas DE se aleja un valor de la media; usado en curvas OMS!).</li>
+              <li><strong>Rango Intercuartílico (RIC):</strong> <code>P75 − P25</code> (contiene el 50% central de los datos; insensible a outliers).</li>
+              <li><strong>Coeficiente de Variación (CV):</strong> <code>(DE / Media) × 100%</code> — única medida adimensional para comparar dispersión entre variables de distintas unidades (ej. peso vs glicemia).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: INFERENCIA ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Contraste de Hipótesis: Error Tipo I (α), Error Tipo II (β) y Poder (1 − β)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Decisión del Test Estadístico</th><th>Realidad: H₀ Verdadera (Sin efecto real)</th><th>Realidad: H₀ Falsa (Sí hay efecto real)</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Rechazar H₀ (p &lt; α)</strong></td>
+                <td class="tint-error"><strong>Error Tipo I (α) — <span class="cloze">Falso Positivo</span></strong><br>Concluir que existe diferencia cuando NO existe (ej. aprobar fármaco inútil). Estándar α = 0,05.</td>
+                <td class="tint-success"><strong>Decisión Correcta — <span class="cloze">Poder Estadístico (1 − β)</span></strong><br>Detectar una diferencia real cuando existe. Mínimo deseado: <strong>≥80%</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>No rechazar H₀ (p ≥ α)</strong></td>
+                <td class="tint-success"><strong>Decisión Correcta (1 − α)</strong><br>Nivel de confianza (usualmente 95%).</td>
+                <td class="tint-warning"><strong>Error Tipo II (β) — <span class="cloze">Falso Negativo</span></strong><br>No detectar un efecto real (frecuente cuando <code>n</code> es insuficiente). Estándar β ≤ 0,20.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="subcard" style="margin-top:8px;">
+          <strong>¿Qué AUMENTA el Poder Estadístico (1 − β)?</strong> (1) <strong><span class="cloze">↑ Tamaño muestral (n)</span></strong> (principal factor modificable), (2) <strong>↑ Magnitud del efecto</strong> esperado (efecto grande es más fácil de detectar), (3) <strong>↓ Variabilidad / DE</strong> (mediciones más precisas), (4) ↑ α (no deseable porque infla falsos positivos).
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Valor p vs Intervalo de Confianza (IC 95%) y Comparaciones Múltiples</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Interpretación Exacta del Valor p</div>
+            <ul>
+              <li><strong>Definición real:</strong> Probabilidad de observar una diferencia igual o más extrema que la encontrada, <strong><span class="cloze">asumiendo que H₀ es verdadera</span></strong> (por puro azar).</li>
+              <li><strong>Qué NO es:</strong> NO es la probabilidad de que H₀ sea cierta, NO mide magnitud del efecto ni importancia clínica.</li>
+              <li><strong>Comparaciones múltiples:</strong> Si haces 20 tests independientes con α=0,05, la probabilidad de ≥1 falso positivo sube a <code>1 − 0,95²⁰ = 64%</code> → exige corrección (ej. <strong><span class="cloze">Bonferroni: α / k</span></strong>).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">¿Por Qué el IC 95% Supera al p-valor?</div>
+            <ul>
+              <li>Entrega simultáneamente: (1) <strong>Magnitud del efecto</strong>, (2) <strong>Precisión</strong> (ancho del IC; se estrecha al subir <code>n</code>) y (3) <strong>Significancia estadística</strong>.</li>
+              <li><strong>Regla de oro IC 95%:</strong> Si NO incluye el valor nulo (<strong>1</strong> en RR/OR/HR; <strong>0</strong> en diferencias de medias o RRA) → es estadísticamente significativo (<em>p</em> &lt; 0,05).</li>
+              <li><strong>Ancho del IC:</strong> A mayor nivel de confianza (ej. IC 99% vs 95%), el intervalo se hace <strong><span class="cloze">más ancho</span></strong> (menos preciso).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TABLA DE TESTS Y SOBREVIDA ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tabla Maestra de Elección de Tests Estadísticos (Bivariados)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Escenario / Variables</th><th>Relación</th><th>Test Paramétrico (Normal)</th><th>Test No Paramétrico (Asimétrica / Ordinal)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Cuantitativa × 2 grupos</strong></td><td>Independientes</td><td><strong><span class="cloze">t de Student independiente</span></strong></td><td><strong><span class="cloze">U de Mann-Whitney</span></strong> (Wilcoxon suma rangos)</td></tr>
+              <tr><td><strong>Cuantitativa × 2 tiempos</strong></td><td>Pareados (antes/después)</td><td><strong><span class="cloze">t de Student pareada</span></strong></td><td><strong><span class="cloze">Wilcoxon rangos con signo</span></strong></td></tr>
+              <tr><td><strong>Cuantitativa × ≥3 grupos</strong></td><td>Independientes</td><td><strong><span class="cloze">ANOVA de 1 vía</span></strong> (+ post-hoc)</td><td><strong><span class="cloze">Kruskal-Wallis</span></strong></td></tr>
+              <tr><td><strong>Cuantitativa × ≥3 tiempos</strong></td><td>Pareados (medidas repetidas)</td><td><strong>ANOVA medidas repetidas</strong></td><td><strong><span class="cloze">Test de Friedman</span></strong></td></tr>
+              <tr><td><strong>Cualitativa × Cualitativa</strong></td><td>Independientes</td><td colspan="2"><strong><span class="cloze">Chi-cuadrado (χ²)</span></strong> · Si &gt;20% celdas con valor esperado &lt;5 → <strong><span class="cloze">Test exacto de Fisher</span></strong></td></tr>
+              <tr><td><strong>Cualitativa dicotómica × 2 tiempos</strong></td><td>Pareados (antes/después)</td><td colspan="2"><strong><span class="cloze">Test de McNemar</span></strong></td></tr>
+              <tr><td><strong>Cuantitativa × Cuantitativa</strong></td><td>Correlación lineal/monótona</td><td><strong><span class="cloze">Pearson (r)</span></strong></td><td><strong><span class="cloze">Spearman (ρ)</span></strong> (o Kendall)</td></tr>
+              <tr><td><strong>Tiempo hasta evento (censura)</strong></td><td>Comparar 2+ curvas</td><td colspan="2">Curvas: <strong><span class="cloze">Kaplan-Meier</span></strong> · Comparación: <strong><span class="cloze">Test de Log-Rank</span></strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Correlación y Modelos de Regresión Multivariable</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Correlación (r y R²)</div>
+            <ul>
+              <li><strong>Coeficiente <code>r</code> (−1 a +1):</strong> <code>r &gt; 0</code> relación directa; <code>r &lt; 0</code> relación inversa; <code>r = 0</code> sin relación lineal.</li>
+              <li><strong>Coeficiente de determinación <code>R²</code>:</strong> Proporción de la varianza de Y explicada por X (ej. si <code>r = 0,7</code> → <code>R² = 0,49</code> = 49% explicado).</li>
+              <li><strong>Trampa clásica:</strong> Correlación fuerte (<code>r = 0,9</code>) NO demuestra causalidad ni concordancia diagnóstica (concordancia continua = <em>Bland-Altman / CCI</em>; categórica = <em>Kappa</em>).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">¿Qué Regresión Elegir Según el Desenlace (Y)?</div>
+            <ul>
+              <li><strong>Regresión Lineal (Simple / Múltiple):</strong> Y es <strong><span class="cloze">cuantitativa continua</span></strong> (ej. predecir PAS en mmHg según edad e IMC; coeficiente β).</li>
+              <li><strong>Regresión Logística:</strong> Y es <strong><span class="cloze">dicotómica / binaria</span></strong> (ej. mortalidad SÍ/NO; entrega <strong>OR ajustado</strong>).</li>
+              <li><strong>Regresión de Cox (Riesgos Proporcionales):</strong> Y es <strong><span class="cloze">tiempo hasta evento con datos censurados</span></strong> (entrega <strong>Hazard Ratio [HR] ajustado</strong>).</li>
+              <li><strong>Regresión de Poisson:</strong> Y es un <strong>conteo o tasa de eventos</strong> por personas-tiempo (IRR).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SELECTOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Selector Interactivo de Test Estadístico</div>
+        <div class="grid grid-2 txt-xs">
+          <div>
+            <label class="fw-semi">1. Variable Desenlace (Y) / Objetivo</label>
+            <select id="tVar">
+              <option value="cuant">Cuantitativa (comparar grupos)</option>
+              <option value="cual">Cualitativa (comparar proporciones)</option>
+              <option value="corr">Dos cuantitativas (correlación)</option>
+              <option value="surv">Tiempo hasta evento (sobrevida con censura)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi">2. Distribución / Condición especial</label>
+            <select id="tDist">
+              <option value="norm">Normal / Simétrica (o celdas esperadas ≥5)</option>
+              <option value="nonorm">No normal / Asimétrica / Ordinal (o celdas esperadas &lt;5)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi">3. Número de grupos o mediciones</label>
+            <select id="tGrp">
+              <option value="2">2 grupos o 2 tiempos</option>
+              <option value="3">≥3 grupos o ≥3 tiempos</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi">4. Relación entre muestras</label>
+            <select id="tPair">
+              <option value="ind">Independientes (personas distintas)</option>
+              <option value="par">Pareadas (misma persona antes/después)</option>
+            </select>
+          </div>
+        </div>
+        <div id="outTest" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">🧮 Calculadora DE vs Error Estándar (EE) e IC 95% de la Media</div>
+        <div class="grid grid-3 txt-xs">
+          <div><label class="fw-semi">Media muestral</label><input type="number" id="sMean" step="0.5" value="120" /></div>
+          <div><label class="fw-semi">Desviación Estándar (DE)</label><input type="number" id="sSd" step="0.5" min="0.1" value="16" /></div>
+          <div><label class="fw-semi">Tamaño muestral (n)</label><input type="number" id="sN" step="1" min="2" value="64" /></div>
+        </div>
+        <div id="outStat" class="box-tint tint-success stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: TRAMPAS BIOESTADÍSTICAS ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Trampas Frecuentes vs Regla Exacta MBE / EUNACOM</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concepto</th><th class="only-uc">Error / Trampa Habitual</th><th class="only-eunacom">Regla Exacta MBE / EUNACOM</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Datos Asimétricos / Outliers</strong></td><td class="only-uc">Reportar Media ± DE y comparar con t de Student en variables sesgadas.</td><td class="only-eunacom">Usar <strong>Mediana + RIC (P25–P75)</strong> y tests <strong>no paramétricos</strong> (Mann-Whitney, Wilcoxon, Kruskal-Wallis).</td></tr>
+              <tr><td><strong>DE vs Error Estándar (EE)</strong></td><td class="only-uc">Usar el Error Estándar para describir la dispersión entre pacientes individuales.</td><td class="only-eunacom"><strong>DE</strong> mide dispersión individual (rango 95% = ±1,96 DE); <strong>EE = DE/√n</strong> mide precisión de la media (IC 95% = ±1,96 EE).</td></tr>
+              <tr><td><strong>Significancia vs Relevancia</strong></td><td class="only-uc">Creer que p = 0,0001 implica un efecto clínico grande o indispensable.</td><td class="only-eunacom">Con <code>n</code> gigante, efectos mínimos dan p muy bajo; evaluar siempre <strong>magnitud, NNT e IC 95%</strong>.</td></tr>
+              <tr><td><strong>Chi-cuadrado vs Fisher vs McNemar</strong></td><td class="only-uc">Aplicar Chi-cuadrado en tablas pequeñas o en muestras pareadas.</td><td class="only-eunacom">Indep. con &gt;20% celdas esperadas &lt;5 → <strong>Fisher</strong>; dicotómica pareada antes-después → <strong>McNemar</strong>.</td></tr>
+              <tr><td><strong>Error Tipo I vs Error Tipo II</strong></td><td class="only-uc">Confundir β con α o concluir equivalencia ante un p = 0,30 en n pequeño.</td><td class="only-eunacom"><strong>α</strong> = Falso Positivo; <strong>β</strong> = Falso Negativo; <strong>Poder = 1 − β</strong> (≥80%). Estudio pequeño negativo puede ser error β.</td></tr>
+              <tr><td><strong>Regresión Lineal vs Logística vs Cox</strong></td><td class="only-uc">Usar regresión lineal para mortalidad binaria o ignorar pacientes censurados.</td><td class="only-eunacom">Continua → <strong>Lineal</strong>; Binaria → <strong>Logística (OR)</strong>; Tiempo hasta evento con censura → <strong>Cox (HR) / Kaplan-Meier</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (SP-07 · Imp 5)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function selectTest() {
+      const v = document.getElementById('tVar').value;
+      const d = document.getElementById('tDist').value;
+      const g = document.getElementById('tGrp').value;
+      const p = document.getElementById('tPair').value;
+      let test = '', alt = '', multi = '';
+      if (v === 'surv') {
+        test = 'Curvas de Kaplan-Meier + Test de Log-Rank';
+        alt = 'Permite incluir pacientes censurados (pérdidas o término del estudio sin evento).';
+        multi = 'Regresión de Riesgos Proporcionales de Cox (entrega Hazard Ratio ajustado).';
+      } else if (v === 'corr') {
+        test = d === 'norm' ? 'Correlación de Pearson (r)' : 'Correlación de Spearman (ρ)';
+        alt = d === 'norm' ? 'Requiere normalidad y relación lineal; alternativa no paramétrica: Spearman.' : 'Para variables asimétricas, con outliers u ordinales.';
+        multi = 'Regresión Lineal Múltiple (si desenlace Y continuo).';
+      } else if (v === 'cual') {
+        if (p === 'par') {
+          test = g === '2' ? 'Test de McNemar' : 'Q de Cochran';
+          alt = 'Compara proporciones dicotómicas en los mismos sujetos (antes vs después).';
+        } else {
+          test = d === 'norm' ? 'Chi-cuadrado de Pearson (χ²)' : 'Test Exacto de Fisher';
+          alt = d === 'norm' ? 'Requiere que al menos 80% de las celdas tengan valor esperado ≥5 (si no → Fisher).' : 'Obligatorio en tablas pequeñas cuando >20% de celdas tienen valor esperado <5.';
+        }
+        multi = 'Regresión Logística Multivariable (entrega Odds Ratio ajustado).';
+      } else {
+        if (g === '2' && p === 'ind') {
+          test = d === 'norm' ? 't de Student para muestras independientes' : 'U de Mann-Whitney (Wilcoxon suma de rangos)';
+          alt = d === 'norm' ? 'Resumir como Media ± DE. Si no normal → U de Mann-Whitney.' : 'Resumir como Mediana + RIC (P25–P75).';
+        } else if (g === '2' && p === 'par') {
+          test = d === 'norm' ? 't de Student para muestras pareadas' : 'Test de rangos con signo de Wilcoxon';
+          alt = d === 'norm' ? 'Evalúa diferencia intra-sujeto (antes vs después).' : 'Alternativa no paramétrica para 2 mediciones en los mismos sujetos.';
+        } else if (g === '3' && p === 'ind') {
+          test = d === 'norm' ? 'ANOVA de 1 vía (+ post-hoc Tukey/Bonferroni)' : 'Test de Kruskal-Wallis';
+          alt = d === 'norm' ? 'Si ANOVA da p<0,05, solo indica que al menos un grupo difiere → hacer post-hoc.' : 'Alternativa no paramétrica para ≥3 grupos independientes.';
+        } else {
+          test = d === 'norm' ? 'ANOVA de medidas repetidas' : 'Test de Friedman';
+          alt = d === 'norm' ? 'Evalúa ≥3 mediciones en los mismos pacientes.' : 'Alternativa no paramétrica para ≥3 mediciones repetidas.';
+        }
+        multi = 'Regresión Lineal Múltiple.';
+      }
+      document.getElementById('outTest').innerHTML = `
+        <div class="fw-bold txt-primary" style="font-size:13.5px;">📌 Test de Elección: ${test}</div>
+        <div><strong>Nota clave:</strong> ${alt}</div>
+        <div><strong>Modelo multivariable equivalente:</strong> ${multi}</div>`;
+    }
+    ['tVar', 'tDist', 'tGrp', 'tPair'].forEach(id => document.getElementById(id).addEventListener('change', selectTest));
+    selectTest();
+
+    function calcStat() {
+      const m = Number(document.getElementById('sMean').value) || 0;
+      const sd = Math.max(0.01, Number(document.getElementById('sSd').value) || 1);
+      const n = Math.max(2, Number(document.getElementById('sN').value) || 2);
+      const ee = sd / Math.sqrt(n);
+      const ciLo = m - 1.96 * ee, ciHi = m + 1.96 * ee;
+      const refLo = m - 1.96 * sd, refHi = m + 1.96 * sd;
+      const cv = m !== 0 ? (sd / Math.abs(m)) * 100 : 0;
+      document.getElementById('outStat').innerHTML = `
+        <div><strong>Error Estándar (EE = DE/√n):</strong> ${ee.toFixed(2)} · <strong>CV:</strong> ${cv.toFixed(1)}%</div>
+        <div><strong>IC 95% de la Media (Media ± 1,96 × EE):</strong> [${ciLo.toFixed(2)} ; ${ciHi.toFixed(2)}] → precisión del estimador (se estrecha si ↑ n).</div>
+        <div><strong>Rango del 95% de los Individuos (Media ± 1,96 × DE):</strong> [${refLo.toFixed(2)} ; ${refHi.toFixed(2)}] → dispersión biológica poblacional.</div>`;
+    }
+    ['sMean', 'sSd', 'sN'].forEach(id => document.getElementById(id).addEventListener('input', calcStat));
+    calcStat();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Se compara la duración de la estadía hospitalaria (en días, con distribución marcadamente asimétrica positiva por varios pacientes con estadías prolongadas en UCI) entre dos grupos independientes de pacientes tratados con antibiótico A vs antibiótico B. ¿Cómo deben resumirse los datos y qué test estadístico corresponde?',
+        options: [
+          'Media ± DE; t de Student para muestras independientes.',
+          'Mediana y Rango Intercuartílico (RIC); prueba U de Mann-Whitney.',
+          'Mediana y RIC; prueba de rangos con signo de Wilcoxon pareada.',
+          'Media ± Error Estándar; ANOVA de una vía.'
+        ],
+        correct: 1,
+        explain: 'Una variable cuantitativa con distribución asimétrica (días de hospitalización) debe resumirse con Mediana + RIC (resistentes a valores extremos) y compararse entre 2 grupos independientes mediante el test no paramétrico U de Mann-Whitney.',
+        errEscenario: 'Dias de estadia hospitalaria (asimetrica) comparados en 2 grupos independientes',
+        errPerla: 'Cuantitativa asimetrica -> Mediana + RIC; 2 grupos independientes -> U de Mann-Whitney (no t de Student)'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Un médico de APS evalúa si un taller educativo mejora la adherencia terapéutica (adherente: SÍ / NO) en un mismo grupo de 80 pacientes hipertensos, midiéndola antes del taller y nuevamente 3 meses después. ¿Qué prueba estadística es la más adecuada?',
+        options: [
+          'Chi-cuadrado de Pearson.',
+          'Test exacto de Fisher.',
+          'Test de McNemar.',
+          't de Student pareada.'
+        ],
+        correct: 2,
+        explain: 'Se trata de una variable cualitativa dicotómica (SÍ/NO) medida dos veces en los MISMOS sujetos (muestras pareadas antes-después). El test exacto para proporciones pareadas es el Test de McNemar.',
+        errEscenario: 'Adherencia dicotomica (SI/NO) medida antes y despues en los mismos 80 pacientes',
+        errPerla: 'Variable cualitativa dicotomica pareada (antes-despues mismo grupo) -> Test de McNemar'
+      },
+      {
+        id: 3, tag: 'LECTURA',
+        stem: 'En un ensayo clínico piloto con solo 18 pacientes por rama, un nuevo fármaco reduce la mortalidad de 28% a 17%, pero el test estadístico arroja p = 0,42. Los autores concluyen que "el fármaco demostró ser igual al placebo". ¿Qué error metodológico/estadístico pasaron por alto?',
+        options: [
+          'Error Tipo I (α): falso positivo.',
+          'Error Tipo II (β): falso negativo por insuficiente poder estadístico (n muy pequeño).',
+          'Sesgo de Berkson.',
+          'Asimetría de Funnel Plot.'
+        ],
+        correct: 1,
+        explain: 'Con n=18 por rama el poder estadístico (1 − β) es bajísimo para detectar una diferencia clínicamente relevante (11% absoluta). No rechazar H₀ cuando existe efecto real es Error Tipo II (β): "ausencia de evidencia no es evidencia de ausencia".',
+        errEscenario: 'ECA pequeno (n=18/rama) con p=0,42 concluye que el farmaco es igual al placebo',
+        errPerla: 'Estudio pequeno no significativo (p>=0,05) NO prueba igualdad -> alto riesgo de Error Tipo II (beta / bajo poder)'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un mega-ensayo con 60.000 pacientes hipertensos compara un fármaco costoso contra enalapril y demuestra una reducción adicional de presión arterial sistólica de 1,1 mmHg (IC 95%: 0,6 a 1,6 mmHg; p = 0,0002). ¿Cuál es la conclusión clínica más acertada?',
+        options: [
+          'Es estadísticamente significativo y altamente relevante clínicamente porque p < 0,001.',
+          'Es estadísticamente significativo (el IC 95% no cruza el 0), pero su relevancia clínica es mínima (diferencia de 1,1 mmHg).',
+          'No es estadísticamente significativo porque el IC 95% incluye el valor 1.',
+          'Debe repetirse con un test no paramétrico.'
+        ],
+        correct: 1,
+        explain: 'Para una diferencia de medias el valor nulo es 0 (no 1!), por lo que IC 95% [0,6 a 1,6] es estadísticamente significativo; sin embargo, un n gigante hace significativo un cambio de 1,1 mmHg que carece de relevancia clínica práctica.',
+        errEscenario: 'Mega-ECA (n=60.000) logra baja de 1,1 mmHg en PAS con p=0,0002',
+        errPerla: 'Significancia estadistica (p<0,05) != relevancia clinica; en diferencia de medias el valor nulo es 0'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'En un estudio de 5 años en pacientes con cáncer de colon estadio III se evalúa el tiempo hasta la recaída comparando quimioterapia A vs B; algunos pacientes fallecieron de otras causas o se mudaron antes de completar el seguimiento sin haber recaído. ¿Qué método permite analizar estos datos sin descartar a los pacientes censurados y ajustar por edad y comorbilidades?',
+        options: [
+          'Curvas de Kaplan-Meier (con Log-Rank) y Regresión de Cox (Hazard Ratio).',
+          'Regresión lineal múltiple.',
+          'Prueba de Chi-cuadrado de Pearson.',
+          'Correlación de Spearman.'
+        ],
+        correct: 0,
+        explain: 'Cuando el desenlace es tiempo hasta un evento y existen datos censurados (pérdidas o término sin evento), se grafican curvas de Kaplan-Meier, se comparan con Log-Rank y se ajustan múltiples covariables mediante Regresión de Cox (HR).',
+        errEscenario: 'Analisis de tiempo hasta recaida oncologica a 5 anos con pacientes censurados y ajuste multivariable',
+        errPerla: 'Tiempo-hasta-evento con censura -> Kaplan-Meier + Log-Rank (bivariado) y Regresion de Cox / HR (multivariable)'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Salud Publica" --subtema "SP-07 Bioestadistica Aplicada" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio SP-07" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "SP-07";
+  var SHEET_TITLE = "Bioestadistica aplicada EUNACOM";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

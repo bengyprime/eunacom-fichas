@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="SP-08" />
+  <meta name="eunacom-area" content="Salud Pública" />
+  <meta name="eunacom-folder" content="Salud Pública" />
+  <meta name="eunacom-subtitle" content="Censo 2024 INE · Pirámides y TGF · TMI/TMN/TMPN · Razón Mortalidad Materna · Letalidad vs Mortalidad · AVPP vs AVISA/DALYs · Estandarización Directa/Indirecta (RME) · Enfoque Personas Mayores v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>SP-08 · Demografía, Indicadores Sanitarios y Transición Epidemiológica Chile — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="number"] { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">SP-08 · Imp 5</span>
+            <h1>Demografía, Indicadores Sanitarios y Transición Chile</h1>
+            <span class="pill pill-round tint-success txt-success">Censo 2024 + Calc. Vitales &amp; RME</span>
+          </div>
+          <div class="subtitle">Pirámides y TGF · TMI/TMN/TMPN · RMM (42 d / 100.000 NV) · Letalidad vs Mortalidad · AVPP vs AVISA · Estandarización Directa/Indirecta · Enfoque Personas Mayores v3</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">Clínica/DEIS</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM v3</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Demografía y Transición Chile</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Mortalidad, Morbilidad y Carga</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Estandarización de Tasas</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Calculadora Vitales + RME</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ Trampas Demográficas / v3</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto ganador EUNACOM v3 (Censo 2024 + DEIS/INE 2024–2025):</strong> Chile presenta una <strong>transición demográfica y epidemiológica post-transicional extrema</strong>: pirámide <strong>regresiva (bulbo)</strong>, fecundidad históricamente baja (<strong>TGF ~1,0</strong> vs reemplazo 2,1), envejecimiento acelerado (<strong>Censo 2024: ≥65 a = 14,0%, ≥60 a = 19,8% &gt; &lt;15 a = 17,7%</strong>), esperanza de vida &gt;81 a, TMI ~5,9‰ (75% neonatal) y mortalidad liderada por <strong>ENT (circulatorio y tumores malignos)</strong>. El Perfil <strong>ASOFAMECH v3</strong> adopta el enfoque de <strong>"personas mayores"</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y fórmulas de alto rendimiento (Chile INE/DEIS)</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Censo 2024 Chile (INE)</div>
+            <div class="stat-val txt-primary"><span class="cloze">18,48 M</span> · ≥65a <span class="cloze">14,0%</span></div>
+            <div class="txt-xs txt-muted">≥60 a: <span class="cloze">19,8%</span> &gt; &lt;15 a (17,7%)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Fecundidad Chile (TGF)</div>
+            <div class="stat-val txt-error"><span class="cloze">1,03</span> (2024) · <span class="cloze">0,99</span> (2025)</div>
+            <div class="txt-xs txt-muted">Nivel reemplazo = <span class="cloze">2,1 hijos/mujer</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Esperanza de Vida Chile</div>
+            <div class="stat-val txt-success"><span class="cloze">81,1–81,5 años</span></div>
+            <div class="txt-xs txt-muted">Mujeres <span class="cloze">84,1</span> · Hombres <span class="cloze">78,8</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">TMI Chile (DEIS/INE)</div>
+            <div class="stat-val txt-primary"><span class="cloze">5,8–6,6</span> / 1.000 NV</div>
+            <div class="txt-xs txt-muted">~<span class="cloze">75% Neonatal</span> · ~25% Posneonatal</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Mortalidad Materna (RMM)</div>
+            <div class="stat-val txt-warning">/ <span class="cloze">100.000 NV</span></div>
+            <div class="txt-xs txt-muted">Embarazo, parto o ≤<span class="cloze">42 días</span> postparto</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Letalidad vs Mortalidad</div>
+            <div class="stat-val txt-error">Letalidad = <span class="cloze">Muertes / Casos</span></div>
+            <div class="txt-xs txt-muted">Mortalidad = Muertes / <span class="cloze">Pob. total</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Carga de Enfermedad</div>
+            <div class="stat-val txt-primary"><span class="cloze">AVISA = AVPP + AVD</span></div>
+            <div class="txt-xs txt-muted">AVPP = muerte prematura · AVD = discapacidad</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Estandarización de Tasas</div>
+            <div class="stat-val txt-success">Directa vs <span class="cloze">Indirecta (RME)</span></div>
+            <div class="txt-xs txt-muted">RME = <span class="cloze">(O / E) × 100</span> (muestras pequeñas)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo en 5 pasos para preguntas de Demografía y Tasas</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Revisa SIEMPRE el denominador antes de responder:</strong> ¿Población total (TBN, TBM, mortalidad específica)? ¿<strong>Nacidos Vivos</strong> (TMI, TMN, TMPN ×1.000; RMM ×100.000)? ¿<strong>Solo enfermos</strong> (Letalidad %)? ¿<strong>Total de muertes</strong> (Mortalidad proporcional)?</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Al comparar tasas brutas entre dos comunas o países:</strong> Desconfía de inmediato — la <strong>edad</strong> confunde la tasa bruta! Exige <strong>estandarización por edad</strong> (Directa si muestras grandes con tasas por edad; Indirecta/RME si población pequeña).</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Aplica la ecuación de equilibrio <code>Prevalencia ≈ Incidencia × Duración</code>:</strong> Si un tratamiento crónico prolonga la vida SIN curar (ej. TARV en VIH, diálisis, oncología) → <strong>↑ Duración → ↑ Prevalencia</strong> aunque la Incidencia sea estable!</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Elige el indicador de carga según el foco:</strong> ¿Muertes jóvenes evitables (accidentes, suicidio, perinatales)? → <strong>AVPP</strong>. ¿Carga global sumando enfermedades discapacitantes que matan poco (depresión, artrosis, migraña)? → <strong>AVISA / DALYs</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Verifica el perfil actual de Chile:</strong> Pirámide <strong>regresiva</strong>, #1 causas de muerte = <strong>sistema circulatorio (~25–27%) y tumores malignos (~24–26%)</strong> en empate técnico, TMI dominada por <strong>neonatal</strong> (perinatales + malformaciones) y envejecimiento récord.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. TBM más alta en comuna rica/envejecida (ej. Providencia vs comuna joven):</strong> NO significa peor atención médica! Refleja mayor proporción de <strong>personas mayores</strong> → requiere estandarización por edad.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Confundir Letalidad con Mortalidad Específica:</strong> El Hantavirus tiene <strong>alta letalidad (~30%)</strong> (mata a muchos de los enfermos), pero <strong>baja tasa de mortalidad poblacional</strong> (pocos casos totales en el país).</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Dos RME (estandarización indirecta) NO son comparables entre sí:</strong> Cada RME se compara únicamente contra la población estándar (=100), porque cada comuna usa su propia estructura etaria como ponderador!</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Denominador de TMI y RMM:</strong> Ambas usan <strong>Nacidos Vivos (NV)</strong> (TMI ×1.000; RMM ×100.000) — nunca población total ni mujeres en edad fértil (esa última es la tasa de fecundidad!).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DEMOGRAFÍA Y TRANSICIÓN CHILE ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Pirámides Poblacionales, Indicadores Demográficos y Censo 2024</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Los 3 Tipos de Pirámides Poblacionales</div>
+            <ul>
+              <li><strong>Progresiva / Expansiva (Pagoda):</strong> Base muy ancha, cúspide estrecha → alta natalidad y mortalidad, población muy joven (países en desarrollo).</li>
+              <li><strong>Estacionaria (Campana):</strong> Base y centro equilibrados → natalidad y mortalidad bajas en equilibrio.</li>
+              <li><strong>Regresiva / Constrictiva (<span class="cloze">Bulbo / Urna — CHILE</span>):</strong> Base angosta (&lt;15 a = 17,7%), ensanchamiento adulto y cúspide ancha (≥65 a = 14,0%; ≥60 a = 19,8%) → <strong>fecundidad ultrabaja + envejecimiento acelerado</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Índices Demográficos Clave de Chile (INE 2024–2026)</div>
+            <ul>
+              <li><strong>Tasa Bruta Natalidad (TBN):</strong> <code>NV / Pob. total × 1.000</code> (Chile 2024: ~<strong>7,7‰</strong>; 154.441 nacimientos).</li>
+              <li><strong>Tasa Global de Fecundidad (TGF):</strong> Hijos/mujer en edad fértil (15–49 a). Reemplazo = <strong>2,1</strong>; Chile = <strong><span class="cloze">1,03 (2024) / 0,99 (2025 prov.)</span></strong>.</li>
+              <li><strong>Índice de Envejecimiento:</strong> <code>(Pob. ≥65 a / Pob. &lt;15 a) × 100</code> → Censo 2024 ~<strong>79</strong>; proyección INE 2026 = <strong><span class="cloze">92,5</span></strong> (si se usa ≥60 a supera 111!).</li>
+              <li><strong>Índice de Swaroop-Uemura:</strong> <code>(Defunciones ≥50 a / Total defunciones) × 100</code> → Chile <strong><span class="cloze">&gt;82%</span></strong> (indicador de país con alto desarrollo sanitario).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Transición Epidemiológica (Omran) y Enfoque "Personas Mayores" (Perfil v3)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Perfil Epidemiológico Actual de Chile (DEIS MINSAL)</div>
+            <ul>
+              <li><strong>1ª Causa General:</strong> <strong><span class="cloze">Enfermedades del Sistema Circulatorio (~25–27%)</span></strong> (IAM, enfermedades hipertensivas y ACV).</li>
+              <li><strong>2ª Causa General (empate técnico):</strong> <strong><span class="cloze">Tumores Malignos / Cáncer (~24–26%)</span></strong> (1ª causa en varios tramos etarios/regiones: digestivos [estómago, colon], pulmón y mama en mujeres).</li>
+              <li><strong>Siguientes causas:</strong> Enfermedades respiratorias, digestivas (cirrosis hepática — nuevo <strong>GES 88</strong>) y causas externas (1ª causa en 1–44 años: accidentes y suicidio).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Desafíos Sanitarios y Enfoque ASOFAMECH v3</div>
+            <ul>
+              <li><strong>Terminología v3:</strong> Reemplaza "anciano/adulto mayor" por <strong><span class="cloze">Personas Mayores</span></strong> con enfoque de derechos, funcionalidad y valoración geriátrica integral (EMPAM).</li>
+              <li><strong>Presión sobre la red:</strong> Explosión de multimorbilidad (ECICEP), fragilidad, caídas, polifarmacia y trastornos neurocognitivos / demencias (<strong>GES 85 Alzheimer</strong>).</li>
+              <li><strong>Crecimiento natural cercano a cero (~0,9‰):</strong> Razón de dependencia senil en alza sostenida → mayor gasto en salud y menor fuerza laboral cotizante.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MORTALIDAD, MORBILIDAD Y CARGA ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Diccionario Maestro de Indicadores Sanitarios (Numerador / Denominador)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicador</th><th>Numerador</th><th>Denominador (× constante)</th><th>Qué Mide / Clave EUNACOM</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Tasa Bruta Mortalidad (TBM)</strong></td><td>Defunciones totales en 1 año</td><td><strong>Población total</strong> a mitad de año × 1.000</td><td>Chile ~6,3‰. <strong>Muy influida por edad</strong> (no comparar directo).</td></tr>
+              <tr><td><strong>Mortalidad Específica</strong></td><td>Muertes por causa X</td><td><strong>Población total</strong> (o en riesgo) × 100.000</td><td>Riesgo poblacional de morir por causa X.</td></tr>
+              <tr><td><strong>Tasa de Letalidad</strong></td><td>Muertes por enfermedad X</td><td><strong><span class="cloze">Total de CASOS (enfermos) de X</span> × 100</strong></td><td>Mide <strong>gravedad / virulencia</strong> (ej. rabia ~100%, Hanta ~30%).</td></tr>
+              <tr><td><strong>Mortalidad Proporcional</strong></td><td>Muertes por causa X</td><td><strong><span class="cloze">Total de defunciones</span> × 100</strong></td><td>Peso relativo de causa X entre fallecidos (NO mide riesgo).</td></tr>
+              <tr><td><strong>TMI / TMN / TMPN</strong></td><td>&lt;1 a / &lt;28 d (0–6 precoz, 7–27 tardía) / 28 d–11 m</td><td><strong><span class="cloze">Nacidos Vivos (NV)</span> × 1.000</strong></td><td><code>TMI = TMN + TMPN</code>. TMN refleja atención obstétrica-neo; TMPN refleja determinantes sociales.</td></tr>
+              <tr><td><strong>Mortalidad Perinatal</strong></td><td>Mortinatos (≥22 sem o ≥500 g) + Muertes 0–6 d</td><td><strong>(NV + Mortinatos) × 1.000</strong></td><td>Evalúa calidad obstétrica y neonatal precoz conjunta.</td></tr>
+              <tr><td><strong>Razón Mort. Materna (RMM)</strong></td><td>Muertes por embarazo/parto/puerperio (<strong><span class="cloze">≤42 días</span></strong>)</td><td><strong><span class="cloze">Nacidos Vivos (NV)</span> × 100.000</strong></td><td>Es una <strong>RAZÓN</strong> (excluye causas accidentales). Meta ODS 3.1 &lt;70; Chile históricamente ~15–20 (alza transitoria COVID-19).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Morbilidad (P ≈ I × D) e Indicadores de Carga (AVPP, AVISA/DALYs, EVAS)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Relación Prevalencia, Incidencia y Duración</div>
+            <ul>
+              <li><strong>Incidencia:</strong> Casos <strong>nuevos</strong> en período (mide <strong>riesgo</strong> / fuerza de morbilidad; clave en etiología y brotes).</li>
+              <li><strong>Prevalencia:</strong> Casos totales (nuevos + antiguos) en un momento (mide <strong>carga</strong>; clave en planificación de recursos).</li>
+              <li><strong>Ecuación de equilibrio:</strong> <strong><span class="cloze">Prevalencia ≈ Incidencia × Duración</span></strong>.</li>
+              <li><strong>↑ Prevalencia:</strong> Mayor incidencia, <strong>prolongación de sobrevida sin curación</strong> (ej. TARV en VIH), inmigración de casos, mejor diagnóstico. <strong>↓ Prevalencia:</strong> Curación rápida, alta letalidad, prevención (vacunas).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Indicadores Sintéticos de Carga de Enfermedad</div>
+            <ul>
+              <li><strong>AVPP (Años de Vida Potencialmente Perdidos):</strong> Suma años perdidos por muertes bajo una edad límite (ej. 70 u 80 a). Pondera mucho más las <strong><span class="cloze">muertes jóvenes</span></strong> (accidentes, suicidio, perinatales).</li>
+              <li><strong>AVISA / DALYs:</strong> <strong><span class="cloze">AVPP (mortalidad prematura) + AVD (años vividos con discapacidad)</span></strong>. 1 AVISA = 1 año de vida saludable perdido. En Chile lideran <strong>salud mental/neuropsiquiátricas, musculoesqueléticas, CV y cáncer</strong>!</li>
+              <li><strong>EVAS (HALE):</strong> Esperanza de vida ajustada por estado de salud (años promedio esperados en plena salud).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ESTANDARIZACIÓN DE TASAS ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">Estandarización (Ajuste) de Tasas por Edad: Método Directo vs Indirecto</div>
+        <div class="box-tint tint-warning" style="margin-bottom:8px;">
+          <strong>¿Por qué estandarizar?</strong> Para eliminar el <strong>efecto confusor de la estructura etaria</strong> al comparar mortalidad o morbilidad entre poblaciones distintas (o en el mismo país a través de décadas).
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Característica</th><th>Estandarización DIRECTA</th><th>Estandarización INDIRECTA (RME / SMR)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Cuándo elegirla</strong></td><td>Poblaciones <strong><span class="cloze">grandes</span></strong> con tasas específicas por edad conocidas y estables.</td><td>Poblaciones <strong><span class="cloze">pequeñas</span></strong> (comunas rurales, cohortes ocupacionales) con tasas por edad inestables o desconocidas.</td></tr>
+              <tr><td><strong>Qué se aplica a qué</strong></td><td>Se aplican las <strong>tasas específicas observadas</strong> de cada población a una <strong>población estándar común</strong> (ej. OMS).</td><td>Se aplican las <strong>tasas de una población estándar</strong> a la estructura etaria de la población en estudio → obtiene <strong>Muertes Esperadas (E)</strong>.</td></tr>
+              <tr><td><strong>Indicador resultante</strong></td><td><strong>Tasa Ajustada (Estandarizada)</strong> por 1.000 o 100.000 hab.</td><td><strong><span class="cloze">RME (SMR) = (Observadas / Esperadas) × 100</span></strong> (o cociente O/E).</td></tr>
+              <tr><td><strong>Interpretación</strong></td><td>Valor ficticio útil solo para comparación justa.</td><td><strong>RME &gt; 100 (&gt;1)</strong> = exceso de mortalidad · <strong>RME &lt; 100 (&lt;1)</strong> = menor mortalidad a la esperada.</td></tr>
+              <tr><td><strong>¿Comparables entre sí?</strong></td><td><strong><span class="cloze">SÍ</span></strong> (todas las poblaciones usan el mismo denominador estándar).</td><td><strong><span class="cloze">NO entre dos poblaciones distintas</span></strong> (solo cada una contra el estándar = 100).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CALCULADORA INTERACTIVA ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧮 Calculadora de Indicadores Vitales, TMI y Letalidad vs Mortalidad</div>
+        <div class="grid grid-3 txt-xs">
+          <div><label class="fw-semi">Población total</label><input type="number" id="dPop" min="1" value="100000" /></div>
+          <div><label class="fw-semi">Nacidos Vivos (NV)</label><input type="number" id="dNv" min="1" value="800" /></div>
+          <div><label class="fw-semi">Defunciones totales</label><input type="number" id="dDef" min="0" value="630" /></div>
+          <div><label class="fw-semi">Muertes Neonatales (&lt;28 d)</label><input type="number" id="dNeo" min="0" value="4" /></div>
+          <div><label class="fw-semi">Muertes Posneonatales (28d–11m)</label><input type="number" id="dPost" min="0" value="1" /></div>
+          <div><label class="fw-semi">Casos / Muertes por Enf. X</label><div style="display:flex;gap:6px;"><input type="number" id="dCasX" min="1" value="20" title="Casos" /><input type="number" id="dMueX" min="0" value="6" title="Muertes" /></div></div>
+        </div>
+        <div id="outVital" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">📊 Calculadora de Estandarización Indirecta (RME / SMR)</div>
+        <div class="grid grid-2 txt-xs">
+          <div><label class="fw-semi">Muertes Observadas (O) en la comuna/cohorte</label><input type="number" id="rObs" min="0" value="48" /></div>
+          <div><label class="fw-semi">Muertes Esperadas (E) según tasas estándar</label><input type="number" id="rExp" min="0.1" step="0.5" value="32" /></div>
+        </div>
+        <div id="outRme" class="box-tint tint-warning stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: TRAMPAS DEMOGRÁFICAS / v3 ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Trampas Frecuentes vs Regla Exacta DEIS / EUNACOM v3</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concepto</th><th class="only-uc">Error / Trampa Habitual</th><th class="only-eunacom">Regla Exacta DEIS / EUNACOM v3</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Letalidad vs Mortalidad Específica</strong></td><td class="only-uc">Dividir muertes por enfermedad X entre la población total para obtener letalidad.</td><td class="only-eunacom"><strong>Letalidad</strong> = Muertes por X / <strong>Casos enfermos de X</strong> (×100); <strong>Mortalidad específica</strong> = Muertes por X / Población total.</td></tr>
+              <tr><td><strong>Denominadores TMI, RMM y TBN</strong></td><td class="only-uc">Usar población &lt;1 año para TMI o mujeres en edad fértil para RMM.</td><td class="only-eunacom">TMI/TMN/TMPN usan <strong>Nacidos Vivos × 1.000</strong>; RMM usa <strong>Nacidos Vivos × 100.000</strong> (≤42 d); TBN usa Población total × 1.000.</td></tr>
+              <tr><td><strong>Tasas Brutas vs Estandarizadas</strong></td><td class="only-uc">Concluir que una comuna con mayor TBM tiene peor sistema de salud.</td><td class="only-eunacom">La edad confunde la TBM: exigir <strong>estandarización directa</strong> (poblaciones grandes) o <strong>indirecta / RME</strong> (poblaciones pequeñas).</td></tr>
+              <tr><td><strong>Prevalencia ante Terapia Crónica</strong></td><td class="only-uc">Pensar que un tratamiento eficaz que alarga sobrevida reduce la prevalencia.</td><td class="only-eunacom"><code>P ≈ I × D</code>: al aumentar la sobrevida (Duración) sin curar ni prevenir nuevos casos, <strong>la Prevalencia AUMENTA</strong>.</td></tr>
+              <tr><td><strong>AVPP vs AVISA (DALYs)</strong></td><td class="only-uc">Usar AVPP para medir la carga de depresión, lumbago o artrosis.</td><td class="only-eunacom"><strong>AVPP</strong> solo mide <strong>mortalidad prematura</strong>; <strong>AVISA = AVPP + AVD</strong> captura además la discapacidad (lideran salud mental y MSK en Chile).</td></tr>
+              <tr><td><strong>Perfil Chile y Enfoque v3</strong></td><td class="only-uc">Suponer pirámide estacionaria, TGF cercana a 2,1 o infecciones como 1ª causa de muerte.</td><td class="only-eunacom">Pirámide <strong>regresiva</strong>, Censo 2024 <strong>≥65 a = 14% / ≥60 a = 19,8%</strong>, TGF ~1,0, ENT (#1 circulatorio y cáncer) y enfoque v3 <strong>"personas mayores"</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (SP-08 · Imp 5)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function calcVital() {
+      const pop = Math.max(1, Number(document.getElementById('dPop').value) || 1);
+      const nv = Math.max(1, Number(document.getElementById('dNv').value) || 1);
+      const def = Math.max(0, Number(document.getElementById('dDef').value) || 0);
+      const neo = Math.max(0, Number(document.getElementById('dNeo').value) || 0);
+      const post = Math.max(0, Number(document.getElementById('dPost').value) || 0);
+      const casX = Math.max(1, Number(document.getElementById('dCasX').value) || 1);
+      const mueX = Math.max(0, Number(document.getElementById('dMueX').value) || 0);
+      const tbn = (nv / pop) * 1000;
+      const tbm = (def / pop) * 1000;
+      const tmn = (neo / nv) * 1000;
+      const tmpn = (post / nv) * 1000;
+      const tmi = tmn + tmpn;
+      const pctNeo = (neo + post) > 0 ? (neo / (neo + post)) * 100 : 0;
+      const letal = (mueX / casX) * 100;
+      const mortEsp = (mueX / pop) * 100000;
+      document.getElementById('outVital').innerHTML = `
+        <div class="grid grid-3">
+          <div><strong>TBN:</strong> ${tbn.toFixed(1)} / 1.000 hab</div>
+          <div><strong>TBM:</strong> ${tbm.toFixed(1)} / 1.000 hab</div>
+          <div><strong>Crec. Vegetativo:</strong> ${(tbn - tbm).toFixed(1)}‰</div>
+        </div>
+        <div><strong>TMI:</strong> ${tmi.toFixed(2)}‰ NV (<strong>TMN:</strong> ${tmn.toFixed(2)}‰ [${pctNeo.toFixed(0)}%] + <strong>TMPN:</strong> ${tmpn.toFixed(2)}‰)</div>
+        <div><strong>Enfermedad X → Letalidad:</strong> <strong>${letal.toFixed(1)}%</strong> (${mueX}/${casX} enfermos) vs <strong>Mortalidad específica:</strong> ${mortEsp.toFixed(1)} / 100.000 hab</div>`;
+    }
+    ['dPop', 'dNv', 'dDef', 'dNeo', 'dPost', 'dCasX', 'dMueX'].forEach(id => document.getElementById(id).addEventListener('input', calcVital));
+    calcVital();
+
+    function calcRme() {
+      const o = Math.max(0, Number(document.getElementById('rObs').value) || 0);
+      const e = Math.max(0.1, Number(document.getElementById('rExp').value) || 0.1);
+      const rme = (o / e) * 100;
+      const box = document.getElementById('outRme');
+      if (rme > 105) {
+        box.className = 'box-tint tint-error stack-sm txt-xs';
+        box.innerHTML = `<div><strong>RME (SMR) = ${rme.toFixed(1)}</strong> (${(o / e).toFixed(2)}×) → <strong>Exceso de mortalidad de +${(rme - 100).toFixed(1)}%</strong> respecto a la población estándar.</div>`;
+      } else if (rme < 95) {
+        box.className = 'box-tint tint-success stack-sm txt-xs';
+        box.innerHTML = `<div><strong>RME (SMR) = ${rme.toFixed(1)}</strong> (${(o / e).toFixed(2)}×) → <strong>Mortalidad ${(100 - rme).toFixed(1)}% menor</strong> a lo esperado según estándar (evaluar efecto trabajador sano en cohortes laborales).</div>`;
+      } else {
+        box.className = 'box-tint tint-primary stack-sm txt-xs';
+        box.innerHTML = `<div><strong>RME (SMR) = ${rme.toFixed(1)}</strong> (${(o / e).toFixed(2)}×) → Mortalidad similar a la esperada según la población estándar (=100).</div>`;
+      }
+    }
+    ['rObs', 'rExp'].forEach(id => document.getElementById(id).addEventListener('input', calcRme));
+    calcRme();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'La comuna A (muy envejecida, 22% personas ≥65 años) presenta una Tasa Bruta de Mortalidad de 9,8 por 1.000 habitantes, mientras la comuna B (población joven, 6% ≥65 años) tiene una TBM de 4,5 por 1.000 habitantes. Se desea comparar válidamente el riesgo real de muerte entre ambas comunas (ambas tienen >150.000 habitantes y tasas estables por grupo etario). ¿Qué corresponde realizar?',
+        options: [
+          'Concluir directamente que la red asistencial de la comuna A es de peor calidad.',
+          'Aplicar estandarización directa de tasas por edad utilizando una población estándar común.',
+          'Calcular la tasa de letalidad comunal.',
+          'Calcular la mortalidad proporcional por edad.'
+        ],
+        correct: 1,
+        explain: 'La edad es el principal confusor de la TBM. Al tener poblaciones grandes con tasas específicas por edad estables, la estandarización directa genera tasas ajustadas directamente comparables entre la comuna A y la B.',
+        errEscenario: 'Comuna envejecida con mayor TBM que comuna joven (ambas >150.000 hab)',
+        errPerla: 'Para comparar mortalidad entre poblaciones con distinta edad -> Estandarizacion directa (si grandes) o indirecta/RME (si pequenas)'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'En una región de 500.000 habitantes se confirman 10 casos anuales de síndrome cardiopulmonar por hantavirus, de los cuales fallecen 3 pacientes. ¿Cuál es la tasa de letalidad y cuál es la tasa de mortalidad específica por hantavirus en esa región?',
+        options: [
+          'Letalidad = 0,6 por 100.000 hab; Mortalidad específica = 30%.',
+          'Letalidad = 30% (3/10 enfermos); Mortalidad específica = 0,6 por 100.000 habitantes (3/500.000).',
+          'Ambas equivalen a 30%.',
+          'Letalidad = 30%; Mortalidad específica = 2 por 100.000 habitantes.'
+        ],
+        correct: 1,
+        explain: 'Letalidad = Muertes por X / Casos enfermos de X = 3/10 = 30% (mide gravedad). Mortalidad específica = Muertes por X / Población total = 3/500.000 = 0,6 por 100.000 habitantes (mide impacto poblacional).',
+        errEscenario: '10 casos y 3 muertes por Hanta en region de 500.000 habitantes',
+        errPerla: 'Letalidad = muertes/enfermos (%); Mortalidad especifica = muertes/poblacion total (x100.000)'
+      },
+      {
+        id: 3, tag: 'LECTURA',
+        stem: 'La introducción de una nueva terapia dirigida para una enfermedad crónica incurable logra duplicar la sobrevida promedio de los pacientes (de 5 a 10 años), sin modificar el número de casos nuevos anuales ni lograr curación definitiva. ¿Qué sucederá en los próximos años con la incidencia y la prevalencia de esta enfermedad?',
+        options: [
+          'Disminuirán tanto la incidencia como la prevalencia.',
+          'La incidencia se mantendrá estable y la prevalencia aumentará.',
+          'La incidencia aumentará y la prevalencia disminuirá.',
+          'Ambas se mantendrán sin cambios.'
+        ],
+        correct: 1,
+        explain: 'Según Prevalencia ≈ Incidencia × Duración, si un tratamiento prolonga la sobrevida (↑ Duración) sin prevenir nuevos casos (Incidencia estable) ni curar la patología, los enfermos se acumulan y la Prevalencia AUMENTA.',
+        errEscenario: 'Nueva terapia duplica sobrevida en enfermedad cronica sin prevenir nuevos casos ni curar',
+        errPerla: 'P ≈ I x D: prolongar sobrevida sin curar aumenta la Prevalencia manteniendo la Incidencia estable'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'El MINSAL desea priorizar financiamiento para problemas de salud que generan gran discapacidad prolongada en población joven y adulta en Chile (como trastornos depresivos, lumbago crónico y migraña), los cuales provocan pocas defunciones directas. ¿Qué indicador sanitario refleja mejor esta carga global?',
+        options: [
+          'Tasa Bruta de Mortalidad (TBM).',
+          'Años de Vida Potencialmente Perdidos (AVPP).',
+          'Años de Vida Ajustados por Discapacidad (AVISA / DALYs).',
+          'Índice de Swaroop-Uemura.'
+        ],
+        correct: 2,
+        explain: 'Los AVPP solo contabilizan mortalidad prematura (ignoran patologías que no matan). En cambio, AVISA (DALYs) = AVPP + AVD (años vividos con discapacidad), capturando la enorme carga de salud mental y patología musculoesquelética.',
+        errEscenario: 'Priorizar patologias de alta discapacidad y baja letalidad (depresion, lumbago, migrana)',
+        errPerla: 'AVPP mide solo muerte prematura; AVISA (DALYs) = AVPP + AVD (incluye discapacidad)'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Respecto a los indicadores vitales y la situación demográfica actual de Chile (INE/DEIS y Censo 2024), ¿cuál afirmación es CORRECTA?',
+        options: [
+          'La Razón de Mortalidad Materna usa como denominador el total de mujeres en edad fértil (15–49 años) por 1.000.',
+          'La Tasa Global de Fecundidad en Chile supera el nivel de reemplazo (2,1) y su pirámide es progresiva.',
+          'La Tasa de Mortalidad Infantil chilena (~5,8–6,6‰ NV) se concentra mayoritariamente (~75%) en el período neonatal, y la población ≥60 años (19,8%) ya supera a los menores de 15 años.',
+          'La primera causa de muerte en Chile siguen siendo las enfermedades infecciosas respiratorias y diarreicas.'
+        ],
+        correct: 2,
+        explain: 'En Chile la TMI (~5,8–6,6‰ NV) se concentra ~75% en el componente neonatal, el Censo 2024 confirmó que ≥60 años (19,8%) supera a <15 años (17,7%) con pirámide regresiva y TGF ~1,0 (bajo 2,1), la RMM divide por 100.000 NV y lideran las ENT (circulatorio y tumores).',
+        errEscenario: 'Caracterizacion demografica actual de Chile (Censo 2024 / DEIS / TMI / RMM)',
+        errPerla: 'Chile actual: piramide regresiva, TGF ~1,0 (<2,1), >=60a > <15a, TMI ~5,9‰ (~75% neonatal), RMM /100.000 NV, lideran ENT'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Salud Publica" --subtema "SP-08 Demografia e Indicadores Chile" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio SP-08" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "SP-08";
+  var SHEET_TITLE = "Demografia indicadores sanitarios y transicion epidemiologica Chile";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

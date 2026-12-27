@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="SP-06" />
+  <meta name="eunacom-area" content="Salud Pública" />
+  <meta name="eunacom-folder" content="Salud Pública" />
+  <meta name="eunacom-subtitle" content="Error Aleatorio vs Sistemático · Selección (Berkson, Trabajador Sano, Atrición, Neyman) · Información (Recall, Observador, Hawthorne) · Confusión (3 criterios y control) vs Modificación de Efecto" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>SP-06 · Sesgos Epidemiológicos, Confusión y Modificación de Efecto — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="number"], select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">SP-06 · Imp 6</span>
+            <h1>Sesgos Epidemiológicos, Confusión y Modificación de Efecto</h1>
+            <span class="pill pill-round tint-success txt-success">Simulador Confusión vs Interacción</span>
+          </div>
+          <div class="subtitle">Error Aleatorio vs Sistemático · Selección (Berkson, Trabajador Sano, Atrición, Neyman) · Información (Recall, Observador, Hawthorne) · Confusión vs Interacción</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">Clínica/MBE</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Error y Sesgos de Selección</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Sesgos de Información</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Confusión vs Interacción</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Simulador + Clasificador</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ Trampas Sesgos / EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto ganador EUNACOM:</strong> Toda desviación en un estudio epidemiológico pertenece a uno de 3 mundos: (1) <strong>Error aleatorio</strong> (azar → se reduce aumentando <code>n</code>), (2) <strong>Sesgo o error sistemático</strong> (selección o información → <strong>NO mejora aumentando <code>n</code></strong>; destruye validez interna) o (3) <strong>Tercera variable</strong>: si mezcla efectos con estratos homogéneos es <strong>Confusión</strong> (se controla/ajusta); si cambia el efecto real entre estratos es <strong>Modificación de efecto / Interacción</strong> (NO es sesgo → se reporta por separado!).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números, criterios y definiciones de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Error Aleatorio vs Sesgo</div>
+            <div class="stat-val txt-primary">Azar: <span class="cloze">↑ n lo corrige</span></div>
+            <div class="txt-xs txt-muted">Sesgo: <span class="cloze">↑ n NO lo corrige</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Selección Hospitalaria</div>
+            <div class="stat-val txt-warning"><span class="cloze">Sesgo de Berkson</span></div>
+            <div class="txt-xs txt-muted">Clásico en <span class="cloze">casos y controles hospitalarios</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Salud Ocupacional</div>
+            <div class="stat-val txt-primary"><span class="cloze">Trabajador Sano</span></div>
+            <div class="txt-xs txt-muted">Subestima riesgo vs población general</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Sesgo de Información #1</div>
+            <div class="stat-val txt-error"><span class="cloze">Recall (Recuerdo)</span></div>
+            <div class="txt-xs txt-muted">Casos recuerdan más exposiciones pasadas</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Efecto de Ser Observado</div>
+            <div class="stat-val txt-warning"><span class="cloze">Efecto Hawthorne</span></div>
+            <div class="txt-xs txt-muted">Sujetos cambian conducta al saberse medidos</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Criterio Empírico Confusión</div>
+            <div class="stat-val txt-primary">Cambio <span class="cloze">&gt;10%</span> crudo vs aj.</div>
+            <div class="txt-xs txt-muted">Estratos homogéneos · <span class="cloze">NO en vía causal</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Confusores Desconocidos</div>
+            <div class="stat-val txt-success"><span class="cloze">Solo Aleatorización</span></div>
+            <div class="txt-xs txt-muted">Regresión/estratif. solo controla medidos</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Modificación de Efecto</div>
+            <div class="stat-val txt-success"><span class="cloze">Reportar por estratos</span></div>
+            <div class="txt-xs txt-muted">Fenómeno biológico real · <span class="cloze">NO eliminar</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo en 5 pasos para clasificar cualquier error en una pregunta EUNACOM</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>¿El problema es imprecisión (IC 95% muy ancho) por muestra pequeña?</strong> → <strong>Error Aleatorio</strong> (se soluciona aumentando <code>n</code>). Si desvía sistemáticamente la estimación → sigue al paso 2.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>¿El problema ocurrió al ELEGIR o RETENER participantes?</strong> (controles hospitalarios, voluntarios, trabajadores activos, pérdidas de seguimiento &gt;20%, casos prevalentes) → <strong>Sesgo de Selección</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>¿El problema ocurrió al MEDIR o PREGUNTAR la exposición/desenlace?</strong> (memoria desigual, falta de ciego, instrumento descalibrado, cambiar conducta al ser observado) → <strong>Sesgo de Información</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>¿Interviene una TERCERA variable? Revisa primero la vía causal:</strong> Si la variable está en la cadena fisiopatológica intermedia (ej. <em>Obesidad → HTA → ACV</em>), es un <strong>Mediador</strong> (NO confusor, NO ajustar!).</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Estratifica por la tercera variable:</strong> ¿Los estratos dan RR/OR <strong>similares entre sí</strong> pero distintos (&gt;10%) al crudo? → <strong>Confusión</strong> (ajustar). ¿Los estratos dan RR/OR <strong>claramente distintos entre sí</strong>? → <strong>Modificación de efecto / Interacción</strong> (reportar separados!).</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Aumentar el <code>n</code> NUNCA arregla un sesgo:</strong> Solo te da un resultado sesgado con un IC 95% más estrecho (precisamente equivocado!).</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Sesgo de información NO diferencial:</strong> Cuando el error de medición ocurre por igual en expuestos y no expuestos (o casos y controles), casi siempre <strong>sesga hacia el valor nulo (RR/OR → 1)</strong>, subestimando el efecto real.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Confundir Interacción con Confusión:</strong> En modificación de efecto (ej. ACO + tabaquismo en trombosis), ajustar con un promedio global <em>oculta</em> un hallazgo clínico vital; debes <strong>reportar el efecto en cada estrato</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Validez Interna vs Externa:</strong> La <strong>interna</strong> (ausencia de sesgos/confusión en el estudio) es prerrequisito obligatorio de la <strong>externa</strong> (generalizabilidad a otros pacientes). Sin validez interna, la externa no vale nada!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ERROR Y SESGOS DE SELECCIÓN ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Error Aleatorio vs Error Sistemático (Validez y Precisión)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Error Aleatorio (Azar)</div>
+            <ul>
+              <li>Afecta la <strong><span class="cloze">precisión / confiabilidad</span></strong> (dispersión alrededor del valor real).</li>
+              <li>Se cuantifica mediante el <strong>valor p</strong> y el ancho del <strong>IC 95%</strong>.</li>
+              <li><strong>Control:</strong> <strong><span class="cloze">Aumentar tamaño muestral (n)</span></strong> y mediciones repetidas/estandarizadas.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Error Sistemático (Sesgo)</div>
+            <ul>
+              <li>Afecta la <strong><span class="cloze">validez interna (exactitud)</span></strong>: desvía sistemáticamente el estimador en una dirección.</li>
+              <li><strong>NO se corrige aumentando <code>n</code></strong> ni con pruebas estadísticas post-hoc (a diferencia de la confusión!).</li>
+              <li><strong>Control:</strong> Exclusivamente con <strong>diseño y ejecución rigurosos</strong> (aleatorización, ciego, seguimiento completo, definiciones objetivas).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Catálogo Completo de Sesgos de Selección (Quién Entra o Permanece)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sesgo de Selección</th><th>Mecanismo Exacto</th><th>Diseño Típico</th><th>Cómo Prevenirlo</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Berkson (Admisión hospitalaria)</strong></td>
+                <td>Pacientes hospitalizados tienen distinta probabilidad de ingreso según combinen exposición y enfermedad, creando asociaciones espurias.</td>
+                <td><strong><span class="cloze">Casos y controles hospitalarios</span></strong></td>
+                <td>Usar controles poblacionales o múltiples patologías de ingreso no relacionadas a la exposición.</td>
+              </tr>
+              <tr>
+                <td><strong>Trabajador Sano (Healthy Worker)</strong></td>
+                <td>Quienes trabajan activamente tienen menor morbimortalidad basal que la población general (que incluye enfermos/discapacitados).</td>
+                <td><strong>Cohortes ocupacionales</strong></td>
+                <td>Comparar contra otra cohorte de <strong>trabajadores no expuestos</strong> (no contra población general).</td>
+              </tr>
+              <tr>
+                <td><strong>Atrición / Desgaste (Pérdidas)</strong></td>
+                <td>Abandonos o pérdidas de seguimiento ocurren de forma diferencial entre grupos (ej. por RAM o empeoramiento).</td>
+                <td><strong><span class="cloze">Cohorte y ECA</span></strong></td>
+                <td>Seguimiento activo (&lt;10–20% pérdidas) y análisis por <strong>Intención de Tratar (ITT)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Neyman (Prevalencia-Incidencia)</strong></td>
+                <td>Incluir solo casos prevalentes excluye a quienes fallecieron rápido o se curaron pronto → sobrerrepresenta casos de larga sobrevida.</td>
+                <td><strong><span class="cloze">Transversal</span></strong> y C-C prevalentes</td>
+                <td>Usar exclusivamente <strong>casos incidentes (nuevos)</strong> en casos y controles.</td>
+              </tr>
+              <tr>
+                <td><strong>Autoselección / Voluntarios</strong></td>
+                <td>Quienes aceptan participar suelen tener estilos de vida más saludables y mayor adherencia que los no respondedores.</td>
+                <td>Encuestas, screening, cohortes</td>
+                <td>Muestreo probabilístico con alta tasa de respuesta y análisis de no respondedores.</td>
+              </tr>
+              <tr>
+                <td><strong>Sesgo de Espectro</strong></td>
+                <td>Evaluar una prueba diagnóstica solo en enfermos graves terciarios y controles súper sanos infla falsamente S y E.</td>
+                <td>Estudios de pruebas diagnósticas</td>
+                <td>Reclutar pacientes consecutivos representativos del escenario clínico real (APS/urgencia).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SESGOS DE INFORMACIÓN ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Clasificación Errónea: No Diferencial vs Diferencial (Clave MBE)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Sesgo de Información NO Diferencial</div>
+            <ul>
+              <li>El error al medir ocurre en la <strong>misma magnitud</strong> en ambos grupos (ej. esfigmomanómetro descalibrado usado por igual en expuestos y no expuestos).</li>
+              <li><strong>Dirección del sesgo:</strong> Diluye la asociación <strong><span class="cloze">hacia el valor nulo (RR/OR → 1)</span></strong> → tiende a subestimar efectos reales (aumenta error tipo II).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Sesgo de Información DIFERENCIAL</div>
+            <ul>
+              <li>La exactitud de la medición <strong>difiere según el estatus</strong> de enfermedad o exposición (ej. entrevistador insiste más en casos).</li>
+              <li><strong>Dirección del sesgo:</strong> Impredecible — puede <strong><span class="cloze">sobreestimar o subestimar</span></strong> la asociación (incluso crear asociaciones falsas).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Catálogo de Sesgos de Información / Medición y Control</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sesgo de Información</th><th>Escenario Clásico EUNACOM</th><th>Control Principal</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Recuerdo (Recall Bias)</strong></td><td>Madres de RN con malformación recuerdan mucho mejor fármacos tomados en el embarazo que madres de RN sanos (<strong>Casos y Controles</strong>).</td><td>Registros objetivos previos (fichas/recetas), controles con otra patología, <strong>cohorte</strong>.</td></tr>
+              <tr><td><strong>Observador / Entrevistador</strong></td><td>Médico que sabe qué paciente recibió el fármaco busca con más rigor mejoría o RAM.</td><td><strong><span class="cloze">Doble ciego</span></strong>, cuestionarios estructurados y desenlaces objetivos (mortalidad).</td></tr>
+              <tr><td><strong>Efecto Hawthorne</strong></td><td>Trabajadores lavan mejor sus manos o pacientes cumplen más dieta solo porque saben que están siendo observados.</td><td>Grupo control igualmente observado, ciego y mediciones no intrusivas.</td></tr>
+              <tr><td><strong>Efecto Pigmalión / Rosenthal</strong></td><td>Las expectativas del investigador influyen inconscientemente en el rendimiento del sujeto.</td><td>Enmascaramiento del evaluador y estandarización.</td></tr>
+              <tr><td><strong>Deseabilidad Social / Reporte</strong></td><td>Subreporte de consumo de alcohol, drogas o conductas sexuales en entrevista cara a cara.</td><td>Encuestas anónimas autoadministradas o biomarcadores objetivos.</td></tr>
+              <tr><td><strong>Vigilancia / Detección</strong></td><td>Pacientes expuestos (ej. usuarias de TRH) consultan más al médico y se les diagnostica más cáncer asintomático.</td><td>Protocolo de tamizaje/evaluación idéntico en ambos grupos.</td></tr>
+              <tr><td><strong>Sesgo de Publicación</strong></td><td>Revistas publican preferentemente estudios con <em>p</em> &lt;0,05 → sobreestima eficacia en RS.</td><td>Buscar literatura gris/registros (ClinicalTrials.gov) y evaluar <strong><span class="cloze">Funnel Plot</span></strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CONFUSIÓN VS INTERACCIÓN ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Variable Confusora: Los 3 Criterios Obligatorios y Control</div>
+        <div class="box-tint tint-warning" style="margin-bottom:8px;">
+          <strong>Ejemplo clásico (Café → Cáncer de Pulmón; Confusor = Tabaquismo):</strong> (1) Los bebedores de café fuman más (<strong>asociado a exposición</strong>); (2) Fumar causa cáncer de pulmón independientemente del café (<strong>FR del desenlace</strong>); (3) Fumar <strong>NO está en la vía causal</strong> entre tomar café y cáncer de pulmón. Al ajustar por tabaco, la asociación café-cáncer desaparece (RR crudo 2,1 → RR ajustado 1,0).
+        </div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Control en Fase de DISEÑO (Antes de recolectar)</div>
+            <ul>
+              <li><strong><span class="cloze">Aleatorización</span> (ECA):</strong> ÚNICO método que controla confusores <strong>conocidos Y desconocidos</strong>.</li>
+              <li><strong>Restricción:</strong> Incluir solo un nivel del confusor (ej. solo no fumadores). Simple y efectivo, pero <strong>reduce validez externa</strong> y tamaño muestral.</li>
+              <li><strong>Emparejamiento (Matching):</strong> Seleccionar controles con igual edad/sexo que los casos. Desventaja: ya no puedes evaluar la variable emparejada como factor de riesgo (y exige análisis pareado).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Control en Fase de ANÁLISIS (Solo confusores MEDIDOS)</div>
+            <ul>
+              <li><strong><span class="cloze">Estratificación (Mantel-Haenszel)</span>:</strong> Calcula RR/OR en cada estrato y luego un estimado ponderado ajustado (revela a la vez si hay interacción!).</li>
+              <li><strong>Regresión Multivariable:</strong> Lineal (continua), Logística (binaria → OR ajustado) o Cox (sobrevida → HR ajustado). Permite ajustar múltiples confusores a la vez.</li>
+              <li><strong>Estandarización de tasas:</strong> Elimina confusión por edad al comparar poblaciones (ver SP-08).</li>
+              <li><strong>Paradoja de Simpson:</strong> Confusión extrema donde la dirección de la asociación se <em>invierte</em> al estratificar!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Confusión vs Modificación de Efecto (Interacción) vs Mediador</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Característica</th><th>Confusión (Confounding)</th><th>Modificación de Efecto (Interacción)</th><th>Variable Mediadora</th></tr></thead>
+            <tbody>
+              <tr><td><strong>¿Qué es?</strong></td><td>Mezcla distorsionadora de efectos por una 3ª variable.</td><td><strong><span class="cloze">Fenómeno biológico real</span></strong>: el efecto de E sobre D depende del nivel de Z.</td><td>Paso intermedio dentro de la vía causal (<code>E → M → D</code>).</td></tr>
+              <tr><td><strong>Estratos (Z+ vs Z−)</strong></td><td><strong>Homogéneos</strong> entre sí, pero distintos (&gt;10%) al estimado crudo.</td><td><strong><span class="cloze">Heterogéneos</span></strong> entre sí (ej. RR 1,2 en Z− vs RR 6,0 en Z+).</td><td>Ajustar por M anula falsamente el efecto real de E.</td></tr>
+              <tr><td><strong>Conducta Correcta</strong></td><td><strong><span class="cloze">Controlar / Ajustar</span></strong> (aleatorizar, estratificar MH, regresión).</td><td><strong><span class="cloze">NO eliminar ni promediar: REPORTAR POR ESTRATOS</span></strong>!</td><td><strong>NO ajustar</strong> (sobreajuste); analizar como mecanismo causal.</td></tr>
+              <tr><td><strong>Ejemplo Clínico</strong></td><td>Café → Ca pulmón (confundido por Tabaco).</td><td>Asbesto × Tabaco en Ca pulmón; ACO × Tabaco &gt;35 a en trombosis.</td><td>Obesidad → HTA → ACV (HTA es mediador, no confusor).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SIMULADOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Simulador: ¿Confusión o Modificación de Efecto (Interacción)?</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="preset-btn" data-c="2.2" data-s1="1.05" data-s2="1.02">Ejemplo 1: Café/Tabaco (Confusión)</button>
+          <button type="button" class="preset-btn" data-c="3.1" data-s1="1.15" data-s2="7.40">Ejemplo 2: ACO/Tabaco (Interacción)</button>
+          <button type="button" class="preset-btn" data-c="2.4" data-s1="2.35" data-s2="2.45">Ejemplo 3: Sin Confusión ni Interacción</button>
+        </div>
+        <div class="grid grid-3 txt-xs">
+          <div><label class="fw-semi">RR u OR Crudo (sin ajustar)</label><input type="number" id="mCrude" step="0.05" min="0.1" value="2.2" /></div>
+          <div><label class="fw-semi">RR u OR en Estrato Z = NO</label><input type="number" id="mS1" step="0.05" min="0.1" value="1.05" /></div>
+          <div><label class="fw-semi">RR u OR en Estrato Z = SÍ</label><input type="number" id="mS2" step="0.05" min="0.1" value="1.02" /></div>
+        </div>
+        <div id="outConf" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">🔎 Clasificador Rápido de Escenarios de Sesgo EUNACOM</div>
+        <div class="txt-xs">
+          <label class="fw-semi">Selecciona el problema observado en el estudio:</label>
+          <select id="biasScene">
+            <option value="berkson">Controles elegidos en sala de hospitalización de medicina interna</option>
+            <option value="worker">Tasa de mortalidad de mineros comparada contra población general de Chile</option>
+            <option value="recall">Pacientes con melanoma recuerdan mejor quemaduras solares infantiles que controles sanos</option>
+            <option value="hawthorne">Tasa de lavado de manos en UCI sube de 40% a 85% durante semana de auditoría visible</option>
+            <option value="attrition">32% de la rama fármaco abandona el ECA por náuseas y es excluido del análisis</option>
+            <option value="neyman">Estudio transversal de IAM incluye solo sobrevivientes ambulatorios y pierde muertes súbitas</option>
+            <option value="nondiff">Balanza con error aleatorio de ±2 kg usada por igual en expuestos y no expuestos</option>
+          </select>
+        </div>
+        <div id="outBias" class="box-tint tint-warning stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: TRAMPAS SESGOS / EUNACOM ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Trampas Frecuentes vs Regla Exacta MBE / EUNACOM</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concepto</th><th class="only-uc">Error / Trampa Habitual</th><th class="only-eunacom">Regla Exacta MBE / EUNACOM</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Aumentar tamaño muestral (n)</strong></td><td class="only-uc">Pensar que reclutar más pacientes elimina un sesgo de selección o recuerdo.</td><td class="only-eunacom">Aumentar <code>n</code> solo reduce el <strong>error aleatorio</strong> (estrecha IC 95%); <strong>NUNCA corrige un sesgo sistemático</strong>.</td></tr>
+              <tr><td><strong>Confusión vs Interacción</strong></td><td class="only-uc">Tratar la modificación de efecto como un sesgo y reportar un único RR ajustado.</td><td class="only-eunacom"><strong>Confusión</strong> se ajusta/controla (estratos homogéneos ≠ crudo); <strong>Interacción</strong> es un hallazgo real → <strong>reportar por estratos</strong>.</td></tr>
+              <tr><td><strong>Confusor vs Mediador</strong></td><td class="only-uc">Ajustar en la regresión por una variable que es consecuencia de la exposición.</td><td class="only-eunacom">Un confusor <strong>NO debe estar en la vía causal</strong>; ajustar un <strong>mediador</strong> (ej. HTA en Obesidad→ACV) borra falsamente el efecto real.</td></tr>
+              <tr><td><strong>Aleatorización vs Regresión</strong></td><td class="only-uc">Creer que el análisis multivariable controla igual de bien que la aleatorización.</td><td class="only-eunacom">La <strong>regresión/estratificación</strong> solo ajusta confusores <em>medidos</em>; solo la <strong>aleatorización</strong> controla confusores <strong>conocidos y desconocidos</strong>.</td></tr>
+              <tr><td><strong>Error de Medición No Diferencial</strong></td><td class="only-uc">Asumir que un error igual en ambos grupos crea asociaciones falsamente positivas.</td><td class="only-eunacom">La clasificación errónea <strong>no diferencial</strong> casi siempre sesga <strong>hacia el valor nulo (RR/OR → 1)</strong>, subestimando el efecto.</td></tr>
+              <tr><td><strong>Berkson vs Trabajador Sano vs Neyman</strong></td><td class="only-uc">Clasificarlos como sesgos de información o confusión.</td><td class="only-eunacom">Los tres son <strong>sesgos de SELECCIÓN</strong>: Berkson (controles hospitalarios), Trabajador Sano (ocupacional vs pob. gral), Neyman (casos prevalentes).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (SP-06 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function evalConf() {
+      const c = Math.max(0.05, Number(document.getElementById('mCrude').value) || 1);
+      const s1 = Math.max(0.05, Number(document.getElementById('mS1').value) || 1);
+      const s2 = Math.max(0.05, Number(document.getElementById('mS2').value) || 1);
+      const ratioStrata = Math.max(s1, s2) / Math.min(s1, s2);
+      const avgStrata = (s1 + s2) / 2;
+      const pctDiff = Math.abs((c - avgStrata) / avgStrata) * 100;
+      const out = document.getElementById('outConf');
+      if (ratioStrata >= 1.5) {
+        out.className = 'box-tint tint-warning stack-sm txt-xs';
+        out.innerHTML = `<div class="fw-bold txt-warning">⚡ MODIFICACIÓN DE EFECTO (INTERACCIÓN)</div>
+          <div>Los estratos difieren marcadamente entre sí (<code>${s1.toFixed(2)}</code> vs <code>${s2.toFixed(2)}</code>, razón ${ratioStrata.toFixed(2)}×).</div>
+          <div><strong>Conducta obligatoria:</strong> NO es un sesgo; es un fenómeno biológico real. <strong>NO promediar en un único RR ajustado — reportar los resultados separados por estrato!</strong></div>`;
+      } else if (pctDiff > 10) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="fw-bold txt-error">🎯 CONFUSIÓN PURA (Cambio ${pctDiff.toFixed(1)}% &gt;10%)</div>
+          <div>Los estratos son homogéneos entre sí (<code>${s1.toFixed(2)}</code> y <code>${s2.toFixed(2)}</code>), pero el estimado crudo (<code>${c.toFixed(2)}</code>) difiere en ${pctDiff.toFixed(1)}% del ajustado (~<code>${avgStrata.toFixed(2)}</code>).</div>
+          <div><strong>Conducta obligatoria:</strong> Controlar y reportar el <strong>estimado ajustado</strong> (Mantel-Haenszel o regresión multivariable), siempre verificando que Z no esté en la vía causal.</div>`;
+      } else {
+        out.className = 'box-tint tint-success stack-sm txt-xs';
+        out.innerHTML = `<div class="fw-bold txt-success">✓ SIN CONFUSIÓN NI INTERACCIÓN RELEVANTE</div>
+          <div>Estratos homogéneos (<code>${s1.toFixed(2)}</code> y <code>${s2.toFixed(2)}</code>) y diferencia frente al crudo (${pctDiff.toFixed(1)}%) ≤10%. El estimado crudo es válido respecto a Z.</div>`;
+      }
+    }
+    ['mCrude', 'mS1', 'mS2'].forEach(id => document.getElementById(id).addEventListener('input', evalConf));
+    document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('mCrude').value = b.dataset.c;
+      document.getElementById('mS1').value = b.dataset.s1;
+      document.getElementById('mS2').value = b.dataset.s2;
+      evalConf();
+    }));
+    evalConf();
+
+    const BIAS_MAP = {
+      berkson: { kind: 'Sesgo de SELECCIÓN — Sesgo de Berkson', why: 'Las tasas de hospitalización difieren entre expuestos y no expuestos; la relación en hospitalizados no refleja la de la comunidad.', fix: 'Usar controles poblacionales o múltiples diagnósticos de ingreso independientes de la exposición.' },
+      worker: { kind: 'Sesgo de SELECCIÓN — Efecto del Trabajador Sano', why: 'Los trabajadores activos son basalmente más sanos que la población general → subestima el riesgo laboral (RME artificialmente <100).', fix: 'Comparar contra una cohorte interna de trabajadores no expuestos.' },
+      recall: { kind: 'Sesgo de INFORMACIÓN (Diferencial) — Sesgo de Recuerdo (Recall)', why: 'Quienes padecen el desenlace rumian y recuerdan con más detalle exposiciones pasadas que los controles sanos.', fix: 'Usar registros médicos/recetas previos al desenlace o diseño de cohorte.' },
+      hawthorne: { kind: 'Sesgo de INFORMACIÓN — Efecto Hawthorne', why: 'Los participantes alteran su comportamiento habitual por saberse observados/evaluados.', fix: 'Mantener igual observación en grupo control, enmascaramiento o auditoría no intrusiva.' },
+      attrition: { kind: 'Sesgo de SELECCIÓN — Sesgo de Desgaste / Atrición', why: 'Pérdidas diferenciales (>20%) destruyen el balance logrado por la aleatorización.', fix: 'Seguimiento riguroso y análisis obligatorio por Intención de Tratar (ITT).' },
+      neyman: { kind: 'Sesgo de SELECCIÓN — Sesgo de Neyman (Supervivencia / Prevalencia-Incidencia)', why: 'Los casos rápidamente fatales mueren antes del corte transversal y no alcanzan a ser encuestados.', fix: 'Reclutar solo casos incidentes (nuevos) en vez de casos prevalentes.' },
+      nondiff: { kind: 'Sesgo de INFORMACIÓN — Clasificación Errónea NO Diferencial', why: 'El instrumento impreciso afecta por igual a ambos grupos → diluye la diferencia hacia el valor nulo (RR/OR → 1).', fix: 'Calibrar instrumentos y estandarizar mediciones (aumentar n no elimina el sesgo de atenuación!).' }
+    };
+    function renderBias() {
+      const b = BIAS_MAP[document.getElementById('biasScene').value];
+      document.getElementById('outBias').innerHTML = `<div class="fw-bold txt-warning">${b.kind}</div><div><strong>Mecanismo:</strong> ${b.why}</div><div><strong>Control:</strong> ${b.fix}</div>`;
+    }
+    document.getElementById('biasScene').addEventListener('change', renderBias);
+    renderBias();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CONFUNDI_DX',
+        stem: 'Un estudio de cohorte evalúa la asociación entre uso de anticonceptivos orales (ACO) e infarto agudo de miocardio (IAM), obteniendo un RR crudo de 2,8 (IC 95%: 1,9–4,1). Al estratificar por tabaquismo, el RR es de 1,1 (IC 95%: 0,8–1,5) en no fumadoras y de 6,4 (IC 95%: 4,2–9,8) en fumadoras. ¿Qué fenómeno existe y cuál es la conducta correcta?',
+        options: [
+          'Confusión pura por tabaquismo; debe reportarse un único RR ajustado de Mantel-Haenszel.',
+          'Modificación de efecto (interacción); debe reportarse el RR por separado para fumadoras y no fumadoras.',
+          'Sesgo de recuerdo; debe aumentarse el tamaño muestral.',
+          'Sesgo de Berkson; deben excluirse las fumadoras del estudio.'
+        ],
+        correct: 1,
+        explain: 'Los RR difieren marcadamente entre estratos (1,1 vs 6,4): el efecto de los ACO sobre el IAM se modifica según el estatus tabáquico (interacción sinérgica). No es un sesgo → debe describirse y reportarse estratificado, nunca ocultado en un solo valor promedio.',
+        errEscenario: 'ACO e IAM: RR 1,1 en no fumadoras vs RR 6,4 en fumadoras al estratificar',
+        errPerla: 'Estratos heterogeneos = Modificacion de efecto (interaccion) -> NO ajustar/promediar, REPORTAR POR ESTRATOS'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'En un estudio de casos y controles sobre factores de riesgo de cáncer gástrico, los casos provienen del servicio de gastroenterología de un hospital y los controles se eligen entre pacientes hospitalizados por fracturas y EPOC del mismo hospital. ¿Qué sesgo amenaza principalmente la validez interna de este estudio?',
+        options: [
+          'Sesgo de Berkson (sesgo de selección por admisión hospitalaria).',
+          'Efecto Hawthorne.',
+          'Error aleatorio tipo II.',
+          'Sesgo de tiempo de adelanto (lead-time).'
+        ],
+        correct: 0,
+        explain: 'Elegir controles hospitalizados (especialmente con patologías como EPOC asociadas a tabaquismo/exposiciones comunes) distorsiona las tasas de exposición respecto a la población fuente: es el clásico sesgo de selección de Berkson.',
+        errEscenario: 'Casos y controles usando controles hospitalizados por EPOC y fracturas',
+        errPerla: 'Controles hospitalarios en casos y controles -> Sesgo de seleccion de Berkson'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un estudio observacional busca evaluar si el índice de masa corporal elevado (obesidad) aumenta el riesgo de accidente cerebrovascular (ACV). Un colega sugiere incluir "hipertensión arterial" como variable de ajuste en el modelo de regresión porque está asociada a obesidad y a ACV. ¿Por qué NO corresponde tratar la HTA como confusor clásico en esta pregunta?',
+        options: [
+          'Porque la HTA no es factor de riesgo de ACV.',
+          'Porque la HTA está en la vía causal intermedia entre obesidad y ACV (es una variable mediadora, no un confusor).',
+          'Porque los modelos de regresión logística no permiten variables clínicas.',
+          'Porque la HTA solo produce sesgo de información no diferencial.'
+        ],
+        correct: 1,
+        explain: 'El 3er criterio obligatorio de un confusor es NO pertenecer a la vía causal entre exposición y desenlace. Como la obesidad causa ACV en gran parte produciendo HTA (Obesidad → HTA → ACV), la HTA es un mediador y ajustarla borraría falsamente el efecto total de la obesidad.',
+        errEscenario: 'Ajustar por HTA al estudiar el efecto total de la obesidad sobre ACV',
+        errPerla: 'Un confusor NO puede estar en la via causal intermedia; si lo esta es un Mediador y NO debe ajustarse'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Un equipo realiza un estudio de casos y controles con 100 casos y 100 controles, pero detecta un marcado sesgo de recuerdo en las entrevistas. Deciden cuadruplicar el tamaño muestral a 400 casos y 400 controles manteniendo exactamente el mismo cuestionario. ¿Qué lograrán con esta medida?',
+        options: [
+          'Eliminarán el sesgo de recuerdo gracias a la ley de los grandes números.',
+          'Reducirán el error aleatorio (IC 95% más estrecho), pero el sesgo de recuerdo permanecerá intacto.',
+          'Transformarán el sesgo diferencial en no diferencial.',
+          'Controlarán los confusores desconocidos.'
+        ],
+        correct: 1,
+        explain: 'Aumentar el tamaño muestral (n) únicamente reduce el error aleatorio (aumenta precisión y estrecha el IC 95%), pero jamás corrige un error sistemático (sesgo de recuerdo). Solo se logra una estimación sesgada más precisa.',
+        errEscenario: 'Cuadruplicar n para intentar corregir sesgo de recuerdo en casos y controles',
+        errPerla: 'Aumentar n corrige SOLO error aleatorio (precision); NUNCA corrige sesgos sistematicos (validez interna)'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'En una cohorte ocupacional se compara la tasa de mortalidad cardiovascular de 5.000 trabajadores activos de una planta química contra la tasa de mortalidad cardiovascular de la población general chilena de igual edad, encontrando un RR de 0,72 (aparente efecto protector del químico). ¿Qué sesgo explica mejor este resultado?',
+        options: [
+          'Sesgo de recuerdo (recall bias).',
+          'Efecto del trabajador sano (sesgo de selección).',
+          'Sesgo de Neyman.',
+          'Sesgo de publicación.'
+        ],
+        correct: 1,
+        explain: 'Las personas activas laboralmente tienen mejor estado de salud basal que la población general (que incluye personas gravemente enfermas o inactivas laboralmente). Compararlos genera el efecto del trabajador sano, subestimando riesgos laborales.',
+        errEscenario: 'Trabajadores de planta quimica con menor mortalidad que poblacion general (RR 0,72)',
+        errPerla: 'Efecto del trabajador sano (sesgo de seleccion): comparar trabajadores activos contra poblacion general subestima riesgos laborales'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Salud Publica" --subtema "SP-06 Sesgos Confusion e Interaccion" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio SP-06" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "SP-06";
+  var SHEET_TITLE = "Sesgos epidemiologicos confusion y modificacion de efecto";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
