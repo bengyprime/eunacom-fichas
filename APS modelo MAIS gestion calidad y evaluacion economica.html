@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="SP-09" />
+  <meta name="eunacom-area" content="Salud Pública" />
+  <meta name="eunacom-folder" content="Salud Pública" />
+  <meta name="eunacom-subtitle" content="APS Per Cápita 2026 · Modelo MAIS &amp; ECICEP · Determinantes OMS/Lalonde · 5 Niveles Prevención (Cuaternaria) · Calidad/Acreditación/Seguridad · Evaluación Económica (AMC/ACE/ACU/ACB · ICER/QALY)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>SP-09 · APS, Modelo MAIS, Gestión, Calidad y Evaluación Económica — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="number"], select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">SP-09 · Imp 5</span>
+            <h1>APS, Modelo MAIS, Calidad y Evaluación Económica</h1>
+            <span class="pill pill-round tint-success txt-success">Per Cápita 2026 + Calc. ICER</span>
+          </div>
+          <div class="subtitle">Per Cápita APS Ley 19.378 · Determinantes OMS/Lalonde · 5 Niveles Prevención (Cuaternaria) · MAIS/ECICEP · Acreditación &amp; Seguridad · AMC/ACE/ACU/ACB</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">Gestión APS/UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM v3</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 APS, MAIS y Determinantes</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Calidad y Seguridad</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Evaluación Económica</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Calc. Per Cápita &amp; ICER</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ Trampas Gestión / v3</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto ganador EUNACOM v3:</strong> La <strong>APS chilena</strong> opera bajo el modelo <strong>MAIS</strong> (3 principios: centrado en personas, integralidad, continuidad) financiado por <strong>Per Cápita ajustado</strong> (DS N° 29/30 2026: <strong>$12.257</strong> basal + factores de pobreza, ruralidad +20% y personas mayores +$891). En gestión sanitaria domina tres distinciones: <strong>Prevención Cuaternaria</strong> (evitar sobremedicalización), <strong>Autorización SEREMI vs Acreditación SuperSalud</strong> (4ª garantía GES) y los <strong>4 tipos de Evaluación Económica</strong> (AMC, ACE → ICER, ACU → QALY, ACB → dinero).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y pilares de alto rendimiento (APS, Calidad y Economía)</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Per Cápita APS 2026</div>
+            <div class="stat-val txt-primary"><span class="cloze">$12.257</span> / mes</div>
+            <div class="txt-xs txt-muted">+$<span class="cloze">891</span> ≥65a · +<span class="cloze">20%</span> ruralidad</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">3 Principios MAIS</div>
+            <div class="stat-val txt-success"><span class="cloze">Persona · Integral · Continuo</span></div>
+            <div class="txt-xs txt-muted">Operativizado vía <span class="cloze">ECICEP</span> (G0–G3)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Modelo Lalonde (1974)</div>
+            <div class="stat-val txt-warning">Estilos <span class="cloze">43%</span> · Sist. <span class="cloze">11%</span></div>
+            <div class="txt-xs txt-muted">Biología 27% · Ambiente 19%</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Prevención Cuaternaria</div>
+            <div class="stat-val txt-error">Evitar <span class="cloze">iatrogenia</span></div>
+            <div class="txt-xs txt-muted">Frena <span class="cloze">sobrediagnóstico</span> y sobretratamiento</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Calidad Donabedian</div>
+            <div class="stat-val txt-primary"><span class="cloze">Estructura · Proceso · Resultado</span></div>
+            <div class="txt-xs txt-muted">Acreditación GES dura <span class="cloze">3 años</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Seguridad del Paciente</div>
+            <div class="stat-val txt-error">Evento <span class="cloze">Centinela</span> → <span class="cloze">ACR</span></div>
+            <div class="txt-xs txt-muted">Queso suizo (Reason): enfoque <span class="cloze">sistémico</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">ACE vs ACU</div>
+            <div class="stat-val txt-primary">ACE = <span class="cloze">ICER (ΔC/ΔE)</span></div>
+            <div class="txt-xs txt-muted">ACU usa <span class="cloze">AVAC / QALY</span> (1–3 PIB pc)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Plano Costo-Efectividad</div>
+            <div class="stat-val txt-success">SE = <span class="cloze">Dominante</span></div>
+            <div class="txt-xs txt-muted">NO = <span class="cloze">Dominado</span> (más caro y menos eficaz)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo en 5 pasos para preguntas de Gestión, Calidad y Economía</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Clasifica el nivel de prevención mirando el estado del paciente:</strong> Sin FR aún (leyes/entorno) → <strong>Primordial</strong>; con FR sin enfermedad (vacunas/tabaco) → <strong>Primaria</strong>; asintomático con screening (PAP/EMPA) → <strong>Secundaria</strong>; enfermo con secuelas (rehabilitación) → <strong>Terciaria</strong>; evitar daño por exceso médico → <strong>Cuaternaria</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Evalúa el mecanismo de pago por su incentivo económico:</strong> <strong>Per cápita</strong> (APS Chile) incentiva prevención y control de gasto (riesgo: subprestación); <strong>Pago por prestación (Fee-for-service)</strong> incentiva volumen (riesgo: sobreprestación); <strong>GRD</strong> paga por egreso ajustado por complejidad (incentiva eficiencia hospitalaria).</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Diferencia habilitación de calidad en Chile:</strong> Para abrir una clínica se exige <strong>Autorización Sanitaria (SEREMI)</strong>; para otorgar prestaciones GES se exige <strong>Acreditación (Superintendencia de Salud, vigencia 3 años)</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Ante un error clínico grave (ej. cirugía sitio erróneo):</strong> Es un <strong>Evento Centinela</strong> → notificar, proteger al paciente y ejecutar <strong>Análisis Causa Raíz (ACR)</strong> con cultura no punitiva (fallas latentes del sistema).</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Identifica el tipo de evaluación económica según la unidad del resultado:</strong> Efectividad igual → <strong>AMC</strong>; unidad clínica natural (años vida, mmHg) → <strong>ACE</strong>; calidad + cantidad de vida (QALY/DALY) → <strong>ACU</strong>; resultados en pesos ($) → <strong>ACB</strong>.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Confundir Eficacia, Efectividad y Eficiencia:</strong> <strong>Eficacia</strong> = ECA ideal; <strong>Efectividad</strong> = práctica clínica real; <strong>Eficiencia</strong> = relación resultados / costos.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Confundir Prevención Primaria con Secundaria en cáncer:</strong> Vacuna VPH o dejar de fumar = <strong>Primaria</strong>; PAP, mamografía o sangre oculta en deposiciones = <strong>Secundaria</strong> (la lesión ya existe, se pesquisa precozmente).</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Confundir Autorización Sanitaria con Acreditación:</strong> La SEREMI autoriza el funcionamiento básico; la <strong>Superintendencia de Salud</strong> acredita la 4ª garantía GES (Calidad).</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Creer que "costo-efectivo" significa "más barato":</strong> Una intervención puede ser <strong>más cara</strong> (cuadrante NE) y aun así ser costo-efectiva si su <strong>ICER</strong> está bajo el umbral de disponibilidad a pagar (ej. &lt;1–3 PIB per cápita/QALY).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: APS, MAIS Y DETERMINANTES ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Determinantes Sociales de la Salud (OMS) y Modelo de Lalonde</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Marco Conceptual OMS (Determinantes Sociales)</div>
+            <ul>
+              <li><strong>Determinantes Estructurales (causa de las causas):</strong> Contexto socioeconómico/político + posición social (<strong><span class="cloze">ingresos, educación, ocupación, género, etnia</span></strong>). Generan inequidades en salud.</li>
+              <li><strong>Determinantes Intermediarios:</strong> Condiciones materiales (vivienda, agua, trabajo), factores conductuales/biológicos, cohesión social y el propio <strong>sistema de salud</strong>.</li>
+              <li><strong>Inequidad vs Desigualdad:</strong> Toda inequidad es una desigualdad <strong><span class="cloze">evitable e injusta</span></strong> (ej. diferencia de mortalidad infantil entre comunas por pobreza).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Campos de Salud de Marc Lalonde (1974)</div>
+            <ul>
+              <li><strong>Estilos de vida:</strong> ~<strong><span class="cloze">43%</span></strong> de impacto en mortalidad (mayor peso, menor gasto histórico).</li>
+              <li><strong>Biología humana:</strong> ~<strong>27%</strong> (genética, envejecimiento).</li>
+              <li><strong>Medio ambiente:</strong> ~<strong>19%</strong> (aire, agua, entorno físico/social).</li>
+              <li><strong>Sistema de asistencia sanitaria:</strong> Solo ~<strong><span class="cloze">11%</span></strong> del impacto, pese a concentrar ~<strong>90% del gasto público</strong> (paradoja sanitaria).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Los 5 Niveles de Prevención (Leavell-Clark + Jamoulle)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nivel</th><th>Población Objetivo</th><th>Propósito</th><th>Ejemplos EUNACOM Chile</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Primordial</strong></td><td>Población sana sin FR</td><td>Evitar que aparezcan los <strong>factores de riesgo</strong> en la sociedad.</td><td><span class="cloze">Ley 20.606 sellos</span>, ciclovías, agua potable, prohibición tabaco menores.</td></tr>
+              <tr><td><strong>Primaria</strong></td><td>Sanos con/sin FR</td><td>Disminuir la <strong><span class="cloze">incidencia</span></strong> (evitar que enfermen).</td><td>Vacunas PNI, consejería tabaco/alcohol, flúor, condón, ácido fólico.</td></tr>
+              <tr><td><strong>Secundaria</strong></td><td>Enfermos <strong>asintomáticos</strong></td><td>Detección precoz y tratamiento oportuno (tamizaje).</td><td><span class="cloze">PAP, mamografía, EMPA, EMPAM</span>, tamizaje neonatal NT 251.</td></tr>
+              <tr><td><strong>Terciaria</strong></td><td>Enfermos sintomáticos</td><td>Limitar daño, complicaciones y discapacidad (rehabilitación).</td><td>Kinesioterapia post-ACV, pie diabético, rehabilitación cardiaca.</td></tr>
+              <tr><td><strong>Cuaternaria</strong></td><td>Sujetos en riesgo de daño médico</td><td>Proteger de <strong><span class="cloze">sobrediagnóstico, sobretratamiento e iatrogenia</span></strong>.</td><td>Evitar PSA masivo innecesario, no dar ATB en resfrío, deprescripción en personas mayores.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Modelo MAIS, Atributos de Starfield y Financiamiento APS Chile</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">MAIS, ECICEP y 4 Atributos de APS (Starfield)</div>
+            <ul>
+              <li><strong>3 Principios irrenunciables MAIS:</strong> (1) <strong>Centrado en las personas</strong>, (2) <strong>Integralidad</strong> (biopsicosocial), (3) <strong>Continuidad del cuidado</strong> (a lo largo del curso de vida y red).</li>
+              <li><strong>4 Atributos Starfield:</strong> Primer contacto (puerta de entrada), Longitudinalidad, Integralidad y Coordinación de la red.</li>
+              <li><strong>ECICEP (MINSAL):</strong> Estratifica personas según multimorbilidad en <strong><span class="cloze">G0 (sin crónicas) a G3 (≥5 condiciones/alto riesgo)</span></strong> con plan consensuado y dupla/equipo de cabecera.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Financiamiento APS (Ley N° 19.378 Art. 49 · 2026)</div>
+            <ul>
+              <li><strong>Per Cápita Basal 2026 (DS 29/30):</strong> <strong>$12.121</strong> (ene–may) → <strong><span class="cloze">$12.257</span></strong> CLP/inscrito validado/mes (jun–dic 2026).</li>
+              <li><strong>5 Factores de Ajuste:</strong> (1) <strong><span class="cloze">Pobreza (IPP Tramos 1–4)</span></strong>, (2) <strong>Ruralidad (+20%)</strong>, (3) <strong>Personas Mayores ≥65 a (+$891/mes)</strong>, (4) Desempeño Difícil (ADDF), (5) Asignación de Zona.</li>
+              <li><strong>Complemento:</strong> Programas de Reforzamiento APS (<strong>PRAPS</strong>: SAPU/SAR, IRA/ERA, salud mental, dental) + metas sanitarias IAAPS.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CALIDAD Y SEGURIDAD ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Calidad Asistencial (Donabedian) y Regulación Chilena</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Tríada de Avedis Donabedian</div>
+            <ul>
+              <li><strong>Estructura:</strong> Recursos disponibles (infraestructura, equipamiento, dotación, protocolos escritos).</li>
+              <li><strong>Proceso:</strong> Cómo se entrega la atención (adherencia a guías clínicas, higiene manos, cumplimiento de plazos).</li>
+              <li><strong>Resultado:</strong> Impacto real en salud (mortalidad ajustada, tasa IAAS, reingresos, satisfacción usuaria).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Autorización vs Acreditación vs Certificación (Chile)</div>
+            <ul>
+              <li><strong>Autorización Sanitaria (<span class="cloze">SEREMI de Salud</span>):</strong> Obligatoria para instalar y funcionar (estándar estructural mínimo).</li>
+              <li><strong>Acreditación (<span class="cloze">Superintendencia de Salud</span>):</strong> Estándar superior de calidad/seguridad clínica; <strong>obligatoria para prestaciones GES</strong> (4ª Garantía Explícita); vigencia <strong><span class="cloze">3 años</span></strong>.</li>
+              <li><strong>Certificación Individual:</strong> Título/especialidad inscrito en Registro Nacional de Prestadores Individuales (SuperSalud / CONACEM).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Seguridad del Paciente, Taxonomía de Incidentes y Mejora Continua</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Taxonomía OMS y Modelo del Queso Suizo (Reason)</div>
+            <ul>
+              <li><strong>Cuasi-evento (Near Miss):</strong> Error detectado <strong><span class="cloze">antes de llegar al paciente</span></strong> (sin daño; oro para aprendizaje).</li>
+              <li><strong>Evento Adverso (EA):</strong> Daño no intencional atribuible a la atención (no a la enfermedad base); ~50% prevenibles.</li>
+              <li><strong>Evento Centinela:</strong> Daño grave inesperado o muerte (ej. cirugía sitio erróneo, transfusión incompatible, suicidio hospitalario, cuerpo extraño) → exige <strong><span class="cloze">Análisis Causa Raíz (ACR)</span></strong>.</li>
+              <li><strong>Modelo Queso Suizo:</strong> El daño ocurre cuando se alinean <strong>fallas latentes</strong> (sistema) y errores activos → <strong>cultura justa / no punitiva</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Herramientas Operativas de Calidad y Seguridad</div>
+            <ul>
+              <li><strong>Prácticas seguras clave:</strong> Identificación con ≥2 datos, <strong>Checklist Cirugía Segura OMS</strong> (entrada, pausa, salida), 5 momentos lavado manos, conciliación medicamentos, prevención caídas/UPP y vigilancia IAAS.</li>
+              <li><strong>Ciclo de Mejora Continua:</strong> <strong><span class="cloze">Ciclo PDSA / Deming</span></strong> (Planificar–Hacer–Estudiar–Actuar).</li>
+              <li><strong>Análisis de problemas:</strong> <strong>Ishikawa</strong> (espina de pescado: causas por categorías) y <strong>Pareto (80/20)</strong> (20% de causas explican 80% de fallas).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: EVALUACIÓN ECONÓMICA ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Los 4 Tipos de Evaluación Económica Completa (Drummond)</div>
+        <div class="box-tint tint-warning" style="margin-bottom:8px;">
+          <strong>Requisito para ser "Evaluación Económica Completa":</strong> Debe comparar <strong>≥2 alternativas</strong> midiendo simultáneamente <strong>costos</strong> y <strong>consecuencias/resultados</strong> (si solo mide costos sin comparar eficacia = estudio parcial de descripción de costos).
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tipo</th><th>Medida de Costos</th><th>Medida de Resultados</th><th>Indicador / Cuándo Elegirlo</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Minimización de Costos (AMC)</strong></td><td>Dinero ($)</td><td><strong><span class="cloze">Equivalentes</span></strong> (ya demostrada igual eficacia)</td><td>Elegir la opción más barata (ej. bioequivalente genérico vs marca).</td></tr>
+              <tr><td><strong>Costo-Efectividad (ACE)</strong></td><td>Dinero ($)</td><td><strong><span class="cloze">Unidades clínicas naturales</span></strong> (años vida ganados, mmHg, casos evitados)</td><td><strong><span class="cloze">ICER / RCEI = ΔCosto / ΔEfecto</span></strong>. Compara intervenciones de la misma patología.</td></tr>
+              <tr><td><strong>Costo-Utilidad (ACU)</strong></td><td>Dinero ($)</td><td><strong><span class="cloze">AVAC (QALY)</span></strong> ganados o <strong>AVISA (DALY)</strong> evitados</td><td><strong>ICER ($/QALY)</strong>. Compara patologías distintas (cantidad + calidad de vida).</td></tr>
+              <tr><td><strong>Costo-Beneficio (ACB)</strong></td><td>Dinero ($)</td><td><strong><span class="cloze">Unidades monetarias ($)</span></strong></td><td>Razón B/C &gt;1 o VAN &gt;0. Compara salud contra otros sectores (ej. educación).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Plano de Costo-Efectividad (4 Cuadrantes) y Conceptos Clave</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Interpretación de los 4 Cuadrantes</div>
+            <ul>
+              <li><strong>Sur-Este (SE · ΔC &lt; 0, ΔE &gt; 0):</strong> <strong><span class="cloze">DOMINANTE</span></strong> (más efectivo y más barato) → <strong>Adoptar siempre</strong>.</li>
+              <li><strong>Nor-Oeste (NO · ΔC &gt; 0, ΔE &lt; 0):</strong> <strong><span class="cloze">DOMINADO</span></strong> (más caro y menos efectivo) → <strong>Rechazar siempre</strong>.</li>
+              <li><strong>Nor-Este (NE · ΔC &gt; 0, ΔE &gt; 0):</strong> Más efectivo pero más caro → calcular <strong>ICER</strong> y comparar con umbral (OMS: <strong><span class="cloze">1–3 PIB per cápita/QALY</span></strong>; Chile ETESA).</li>
+              <li><strong>Sur-Oeste (SO · ΔC &lt; 0, ΔE &lt; 0):</strong> Más barato pero menos efectivo → evaluar si ahorro justifica menor efecto.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Conceptos Económicos Preguntados en EUNACOM</div>
+            <ul>
+              <li><strong>Costo de Oportunidad:</strong> Beneficio que se deja de obtener al destinar un recurso finito a la opción A en vez de la mejor alternativa B.</li>
+              <li><strong>Tipos de costos:</strong> Directos médicos (fármacos, camas), directos no médicos (traslado), indirectos (<strong><span class="cloze">pérdida de productividad laboral</span></strong>) e intangibles (dolor).</li>
+              <li><strong>Perspectiva social:</strong> La más amplia (incluye todos los costos, incluso los indirectos del paciente/familia) vs perspectiva del pagador (solo gasto FONASA/MINSAL).</li>
+              <li><strong>Análisis de sensibilidad:</strong> Evalúa qué tan robustos son los resultados al variar supuestos clave (precios, tasas de descuento 3–6%).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CALCULADORA INTERACTIVA ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🏥 Calculadora Estimativa de Per Cápita APS Chile (DS 29/30 · 2026)</div>
+        <div class="grid grid-4 txt-xs">
+          <div><label class="fw-semi">Inscritos validados</label><input type="number" id="pcPop" min="100" step="500" value="30000" /></div>
+          <div><label class="fw-semi">% Personas Mayores ≥65 a</label><input type="number" id="pcEld" min="0" max="60" value="16" /></div>
+          <div><label class="fw-semi">Comuna Rural (+20%)</label><select id="pcRur"><option value="0">Urbana (0%)</option><option value="0.20">Rural (+20%)</option></select></div>
+          <div><label class="fw-semi">Tramo Pobreza (IPP)</label><select id="pcPov"><option value="0">Tramo 4 (Sin recargo)</option><option value="0.06">Tramo 3 (+6% ref.)</option><option value="0.12">Tramo 2 (+12% ref.)</option><option value="0.18">Tramo 1 (+18% ref.)</option></select></div>
+        </div>
+        <div id="outPc" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">📊 Calculadora ICER / RCEI y Plano de Costo-Efectividad</div>
+        <div class="grid grid-3 txt-xs">
+          <div><label class="fw-semi">Costo Terapia Nueva (USD)</label><input type="number" id="ecC1" value="18000" /></div>
+          <div><label class="fw-semi">Costo Terapia Estándar (USD)</label><input type="number" id="ecC0" value="6000" /></div>
+          <div><label class="fw-semi">Umbral Disponib. Pagar (USD/QALY)</label><input type="number" id="ecThr" value="16000" /></div>
+          <div><label class="fw-semi">Efecto Nuevo (QALY o años)</label><input type="number" id="ecE1" step="0.1" value="3.8" /></div>
+          <div><label class="fw-semi">Efecto Estándar (QALY o años)</label><input type="number" id="ecE0" step="0.1" value="2.8" /></div>
+          <div><label class="fw-semi">Tipo de Resultado</label><select id="ecType"><option value="ACU">QALY / AVAC (→ ACU)</option><option value="ACE">Años vida / mmHg (→ ACE)</option></select></div>
+        </div>
+        <div id="outEc" class="box-tint tint-warning stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: TRAMPAS GESTIÓN / v3 ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Trampas Frecuentes vs Regla Exacta MINSAL / EUNACOM v3</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concepto</th><th class="only-uc">Error / Trampa Habitual</th><th class="only-eunacom">Regla Exacta MINSAL / EUNACOM v3</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Eficacia vs Efectividad vs Eficiencia</strong></td><td class="only-uc">Usarlos como sinónimos para describir un tratamiento útil.</td><td class="only-eunacom"><strong>Eficacia</strong> = ECA ideal; <strong>Efectividad</strong> = práctica real; <strong>Eficiencia</strong> = resultados / costos.</td></tr>
+              <tr><td><strong>Autorización vs Acreditación</strong></td><td class="only-uc">Creer que la acreditación es otorgada por la SEREMI para abrir un centro.</td><td class="only-eunacom"><strong>Autorización Sanitaria</strong> = SEREMI (requisito mínimo legal); <strong>Acreditación</strong> = SuperSalud (4ª garantía GES, 3 años).</td></tr>
+              <tr><td><strong>Prevención Secundaria vs Cuaternaria</strong></td><td class="only-uc">Confundir tamizaje precoz con prevención cuaternaria o primaria.</td><td class="only-eunacom"><strong>Secundaria</strong> = pesquisa asintomática (PAP/EMPA); <strong>Cuaternaria</strong> = evitar sobrediagnóstico, sobretratamiento e iatrogenia.</td></tr>
+              <tr><td><strong>ACE vs ACU vs AMC vs ACB</strong></td><td class="only-uc">Pensar que el ACU mide beneficios en dinero o que el ACE exige QALYs.</td><td class="only-eunacom"><strong>AMC</strong> = igual eficacia; <strong>ACE</strong> = unidades naturales (ICER); <strong>ACU</strong> = QALY/DALY; <strong>ACB</strong> = todo en dinero ($).</td></tr>
+              <tr><td><strong>Mecanismos de Pago</strong></td><td class="only-uc">Asumir que el per cápita incentiva pedir más exámenes innecesarios.</td><td class="only-eunacom"><strong>Pago por prestación</strong> incentiva sobreprestación; <strong>Per cápita</strong> incentiva prevención y control de gasto (riesgo: subprestación); <strong>GRD</strong> premia eficiencia hospitalaria.</td></tr>
+              <tr><td><strong>Evento Adverso vs Centinela vs Cuasi-evento</strong></td><td class="only-uc">Sancionar individualmente al funcionario ante un evento centinela sin revisar el proceso.</td><td class="only-eunacom"><strong>Cuasi-evento</strong> no llega al paciente; <strong>Centinela</strong> es daño grave/muerte inesperada y exige <strong>Análisis Causa Raíz (ACR)</strong> sistémico no punitivo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (SP-09 · Imp 5)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function calcPerCapita() {
+      const pop = Math.max(100, Number(document.getElementById('pcPop').value) || 0);
+      const eldPct = Math.min(100, Math.max(0, Number(document.getElementById('pcEld').value) || 0)) / 100;
+      const rur = Number(document.getElementById('pcRur').value) || 0;
+      const pov = Number(document.getElementById('pcPov').value) || 0;
+      const basal = 12257;
+      const unitAdj = basal * (1 + rur + pov);
+      const nEld = Math.round(pop * eldPct);
+      const totalMes = Math.round(pop * unitAdj + nEld * 891);
+      const fmt = n => n.toLocaleString('es-CL');
+      document.getElementById('outPc').innerHTML = `
+        <div><strong>Per cápita basal 2026:</strong> $${fmt(basal)}/mes → ajustado rural/pobreza: <strong>$${fmt(Math.round(unitAdj))}</strong>/inscrito/mes</div>
+        <div><strong>Plus Personas Mayores (≥65 a):</strong> ${fmt(nEld)} inscritos × $891 = <strong>$${fmt(nEld * 891)}/mes</strong></div>
+        <div><strong>Transferencia mensual estimada:</strong> <strong>$${fmt(totalMes)} CLP</strong> (~$${fmt(totalMes * 12)} CLP/año, sin contar ADDF/Zona ni PRAPS).</div>`;
+    }
+    ['pcPop', 'pcEld', 'pcRur', 'pcPov'].forEach(id => document.getElementById(id).addEventListener('input', calcPerCapita));
+    calcPerCapita();
+
+    function calcEc() {
+      const c1 = Number(document.getElementById('ecC1').value) || 0;
+      const c0 = Number(document.getElementById('ecC0').value) || 0;
+      const e1 = Number(document.getElementById('ecE1').value) || 0;
+      const e0 = Number(document.getElementById('ecE0').value) || 0;
+      const thr = Math.max(1, Number(document.getElementById('ecThr').value) || 1);
+      const tipo = document.getElementById('ecType').value;
+      const dC = c1 - c0;
+      const dE = e1 - e0;
+      const box = document.getElementById('outEc');
+      const unit = tipo === 'ACU' ? 'QALY' : 'unidad clínica';
+      if (Math.abs(dE) < 0.001) {
+        box.className = 'box-tint tint-primary stack-sm txt-xs';
+        box.innerHTML = `<div><strong>ΔE = 0 (Efectividad equivalente)</strong> → corresponde <strong>Análisis de Minimización de Costos (AMC)</strong>: elegir la opción más económica (ΔC = ${dC >= 0 ? '+' : ''}${dC.toLocaleString('es-CL')} USD).</div>`;
+        return;
+      }
+      if (dC <= 0 && dE > 0) {
+        box.className = 'box-tint tint-success stack-sm txt-xs';
+        box.innerHTML = `<div><strong>Cuadrante Sur-Este (SE) — INTERVENCIÓN DOMINANTE:</strong> Más efectiva (+${dE.toFixed(2)} ${unit}) y más barata (${dC.toLocaleString('es-CL')} USD). <strong>Adoptar sin dudas</strong> (${tipo}).</div>`;
+      } else if (dC >= 0 && dE < 0) {
+        box.className = 'box-tint tint-error stack-sm txt-xs';
+        box.innerHTML = `<div><strong>Cuadrante Nor-Oeste (NO) — INTERVENCIÓN DOMINADA:</strong> Menos efectiva (${dE.toFixed(2)} ${unit}) y más cara (+${dC.toLocaleString('es-CL')} USD). <strong>Rechazar siempre</strong> (${tipo}).</div>`;
+      } else if (dC > 0 && dE > 0) {
+        const icer = dC / dE;
+        const ok = icer <= thr;
+        box.className = `box-tint ${ok ? 'tint-success' : 'tint-warning'} stack-sm txt-xs`;
+        box.innerHTML = `<div><strong>Cuadrante Nor-Este (NE · ${tipo}):</strong> <strong>ICER = ${Math.round(icer).toLocaleString('es-CL')} USD / ${unit}</strong> (ΔC = +${dC.toLocaleString('es-CL')}, ΔE = +${dE.toFixed(2)}).</div><div>Frente al umbral (${thr.toLocaleString('es-CL')} USD/${unit}): <strong>${ok ? 'COSTO-EFECTIVA (bajo umbral)' : 'NO costo-efectiva (supera umbral)'}</strong>.</div>`;
+      } else {
+        const icer = dC / dE;
+        box.className = 'box-tint tint-warning stack-sm txt-xs';
+        box.innerHTML = `<div><strong>Cuadrante Sur-Oeste (SO · ${tipo}):</strong> Ahorra ${Math.abs(dC).toLocaleString('es-CL')} USD pero pierde ${Math.abs(dE).toFixed(2)} ${unit} (ahorro de ${Math.round(icer).toLocaleString('es-CL')} USD por ${unit} perdida). Evaluar aceptabilidad ética/clínica.</div>`;
+      }
+    }
+    ['ecC1', 'ecC0', 'ecE1', 'ecE0', 'ecThr', 'ecType'].forEach(id => document.getElementById(id).addEventListener('input', calcEc));
+    calcEc();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CONFUNDI_DX',
+        stem: 'Un médico de familia en un CESFAM revisa la lista de medicamentos de un paciente de 82 años asintomático con 9 fármacos (incluyendo aspirina en prevención primaria, omeprazol sin indicación y benzodiazepina crónica) y decide deprescribir los fármacos innecesarios para evitar caídas y hemorragia digestiva. ¿A qué nivel de prevención corresponde esta intervención?',
+        options: [
+          'Prevención primordial.',
+          'Prevención primaria.',
+          'Prevención secundaria.',
+          'Prevención cuaternaria.'
+        ],
+        correct: 3,
+        explain: 'La prevención cuaternaria (Marc Jamoulle) engloba las acciones destinadas a proteger a las personas del sobrediagnóstico, sobretratamiento e iatrogenia médica (como la deprescripción de polifarmacia inapropiada en personas mayores).',
+        errEscenario: 'Deprescripcion de farmacos innecesarios en persona mayor para evitar iatrogenia',
+        errPerla: 'Prevencion Cuaternaria = evitar sobrediagnostico, sobretratamiento e iatrogenia (deprescripcion)'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'El Ministerio de Salud debe decidir si financiar un nuevo fármaco oncológico de alto costo frente a un programa de rehabilitación cardiovascular. Para comparar ambas intervenciones de patologías completamente distintas incorporando tanto años de sobrevida como calidad de vida, ¿qué evaluación económica completa corresponde aplicar?',
+        options: [
+          'Análisis de Minimización de Costos (AMC).',
+          'Análisis de Costo-Efectividad (ACE) usando mmHg o tasa de respuesta tumoral.',
+          'Análisis de Costo-Utilidad (ACU) usando AVAC / QALY.',
+          'Estudio de costo de enfermedad.'
+        ],
+        correct: 2,
+        explain: 'El Análisis de Costo-Utilidad (ACU) expresa los resultados en una métrica común que combina sobrevida y calidad de vida (AVAC/QALY o AVISA evitados), permitiendo asignar presupuesto entre enfermedades muy diferentes.',
+        errEscenario: 'Comparar presupuesto entre oncologia y rehabilitacion CV integrando sobrevida y calidad de vida',
+        errPerla: 'ACU usa QALY/AVAC (cantidad + calidad de vida) y permite comparar patologias distintas'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'En un hospital público chileno ocurre una cirugía en la extremidad contralateral por error de lateralidad durante un turno nocturno. Desde el punto de vista de la gestión de calidad y seguridad del paciente, ¿cómo se clasifica este suceso y cuál es la conducta correcta?',
+        options: [
+          'Cuasi-evento; no requiere investigación porque el paciente sobrevivió.',
+          'Evento centinela; exige notificación inmediata y Análisis Causa Raíz (ACR) con enfoque sistémico.',
+          'Error aleatorio inevitable; se resuelve únicamente sancionando al cirujano.',
+          'Falla de estructura de Donabedian; obliga a revocar la autorización sanitaria de la SEREMI.'
+        ],
+        correct: 1,
+        explain: 'La cirugía en sitio/lado erróneo es un clásico Evento Centinela (daño grave inesperado prevenible). Exige notificación, transparencia clínica y Análisis Causa Raíz (ACR) orientado a fallas latentes del sistema (modelo del queso suizo), reforzando el Checklist OMS.',
+        errEscenario: 'Cirugia en extremidad contralateral en hospital chileno',
+        errPerla: 'Cirugia en sitio equivocado = Evento Centinela -> notificacion + Analisis Causa Raiz (ACR) sistemico'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un centro médico privado ambulatorio ya cuenta con Autorización Sanitaria vigente otorgada por la SEREMI de Salud y desea incorporarse a la red de prestadores para otorgar prestaciones GES. ¿Qué requisito adicional exige la Ley N° 19.966?',
+        options: [
+          'Ninguno, la autorización sanitaria de la SEREMI basta para otorgar prestaciones GES.',
+          'Obtener la Acreditación de Calidad ante la Superintendencia de Salud (4ª Garantía Explícita).',
+          'Certificar únicamente al director médico ante el Colegio Médico.',
+          'Aprobar una auditoría financiera ante el ISP.'
+        ],
+        correct: 1,
+        explain: 'La Autorización Sanitaria (SEREMI) habilita el funcionamiento básico, pero otorgar prestaciones GES exige cumplir la 4ª Garantía Explícita (Calidad): Acreditación institucional regulada por la Superintendencia de Salud (vigencia 3 años).',
+        errEscenario: 'Centro con Autorizacion Sanitaria SEREMI que quiere otorgar prestaciones GES',
+        errPerla: 'Autorizacion Sanitaria (SEREMI) != Acreditacion (SuperSalud, obligatoria para GES, vigencia 3 anos)'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Al evaluar dos medicamentos hipolipemiantes, el fármaco nuevo B cuesta $120.000/año más que el estándar A, pero logra exactamente la misma reducción de eventos cardiovasculares mayores y mortalidad (sin diferencias en seguridad ni adherencia). ¿Qué análisis económico corresponde y en qué cuadrante o conclusión recae?',
+        options: [
+          'Análisis de Minimización de Costos (AMC): se prefiere el estándar A por ser más económico ante igual efectividad.',
+          'Análisis de Costo-Beneficio (ACB): el fármaco B es dominante.',
+          'Análisis de Costo-Utilidad (ACU): se debe adoptar el fármaco B si su ICER es positivo.',
+          'El fármaco B se ubica en el cuadrante Sur-Este (dominante).'
+        ],
+        correct: 0,
+        explain: 'Cuando dos alternativas tienen efectividad y seguridad demostradas equivalentes, el método indicado es la Minimización de Costos (AMC), seleccionando la alternativa de menor costo (estándar A).',
+        errEscenario: 'Dos hipolipemiantes con efectividad y seguridad equivalentes pero distinto precio',
+        errPerla: 'Efectividad equivalente -> Analisis de Minimizacion de Costos (AMC) -> elegir el mas economico'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Salud Publica" --subtema "SP-09 APS MAIS Calidad y Economia" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio SP-09" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "SP-09";
+  var SHEET_TITLE = "APS modelo MAIS gestion calidad y evaluacion economica";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

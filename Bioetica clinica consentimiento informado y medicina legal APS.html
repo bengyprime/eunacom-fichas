@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="SP-10" />
+  <meta name="eunacom-area" content="Salud Pública" />
+  <meta name="eunacom-folder" content="Salud Pública" />
+  <meta name="eunacom-subtitle" content="Beauchamp-Childress &amp; Diego Gracia · Ley 20.584 Consentimiento &amp; Ficha · Secreto y Denuncia Art. 175/176 CPP · Certificado Defunción vs SML · Lesiones (&gt;30 d) · Ley IVE 21.030 · Ley 21.375 Paliativos" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>SP-10 · Bioética Clínica, Consentimiento Informado y Medicina Legal APS — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">SP-10 · Imp 5</span>
+            <h1>Bioética Clínica, Consentimiento y Medicina Legal APS</h1>
+            <span class="pill pill-round tint-success txt-success">Decisor Médico-Legal Chile</span>
+          </div>
+          <div class="subtitle">Beauchamp-Childress · Ley 20.584 · Secreto &amp; Art. 175/176 CPP · Certificado Defunción vs SML · Lesiones (&gt;30 d) · Ley IVE 21.030 · Ley 21.375 Paliativos</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">Bioética UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">Norma Legal Chile</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Principios e Investigación</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Ley 20.584, Secreto, IVE y Fin Vida</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Defunción, SML y Lesiones</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Médico-Legal APS</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ Trampas Bioética / Legal</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto ganador EUNACOM v3:</strong> El médico general en Chile actúa bajo la <strong>Ley N° 20.584</strong> (autonomía/consentimiento informado, reserva de ficha ≥15 a), el <strong>Art. 175/176 CPP</strong> (denuncia obligatoria en ≤24 h ante señales de delito), el <strong>Art. 141 Código Sanitario / DS 460</strong> (certificar solo muerte natural; toda muerte violenta o sospechosa va a <strong>SML</strong>), la <strong>Ley IVE 21.030</strong> (3 causales; violación ≤12 s / ≤14 s en &lt;14 a) y la <strong>Ley 21.375</strong> (cuidados paliativos universales oncológicos y NO oncológicos).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números, plazos y leyes clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Jerarquía Diego Gracia</div>
+            <div class="stat-val txt-primary">Mínimos: <span class="cloze">No Malef. + Justicia</span></div>
+            <div class="txt-xs txt-muted">Máximos: <span class="cloze">Autonomía + Beneficencia</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ley 20.584 · Ficha Clínica</div>
+            <div class="stat-val txt-success">Custodia ≥<span class="cloze">15 años</span></div>
+            <div class="txt-xs txt-muted">CI escrito: cirugía, invasivos, riesgo</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Denuncia Art. 175/176 CPP</div>
+            <div class="stat-val txt-error">Plazo ≤<span class="cloze">24 horas</span></div>
+            <div class="txt-xs txt-muted">Ante señales de delito o envenenamiento</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Certificado Defunción (DS 460)</div>
+            <div class="stat-val txt-warning">≤<span class="cloze">48 h</span> (obliga) · ≤<span class="cloze">30 d</span> (con ant.)</div>
+            <div class="txt-xs txt-muted">Violenta o desconocida → <span class="cloze">Fiscalía / SML</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Lesiones Graves (Art. 397 CP)</div>
+            <div class="stat-val txt-error">&gt;<span class="cloze">30 días</span> incapacidad</div>
+            <div class="txt-xs txt-muted">Menos graves: 15–30 d · Leves: &lt;15 d</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ley IVE N° 21.030 (3 Causales)</div>
+            <div class="stat-val txt-primary">Violación ≤<span class="cloze">12 sem</span></div>
+            <div class="txt-xs txt-muted">En &lt;14 años: hasta ≤<span class="cloze">14 sem</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ley N° 21.375 Paliativos</div>
+            <div class="stat-val txt-success"><span class="cloze">Universales</span> (NO solo cáncer)</div>
+            <div class="txt-xs txt-muted">Complementa <span class="cloze">GES N° 4</span> (cáncer)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Trasplante (Ley 19.451)</div>
+            <div class="stat-val txt-warning">Donante universal ≥<span class="cloze">18 a</span></div>
+            <div class="txt-xs txt-muted">Muerte encefálica: <span class="cloze">2 médicos</span> (≥1 neuro)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo en 5 pasos para dilemas ético-legales en APS/Urgencia</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Verifica competencia y edad del paciente:</strong> Adulto competente decide (incluso rechazar tratamientos vitales, salvo eutanasia); en <strong>menores de edad con riesgo vital</strong> (ej. transfusión Testigos de Jehová) prima el <strong>derecho a la vida / interés superior</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Aplica las 3 excepciones taxativas al Consentimiento Informado (Ley 20.584):</strong> (1) Riesgo para la salud pública (ENO), (2) Riesgo vital o secuela funcional grave sin representante disponible, (3) Incapacidad mental/neurológica (consiente representante).</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Distingue cuándo romper el secreto profesional es OBLIGATORIO:</strong> Señales de delito en paciente/cadáver (<strong>Art. 175/176 CPP ≤24 h</strong>), abuso/maltrato infantil, ENO (DS N° 7), riesgo grave inminente para terceros/suicidio u orden judicial.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Ante un fallecimiento, pregúntate: ¿es 100% muerte natural con antecedentes conocidos?</strong> Si SÍ (y sin violencia tras examinar el cadáver) → emite <strong>CMD</strong> registrando la <strong>causa básica</strong> en Parte I(c). Si hubo trauma (incluso días atrás), suicidio, intoxicación o muerte súbita inexplicada → <strong>NO certifiques; avisa a Fiscalía para SML</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>En constatación de lesiones, describe sin juzgar:</strong> Registra objetivamente tipo, tamaño, localización y data aproximada + pronóstico médico-legal provisional en días (<strong>&gt;30 d = grave</strong>); jamás escribas "víctima de agresión intencional".</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Politraumatizado que muere 10 días después en UCI por neumonía:</strong> La causa básica sigue siendo <strong>violenta/accidental</strong> → <strong>NO se firma CMD común</strong>; corresponde autopsia en el <strong>SML</strong>!</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Poner "Paro cardiorrespiratorio" en el Certificado de Defunción:</strong> Es un mecanismo terminal, NO una causa de muerte! DEIS codifica la <strong>causa básica (originaria)</strong> de la última línea de Parte I.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Objeción de conciencia en Causal 1 de Ley IVE 21.030:</strong> Si la mujer requiere atención <strong>inmediata e impostergable por riesgo vital</strong> y no hay otro médico disponible, <strong>NO procede la objeción de conciencia</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Confundir Adecuación del Esfuerzo Terapéutico (AET) con Eutanasia:</strong> Retirar/no iniciar medidas desproporcionadas y dar <strong>sedación paliativa</strong> ante síntoma refractario es ético y legal; la eutanasia activa no está legalizada en Chile.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PRINCIPIOS E INVESTIGACIÓN ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Principialismo (Beauchamp-Childress) y Jerarquía de Diego Gracia</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Los 4 Principios Bioéticos</div>
+            <ul>
+              <li><strong>No Maleficencia (Nivel 1 · Mínimos):</strong> <em>Primum non nocere</em> — obligación de no dañar física ni psicológicamente ni imponer medidas fútiles/desproporcionadas.</li>
+              <li><strong>Justicia (Nivel 1 · Mínimos):</strong> Distribución equitativa de recursos, acceso sin discriminación (fundamento del GES).</li>
+              <li><strong>Autonomía (Nivel 2 · Máximos):</strong> Respetar decisiones informadas y libres del paciente competente (fundamento del CI).</li>
+              <li><strong>Beneficencia (Nivel 2 · Máximos):</strong> Promover el mayor bien clínico posible respetando los valores del paciente (sin paternalismo).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Modelos de Relación Clínica y Comités de Ética</div>
+            <ul>
+              <li><strong>Relación Clínica (Emanuel):</strong> Paternalista (decide médico) → Informativo (técnico) → Interpretativo → <strong><span class="cloze">Deliberativo</span></strong> (ideal actual: diálogo y decisión compartida).</li>
+              <li><strong>Comité de Ética Asistencial (<span class="cloze">CEA</span>):</strong> Asesora en dilemas clínicos (rechazo tratamiento, AET, alta forzada); recomendaciones consultivas, NO evalúa ensayos clínicos.</li>
+              <li><strong>Comité Ético Científico (<span class="cloze">CEC</span> · Ley 20.120):</strong> Evalúa y aprueba protocolos de <strong>investigación en seres humanos</strong> (Declaración de Helsinki, Informe Belmont, CI obligatorio, retiro libre).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Evaluación de Capacidad (Appelbaum) y Autonomía Progresiva en Adolescentes</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">4 Criterios Clínicos de Capacidad Decisional</div>
+            <ul>
+              <li><strong>1. Comprender</strong> la información médica relevante (diagnóstico, opciones, riesgos).</li>
+              <li><strong>2. Apreciar</strong> la situación y consecuencias aplicadas a sí mismo.</li>
+              <li><strong>3. Razonar</strong> comparando alternativas de forma coherente con sus valores.</li>
+              <li><strong>4. Comunicar</strong> una elección estable. *(Nota: decidir contra el consejo médico NO implica incapacidad!)*</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Autonomía Progresiva Legal en Chile (NNA)</div>
+            <ul>
+              <li><strong>Anticoncepción (Ley 20.418):</strong> Confidencial desde los <strong><span class="cloze">14 años</span></strong> (en &lt;14 a se entrega MAC de emergencia si requiere, pero se evalúa delito sexual Art. 362 CP).</li>
+              <li><strong>Test VIH (Ley 19.779 / 20.987):</strong> Solicitud autónoma desde los <strong><span class="cloze">14 años</span></strong> (si es reactivo se informa a representante legal para asegurar acceso a TARV).</li>
+              <li><strong>Protección NNA (Ley 21.430):</strong> Derecho a ser oído, asentimiento informado y derivación a OLN ante vulneración de derechos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: LEY 20.584, SECRETO, IVE Y FIN DE VIDA ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Ley N° 20.584 (Derechos y Deberes) y Secreto Profesional</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Consentimiento Informado y Ficha Clínica</div>
+            <ul>
+              <li><strong>Regla general:</strong> Proceso comunicacional verbal; <strong><span class="cloze">escrito obligatorio</span></strong> en cirugías, procedimientos invasivos, quimio/radioterapia e investigación.</li>
+              <li><strong>3 Excepciones legales al CI:</strong> (1) Riesgo para la <strong><span class="cloze">salud pública</span></strong> (ENO), (2) <strong><span class="cloze">Riesgo vital o secuela grave</span></strong> sin posibilidad de consentir ni representante disponible, (3) Incapacidad (firma representante).</li>
+              <li><strong>Ficha Clínica:</strong> Dato sensible reservado; custodia del prestador por <strong><span class="cloze">≥15 años</span></strong>. Pueden acceder: titular, representante legal, terceros con poder notarial, tribunales/Fiscalía (con orden), MINSAL/SuperSalud/FONASA-ISAPRE (fines legales).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Secreto Profesional y Obligación de Denuncia</div>
+            <ul>
+              <li><strong>Art. 175 letra d) y Art. 176 CPP:</strong> Jefes de establecimientos y profesionales de salud están <strong>obligados a denunciar en ≤<span class="cloze">24 horas</span></strong> ante Fiscalía, Carabineros o PDI cuando noten señales de envenenamiento o delito en paciente o cadáver.</li>
+              <li><strong>Otras excepciones legítimas al secreto:</strong> ENO (DS N° 7), abuso/maltrato NNA (Ley 21.430 / 21.057), riesgo grave inminente de daño a terceros o suicidio (deber de protección), orden judicial.</li>
+              <li><strong>Rechazo de transfusión (Testigos de Jehová):</strong> En <strong><span class="cloze">adulto competente</span></strong> se respeta autonomía (documentar en ficha); en <strong><span class="cloze">menor de edad con riesgo vital</span></strong> prima el derecho a la vida (transfundir si urgencia vital / recurso de protección).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Ley IVE N° 21.030, Cuidados Paliativos (Ley 21.375) y Trasplante</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Normativa Chile</th><th>Alcance y Requisitos Exactos</th><th>Regla Crítica / Límite Legal</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Ley IVE N° 21.030</strong><br>(3 Causales)</td><td><strong>1. Peligro vital mujer</strong> (sin límite EG, 1 médico).<br><strong>2. Inviabilidad fetal letal</strong> (sin límite EG, <strong><span class="cloze">2 diagnósticos médicos</span></strong>).<br><strong>3. Violación</strong> (<strong><span class="cloze">≤12 sem</span></strong>; en &lt;14 a <strong><span class="cloze">≤14 sem</span></strong>, equipo psicosocial).</td><td><strong>Objeción de conciencia</strong> previa/escrita (individual o institucional) CON deber de derivación; <strong><span class="cloze">PROHIBIDA</span></strong> en Causal 1 con riesgo inminente sin otro médico. Violación: <strong>&lt;18 a</strong> denuncia obligatoria; <strong>≥18 a</strong> respeta voluntad de la mujer.</td></tr>
+              <tr><td><strong>Ley N° 21.375</strong><br>(Paliativos Universales)</td><td>Derecho a cuidados paliativos (físico, emocional, social, domiciliario) para <strong><span class="cloze">toda enfermedad terminal o grave</span></strong> (oncológica y no oncológica).</td><td>Supera el límite histórico del GES N° 4 (solo cáncer). Incluye IC terminal, EPOC, ERC, ELA y demencia avanzada.</td></tr>
+              <tr><td><strong>Fin de Vida y AET</strong></td><td><strong>Adecuación Esfuerzo Terapéutico (AET)</strong> y <strong>sedación paliativa</strong> (doble efecto) son éticas y legales cuando hay proporcionalidad.</td><td>Ley 20.584 prohíbe el rechazo si tiene como fin la <strong>aceleración artificial de la muerte</strong> (eutanasia activa aún no legalizada en Chile).</td></tr>
+              <tr><td><strong>Ley N° 19.451</strong><br>(Trasplantes)</td><td><strong>Donante universal ≥18 años</strong> salvo inscripción en Registro Nacional de No Donantes (Notaría/Registro Civil).</td><td><strong>Muerte encefálica:</strong> certificada por <strong><span class="cloze">2 médicos</span></strong> (≥1 neurólogo o neurocirujano) ajenos al equipo de trasplante.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DEFUNCIÓN, SML Y LESIONES ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Certificado Médico de Defunción (CMD) vs Autopsia Médico-Legal (SML)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Cuándo SÍ Emitir CMD (Art. 141 C. Sanitario · DS 460)</div>
+            <ul>
+              <li><strong>Condición sine qua non:</strong> Muerte <strong><span class="cloze">natural</span></strong>, haber examinado el cadáver sin signos de violencia ni intervención de terceros y conocer antecedentes clínicos.</li>
+              <li><strong>Plazos DS 460/1970:</strong> Fallecimiento <strong>≤<span class="cloze">48 h</span></strong> desde última atención (jefe servicio obligado a certificar); entre <strong>48 h y <span class="cloze">30 días</span></strong> (puede certificar si hay antecedentes clínicos suficientes).</li>
+              <li><strong>Estructura causas OMS/DEIS:</strong> <strong>Parte I:</strong> (a) Inmediata (ej. shock séptico), (b) Intermedia (ej. neumonía), (c) <strong><span class="cloze">Causa Básica / Originaria</span></strong> (ej. EPOC — la que codifica DEIS!). <strong>Parte II:</strong> Contribuyentes (DM2, HTA). <strong>NUNCA</strong> poner solo "paro cardiorrespiratorio".</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Cuándo NO Certificar → Derivar a Fiscalía / SML</div>
+            <ul>
+              <li><strong>Toda muerte violenta:</strong> Homicidio, suicidio, accidente de tránsito, accidente laboral/doméstico, ahogamiento, quemadura, intoxicación o envenenamiento.</li>
+              <li><strong>Causa violenta tardía:</strong> Aunque fallezca semanas después en UCI por sepsis/TEP tras un accidente o agresión → la causa básica sigue siendo violenta → <strong><span class="cloze">SML obligatorio</span></strong>!</li>
+              <li><strong>Muerte sospechosa / súbita sin antecedentes</strong> (persona hallada fallecida en vía pública o domicilio sin patología crónica conocida).</li>
+              <li>Fallecimiento en custodia policial/carcelaria o sospecha de negligencia médica/anestésica.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Constatación de Lesiones en APS / Urgencia y Cadena de Custodia</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Reglas de Redacción Médico-Legal</div>
+            <ul>
+              <li><strong>Deber legal:</strong> Ningún médico de urgencia/APS puede negarse a constatar lesiones (con o sin orden policial).</li>
+              <li><strong>Descripción estrictamente objetiva:</strong> Tipo de lesión (erosión, equimosis, hematoma, herida contusa/cortante/punzante/proyectil), dimensiones en cm, ubicación anatómica exacta, bordes y coloración/data.</li>
+              <li><strong>Lo PROHIBIDO:</strong> Calificar intención o delito ("lesiones por golpiza con dolo" o "violación confirmada") → usar <strong><span class="cloze">"hallazgos compatibles con..."</span></strong> y transcribir relato entre comillas ("refiere...").</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Pronóstico Médico-Legal (Código Penal) y Evidencia</div>
+            <ul>
+              <li><strong>Leves:</strong> Enfermedad o incapacidad <strong>&lt;<span class="cloze">15 días</span></strong> (sin secuelas).</li>
+              <li><strong>Menos graves:</strong> <strong><span class="cloze">15 a 30 días</span></strong> de enfermedad o incapacidad.</li>
+              <li><strong>Graves (Art. 397 N° 2 CP):</strong> <strong>&gt;<span class="cloze">30 días</span></strong> de enfermedad o incapacidad para el trabajo (fracturas, heridas penetrantes, lesiones con secuela funcional/deformidad notable = graves gravísimas Art. 397 N° 1).</li>
+              <li><strong>Cadena de custodia:</strong> Rotular, sellar, firmar y registrar traspaso de prendas/muestras (clave en <strong>Agresión Sexual GES 86</strong> / kit SML).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Decisor Bioético y Médico-Legal Interactivo en APS / Urgencia</div>
+        <div class="txt-xs">
+          <label class="fw-semi">Selecciona el dilema clínico-legal:</label>
+          <select id="legCase" style="margin-top:4px;">
+            <option value="def_trauma">1. Paciente fallece en UCI por neumonía a los 12 días de un atropello</option>
+            <option value="def_nat">2. Paciente con cáncer metastásico controlado hace 10 días fallece en domicilio</option>
+            <option value="ive_menor">3. Niña de 13 años con embarazo de 13 semanas por violación solicita IVE</option>
+            <option value="ive_urg">4. Mujer con embarazo ectópico roto / shock en riesgo vital (médico objetor único en turno)</option>
+            <option value="tj_adulto">5. Adulto de 45 años consciente y competente (Testigo de Jehová) rechaza transfusión</option>
+            <option value="tj_nino">6. Niño de 6 años con shock hemorrágico post-trauma: padres rechazan transfusión</option>
+            <option value="lesion_arma">7. Paciente consulta en SAPU por herida por arma blanca y pide no avisar a Carabineros</option>
+            <option value="paliativo">8. Paciente con EPOC GOLD E terminal y disnea refractaria solicita cuidados paliativos</option>
+          </select>
+        </div>
+        <div id="outLeg" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: TRAMPAS BIOÉTICA / LEGAL ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Trampas Bioéticas y Legales vs Norma Chilena Vigente</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Escenario</th><th class="only-uc">Error / Trampa Habitual</th><th class="only-eunacom">Regla Exacta Legal / Bioética Chile</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Muerte tardía tras trauma</strong></td><td class="only-uc">Firmar Certificado de Defunción poniendo "neumonía / paro" porque murió en UCI.</td><td class="only-eunacom">Causa básica sigue siendo violenta/accidental → <strong>NO certificar; derivar a Fiscalía / SML</strong>.</td></tr>
+              <tr><td><strong>Denuncia IVE Causal 3 (Violación)</strong></td><td class="only-uc">Denunciar obligatoriamente en toda mujer violada sin distinguir edad.</td><td class="only-eunacom"><strong>&lt;18 años:</strong> denuncia obligatoria de oficio (Art. 175 CPP); <strong>≥18 años:</strong> se respeta la voluntad de la mujer para denunciar.</td></tr>
+              <tr><td><strong>Rechazo transfusión (Testigo Jehová)</strong></td><td class="only-uc">Transfundir por la fuerza al adulto competente o respetar el rechazo parental en niño grave.</td><td class="only-eunacom"><strong>Adulto competente:</strong> respetar autonomía (documentar). <strong>Menor en riesgo vital:</strong> transfundir para salvar la vida / recurso protección.</td></tr>
+              <tr><td><strong>AET y Sedación Paliativa vs Eutanasia</strong></td><td class="only-uc">Creer que retirar soporte desproporcionado o sedar disnea refractaria es eutanasia ilegal.</td><td class="only-eunacom"><strong>AET y sedación paliativa</strong> son éticas y legales (principio doble efecto + Ley 21.375); solo la aceleración artificial intencional (eutanasia) está prohibida.</td></tr>
+              <tr><td><strong>CEA vs CEC</strong></td><td class="only-uc">Enviar un ensayo clínico al Comité de Ética Asistencial del hospital.</td><td class="only-eunacom"><strong>CEA</strong> resuelve dilemas asistenciales clínicos; <strong>CEC</strong> (Ley 20.120) aprueba investigación en seres humanos.</td></tr>
+              <tr><td><strong>Constatación de Lesiones</strong></td><td class="only-uc">Escribir "agresión con intención homicida" y omitir días estimados de incapacidad.</td><td class="only-eunacom">Describir lesiones de forma objetiva ("compatible con...") y consignar pronóstico médico-legal (<strong>&gt;30 d = lesión grave Art. 397 CP</strong>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (SP-10 · Imp 5)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const LEG_MAP = {
+      def_trauma: {
+        cls: 'tint-error',
+        title: '🚫 NO emitir Certificado de Defunción → Derivar a Fiscalía / SML',
+        body: 'Aunque la causa inmediata sea una neumonía intrahospitalaria, la <strong>causa básica</strong> sigue siendo un accidente de tránsito (muerte violenta). Exige aviso a Fiscalía/policía y autopsia médico-legal en el SML.'
+      },
+      def_nat: {
+        cls: 'tint-success',
+        title: '✅ Corresponde Certificado Médico de Defunción (DS 460 / Art. 141 C. Sanitario)',
+        body: 'Muerte natural esperable con atención médica reciente (entre 48 h y 30 d con antecedentes conocidos). Examinar el cadáver para descartar violencia y consignar el <strong>cáncer metastásico</strong> como causa básica en Parte I(c) — jamás solo "paro cardiorrespiratorio".'
+      },
+      ive_menor: {
+        cls: 'tint-primary',
+        title: '📋 Cumple Causal 3 Ley IVE N° 21.030 + Denuncia Obligatoria (<18 años)',
+        body: 'Por ser <strong>&lt;14 años</strong>, el plazo legal por violación se extiende hasta las <strong>14 semanas</strong> (13 sem cumple plazo!). Activar evaluación psicosocial, ofrecer acompañamiento, garantizar acceso a IVE y el director del establecimiento debe <strong>denunciar de oficio (Art. 175 CPP)</strong>.'
+      },
+      ive_urg: {
+        cls: 'tint-error',
+        title: '🚨 Atención Inmediata Obligatoria — NO procede Objeción de Conciencia',
+        body: 'En <strong>Causal 1 (riesgo vital inminente)</strong> cuando la atención es impostergable y no existe otro profesional no objetor disponible, la Ley N° 21.030 prohíbe invocar objeción de conciencia. Estabilizar e intervenir de inmediato.'
+      },
+      tj_adulto: {
+        cls: 'tint-warning',
+        title: '⚖️ Respetar Autonomía del Adulto Competente (Ley 20.584)',
+        body: 'Confirmar capacidad decisional (Appelbaum), explicar riesgos vitales y alternativas sin sangre, respetar su rechazo dejando constancia escrita firmada en ficha clínica y brindar el mejor soporte médico alternativo posible.'
+      },
+      tj_nino: {
+        cls: 'tint-error',
+        title: '🚨 Prima el Derecho a la Vida del Menor (Interés Superior)',
+        body: 'Los padres no pueden decidir la muerte prevenible de un niño. Ante <strong>riesgo vital inminente</strong> se debe transfundir de inmediato para salvar la vida (excepción de urgencia vital Ley 20.584) y gestionar respaldo judicial / recurso de protección.'
+      },
+      lesion_arma: {
+        cls: 'tint-error',
+        title: '🚓 Denuncia Obligatoria en ≤24 horas (Art. 175 letra d y Art. 176 CPP)',
+        body: 'La herida por arma blanca constituye señal evidente de posible delito: el deber legal de denuncia <strong>prima sobre el secreto profesional</strong>. Atender clínicamente, constatar lesiones objetivamente (con pronóstico de días) y denunciar ante Carabineros/PDI/Fiscalía en ≤24 h.'
+      },
+      paliativo: {
+        cls: 'tint-success',
+        title: '💚 Garantía Legal bajo Ley N° 21.375 (Cuidados Paliativos Universales)',
+        body: 'Aunque no es cáncer (fuera de GES N° 4), la <strong>Ley N° 21.375</strong> garantiza acceso universal a cuidados paliativos y manejo de síntomas refractarios (incluyendo opioides y sedación paliativa si procede) en toda enfermedad grave o terminal.'
+      }
+    };
+    function renderLeg() {
+      const item = LEG_MAP[document.getElementById('legCase').value];
+      const box = document.getElementById('outLeg');
+      box.className = `box-tint ${item.cls} stack-sm txt-xs`;
+      box.innerHTML = `<div class="fw-bold txt-sm">${item.title}</div><div>${item.body}</div>`;
+    }
+    document.getElementById('legCase').addEventListener('change', renderLeg);
+    renderLeg();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un hombre de 64 años sufre una caída de altura en su lugar de trabajo resultando con fractura de cadera y TEC moderado. Evoluciona hospitalizado durante 14 días y fallece por tromboembolismo pulmonar masivo en la UCI. La familia solicita el Certificado de Defunción al médico de turno para agilizar los trámites funerarios. ¿Cuál es la conducta legalmente correcta?',
+        options: [
+          'Emitir el Certificado de Defunción consignando tromboembolismo pulmonar como causa básica.',
+          'Emitir el Certificado de Defunción consignando paro cardiorrespiratorio para evitar demoras.',
+          'No emitir el Certificado de Defunción y dar aviso a la Fiscalía para derivar el cuerpo al Servicio Médico Legal (SML).',
+          'Solicitar autorización al Comité de Ética Asistencial para poder firmar el certificado.'
+        ],
+        correct: 2,
+        explain: 'Aunque el paciente falleció 14 días después por una complicación médica (TEP), el evento originario (causa básica) fue un accidente laboral con trauma grave (muerte violenta/accidental). Corresponde aviso a Fiscalía y autopsia en el SML.',
+        errEscenario: 'Paciente fallece por TEP 14 dias despues de accidente laboral con fractura y TEC',
+        errPerla: 'Muerte tardia por complicacion de trauma/accidente sigue teniendo causa basica violenta -> derivar a SML, NO firmar CMD'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Acude a un CESFAM una niña de 13 años junto a su madre, confirmándose un embarazo de 13 semanas producto de una violación. La adolescente expresa su deseo de interrumpir el embarazo. Según la Ley N° 21.030 y el Código Procesal Penal chileno, ¿qué corresponde?',
+        options: [
+          'No procede la Causal 3 porque el límite absoluto en Chile es 12 semanas para toda edad.',
+          'Procede la Causal 3 (en <14 años el plazo llega hasta 14 semanas) y el establecimiento tiene obligación legal de denunciar el delito (Art. 175 CPP).',
+          'Procede la Causal 3, pero está prohibido denunciar porque prima el secreto profesional.',
+          'Requiere previamente una condena penal ejecutoriada del agresor antes de intervenir.'
+        ],
+        correct: 1,
+        explain: 'En la Causal 3 de la Ley N° 21.030 (violación), el plazo general es ≤12 semanas, pero en niñas menores de 14 años se amplía hasta ≤14 semanas. Además, tratándose de una víctima <18 años, rige la obligación legal de denuncia de oficio (Art. 175 CPP).',
+        errEscenario: 'Nina 13 anos embarazo 13 semanas por violacion solicita IVE',
+        errPerla: 'Ley IVE 21.030 Causal 3: <=12 sem general, <=14 sem en <14 anos + denuncia obligatoria si <18 anos'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un paciente de 32 años ingresa a un SAPU con una herida penetrante por arma blanca en el brazo derecho, hemodinámicamente estable. Confiesa haber participado en una riña y exige bajo secreto profesional que no se informe a la policía. ¿Cuál es el deber legal del médico tratante?',
+        options: [
+          'Respetar estrictamente el secreto profesional y abstenerse de denunciar.',
+          'Atender la lesión, constatar lesiones objetivamente y denunciar ante Fiscalía, Carabineros o PDI en un plazo máximo de 24 horas.',
+          'Negarse a atender al paciente hasta que llegue Carabineros.',
+          'Denunciar únicamente si la incapacidad estimada supera los 30 días.'
+        ],
+        correct: 1,
+        explain: 'Conforme a los artículos 175 letra d) y 176 del Código Procesal Penal, todo profesional de salud que note señales de delito en un paciente tiene obligación legal de denunciar dentro de las 24 horas (excepción legal al secreto profesional), sin descuidar jamás la atención clínica.',
+        errEscenario: 'Paciente con herida por arma blanca en SAPU pide no avisar a policia',
+        errPerla: 'Art. 175/176 CPP: deber obligatorio de denunciar senales de delito en <=24 h prima sobre el secreto profesional'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Al constatar lesiones en urgencia en una víctima de agresión física que presenta una fractura desplazada de tibia con tiempo estimado de consolidación e incapacidad laboral de 60 días, ¿cómo debe consignarse el informe médico-legal?',
+        options: [
+          'Describir "lesión por agresión dolosa" con pronóstico de lesión menos grave.',
+          'Describir objetivamente los hallazgos físicos/radiológicos sin calificar intención penal y consignar pronóstico médico-legal provisional de lesión grave (>30 días).',
+          'Dejar el pronóstico en blanco porque solo un traumatólogo puede emitir pronóstico provisional.',
+          'Clasificarla como lesión leve porque no compromete riesgo vital.'
+        ],
+        correct: 1,
+        explain: 'El médico describe hallazgos objetivos sin juzgar intención penal y emite un pronóstico provisional en días de enfermedad/incapacidad: >30 días configura jurídicamente lesión grave (Art. 397 N° 2 del Código Penal).',
+        errEscenario: 'Constatacion lesiones fractura tibia con incapacidad estimada 60 dias',
+        errPerla: 'Constatacion lesiones: descripcion objetiva sin calificar dolo + pronostico >30 dias = lesion grave (Art. 397 CP)'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Un paciente de 74 años con insuficiencia cardíaca terminal refractaria (FEVI 15%, disnea en reposo, sin cáncer) solicita ingreso a cuidados paliativos y manejo de síntomas en su domicilio. Respecto al marco legal vigente en Chile, ¿cuál afirmación es correcta?',
+        options: [
+          'No tiene derecho a cuidados paliativos estatales porque en Chile solo existen para cáncer bajo el GES N° 4.',
+          'Tiene derecho garantizado a cuidados paliativos universales bajo la Ley N° 21.375, que cubre toda enfermedad grave o terminal oncológica y no oncológica.',
+          'Solo puede acceder si solicita formalmente eutanasia activa ante un juez.',
+          'Requiere aprobación previa de un Comité Ético Científico (CEC).'
+        ],
+        correct: 1,
+        explain: 'La Ley N° 21.375 (Cuidados Paliativos Universales) consagra el derecho al alivio del dolor y cuidados paliativos (incluyendo atención domiciliaria) para todas las personas con enfermedades terminales o graves, superando el alcance exclusivamente oncológico del GES N° 4.',
+        errEscenario: 'Paciente con IC terminal no oncologica solicita cuidados paliativos en Chile',
+        errPerla: 'Ley 21.375 garantiza Cuidados Paliativos Universales para patologia terminal oncologica Y NO oncologica'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Salud Publica" --subtema "SP-10 Bioetica y Medicina Legal APS" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio SP-10" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "SP-10";
+  var SHEET_TITLE = "Bioetica clinica consentimiento informado y medicina legal APS";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

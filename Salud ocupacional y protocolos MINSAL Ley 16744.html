@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="SP-11" />
+  <meta name="eunacom-area" content="Salud Pública" />
+  <meta name="eunacom-folder" content="Salud Pública" />
+  <meta name="eunacom-subtitle" content="Ley N° 16.744 · Accidente Trabajo/Trayecto vs Enf. Profesional · DIAT/DIEP &amp; Art. 77 bis · PREXOR, PLANESI, TMERT, CEAL-SM &amp; Ley Karin · Subsidio Día 1 vs Invalidez (15/40/70%)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>SP-11 · Salud Ocupacional y Protocolos MINSAL (Ley 16.744) — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="number"], select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-primary txt-primary mono">SP-11 · Imp 4</span>
+            <h1>Salud Ocupacional y Protocolos MINSAL (Ley 16.744)</h1>
+            <span class="pill pill-round tint-success txt-success">Clasificador + Calc. Invalidez</span>
+          </div>
+          <div class="subtitle">DIAT/DIEP · Trabajo vs Trayecto vs Enf. Profesional · Art. 77 bis · PREXOR, PLANESI, TMERT, CEAL-SM &amp; Ley Karin · Subsidio Día 1 vs Invalidez</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">Clínica APS</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">Ley 16.744 / v3</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Ley 16.744 y Contingencias</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Protocolos MINSAL</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 DIAT/DIEP, 77 bis e Invalidez</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Clasificador &amp; Invalidez</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ Trampas Ley 16.744 / v3</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto ganador EUNACOM v3:</strong> La <strong>Ley N° 16.744</strong> es un seguro social obligatorio <strong>financiado 100% por el empleador</strong> (cotización básica 0,93% + adicional), administrado por <strong>Mutualidades (ACHS, Mutual, IST) o ISL</strong>. Otorga atención médica <strong>100% gratuita</strong> y subsidio <strong>desde el Día 1 SIN carencia de 3 días</strong>. Domina el flujo <strong>DIAT/DIEP</strong>, el <strong>Art. 77 bis</strong> (nunca dejar desprotegido al trabajador), los umbrales de invalidez (<strong>15% / 40% / 70%</strong>) y los protocolos MINSAL (<strong>PREXOR, PLANESI, TMERT, CEAL-SM</strong> [reemplazó a ISTAS-21] + <strong>Ley Karin 21.643</strong>).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números, umbrales y protocolos de alto rendimiento (Ley 16.744)</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Financiamiento Ley 16.744</div>
+            <div class="stat-val txt-primary">100% <span class="cloze">Empleador</span></div>
+            <div class="txt-xs txt-muted">Básica <span class="cloze">0,93%</span> + adicional por riesgo</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Denuncia DIAT / DIEP</div>
+            <div class="stat-val txt-warning">Empleador ≤<span class="cloze">24 h</span></div>
+            <div class="txt-xs txt-muted">Si no la hace: trabajador o <span class="cloze">médico</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Subsidio Temporal (Tipo 5–6)</div>
+            <div class="stat-val txt-success"><span class="cloze">100%</span> desde <span class="cloze">Día 1</span></div>
+            <div class="txt-xs txt-muted">SIN carencia · Máx <span class="cloze">52 + 52 sem</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Indemnización vs Pensión</div>
+            <div class="stat-val txt-primary"><span class="cloze">15–39,9%</span> Indem.</div>
+            <div class="txt-xs txt-muted"><span class="cloze">40–69,9%</span> (35%) · ≥<span class="cloze">70%</span> (70%)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Controversia Origen</div>
+            <div class="stat-val txt-error">Art. <span class="cloze">77 bis</span></div>
+            <div class="txt-xs txt-muted">Apelación ante <span class="cloze">SUSESO</span> (90 d hábiles)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">PREXOR (Ruido · DS 594)</div>
+            <div class="stat-val txt-warning">Acción <span class="cloze">82 dB(A)</span></div>
+            <div class="txt-xs txt-muted">LMP <span class="cloze">85 dB(A)</span> · Escotoma <span class="cloze">4.000 Hz</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">PLANESI (Sílice)</div>
+            <div class="stat-val txt-primary">Rx técnica <span class="cloze">OIT</span></div>
+            <div class="txt-xs txt-muted">↑ riesgo <span class="cloze">TBC</span> y cáncer pulmonar</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Psicosocial (Actualizado v3)</div>
+            <div class="stat-val txt-success"><span class="cloze">CEAL-SM</span> (ex ISTAS-21)</div>
+            <div class="txt-xs txt-muted">Articulado con <span class="cloze">Ley Karin 21.643</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo en 5 pasos ante sospecha de patología o accidente laboral en APS</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Estabiliza primero si hay urgencia vital</strong> (Ley de Urgencia aplica independiente del OAL) y pregunta siempre la <strong>ocupación, lugar y circunstancias exactas</strong> del evento o exposición.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Clasifica la contingencia cubierta:</strong> ¿Lesión a causa/ocasión del trabajo? → <strong>Accidente Trabajo (DIAT)</strong>; ¿En trayecto directo fuera de la puerta de casa? → <strong>Accidente Trayecto (DIAT)</strong>; ¿Patología directa por exposición crónica (ruido, sílice, repetitividad, acoso)? → <strong>Enf. Profesional (DIEP)</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Deriva al Organismo Administrador (OAL) correspondiente:</strong> Mutualidad de la empresa (ACHS, Mutual, IST) o <strong>ISL</strong>. Si el empleador no entrega DIAT/DIEP en 24 h, <strong>el trabajador o tú como médico pueden llenarla</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Aplica Art. 77 bis si el OAL rechaza el origen laboral:</strong> El trabajador NUNCA queda sin atención ni licencia; FONASA/ISAPRE otorga prestaciones comunes y el trabajador (o su seguro) reclama ante <strong>SUSESO (90 días hábiles)</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Identifica secuelas permanentes y protocolos preventivos:</strong> Si queda secuela → evaluación de % pérdida de capacidad de ganancia (COMPIN/CEI → COMERE → SUSESO) y verificación de ingreso al protocolo MINSAL (PREXOR/PLANESI/TMERT/CEAL-SM).</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Imprudencia temeraria NO excluye cobertura:</strong> Solo se excluyen <strong>fuerza mayor extraña</strong> y <strong>dolo intencional</strong> de la víctima. Un trabajador que no usó casco por descuido SÍ tiene cobertura 100% de la Ley 16.744!</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Caída dentro del domicilio antes de salir a la calle:</strong> NO es accidente de trayecto! El trayecto comienza al cruzar el <strong>deslinde / puerta de salida</strong> hacia la vía pública (o espacios comunes en condominio).</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Trampa histórica ISTAS-21 vs CEAL-SM:</strong> Desde enero 2023 el cuestionario obligatorio de riesgos psicosociales es <strong>CEAL-SM / SUSESO</strong> (ISTAS-21 está derogado) e integra violencia/acoso de la <strong>Ley Karin</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Emitir licencia común (Tipo 1) por accidente laboral en APS:</strong> Perjudica al trabajador (le aplica carencia de 3 días si dura ≤10 d y copagos); ante sospecha laboral corresponde derivar al OAL con <strong>DIAT/DIEP</strong> (Tipo 5–6 sin carencia).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LEY 16.744 Y CONTINGENCIAS ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Seguro Social Ley N° 16.744 y Organismos Administradores (OAL)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Estructura, Financiamiento y Cobertura</div>
+            <ul>
+              <li><strong>Financiamiento:</strong> Íntegramente de cargo del <strong><span class="cloze">empleador</span></strong> (cotización básica <strong>0,93%</strong> + cotización adicional diferenciada según riesgo/siniestralidad). Trabajadores independientes obligados cotizan vía Operación Renta (Ley 21.133).</li>
+              <li><strong>Organismos Administradores (OAL):</strong> <strong>Mutualidades</strong> privadas sin fines de lucro (<strong>ACHS, Mutual de Seguridad CChC, IST</strong>), <strong>ISL</strong> (estatal, opera con red pública/convenios) y Empresas de Administración Delegada.</li>
+              <li><strong>Fiscalización:</strong> <strong><span class="cloze">SUSESO</span></strong> (Superintendencia de Seguridad Social) y SEREMI de Salud / Inspección del Trabajo.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Contingencias Cubiertas vs Exclusiones Taxativas</div>
+            <ul>
+              <li><strong>Accidente del Trabajo:</strong> Lesión <strong>a causa o con ocasión</strong> del trabajo que produzca incapacidad o muerte (incluye colación en recinto, capacitación y dirigentes sindicales).</li>
+              <li><strong>Accidente de Trayecto:</strong> Trayecto <strong><span class="cloze">directo</span></strong> ida/regreso entre habitación y trabajo, o entre <strong>dos trabajos</strong> de distintos empleadores (cubre el OAL del trabajo de <strong>destino</strong>). Desvío injustificado rompe nexo (excepciones SUSESO: dejar hijo en colegio/jardín habitual).</li>
+              <li><strong>Enfermedad Profesional (DS N° 109):</strong> Causada de manera <strong>directa</strong> por el ejercicio de la profesión/trabajo.</li>
+              <li><strong>Excluidos:</strong> Solo <strong><span class="cloze">fuerza mayor extraña</span></strong> sin relación laboral y <strong><span class="cloze">dolo intencional</span></strong> de la víctima.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PROTOCOLOS MINSAL ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">Tabla Maestra de Protocolos de Vigilancia Ocupacional MINSAL (DS N° 594)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Protocolo</th><th>Agente / Riesgo</th><th>Umbral / Herramienta Vigilancia</th><th>Patología y Perla EUNACOM</th></tr></thead>
+            <tbody>
+              <tr><td><strong>PREXOR</strong></td><td>Ruido ocupacional</td><td>Nivel acción <strong><span class="cloze">82 dB(A)</span></strong> (8h) o dosis ≥50% · LMP DS 594 = <strong><span class="cloze">85 dB(A)</span></strong>. Audiometrías seriadas.</td><td>Hipoacusia sensorioneural bilateral simétrica irreversible; <strong><span class="cloze">escotoma en 4.000 Hz</span></strong>.</td></tr>
+              <tr><td><strong>PLANESI</strong></td><td>Sílice libre cristalina (minería, construcción, áridos)</td><td><strong><span class="cloze">Rx tórax técnica OIT</span></strong> + cuestionario respiratorio / espirometría.</td><td><strong>Silicosis</strong> (irreversible); ↑ riesgo de <strong><span class="cloze">Tuberculosis</span></strong> y cáncer pulmonar.</td></tr>
+              <tr><td><strong>TMERT</strong> (V3)</td><td>Carga física, repetitividad, postura forzada, vibración</td><td>Lista de chequeo ergonómica (EESS e II), vigilancia médica y pausas/rediseño.</td><td>Túnel carpiano, epicondilitis, tendinitis manguito rotador, De Quervain, lumbago ocupacional.</td></tr>
+              <tr><td><strong>CEAL-SM</strong><br>(ex ISTAS-21)</td><td>Riesgos psicosociales y salud mental laboral</td><td>Cuestionario obligatorio <strong><span class="cloze">CEAL-SM / SUSESO</span></strong> (vigente desde ene 2023) + <strong>DS N° 44</strong> (Matriz IPER).</td><td>Trastorno adaptación, depresión, estrés laboral; articulado con <strong><span class="cloze">Ley Karin (21.643)</span></strong> (acoso/violencia).</td></tr>
+              <tr><td><strong>Plaguicidas</strong></td><td>Organofosforados y carbamatos (agricultura)</td><td>Medición biológica de <strong><span class="cloze">acetilcolinesterasa</span></strong> (eritrocitaria/plasmática).</td><td>Intoxicación aguda colinérgica (ENO inmediata) o neuropatía tardía.</td></tr>
+              <tr><td><strong>Hipobaria / UV / Citostáticos</strong></td><td>Gran altitud (<strong><span class="cloze">&gt;3.000 msnm</span></strong>), radiación UV solar, fármacos antineoplásicos</td><td>Exámenes pre/ocupacionales altura (minería), bloqueador UV obligatorio empleador, cabinas seguridad.</td><td>Enfermedad crónica de montaña / poliglobulia, cáncer de piel laboral, toxicidad citostática.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DIAT/DIEP, 77 BIS E INVALIDEZ ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Flujo DIAT / DIEP, Calificación y Artículo 77 bis</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Denuncia y Calificación de Origen</div>
+            <ul>
+              <li><strong>DIAT</strong> (Accidente) / <strong>DIEP</strong> (Enfermedad Profesional): Empleador debe presentarla en <strong>≤<span class="cloze">24 horas</span></strong> de conocido el hecho. Si no cumple, pueden emitirla el trabajador, familiar, Comité Paritario o <strong>médico tratante</strong>.</li>
+              <li><strong>Plazo calificación EP:</strong> El OAL tiene hasta <strong><span class="cloze">30 días corridos</span></strong> desde la DIEP para calificar origen laboral o común (con estudio de puesto de trabajo EPT).</li>
+              <li><strong>Comités Preventivos:</strong> Comité Paritario de Higiene y Seguridad obligatorio en empresas con <strong>≥<span class="cloze">25 trabajadores</span></strong>; Depto. Prevención de Riesgos si <strong>&gt;100 trabajadores</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Artículo 77 bis y Apelaciones</div>
+            <ul>
+              <li><strong>Principio protector (Art. 77 bis):</strong> Cuando hay disputa entre OAL (mutual/ISL) y seguro común (FONASA/ISAPRE) sobre el origen laboral o común, <strong>el trabajador jamás queda sin atención médica ni subsidio</strong>.</li>
+              <li><strong>Reclamo ante SUSESO:</strong> El trabajador (o la entidad que pagó) puede apelar la resolución de origen ante la <strong><span class="cloze">SUSESO</span></strong> en plazo de <strong><span class="cloze">90 días hábiles</span></strong>.</li>
+              <li><strong>Prestaciones Médicas:</strong> <strong>100% gratuitas</strong> hasta curación completa o mientras subsistan síntomas de secuelas (incluye prótesis, órtesis, rehabilitación y traslados).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Prestaciones Económicas: Incapacidad Temporal vs Invalidez Permanente</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Grado de Incapacidad</th><th>Umbral Pérdida Capacidad Ganancia</th><th>Beneficio Económico Ley 16.744</th><th>Evaluación / Apelación</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Incapacidad Temporal</strong></td><td>Reposo médico (Tipo 5 o Tipo 6)</td><td>Subsidio <strong><span class="cloze">100%</span></strong> desde el <strong><span class="cloze">Día 1 (SIN carencia)</span></strong>; tope <strong>52 sem</strong> prorrogables a <strong>104 sem</strong>.</td><td>Médico OAL (reposo laboral).</td></tr>
+              <tr><td><strong>Secuela menor</strong></td><td><strong>&lt;<span class="cloze">15%</span></strong></td><td>Sin indemnización ni pensión (solo prestaciones médicas).</td><td rowspan="5"><strong>1ª instancia:</strong> COMPIN (ISL y toda EP) o CEI (Mutualidades, accidentes).<br><strong>2ª instancia:</strong> <strong><span class="cloze">COMERE</span></strong> (90 d hábiles).<br><strong>Última instancia:</strong> <strong><span class="cloze">SUSESO</span></strong> (30 d hábiles).</td></tr>
+              <tr><td><strong>Invalidez Parcial (Indemnización)</strong></td><td><strong><span class="cloze">≥15% y &lt;40%</span></strong></td><td><strong>Indemnización global única</strong> (1,5 a 15 veces sueldo base).</td></tr>
+              <tr><td><strong>Invalidez Parcial (Pensión)</strong></td><td><strong><span class="cloze">≥40% y &lt;70%</span></strong></td><td><strong>Pensión mensual</strong> equivalente al <strong><span class="cloze">35%</span></strong> del sueldo base.</td></tr>
+              <tr><td><strong>Invalidez Total</strong></td><td><strong><span class="cloze">≥70%</span></strong></td><td><strong>Pensión mensual</strong> equivalente al <strong><span class="cloze">70%</span></strong> del sueldo base.</td></tr>
+              <tr><td><strong>Gran Invalidez</strong></td><td>Requiere auxilio de terceros para actos elementales</td><td>Suplemento adicional de <strong>+<span class="cloze">30%</span></strong> (alcanza hasta <strong>100%</strong> sueldo base).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DECISOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Clasificador de Contingencias Ley 16.744 y Protocolos MINSAL</div>
+        <div class="txt-xs">
+          <label class="fw-semi">Selecciona el escenario ocupacional:</label>
+          <select id="occCase" style="margin-top:4px;">
+            <option value="trab_sin_epp">1. Obrero cae de andamio en obra sin usar arnés por descuido propio</option>
+            <option value="tray_casa">2. Trabajador resbala en la ducha de su casa 15 min antes de salir al trabajo</option>
+            <option value="tray_dos">3. Enfermera choca yendo directo desde su turno en clínica A hacia hospital B</option>
+            <option value="ruido">4. Operario de aserradero (88 dB(A)) con hipoacusia bilateral en 4.000 Hz</option>
+            <option value="silice">5. Minero con tos crónica y opacidades nodulares bilaterales en Rx OIT</option>
+            <option value="acoso">6. Administrativa con trastorno depresivo por hostigamiento sistemático de jefatura</option>
+          </select>
+        </div>
+        <div id="outOcc" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">💰 Calculadora de Prestación Económica por Invalidez (Ley 16.744)</div>
+        <div class="grid grid-2 txt-xs">
+          <div><label class="fw-semi">% Pérdida de Capacidad de Ganancia (0–100%)</label><input type="number" id="invPct" min="0" max="100" value="45" /></div>
+          <div><label class="fw-semi">¿Requiere auxilio de terceros (Gran Invalidez)?</label><select id="invGran"><option value="no">No</option><option value="si">Sí (actos elementales de la vida)</option></select></div>
+        </div>
+        <div id="outInv" class="box-tint tint-warning stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: TRAMPAS LEY 16.744 / v3 ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Trampas Frecuentes vs Norma Ley 16.744 / MINSAL v3</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concepto</th><th class="only-uc">Error / Trampa Habitual</th><th class="only-eunacom">Regla Exacta Ley 16.744 / MINSAL</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Carencia en Licencias</strong></td><td class="only-uc">Aplicar carencia de 3 días a una licencia laboral de 7 días.</td><td class="only-eunacom"><strong>Tipo 1 (común)</strong> ≤10 d tiene carencia 3 d; <strong>Tipo 5–6 (Ley 16.744)</strong> paga <strong>100% desde el Día 1 SIN carencia</strong>.</td></tr>
+              <tr><td><strong>Negligencia del Trabajador</strong></td><td class="only-uc">Rechazar cobertura porque el trabajador no usó EPP por descuido.</td><td class="only-eunacom">Solo excluyen <strong>dolo intencional</strong> y <strong>fuerza mayor extraña</strong>; la imprudencia temeraria NO quita cobertura.</td></tr>
+              <tr><td><strong>Límite del Accidente de Trayecto</strong></td><td class="only-uc">Considerar trayecto una caída en el baño antes de salir o tras desvío personal a un bar.</td><td class="only-eunacom">Exige <strong>trayecto directo</strong> fuera del deslinde/puerta de la vivienda (cubre también traslado directo entre 2 empleadores).</td></tr>
+              <tr><td><strong>Riesgos Psicosociales</strong></td><td class="only-uc">Citar el antiguo cuestionario SUSESO-ISTAS 21 como vigente.</td><td class="only-eunacom">Desde ene 2023 rige <strong>CEAL-SM / SUSESO</strong>, articulado con <strong>Ley Karin (21.643)</strong> y DS N° 44.</td></tr>
+              <tr><td><strong>Umbrales de Invalidez</strong></td><td class="only-uc">Creer que 25% da pensión mensual o que 50% da invalidez total.</td><td class="only-eunacom"><strong>15–39,9%</strong> = indemnización única; <strong>40–69,9%</strong> = pensión parcial (35%); <strong>≥70%</strong> = pensión total (70%); Gran Invalidez = +30%.</td></tr>
+              <tr><td><strong>PREXOR (82 vs 85 dB)</strong></td><td class="only-uc">Esperar a superar 85 dB(A) para iniciar vigilancia audiométrica.</td><td class="only-eunacom"><strong>82 dB(A)</strong> (8h) es el Nivel de Acción para iniciar vigilancia PREXOR; <strong>85 dB(A)</strong> es el Límite Máximo Permisible (DS 594).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (SP-11 · Imp 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const OCC_MAP = {
+      trab_sin_epp: {
+        cls: 'tint-success',
+        title: '✅ Accidente del Trabajo CUBIERTO (DIAT · OAL)',
+        body: 'La imprudencia o falta de EPP por descuido <strong>NO excluye la cobertura</strong> de la Ley 16.744 (solo dolo intencional o fuerza mayor extraña). Emitir <strong>DIAT</strong>, atención 100% gratuita y subsidio desde Día 1.'
+      },
+      tray_casa: {
+        cls: 'tint-error',
+        title: '🚫 Accidente de Origen COMÚN (NO es Trayecto)',
+        body: 'Ocurrió dentro del domicilio antes de cruzar el deslinde/puerta de salida hacia la calle. Atender bajo seguro común (FONASA/ISAPRE) y emitir licencia Tipo 1 si procede.'
+      },
+      tray_dos: {
+        cls: 'tint-success',
+        title: '✅ Accidente de Trayecto entre Dos Empleadores (DIAT)',
+        body: 'La Ley 16.744 cubre expresamente el trayecto directo entre dos lugares de trabajo de distintos empleadores. Responde el <strong>OAL del empleador de destino (hospital B)</strong>.'
+      },
+      ruido: {
+        cls: 'tint-warning',
+        title: '🔊 Sospecha Enfermedad Profesional — Protocolo PREXOR (DIEP)',
+        body: 'Supera LMP (85 dB(A)) y presenta muesca clásica en 4.000 Hz. Emitir <strong>DIEP</strong>, derivar al OAL para calificación (≤30 d) y evaluar % de pérdida auditiva (COMPIN) + medidas de ingeniería/EPP.'
+      },
+      silice: {
+        cls: 'tint-warning',
+        title: '🫁 Sospecha Silicosis — Protocolo PLANESI (DIEP)',
+        body: 'Emitir <strong>DIEP</strong> al OAL, confirmar lectura <strong>Rx técnica OIT</strong>, descartar activamente <strong>Tuberculosis (silicotuberculosis)</strong>, cambiar de puesto de trabajo sin exposición y evaluar invalidez ante COMPIN.'
+      },
+      acoso: {
+        cls: 'tint-primary',
+        title: '🧠 Sospecha Patología Salud Mental Laboral — CEAL-SM + Ley Karin (DIEP)',
+        body: 'Emitir <strong>DIEP</strong> al OAL para evaluación psicológica y estudio de puesto de trabajo (EPT). A nivel empresa se articula el protocolo psicosocial <strong>CEAL-SM</strong> con los deberes preventivos y de investigación de la <strong>Ley N° 21.643 (Ley Karin)</strong>.'
+      }
+    };
+    function renderOcc() {
+      const item = OCC_MAP[document.getElementById('occCase').value];
+      const box = document.getElementById('outOcc');
+      box.className = `box-tint ${item.cls} stack-sm txt-xs`;
+      box.innerHTML = `<div class="fw-bold txt-sm">${item.title}</div><div>${item.body}</div>`;
+    }
+    document.getElementById('occCase').addEventListener('change', renderOcc);
+    renderOcc();
+
+    function calcInv() {
+      const pct = Math.min(100, Math.max(0, Number(document.getElementById('invPct').value) || 0));
+      const gran = document.getElementById('invGran').value === 'si';
+      const box = document.getElementById('outInv');
+      if (pct < 15) {
+        box.className = 'box-tint tint-primary stack-sm txt-xs';
+        box.innerHTML = `<div><strong>${pct}% (&lt;15%):</strong> Sin indemnización ni pensión económica; mantiene derecho a prestaciones médicas y rehabilitación 100% gratuitas.</div>`;
+      } else if (pct < 40) {
+        box.className = 'box-tint tint-warning stack-sm txt-xs';
+        box.innerHTML = `<div><strong>${pct}% (15% – 39,9%):</strong> Corresponde <strong>Indemnización Global Única</strong> (1,5 a 15 veces el sueldo base según tramo).</div>`;
+      } else if (pct < 70) {
+        box.className = 'box-tint tint-success stack-sm txt-xs';
+        box.innerHTML = `<div><strong>${pct}% (40% – 69,9%):</strong> Corresponde <strong>Pensión de Invalidez Parcial = 35% del sueldo base</strong>${gran ? ' (+30% si califica Gran Invalidez)' : ''}.</div>`;
+      } else {
+        box.className = 'box-tint tint-error stack-sm txt-xs';
+        box.innerHTML = `<div><strong>${pct}% (≥70%):</strong> Corresponde <strong>Pensión de Invalidez Total = 70% del sueldo base</strong>${gran ? ' + <strong>30% suplemento Gran Invalidez = 100% del sueldo base</strong>' : ''}. Apelación: COMPIN/CEI → COMERE (90 d hábiles) → SUSESO (30 d hábiles).</div>`;
+      }
+    }
+    ['invPct', 'invGran'].forEach(id => document.getElementById(id).addEventListener('input', calcInv));
+    calcInv();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un carpintero sufre la amputación traumática de una falange durante su jornada laboral al operar una sierra sin la protección metálica por descuido propio. Su empleador afirma que no hará la DIAT porque fue culpa del trabajador. ¿Cuál es la afirmación correcta bajo la Ley N° 16.744?',
+        options: [
+          'Pierde la cobertura de la Ley 16.744 por negligencia propia y debe atenderse por FONASA.',
+          'Está cubierto al 100% (solo excluyen dolo intencional o fuerza mayor extraña); la DIAT puede presentarla el propio trabajador, un familiar o el médico tratante.',
+          'Tiene cobertura médica, pero se le aplican 3 días de carencia al subsidio.',
+          'Debe esperar 30 días a que el Comité Paritario resuelva la culpa antes de operarse.'
+        ],
+        correct: 1,
+        explain: 'La imprudencia o descuido del trabajador jamás excluye la cobertura de la Ley 16.744 (solo dolo o fuerza mayor extraña). Si el empleador omite la DIAT en 24 h, puede presentarla el trabajador, familiar, Comité Paritario o el médico tratante, con subsidio 100% desde el Día 1.',
+        errEscenario: 'Accidente laboral por descuido propio y empleador se niega a emitir DIAT',
+        errPerla: 'Ley 16.744 cubre imprudencia (solo excluye dolo/fuerza mayor) y DIAT la puede hacer trabajador o medico'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: '¿Cuál de los siguientes incidentes corresponde legalmente a un Accidente de Trayecto cubierto por la Ley N° 16.744 en Chile?',
+        options: [
+          'Resbalar en la escalera interior de la casa antes de salir a tomar locomoción.',
+          'Ser atropellado al salir de un supermercado tras desviarse 2 horas a hacer compras personales al salir del turno.',
+          'Sufrir una colisión vehicular en el traslado directo desde un trabajo matutino hacia un segundo empleo vespertino con distinto empleador.',
+          'Sufrir un infarto agudo al miocardio en el dormitorio antes de levantarse.'
+        ],
+        correct: 2,
+        explain: 'La Ley 16.744 cubre expresamente el trayecto directo entre dos lugares de trabajo de distintos empleadores (responde el OAL del trabajo de destino). Caer dentro de la vivienda o tras desvío personal injustificado NO constituye trayecto.',
+        errEscenario: 'Diferenciacion de accidente de trayecto Ley 16.744',
+        errPerla: 'Accidente de trayecto exige ruta directa fuera del deslinde del hogar o entre dos empleadores distintos (cubre OAL destino)'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Un operario industrial expuesto a 88 dB(A) durante 8 horas diarias por 10 años acude por dificultad para entender conversaciones en ambientes ruidosos. ¿Cuál es el hallazgo audiométrico inicial característico y cuál es el nivel de acción del protocolo PREXOR?',
+        options: [
+          'Hipoacusia conductiva unilateral en 250 Hz; nivel de acción 95 dB(A).',
+          'Hipoacusia sensorioneural bilateral con escotoma en 4.000 Hz; nivel de acción 82 dB(A) (LMP 85 dB(A)).',
+          'Hipoacusia sensorioneural en 500 Hz exclusiva del oído izquierdo; nivel de acción 70 dB(A).',
+          'Timpanometría plana curva B; protocolo PLANESI.'
+        ],
+        correct: 1,
+        explain: 'La hipoacusia ocupacional por ruido (PREXOR) es sensorioneural, bilateral y simétrica con escotoma/muesca inicial en 4.000 Hz. El nivel de acción para vigilancia es 82 dB(A) (8h) y el Límite Máximo Permisible (DS 594) es 85 dB(A).',
+        errEscenario: 'Operario expuesto a 88 dB(A) con hipoacusia laboral (PREXOR)',
+        errPerla: 'PREXOR: nivel accion 82 dB(A), LMP 85 dB(A), hipoacusia sensorioneural bilateral con muesca en 4.000 Hz'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un trabajador es evaluado por la COMPIN tras sufrir silicosis avanzada (PLANESI), fijándose una pérdida de capacidad de ganancia de 55% (sin requerir ayuda de terceros para actividades básicas). ¿Qué prestación económica le corresponde según la Ley N° 16.744?',
+        options: [
+          'Ninguna prestación económica porque es menor a 70%.',
+          'Indemnización global única por una sola vez.',
+          'Pensión mensual de invalidez parcial equivalente al 35% del sueldo base.',
+          'Pensión mensual de invalidez total equivalente al 70% del sueldo base.'
+        ],
+        correct: 2,
+        explain: 'Los tramos de la Ley 16.744 son: <15% sin pago económico; 15–39,9% indemnización global única; 40–69,9% pensión de invalidez parcial (35% sueldo base); ≥70% pensión de invalidez total (70%); Gran Invalidez +30%.',
+        errEscenario: 'Silicosis con 55% perdida capacidad de ganancia Ley 16.744',
+        errPerla: 'Ley 16.744: 15-39,9% indemnizacion; 40-69,9% pension parcial 35%; >=70% pension total 70%; Gran Invalidez +30%'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Una empresa chilena debe aplicar el Protocolo de Vigilancia de Riesgos Psicosociales en el Trabajo exigido por el MINSAL y SUSESO en articulación con la Ley Karin (N° 21.643). ¿Qué instrumento oficial vigente corresponde aplicar actualmente?',
+        options: [
+          'El antiguo cuestionario SUSESO-ISTAS 21 versión corta.',
+          'El cuestionario CEAL-SM / SUSESO.',
+          'La escala de Apgar Familiar de Smilkstein.',
+          'La pauta TMERT-EESS.'
+        ],
+        correct: 1,
+        explain: 'Desde el 1 de enero de 2023, el cuestionario CEAL-SM (Cuestionario de Evaluación del Ambiente Laboral - Salud Mental) reemplazó obligatoriamente al antiguo ISTAS-21 como instrumento oficial del protocolo psicosocial MINSAL/SUSESO.',
+        errEscenario: 'Instrumento vigente del protocolo de riesgos psicosociales laborales MINSAL Chile',
+        errPerla: 'CEAL-SM/SUSESO reemplazo a ISTAS-21 desde 2023 como instrumento obligatorio psicosocial (articulado con Ley Karin)'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Salud Publica" --subtema "SP-11 Salud Ocupacional Ley 16744" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio SP-11" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "SP-11";
+  var SHEET_TITLE = "Salud ocupacional y protocolos MINSAL Ley 16744";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

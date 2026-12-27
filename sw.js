@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-4ce9a79b";
+const CACHE_NAME = "eunacom-fichas-v2-8deff56c";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -224,7 +224,11 @@ const PRECACHE_URLS = [
   "./Disenos%20de%20estudio%20epidemiologicos%20y%20causalidad.html",
   "./Sesgos%20epidemiologicos%20confusion%20y%20modificacion%20de%20efecto.html",
   "./Bioestadistica%20aplicada%20EUNACOM.html",
-  "./Demografia%20indicadores%20sanitarios%20y%20transicion%20epidemiologica%20Chile.html"
+  "./Demografia%20indicadores%20sanitarios%20y%20transicion%20epidemiologica%20Chile.html",
+  "./APS%20modelo%20MAIS%20gestion%20calidad%20y%20evaluacion%20economica.html",
+  "./Bioetica%20clinica%20consentimiento%20informado%20y%20medicina%20legal%20APS.html",
+  "./Salud%20ocupacional%20y%20protocolos%20MINSAL%20Ley%2016744.html",
+  "./Salud%20ambiental%20promocion%20y%20politicas%20publicas%20Chile.html"
 ];
 
 self.addEventListener('install', event => {

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="SP-12" />
+  <meta name="eunacom-area" content="Salud Pública" />
+  <meta name="eunacom-folder" content="Salud Pública" />
+  <meta name="eunacom-subtitle" content="Calidad del Aire MP2,5 (DS 12 vs OMS) · Agua NCh 409 &amp; REAS DS 6 · Zoonosis Chile (Rabia/Hanta/Chagas/Hidatidosis) · Ley 20.606, Ley 21.642 Vapeo, Ley 21.363 Alcohol, GES 90 · ENS 2021–2030 (7 Ejes)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>SP-12 · Salud Ambiental, Promoción y Políticas Públicas Chile — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="number"], select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-primary txt-primary mono">SP-12 · Imp 4</span>
+            <h1>Salud Ambiental, Promoción y Políticas Públicas Chile</h1>
+            <span class="pill pill-round tint-success txt-success">Eval. MP2,5 + Enrutador Ambiental</span>
+          </div>
+          <div class="subtitle">MP2,5 (DS 12 vs OMS) · Agua NCh 409 &amp; REAS · Zoonosis Chile (Rabia/Hanta/Chagas) · Leyes 20.606, 21.642, 21.363 &amp; GES 90 · ENS 2021–2030</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">Clínica / Una Salud</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">Normativa Chile v3</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Aire, Agua y REAS</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Zoonosis y Una Salud</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Promoción y Políticas Chile</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Eval. MP2,5 &amp; Enrutador</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ Trampas Ambientales / v3</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 1-MINUTO ==================== -->
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto ganador EUNACOM v3:</strong> En Chile la salud ambiental prioriza <strong>MP2,5</strong> (penetra alvéolos y torrente sanguíneo → morbimortalidad CV/respiratoria; principal fuente centro-sur: leña), agua potable <strong>NCh 409</strong> (cloro 0,2–2,0 mg/L, arsénico ≤0,01 mg/L, flúor 0,6–1,0 mg/L), residuos <strong>REAS DS N° 6</strong> (bolsa amarilla = especiales/biológicos) y zoonosis (<strong>rabia en murciélagos</strong> → vacuna 5 dosis 0-3-7-14-28; <strong>Chagas congénito</strong> → tamizaje universal gestantes). En políticas públicas destacan <strong>Ley 20.606 (sellos)</strong>, <strong>Ley 21.642 (vapeadores)</strong>, <strong>Ley 21.363 (alcohol)</strong>, <strong>GES N° 90 (tabaco ≥25 a)</strong> y los <strong>7 Ejes de la ENS 2021–2030</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números, normas y políticas de alto rendimiento (Chile 2025–2026)</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">MP2,5 Chile vs OMS</div>
+            <div class="stat-val txt-error">OMS <span class="cloze">5 / 15</span> µg/m³</div>
+            <div class="txt-xs txt-muted">DS 12: 20/50 → act. <span class="cloze">15 / 38</span> (anual/24h)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Episodios Críticos MP2,5</div>
+            <div class="stat-val txt-warning">Alerta <span class="cloze">80</span> · Pre <span class="cloze">110</span></div>
+            <div class="txt-xs txt-muted">Emergencia ≥<span class="cloze">170</span> µg/m³ (24h)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Agua Potable (NCh 409)</div>
+            <div class="stat-val txt-primary">As ≤<span class="cloze">0,01 mg/L</span></div>
+            <div class="txt-xs txt-muted">Cloro <span class="cloze">0,2–2,0</span> · Flúor <span class="cloze">0,6–1,0</span> mg/L</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">REAS Hospitalarios (DS 6)</div>
+            <div class="stat-val txt-warning">Biológico = <span class="cloze">Amarillo</span></div>
+            <div class="txt-xs txt-muted">Peligroso = <span class="cloze">Rojo</span> · Común = Negro</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Rabia Chile (MINSAL)</div>
+            <div class="stat-val txt-error">Reservorio: <span class="cloze">Murciélago</span></div>
+            <div class="txt-xs txt-muted">Vacuna 5 dosis: <span class="cloze">0-3-7-14-28</span> d</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Chagas en Chile</div>
+            <div class="stat-val txt-primary">1ª vía: <span class="cloze">Congénita</span></div>
+            <div class="txt-xs txt-muted">Tamizaje <span class="cloze">universal gestantes</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Políticas Tabaco &amp; Alcohol</div>
+            <div class="stat-val txt-success"><span class="cloze">Ley 21.642</span> Vapeo</div>
+            <div class="txt-xs txt-muted"><span class="cloze">Ley 21.363</span> Alcohol · <span class="cloze">GES 90</span> Tabaco</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">ENS / OSD 2021–2030</div>
+            <div class="stat-val txt-primary"><span class="cloze">7 Ejes</span> Estratégicos</div>
+            <div class="txt-xs txt-muted">Carta Ottawa (1986): <span class="cloze">5 áreas</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo en 5 pasos para preguntas de Salud Ambiental y Políticas Públicas</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Contaminación aérea = identifica tamaño de partícula y fuente:</strong> <strong>MP2,5</strong> (alvéolos + sangre → IAM/ACV/EPOC/cáncer) supera en daño al MP10; en el centro-sur chileno la 1ª fuente es la <strong>combustión residencial de leña</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Agua potable y residuos hospitalarios:</strong> Verifica ausencia de <em>E. coli</em>, cloro residual (0,2–2,0 mg/L), arsénico norte de Chile (≤0,01 mg/L) y flúor caries (0,6–1,0 mg/L); en REAS recuerda <strong>Amarillo = Especial/Biológico</strong> (y caja rígida cortopunzantes) vs <strong>Rojo = Peligroso químico/citotóxico</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Zoonosis Chile (Una Salud + ENO DS N° 7):</strong> Murciélago = <strong>Rabia</strong> (lavado + 5 dosis 0-3-7-14-28); ratón colilargo en bodega cerrada = <strong>Hanta</strong> (ventilar 30 min + cloro 10%); perro + vísceras crudas = <strong>Hidatidosis</strong>; cerdo mal cocido = <strong>Triquinosis</strong>; gestante = <strong>tamizaje universal Chagas</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Distingue Promoción (Carta de Ottawa) de Prevención clínica:</strong> Promoción empodera determinantes positivos vía políticas estructurales (<strong>Ley 20.606 sellos, Ley 21.642 vapeo, Ley 21.363 alcohol, MPOWER</strong>) y entornos saludables.</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Conecta las políticas con la ENS 2021–2030:</strong> Planificación decenal chilena en <strong>7 ejes</strong> (Medio Ambiente, Estilos de Vida, Transmisibles, ENT y Violencia, Funcionamiento/Discapacidad, Emergencias/Desastres y Gestión/Calidad/Innovación).</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Hallar un murciélago en un dormitorio donde durmió un niño o adulto sin certeza de mordedura:</strong> Se considera <strong>exposición de alto riesgo (Categoría III)</strong> → iniciar profilaxis antirrábica de inmediato (5 dosis: 0-3-7-14-28) y enviar animal al ISP sin tocarlo a mano desnuda.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Barrer en seco una cabaña cerrada en el sur de Chile:</strong> Levanta aerosoles de excretas del ratón colilargo (<strong>Hantavirus</strong>)! Primero <strong>ventilar ≥30 min</strong> y rociar con <strong>cloro diluido</strong> antes de limpiar.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Creer que los vapeadores sin nicotina se pueden vender a menores en Chile:</strong> La <strong>Ley N° 21.642</strong> (plena vigencia mayo 2025) prohíbe venta a <strong>&lt;18 años</strong> tanto de SEAN (con nicotina) como SESN (sin nicotina) y exige advertencias sanitarias.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Confundir bolsa roja y amarilla en REAS (DS N° 6):</strong> En Chile los residuos <strong>biológicos/sangre/cultivos</strong> van en bolsa <strong>AMARILLA</strong> (especiales) — la <strong>ROJA</strong> es para peligrosos químicos, citotóxicos o inflamables!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: AIRE, AGUA Y REAS ==================== -->
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Calidad del Aire y Contaminantes Atmosféricos en Chile</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">MP2,5 vs MP10 y Normas Vigentes</div>
+            <ul>
+              <li><strong>MP10 (≤10 µm):</strong> Se deposita en vía aérea superior y bronquios (irritación, exacerbación asma/EPOC).</li>
+              <li><strong>MP2,5 (≤2,5 µm · mayor riesgo):</strong> Alcanza <strong><span class="cloze">alvéolos y circulación sistémica</span></strong> → estrés oxidativo, IAM, ACV, EPOC, cáncer pulmonar y bajo peso al nacer.</li>
+              <li><strong>Norma Chile (DS N° 12) vs OMS 2021:</strong> DS 12/2011 fijaba 20/50 µg/m³ → actualización aprobada fines 2025 baja a <strong><span class="cloze">15 µg/m³ anual / 38 µg/m³ diario</span></strong> (aún sobre <strong>Guía OMS 2021: <span class="cloze">5 anual / 15 diario</span></strong>).</li>
+              <li><strong>Fuentes Chile:</strong> <strong><span class="cloze">Leña residencial</span></strong> (principal en centro-sur: Coyhaique, Osorno, Temuco) + transporte/industria (RM).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Otros Contaminantes y Episodios Críticos</div>
+            <ul>
+              <li><strong>Episodios Críticos MP2,5 (24h):</strong> Alerta <strong>80–109</strong> · Preemergencia <strong>110–169</strong> · Emergencia <strong>≥<span class="cloze">170</span> µg/m³</strong> (restricción estufas a leña, vehículos y actividad física escolar).</li>
+              <li><strong>Monóxido de Carbono (CO):</strong> Gas incoloro/inodoro (braseros, calefont sin tiraje) → forma carboxihemoglobina → hipoxia tisular (tratar con <strong>O₂ al 100%</strong>).</li>
+              <li><strong>Ozono troposférico (O₃):</strong> Contaminante secundario fotoquímico (verano en RM); irritante bronquial.</li>
+              <li><strong>SO₂ / Arsénico / Plomo:</strong> Fundiciones y zonas de sacrificio/pasivos mineros → vigilancia ambiental SEREMI.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Agua Potable (NCh 409) y Residuos Hospitalarios (REAS · DS N° 6/2009)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Estándares de Agua Potable Chile (NCh 409)</div>
+            <ul>
+              <li><strong>Cobertura:</strong> &gt;99% urbana; desafío permanente en sistemas de Agua Potable Rural (APR) y sequía.</li>
+              <li><strong>Microbiología:</strong> Ausencia absoluta de <em>E. coli</em> / coliformes termotolerantes.</li>
+              <li><strong>Cloro libre residual:</strong> <strong><span class="cloze">0,2 a 2,0 mg/L</span></strong> (asegura desinfección en toda la red).</li>
+              <li><strong>Arsénico:</strong> Límite máximo <strong><span class="cloze">0,01 mg/L (10 µg/L)</span></strong> (relevancia histórica norte de Chile/Antofagasta: cáncer pulmón, vejiga y piel).</li>
+              <li><strong>Fluoración:</strong> <strong><span class="cloze">0,6 a 1,0 mg/L</span></strong> en agua potable (medida poblacional costo-efectiva contra caries).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Clasificación REAS Chile (DS N° 6/2009)</div>
+            <ul>
+              <li><strong>Cat. 1 · Peligrosos (<span class="cloze">Rojo</span>):</strong> Químicos tóxicos, corrosivos, inflamables, reactivos, medicamentos citotóxicos.</li>
+              <li><strong>Cat. 2 · Radiactivos:</strong> Regulación CCHEN (almacenamiento blindado hasta decaimiento).</li>
+              <li><strong>Cat. 3 · Especiales / Biológicos (<span class="cloze">Amarillo</span>):</strong> Cultivos microbiológicos, sangre/fluidos corporales, tejidos anatomopatológicos y <strong>cortopunzantes</strong> (en contenedor rígido resistente a punción).</li>
+              <li><strong>Cat. 4 · Asimilables a Domiciliarios (<span class="cloze">Negro/Gris</span>):</strong> Residuos comunes de oficina/cocina sin fluidos biológicos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ZOONOSIS Y UNA SALUD ==================== -->
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">Zoonosis y Vectores Prioritarios en Chile (Enfoque "Una Salud" + DS N° 7 ENO)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Zoonosis</th><th>Reservorio / Vector en Chile</th><th>Prevención / Tamizaje Clave</th><th>Notificación (DS 7)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Rabia</strong></td><td><strong><span class="cloze">Murciélagos insectívoros (<em>Tadarida brasiliensis</em>)</span></strong> (1er reservorio silvestre).</td><td>Lavado agua+jabón + <strong>Vacuna 5 dosis IM (<span class="cloze">0-3-7-14-28 d</span>)</strong> (+ Ig según riesgo); vacunar perros/gatos; enviar murciélago al ISP.</td><td><strong>Inmediata</strong></td></tr>
+              <tr><td><strong>Hantavirus</strong><br>(Virus Andes)</td><td><strong><span class="cloze">Ratón colilargo (<em>Oligoryzomys longicaudatus</em>)</span></strong> (centro-sur rural).</td><td>Inhalación aerosoles de excretas (raro persona-persona Andes). <strong>Ventilar ≥30 min + cloro 10%</strong> antes de limpiar; carpas con piso.</td><td><strong>Inmediata</strong></td></tr>
+              <tr><td><strong>Enf. de Chagas</strong><br>(<em>T. cruzi</em>)</td><td>Vinchuca (<em>Triatoma infestans</em>) controlada → <strong><span class="cloze">vía congénita/vertical</span></strong> es la 1ª hoy.</td><td><strong><span class="cloze">Tamizaje serológico universal a toda gestante</span></strong> en Chile + tamizaje en bancos de sangre/órganos y estudio del RN.</td><td><strong>Diaria (24 h)</strong></td></tr>
+              <tr><td><strong>Hidatidosis</strong><br>(<em>E. granulosus</em>)</td><td>Ciclo <strong><span class="cloze">perro (definitivo) – oveja/ganado</span></strong> (sur/extremo sur Chile).</td><td><strong>NO dar vísceras crudas a perros</strong>, desparasitar perros con praziquantel, lavado de manos y verduras.</td><td><strong>Diaria (24 h)</strong></td></tr>
+              <tr><td><strong>Triquinosis</strong><br>(<em>T. spiralis</em>)</td><td>Carne de <strong><span class="cloze">cerdo o jabalí</span></strong> cruda / mal cocida (faena clandestina).</td><td>Inspección veterinaria obligatoria + <strong>cocción completa (&gt;71 °C)</strong>; ahumar o salar NO mata quistes.</td><td><strong>Inmediata</strong></td></tr>
+              <tr><td><strong>Arbovirosis</strong><br>(Dengue/Zika)</td><td>Mosquito <strong><span class="cloze"><em>Aedes aegypti</em></span></strong> (reemergencia norte de Chile y Rapa Nui).</td><td>Eliminar criaderos de agua estancada, vigilancia entomológica SEREMI e ISP.</td><td><strong>Inmediata</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PROMOCIÓN Y POLÍTICAS PÚBLICAS CHILE ==================== -->
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Promoción de la Salud (Carta de Ottawa 1986) y Leyes Emblemáticas Chile</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Carta de Ottawa (OMS, 1986) — 5 Áreas de Acción</div>
+            <ol>
+              <li>Construir <strong>políticas públicas saludables</strong> (leyes, impuestos, sellos).</li>
+              <li>Crear <strong>entornos favorables</strong> (escuelas, plazas, ambientes libres humo).</li>
+              <li>Fortalecer la <strong>acción comunitaria</strong> (participación social).</li>
+              <li>Desarrollar <strong>habilidades personales</strong> (alfabetización en salud).</li>
+              <li><strong>Reorientar los servicios de salud</strong> hacia la promoción y prevención (MAIS).</li>
+            </ol>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Políticas Públicas de Nutrición, Tabaco y Alcohol</div>
+            <ul>
+              <li><strong>Nutrición — Ley N° 20.606 (Sellos):</strong> <strong><span class="cloze">4 octágonos negros</span></strong> (Calorías, Azúcares, Grasas Saturadas, Sodio), prohibición venta en quioscos escolares y restricción publicidad dirigida a <strong><span class="cloze">&lt;14 años</span></strong> (↓ ~24% bebidas azucaradas).</li>
+              <li><strong>Tabaco y Vapeo — Ley 19.419 + <span class="cloze">Ley 21.642</span> (mayo 2025) + <span class="cloze">GES 90</span>:</strong> Ambientes 100% libres de humo, estrategia OMS <strong>MPOWER</strong>, vapeadores/SEAN/SESN prohibidos a <strong>&lt;18 a</strong> con advertencias sanitarias y <strong>GES N° 90</strong> cesación tabáquica (≥25 a).</li>
+              <li><strong>Alcohol — Tolerancia Cero + Emilia + <span class="cloze">Ley 21.363</span> (jul 2024+):</strong> Conducción ≥<strong>0,3 g/L</strong> bajo influencia / ≥<strong>0,8 g/L</strong> ebriedad; etiquetado obligatorio en bebidas ≥0,5° (advertencias embarazo/&lt;18/conducción + calorías/100 mL) y publicidad TV solo <strong><span class="cloze">22:00–06:00</span></strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Estrategia Nacional de Salud — Objetivos Sanitarios de la Década (ENS 2021–2030)</div>
+        <div class="box-tint tint-primary" style="margin-bottom:8px;">
+          Hoja de ruta sanitaria de Chile para la década 2021–2030 (4 objetivos de impacto + <strong><span class="cloze">7 Ejes Estratégicos</span></strong>, integrando determinantes sociales, enfoque de curso de vida, equidad, cambio climático y Una Salud):
+        </div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <ol>
+              <li><strong><span class="cloze">Medio Ambiente y Entornos Saludables</span></strong> (aire, agua, cambio climático, entornos comunitarios y laborales).</li>
+              <li><strong><span class="cloze">Estilos de Vida</span></strong> (malnutrición, sedentarismo, tabaco, alcohol, salud sexual y mental).</li>
+              <li><strong><span class="cloze">Enfermedades Transmisibles</span></strong> (VIH, TBC, ITS, Chagas, inmunoprevenibles, RAM).</li>
+              <li><strong><span class="cloze">Enfermedades No Transmisibles y Violencia</span></strong> (HTA, DM, ERC, cáncer, salud mental, violencia/traumatismos).</li>
+            </ol>
+          </div>
+          <div class="subcard">
+            <ol start="5">
+              <li><strong><span class="cloze">Funcionamiento y Discapacidad</span></strong> (rehabilitación, inclusión, personas mayores, autismo/TEA, enfermedades raras).</li>
+              <li><strong><span class="cloze">Emergencias y Desastres</span></strong> (preparación, resiliencia y respuesta ante pandemias y desastres socioambientales).</li>
+              <li><strong><span class="cloze">Gestión, Calidad e Innovación</span></strong> (listas de espera, eficiencia financiera, salud digital/RCE, calidad asistencial).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EVALUADOR INTERACTIVO ==================== -->
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🌫️ Evaluador de Calidad del Aire MP2,5 (24 horas · Chile DS 12 vs OMS 2021)</div>
+        <div class="grid grid-2 txt-xs">
+          <div><label class="fw-semi">Concentración MP2,5 promedio 24 h (µg/m³)</label><input type="number" id="mpVal" min="0" max="500" value="125" /></div>
+          <div><label class="fw-semi">Población consultante</label><select id="mpPop"><option value="vuln">Grupo vulnerable (niños, personas mayores, asma/EPOC/CV, gestante)</option><option value="gral">Población general sana</option></select></div>
+        </div>
+        <div id="outMp" class="box-tint tint-warning stack-sm txt-xs"></div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Enrutador Rápido: Zoonosis, Agua/REAS y Políticas Públicas Chile</div>
+        <div class="txt-xs">
+          <label class="fw-semi">Selecciona la situación en terreno / APS:</label>
+          <select id="ambCase" style="margin-top:4px;">
+            <option value="murcielago">1. Hallazgo de murciélago dentro del dormitorio de un niño al despertar</option>
+            <option value="cabana">2. Familia va a limpiar una cabaña cerrada hace 6 meses en la Araucanía</option>
+            <option value="reas_sangre">3. Desecho de gasas con sangre y aguja usada tras curación en CESFAM</option>
+            <option value="chagas_emb">4. Gestante de 12 semanas asintomática en control prenatal APS</option>
+            <option value="vapeo">5. Kiosco vende vapeadores "sin nicotina" a escolares de 15 años</option>
+            <option value="hidatidosis">6. Familia rural en Aysén alimenta a sus perros con pulmones crudos de cordero</option>
+          </select>
+        </div>
+        <div id="outAmb" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: TRAMPAS AMBIENTALES / v3 ==================== -->
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Trampas Ambientales &amp; Políticas vs Norma Chile / EUNACOM v3</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concepto</th><th class="only-uc">Error / Trampa Habitual</th><th class="only-eunacom">Regla Exacta MINSAL / Normativa Chile v3</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>MP2,5 vs MP10 y Norma OMS</strong></td><td class="only-uc">Creer que 40 µg/m³ de MP2,5 (24h) cumple con la guía de la OMS.</td><td class="only-eunacom"><strong>Guía OMS 2021 = 15 µg/m³ (24h) / 5 anual</strong>; norma Chile DS 12 actualiza de 50 a 38 µg/m³ (24h). MP2,5 penetra alvéolos y sangre.</td></tr>
+              <tr><td><strong>Rabia y Murciélagos</strong></td><td class="only-uc">No vacunar porque no se observa marca clara de mordedura tras hallar murciélago en dormitorio.</td><td class="only-eunacom">Contacto o hallazgo en dormitorio = <strong>exposición alto riesgo</strong> → lavado + <strong>5 dosis (0-3-7-14-28)</strong> + envío animal al ISP + ENO Inmediata.</td></tr>
+              <tr><td><strong>Vía Principal de Chagas Chile</strong></td><td class="only-uc">Pensar que la picadura de vinchuca sigue siendo la primera causa de casos nuevos.</td><td class="only-eunacom">Transmisión vectorial domiciliaria interrumpida → <strong>vía congénita</strong> lidera → <strong>tamizaje serológico universal a toda gestante</strong>.</td></tr>
+              <tr><td><strong>Colores REAS (DS N° 6)</strong></td><td class="only-uc">Botar residuos biológicos con sangre en bolsa roja.</td><td class="only-eunacom">En Chile <strong>AMARILLO = Especiales/Biológicos</strong> (+ caja rígida cortopunzantes); <strong>ROJO = Peligrosos químicos/citotóxicos</strong>.</td></tr>
+              <tr><td><strong>Vapeadores y Alcohol (2024–2025)</strong></td><td class="only-uc">Suponer que vapeadores sin nicotina no están regulados o que alcohol no lleva sellos.</td><td class="only-eunacom"><strong>Ley 21.642</strong> (mayo 2025) prohíbe todo vapeador a &lt;18 a; <strong>Ley 21.363</strong> exige advertencias gráficas y calorías en alcohol ≥0,5°; <strong>GES 90</strong> cubre cesación tabaco ≥25 a.</td></tr>
+              <tr><td><strong>Promoción vs Prevención</strong></td><td class="only-uc">Equiparar promoción de la salud con tamizaje de cáncer o vacunación individual.</td><td class="only-eunacom"><strong>Promoción (Carta Ottawa)</strong> actúa sobre determinantes positivos y políticas estructurales en población sana; tamizaje es prevención secundaria.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: CASOS CLÍNICOS ==================== -->
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (SP-12 · Imp 4)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function calcMp() {
+      const v = Math.max(0, Number(document.getElementById('mpVal').value) || 0);
+      const vuln = document.getElementById('mpPop').value === 'vuln';
+      const box = document.getElementById('outMp');
+      const omsTxt = v <= 15 ? 'Cumple Guía OMS 2021 (≤15 µg/m³).' : `Supera Guía OMS 2021 (15 µg/m³) en ${(v / 15).toFixed(1)}×.`;
+      if (v >= 170) {
+        box.className = 'box-tint tint-error stack-sm txt-xs';
+        box.innerHTML = `<div><strong>EMERGENCIA AMBIENTAL (≥170 µg/m³):</strong> ${omsTxt}</div><div><strong>Conducta:</strong> Suspender toda actividad física al aire libre, prohibición estricta de leña/fuentes fijas; ${vuln ? 'permanecer en interior con ventanas cerradas, optimizar inhaladores/medicación CV y consultar ante disnea o dolor torácico.' : 'evitar exposición exterior y traslados innecesarios.'}</div>`;
+      } else if (v >= 110) {
+        box.className = 'box-tint tint-error stack-sm txt-xs';
+        box.innerHTML = `<div><strong>PREEMERGENCIA AMBIENTAL (110–169 µg/m³):</strong> ${omsTxt}</div><div><strong>Conducta:</strong> Restricción de estufas a leña y fuentes emisoras; ${vuln ? 'evitar totalmente ejercicio exterior y vigilar exacerbaciones respiratorias/CV.' : 'evitar ejercicio intenso al aire libre.'}</div>`;
+      } else if (v >= 80) {
+        box.className = 'box-tint tint-warning stack-sm txt-xs';
+        box.innerHTML = `<div><strong>ALERTA AMBIENTAL (80–109 µg/m³):</strong> ${omsTxt}</div><div><strong>Conducta:</strong> Restricción humos visibles; ${vuln ? 'reducir actividad física exterior y mantener terapia de mantención al día.' : 'moderar ejercicio prolongado al aire libre.'}</div>`;
+      } else if (v >= 50) {
+        box.className = 'box-tint tint-warning stack-sm txt-xs';
+        box.innerHTML = `<div><strong>REGULAR (50–79 µg/m³):</strong> Supera norma DS 12 histórica (50) y actualizada (38). ${omsTxt}</div><div><strong>Conducta:</strong> ${vuln ? 'Preferir horarios de menor contaminación y evitar ejercicio intenso cerca de vías de alto tráfico.' : 'Monitorear pronóstico de calidad del aire.'}</div>`;
+      } else {
+        box.className = 'box-tint tint-success stack-sm txt-xs';
+        box.innerHTML = `<div><strong>BUENO (&lt;50 µg/m³ · DS 12 act. ≤38):</strong> ${omsTxt}</div><div><strong>Conducta:</strong> Apto para actividad física habitual${v > 15 ? ' (aun así, recordar que el riesgo CV/respiratorio de MP2,5 aumenta desde niveles sobre 15 µg/m³).' : '.'}</div>`;
+      }
+    }
+    ['mpVal', 'mpPop'].forEach(id => document.getElementById(id).addEventListener('input', calcMp));
+    calcMp();
+
+    const AMB_MAP = {
+      murcielago: {
+        cls: 'tint-error',
+        title: '🦇 Exposición Rábica de Alto Riesgo (Categoría III) — ENO Inmediata',
+        body: 'No tocar al murciélago a mano desnuda (capturar con recipiente/guantes y enviar a SEREMI/ISP). Iniciar <strong>vacunación antirrábica 5 dosis IM deltoides (Días 0, 3, 7, 14 y 28)</strong> + evaluar inmunoglobulina según norma MINSAL.'
+      },
+      cabana: {
+        cls: 'tint-warning',
+        title: '🐭 Prevención de Hantavirus (Virus Andes · Ratón Colilargo)',
+        body: '<strong>NUNCA barrer en seco!</strong> Abrir puertas y ventanas para <strong>ventilar ≥30 minutos</strong>, usar mascarilla y guantes, rociar superficies con <strong>cloro diluido al 10%</strong> y recién limpiar húmedo. Desmalezar perímetro y guardar alimentos en envases herméticos.'
+      },
+      reas_sangre: {
+        cls: 'tint-warning',
+        title: '☣️ Segregación REAS (DS N° 6/2009)',
+        body: 'Gasas con sangre van en <strong>bolsa AMARILLA (Residuos Especiales / Biológicos)</strong> y la aguja (sin recapsular) va en <strong>caja rígida impermeable para cortopunzantes</strong> (también Cat. 3 Especial). La bolsa roja es solo para peligrosos químicos/citotóxicos.'
+      },
+      chagas_emb: {
+        cls: 'tint-primary',
+        title: '🤰 Tamizaje Serológico Universal de Chagas en Chile',
+        body: 'Dado que la transmisión vectorial está interrumpida, la <strong>vía congénita</strong> es la principal causa de nuevos casos. Toda gestante en Chile debe recibir <strong>tamizaje serológico (IgG anti-<em>T. cruzi</em>)</strong> en control prenatal; si resulta positivo, confirmar en ISP y estudiar al recién nacido (tratamiento curativo precoz en RN!).'
+      },
+      vapeo: {
+        cls: 'tint-error',
+        title: '🚭 Infracción a Ley N° 21.642 (Vapeadores y Tabaco Calentado)',
+        body: 'Desde mayo 2025 está <strong>prohibida la venta o entrega gratuita a &lt;18 años</strong> de todo cigarrillo electrónico/vapeador (<strong>con o sin nicotina</strong>), deben portar advertencias sanitarias y se prohíbe su uso en colegios y espacios cerrados.'
+      },
+      hidatidosis: {
+        cls: 'tint-warning',
+        title: '🐕 Prevención de Hidatidosis (<em>Echinococcus granulosus</em>)',
+        body: 'Dar vísceras crudas infecta al perro (hospedero definitivo), que elimina huevos en deposiciones contaminando agua/verduras/manos humanas. Intervención clave: <strong>NUNCA dar vísceras crudas a perros</strong>, cocerlas o enterrarlas profundo y desparasitar periódicamente con <strong>praziquantel</strong>.'
+      }
+    };
+    function renderAmb() {
+      const item = AMB_MAP[document.getElementById('ambCase').value];
+      const box = document.getElementById('outAmb');
+      box.className = `box-tint ${item.cls} stack-sm txt-xs`;
+      box.innerHTML = `<div class="fw-bold txt-sm">${item.title}</div><div>${item.body}</div>`;
+    }
+    document.getElementById('ambCase').addEventListener('change', renderAmb);
+    renderAmb();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'En una ciudad del sur de Chile se registra un episodio de Preemergencia Ambiental con promedio de 24 horas de MP2,5 de 135 µg/m³ en pleno invierno. ¿Cuál es la principal fuente emisora habitual en esa macrozona y por qué el MP2,5 es sanitariamente más peligroso que el MP10?',
+        options: [
+          'El ozono fotoquímico; el MP2,5 queda retenido únicamente en fosas nasales.',
+          'La combustión residencial de leña; el MP2,5 penetra hasta los alvéolos pulmonares y pasa a la circulación sistémica aumentando morbimortalidad cardiovascular y respiratoria.',
+          'La minería del cobre; el MP2,5 solo produce conjuntivitis alérgica sin efecto cardiovascular.',
+          'El transporte marítimo; el MP10 es más pequeño y atraviesa la barrera hematoencefálica.'
+        ],
+        correct: 1,
+        explain: 'En el centro-sur de Chile la principal fuente de MP2,5 es la combustión residencial de leña. Por su diámetro ≤2,5 µm alcanza los alvéolos y circulación sistémica, elevando IAM, ACV, descompensaciones de EPOC/asma y mortalidad.',
+        errEscenario: 'Episodio critico MP2,5 135 ug/m3 en ciudad del sur de Chile',
+        errPerla: 'MP2,5 (<=2,5 um) llega a alveolos y sangre (riesgo CV y respiratorio); principal fuente sur de Chile = lena residencial'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Una madre consulta en urgencia rural porque al despertar encontró un murciélago vivo volando dentro del dormitorio donde durmió su hijo de 4 años. El niño no presenta heridas visibles al examen físico. ¿Cuál es la conducta correcta según norma MINSAL Chile?',
+        options: [
+          'Tranquilizar y dar de alta sin vacunar, ya que no hay lesión visible en la piel.',
+          'Considerarlo exposición de alto riesgo a rabia: iniciar esquema de 5 dosis de vacuna antirrábica (días 0, 3, 7, 14 y 28), notificar y gestionar envío del murciélago al ISP sin manipularlo a mano desnuda.',
+          'Observar al niño durante 10 días y vacunar solo si desarrolla fiebre.',
+          'Indicar amoxicilina-ácido clavulánico por 7 días sin vacuna antirrábica.'
+        ],
+        correct: 1,
+        explain: 'Los murciélagos (Tadarida brasiliensis) son el principal reservorio de rabia en Chile y sus mordeduras pueden ser imperceptibles. El hallazgo en un dormitorio donde durmió un niño constituye exposición de alto riesgo que exige profilaxis inmediata (5 dosis: 0-3-7-14-28) y envío al ISP.',
+        errEscenario: 'Hallazgo de murcielago en dormitorio de nino de 4 anos sin herida visible',
+        errPerla: 'Murcielago en dormitorio de nino = exposicion rabica de alto riesgo -> vacuna 5 dosis (0-3-7-14-28) + envio ISP'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Durante una auditoría de manejo de Residuos de Establecimientos de Atención de Salud (REAS, DS N° 6/2009) en un CESFAM chileno, una enfermera debe eliminar gasas empapadas en sangre y un frasco vacío de citotóxico. ¿En qué color de bolsa/contenedor corresponde segregar cada uno?',
+        options: [
+          'Gasas con sangre en bolsa roja; citotóxico en bolsa amarilla.',
+          'Gasas con sangre en bolsa amarilla (Cat. 3 Especiales/Biológicos); citotóxico en contenedor/bolsa roja (Cat. 1 Peligrosos).',
+          'Ambos en bolsa negra asimilable a domiciliario.',
+          'Ambos en caja rígida de cortopunzantes.'
+        ],
+        correct: 1,
+        explain: 'Según el DS N° 6/2009 (REAS) en Chile, los residuos Especiales/Biológicos (sangre, cultivos, fluidos, cortopunzantes en caja rígida) se identifican con color AMARILLO, mientras que los Peligrosos (químicos, citotóxicos, inflamables) corresponden a color ROJO.',
+        errEscenario: 'Segregacion REAS DS 6/2009 de gasas con sangre vs citotoxico en CESFAM',
+        errPerla: 'REAS Chile DS 6: Amarillo = Especiales/Biologicos (sangre/fluidos); Rojo = Peligrosos (quimicos/citotoxicos); Negro = Domiciliarios'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Respecto a la epidemiología y políticas vigentes de Enfermedad de Chagas en Chile, ¿cuál afirmación es CORRECTA?',
+        options: [
+          'La picadura intradomiciliaria de vinchuca sigue siendo la primera causa de casos nuevos anuales en el país.',
+          'Al haberse interrumpido la transmisión vectorial domiciliaria, la transmisión congénita/vertical es la principal vía actual, por lo que existe tamizaje serológico universal en gestantes.',
+          'El tamizaje prenatal solo se indica a embarazadas con fiebre o cardiomegalia.',
+          'La enfermedad de Chagas no es de notificación obligatoria bajo el DS N° 7.'
+        ],
+        correct: 1,
+        explain: 'Chile certificó la interrupción de la transmisión vectorial domiciliaria por Triatoma infestans; hoy la vía congénita es la principal fuente de nuevos casos, por lo que rige el tamizaje serológico universal a todas las embarazadas (y ENO diaria DS N° 7).',
+        errEscenario: 'Via principal actual de Chagas en Chile y estrategia de tamizaje prenatal',
+        errPerla: 'Chagas Chile: 1a via actual = congenita/vertical -> tamizaje serologico universal en toda gestante (ENO diaria DS 7)'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: 'Respecto a las políticas públicas chilenas de promoción de la salud vigentes (2024–2026) y la Estrategia Nacional de Salud (ENS 2021–2030), ¿cuál afirmación es CORRECTA?',
+        options: [
+          'La Ley N° 21.642 permite la venta de vapeadores sin nicotina a adolescentes mayores de 14 años.',
+          'La Ley N° 21.363 exige advertencias sanitarias gráficas y aporte calórico en bebidas alcohólicas ≥0,5° y restringe su publicidad televisiva al horario de 22:00 a 06:00 horas.',
+          'La Ley N° 20.606 de etiquetado nutricional aplica solo a bebidas alcohólicas y tabaco.',
+          'La ENS 2021–2030 eliminó el eje de Medio Ambiente y Entornos Saludables.'
+        ],
+        correct: 1,
+        explain: 'La Ley N° 21.363 (vigencia jul 2024+) exige advertencias sanitarias y calorías por 100 mL en bebidas alcohólicas ≥0,5° y restringe publicidad en TV a 22:00–06:00 h. La Ley 21.642 prohíbe todo vapeador (con o sin nicotina) a <18 a; la Ley 20.606 regula los 4 sellos en alimentos; y Medio Ambiente es el Eje 1 de los 7 ejes de la ENS 2021–2030.',
+        errEscenario: 'Politicas publicas Chile vigentes: Ley 20.606, Ley 21.642 vapeadores, Ley 21.363 alcohol y ENS 2021-2030',
+        errPerla: 'Ley 21.363 alcohol (>=0,5° advertencias/calorias + TV 22-06h); Ley 21.642 prohibe vapeo <18a; Ley 20.606 sellos alimentos; ENS 7 ejes'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Salud Publica" --subtema "SP-12 Salud Ambiental y Politicas Chile" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio SP-12" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "SP-12";
+  var SHEET_TITLE = "Salud ambiental promocion y politicas publicas Chile";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
