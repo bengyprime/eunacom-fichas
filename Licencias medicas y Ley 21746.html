@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="SP-01" />
+  <meta name="eunacom-area" content="Salud Pública" />
+  <meta name="eunacom-folder" content="Salud Pública" />
+  <meta name="eunacom-subtitle" content="Novedad Estrella Perfil v3 · Ley N° 21.746 (Reforma Ley 20.585) · DS N° 3 Licencias Médicas · Tipos 1–7, Plazos, Carencia y Sanciones" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>SP-01 · Licencias Médicas y Ley N° 21.746 — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; margin-top: 6px; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">SP-01 · Imp 6</span>
+            <h1>Licencias Médicas y Ley N° 21.746</h1>
+            <span class="pill pill-round tint-primary txt-primary">Novedad Perfil v3</span>
+          </div>
+          <div class="subtitle">Ley N° 21.746 (Reforma Ley 20.585) · DS N° 3 MINSAL · EUNACOM Obligatorio, LME, Tipos 1–7, Carencia y Responsabilidad Administrativa/Penal</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">Clínica/APS</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM v3</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Ley 21.746 y Habilitación</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Tipos 1–7, Plazos y Carencia</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Fiscalización y Sanciones</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Validador Ley 21.746</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ Ley Antigua vs 21.746</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Por qué es Imp 6 en Perfil ASOFAMECH v3:</strong> La <strong>Ley N° 21.746</strong> (publicada el <span class="cloze">24 de mayo de 2025</span>, reformando la Ley 20.585 y el Art. 202 del Código Penal) es el gran hito legal del Perfil v3. Exige <strong>EUNACOM aprobado</strong> desde el <span class="cloze">24 de mayo de 2026</span> a médicos titulados/revalidados desde el <span class="cloze">19 de abril de 2009</span> (salvo especialistas certificados por <span class="cloze">CONACEM</span>), impone la <strong>Licencia Médica Electrónica (LME)</strong> como regla general, regula telemedicina en plataformas certificadas y endurece sanciones administrativas y penales.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Exigibilidad EUNACOM (Ley 21.746)</div>
+            <div class="stat-val"><span class="cloze">24 mayo 2026</span></div>
+            <div class="txt-xs txt-muted">Titulados desde <span class="cloze">19 abr 2009</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Excepción legal sin EUNACOM</div>
+            <div class="stat-val txt-primary"><span class="cloze">CONACEM</span> / &lt;2009</div>
+            <div class="txt-xs txt-muted">Especialidad certificada vigente</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Formato obligatorio de emisión</div>
+            <div class="stat-val txt-success"><span class="cloze">LME Electrónica</span></div>
+            <div class="txt-xs txt-muted">Papel solo excepcional autorizado</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Plazo presentar al empleador</div>
+            <div class="stat-val txt-primary"><span class="cloze">2 d</span> priv / <span class="cloze">3 d</span> púb</div>
+            <div class="txt-xs txt-muted">Días hábiles desde inicio reposo</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Carencia Subsidio (SIL)</div>
+            <div class="stat-val txt-warning">≤<span class="cloze">10 d</span>: sin 3 primeros</div>
+            <div class="txt-xs txt-muted"><span class="cloze">≥11 días</span>: paga desde día 1</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Sanción Penal (Art. 202 CP)</div>
+            <div class="stat-val txt-error"><span class="cloze">541 d – 5 años</span></div>
+            <div class="txt-xs txt-muted">Multa hasta <span class="cloze">1.000 UTM</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Multas Administrativas SUSESO</div>
+            <div class="stat-val txt-error"><span class="cloze">140 – 600 UTM</span></div>
+            <div class="txt-xs txt-muted">Hasta suspensión perpetua RNPI</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Tipos de Licencia (DS N° 3)</div>
+            <div class="stat-val txt-primary"><span class="cloze">Tipos 1 a 7</span></div>
+            <div class="txt-xs txt-muted">1 común · 3 mat · 4 &lt;1a · 5–6 lab</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo en 5 pasos para emitir una licencia sin errores legales</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Verifica tu habilitación:</strong> Debes estar inscrito en el <span class="cloze">RNPI</span> (SuperSalud) y tener <strong>EUNACOM aprobado</strong> (si egresaste/revalidaste ≥19/04/2009 y no eres especialista CONACEM).</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Evalúa fundamento clínico real y documéntalo:</strong> Anamnesis, examen físico y diagnóstico coherente con incapacidad laboral temporal deben quedar respaldados en <strong>ficha clínica verificable</strong> (en telemedicina solo vía <span class="cloze">plataforma certificada</span>).</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Elige el Tipo correcto (1–7):</strong> ¿Es accidente del trabajo o trayecto directo? → <strong>NO emitas Tipo 1 común</strong>; corresponde <strong>Tipo 5/6 (Ley 16.744)</strong> / derivar a Mutualidad o ISL.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Emite en LME Electrónica:</strong> Usa Medipass/I-Med; el papel solo procede por <strong>falta comprobable de conectividad/medios</strong> o autorización previa de COMPIN. Define reposo <strong>total o parcial</strong> y lugar de reposo.</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Educa al trabajador:</strong> Informar plazos de tramitación (<strong>2 días hábiles privado / 3 días hábiles público</strong>), regla de carencia (≤10 d vs ≥11 d) y cumplimiento estricto del reposo en domicilio declarado.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Telemedicina informal (WhatsApp/Zoom sin ficha):</strong> Prohibido emitir LME fuera de plataformas tecnológicas certificadas y sin registro clínico completo.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Confundir licencia Tipo 3 con Tipo 7:</strong> Tipo 3 = <strong>prenatal/postnatal fisiológico</strong> (34 sem → 6 sem pre + 12 sem post + 12 sem parental); Tipo 7 = <strong>patología del embarazo</strong> (ej. hiperémesis, placenta previa).</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Retroactividad injustificada:</strong> Por norma general el reposo comienza el día de la consulta; solo en casos calificados/hospitalización se admite retroactividad breve documentada.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Ignorar citación de COMPIN:</strong> No remitir antecedentes clínicos/ficha cuando COMPIN fiscaliza acarrea multas directas de <span class="cloze">10 a 50 UTM</span> aunque el diagnóstico fuese real.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Qué es la Licencia Médica (DS N° 3) y Profesionales Habilitados</div>
+        <ul>
+          <li><strong>Definición legal:</strong> Derecho del trabajador dependiente o independiente (cotizante) a ausentarse o reducir su jornada laboral durante un tiempo determinado en cumplimiento de una indicación profesional certificada, con derecho a <strong>Subsidio por Incapacidad Laboral (SIL)</strong> si cumple requisitos previsionales.</li>
+          <li><strong>Únicos 3 profesionales habilitados (RNPI obligatorio):</strong>
+            <br>• <strong>Médico cirujano:</strong> cualquier patología / tipos 1 al 7.
+            <br>• <strong>Cirujano dentista:</strong> exclusivamente patología de su competencia odontológica.
+            <br>• <strong>Matrona / Matrón:</strong> exclusivamente embarazo y puerperio normal (<strong>Tipo 3</strong>; NO patología médica general ni psiquiátrica!).</li>
+        </ul>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Pilares Estructurales de la Ley N° 21.746 (Reforma Ley 20.585)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Habilitación, EUNACOM y LME</div>
+            <ul>
+              <li><strong>Fecha de entrada en vigor del filtro EUNACOM:</strong> <span class="cloze">24 de mayo de 2026</span> (1 año tras publicación de la ley en mayo 2025).</li>
+              <li><strong>A quién aplica:</strong> Médicos titulados en Chile o revalidados desde el <span class="cloze">19 de abril de 2009</span>. Quienes no tengan EUNACOM aprobado quedan bloqueados en los operadores LME.</li>
+              <li><strong>Excepciones expresas:</strong> (1) Titulados/revalidados <strong>antes del 19/04/2009</strong>; (2) Especialistas o subespecialistas certificados por entidad acreditada (<span class="cloze">CONACEM</span>) e inscritos en RNPI.</li>
+              <li><strong>LME obligatoria:</strong> Formato electrónico universal; el papel se restringe a ausencia técnica de conectividad/medios o autorización expresa de COMPIN.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Telemedicina, Ficha y Transparencia</div>
+            <ul>
+              <li><strong>Telemedicina regulada:</strong> Solo válida en <strong>plataformas tecnológicas acreditadas/certificadas</strong> (estándares MINSAL/FONASA/CENS) con identificación fehaciente de médico y paciente.</li>
+              <li><strong>Respaldo obligatorio en ficha clínica:</strong> Toda emisión requiere historia clínica contemporánea que justifique tanto el diagnóstico como la <em>duración</em> del reposo.</li>
+              <li><strong>Registro público SUSESO:</strong> Publicación permanente de profesionales sancionados y estadísticas de promedio de emisión.</li>
+              <li><strong>Denuncias anónimas:</strong> Portal permanente en SUSESO para reportar venta o mal uso de licencias médicas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Clasificación Oficial de los 7 Tipos de Licencia Médica (DS N° 3)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tipo</th><th>Denominación Oficial</th><th>Quién paga / Regla clave</th></tr></thead>
+            <tbody>
+              <tr><td class="fw-bold">Tipo 1</td><td>Enfermedad o accidente común</td><td>FONASA/CCAF o ISAPRE. Aplica <strong>carencia de 3 días</strong> si dura ≤10 días.</td></tr>
+              <tr><td class="fw-bold">Tipo 2</td><td>Medicina preventiva</td><td>Evaluación/tratamiento preventivo calificado (poco frecuente en clínica).</td></tr>
+              <tr><td class="fw-bold">Tipo 3</td><td>Pre y postnatal (maternidad normal)</td><td>Financiado por Estado (FUPF). <strong>6 sem prenatal</strong> (desde sem 34) + <strong>12 sem postnatal</strong> + <strong>12 sem permiso postnatal parental</strong> (o 18 sem media jornada). Puede emitirla <strong>matrona</strong>.</td></tr>
+              <tr><td class="fw-bold">Tipo 4</td><td>Enfermedad grave del niño menor de 1 año</td><td>Financiado por FUPF (sin carencia). Requiere acreditar enfermedad grave que exija atención en hogar. <em>Nota:</em> <span class="cloze">Ley SANNA</span> (Ley 21.063) cubre padres de niños ≥1 a con cáncer, trasplante, fase terminal, accidente grave o UCI.</td></tr>
+              <tr><td class="fw-bold">Tipo 5</td><td>Accidente del trabajo o de trayecto</td><td><strong>Ley N° 16.744</strong> (Mutualidad / ISL). <strong>Sin carencia</strong> (paga desde día 1, cobertura 100%).</td></tr>
+              <tr><td class="fw-bold">Tipo 6</td><td>Enfermedad profesional</td><td><strong>Ley N° 16.744</strong> (causa directa del trabajo, requiere calificación por Mutual/ISL/COMPIN). Sin carencia.</td></tr>
+              <tr><td class="fw-bold">Tipo 7</td><td>Patología del embarazo</td><td>Enfermedad derivada del embarazo (ej. SHE, diabetes gestacional descompensada, amenaza parto prematuro). Aplica carencia general según duración; la emite <strong>médico</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Plazos de Tramitación, Reposo y Regla de Carencia (SIL)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Plazos del Trabajador y Empleador</div>
+            <ul>
+              <li><strong>Trabajador sector privado:</strong> <span class="cloze">2 días hábiles</span> desde el inicio del reposo (en LME el envío es automático al empleador adscrito).</li>
+              <li><strong>Trabajador sector público:</strong> <span class="cloze">3 días hábiles</span> desde inicio del reposo.</li>
+              <li><strong>Trabajador independiente:</strong> <span class="cloze">2 días hábiles</span> directamente a COMPIN o ISAPRE.</li>
+              <li><strong>Empleador:</strong> <span class="cloze">3 días hábiles</span> siguientes para tramitar ante COMPIN/ISAPRE/CCAF.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Carencia del Subsidio (DFL 44) y Continuidad</div>
+            <ul>
+              <li><strong>Licencia ≤ 10 días (Tipo 1 o 7):</strong> Rige <strong>carencia de 3 días</strong> (no se pagan los 3 primeros días; ej. licencia de 7 d paga 4 d).</li>
+              <li><strong>Licencia ≥ 11 días:</strong> Se paga desde el <span class="cloze">día 1</span> completo (sin carencia).</li>
+              <li><strong>Licencias continuadas:</strong> Mismo diagnóstico sin interrupción de días → se <strong>suman los días</strong> (si 7 d + 5 d = 12 d → se pagan los 3 días inicialmente descontados!).</li>
+              <li><strong>Sin carencia:</strong> Sector público (mantiene sueldo), <strong>Ley 16.744</strong> (Tipos 5–6), Prenatal/Postnatal (Tipo 3) y Tipo 4.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fiscalización COMPIN y SUSESO (Potestades Ampliadas Ley 21.746)</div>
+        <ul>
+          <li><strong>COMPIN (Comisión de Medicina Preventiva e Invalidez):</strong> Pronunciarse sobre licencias FONASA y apelaciones de ISAPRE; puede <strong>aprobar, rechazar, reducir o ampliar</strong> la licencia; exigir <strong>ficha clínica y respaldo técnico</strong> al profesional; citar a peritaje al paciente; aplicar sanciones ante falta de respuesta (<span class="cloze">10–50 UTM</span>).</li>
+          <li><strong>SUSESO (Superintendencia de Seguridad Social):</strong> Investiga <strong>de oficio</strong> (mediante analítica de grandes emisores) o por denuncia anónima / ISAPRE / FONASA la emisión sin fundamento médico; resuelve apelaciones en última instancia administrativa; administra el <strong>registro público de sancionados</strong> y remite antecedentes penales al <strong>Ministerio Público</strong>.</li>
+          <li><strong>Contraloría Médica de ISAPRE:</strong> Puede autorizar, rechazar o modificar licencias de afiliados ISAPRE (debe fundamentar médicamente; el trabajador tiene <strong>15 días hábiles</strong> para apelar a COMPIN).</li>
+        </ul>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Régimen Sancionatorio Escalonado (Ley 21.746 + Art. 202 Código Penal)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Infracción / Sujeto</th><th>Sanción Administrativa (SUSESO / COMPIN)</th><th>Sanción Penal (Ministerio Público)</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Emisor: Licencia sin fundamento clínico</strong></td>
+                <td>Multa <span class="cloze">140 a 600 UTM</span> según reiteración + suspensión facultad de emitir (temporal hasta <strong>suspensión perpetua</strong> y <strong>cancelación RNPI</strong> en reincidencia grave).</td>
+                <td>Si existe falsedad/fraude (Art. 202 CP): presidio menor grado medio a máximo (<span class="cloze">541 días a 5 años</span>) + multa <span class="cloze">300 a 1.000 UTM</span> + inhabilitación profesional.</td>
+              </tr>
+              <tr>
+                <td><strong>Emisor: Emitir estando suspendido (desacato)</strong></td>
+                <td>Multa base agravada + adicional por cada licencia emitida ilegalmente + ampliación/perpetuidad de suspensión.</td>
+                <td>Remisión inmediata a Fiscalía por delito de ejercicio ilegal / fraude al fisco o seguros de salud.</td>
+              </tr>
+              <tr>
+                <td><strong>Emisor: No entregar antecedentes a COMPIN/SUSESO</strong></td>
+                <td>Multas directas de <span class="cloze">10 a 50 UTM</span> y presunción de falta de fundamento si persiste incumplimiento.</td>
+                <td>Eventual obstrucción si hay causa penal abierta.</td>
+              </tr>
+              <tr>
+                <td><strong>Trabajador / Beneficiario (mal uso o compra)</strong></td>
+                <td>Rechazo de licencia, restitución íntegra del subsidio percibido indebidamente, y causal de <strong>despido justificado</strong> (incumplimiento grave del contrato).</td>
+                <td>Uso malicioso / falsedad (Art. 202 CP): reclusión menor (<span class="cloze">61 a 540 días</span>) + multa <strong>25 a 250 UTM</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Validador Interactivo — Ley N° 21.746 + Tipo de Licencia y Carencia</div>
+        <div class="grid grid-3 txt-xs">
+          <div>
+            <label class="fw-semi" for="dPerfil">Situación del emisor</label>
+            <select id="dPerfil">
+              <option value="mg_ok">Médico titulado ≥2009 CON EUNACOM + RNPI</option>
+              <option value="mg_no">Médico titulado ≥2009 SIN EUNACOM (sin CONACEM)</option>
+              <option value="esp_conacem">Especialista CONACEM vigente (sin EUNACOM)</option>
+              <option value="pre2009">Médico titulado antes de 19/04/2009 + RNPI</option>
+              <option value="matrona">Matrona/Matrón en RNPI</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi" for="dMotivo">Motivo clínico del reposo</label>
+            <select id="dMotivo">
+              <option value="comun">Enfermedad común (ej. neumonía, depresión)</option>
+              <option value="emb_norm">Embarazo normal (34 sem prenatal / puerperio)</option>
+              <option value="emb_pat">Patología del embarazo (ej. SHE, hiperémesis)</option>
+              <option value="nino">Enfermedad grave de hijo menor de 1 año</option>
+              <option value="laboral">Accidente laboral o de trayecto directo</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi" for="dDias">Duración reposo (días)</label>
+            <input type="number" id="dDias" min="1" max="90" value="7" />
+          </div>
+        </div>
+        <div class="grid grid-2 txt-xs">
+          <label class="check-row"><input type="checkbox" id="dTele" /><span>Atención por telemedicina en plataforma NO certificada / sin ficha</span></label>
+          <label class="check-row"><input type="checkbox" id="dPub" /><span>Trabajador del sector público (plazo 3 d hábiles, sin carencia)</span></label>
+        </div>
+        <div id="dOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Práctica Histórica (Ley 20.585) vs Reforma Ley N° 21.746 (EUNACOM v3)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Punto Clave</th><th class="only-uc">Práctica / Normativa Previa (Pre-2025)</th><th class="only-eunacom">Vigente Ley N° 21.746 (EUNACOM v3 2026–2027)</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr>
+                <td><strong>Requisito EUNACOM para emitir LM</strong></td>
+                <td class="only-uc">No era exigible para emitir licencias en el sector privado; solo se exigía inscripción RNPI.</td>
+                <td class="only-eunacom"><strong>Obligatorio desde 24 mayo 2026</strong> para médicos titulados/revalidados ≥19/04/2009 (excepción expresa: especialidad certificada por <strong>CONACEM</strong>).</td>
+              </tr>
+              <tr>
+                <td><strong>Licencia en Papel vs Electrónica (LME)</strong></td>
+                <td class="only-uc">Coexistían talonarios de papel y LME con amplio margen de emisión manual.</td>
+                <td class="only-eunacom"><strong>LME electrónica obligatoria</strong> como regla general; papel solo ante falta justificada de conectividad/medios o autorización previa de COMPIN.</td>
+              </tr>
+              <tr>
+                <td><strong>Emisión por Telemedicina</strong></td>
+                <td class="only-uc">Vacío legal que facilitó emisión masiva por videollamada informal sin ficha estructurada.</td>
+                <td class="only-eunacom">Solo permitida en <strong>plataformas tecnológicas certificadas</strong> con respaldo verificable en ficha clínica (trazabilidad obligatoria).</td>
+              </tr>
+              <tr>
+                <td><strong>Fiscalización SUSESO</strong></td>
+                <td class="only-uc">Reacción mayoritariamente posterior a denuncias de ISAPRE/FONASA.</td>
+                <td class="only-eunacom"><strong>Investigación de oficio</strong>, portal permanente de <strong>denuncias anónimas</strong> y <strong>registro público</strong> de sancionados y promedios de emisión.</td>
+              </tr>
+              <tr>
+                <td><strong>Sanciones al Médico Infractor</strong></td>
+                <td class="only-uc">Multas acotadas y suspensiones de corta duración con baja disuasión penal.</td>
+                <td class="only-eunacom">Multas <strong>140–600 UTM</strong>, suspensión hasta <strong>perpetua + cancelación RNPI</strong>, y penal (Art. 202 CP) de <strong>541 días a 5 años + 300–1.000 UTM</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Accidente de Trayecto en Consulta APS</strong></td>
+                <td class="only-uc">Error común: emitir licencia Tipo 1 (enfermedad común) por comodidad del paciente.</td>
+                <td class="only-eunacom">Siempre corresponde <strong>Ley 16.744 (Tipo 5 / Mutualidad o ISL)</strong>: cobertura médica 100% y pago de subsidio desde el día 1 sin carencia.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (SP-01 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function calcDecisor() {
+      const perfil = document.getElementById('dPerfil').value;
+      const motivo = document.getElementById('dMotivo').value;
+      const dias = Math.max(1, parseInt(document.getElementById('dDias').value, 10) || 1);
+      const tele = document.getElementById('dTele').checked;
+      const pub = document.getElementById('dPub').checked;
+      const out = document.getElementById('dOut');
+
+      let ok = true, msgs = [];
+      if (perfil === 'mg_no') {
+        ok = false;
+        msgs.push('<strong>🚫 BLOQUEADO (Ley 21.746):</strong> Titulado/revalidado desde 19/04/2009 sin EUNACOM aprobado ni especialidad CONACEM NO puede emitir licencias desde el 24/05/2026.');
+      } else if (perfil === 'esp_conacem') {
+        msgs.push('<strong>✅ HABILITADO (Excepción legal):</strong> Especialista certificado por CONACEM vigente está exceptuado del requisito EUNACOM para emitir LME.');
+      } else if (perfil === 'matrona' && motivo !== 'emb_norm') {
+        ok = false;
+        msgs.push('<strong>🚫 FUERA DE COMPETENCIA:</strong> Matrona/Matrón solo puede emitir licencias <strong>Tipo 3</strong> (embarazo y puerperio normal). Este caso requiere evaluación médica.');
+      } else {
+        msgs.push('<strong>✅ EMISOR HABILITADO:</strong> Cumple requisito RNPI + Ley 21.746.');
+      }
+
+      if (tele) {
+        ok = false;
+        msgs.push('<strong>🚫 TELEMEDICINA INVÁLIDA:</strong> Ley 21.746 exige plataforma tecnológica certificada y respaldo verificable en ficha clínica.');
+      }
+
+      const tipoMap = {
+        comun: { t: 'Tipo 1 (Enfermedad común)', carencia: true },
+        emb_norm: { t: 'Tipo 3 (Prenatal / Postnatal)', carencia: false },
+        emb_pat: { t: 'Tipo 7 (Patología del embarazo)', carencia: true },
+        nino: { t: 'Tipo 4 (Enfermedad grave niño <1 año)', carencia: false },
+        laboral: { t: 'Tipo 5/6 (Ley N° 16.744 · Mutual/ISL)', carencia: false }
+      };
+      const tm = tipoMap[motivo];
+      msgs.push(`<strong>Tipo de licencia:</strong> ${tm.t}.`);
+      if (motivo === 'laboral') {
+        msgs.push('<strong>Conducta obligatoria:</strong> Derivar a Mutualidad/ISL + denuncia DIAT/DIEP. NO emitir Tipo 1 común.');
+      }
+      if (tm.carencia && !pub) {
+        msgs.push(dias <= 10
+          ? `<strong>Carencia SIL aplicable:</strong> Por ser ≤10 días (${dias} d) en sector privado, se descuentan los 3 primeros días → se pagan <strong>${Math.max(0, dias - 3)} días</strong>.`
+          : `<strong>Sin carencia (≥11 días):</strong> Al durar ${dias} días se paga íntegra desde el <strong>día 1</strong>.`);
+      } else {
+        msgs.push(`<strong>Sin carencia:</strong> Se paga completa desde el <strong>día 1</strong> (${pub ? 'sector público mantiene remuneración' : 'tipo exento de carencia'}).`);
+      }
+      msgs.push(`<strong>Plazo presentación trabajador:</strong> ${pub ? '3 días hábiles (sector público)' : '2 días hábiles (sector privado)'} desde inicio del reposo.`);
+
+      out.className = `box-tint ${ok ? 'tint-success' : 'tint-error'} stack-sm txt-xs`;
+      out.innerHTML = msgs.map(m => `<div>• ${m}</div>`).join('');
+    }
+    ['dPerfil', 'dMotivo', 'dDias', 'dTele', 'dPub'].forEach(id => {
+      document.getElementById(id).addEventListener('change', calcDecisor);
+      document.getElementById(id).addEventListener('input', calcDecisor);
+    });
+    calcDecisor();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'En junio de 2026, un médico cirujano titulado en 2018 en el extranjero y revalidado en Chile sin aprobar el EUNACOM —pero que cuenta con su especialidad de Traumatología certificada y vigente por CONACEM e inscrito en el RNPI— atiende a un paciente con fractura de tobillo y necesita emitir una LME. Según la Ley N° 21.746, ¿cuál es la situación legal de este médico?',
+        options: [
+          'Está completamente inhabilitado para emitir licencias médicas hasta aprobar el EUNACOM.',
+          'Está legalmente habilitado para emitir LME porque la Ley 21.746 exceptúa expresamente a los médicos con especialidad certificada (CONACEM) inscritos en el RNPI.',
+          'Solo puede emitir licencias en talonario de papel con autorización de COMPIN.',
+          'Solo puede emitir licencias a afiliados de ISAPRE, no de FONASA.'
+        ],
+        correct: 1,
+        explain: 'Trampa clásica de la Ley N° 21.746 (vigente para EUNACOM desde 24/05/2026): exige EUNACOM aprobado a médicos titulados/revalidados desde 19/04/2009, pero establece dos excepciones expresas: titulados antes del 19/04/2009 y especialistas/subespecialistas certificados por entidad acreditada (CONACEM).',
+        errEscenario: 'Especialista CONACEM vigente sin EUNACOM emitiendo LME en junio 2026 bajo Ley 21.746',
+        errPerla: 'Ley 21.746: EUNACOM obligatorio desde 24/05/2026 para titulados >=19/04/2009, EXCEPTO especialistas certificados CONACEM'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Una trabajadora del sector privado (FONASA) recibe una licencia médica Tipo 1 por pielonefritis aguda por 7 días. Al 7° día persiste febril y su médico extiende una segunda licencia continuada por el mismo diagnóstico por 5 días adicionales (total 12 días continuos). ¿Cuántos días de subsidio por incapacidad laboral (SIL) le corresponden en total?',
+        options: [
+          '4 días de la primera y 2 días de la segunda (6 días en total).',
+          '9 días en total (se descuentan solo los 3 primeros días de la licencia inicial).',
+          '12 días completos (desde el día 1, pues al sumarse licencias continuadas por igual diagnóstico superan los 10 días y desaparece la carencia).',
+          'Ningún día porque las licencias continuadas requieren aprobación judicial previa.'
+        ],
+        correct: 2,
+        explain: 'Regla DFL 44 de carencia: licencias ≤10 días tienen 3 días de carencia, pero si duran ≥11 días se pagan desde el día 1. Cuando existen licencias continuadas (sin interrupción y mismo cuadro) se suman sus duraciones: 7 + 5 = 12 días → se paga íntegro desde el día 1.',
+        errEscenario: 'Trabajadora sector privado con licencia Tipo 1 de 7d + continuada de 5d mismo diagnostico',
+        errPerla: 'Carencia SIL: <=10d descuenta 3 primeros dias; >=11d paga desde dia 1. Licencias continuadas mismo Dx SE SUMAN'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Una embarazada de 28 semanas presenta hipertensión gestacional severa que requiere reposo médico por 14 días. Acude a control en CESFAM donde es evaluada por matrona y médico. ¿Qué tipo de licencia corresponde emitir y quién está legalmente facultado para hacerlo?',
+        options: [
+          'Tipo 3 (Prenatal) emitida por la matrona.',
+          'Tipo 7 (Patología del embarazo) emitida por el médico cirujano.',
+          'Tipo 4 (Enfermedad grave del menor) emitida por la matrona.',
+          'Tipo 2 (Medicina preventiva) emitida por el director del CESFAM.'
+        ],
+        correct: 1,
+        explain: 'No confundir Tipo 3 con Tipo 7: la licencia Tipo 3 corresponde a reposo fisiológico pre/postnatal (desde semana 34) y puede emitirla la matrona. Cualquier complicación o patología del embarazo (SHE, hiperémesis, placenta previa) es Tipo 7 y debe ser emitida por un médico cirujano.',
+        errEscenario: 'Gestante 28 sem con SHE que requiere reposo: seleccion de tipo de licencia y profesional habilitado',
+        errPerla: 'Tipo 3 = prenatal/postnatal normal (puede matrona); Tipo 7 = patologia del embarazo (SOLO medico cirujano)'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un trabajador contratado en una empresa privada sufre un esguince de tobillo al bajar de la micro en su trayecto directo desde su domicilio hacia el lugar de trabajo. Consulta en un SAPU. ¿Cuál es la conducta médico-legal correcta respecto a su licencia y cobertura?',
+        options: [
+          'Emitir licencia Tipo 1 por 7 días con cargo a FONASA y entregar indicaciones.',
+          'Indicar que acuda a su Mutualidad (ACHS/Mutual/IST) o ISL bajo Ley N° 16.744 (accidente de trayecto, Tipo 5, cobertura 100% y sin carencia) con constancia de atención para respaldar el trayecto.',
+          'Emitir licencia Tipo 6 por enfermedad profesional en LME.',
+          'Rechazar la atención en el SAPU porque los accidentes de trayecto no son urgencias.'
+        ],
+        correct: 1,
+        explain: 'Todo accidente ocurrido en el trayecto directo entre la habitación y el lugar de trabajo está cubierto por la Ley N° 16.744 (Tipo 5, financiado por empleador vía Mutual/ISL, cobertura médica 100% y SIL sin carencia). Se brinda primera atención de urgencia + constancia que sirve como medio de prueba y se deriva a su organismo administrador.',
+        errEscenario: 'Esguince en trayecto directo casa-trabajo que consulta en SAPU',
+        errPerla: 'Accidente trayecto directo = Ley 16.744 (Tipo 5, Mutual/ISL, 100% cobertura, sin carencia). Nunca emitir Tipo 1 comun'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Un médico atiende por videollamada personal de WhatsApp a un conocido que le pide 15 días de licencia por lumbago, sin realizar anamnesis formal ni registrar ficha clínica, y emite la LME. Según la Ley N° 21.746 y el Art. 202 del Código Penal, ¿qué afirmación es CORRECTA?',
+        options: [
+          'Solo arriesga una amonestación verbal del Colegio Médico por ser una sola licencia.',
+          'Es válida si el paciente efectivamente tenía dolor lumbar.',
+          'Incumple gravemente la Ley 21.746 (telemedicina no certificada y ausencia de respaldo en ficha clínica), exponiéndose a investigación de oficio por SUSESO, multas 140–600 UTM, suspensión de emisión e incluso persecución penal (541 d a 5 años + 300–1.000 UTM) si se configura falsedad.',
+          'El único sancionado legalmente es el empleador por no fiscalizar la consulta.'
+        ],
+        correct: 2,
+        explain: 'La Ley N° 21.746 exige explícitamente plataformas certificadas para telemedicina y respaldo verificable en ficha clínica. Emitir licencias sin fundamento clínico o fuera de norma expone a investigación de oficio por SUSESO, multas administrativas 140–600 UTM, suspensión temporal/perpetua y eventual delito penal (Art. 202 CP: presidio 541 días a 5 años y multa 300–1.000 UTM).',
+        errEscenario: 'Emision LME por WhatsApp sin ficha clinica ni evaluacion bajo Ley 21.746',
+        errPerla: 'Ley 21.746: telemedicina exige plataforma certificada + ficha clinica; sin fundamento = 140-600 UTM + suspension + penal 541d-5a'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Salud Publica" --subtema "SP-01 Licencias Medicas y Ley 21.746" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio SP-01" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "SP-01";
+  var SHEET_TITLE = "Licencias medicas y Ley 21746";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

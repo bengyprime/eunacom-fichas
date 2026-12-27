@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="SP-03" />
+  <meta name="eunacom-area" content="Salud Pública" />
+  <meta name="eunacom-folder" content="Salud Pública" />
+  <meta name="eunacom-subtitle" content="Decreto Supremo N° 7 MINSAL · Notificación Inmediata vs Diaria vs Centinela · EPIVIGILA / SEREMI / ISP · Investigación de Brotes ETA y Canal Endémico" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>SP-03 · Vigilancia Epidemiológica ENO (DS N° 7) y Brotes — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select, input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">SP-03 · Imp 6</span>
+            <h1>Vigilancia Epidemiológica ENO (DS N° 7) y Brotes</h1>
+            <span class="pill pill-round tint-warning txt-warning">SEREMI · EPIVIGILA · ISP</span>
+          </div>
+          <div class="subtitle">Decreto Supremo N° 7 MINSAL · Notificación Inmediata vs Diaria vs Centinela · Investigación de Brotes en 10 Pasos · Tasa de Ataque y Canal Endémico</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">Clínica</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">DS N° 7 / EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Sistema Vigilancia y DS 7</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Listado Completo ENO</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Brotes, Curvas y Canal</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Clasificador ENO + Tasa Ataque</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ DS 158 vs DS N° 7</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-warning txt-xs">
+        <strong>Regla de oro del Decreto Supremo N° 7 (MINSAL):</strong> Todo médico (público o privado), prestador institucional y laboratorio está obligado por ley a notificar las ENO a la <strong>SEREMI de Salud</strong> (plataforma <span class="cloze">EPIVIGILA</span>). Si la enfermedad es de <strong>notificación INMEDIATA</strong> se avisa ante la <span class="cloze">sola sospecha clínica</span> (¡NUNCA esperar confirmación del ISP!), completando el formulario en <strong>&lt;24 h</strong>. Las de notificación <strong>DIARIA</strong> se notifican dentro de <strong>24 h tras confirmación</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">ENO Inmediata (DS N° 7)</div>
+            <div class="stat-val">Ante <span class="cloze">SOSPECHA</span></div>
+            <div class="txt-xs txt-muted">Aviso expedito + ficha <span class="cloze">&lt;24 h</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">ENO Diaria (DS N° 7)</div>
+            <div class="stat-val txt-primary"><span class="cloze">≤24 h</span> confirmación</div>
+            <div class="txt-xs txt-muted">TBC, VIH, Sífilis, Hep B/C, SHU</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Vigilancia Centinela</div>
+            <div class="stat-val txt-success"><span class="cloze">4 síndromes</span> (sem)</div>
+            <div class="txt-xs txt-muted">Influenza/ETI, EDA &lt;5a, VPH, Varicela</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Autoridad Receptora</div>
+            <div class="stat-val txt-primary"><span class="cloze">SEREMI</span> (EPIVIGILA)</div>
+            <div class="txt-xs txt-muted">Cepas/muestras → <span class="cloze">ISP</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Definición Brote ETA</div>
+            <div class="stat-val txt-warning"><span class="cloze">≥2 personas</span></div>
+            <div class="txt-xs txt-muted">Enfermedad similar tras alimento común</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Tasa de Ataque (TA)</div>
+            <div class="stat-val txt-primary"><span class="cloze">Enfermos / Expuestos</span></div>
+            <div class="txt-xs txt-muted">× 100 · Medida clave en brote ETA</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Canal Endémico (Bortman)</div>
+            <div class="stat-val txt-warning"><span class="cloze">&gt; p75</span> = Epidemia</div>
+            <div class="txt-xs txt-muted">&lt;p25 éxito · p25–50 seg · p50–75 alerta</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Parálisis Flácida Aguda (PFA)</div>
+            <div class="stat-val txt-error"><span class="cloze">&lt;15 años</span> Inmediata</div>
+            <div class="txt-xs txt-muted">Vigilancia sindromática Poliomielitis</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Heurística de 5 segundos para nunca equivocar una ENO</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>¿Puede matar en horas o gatillar brote explosivo/quimioprofilaxis urgente?</strong> (Meningococo, Sarampión, Hanta, Rabia, Cólera, Botulismo, Difteria, Dengue/Malaria, Brote ETA, PFA &lt;15 a) → <strong>INMEDIATA ante sospecha</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>¿Es infección endémica/crónica o ITS que requiere confirmación lab primero?</strong> (TBC, VIH, Sífilis, Gonorrea, Hep A/B/C, Hidatidosis, Chagas crónico, Tifoidea, Coqueluche, SHU) → <strong>DIARIA (24 h tras confirmación)</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>¿Es viral ultra-frecuente monitoreada por tendencia semanal en centros selectos?</strong> (Influenza/ETI/IRAG, Diarrea aguda &lt;5 a, VPH, Varicela) → <strong>CENTINELA</strong> (no se notifica cada caso ambulatorio aislado en consulta común).</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>¿Quién notifica y si viola el secreto profesional?</strong> Notifica el <strong>médico tratante</strong> (y lab); la Ley 20.584 y el Código Sanitario establecen que la notificación ENO <strong>NO vulnera el secreto profesional</strong> (es deber legal de salud pública).</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>¿Brote ETA en un evento?</strong> Calcula <strong>Tasa de Ataque en expuestos vs no expuestos</strong> para cada alimento y el <strong>RR = TA(exp) / TA(no exp)</strong> (o OR si es caso-control): el alimento con mayor RR/diferencia de tasas es el vehículo causal.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Esperar cultivo o PCR para avisar meningococcemia/sarampión/hanta:</strong> Retrasa bloqueo vacunal y quimioprofilaxis de contactos; se avisa <strong>INMEDIATAMENTE al sospechar</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Confundir Chagas agudo con crónico:</strong> <strong>Chagas agudo</strong> = Inmediata · <strong>Chagas crónico</strong> = Diaria (24 h tras confirmación).</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Notificar 1 diarrea aislada vs brote ETA:</strong> Una GEA aislada solo se vigila en centros centinela (&lt;5 a); <strong>≥2 casos vinculados a un alimento común</strong> = <strong>Brote ETA → Notificación INMEDIATA</strong>!</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Confundir brote con endemia:</strong> <strong>Endemia</strong> = presencia habitual esperada en un territorio; <strong>Epidemia/Brote</strong> = exceso de casos por sobre lo esperado (sobre el p75 en el canal endémico).</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tipos de Vigilancia Epidemiológica y Flujo DS N° 7</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Modalidades de Vigilancia</div>
+            <ul>
+              <li><strong>Vigilancia Pasiva:</strong> El prestador/médico reporta rutinariamente a la autoridad (es la base de las ENO; barata pero sujeta a subnotificación).</li>
+              <li><strong>Vigilancia Activa:</strong> La autoridad sanitaria sale a buscar casos proactivamente (ej. búsqueda activa de sarampión/PFA en hospitales o investigación de brote).</li>
+              <li><strong>Vigilancia Centinela:</strong> Red acotada de establecimientos representativos que reportan eventos de alta frecuencia con alta calidad (Influenza, EDA &lt;5 a, VPH, Varicela).</li>
+              <li><strong>Vigilancia de Laboratorio (ISP):</strong> Envío obligatorio de cepas/muestras por laboratorios clínicos para serotipificación y resistencia antimicrobiana (<em>S. pneumoniae</em>, <em>N. meningitidis</em>, <em>S. pyogenes</em>, <em>Salmonella</em>, <em>Listeria</em>, carbapenemasas).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Responsables y Flujo Oficial (EPIVIGILA)</div>
+            <ul>
+              <li><strong>Paso 1 (Detección):</strong> Médico cirujano de cualquier establecimiento público o privado sospecha o confirma ENO.</li>
+              <li><strong>Paso 2 (Notificación):</strong> Ingreso a plataforma electrónica <strong>EPIVIGILA</strong> (y llamada telefónica inmediata a epidemiología de la <strong>SEREMI</strong> en ENO inmediatas).</li>
+              <li><strong>Paso 3 (Acción SEREMI):</strong> Investigación epidemiológica en terreno, trazabilidad, quimioprofilaxis (ej. Rifampicina/Ciprofloxacino en meningococo) o bloqueo vacunal (sarampión).</li>
+              <li><strong>Paso 4 (Consolidación):</strong> SEREMI reporta diariamente al <strong>MINSAL (Depto. Epidemiología)</strong> y el <strong>ISP</strong> confirma etiología molecular.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">Listado Maestro de ENO — Decreto Supremo N° 7 MINSAL</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Periodicidad</th><th>Criterio de Activación</th><th>Enfermedades Evaluadas en EUNACOM</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong class="txt-error">INMEDIATA</strong></td>
+                <td>Ante <strong>SOSPECHA clínica</strong> (teléfono/EPIVIGILA inmediato + ficha ≤24 h)</td>
+                <td><strong>Meningitis bacteriana / Enfermedad meningocócica</strong> (<em>N. meningitidis</em>), <em>H. influenzae</em> invasora, <strong>Sarampión</strong>, <strong>Rubéola / SRC</strong>, <strong>Rabia</strong> (humana/animal), <strong>Hantavirus</strong> (SCPH), <strong>Cólera</strong>, <strong>Botulismo</strong>, <strong>Carbunco (ántrax)</strong>, <strong>Difteria</strong>, <strong>Peste</strong>, <strong>Dengue</strong>, <strong>Malaria</strong>, Zika, Chikungunya, Fiebre Amarilla, Fiebres hemorrágicas virales (Ébola), <strong>Leptospirosis</strong>, <strong>Triquinosis</strong>, <strong>Chagas agudo</strong>, <strong>Parálisis Flácida Aguda (&lt;15 a)</strong>, <strong>IRAG inusitadas/imprevistas</strong>, y <strong>Brotes de ETA</strong> (≥2 casos).</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-primary">DIARIA (24 h)</strong></td>
+                <td>Dentro de <strong>24 h tras confirmación</strong> / clasificación diagnóstica</td>
+                <td><strong>Tuberculosis (TBC)</strong>, <strong>VIH / SIDA</strong>, <strong>Sífilis</strong> (y congénita), <strong>Gonorrea</strong>, <strong>Hepatitis virales A, B, C y E</strong>, <strong>Coqueluche</strong>, <strong>Hidatidosis</strong>, <strong>Chagas crónico</strong>, <strong>Fiebre Tifoidea y Paratifoidea</strong>, <strong>SHU</strong> (Síndrome Hemolítico Urémico), <strong>Parotiditis</strong>, <strong>Tétanos</strong>, Brucelosis, Psitacosis, Lepra, Infección invasora por <em>S. pneumoniae</em> y <em>S. pyogenes</em> (iGAS).</td>
+              </tr>
+              <tr>
+                <td><strong class="txt-success">CENTINELA</strong></td>
+                <td>Reporte semanal solo en centros centinela designados</td>
+                <td><strong>1. Influenza y otros virus respiratorios</strong> (ETI / IRAG).<br><strong>2. Enfermedad Diarreica Aguda (EDA) en &lt;5 años.</strong><br><strong>3. Infección por Virus Papiloma Humano (VPH).</strong><br><strong>4. Varicela.</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Investigación de un Brote Epidémico (10 Pasos Clásicos CDC/MINSAL)</div>
+        <div class="grid grid-2">
+          <div class="subcard">
+            <ol>
+              <li>Confirmar diagnóstico y verificar existencia real del brote (comparar con canal endémico; descartar pseudobrote por cambio de test/registro).</li>
+              <li>Definir <strong>caso</strong> (criterios de persona, tiempo y lugar: sospechoso, probable, confirmado).</li>
+              <li>Búsqueda activa de casos adicionales y confección de listado lineal.</li>
+              <li>Describir epidemiológicamente: <strong>Tiempo</strong> (curva epidémica), <strong>Lugar</strong> (mapa de puntos) y <strong>Persona</strong> (tasas por edad/sexo).</li>
+              <li>Generar hipótesis sobre fuente, vehículo y modo de transmisión.</li>
+            </ol>
+          </div>
+          <div class="subcard">
+            <ol start="6">
+              <li>Probar hipótesis analíticamente: <strong>Cohorte retrospectiva</strong> (Tasa de Ataque y <strong>RR</strong>) en grupos cerrados (matrimonio, colegio) o <strong>Casos y Controles</strong> (<strong>OR</strong>) en población abierta.</li>
+              <li>Estudios ambientales y de laboratorio (alimentos, agua, manipuladores → ISP).</li>
+              <li>Implementar <strong>medidas de control y prevención inmediatas</strong> (¡no esperar al paso 10 si hay fuente obvia!).</li>
+              <li>Comunicar hallazgos a la comunidad y autoridad.</li>
+              <li>Mantener vigilancia post-brote para verificar extinción (≥2 períodos de incubación máximos sin casos nuevos).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Curvas Epidémicas y Canal Endémico de Bortman</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Interpretación de la Curva Epidémica</div>
+            <ul>
+              <li><strong>Fuente común puntual:</strong> Un solo pico agudo con ascenso rápido y descenso más lento; todos los casos ocurren dentro de <strong>1 período de incubación</strong> (ej. intoxicación alimentaria en una fiesta).</li>
+              <li><strong>Fuente común continua:</strong> Meseta prolongada que dura más de 1 período de incubación mientras persiste la exposición (ej. agua potable contaminada).</li>
+              <li><strong>Propagada (persona a persona):</strong> Múltiples picos sucesivos y crecientes separados por <strong>1 período de incubación</strong> (ej. sarampión, influenza, COVID-19).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Canal Endémico (5–7 años previos sin epidemias)</div>
+            <ul>
+              <li><strong>Zona de Éxito:</strong> Bajo el <span class="cloze">percentil 25</span> (o cuartil 1).</li>
+              <li><strong>Zona de Seguridad:</strong> Entre <span class="cloze">p25 y p50</span> (mediana).</li>
+              <li><strong>Zona de Alerta:</strong> Entre <span class="cloze">p50 y p75</span> (cuartil 3).</li>
+              <li><strong>Zona de Epidemia / Brote:</strong> Sobre el <span class="cloze">percentil 75</span> → obliga a investigar e intervenir.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Parte A — Clasificador Rápido ENO (DS N° 7 MINSAL)</div>
+        <div class="txt-xs">
+          <label class="fw-semi" for="enoSel">Selecciona la patología o evento clínico:</label>
+          <select id="enoSel">
+            <option value="meningo">Sospecha de Meningitis Meningocócica / Meningococcemia</option>
+            <option value="sarampion">Exantema febril sospechoso de Sarampión</option>
+            <option value="hanta">Síndrome cardiopulmonar sospechoso de Hantavirus</option>
+            <option value="pfa">Niño de 6 años con Parálisis Flácida Aguda (PFA)</option>
+            <option value="eta">5 comensales con diarrea y vómitos tras cumpleaños (Brote ETA)</option>
+            <option value="tbc">Tuberculosis pulmonar confirmada por baciloscopía / GeneXpert</option>
+            <option value="vih">VIH confirmado por ISP / Sífilis / Gonorrea</option>
+            <option value="hepb">Hepatitis B o C confirmada / Coqueluche / Hidatidosis / SHU</option>
+            <option value="varicela">Varicela o Influenza ambulatoria en consulta común</option>
+          </select>
+        </div>
+        <div id="enoOut" class="box-tint tint-error stack-sm txt-xs"></div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">🧮 Parte B — Calculadora de Tasa de Ataque y RR en Brote ETA</div>
+        <div class="grid grid-4 txt-xs">
+          <div><label class="fw-semi">Comieron y enfermaron (a)</label><input type="number" id="taA" min="0" value="24" /></div>
+          <div><label class="fw-semi">Comieron y sanos (b)</label><input type="number" id="taB" min="0" value="6" /></div>
+          <div><label class="fw-semi">NO comieron y enfermaron (c)</label><input type="number" id="taC" min="0" value="4" /></div>
+          <div><label class="fw-semi">NO comieron y sanos (d)</label><input type="number" id="taD" min="0" value="36" /></div>
+        </div>
+        <div id="taOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Errores Clínicos / Antiguo DS 158 vs DS N° 7 Vigente</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Punto Clave</th><th class="only-uc">Error Clínico / Norma Antigua</th><th class="only-eunacom">Decreto Supremo N° 7 Vigente (EUNACOM)</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Momento de Notificación Inmediata</strong></td><td class="only-uc">Esperar el cultivo o PCR positivo del laboratorio antes de avisar a SEREMI.</td><td class="only-eunacom">Notificación <strong>INMEDIATA ante la sola SOSPECHA clínica</strong> + formulario EPIVIGILA en &lt;24 h.</td></tr>
+              <tr><td><strong>Reglamento Legal Vigente</strong></td><td class="only-uc">Citar el antiguo DS N° 158 (2004).</td><td class="only-eunacom">El reglamento vigente es el <strong>DS N° 7 (2019, vigente desde 2020)</strong> con enfoque Una Salud y plataforma <strong>EPIVIGILA</strong>.</td></tr>
+              <tr><td><strong>Tuberculosis y VIH</strong></td><td class="only-uc">Confundirlos con notificación inmediata por su importancia epidemiológica.</td><td class="only-eunacom">Ambos son de notificación <strong>DIARIA (24 h tras confirmación)</strong> — no inmediata ante sospecha.</td></tr>
+              <tr><td><strong>Enfermedad de Chagas</strong></td><td class="only-uc">Tratar todos los casos de Chagas igual.</td><td class="only-eunacom"><strong>Chagas agudo</strong> = Inmediata · <strong>Chagas crónico</strong> = Diaria (24 h tras confirmación).</td></tr>
+              <tr><td><strong>Varicela e Influenza Ambulatoria</strong></td><td class="only-uc">Notificar cada caso individual de varicela o gripe en consulta general.</td><td class="only-eunacom">Pertenecen a <strong>vigilancia CENTINELA</strong> (solo establecimientos centinela); se notifica inmediata solo si es <strong>IRAG inusitada</strong>.</td></tr>
+              <tr><td><strong>Secreto Profesional vs ENO</strong></td><td class="only-uc">Dudar si notificar VIH/ITS vulnera la confidencialidad del paciente (Ley 20.584).</td><td class="only-eunacom">La notificación ENO es una <strong>excepción legal obligatoria</strong> de salud pública (sin requerir consentimiento del paciente).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (SP-03 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const ENO_MAP = {
+      meningo: { tone: 'tint-error', cat: '🚨 NOTIFICACIÓN INMEDIATA (ante sospecha)', act: 'Llamar de inmediato a SEREMI de Salud + EPIVIGILA <24 h + iniciar ATB sin retraso + activar quimioprofilaxis a contactos estrechos (Rifampicina/Ciprofloxacino/Ceftriaxona). Lab envía cepa al ISP.' },
+      sarampion: { tone: 'tint-error', cat: '🚨 NOTIFICACIÓN INMEDIATA (ante sospecha)', act: 'Aislamiento aéreo inmediato + aviso telefónico/EPIVIGILA a SEREMI sin esperar serología + toma IgM/PCR para ISP + bloqueo vacunal SRP a contactos en <72 h.' },
+      hanta: { tone: 'tint-error', cat: '🚨 NOTIFICACIÓN INMEDIATA (ante sospecha)', act: 'Aviso inmediato a SEREMI + derivación a centro con UCI/ECMO + test rápido / envío muestra al ISP + investigación ambiental.' },
+      pfa: { tone: 'tint-error', cat: '🚨 NOTIFICACIÓN INMEDIATA (Vigilancia Poliomielitis <15 a)', act: 'Notificar de inmediato a SEREMI + 2 muestras de deposiciones separadas por ≥24 h dentro de los primeros 14 días para envío al ISP.' },
+      eta: { tone: 'tint-error', cat: '🚨 NOTIFICACIÓN INMEDIATA (Brote ETA ≥2 casos)', act: 'Aviso inmediato a SEREMI para fiscalización sanitaria del local/alimento, encuesta alimentaria y estudio de tasa de ataque.' },
+      tbc: { tone: 'tint-primary', cat: '📋 NOTIFICACIÓN DIARIA (≤24 h tras confirmación)', act: 'Notificar en EPIVIGILA dentro de 24 h desde confirmación + ingreso a programa PROCET (tratamiento gratuito supervisado DOT) + estudio de contactos.' },
+      vih: { tone: 'tint-primary', cat: '📋 NOTIFICACIÓN DIARIA (≤24 h tras confirmación)', act: 'Notificar en EPIVIGILA dentro de 24 h (con resguardo de confidencialidad codificada en VIH) + activar GES N° 18 (TARV) o tratamiento ITS y parejas.' },
+      hepb: { tone: 'tint-primary', cat: '📋 NOTIFICACIÓN DIARIA (≤24 h tras confirmación)', act: 'Notificación en EPIVIGILA ≤24 h desde confirmación diagnóstica. En SHU y coqueluche: además vigilancia de contactos/alimentos.' },
+      varicela: { tone: 'tint-success', cat: '📡 VIGILANCIA CENTINELA (Reporte semanal)', act: 'Solo notifican establecimientos designados como centros centinela. En consulta habitual NO se notifica caso aislado (salvo brote inusitado o IRAG grave inusitada).' }
+    };
+    function updateEno() {
+      const e = ENO_MAP[document.getElementById('enoSel').value];
+      const out = document.getElementById('enoOut');
+      out.className = `box-tint ${e.tone} stack-sm txt-xs`;
+      out.innerHTML = `<div class="fw-bold txt-sm">${e.cat}</div><div>${e.act}</div>`;
+    }
+    document.getElementById('enoSel').addEventListener('change', updateEno);
+    updateEno();
+
+    function calcTA() {
+      const a = Math.max(0, Number(document.getElementById('taA').value) || 0);
+      const b = Math.max(0, Number(document.getElementById('taB').value) || 0);
+      const c = Math.max(0, Number(document.getElementById('taC').value) || 0);
+      const d = Math.max(0, Number(document.getElementById('taD').value) || 0);
+      const taExp = (a + b) > 0 ? (a / (a + b)) : 0;
+      const taNo = (c + d) > 0 ? (c / (c + d)) : 0;
+      const rr = taNo > 0 ? (taExp / taNo) : Infinity;
+      const diff = (taExp - taNo) * 100;
+      const out = document.getElementById('taOut');
+      out.innerHTML = `<div class="row-between"><strong>Tasa de Ataque Expuestos: ${(taExp * 100).toFixed(1)}% (${a}/${a + b})</strong><strong>TA No Expuestos: ${(taNo * 100).toFixed(1)}% (${c}/${c + d})</strong></div>
+        <div><strong>Riesgo Relativo (RR):</strong> ${isFinite(rr) ? rr.toFixed(2) : '∞'} · <strong>Diferencia de Tasas:</strong> ${diff >= 0 ? '+' : ''}${diff.toFixed(1)}% → ${rr >= 2 ? '🚨 Fuerte asociación con el alimento sospechoso!' : 'Asociación débil o nula; evaluar otros alimentos del menú.'}</div>`;
+    }
+    ['taA', 'taB', 'taC', 'taD'].forEach(id => document.getElementById(id).addEventListener('input', calcTA));
+    calcTA();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Acude al servicio de urgencia un niño de 3 años no vacunado con fiebre de 39,5 °C, conjuntivitis, coriza, tos y exantema maculopapular cefalocaudal que inició detrás de las orejas. El médico sospecha sarampión y toma serología IgM/PCR para enviar al ISP. ¿Cuándo y a quién debe notificar según el DS N° 7?',
+        options: [
+          'Esperar el resultado positivo del ISP y notificar dentro de 24 horas al Servicio de Salud.',
+          'Notificar INMEDIATAMENTE ante la sola sospecha clínica a la SEREMI de Salud (vía expedita + EPIVIGILA <24 h) sin esperar confirmación de laboratorio.',
+          'Registrar en planilla semanal solo si el centro es unidad centinela.',
+          'Notificar únicamente al director del jardín infantil sin involucrar a la SEREMI.'
+        ],
+        correct: 1,
+        explain: 'Sarampión es ENO de notificación INMEDIATA ante sospecha clínica según DS N° 7. Nunca se espera el resultado del ISP porque se debe activar bloqueo vacunal de contactos en <72 horas.',
+        errEscenario: 'Sospecha clinica de sarampion en urgencia: momento y autoridad de notificacion DS 7',
+        errPerla: 'DS N 7: Sarampion, Meningococcemia, Hanta, Rabia, Botulismo, PFA <15a y Brotes ETA = notificacion INMEDIATA ante SOSPECHA a SEREMI'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: '¿Cuál de los siguientes pares de enfermedades corresponde exclusivamente a notificación DIARIA (dentro de 24 horas tras confirmación) según el Decreto Supremo N° 7 de Chile?',
+        options: [
+          'Hantavirus y Botulismo.',
+          'Tuberculosis pulmonar y Sífilis.',
+          'Sarampión y Meningitis meningocócica.',
+          'Varicela e Influenza ambulatoria no grave.'
+        ],
+        correct: 1,
+        explain: 'TBC y Sífilis (junto a VIH, Gonorrea, Hep A/B/C/E, Hidatidosis, Coqueluche, Tifoidea, SHU) son ENO de notificación DIARIA (24 h tras confirmación). Hanta, Botulismo, Sarampión y Meningococo son INMEDIATAS; Varicela e Influenza son CENTINELA.',
+        errEscenario: 'Clasificacion de pares de ENO segun periodicidad en DS N 7',
+        errPerla: 'DS N 7: TBC, VIH, Sifilis, Gonorrea, Hep B/C, Hidatidosis, Coqueluche, SHU = DIARIA (24h tras confirmacion)'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'En un almuerzo laboral con 80 asistentes, 35 personas presentan diarrea y vómitos entre 6 y 14 horas después del evento. La curva epidémica muestra un único pico pronunciado seguido de descenso rápido, sin casos nuevos después de 24 horas. ¿Qué patrón de brote describe esta curva y qué medida principal usa para identificar el alimento culpable?',
+        options: [
+          'Brote propagado persona a persona; se analiza con prevalencia puntual.',
+          'Brote de fuente común puntual; se analiza comparando Tasas de Ataque entre expuestos y no expuestos (RR) en estudio de cohorte retrospectiva.',
+          'Brote de fuente común continua; se requiere estudio ecológico.',
+          'Endemia estacional habitual; no requiere investigación.'
+        ],
+        correct: 1,
+        explain: 'Un solo pico concentrado dentro de 1 período de incubación es clásico de fuente común puntual (ETA). Al tratarse de un grupo cerrado identificable (80 asistentes), el diseño ideal es cohorte retrospectiva calculando Tasas de Ataque y RR para cada alimento.',
+        errEscenario: 'Curva epidemica con pico unico tras almuerzo laboral de 80 personas',
+        errPerla: 'Curva de 1 pico en <1 periodo incubacion = fuente comun puntual; grupo cerrado -> cohorte retrospectiva (Tasa Ataque y RR)'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Durante la semana epidemiológica 28, una comuna registra 95 casos de diarrea aguda en menores de 5 años. Al graficar el dato en el Canal Endémico de Bortman construido con los últimos 5 años, el percentil 25 es 30 casos, el percentil 50 es 52 casos y el percentil 75 es 78 casos. ¿En qué zona se encuentra la comuna?',
+        options: [
+          'Zona de éxito.',
+          'Zona de seguridad.',
+          'Zona de alerta.',
+          'Zona de epidemia (brote).'
+        ],
+        correct: 3,
+        explain: 'En el Canal Endémico de Bortman: <p25 = éxito, p25–p50 = seguridad, p50–p75 = alerta, y >p75 = zona de EPIDEMIA. Con 95 casos (>78), la comuna está en zona de epidemia y exige investigación.',
+        errEscenario: '95 casos semanales con p75=78 en canal endemico de Bortman',
+        errPerla: 'Canal endemico Bortman: <p25 exito, p25-p50 seguridad, p50-p75 alerta, >p75 EPIDEMIA'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un escolar de 7 años consulta por debilidad ascendente aguda de extremidades inferiores de 48 horas de evolución con hiporreflexia (sospecha de síndrome de Guillain-Barré). Además del manejo hospitalario neurológico, ¿qué obligación de vigilancia epidemiológica aplica en Chile?',
+        options: [
+          'Ninguna, porque el síndrome de Guillain-Barré no es una enfermedad infecciosa.',
+          'Notificación INMEDIATA a la SEREMI como Parálisis Flácida Aguda (PFA) en <15 años (vigilancia sindromática de erradicación de poliomielitis) y toma de muestras de deposiciones para ISP.',
+          'Notificación mensual solo si requiere ventilación mecánica.',
+          'Vigilancia centinela anual.'
+        ],
+        correct: 1,
+        explain: 'Todo caso de Parálisis Flácida Aguda (PFA) en menores de 15 años —aunque la primera sospecha clínica sea Guillain-Barré— es ENO de notificación INMEDIATA en Chile para mantener la vigilancia activa de erradicación de Poliomielitis.',
+        errEscenario: 'Escolar 7a con Guillain-Barre agudo: vigilancia PFA <15 anos en DS 7',
+        errPerla: 'Toda Paralisis Flacida Aguda (PFA) en <15 anos (incluyendo sospecha Guillain-Barre) = ENO INMEDIATA (vigilancia Polio)'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Salud Publica" --subtema "SP-03 Vigilancia ENO DS 7 y Brotes" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio SP-03" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "SP-03";
+  var SHEET_TITLE = "Vigilancia epidemiologica ENO DS 7 y brotes";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

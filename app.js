@@ -34,7 +34,7 @@
     'Urgencias': { icon: '🚑', desc: 'ACLS · ATLS · Toxicología · Shock', subfolders: [] },
     'Psiquiatría': { icon: '🧠', desc: '8% EUNACOM (14 preg.)', subfolders: [] },
     'Especialidades Menores': { icon: '👁️', desc: 'Oftalmología · ORL · Dermatología (6%)', subfolders: [] },
-    'Salud Pública': { icon: '📊', desc: '5% EUNACOM · Ley 21.746 · Epidemiología', subfolders: [] }
+    'Salud Pública': { icon: '📊', desc: '5% EUNACOM (9 preg.) · Ley 21.746 · ENO DS N° 7 · MBE', subfolders: [] }
   };
 
   // Estado global de datos cargados desde ./data/*.json
@@ -55,7 +55,7 @@
   // Estado Simulacro
   let simSubMode = 'cases'; // cases | flash
   let quizState = null; // { mode, items, idx, answers, timerSec, timerHandle, finished }
-  let flashState = { deck: 'compare', scope: 'all', queue: [], idx: 0, flipped: false };
+  let flashState = { deck: 'compare', scope: 'all', pool: 'pending', queue: [], idx: 0, flipped: false };
 
   // Utilidades
   function norm(s) {
@@ -313,6 +313,7 @@
       if (fichasFilter === 'imp6') return s.impact === 6;
       if (fichasFilter === 'imp5') return s.impact === 5;
       if (fichasFilter === 'imp4') return s.impact === 4;
+      if (fichasFilter === 'imp3') return s.impact === 3;
       return true;
     });
   }
@@ -736,18 +737,22 @@
         </div>
       </div>
 
-      <div class="grid-3">
+      <div class="grid-2">
+        <button type="button" class="card" id="quickPed29" style="text-align:left;border-color:var(--tint-primary-bd);background:var(--tint-primary-bg);">
+          <div class="fw-bold txt-pri">🩺 Mini-Ensayo Pediatría Real (29 preg · 43:30)</div>
+          <div class="txt-xs txt-muted" style="margin-top:2px;">Ponderado Neo (5) + Hosp (11) + Amb (13) · ritmo oficial 1,5 min/preg</div>
+        </button>
         <button type="button" class="card" id="quickWrong" style="text-align:left;">
-          <div class="fw-bold txt-err">❌ Repasar fallados</div>
-          <div class="txt-xs txt-muted" style="margin-top:2px;">${wrongCnt} casos pendientes de corregir</div>
+          <div class="fw-bold txt-err">❌ Repasar fallados (${wrongCnt})</div>
+          <div class="txt-xs txt-muted" style="margin-top:2px;">Cola directa de casos erróneos pendientes de corregir</div>
         </button>
         <button type="button" class="card" id="quickTraps" style="text-align:left;">
           <div class="fw-bold txt-pri">⚖️ 10 Trampas UC/EUNACOM</div>
-          <div class="txt-xs txt-muted" style="margin-top:2px;">Solo divergencias clave</div>
+          <div class="txt-xs txt-muted" style="margin-top:2px;">Solo divergencias UC vs MINSAL/EUNACOM</div>
         </button>
         <button type="button" class="card" id="quickExam15" style="text-align:left;">
-          <div class="fw-bold txt-warn">⏱️ Mini-EUNACOM (15 preg)</div>
-          <div class="txt-xs txt-muted" style="margin-top:2px;">Cronometrado 1,5 min/preg</div>
+          <div class="fw-bold txt-warn">⏱️ Bloque Rápido Mixto (15 preg · 22:30)</div>
+          <div class="txt-xs txt-muted" style="margin-top:2px;">Todas las áreas disponibles en modo Examen</div>
         </button>
       </div>
     `;
@@ -786,6 +791,20 @@
       const mode = document.getElementById('qMode').value;
       startQuiz(getFiltered(), cnt, mode);
     });
+    document.getElementById('quickPed29').addEventListener('click', () => {
+      const pick = (sub, n) => {
+        const allSub = CASES.filter(c => c.folder === 'Pediatría' && c.subfolder === sub);
+        const hi = shuffle(allSub.filter(c => (c.impact || 0) >= 5));
+        const lo = shuffle(allSub.filter(c => (c.impact || 0) < 5));
+        const hiTarget = Math.min(hi.length, Math.ceil(n * 0.65));
+        const chosen = hi.slice(0, hiTarget);
+        const rest = shuffle(hi.slice(hiTarget).concat(lo));
+        return chosen.concat(rest.slice(0, Math.max(0, n - chosen.length)));
+      };
+      const items = pick('Neonatología', 5).concat(pick('Hospitalario', 11)).concat(pick('Ambulatorio', 13));
+      if (!items.length) { showToast('No hay casos de Pediatría disponibles.'); return; }
+      startQuiz(items, items.length, 'exam', 'Mini-Ensayo Pediatría EUNACOM (29 preg)');
+    });
     document.getElementById('quickWrong').addEventListener('click', () => {
       const pool = CASES.filter(c => prog.cases[c.uid] && prog.cases[c.uid].lastCorrect === false);
       if (!pool.length) { showToast('¡No tienes casos fallados pendientes!'); return; }
@@ -800,12 +819,13 @@
     });
   }
 
-  function startQuiz(pool, count, mode) {
+  function startQuiz(pool, count, mode, label) {
     if (!pool.length) { showToast('No hay casos con esos filtros.'); return; }
     const items = shuffle(pool).slice(0, Math.min(count, pool.length));
     if (quizState && quizState.timerHandle) clearInterval(quizState.timerHandle);
     quizState = {
       mode,
+      label: label || (mode === 'exam' ? 'Simulacro Modo Examen' : 'Práctica Modo Tutor'),
       items,
       idx: 0,
       answers: {},
@@ -969,6 +989,7 @@
     let right = 0;
     const wrongs = [];
     const byTag = {};
+    const byScope = {};
     items.forEach(c => {
       const chosen = quizState.answers[c.uid];
       const ok = chosen === c.correct;
@@ -977,6 +998,10 @@
       byTag[c.tag] = byTag[c.tag] || { ok: 0, tot: 0 };
       byTag[c.tag].tot++;
       if (ok) byTag[c.tag].ok++;
+      const sc = c.subfolder ? `${c.folder} › ${c.subfolder}` : (c.folder || 'General');
+      byScope[sc] = byScope[sc] || { ok: 0, tot: 0 };
+      byScope[sc].tot++;
+      if (ok) byScope[sc].ok++;
     });
     const pct = Math.round((right / Math.max(1, items.length)) * 100);
     const tone = pct >= 80 ? 'tint-ok' : (pct >= 51 ? 'tint-warn' : 'tint-err');
@@ -985,12 +1010,26 @@
       `- Error ${c.code} (${c.tag}): ${c.errPerla || c.title} [${c.errEscenario || c.title}]`
     ).join('\n');
 
+    const scopeEntries = Object.entries(byScope);
+    const scopeBreakdownHtml = scopeEntries.length > 1 ? `
+      <div class="card stack-sm">
+        <div class="sec-title" style="margin:0;">📊 Desglose por Subárea</div>
+        <div class="grid-2">${scopeEntries.map(([sc, v]) => {
+          const sp = Math.round((v.ok / Math.max(1, v.tot)) * 100);
+          return `<div class="subcard">
+            <div class="row-between txt-xs"><span class="fw-bold">${escHtml(sc)}</span><span class="fw-bold ${sp >= 80 ? 'txt-ok' : (sp >= 51 ? 'txt-warn' : 'txt-err')}">${sp}% (${v.ok}/${v.tot})</span></div>
+            <div class="pbar" style="margin-top:5px;"><div class="pbar-fill" style="width:${sp}%"></div></div>
+          </div>`;
+        }).join('')}</div>
+      </div>
+    ` : '';
+
     root.innerHTML = `
       <div class="box-tint ${tone} stack-sm">
         <div class="row-between">
           <div>
-            <div class="sec-title" style="margin:0;">🏁 Resultado del Simulacro</div>
-            <div class="txt-xs txt-muted">Tiempo: ${formatClock(quizState.secElapsed)} · Meta EUNACOM: ≥ 80%</div>
+            <div class="sec-title" style="margin:0;">🏁 ${escHtml(quizState.label || 'Resultado del Simulacro')}</div>
+            <div class="txt-xs txt-muted">Tiempo: ${formatClock(quizState.secElapsed)} · Meta EUNACOM: ≥ 80% (aprobación 51%)</div>
           </div>
           <div class="mono fw-bold" style="font-size:1.65rem;">${pct}% <span class="txt-sm">(${right}/${items.length})</span></div>
         </div>
@@ -1004,6 +1043,8 @@
           ${wrongs.length ? `<button type="button" id="btnCopyWrongs">📋 Copiar errores para Inbox_Hospital</button>` : ''}
         </div>
       </div>
+
+      ${scopeBreakdownHtml}
 
       ${wrongs.length ? `
         <div class="sec-title">🔍 Revisión de Fallados (${wrongs.length})</div>
@@ -1032,17 +1073,25 @@
     if (cp) cp.addEventListener('click', () => copyText(inboxLines, '¡Errores listos para pegar en Inbox_Hospital!'));
   }
 
-  // Flashcards Rápidas (Trampas UC vs EUNACOM + Números 1-Min)
+  // Flashcards Rápidas (Trampas UC vs EUNACOM + Números 1-Min) con filtro SRS
   function buildFlashQueue() {
     const scopes = flashState.scope;
     const deck = flashState.deck;
+    const poolMode = flashState.pool || 'pending';
+    const prog = loadProg();
     const pool = FLASHCARDS.filter(f => {
       if (deck !== 'mix' && f.kind !== deck) return false;
       const sk = f.subfolder ? `${f.folder} › ${f.subfolder}` : (f.folder || 'General');
       if (scopes !== 'all' && sk !== scopes) return false;
+      const st = prog.flash[f.uid];
+      if (poolMode === 'again') return st === 'again';
+      if (poolMode === 'pending') return st !== 'ok';
       return true;
     });
-    flashState.queue = shuffle(pool);
+    // Prioriza las marcadas como "Repasar luego" al principio de la cola
+    const againCards = shuffle(pool.filter(f => prog.flash[f.uid] === 'again'));
+    const restCards = shuffle(pool.filter(f => prog.flash[f.uid] !== 'again'));
+    flashState.queue = againCards.concat(restCards);
     flashState.idx = 0;
     flashState.flipped = false;
   }
@@ -1054,15 +1103,16 @@
     const card = flashState.queue[flashState.idx];
     const prog = loadProg();
     const knownCnt = Object.values(prog.flash || {}).filter(v => v === 'ok').length;
+    const againCnt = Object.values(prog.flash || {}).filter(v => v === 'again').length;
 
     const controlsHtml = `
       <div class="card stack-sm">
-        <div class="grid-2">
+        <div class="grid-3">
           <div>
             <label class="field-lbl" for="flDeck">Mazo Flash</label>
             <select id="flDeck">
-              <option value="compare" ${flashState.deck === 'compare' ? 'selected' : ''}>⚖️ Trampas UC vs EUNACOM</option>
-              <option value="number" ${flashState.deck === 'number' ? 'selected' : ''}>🔢 Números Clave (1-Minuto)</option>
+              <option value="compare" ${flashState.deck === 'compare' ? 'selected' : ''}>⚖️ UC vs EUNACOM</option>
+              <option value="number" ${flashState.deck === 'number' ? 'selected' : ''}>🔢 Números 1-Min</option>
               <option value="mix" ${flashState.deck === 'mix' ? 'selected' : ''}>🔀 Mixto (Todo)</option>
             </select>
           </div>
@@ -1073,9 +1123,17 @@
               ${scopes.map(([k, n]) => `<option value="${escHtml(k)}" ${flashState.scope === k ? 'selected' : ''}>${escHtml(k)} (${n})</option>`).join('')}
             </select>
           </div>
+          <div>
+            <label class="field-lbl" for="flPool">Cola SRS</label>
+            <select id="flPool">
+              <option value="pending" ${flashState.pool === 'pending' ? 'selected' : ''}>🆕 Pendientes + ❌ (${FLASHCARDS.length - knownCnt})</option>
+              <option value="again" ${flashState.pool === 'again' ? 'selected' : ''}>❌ Solo falladas (${againCnt})</option>
+              <option value="all" ${flashState.pool === 'all' ? 'selected' : ''}>📚 Todas (${FLASHCARDS.length})</option>
+            </select>
+          </div>
         </div>
         <div class="row-between txt-xs txt-muted">
-          <span>Tarjeta ${flashState.queue.length ? flashState.idx + 1 : 0} / ${flashState.queue.length} · Dominadas: ${knownCnt}</span>
+          <span>Tarjeta ${flashState.queue.length ? flashState.idx + 1 : 0} / ${flashState.queue.length} · ✅ ${knownCnt} · ❌ ${againCnt}</span>
           <button type="button" id="btnShuffleFlash" class="btn-sm">🔀 Mezclar</button>
         </div>
       </div>
@@ -1151,6 +1209,7 @@
 
     document.getElementById('flDeck').addEventListener('change', e => { flashState.deck = e.target.value; buildFlashQueue(); renderFlashcards(); });
     document.getElementById('flScope').addEventListener('change', e => { flashState.scope = e.target.value; buildFlashQueue(); renderFlashcards(); });
+    document.getElementById('flPool').addEventListener('change', e => { flashState.pool = e.target.value; buildFlashQueue(); renderFlashcards(); });
     document.getElementById('btnShuffleFlash').addEventListener('click', () => { buildFlashQueue(); renderFlashcards(); });
   }
 

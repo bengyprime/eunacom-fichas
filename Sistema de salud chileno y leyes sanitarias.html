@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="SP-02" />
+  <meta name="eunacom-area" content="Salud Pública" />
+  <meta name="eunacom-folder" content="Salud Pública" />
+  <meta name="eunacom-subtitle" content="MINSAL / SEREMI / SS / APS · FONASA Copago Cero vs ISAPRE · GES 90 Problemas (Dic 2025) · Ricarte Soto · Ley Urgencia · Ley 20.584 · Ley 16.744" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>SP-02 · Sistema de Salud Chileno y Leyes Sanitarias — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">SP-02 · Imp 6</span>
+            <h1>Sistema de Salud Chileno y Leyes Sanitarias</h1>
+            <span class="pill pill-round tint-primary txt-primary">GES 90 · Copago Cero</span>
+          </div>
+          <div class="subtitle">Estructura MINSAL/SEREMI/SS/APS · FONASA vs ISAPRE · GES (Ley 19.966) · Ley Ricarte Soto · Ley Urgencia · Ley 20.584 · Ley 16.744</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">Clínica/Priv</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM/MINSAL</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Institucionalidad Chile</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 FONASA, ISAPRE y GES 90</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Leyes Especiales y 20.584</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Enrutador Cobertura Chile</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ Privado vs MINSAL/GES</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Mapa mental de oro:</strong> Chile tiene un <strong>sistema mixto segmentado</strong> (cotización legal obligatoria <span class="cloze">7%</span>) financiado en el sector público por impuestos generales + cotizaciones (<strong>FONASA ~80%+ población</strong>, gratuidad universal <span class="cloze">Copago Cero</span> en Red Pública MAI desde 2022) y sector privado (<strong>ISAPRE</strong>). Sobre ambos operan las garantías transversales: <strong>GES (<span class="cloze">90 problemas</span> desde dic 2025)</strong>, <strong>Ley Ricarte Soto</strong> (universal, alto costo), <strong>Ley de Urgencia</strong> (sin cheque en garantía hasta estabilizar) y <strong>Ley 16.744</strong> (laboral).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs txt-primary fw-semi">Problemas de Salud GES</div>
+            <div class="stat-val"><span class="cloze">90 patologías</span></div>
+            <div class="txt-xs txt-muted">+88 Cirrosis · 89 Dep &lt;15a · 90 Tabaco</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Las 4 Garantías GES</div>
+            <div class="stat-val txt-success"><span class="cloze">A · O · PF · C</span></div>
+            <div class="txt-xs txt-muted">Acceso, Oportunidad, Prot. Fin., Calidad</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">FONASA Red Pública (MAI)</div>
+            <div class="stat-val txt-success"><span class="cloze">Copago Cero</span></div>
+            <div class="txt-xs txt-muted">Tramos A–D · MLE solo <span class="cloze">B, C y D</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Copago Máximo GES ISAPRE</div>
+            <div class="stat-val txt-warning"><span class="cloze">20%</span> arancel GES</div>
+            <div class="txt-xs txt-muted">Solo en red cerrada designada</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Resguardo Ficha Clínica (20.584)</div>
+            <div class="stat-val txt-primary"><span class="cloze">15 años</span> mínimo</div>
+            <div class="txt-xs txt-muted">Propiedad recinto · copia al titular</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Cotización Salud Obligatoria</div>
+            <div class="stat-val txt-primary"><span class="cloze">7%</span> imponible</div>
+            <div class="txt-xs txt-muted">Ley 16.744 la paga 100% <span class="cloze">empleador</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Servicios de Salud Chile</div>
+            <div class="stat-val txt-primary"><span class="cloze">29</span> Servicios</div>
+            <div class="txt-xs txt-muted">Gestionan la red asistencial pública</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Límite Ley de Urgencia (19.650)</div>
+            <div class="stat-val">Hasta <span class="cloze">estabilizar</span></div>
+            <div class="txt-xs txt-muted">Prohibido cheque en garantía</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">5 Decisiones Rápidas ante Preguntas del Sistema Chileno</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>¿Quién hace qué?</strong> <strong>MINSAL</strong> = rector/normas · <strong>SEREMI</strong> = autoridad sanitaria/fiscaliza/ENO · <strong>Servicios de Salud (29)</strong> = gestionan hospitales y red · <strong>Municipios</strong> = administran APS (per cápita) · <strong>ISP</strong> = lab referencia/fármacos/vacunas · <strong>SuperSalud</strong> = fiscaliza FONASA/ISAPRE/GES/acreditación.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>¿Sospechas o confirmas una patología GES?</strong> Tienes <strong>deber legal obligatorio</strong> de llenar y hacer firmar la <span class="cloze">Constancia de Información al Paciente GES (IPG)</span> — tanto en sector público como en consulta privada/ISAPRE.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>¿Urgencia vital en clínica privada sin dinero ni seguro?</strong> Aplica <strong>Ley de Urgencia (19.650)</strong>: estabilizar inmediatamente sin pedir cheque ni pagaré; una vez estabilizado se gestiona traslado a su red.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>¿Medicamento/dispositivo de altísimo costo poco frecuente?</strong> Revisar <strong>Ley Ricarte Soto (20.850)</strong>: cobertura <strong>universal</strong> (FONASA, ISAPRE, FF.AA. y Carabineros, sin importar ingresos).</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>¿Piden copia de ficha clínica?</strong> El <strong>paciente o representante legal</strong> tiene derecho a copia íntegra; terceros (empleador, familiar sin poder, aseguradora sin mandato) NO tienen acceso salvo orden judicial o excepción legal expresa.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("Trampas clásicas EUNACOM")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Creer que FONASA A puede comprar bonos MLE:</strong> Solo tramos <strong>B, C y D</strong> acceden a Modalidad Libre Elección; Tramo A atiende exclusivamente en MAI (red pública, Copago Cero).</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Creer que la Ley de Urgencia es gratuita en clínicas privadas:</strong> Prohíbe exigir garantías financieras previas y obliga a estabilizar, pero la deuda se cubre mediante préstamo automático sin interés del seguro.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Confundir SEREMI con Servicio de Salud:</strong> La <strong>SEREMI</strong> depende de la Subsecretaría de Salud Pública (autoridad sanitaria, fiscaliza brotes/ENO/alimentos); el <strong>Servicio de Salud</strong> depende de Redes Asistenciales (hospitales y red clínica).</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. No conocer los 3 nuevos GES (Dic 2025):</strong> <strong>GES 88</strong> (cirrosis post-alta), <strong>GES 89</strong> (hospitalización depresión grave/riesgo suicida &lt;15 a) y <strong>GES 90</strong> (cesación tabaco ≥25 a).</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Reforma Autoridad Sanitaria (Ley 19.937) — Quién Hace Qué en Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Organismo</th><th>Dependencia / Rol Principal</th><th>Ejemplo de Pregunta EUNACOM</th></tr></thead>
+            <tbody>
+              <tr><td><strong>MINSAL</strong> (2 Subsecretarías)</td><td><strong>Rectoría, regulación y políticas públicas.</strong> Se divide en Subsecretaría de <strong>Salud Pública</strong> y Subsecretaría de <strong>Redes Asistenciales</strong>.</td><td>Define guías clínicas GES, calendario PNI y normas técnicas (ej. DS N° 7).</td></tr>
+              <tr><td><strong>SEREMI de Salud (16)</strong></td><td><strong>Autoridad Sanitaria Regional</strong> (Subsec. Salud Pública): fiscalización sanitaria, COMPIN, vigilancia epidemiológica <strong>ENO</strong>, sumarios sanitarios, autorización establecimientos.</td><td>¿A quién se notifica una meningitis meningocócica o brote ETA? → <strong>SEREMI de Salud</strong>.</td></tr>
+              <tr><td><strong>Servicios de Salud (29)</strong></td><td><strong>Gestores de la Red Asistencial Pública</strong> (Subsec. Redes Asistenciales): coordinan hospitales y articulación con APS (referencia y contrarreferencia).</td><td>Gestionan derivación desde CESFAM a CDT/CRS/hospital de alta complejidad.</td></tr>
+              <tr><td><strong>APS Municipal (CESFAM/CECOSF/PSR)</strong></td><td>Administrada mayoritariamente por <strong>Municipalidades</strong> (~90% comunas), regida por Estatuto APS y modelo <strong>MAIS</strong>; financiada por <span class="cloze">per cápita basal</span> ajustado por riesgo (pobreza, ruralidad, ≥65 a).</td><td>Puerta de entrada universal, continuidad del cuidado, EMPA, EMPAM, control sano.</td></tr>
+              <tr><td><strong>ISP</strong> (Inst. Salud Pública)</td><td><strong>Laboratorio Nacional de Referencia</strong> (confirmación cepas/VIH/virus), agencia reguladora de <strong>fármacos, vacunas, cosméticos</strong> y farmacovigilancia.</td><td>Envío de cepa de <em>N. meningitidis</em> o alerta de retiro de fármacos/nitrofurantoína.</td></tr>
+              <tr><td><strong>Superintendencia de Salud</strong></td><td><strong>Fiscaliza aseguradores</strong> (FONASA e ISAPRE), cumplimiento de garantías <strong>GES</strong> y <strong>acreditación de calidad</strong> de prestadores + mantiene el <strong>RNPI</strong>.</td><td>Reclamo por incumplimiento de plazo GES (segundo prestador) o consulta RNPI.</td></tr>
+              <tr><td><strong>CENABAST</strong></td><td>Central de Abastecimiento: intermediación y compra agregada de medicamentos/insumos para la red pública y farmacias en convenio (Ley Cenabast).</td><td>Compra centralizada de insumos/fármacos para reducir costos del sistema.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. FONASA vs ISAPRE — Modalidades y Financiamiento</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">FONASA (Seguro Público Solidario)</div>
+            <ul>
+              <li><strong>Principio:</strong> Solidaridad (sin selección de riesgo ni preexistencias; prima plana 7% o aporte estatal).</li>
+              <li><strong>Tramos:</strong> <strong>A</strong> (carentes de recursos/migrantes sin ingresos), <strong>B</strong> (ingreso bajo), <strong>C</strong> (medio), <strong>D</strong> (alto).</li>
+              <li><strong>MAI (Modalidad Atención Institucional):</strong> Atención en red pública (APS → Hospitales) con <span class="cloze">Copago Cero</span> para <strong>todos los tramos A, B, C y D</strong> desde sept 2022.</li>
+              <li><strong>MLE (Modalidad Libre Elección):</strong> Compra de bonos con prestadores privados en convenio; disponible <strong>solo para tramos B, C y D</strong> (Tramo A excluido).</li>
+              <li><strong>PAD (Pago Asociado a Diagnóstico):</strong> Paquete cerrado con precio conocido en MLE (ej. parto, colecistectomía, hernia).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">ISAPRE (Seguros Privados)</div>
+            <ul>
+              <li><strong>Principio:</strong> Seguro individual ajustado por plan (cotización 7% + adicional pactado); regulado por SuperSalud.</li>
+              <li><strong>GES Obligatorio:</strong> Toda ISAPRE debe otorgar los <strong>90 problemas GES</strong> con copago máximo <span class="cloze">20%</span> del arancel GES, <strong>exclusivamente en su red cerrada designada</strong>.</li>
+              <li><strong>CAEC (Cobertura Adicional para Enfermedades Catastróficas):</strong> Cubre 100% sobre deducible (aprox. 60–126 UF/año) en red cerrada CAEC tras activación formal (para patologías NO GES de altísimo costo).</li>
+              <li><strong>Incumplimiento plazo GES:</strong> El afiliado puede exigir ante SuperSalud un <strong>segundo prestador</strong> con cargo a la ISAPRE.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. GES (Ley N° 19.966) — 90 Problemas Vigentes (Decreto Dic 2025)</div>
+        <ul>
+          <li><strong>Las 4 Garantías Explícitas exigibles por ley:</strong> (1) <span class="cloze">Acceso</span> (derecho legal a prestaciones), (2) <span class="cloze">Oportunidad</span> (plazos máximos para Dx/Tx/seguimiento), (3) <span class="cloze">Protección Financiera</span> (0% FONASA MAI; máx 20% ISAPRE), (4) <span class="cloze">Calidad</span> (prestadores acreditados/registrados en SuperSalud).</li>
+          <li><strong>Obligación legal del médico (Constancia IPG):</strong> Todo médico (público o privado) que sospeche o confirme una patología GES debe <strong>notificar por escrito</strong> al paciente/representante y guardar copia firmada (multa SuperSalud si omite!).</li>
+          <li><strong>Novedades Decreto GES Diciembre 2025 (88 → 90):</strong>
+            <br>• <strong>GES N° 88:</strong> Tratamiento farmacológico tras alta hospitalaria por <strong>cirrosis hepática</strong>.
+            <br>• <strong>GES N° 89:</strong> Hospitalización para <strong>&lt;15 años con depresión grave refractaria o psicótica con riesgo suicida</strong>.
+            <br>• <strong>GES N° 90:</strong> <strong>Cesación del consumo de tabaco</strong> en personas de <strong>≥25 años</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Leyes Sanitarias Transversales Clave en EUNACOM</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Ley Ricarte Soto (Ley N° 20.850)</div>
+            <ul>
+              <li>Sistema de Protección Financiera para <strong>diagnósticos y tratamientos de alto costo</strong> (fármacos, dispositivos, alimentos especiales) para 27 problemas de salud definidos por decreto.</li>
+              <li><strong>Universalidad total:</strong> Cubre sin distinción a <span class="cloze">FONASA, ISAPRE, CAPREDENA y DIPRECA</span> (FF.AA./Carabineros), sin importar nivel de ingreso ni preexistencias.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Ley de Urgencia (Ley N° 19.650)</div>
+            <ul>
+              <li>Ante <strong>condición de urgencia vital o riesgo de secuela funcional grave</strong> certificada por médico de urgencia, <strong>todo establecimiento (público o privado)</strong> debe atender sin exigir <span class="cloze">cheque en garantía, pagaré ni dinero previo</span>.</li>
+              <li>Rige estrictamente <strong>hasta lograr la estabilización clínica</strong> del paciente; luego puede ser trasladado a su red previsional.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Ley de Derechos y Deberes (Ley N° 20.584)</div>
+            <ul>
+              <li><strong>Derechos:</strong> Trato digno, compañía (reforzado por <span class="cloze">Ley Mila 21.372</span> en pediatría/parto), información comprensible, <strong>consentimiento informado</strong>, rechazo de tratamiento (sin acelerar muerte artificialmente), acceso a copia de ficha clínica.</li>
+              <li><strong>Excepciones al consentimiento informado:</strong> (1) riesgo para la salud pública, (2) <strong>urgencia vital</strong> sin representante disponible, (3) incapacidad del paciente sin tutor presente.</li>
+              <li><strong>Ficha clínica:</strong> Dato sensible (Ley 19.628), propiedad del prestador, conservación mínima <span class="cloze">15 años</span>; confidencialidad absoluta.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Ley Laboral (Ley N° 16.744)</div>
+            <ul>
+              <li>Seguro social obligatorio financiado 100% por el <strong>empleador</strong> (administrado por Mutualidades ACHS/Mutual/IST o ISL).</li>
+              <li>Cubre: <strong>Accidente del trabajo</strong> (a causa o con ocasión), <strong>Accidente de trayecto directo</strong> (habitación ↔ trabajo, requiere prueba) y <strong>Enfermedad profesional</strong> (causa directa).</li>
+              <li>Cobertura <strong>100% prestaciones médicas, rehabilitación y subsidios sin carencia</strong>. Denuncia vía <strong>DIAT / DIEP</strong> (puede hacerla empleador, trabajador o médico).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Enrutador Interactivo de Cobertura y Ley Aplicable en Chile</div>
+        <div class="txt-xs">
+          <label class="fw-semi" for="sCase">Selecciona el escenario clínico-administrativo:</label>
+          <select id="sCase">
+            <option value="ges_priv">Consulta privada confirma cáncer de mama en paciente ISAPRE</option>
+            <option value="urg_vital">Paciente FONASA A con IAM con SDST llega a clínica privada sin tarjeta ni dinero</option>
+            <option value="trayecto">Enfermera choca en bicicleta yendo directo desde su casa al hospital</option>
+            <option value="ricarte">Paciente FF.AA. (CAPREDENA) requiere biológico de altísimo costo en decreto LRS</option>
+            <option value="ficha_emp">Empleador solicita copia de ficha clínica de un trabajador ausente</option>
+            <option value="fonasa_d">Paciente FONASA Tramo D se hospitaliza por apendicitis en hospital público</option>
+          </select>
+        </div>
+        <div id="sOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Creencias Comunes / Clínica Privada vs Normativa MINSAL / EUNACOM</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Situación</th><th class="only-uc">Error / Mito Frecuente en Clínica</th><th class="only-eunacom">Norma Oficial Chile (EUNACOM v3)</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>FONASA C y D en Hospital Público (MAI)</strong></td><td class="only-uc">Creer que Tramo C paga 10% y Tramo D paga 20% en hospitales públicos.</td><td class="only-eunacom">Desde sept 2022 rige <strong>Copago Cero</strong>: gratuidad 100% para tramos A, B, C y D en toda la red pública (MAI).</td></tr>
+              <tr><td><strong>Notificación GES en Consulta Privada</strong></td><td class="only-uc">Creer que solo los médicos de CESFAM u hospitales públicos deben llenar la Constancia GES.</td><td class="only-eunacom"><strong>Obligatoria para TODO médico</strong> (público o privado); omitir la Constancia IPG es sancionable por SuperSalud.</td></tr>
+              <tr><td><strong>Alcance de Ley de Urgencia (19.650)</strong></td><td class="only-uc">Creer que hace gratuita toda la hospitalización en clínica privada hasta el alta.</td><td class="only-eunacom">Prohíbe cheque en garantía y obliga a atender <strong>solo hasta la estabilización</strong>; la cuenta se cubre vía préstamo automático del seguro.</td></tr>
+              <tr><td><strong>Beneficiarios Ley Ricarte Soto (20.850)</strong></td><td class="only-uc">Creer que solo beneficia a FONASA o personas de bajos ingresos.</td><td class="only-eunacom">Es <strong>universal</strong>: incluye FONASA, ISAPRE, CAPREDENA y DIPRECA sin distinción socioeconómica.</td></tr>
+              <tr><td><strong>Autoridad ante Brote o ENO</strong></td><td class="only-uc">Confundir el Servicio de Salud con la SEREMI de Salud.</td><td class="only-eunacom">La Autoridad Sanitaria que recibe ENO y fiscaliza brotes es la <strong>SEREMI de Salud</strong> (los 29 Servicios de Salud gestionan la red asistencial).</td></tr>
+              <tr><td><strong>Propiedad y Acceso a Ficha Clínica</strong></td><td class="only-uc">Creer que el paciente no puede llevarse copia o que un familiar directo puede retirarla sin poder.</td><td class="only-eunacom">Ley 20.584: el recinto la resguarda ≥<strong>15 años</strong>, el <strong>titular siempre tiene derecho a copia</strong>, y terceros requieren poder notarial/orden judicial.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (SP-02 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const SCENARIOS = {
+      ges_priv: { tone: 'tint-primary', title: 'LEY 19.966 (GES) — Notificación Obligatoria IPG', body: 'El médico DEBE emitir y hacer firmar la <strong>Constancia de Información al Paciente GES</strong>. La paciente activa su GES en su ISAPRE y accede en la red cerrada designada con copago máximo 20% y plazos garantizados (si incumplen plazo → reclamo en SuperSalud para segundo prestador).' },
+      urg_vital: { tone: 'tint-error', title: 'LEY 19.650 (Ley de Urgencia Vital)', body: 'Atención inmediata obligatoria <strong>SIN exigir cheque, pagaré ni abono</strong>. El médico de urgencia certifica condición de urgencia vital; rige hasta la <strong>estabilización clínica</strong>, luego se gestiona traslado a su red pública (FONASA otorga préstamo automático por la atención de estabilización).' },
+      trayecto: { tone: 'tint-warning', title: 'LEY 16.744 (Accidente de Trayecto Directo)', body: 'Cobertura 100% sin copago ni carencia a cargo de la <strong>Mutualidad o ISL</strong> del empleador. Emitir constancia de urgencia (medio de prueba del trayecto), activar DIAT y derivar a organismo administrador. NO usar FONASA/ISAPRE.' },
+      ricarte: { tone: 'tint-success', title: 'LEY 20.850 (Ley Ricarte Soto — Universal)', body: 'Aplica plenamente aunque sea CAPREDENA/DIPRECA o ISAPRE: la Ley Ricarte Soto es <strong>universal</strong>, cubre el 100% de las prestaciones definidas en decreto sin importar sistema previsional ni ingresos.' },
+      ficha_emp: { tone: 'tint-error', title: 'LEY 20.584 (Reserva y Confidencialidad Ficha Clínica)', body: '<strong>RECHAZAR solicitud del empleador.</strong> La ficha clínica es un dato sensible confidencial (resguardo mínimo 15 años). Solo acceden el titular, su representante legal, terceros con poder notarial específico o tribunales por orden judicial.' },
+      fonasa_d: { tone: 'tint-success', title: 'FONASA MAI — Copago Cero Universal', body: 'Paga <strong>$0 (Copago Cero)</strong> en toda la red pública institucional (MAI) independiente de ser Tramo D (vigente desde septiembre 2022). Solo si elige prestador privado en MLE pagaría bono.' }
+    };
+    function updateScen() {
+      const s = SCENARIOS[document.getElementById('sCase').value];
+      const out = document.getElementById('sOut');
+      out.className = `box-tint ${s.tone} stack-sm txt-xs`;
+      out.innerHTML = `<div class="fw-bold txt-sm">${s.title}</div><div>${s.body}</div>`;
+    }
+    document.getElementById('sCase').addEventListener('change', updateScen);
+    updateScen();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un paciente de 58 años, afiliado a FONASA Tramo D, ingresa al servicio de cirugía de un hospital público (red MAI) para una colecistectomía por colelitiasis sintomática. Al momento del alta, la familia pregunta qué porcentaje de copago debe cancelar por ser Tramo D. ¿Cuál es la respuesta correcta?',
+        options: [
+          'Debe pagar el 20% del arancel FONASA MAI.',
+          'Debe pagar el 10% por tratarse de cirugía electiva.',
+          'No debe pagar copago (0%, Copago Cero rige para todos los tramos A, B, C y D en la red pública MAI desde 2022).',
+          'Debe pagar 100% particular porque Tramo D solo atiende en modalidad libre elección.'
+        ],
+        correct: 2,
+        explain: 'Desde septiembre de 2022 rige en Chile la política de Copago Cero en toda la Modalidad de Atención Institucional (MAI / Red Pública) para los cuatro tramos de FONASA (A, B, C y D).',
+        errEscenario: 'Paciente FONASA Tramo D operado en hospital publico MAI pregunta cuanto copago corresponde',
+        errPerla: 'FONASA MAI (red publica) = Copago Cero para tramos A, B, C y D desde 2022 (MLE sigue siendo solo B, C y D)'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Un médico general en una consulta privada diagnostica mediante biopsia un cáncer gástrico a una paciente de 62 años afiliada a ISAPRE. La paciente decide seguir atendiéndose de forma particular con otro cirujano fuera de la red de su ISAPRE. ¿Cuál era la obligación legal ineludible del médico que confirmó el diagnóstico?',
+        options: [
+          'Ninguna, porque el GES solo aplica si el paciente pide activarlo primero.',
+          'Notificar por escrito mediante la Constancia de Información al Paciente GES (IPG) al momento del diagnóstico, independiente de si el paciente decide usarla o atenderse particular.',
+          'Derivarla obligatoriamente a un CESFAM porque las ISAPRES no cubren GES.',
+          'Notificar de inmediato a la SEREMI como ENO de declaración inmediata.'
+        ],
+        correct: 1,
+        explain: 'La Ley N° 19.966 obliga a TODO prestador (público o privado) a notificar por escrito al paciente/representante mediante la Constancia IPG al diagnosticar una patología GES. Luego el paciente decide libremente si activa GES en su red cerrada o renuncia a él.',
+        errEscenario: 'Diagnostico de cancer gastrico en consulta privada a afiliada ISAPRE',
+        errPerla: 'Notificacion GES (Constancia IPG) es deber legal obligatorio en consulta publica y privada; omitirla es sancionado por SuperSalud'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Un paciente afiliado a FONASA Tramo A sufre un politraumatismo grave en vía pública y es llevado por ambulancia a la clínica privada más cercana. El servicio de urgencia de la clínica exige un cheque en garantía de 3 millones de pesos antes de ingresarlo a pabellón. ¿Qué normativa se está vulnerando y hasta cuándo obliga dicha ley?',
+        options: [
+          'Ley Ricarte Soto; obliga a cubrir gratis toda la hospitalización hasta el alta domiciliaria.',
+          'Ley de Urgencia (Ley N° 19.650); prohíbe exigir cheque o garantía financiera y obliga a otorgar atención inmediata hasta lograr la estabilización clínica del paciente.',
+          'Ley N° 16.744; obliga a la clínica a cobrar a la Mutualidad más cercana.',
+          'Ley N° 20.584; obliga al paciente a firmar pagaré antes de ser estabilizado.'
+        ],
+        correct: 1,
+        explain: 'La Ley de Urgencia (19.650) prohíbe condicionar la atención de urgencia vital o riesgo de secuela grave a cheques, pagarés o dinero previo en establecimientos públicos o privados, rigiendo hasta que el paciente se encuentra estabilizado.',
+        errEscenario: 'Clinica privada exige cheque en garantia ante politrauma grave FONASA A',
+        errPerla: 'Ley de Urgencia (19.650): prohibido cheque en garantia en urgencia vital; rige hasta la ESTABILIZACION clinica'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un niño de 13 años con depresión grave refractaria e intento suicida reciente requiere hospitalización psiquiátrica urgente. A la luz del Decreto GES vigente desde diciembre de 2025 (90 problemas de salud), ¿cuál afirmación es correcta?',
+        options: [
+          'No tiene cobertura GES porque la Depresión GES N° 34 solo cubre desde los 15 años.',
+          'Tiene cobertura garantizada por el nuevo GES N° 89 (hospitalización para personas menores de 15 años con depresión grave refractaria o psicótica con riesgo suicida).',
+          'Solo está cubierto por Ley Ricarte Soto si es FONASA Tramo A.',
+          'Requiere orden de un juez de familia para ingresar a GES.'
+        ],
+        correct: 1,
+        explain: 'El Decreto GES vigente desde diciembre de 2025 amplió la lista a 90 problemas de salud incorporando: GES 88 (cirrosis post-alta), GES 89 (hospitalización depresión grave refractaria/psicótica con riesgo suicida <15 años) y GES 90 (cesación tabaco ≥25 años).',
+        errEscenario: 'Adolescente 13a con depresion grave e intento suicida que requiere hospitalizacion bajo Decreto GES 90',
+        errPerla: 'GES 90 problemas (dic 2025): 88 cirrosis post-alta, 89 hospitalizacion depresion grave <15a, 90 cesacion tabaco >=25a'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Un paciente de 45 años es trasladado inconsciente a un servicio de urgencia con hemoperitoneo masivo por rotura esplénica y shock hemorrágico. No trae acompañantes ni familiares localizables. El cirujano indica laparotomía de urgencia inmediata. Según la Ley N° 20.584, ¿cómo debe proceder respecto al consentimiento informado?',
+        options: [
+          'Esperar obligatoriamente a localizar a un familiar para obtener firma antes de operar.',
+          'Solicitar autorización telefónica a la SEREMI de Salud.',
+          'Proceder a la cirugía de inmediato registrando en ficha la condición de urgencia vital sin representante disponible, ya que constituye una excepción legal expresa al consentimiento informado.',
+          'Transferir al paciente a otro hospital con comité de ética de turno.'
+        ],
+        correct: 2,
+        explain: 'La Ley N° 20.584 contempla 3 excepciones expresas al consentimiento informado: (1) riesgo para la salud pública, (2) urgencia vital en que la demora ponga en peligro la vida o cause secuela grave sin representante disponible, y (3) incapacidad del paciente sin tutor localizable.',
+        errEscenario: 'Shock hemorragico inconsciente sin familiares: excepcion legal al consentimiento informado Ley 20.584',
+        errPerla: 'Ley 20.584 excepciones consentimiento informado: urgencia vital sin representante, riesgo salud publica o incapacidad sin tutor'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Salud Publica" --subtema "SP-02 Sistema de Salud Chileno y Leyes" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio SP-02" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "SP-02";
+  var SHEET_TITLE = "Sistema de salud chileno y leyes sanitarias";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

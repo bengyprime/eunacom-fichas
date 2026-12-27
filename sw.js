@@ -1,4 +1,4 @@
-const CACHE_NAME = "eunacom-fichas-v2-4f5dccbf";
+const CACHE_NAME = "eunacom-fichas-v2-b2dd98a1";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -216,7 +216,11 @@ const PRECACHE_URLS = [
   "./Malformaciones%20congenitas%20frecuentes.html",
   "./Mantencion%20Neurologia%20Urgente%20EUNACOM.html",
   "./Mantencion%20Psiquiatria%20Trampas%20EUNACOM.html",
-  "./Mantencion%20Salud%20Publica%20y%20Ley%2021746.html"
+  "./Mantencion%20Salud%20Publica%20y%20Ley%2021746.html",
+  "./Licencias%20medicas%20y%20Ley%2021746.html",
+  "./Sistema%20de%20salud%20chileno%20y%20leyes%20sanitarias.html",
+  "./Vigilancia%20epidemiologica%20ENO%20DS%207%20y%20brotes.html",
+  "./Pruebas%20diagnosticas%20tamizaje%20y%20MBE.html"
 ];
 
 self.addEventListener('install', event => {

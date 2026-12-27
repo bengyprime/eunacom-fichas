@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="SP-04" />
+  <meta name="eunacom-area" content="Salud Pública" />
+  <meta name="eunacom-folder" content="Salud Pública" />
+  <meta name="eunacom-subtitle" content="Tabla 2×2 · SNOUT/SPIN · VPP/VPN vs Prevalencia · LR+/LR− y Bayes · Curva ROC · Tamizaje (Wilson-Jungner) · Sesgos Screening · RR/RRA/RRR/NNT" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>SP-04 · Pruebas Diagnósticas, Tamizaje y MBE — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">SP-04 · Imp 6</span>
+            <h1>Pruebas Diagnósticas, Tamizaje y MBE</h1>
+            <span class="pill pill-round tint-success txt-success">Calculadora 2×2 &amp; NNT</span>
+          </div>
+          <div class="subtitle">Sensibilidad/Especificidad · VPP/VPN vs Prevalencia · Likelihood Ratios (Bayes) · Curva ROC · Wilson-Jungner · NNT/RRR/RRA</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">Clínica/MBE</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 2×2, S/E, VPP y LR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 ROC, Serie/Paralelo y Screening</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 MBE Terapéutica (NNT/IC)</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Calculadora 2×2 + NNT</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ Trampas MBE / EUNACOM</button>
+        <button type="button" data-tab="tab-quiz" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto ganador EUNACOM:</strong> Casi todos los exámenes incluyen 2–3 preguntas de tabla 2×2, efecto de la prevalencia sobre VPP/VPN, selección de test de tamizaje vs confirmación, sesgos de screening o cálculo de <strong>NNT</strong>. Domina la regla de oro: <strong>Sensibilidad, Especificidad, LR+ y LR− son propiedades intrínsecas</strong> (NO dependen de la prevalencia), mientras <strong>VPP y VPN SÍ cambian con la prevalencia</strong>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y fórmulas de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Tamizaje (Descartar si −)</div>
+            <div class="stat-val txt-primary"><span class="cloze">Alta S (SNOUT)</span></div>
+            <div class="txt-xs txt-muted">S = VP / (VP + FN)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Confirmación (Confirmar si +)</div>
+            <div class="stat-val txt-success"><span class="cloze">Alta E (SPIN)</span></div>
+            <div class="txt-xs txt-muted">E = VN / (VN + FP)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Si SUBE la prevalencia</div>
+            <div class="stat-val txt-warning"><span class="cloze">↑ VPP · ↓ VPN</span></div>
+            <div class="txt-xs txt-muted">S, E, LR+ y LR− <span class="cloze">NO cambian</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Likelihood Ratios (LR)</div>
+            <div class="stat-val txt-primary">LR+ <span class="cloze">&gt;10</span> · LR− <span class="cloze">&lt;0,1</span></div>
+            <div class="txt-xs txt-muted">Generan cambio diagnóstico grande</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Fórmula Exacta NNT</div>
+            <div class="stat-val txt-success"><span class="cloze">NNT = 1 / RRA</span></div>
+            <div class="txt-xs txt-muted">RRA = R₀ − R₁ (en proporción)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Valor Nulo en IC 95%</div>
+            <div class="stat-val txt-error">RR/OR: <span class="cloze">1</span> · RRA: <span class="cloze">0</span></div>
+            <div class="txt-xs txt-muted">Si lo cruza → NO significativo</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Test en Serie vs Paralelo</div>
+            <div class="stat-val txt-primary">Serie <span class="cloze">↑E</span> · Paralelo <span class="cloze">↑S</span></div>
+            <div class="txt-xs txt-muted">Serie = ambos + · Paralelo = ≥1 +</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Curva ROC (AUC)</div>
+            <div class="stat-val txt-warning"><span class="cloze">0,5</span> azar · <span class="cloze">1,0</span> ideal</div>
+            <div class="txt-xs txt-muted">Eje Y: S · Eje X: <span class="cloze">1 − E</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo en 5 pasos para resolver cualquier pregunta MBE en &lt;60 s</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Arma la tabla 2×2 sin equivocar columnas:</strong> Columnas = <strong>Enfermedad (Gold Standard: SÍ / NO)</strong>; Filas = <strong>Test (+ / −)</strong>. Así <code>a=VP, b=FP, c=FN, d=VN</code>.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Lee por columna (S y E) o por fila (VPP y VPN):</strong> <code>S = a/(a+c)</code> · <code>E = d/(b+d)</code> · <code>VPP = a/(a+b)</code> · <code>VPN = d/(c+d)</code>.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Aplica Bayes con LR si te dan probabilidad pre-test:</strong> <code>Odds pre = P/(1−P)</code> → <code>Odds post = Odds pre × LR</code> → <code>P post = Odds post / (1 + Odds post)</code>.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Para NNT usa SIEMPRE riesgos absolutos (proporción):</strong> Si riesgo baja de 20% a 15% → <code>RRA = 0,20 − 0,15 = 0,05</code> → <code>NNT = 1 / 0,05 = 20</code> (nunca usar RRR = 25%!).</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Revisa IC 95% antes de celebrar:</strong> Para razones (RR, OR, HR) el valor nulo es <strong>1</strong>; para diferencias (RRA, diferencia de medias) es <strong>0</strong>. Si el IC incluye el nulo → <em>p</em> ≥ 0,05.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Baja prevalencia = VPP sorprendentemente bajo:</strong> Incluso un test con S 99% y E 95% en una enfermedad de prevalencia 1% tiene VPP &lt;17% (mayoría de positivos son falsos positivos!).</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Sesgo de tiempo de adelanto (Lead-Time):</strong> El tamizaje adelanta el diagnóstico y aparenta mayor sobrevida desde el diagnóstico, pero el paciente muere en la misma fecha → la única métrica inmune es <strong>mortalidad específica en un ECA</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Bajar el punto de corte de un test cuantitativo:</strong> Aumenta los positivos totales → <strong>↑ Sensibilidad (menos FN)</strong> pero <strong>↓ Especificidad (más FP)</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Confundir RRR con RRA:</strong> La industria suele publicitar RRR (ej. "reduce 50% el riesgo") cuando R₀ pasa de 0,2% a 0,1% (RRA = 0,1% → <strong>NNT = 1.000</strong>!).</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Anatomía de la Tabla 2×2 y Métricas Diagnósticas</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Métrica</th><th>Fórmula Exacta</th><th>¿Depende de Prevalencia?</th><th>Uso Clínico Principal</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Sensibilidad (S)</strong></td><td class="mono">VP / (VP + FN)</td><td><strong>NO</strong></td><td>Tamizaje y descarte (<strong>SNOUT</strong>: test muy sensible negativo descarta).</td></tr>
+              <tr><td><strong>Especificidad (E)</strong></td><td class="mono">VN / (VN + FP)</td><td><strong>NO</strong></td><td>Confirmación (<strong>SPIN</strong>: test muy específico positivo confirma).</td></tr>
+              <tr><td><strong>VPP</strong></td><td class="mono">VP / (VP + FP)</td><td><strong>SÍ (↑ con ↑ prev)</strong></td><td>Probabilidad de estar enfermo dado que el test resultó positivo.</td></tr>
+              <tr><td><strong>VPN</strong></td><td class="mono">VN / (VN + FN)</td><td><strong>SÍ (↓ con ↑ prev)</strong></td><td>Probabilidad de estar sano dado que el test resultó negativo.</td></tr>
+              <tr><td><strong>LR+</strong></td><td class="mono">S / (1 − E)</td><td><strong>NO</strong></td><td>&gt;10 confirma fuertemente · 5–10 moderado · 2–5 pequeño · 1 inútil.</td></tr>
+              <tr><td><strong>LR−</strong></td><td class="mono">(1 − S) / E</td><td><strong>NO</strong></td><td>&lt;0,1 descarta fuertemente · 0,1–0,2 moderado · 0,2–0,5 pequeño · 1 inútil.</td></tr>
+              <tr><td><strong>Índice Kappa (κ)</strong></td><td class="mono">(Po − Pe) / (1 − Pe)</td><td>Sí (paradoja prevalencia)</td><td>Mide <strong>concordancia inter/intra-observador</strong> descontando el azar (&gt;0,8 casi perfecta; 0,61–0,8 sustancial).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Curva ROC, Punto de Corte y Pruebas Múltiples</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Curva ROC y Trade-off S / E</div>
+            <ul>
+              <li>Grafica <strong>Sensibilidad (Y)</strong> vs <strong>1 − Especificidad / tasa de FP (X)</strong> para cada punto de corte.</li>
+              <li><strong>Mejor punto de corte balanceado:</strong> Esquina superior izquierda (máximo índice de Youden = <code>S + E − 1</code>).</li>
+              <li><strong>Si bajas el umbral diagnóstico</strong> (ej. cortar glicemia más baja): <strong>↑ S y ↑ VPN</strong>, pero <strong>↓ E y ↓ VPP</strong>.</li>
+              <li><strong>Si subes el umbral</strong>: <strong>↑ E y ↑ VPP</strong>, pero <strong>↓ S y ↓ VPN</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Pruebas en Serie vs en Paralelo</div>
+            <ul>
+              <li><strong>En SERIE</strong> (se hace Test 2 solo si Test 1 es +; ambos deben ser +): <strong>↑ Especificidad y ↑ VPP</strong> (ej. ELISA VIH → confirmación ISP). Menor sensibilidad neta.</li>
+              <li><strong>En PARALELO</strong> (se hacen ambos simultáneos; basta ≥1 +): <strong>↑ Sensibilidad y ↑ VPN</strong> (ej. urgencia para no perder diagnósticos letales). Menor especificidad neta.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Criterios de Wilson y Jungner (OMS) y Sesgos de Tamizaje</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Cuándo implementar un Screening Poblacional</div>
+            <ul>
+              <li>Problema de salud importante (alta carga/gravedad).</li>
+              <li><strong>Fase latente/asintomática reconocible</strong> con historia natural conocida.</li>
+              <li><strong>Test seguro, aceptable, válido (alta S) y barato</strong>.</li>
+              <li><strong>Tratamiento precoz disponible y más efectivo</strong> que tratar cuando aparecen síntomas (ej. PAP/VPH, mamografía, tamizaje neonatal NT 251).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Los 3 Sesgos Clásicos del Tamizaje</div>
+            <ul>
+              <li><strong>Lead-Time (adelanto diagnóstico):</strong> Detecta antes la enfermedad y parece aumentar la sobrevida a 5 años sin retrasar la muerte.</li>
+              <li><strong>Length-Time (duración):</strong> El screening atrapa tumores de crecimiento lento (fase preclínica larga = mejor pronóstico); los agresivos dan síntomas entre controles.</li>
+              <li><strong>Sobrediagnóstico:</strong> Detecta lesiones indolentes que jamás habrían causado síntomas ni muerte (ej. ciertos cánceres de tiroides/próstata → prevención cuaternaria).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">Medidas de Eficacia y Seguridad Terapéutica (ECA)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Medida</th><th>Fórmula</th><th>Ejemplo (R₀ = 20%, R₁ = 12%)</th><th>Interpretación Clínica</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Riesgo Relativo (RR)</strong></td><td class="mono">R₁ / R₀</td><td class="mono">0,12 / 0,20 = 0,60</td><td>El tratamiento reduce el riesgo al 60% del control (factor protector).</td></tr>
+              <tr><td><strong>RRR (Reducción Relativa)</strong></td><td class="mono">(R₀ − R₁) / R₀ = 1 − RR</td><td class="mono">(0,20 − 0,12) / 0,20 = 40%</td><td>Reducción relativa del 40% (no refleja el riesgo basal).</td></tr>
+              <tr><td><strong>RRA (Reducción Absoluta)</strong></td><td class="mono">R₀ − R₁</td><td class="mono">0,20 − 0,12 = 0,08 (8%)</td><td>Se evitan 8 eventos por cada 100 pacientes tratados.</td></tr>
+              <tr><td><strong>NNT</strong></td><td class="mono">1 / RRA</td><td class="mono">1 / 0,08 = 12,5 → 13</td><td>Hay que tratar a <strong>13 pacientes</strong> para evitar 1 evento (redondear hacia arriba).</td></tr>
+              <tr><td><strong>NNH (Daño)</strong></td><td class="mono">1 / ARA (R₁ − R₀)</td><td class="mono">Si RAM sube 1%→3%: 1/0,02 = 50</td><td>Cada 50 pacientes tratados se produce 1 evento adverso adicional.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧮 Calculadora 2×2 + Teorema de Bayes en Vivo</div>
+        <div class="grid grid-4 txt-xs">
+          <div><label class="fw-semi">VP (Enfermo, Test +)</label><input type="number" id="cVP" min="0" value="90" /></div>
+          <div><label class="fw-semi">FP (Sano, Test +)</label><input type="number" id="cFP" min="0" value="45" /></div>
+          <div><label class="fw-semi">FN (Enfermo, Test −)</label><input type="number" id="cFN" min="0" value="10" /></div>
+          <div><label class="fw-semi">VN (Sano, Test −)</label><input type="number" id="cVN" min="0" value="855" /></div>
+        </div>
+        <div id="out2x2" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">💊 Calculadora de Impacto Terapéutico (RR · RRR · RRA · NNT)</div>
+        <div class="grid grid-2 txt-xs">
+          <div><label class="fw-semi">Riesgo en Grupo Control R₀ (%)</label><input type="number" id="cR0" min="0" max="100" step="0.5" value="20" /></div>
+          <div><label class="fw-semi">Riesgo en Grupo Intervención R₁ (%)</label><input type="number" id="cR1" min="0" max="100" step="0.5" value="12" /></div>
+        </div>
+        <div id="outNnt" class="box-tint tint-success stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Crítico: Trampas Frecuentes vs Regla Exacta MBE / EUNACOM</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concepto</th><th class="only-uc">Error / Trampa Habitual</th><th class="only-eunacom">Regla Exacta MBE / EUNACOM</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Efecto de la Prevalencia</strong></td><td class="only-uc">Pensar que al bajar la prevalencia disminuye la sensibilidad del test.</td><td class="only-eunacom">S, E, LR+ y LR− son <strong>invariables</strong>; bajar la prevalencia <strong>baja el VPP</strong> y <strong>sube el VPN</strong>.</td></tr>
+              <tr><td><strong>Cálculo de NNT</strong></td><td class="only-uc">Calcular 1 / RRR (sobreestima dramáticamente el beneficio).</td><td class="only-eunacom">Siempre <strong>NNT = 1 / RRA</strong> (en proporción decimal, redondeado al entero superior).</td></tr>
+              <tr><td><strong>Evaluación de Screening</strong></td><td class="only-uc">Comparar sobrevida a 5 años desde el diagnóstico entre tamizados y no tamizados.</td><td class="only-eunacom">Sufre sesgos <strong>lead-time y length-time</strong>; el único desenlace válido es <strong>mortalidad específica en un ECA</strong>.</td></tr>
+              <tr><td><strong>Significancia en IC 95%</strong></td><td class="only-uc">Aplicar el valor nulo "0" al Riesgo Relativo o al Odds Ratio.</td><td class="only-eunacom">Razones (RR, OR, HR) tienen nulo = <strong>1</strong>; diferencias (RRA, medias) tienen nulo = <strong>0</strong>.</td></tr>
+              <tr><td><strong>Test en Serie vs Paralelo</strong></td><td class="only-uc">Creer que pedir dos pruebas en serie aumenta la sensibilidad.</td><td class="only-eunacom"><strong>Serie ↑ Especificidad y ↑ VPP</strong> (↓ S); <strong>Paralelo ↑ Sensibilidad y ↑ VPN</strong> (↓ E).</td></tr>
+              <tr><td><strong>Confiabilidad vs Validez</strong></td><td class="only-uc">Confundir índice Kappa (concordancia) con sensibilidad/especificidad.</td><td class="only-eunacom"><strong>Kappa</strong> mide confiabilidad/reproducibilidad entre observadores; <strong>S/E</strong> miden validez frente al gold standard.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-quiz" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (SP-04 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function calc2x2() {
+      const vp = Math.max(0, Number(document.getElementById('cVP').value) || 0);
+      const fp = Math.max(0, Number(document.getElementById('cFP').value) || 0);
+      const fn = Math.max(0, Number(document.getElementById('cFN').value) || 0);
+      const vn = Math.max(0, Number(document.getElementById('cVN').value) || 0);
+      const tot = vp + fp + fn + vn;
+      const s = (vp + fn) ? vp / (vp + fn) : 0;
+      const e = (vn + fp) ? vn / (vn + fp) : 0;
+      const vpp = (vp + fp) ? vp / (vp + fp) : 0;
+      const vpn = (vn + fn) ? vn / (vn + fn) : 0;
+      const prev = tot ? (vp + fn) / tot : 0;
+      const lrp = (1 - e) > 0 ? s / (1 - e) : Infinity;
+      const lrn = e > 0 ? (1 - s) / e : Infinity;
+      document.getElementById('out2x2').innerHTML = `
+        <div class="grid grid-4">
+          <div><strong>Sensibilidad:</strong> ${(s * 100).toFixed(1)}%</div>
+          <div><strong>Especificidad:</strong> ${(e * 100).toFixed(1)}%</div>
+          <div><strong>VPP:</strong> ${(vpp * 100).toFixed(1)}%</div>
+          <div><strong>VPN:</strong> ${(vpn * 100).toFixed(1)}%</div>
+        </div>
+        <div><strong>Prevalencia muestra:</strong> ${(prev * 100).toFixed(1)}% · <strong>LR+:</strong> ${isFinite(lrp) ? lrp.toFixed(2) : '∞'} · <strong>LR−:</strong> ${isFinite(lrn) ? lrn.toFixed(3) : '∞'}</div>`;
+    }
+    ['cVP', 'cFP', 'cFN', 'cVN'].forEach(id => document.getElementById(id).addEventListener('input', calc2x2));
+    calc2x2();
+
+    function calcNnt() {
+      const r0 = Math.max(0, Math.min(100, Number(document.getElementById('cR0').value) || 0)) / 100;
+      const r1 = Math.max(0, Math.min(100, Number(document.getElementById('cR1').value) || 0)) / 100;
+      const rr = r0 > 0 ? r1 / r0 : 0;
+      const diff = r0 - r1;
+      const rrr = r0 > 0 ? (diff / r0) * 100 : 0;
+      const out = document.getElementById('outNnt');
+      if (diff > 0) {
+        const nnt = Math.ceil(1 / diff);
+        out.className = 'box-tint tint-success stack-sm txt-xs';
+        out.innerHTML = `<div><strong>RR = ${rr.toFixed(2)}</strong> · <strong>RRR = ${rrr.toFixed(1)}%</strong> · <strong>RRA = ${(diff * 100).toFixed(2)}%</strong> · <strong>NNT = ${nnt}</strong> (tratar ${nnt} pacientes para evitar 1 evento).</div>`;
+      } else if (diff < 0) {
+        const nnh = Math.ceil(1 / Math.abs(diff));
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div><strong>RR = ${rr.toFixed(2)}</strong> · <strong>Aumento Riesgo Absoluto = ${(Math.abs(diff) * 100).toFixed(2)}%</strong> · <strong>NNH = ${nnh}</strong> (daña a 1 por cada ${nnh} tratados).</div>`;
+      } else {
+        out.className = 'box-tint tint-primary stack-sm txt-xs';
+        out.innerHTML = '<div>Sin diferencia entre grupos (RR = 1,00 · RRA = 0%).</div>';
+      }
+    }
+    ['cR0', 'cR1'].forEach(id => document.getElementById(id).addEventListener('input', calcNnt));
+    calcNnt();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Un test rápido para enfermedad celíaca (S 90%, E 90%) se aplica primero en un policlínico de gastroenterología donde la prevalencia es 40%, y luego como tamizaje masivo en población escolar donde la prevalencia es 1%. ¿Qué ocurre con las métricas del test al pasar del policlínico a la población escolar?',
+        options: [
+          'Disminuyen la sensibilidad y la especificidad.',
+          'Disminuye el VPP y aumenta el VPN, mientras la sensibilidad, especificidad y LR se mantienen constantes.',
+          'Aumenta el VPP y disminuye el VPN.',
+          'Aumenta el LR+ y disminuye el LR−.'
+        ],
+        correct: 1,
+        explain: 'Al disminuir la prevalencia (de 40% a 1%), baja drásticamente el VPP (aumenta proporción de falsos positivos) y aumenta el VPN. Las propiedades intrínsecas (Sensibilidad, Especificidad, LR+ y LR−) NO cambian.',
+        errEscenario: 'Mismo test (S 90% E 90%) aplicado en prevalencia 40% vs 1%',
+        errPerla: 'Menor prevalencia -> baja VPP y sube VPN; Sensibilidad, Especificidad y LR son invariables'
+      },
+      {
+        id: 2, tag: 'LECTURA',
+        stem: 'En un ensayo clínico aleatorizado de un nuevo anticoagulante para prevención de ACV, la incidencia anual de ACV fue de 4% en el grupo placebo y de 2% en el grupo tratado (IC 95% del RR: 0,32–0,78). ¿Cuál es el Número Necesario a Tratar (NNT) por un año para prevenir 1 ACV?',
+        options: [
+          '2',
+          '20',
+          '50',
+          '500'
+        ],
+        correct: 2,
+        explain: 'R₀ = 0,04 y R₁ = 0,02 → RRA = 0,04 − 0,02 = 0,02 (2%). NNT = 1 / RRA = 1 / 0,02 = 50 pacientes. Trampa: 1/RRR (1/0,5 = 2) es incorrecto.',
+        errEscenario: 'ECA con riesgo control 4% vs tratado 2%: calculo de NNT',
+        errPerla: 'NNT = 1 / RRA (en proporcion): 4% - 2% = 0,02 -> NNT = 1/0,02 = 50 (nunca usar 1/RRR)'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Un país implementa un programa de tamizaje para cáncer de páncreas mediante un biomarcador sanguíneo. Un estudio observacional muestra que los pacientes diagnosticados por tamizaje sobreviven en promedio 18 meses desde el diagnóstico versus 9 meses en los diagnosticados por síntomas, pero la tasa de mortalidad anual poblacional por cáncer de páncreas no cambió. ¿Qué sesgo explica este fenómeno?',
+        options: [
+          'Sesgo de recuerdo (recall bias).',
+          'Sesgo de tiempo de adelanto diagnóstico (lead-time bias).',
+          'Sesgo de Berkson.',
+          'Falacia ecológica.'
+        ],
+        correct: 1,
+        explain: 'El sesgo de tiempo de adelanto (lead-time) ocurre cuando el tamizaje detecta la enfermedad antes en su evolución natural: la sobrevida medida desde el diagnóstico parece más larga sin que el paciente viva realmente más tiempo ni baje la mortalidad.',
+        errEscenario: 'Tamizaje aumenta sobrevida desde diagnostico sin reducir mortalidad poblacional',
+        errPerla: 'Lead-time bias: adelantar diagnostico aparenta mayor sobrevida sin posponer la muerte; evaluar screening siempre con mortalidad en ECA'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'Una prueba diagnóstica tiene Sensibilidad de 80% y Especificidad de 90%. ¿Cuál es su Razón de Verosimilitud Positiva (LR+) y cómo se interpreta?',
+        options: [
+          'LR+ = 0,89; prácticamente no modifica la probabilidad diagnóstica.',
+          'LR+ = 8,0; genera un aumento moderado-alto en la probabilidad post-test.',
+          'LR+ = 0,22; descarta la enfermedad.',
+          'LR+ = 9,0; solo sirve si la prevalencia es 50%.'
+        ],
+        correct: 1,
+        explain: 'LR+ = S / (1 − E) = 0,80 / (1 − 0,90) = 0,80 / 0,10 = 8,0. Un LR+ entre 5 y 10 genera un cambio moderado-importante hacia confirmar el diagnóstico, independiente de la prevalencia.',
+        errEscenario: 'Calculo de LR+ con S 80% y E 90%',
+        errPerla: 'LR+ = S / (1 - E) y LR- = (1 - S) / E; LR+ >10 confirma fuerte, 5-10 moderado; LR- <0,1 descarta fuerte'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un nuevo fármaco hipolipemiante obtiene en un ECA un Riesgo Relativo de eventos cardiovasculares de 0,85 con un IC 95% de 0,71 a 1,03 (p = 0,09). ¿Cuál es la interpretación bioestadística correcta?',
+        options: [
+          'Reduce significativamente en 15% los eventos cardiovasculares porque el RR es menor a 1.',
+          'No es estadísticamente significativo porque el IC 95% del RR incluye el valor nulo 1 (compatible con ausencia de efecto).',
+          'Es estadísticamente significativo porque el IC 95% no incluye el 0.',
+          'Demuestra equivalencia terapéutica definitiva.'
+        ],
+        correct: 1,
+        explain: 'En medidas de razón (RR, OR, HR), el valor de no efecto (nulo) es 1. Al incluir 1 el IC 95% (0,71–1,03), no se rechaza la hipótesis nula (p ≥ 0,05) y el resultado no es estadísticamente significativo.',
+        errEscenario: 'ECA con RR 0,85 e IC 95% 0,71-1,03',
+        errPerla: 'En RR, OR y HR el valor nulo es 1 (en RRA/diferencia medias es 0): si el IC 95% cruza 1 -> NO significativo'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Salud Publica" --subtema "SP-04 Pruebas Diagnosticas Tamizaje y MBE" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio SP-04" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "SP-04";
+  var SHEET_TITLE = "Pruebas diagnosticas tamizaje y MBE";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
