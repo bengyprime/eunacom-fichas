@@ -150,16 +150,16 @@ main.wrap {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
   background: var(--card);
   border-top: 1px solid var(--border);
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
   max-width: 100%;
   box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
 }
 .nav-btn {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 2px; border: none; background: transparent; color: var(--muted);
-  padding: 5px 4px; border-radius: 10px; font-size: 11px; font-weight: 700;
-  position: relative;
+  padding: 5px 2px; border-radius: 10px; font-size: 10.5px; font-weight: 700;
+  position: relative; white-space: nowrap;
 }
 .nav-btn .nav-ico { font-size: 19px; line-height: 1.1; }
 .nav-btn.active {
@@ -411,3 +411,28 @@ pre.export-box {
 footer.app-foot {
   text-align: center; font-size: 11px; color: var(--muted); margin-top: 22px;
 }
+
+/* Ojo Clínico (ECG + Rx de Tórax) */
+.visual-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 6px;
+}
+.visual-frame {
+  width: 100%; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border); background: #0b1120;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+.visual-frame-rx {
+  max-width: 480px; margin: 0 auto; background: #04060a;
+  border-color: #1e293b;
+}
+.visual-svg {
+  display: block; width: 100%; height: auto; user-select: none;
+}
+.rx-svg.rx-inverted {
+  filter: invert(0.92) contrast(1.08);
+}
+.visual-list {
+  margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5;
+}
+.visual-list li + li { margin-top: 4px; }

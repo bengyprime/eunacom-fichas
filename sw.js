@@ -1,10 +1,11 @@
-const CACHE_NAME = "eunacom-fichas-v2-8deff56c";
+const CACHE_NAME = "eunacom-fichas-v2-62c54792";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./bolsillo.js",
+  "./ojo_clinico.js",
   "./manifest.webmanifest",
   "./icon-180.png",
   "./icon-512.png",

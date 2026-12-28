@@ -45,7 +45,7 @@
   let SEARCH_READY = false;
 
   // Estado de navegación
-  let activeView = 'fichas'; // fichas | simulacro | bolsillo | progreso
+  let activeView = 'fichas'; // fichas | simulacro | ojo | bolsillo | progreso
   let fichasMode = 'folders'; // folders | all
   let fichasFilter = 'all';
   let currentFolder = null;
@@ -113,10 +113,11 @@
       if (!p.sheets) p.sheets = {};
       if (!p.cases) p.cases = {};
       if (!p.flash) p.flash = {};
+      if (!p.visual) p.visual = {};
       if (!p.activity) p.activity = {};
       return p;
     } catch (e) {
-      return { sheets: {}, cases: {}, flash: {}, activity: {} };
+      return { sheets: {}, cases: {}, flash: {}, visual: {}, activity: {} };
     }
   }
   function saveProg(p) {
@@ -212,6 +213,7 @@
   function saveNavHash(push) {
     let h = '';
     if (activeView === 'simulacro') h = '#v=simulacro';
+    else if (activeView === 'ojo') h = '#v=ojo';
     else if (activeView === 'bolsillo') h = '#v=bolsillo';
     else if (activeView === 'progreso') h = '#v=progreso';
     else if (fichasMode === 'all') h = '#todas';
@@ -233,6 +235,7 @@
       return;
     }
     if (raw === 'v=simulacro') { activeView = 'simulacro'; return; }
+    if (raw === 'v=ojo') { activeView = 'ojo'; return; }
     if (raw === 'v=bolsillo') { activeView = 'bolsillo'; return; }
     if (raw === 'v=progreso') { activeView = 'progreso'; return; }
     activeView = 'fichas';
@@ -254,6 +257,7 @@
     saveNavHash(push);
     if (view === 'fichas') renderFichas(false);
     else if (view === 'simulacro') renderSimulacro();
+    else if (view === 'ojo' && window.EunacomOjoClinico) window.EunacomOjoClinico.mount(document.getElementById('ojoRoot'), SHEETS);
     else if (view === 'bolsillo' && window.EunacomBolsillo) window.EunacomBolsillo.mount(document.getElementById('bolsilloRoot'), SHEETS);
     else if (view === 'progreso') renderProgreso();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1252,9 +1256,15 @@
       tagStats[t].c += v.correct || 0;
     });
 
+    const visualVals = Object.values(prog.visual || {});
+    const visualTotal = (window.EunacomOjoClinico && window.EunacomOjoClinico.getTotalCount) ? window.EunacomOjoClinico.getTotalCount() : 32;
+    const visualOk = visualVals.filter(v => v.lastCorrect === true).length;
+    const visualWrong = visualVals.filter(v => v.lastCorrect === false).length;
+
     // Generar texto exportable para Inbox_Hospital
     const todayStudied = SHEETS.filter(s => getSheetEntry(prog, s).updatedAt === today);
     const failedToday = CASES.filter(c => prog.cases[c.uid] && prog.cases[c.uid].lastCorrect === false && prog.cases[c.uid].lastAt === today);
+    const visualFailedToday = Object.entries(prog.visual || {}).filter(([, v]) => v.lastCorrect === false && v.lastAt === today);
     const inboxLines = [];
     if (todayStudied.length) {
       todayStudied.forEach(s => {
@@ -1267,8 +1277,13 @@
         inboxLines.push(`- Error ${c.code} (${c.tag}): ${c.errPerla || c.title}`);
       });
     }
+    if (visualFailedToday.length) {
+      visualFailedToday.forEach(([vid, v]) => {
+        inboxLines.push(`- Error Ojo Clínico ${vid} (${v.modality === 'ecg' ? 'ECG' : 'Rx'}): ${v.title}`);
+      });
+    }
     if (!inboxLines.length) {
-      inboxLines.push(`- Resumen PWA (${today}): ${mastered}/${SHEETS.length} fichas dominadas, ${review} en repaso, ${caseVals.length}/${CASES.length} casos vistos (${accPct}% acierto).`);
+      inboxLines.push(`- Resumen PWA (${today}): ${mastered}/${SHEETS.length} fichas dominadas, ${review} en repaso, ${caseVals.length}/${CASES.length} casos vistos (${accPct}% acierto), Ojo Clínico ${visualOk}/${visualTotal}.`);
     }
     const inboxText = inboxLines.join('\n');
 
@@ -1280,19 +1295,19 @@
           <div class="txt-xs txt-muted">${SHEETS.length ? Math.round((mastered / SHEETS.length) * 100) : 0}% cobertura</div>
         </div>
         <div class="stat-tile">
-          <div class="txt-xs txt-muted">🟡 En Repaso</div>
-          <div class="stat-val txt-warn">${review}</div>
-          <div class="txt-xs txt-muted">${pending} pendientes</div>
-        </div>
-        <div class="stat-tile">
           <div class="txt-xs txt-muted">🎯 Simulacro</div>
           <div class="stat-val txt-pri">${accPct}%</div>
           <div class="txt-xs txt-muted">${caseVals.length}/${CASES.length} casos</div>
         </div>
         <div class="stat-tile">
+          <div class="txt-xs txt-muted">🩻 Ojo Clínico</div>
+          <div class="stat-val txt-pri">${visualOk} / ${visualTotal}</div>
+          <div class="txt-xs txt-muted">${visualWrong ? visualWrong + ' por reforzar' : (visualVals.length + ' vistos')}</div>
+        </div>
+        <div class="stat-tile">
           <div class="txt-xs txt-muted">⏰ Repasos Hoy</div>
           <div class="stat-val ${dueSheets.length ? 'txt-err' : 'txt-ok'}">${dueSheets.length}</div>
-          <div class="txt-xs txt-muted">${upcomingSheets.length} próx. 7 días</div>
+          <div class="txt-xs txt-muted">${review} repaso · ${upcomingSheets.length} próx. 7d</div>
         </div>
       </div>
 
