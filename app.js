@@ -194,6 +194,18 @@
     try { localStorage.setItem('eunacom-theme', next); } catch (e) {}
   });
 
+  const btnMethod = document.getElementById('btnMethod');
+  if (btnMethod) {
+    btnMethod.addEventListener('click', () => {
+      if (!window.EunacomMetodo) return;
+      const impMap = { imp6: '6', imp5: '5', imp4: '4', imp3: '3' };
+      window.EunacomMetodo.open({
+        impact: impMap[fichasFilter] || '6',
+        insideSheet: false
+      });
+    });
+  }
+
   // Tip iOS Safari
   (function () {
     const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -341,9 +353,9 @@
       : (s.subfolder || s.area);
     const impBadge = s.impact >= 3 && s.impact <= 6
       ? `<span class="imp-tag imp-${s.impact}">Imp ${s.impact}</span>`
-      : '';
+      : `<span class="imp-tag imp-4">Proc</span>`;
     return `
-      <div class="sheet-card" data-skey="${escHtml(sheetKey(s))}" data-stitle="${escHtml(s.title)}">
+      <div class="sheet-card" data-skey="${escHtml(sheetKey(s))}" data-stitle="${escHtml(s.title)}" data-simp="${s.impact || 0}" data-sexig="${escHtml(s.exigencia || '')}">
         <a class="sheet-link" href="./${s.url}">
           <div class="card-top">
             <div class="card-badges">
@@ -361,7 +373,10 @@
             ${statusBadgeHtml(entry)}
             <span class="txt-xs txt-muted">${s.casesCount || 5} casos · ${s.clozes || 0} clozes</span>
           </div>
-          <button type="button" class="btn-sm" data-toggle-fav="1" title="Favorito">${entry.fav ? '⭐' : '☆'}</button>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <button type="button" class="btn-sm" data-open-method="1" title="Ver método de estudio para esta ficha">📖</button>
+            <button type="button" class="btn-sm" data-toggle-fav="1" title="Favorito">${entry.fav ? '⭐' : '☆'}</button>
+          </div>
         </div>
       </div>
     `;
@@ -376,6 +391,22 @@
         const st = cycleSheetStatus(card.dataset.skey, card.dataset.stitle);
         showToast(st.status === 'mastered' ? '🟢 Marcada Dominada (+10d/+30d)' : (st.status === 'review' ? '🟡 Marcada para Repasar (+3d)' : '⚪ Marcada Pendiente'));
         renderFichas(false);
+      });
+    });
+    root.querySelectorAll('[data-open-method]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const card = btn.closest('.sheet-card');
+        if (window.EunacomMetodo && card) {
+          window.EunacomMetodo.open({
+            code: card.dataset.skey,
+            title: card.dataset.stitle,
+            impact: card.dataset.simp,
+            exigencia: card.dataset.sexig,
+            insideSheet: false
+          });
+        }
       });
     });
     root.querySelectorAll('[data-toggle-fav]').forEach(btn => {
