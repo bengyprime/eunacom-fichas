@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="OFT-13" />
+  <meta name="eunacom-area" content="Oftalmología" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="Oftalmología" />
+  <meta name="eunacom-subtitle" content="Manual Oftalmología UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>OFT-13 · Glaucoma Crónico de Ángulo Abierto — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">OFT-13 · Imp 5</span>
+            <h1>Glaucoma Crónico de Ángulo Abierto (GPAA)</h1>
+            <span class="pill pill-round tint-primary txt-primary">NO es GES · Sospecha / Derivación / Seg Completo</span>
+          </div>
+          <div class="subtitle">Manual Oftalmología UC · Neuropatía óptica silente · Excavación papilar &gt;0,5 · Prostaglandinas vs Timolol · EUNACOM v3</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Papila y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Fármacos y Seg.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Terapéutico</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto de oro:</strong> El <strong>glaucoma crónico de ángulo abierto (GPAA)</strong> es la <span class="cloze">1ª causa de ceguera irreversible</span> en el mundo ("el ladrón silencioso de la visión"): neuropatía óptica progresiva indolora con pérdida del <strong>campo visual periférico</strong> (visión en túnel tardía) y <strong>excavación papilar aumentada</strong>. <strong>¡Una PIO normal NO descarta glaucoma!</strong> Primera línea farmacológica: <span class="cloze">análogos de prostaglandinas</span> (latanoprost).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y cortes de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">PIO Normal</div>
+            <div class="stat-val txt-primary"><span class="cloze">10–21 mmHg</span></div>
+            <div class="txt-xs txt-muted">PIO normal <span class="cloze">NO descarta</span> GPAA</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs txt-warning fw-semi">Excavación Sospechosa</div>
+            <div class="stat-val"><span class="cloze">Copa/Disco &gt;0,5</span></div>
+            <div class="txt-xs txt-muted">O asimetría entre ojos <span class="cloze">&gt;0,2</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Glaucoma Normotensivo</div>
+            <div class="stat-val txt-primary"><span class="cloze">20–30%</span></div>
+            <div class="txt-xs txt-muted">Daño papilar/CV con PIO ≤21</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs txt-success fw-semi">1ª Línea Farmacológica</div>
+            <div class="stat-val"><span class="cloze">Latanoprost</span></div>
+            <div class="txt-xs txt-muted">Prostaglandina 1 gota/noche (-30%)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Contraindicación Timolol</div>
+            <div class="stat-val"><span class="cloze">Asma / EPOC / BAV</span></div>
+            <div class="txt-xs txt-muted">Betabloqueador tiene absorción sist.</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Riesgo Familiar 1er Grado</div>
+            <div class="stat-val txt-warning"><span class="cloze">×4 a ×9</span></div>
+            <div class="txt-xs txt-muted">Tamizaje oftalmológico ≥<span class="cloze">40 años</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta Reducción PIO Inicial</div>
+            <div class="stat-val txt-primary"><span class="cloze">20–30%</span></div>
+            <div class="txt-xs txt-muted">Reduce progresión campimétrica</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">¿Está el GPAA en GES?</div>
+            <div class="stat-val"><span class="cloze">NO es GES</span></div>
+            <div class="txt-xs txt-muted">Trampa clásica (sí lo es UAPO/APS)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">5 Decisiones Rápidas del Médico General</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Sospecha en fondo de ojo de control:</strong> Busca <strong>excavación papilar &gt;0,5</strong>, <strong>asimetría copa/disco &gt;0,2</strong> o hemorragia en astilla peripapilar (Drance) — incluso si el paciente tiene AV 20/20 y PIO de 16 mmHg!</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Deriva al oftalmólogo para tríada confirmatoria:</strong> Tonometría Goldmann + paquimetría + gonioscopía (confirma ángulo abierto) + <span class="cloze">campo visual computarizado</span> + <span class="cloze">OCT de capa de fibras nerviosas</span>.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Conoce la 1ª línea y sus EA locales:</strong> <span class="cloze">Análogos de prostaglandinas</span> (latanoprost) aumentan drenaje uveoescleral → causan <strong>hiperpigmentación del iris, crecimiento de pestañas e hiperemia</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Pesquisa EA sistémicos peligrosos en APS:</strong> Si el paciente usa <span class="cloze">timolol</span> y aparece disnea/sibilancias (asma/EPOC) o bradicardia/síncope (BAV) → coordinar cambio de colirio con oftalmología y enseñar <strong>oclusión nasolagrimal</strong>!</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Seguimiento crónico APS:</strong> Refuerza <strong>adherencia de por vida</strong> (el daño ganado NO se recupera; el colirio solo frena la progresión), evita corticoides tópicos prolongados y recomienda chequeo a familiares ≥40 años.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("Trampas clásicas EUNACOM")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Descartar glaucoma con una tonometría normal:</strong> El diagnóstico de glaucoma es una <strong>neuropatía óptica estructural/funcional</strong>; 20–30% tienen <strong>glaucoma normotensivo</strong> (PIO ≤21 mmHg).</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Tratar hipertensión ocular aislada automáticamente en APS:</strong> PIO &gt;21 mmHg con papila y campo visual normales es <strong>Hipertensión Ocular (HTO)</strong>, no glaucoma; requiere estratificación de riesgo por especialista (paquimetría!).</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Prescribir o mantener timolol en paciente asmático/EPOC o con BAV:</strong> Los betabloqueadores oftálmicos se absorben por la mucosa nasal sin metabolismo de primer paso hepático → pueden gatillar <strong>crisis asmática fatal</strong> o bradicardia severa.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Creer que el GPAA está garantizado por GES:</strong> A diferencia de catarata (GES 25), DR (GES 53) y vicios refracción ≥65a (GES 29), el glaucoma crónico <strong>NO forma parte del listado GES</strong> (se atiende vía red UAPO/hospital).</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología Accionable: Dinámica del Humor Acuoso y Neuropatía</div>
+        <ul>
+          <li>El humor acuoso es producido por los <span class="cloze">procesos ciliares</span> → pasa de cámara posterior a cámara anterior por la pupila → drena por dos vías:
+            <br>• <strong>Vía trabecular (~80–90%):</strong> Malla trabecular → canal de Schlemm → venas epiesclerales (principal sitio de resistencia en GPAA!).
+            <br>• <strong>Vía uveoescleral (~10–20%):</strong> A través del músculo ciliar hacia espacio supracoroideo (vía potenciada por los <span class="cloze">análogos de prostaglandinas</span>!).</li>
+          <li>La combinación de estrés mecánico en la <strong>lámina cribosa</strong> e isquemia vascular provoca apoptosis progresiva de las <span class="cloze">células ganglionares retinianas</span> y sus axones → adelgazamiento del anillo neurorretiniano y pérdida irreversible del campo visual.</li>
+        </ul>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo: Modificables vs No Modificables</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">FR Principales que Obligan a Tamizaje Oftalmológico</div>
+            <ul>
+              <li><strong>PIO elevada (&gt;21 mmHg):</strong> <strong>ÚNICO factor de riesgo modificable comprobado</strong> sobre el cual actúa todo tratamiento actual.</li>
+              <li><strong>Antecedente familiar de 1er grado:</strong> Multiplica el riesgo ×4–9 (indicar control oftalmológico desde los <strong>40 años</strong>).</li>
+              <li><strong>Edad avanzada (&gt;60 años)</strong> y <strong>ascendencia africana/afrodescendiente</strong> (debut más precoz y agresivo).</li>
+              <li><strong>Córnea central delgada (<span class="cloze">paquimetría</span> baja):</strong> Subestima la PIO real medida y es FR independiente de progresión!</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">FR Adicionales y Causas Secundarias a Vigilar</div>
+            <ul>
+              <li><strong>Miopía</strong> (asociada a ángulo abierto; ojo: hipermetropía se asocia a ángulo cerrado!).</li>
+              <li><strong>Corticoides tópicos/sistémicos crónicos:</strong> Pueden inducir <span class="cloze">glaucoma corticoideo</span> (ángulo abierto) en "respondedores a esteroides".</li>
+              <li><strong>DM, HTA y sobre todo hipotensión nocturna / apnea del sueño</strong> (baja presión de perfusión ocular, clave en glaucoma normotensivo).</li>
+              <li><strong>Síndrome de pseudoexfoliación</strong> y <strong>dispersión pigmentaria</strong> (causas frecuentes de glaucoma secundario de ángulo abierto).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Clínica y Signos Papilares de Sospecha (Médico General)</div>
+        <ul>
+          <li><strong>Clínica:</strong> <strong>Asintomático en fases iniciales e intermedias</strong> (sin dolor, sin ojo rojo, sin pérdida de AV central). Cuando el paciente nota tropiezos o <span class="cloze">visión en túnel</span>, ya perdió &gt;50% de las fibras nerviosas!</li>
+          <li><strong>Papila glaucomatosa al fondo de ojo:</strong>
+            <br>• Relación <span class="cloze">copa/disco &gt; 0,5</span> (especialmente alargamiento vertical) o <strong>asimetría entre ambos ojos &gt; 0,2</strong>.
+            <br>• Pérdida de la <span class="cloze">regla ISNT</span> (en papila normal el grosor del anillo neurorretiniano es Inferior &gt; Superior &gt; Nasal &gt; Temporal; en glaucoma se adelgazan primero polos inferior y superior!).
+            <br>• <strong>Hemorragia en astilla del disco (Drance)</strong> (signo de progresión activa!), desplazamiento nasal de vasos y atrofia peripapilar.</li>
+        </ul>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Estudio Confirmatorio (Especialista) y Diferenciales</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Examen</th><th>Qué Evalúa</th><th>Perla / Trampa</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Tonometría de Goldmann</strong></td><td>Estándar oro de medición de PIO (normal 10–21 mmHg)</td><td>Debe interpretarse junto a <span class="cloze">paquimetría</span> (córnea delgada infraestima PIO).</td></tr>
+              <tr><td><strong>Gonioscopía</strong></td><td>Visualización directa del ángulo iridocorneal</td><td><strong>Obligatoria</strong> para diferenciar ángulo abierto (GPAA) vs ángulo cerrado crónico!</td></tr>
+              <tr><td><strong>Campo Visual Computarizado</strong></td><td>Daño funcional glaucomatoso reproducible</td><td>Defectos típicos: <span class="cloze">escalón nasal</span> y <strong>escotoma arciforme de Bjerrum</strong> (respeta centro al inicio).</td></tr>
+              <tr><td><strong>OCT de Papila (CFNR)</strong></td><td>Espesor de capa de fibras nerviosas retinianas</td><td>Detecta daño <strong>preperimétrico</strong> (antes de que se altere el campo visual!).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="subcard txt-xs">
+          <strong>Diferenciación rápida de 3 conceptos:</strong> (1) <strong>Hipertensión ocular (HTO)</strong> = PIO &gt;21 + papila y CV normales. (2) <strong>GPAA clásico</strong> = PIO &gt;21 + daño papilar/CV + ángulo abierto. (3) <strong>Glaucoma normotensivo</strong> = PIO ≤21 + daño papilar/CV progresivo + ángulo abierto.
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Farmacología Antiglaucomatosa (Pregunta Frecuente EUNACOM)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Familia y Fármaco</th><th>Mecanismo</th><th>Posología / Eficacia</th><th>Efectos Adversos y Contraindicaciones Clave</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Análogos Prostaglandinas</strong><br>(<span class="cloze">Latanoprost</span>, travoprost, bimatoprost)</td><td>↑ drenaje <span class="cloze">uveoescleral</span></td><td><strong>1ª LÍNEA</strong> · 1 gota/noche (↓ PIO 25–33%)</td><td>EA locales: <strong>hiperpigmentación del iris</strong>, <strong>crecimiento de pestañas</strong>, oscurecimiento periocular, hiperemia; precaución en uveítis/edema macular.</td></tr>
+              <tr><td><strong>Betabloqueadores</strong><br>(<span class="cloze">Timolol 0,5%</span>, betaxolol)</td><td>↓ producción humor acuoso</td><td>1 gota c/12 h (↓ PIO 20–25%)</td><td><strong>CONTRAINDICADO: Asma, EPOC, bradicardia, BAV 2°/3°, ICC descompensada</strong>. Mínimos EA locales.</td></tr>
+              <tr><td><strong>Inhib. Anhidrasa Carbónica</strong><br>(<span class="cloze">Dorzolamida</span>, brinzolamida)</td><td>↓ producción humor acuoso</td><td>1 gota c/8–12 h (↓ PIO 15–20%)</td><td>Sabor metálico, ardor ocular; precaución en <strong>alergia severa a sulfas</strong> o disfunción endotelial corneal.</td></tr>
+              <tr><td><strong>Agonistas Alfa-2</strong><br>(<span class="cloze">Brimonidina</span>)</td><td>↓ producción y ↑ flujo uveoescleral</td><td>1 gota c/8–12 h (↓ PIO 20–25%)</td><td>Alergia folicular conjuntival frecuente, boca seca, somnolencia. <strong>CONTRAINDICADO en niños &lt;2 años</strong> (depresión SNC/apnea!).</td></tr>
+              <tr><td><strong>Mióticos / Colinérgicos</strong><br>(Pilocarpina)</td><td>↑ flujo trabecular (contrae m. ciliar)</td><td>En desuso en GPAA (c/6 h)</td><td>Miosis (mala visión nocturna), espasmo acomodativo/cefalea, riesgo de DR. (Reservado para glaucoma agudo).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Láser, Cirugía y Seguimiento en APS (Nivel Seg: Completo)</div>
+        <ul>
+          <li><strong>Láser 1ª línea / adyuvante:</strong> <span class="cloze">Trabeculoplastía láser selectiva (SLT)</span> mejora el drenaje trabecular y reduce dependencia de gotas (opción 1ª línea moderna en estudio LiGHT!).</li>
+          <li><strong>Cirugía filtrante (si progresión pese a terapia médica máxima o intolerancia):</strong> <span class="cloze">Trabeculectomía</span> (fístula subconjuntival con ampolla filtrante), válvulas de drenaje o MIGS.</li>
+          <li><strong>Seguimiento y educación del médico general:</strong>
+            <br>• Reforzar <strong>adherencia diaria crónica</strong> (principal causa de ceguera en GPAA diagnosticado!).
+            <br>• Enseñar <strong>técnica correcta</strong>: 1 gota en fondo de saco inferior + <strong>oclusión del punto lagrimal por 1–2 min</strong> (reduce absorción sistémica hasta 60% y aumenta absorción ocular) + esperar 5 min entre dos colirios distintos.
+            <br>• Vigilar broncoespasmo/bradicardia en usuarios de timolol y <strong>evitar corticoides tópicos</strong> sin control oftalmológico.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Interactivo: Sospecha Papilar y Selección de Colirio en GPAA</div>
+        <div class="txt-xs">
+          <label class="fw-semi" for="sCase">Selecciona el perfil clínico del paciente:</label>
+          <select id="sCase">
+            <option value="sano_gpaa">Paciente 62a recién diagnosticado con GPAA, sin comorbilidades pulmonares ni cardíacas</option>
+            <option value="asma_tim">Paciente 66a con GPAA y asma bronquial / EPOC que consulta con indicación de timolol</option>
+            <option value="normo">Paciente 70a con PIO 16 mmHg en ambos ojos, pero excavación papilar 0,75 y escalón nasal en CV</option>
+            <option value="hto">Paciente 55a con PIO 24 mmHg bilateral, córnea gruesa (600 µm), papila 0,2 y CV/OCT normales</option>
+            <option value="latano_ea">Usuaria de latanoprost hace 8 meses nota sus pestañas más largas y el iris ligeramente más café</option>
+            <option value="uveitis_gl">Paciente con glaucoma secundario a uveítis anterior recurrente y antecedente de edema macular</option>
+          </select>
+        </div>
+        <div id="sOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste UC / Guías Modernas vs EUNACOM / APS Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tema</th><th class="only-uc">Criterio UC / Guías Internacionales</th><th class="only-eunacom">Criterio EUNACOM / APS Chile</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Primera línea en GPAA recién diagnosticado</strong></td><td class="only-uc"><strong>Análogos de prostaglandinas</strong> (latanoprost) o <strong>SLT (trabeculoplastía láser selectiva)</strong> de entrada (ensayo LiGHT).</td><td class="only-eunacom">Fármaco de 1ª línea clásico en examen: <strong>análogos de prostaglandinas (latanoprost)</strong> 1 gota/noche (↑ drenaje uveoescleral).</td></tr>
+              <tr><td><strong>Valor de la PIO en el diagnóstico</strong></td><td class="only-uc">Se evalúa siempre ajustada a <strong>paquimetría</strong> y se busca curva de presión diurna; PIO es FR, no criterio diagnóstico.</td><td class="only-eunacom">Perla clave: <strong>una PIO normal (≤21 mmHg) NO descarta glaucoma</strong> (glaucoma normotensivo); sospechar por <strong>excavación &gt;0,5 o asimetría &gt;0,2</strong>.</td></tr>
+              <tr><td><strong>Cobertura previsional GES en Chile</strong></td><td class="only-uc">Seguimiento crónico en UAPO / CDT / oftalmología con controles semestrales de PIO, OCT y campo visual.</td><td class="only-eunacom">El GPAA <strong>NO es patología GES</strong> en Chile (no confundir con Catarata GES 25 o Vicios Refracción ≥65a GES 29).</td></tr>
+              <tr><td><strong>Rol del Timolol tópico</strong></td><td class="only-uc">2ª línea o terapia combinada fija (ej. dorzolamida-timolol), siempre verificando auscultación/ECG previo y oclusión lagrimal.</td><td class="only-eunacom">Trampa de farmacología: <strong>timolol está contraindicado en asma, EPOC, bradicardia y bloqueo AV</strong> por absorción sistémica.</td></tr>
+              <tr><td><strong>Efectos adversos de Prostaglandinas</strong></td><td class="only-uc">Educar previamente sobre cambios cosméticos (iris, pestañas, grasa periorbitaria) y evitar en edema macular/uveítis activa.</td><td class="only-eunacom">EA clásicos preguntados de latanoprost: <strong>hiperpigmentación del iris</strong> (permanente) e <strong>hipertricosis de pestañas</strong> (reversible).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (OFT-13 · Imp 5)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const SCENARIOS = {
+      sano_gpaa: { tone: 'tint-success', title: '1ª LÍNEA: Análogo de Prostaglandinas (Latanoprost 1 gota/noche) o SLT', body: 'Mayor eficacia hipotensora (↓ PIO 25–33% por aumento del drenaje <strong>uveoescleral</strong>), posología cómoda nocturna y mínimos efectos sistémicos. Educar sobre posibles cambios cosméticos locales (iris/pestañas) y oclusión lagrimal.' },
+      asma_tim: { tone: 'tint-error', title: '¡CONTRAINDICACIÓN ABSOLUTA DE TIMOLOL! — Cambiar a Prostaglandina / IAC', body: 'El timolol tópico se absorbe por vía nasolagrimal y puede desencadenar <strong>broncoespasmo grave en asma/EPOC</strong> (y bradicardia/BAV en cardiópatas). Preferir <strong>latanoprost</strong> (1ª línea) o <strong>dorzolamida / brimonidina</strong>.' },
+      normo: { tone: 'tint-warning', title: 'GLAUCOMA NORMOTENSIVO — Confirmado pese a PIO Normal (16 mmHg)', body: 'Una PIO ≤21 mmHg <strong>NO descarta glaucoma</strong>. La excavación 0,75 y el escalón nasal confirman neuropatía glaucomatosa: igualmente requiere <strong>bajar la PIO basal en 20–30%</strong> (prostaglandina) y estudiar hipotensión nocturna / SAHOS.' },
+      hto: { tone: 'tint-primary', title: 'HIPERTENSIÓN OCULAR AISLADA (NO es Glaucoma aún)', body: 'PIO elevada sin daño papilar ni campimétrico, además con córnea gruesa que sobreestima la tonometría. <strong>No iniciar colirios automáticamente en APS</strong>: el oftalmólogo decide observación estrecha vs tratamiento según riesgo global.' },
+      latano_ea: { tone: 'tint-primary', title: 'EFECTOS ADVERSOS LOCALES ESPERABLES DE PROSTAGLANDINAS', body: 'La <strong>hiperpigmentación del iris</strong> (permanente, más notoria en iris claros/mixtos) y la <strong>hipertricosis de pestañas</strong> son efectos conocidos y benignos del latanoprost. Tranquilizar a la paciente y mantener adherencia (salvo disconformidad unilateral, donde el especialista evalúa alternativa).' },
+      uveitis_gl: { tone: 'tint-warning', title: 'PRECAUCIÓN CON PROSTAGLANDINAS EN UVEÍTIS / EDEMA MACULAR', body: 'Los análogos de prostaglandinas pueden agravar inflamación intraocular y edema macular cistoide. En glaucoma uveítico se prefieren <strong>betabloqueadores (si no hay CI), dorzolamida o brimonidina</strong> junto con control de la uveítis.' }
+    };
+    function updateScen() {
+      const s = SCENARIOS[document.getElementById('sCase').value];
+      const out = document.getElementById('sOut');
+      out.className = `box-tint ${s.tone} stack-sm txt-xs`;
+      out.innerHTML = `<div class="fw-bold txt-sm">${s.title}</div><div>${s.body}</div>`;
+    }
+    document.getElementById('sCase').addEventListener('change', updateScen);
+    updateScen();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Un hombre de 64 años con antecedente de padre ciego por glaucoma acude a control preventivo en CESFAM sin síntomas visuales. Su AV es 20/20 bilateral y se trae una tonometría reciente de 18 mmHg en ambos ojos. Al fondo de ojo usted observa una excavación papilar de 0,7 en ojo derecho y 0,4 en ojo izquierdo con adelgazamiento del polo inferior derecho. ¿Cuál es la interpretación y conducta correcta?',
+        options: [
+          'Se descarta glaucoma porque la PIO es menor a 21 mmHg en ambos ojos.',
+          'Presenta sospecha alta de glaucoma crónico (asimetría de excavación >0,2 y copa/disco >0,5 pese a PIO normal); derivar a oftalmología para campo visual, OCT, paquimetría y gonioscopía.',
+          'Diagnosticar catarata incipiente y activar GES 25.',
+          'Iniciar pilocarpina cada 6 horas y acetazolamida oral en APS.'
+        ],
+        correct: 1,
+        explain: 'Una PIO normal (18 mmHg) NO descarta glaucoma (20–30% son normotensivos o tienen picos diurnos). Una excavación >0,5 y una asimetría entre ambos ojos >0,2 (0,7 vs 0,4) más antecedente familiar obligan a derivar al oftalmólogo para estudio confirmatorio.',
+        errEscenario: 'Paciente asintomatico con PIO 18 mmHg pero excavacion papilar 0.7 OD vs 0.4 OI',
+        errPerla: 'PIO normal NO descarta glaucoma; excavacion >0.5 o asimetria >0.2 obliga a derivar para CV + OCT + gonioscopia'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Una mujer de 67 años con asma bronquial moderada en tratamiento con budesonida/formoterol consulta por crisis de disnea y sibilancias iniciadas 10 días después de que le indicaran un nuevo colirio cada 12 horas para glaucoma crónico de ángulo abierto. ¿Qué fármaco es el responsable más probable y cuál debería ser la terapia de 1ª línea segura para ella?',
+        options: [
+          'Latanoprost / Cambiar a pilocarpina.',
+          'Timolol (betabloqueador no selectivo) / Cambiar a un análogo de prostaglandinas (ej. latanoprost).',
+          'Dorzolamida / Cambiar a timolol.',
+          'Brimonidina / Cambiar a corticoides tópicos.'
+        ],
+        correct: 1,
+        explain: 'El timolol oftálmico se absorbe sistémicamente por la mucosa nasolagrimal y está contraindicado en asma/EPOC (y bradicardia/BAV) por riesgo de broncoespasmo severo. La 1ª línea de elección y segura en asmáticos es un análogo de prostaglandinas (latanoprost).',
+        errEscenario: 'Paciente asmatica presenta broncoespasmo tras iniciar colirio cada 12 horas para GPAA',
+        errPerla: 'Timolol contraindicado en asma/EPOC/bradicardia/BAV -> 1a linea en GPAA son analogos de prostaglandinas (latanoprost)'
+      },
+      {
+        id: 3, tag: 'LECTURA',
+        stem: 'Un paciente de 61 años inicia tratamiento con latanoprost 1 gota por la noche por glaucoma primario de ángulo abierto. A los 6 meses acude preocupado porque nota sus pestañas significativamente más largas y oscuras y un cambio hacia tono más café de su iris claro. No tiene dolor ni baja visual. ¿Cuál es la explicación correcta?',
+        options: [
+          'Signo de toxicidad corneal grave que exige suspensión inmediata en urgencia.',
+          'Efectos adversos locales clásicos y esperables de los análogos de prostaglandinas (hiperpigmentación iridiana e hipertricosis de pestañas).',
+          'Reacción alérgica sistémica por sulfonamidas.',
+          'Signo patognomónico de cierre angular agudo.'
+        ],
+        correct: 1,
+        explain: 'Los análogos de prostaglandinas (latanoprost, travoprost, bimatoprost) producen característicamente efectos adversos locales cosméticos: hiperpigmentación permanente del iris (aumento de melanina en melanocitos estromales), crecimiento/engrosamiento de pestañas e hiperemia conjuntival leve.',
+        errEscenario: 'Usuario de latanoprost presenta crecimiento de pestanas y oscurecimiento del iris',
+        errPerla: 'Analogos de prostaglandinas (latanoprost): aumentan flujo uveoescleral; EA locales = hiperpigmentacion iris + crecimiento pestanas'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: '¿Cuál es el patrón característico de pérdida visual en el glaucoma crónico de ángulo abierto y por qué suele diagnosticarse tardíamente sin tamizaje?',
+        options: [
+          'Escotoma central súbito con metamorfopsias en días.',
+          'Pérdida indolora y progresiva del campo visual periférico (escalón nasal y escotoma arciforme) que respeta la agudeza visual central hasta etapas avanzadas ("visión en túnel").',
+          'Pérdida visual dolorosa con ojo rojo profundo y midriasis media fija.',
+          'Hemianopsia bitemporal simétrica progresiva.'
+        ],
+        correct: 1,
+        explain: 'El GPAA destruye progresivamente fibras periféricas generando escalón nasal y escotomas arciformes de Bjerrum, preservando la visión central (AV 20/20) hasta fases muy tardías (visión en túnel), por lo que cursa silente durante años.',
+        errEscenario: 'Patron campimetrico clasico del glaucoma cronico de angulo abierto',
+        errPerla: 'GPAA = perdida silente del campo visual periferico (escalon nasal/arciforme -> vision en tunel) con AV central respetada al inicio'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un paciente FONASA de 68 años diagnosticado con glaucoma primario de ángulo abierto consulta si su tratamiento crónico con colirios hipotensores está garantizado mediante el sistema GES en Chile. ¿Cuál es la respuesta correcta?',
+        options: [
+          'Sí, está incluido en GES 25 junto a la cirugía de catarata.',
+          'Sí, está incluido en GES 29 por ser mayor de 65 años.',
+          'No; el glaucoma crónico de ángulo abierto actualmente NO está incluido en el listado de problemas de salud GES (se gestiona a través de la red pública UAPO / oftalmología hospitalaria).',
+          'Sí, está incluido en GES 53.'
+        ],
+        correct: 2,
+        explain: 'Trampa clásica chilena: en oftalmología las garantías GES cubren Catarata (GES 25), Vicios de refracción ≥65 años (GES 29), Estrabismo <9 años (GES 30), ROP (GES 41), Trauma ocular grave (GES 52), DR regmatógeno no traumático (GES 53) y RD dentro de DM1/DM2 (GES 6/7), pero el GPAA NO es GES.',
+        errEscenario: 'Pregunta sobre cobertura GES del glaucoma cronico de angulo abierto en Chile',
+        errPerla: 'GPAA NO es patologia GES en Chile (si son GES: Catarata 25, Vicios >=65a 29, Estrabismo <9a 30, Trauma 52, DR 53, RD 6/7)'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Oftalmologia" --subtema "OFT-13 Glaucoma cronico de angulo abierto" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio OFT-13" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "OFT-13";
+  var SHEET_TITLE = "Glaucoma cronico de angulo abierto";
+  var SHEET_IMPACT = 5;
+  var SHEET_EXIG = "Sospecha / Derivacion / Completo";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

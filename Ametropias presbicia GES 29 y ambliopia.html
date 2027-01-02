@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="OFT-15" />
+  <meta name="eunacom-area" content="Oftalmología" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="Oftalmología" />
+  <meta name="eunacom-subtitle" content="Manual Oftalmología UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>OFT-15 · Ametropías, Presbicia (GES 29), Estrabismo (GES 30) y Ambliopía — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">OFT-15 · Imp 6</span>
+            <h1>Ametropías, Presbicia (GES 29), Estrabismo (GES 30) y Ambliopía</h1>
+            <span class="pill pill-round tint-primary txt-primary">GES 29 y 30 · Dx Específico / Derivación / Seg Completo</span>
+          </div>
+          <div class="subtitle">Manual Oftalmología UC · Agujero estenopeico · Lentes ópticos · GES 29 (≥65 a) · GES 30 (&lt;9 a) · Ambliopía · EUNACOM v3</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Óptica y Ametropías</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Estenopeico y Estrabismo</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 GES 29, GES 30 y Ambliopía</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Óptico / Pediátrico</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Regla de oro del médico general:</strong> Frente a cualquier baja de agudeza visual, aplica la prueba del <span class="cloze">agujero estenopeico</span>: si <strong>mejora ≥2 líneas</strong> = <strong>vicio de refracción (ametropía)</strong>; si <strong>NO mejora</strong> = <strong>lesión orgánica</strong> (catarata, retina, nervio óptico o ambliopía). Domina las dos grandes garantías GES del tema: <span class="cloze">GES 29 (lentes en ≥65 años)</span> y <span class="cloze">GES 30 (estrabismo en &lt;9 años)</span> para prevenir la <strong>ambliopía antes de los 7–8 años</strong>!
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y lentes clave de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs txt-primary fw-semi">Miopía (Foco Delante)</div>
+            <div class="stat-val"><span class="cloze">Lente Divergente (−)</span></div>
+            <div class="txt-xs txt-muted">Bicóncava · mala visión de lejos</div>
+          </div>
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs txt-primary fw-semi">Hipermetropía (Foco Detrás)</div>
+            <div class="stat-val"><span class="cloze">Lente Convergente (+)</span></div>
+            <div class="txt-xs txt-muted">Biconvexa · astenopía / endotropía</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Astigmatismo (2 Focos)</div>
+            <div class="stat-val txt-primary"><span class="cloze">Lente Cilíndrica</span></div>
+            <div class="txt-xs txt-muted">Curvatura corneal irregular</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Inicio Presbicia Fisiológica</div>
+            <div class="stat-val txt-warning"><span class="cloze">40–45 años</span></div>
+            <div class="txt-xs txt-muted">Lente positiva (+) para lectura</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs txt-success fw-semi">GES 29 (Vicios Refracción)</div>
+            <div class="stat-val"><span class="cloze">≥ 65 años</span></div>
+            <div class="txt-xs txt-muted">Lentes presbicia ≤<span class="cloze">30 días</span></div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs txt-warning fw-semi">GES 30 (Estrabismo)</div>
+            <div class="stat-val"><span class="cloze">&lt; 9 años</span></div>
+            <div class="txt-xs txt-muted">Dx + lentes/parche/cirugía</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Cierre Plasticidad Ambliopía</div>
+            <div class="stat-val"><span class="cloze">7–8 años</span></div>
+            <div class="txt-xs txt-muted">Irreversible si no se trata antes!</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Tamizaje AV Preescolar</div>
+            <div class="stat-val txt-primary"><span class="cloze">4 años</span></div>
+            <div class="txt-xs txt-muted">Tumbling E · derivar si dif. ≥2 líneas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">5 Decisiones Rápidas en APS (Adulto y Pediatría)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Mide AV con agujero estenopeico:</strong> Si mejora ≥2 líneas = <strong>ametropía</strong> (derivar a UAPO/oftalmólogo; si ≥65 años activar <span class="cloze">GES 29</span>). Si NO mejora = descartar patología orgánica (catarata, DMRE, glaucoma, ambliopía).</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Diferencia pseudoestrabismo de estrabismo real:</strong> Aplica <span class="cloze">Test de Hirschberg</span> (linterna a 50 cm). Reflejo corneal <strong>centrado simétrico</strong> en niño con epicanto ancho = <strong>pseudoestrabismo</strong> (tranquilizar). Reflejo descentrado = estrabismo real!</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Confirma tropía vs foria:</strong> Aplica <span class="cloze">Cover-Uncover Test</span> (si el ojo destapado se mueve para fijar = <strong>tropía manifiesta</strong>). Todo estrabismo <strong>fijo a cualquier edad</strong> o <strong>intermitente &gt;6 meses</strong> es patológico → activar <span class="cloze">GES 30 (&lt;9 años)</span>!</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Pesquisa ambliopía silente a los 4 años:</strong> Mide AV ojo por ojo (Tumbling E / Lea). Una <strong>anisometropía</strong> no desvía el ojo pero causa ambliopía irreversible si no se detecta antes de los 7–8 años!</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Trata la ambliopía en 2 tiempos:</strong> Primero corregir la causa (lentes ópticos / cirugía de catarata) y luego <span class="cloze">oclusión con parche del ojo SANO</span> (o penalización con atropina) para estimular la corteza del ojo ambliope.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("Trampas clásicas EUNACOM")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Esperar que un niño con estrabismo fijo "se le pase solo al crecer":</strong> Solo es aceptable un estrabismo <strong>intermitente</strong> antes de los 4–6 meses; un estrabismo <strong>constante/fijo a cualquier edad</strong> exige descartar <strong>retinoblastoma</strong> (rojo pupilar!) y derivar vía GES 30.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Poner el parche ocular sobre el ojo ambliope ("flojo"):</strong> ¡Error fatal! El parche SIEMPRE se coloca sobre el <strong>ojo SANO (dominante)</strong> para obligar al cerebro a usar el ojo ambliope.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Prescribir lentes por GES 29 a un adulto de 52 años con presbicia:</strong> El <strong>GES 29</strong> rige exclusivamente para personas de <strong>65 años y más</strong> (presbicia y otras ametropías).</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Olvidar el riesgo ocular de las ametropías extremas:</strong> <strong>Miopía magna (&gt; −6 D)</strong> = alto riesgo de <strong>DR regmatógeno</strong> y maculopatía; <strong>hipermetropía alta</strong> = riesgo de <strong>glaucoma agudo de ángulo cerrado</strong> en adultos mayores y <strong>endotropía acomodativa</strong> en niños.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Óptica Ocular: Mapa Completo de Ametropías y Presbicia</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Condición</th><th>Fisiopatología / Punto de Enfoque</th><th>Clínica Característica</th><th>Lente Corrector</th><th>Complicación Asociada</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Miopía</strong></td><td>Ojo largo o córnea muy curva → foco <span class="cloze">DELANTE</span> de la retina</td><td>Mala visión de <strong>lejos</strong>, buena de cerca; entrecierra ojos</td><td><span class="cloze">Divergente / bicóncava (−)</span></td><td>DR regmatógeno, GPAA, maculopatía miópica (si &gt; −6 D)</td></tr>
+              <tr><td><strong>Hipermetropía</strong></td><td>Ojo corto → foco <span class="cloze">DETRÁS</span> de la retina (compensa acomodando)</td><td><strong>Astenopía</strong> (cefalea frontal vespertina), mala visión de <strong>cerca</strong></td><td><span class="cloze">Convergente / biconvexa (+)</span></td><td><strong>Endotropía acomodativa</strong> y ambliopía (niños); <strong>glaucoma agudo</strong> (adultos)</td></tr>
+              <tr><td><strong>Astigmatismo</strong></td><td>Curvatura corneal irregular → <strong>2 planos focales</strong></td><td>Visión borrosa/distorsionada de <strong>lejos y cerca</strong> + cefalea</td><td><span class="cloze">Cilíndrica / tórica</span></td><td>Queratocono si astigmatismo irregular progresivo en joven!</td></tr>
+              <tr><td><strong>Presbicia</strong></td><td>Pérdida fisiológica de elasticidad del cristalino (acomodación) desde <span class="cloze">40–45 años</span></td><td>Aleja el texto para leer; requiere más luz de cerca</td><td><span class="cloze">Convergente (+)</span> de lectura / bifocal / multifocal</td><td>Fisiológica (no es enfermedad; no previene con ejercicios)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Fisiopatología de la Ambliopía ("Ojo Flojo")</div>
+        <p>Disminución de la mejor agudeza visual corregida (uni o bilateral) sin alteración estructural orgánica del ojo, producida por desarrollo anormal de la <span class="cloze">corteza visual occipital</span> durante el período crítico (<strong>0 a 7–8 años</strong>).</p>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">1. Estrábica</div>
+            <p>Ante desviación ocular en el niño, el cerebro evita la diplopía mediante <span class="cloze">supresión cortical</span> del ojo desviado → ambliopía si es unilateral constante.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">2. Refractiva / Anisometrópica</div>
+            <p>Diferencia importante de dioptrías entre ambos ojos (o hipermetropía/astigmatismo bilateral alto). <strong>¡La más silente y tardía en diagnosticarse!</strong></p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">3. Por Deprivación (Más grave)</div>
+            <p>Obstrucción del eje visual: <span class="cloze">catarata congénita</span>, ptosis severa que tapa pupila, opacidad corneal. Exige cirugía muy precoz (6–8 sem).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Herramientas Diagnósticas del Médico General (Nivel Dx: Específico)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Agudeza Visual y Agujero Estenopeico</div>
+            <ul>
+              <li>Medir AV <strong>monocularmente</strong> (ojo por ojo, sin apretar el ojo tapado) a 5–6 metros (Snellen; en niños 4 años: <strong>Tumbling E</strong> o figuras de Lea).</li>
+              <li>Si AV &lt; 20/25 (0,8), anteponer el <span class="cloze">agujero estenopeico</span> (orificio de 1–1,5 mm que deja pasar solo rayos axiales sin refracción):
+                <br>• <strong>Mejora ≥2 líneas:</strong> Confirma <strong>vicio de refracción</strong>.
+                <br>• <strong>NO mejora (o empeora):</strong> Buscar <strong>opacidad de medios</strong> (catarata/córnea), <strong>retina/mácula</strong>, <strong>nervio óptico</strong> o <strong>ambliopía</strong>!</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Evaluación de Alineamiento Ocular en Niños</div>
+            <ul>
+              <li><strong>Test de Hirschberg:</strong> Luz frontal a 50 cm; reflejo simétrico en centro pupilar = ortotropía (descarta estrabismo en <span class="cloze">epicanto / pseudoestrabismo</span>!). Cada 1 mm descentrado ≈ 7° (15 DP).</li>
+              <li><strong>Cover-Uncover Test:</strong> Tapar el ojo fijador → si el otro ojo se mueve para retomar fijación = <span class="cloze">tropía</span> (estrabismo manifiesto).</li>
+              <li><strong>Cover Alternante:</strong> Rompe fusión binocular → detecta <span class="cloze">foria</span> (estrabismo latente).</li>
+              <li><strong>Rojo Pupilar (Brückner):</strong> SIEMPRE obligatorio en todo niño con estrabismo para descartar <strong>retinoblastoma</strong> (20% debuta con estrabismo!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Criterios de Derivación Pediátrica desde Control Sano (MINSAL Chile)</div>
+        <ul>
+          <li><strong>Cualquier edad:</strong> Rojo pupilar ausente/asimétrico (urgente!), estrabismo <strong>fijo/constante</strong>, nistagmo, ptosis que cubre pupila o lagrimeo con fotofobia/buftalmos (glaucoma congénito!).</li>
+          <li><strong>Mayor de 6 meses:</strong> Cualquier estrabismo <strong>intermitente</strong> persistente (ya no es fisiológico → activar <strong>GES 30</strong>).</li>
+          <li><strong>Tamizaje de los 4 años (Control Sano APS):</strong> AV &lt; <span class="cloze">20/40 (0,5)</span> en cualquier ojo o <strong>diferencia ≥2 líneas entre ambos ojos</strong> (aunque ambos superen 20/40!). A los ≥6 años: AV &lt; 20/30 (0,7).</li>
+          <li><strong>Cicloplejía obligatoria en niños:</strong> El oftalmólogo refracta a niños bajo gotas ciclopléjicas (ciclopentolato/atropina) para relajar la potente acomodación infantil y desenmascarar hipermetropías ocultas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Garantías GES 29 y GES 30 en Chile</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">GES 29: Vicios de Refracción en Personas ≥ 65 Años</div>
+            <ul>
+              <li><strong>Acceso:</strong> Todo beneficiario de <strong>65 años y más</strong> con presbicia, miopía, hipermetropía o astigmatismo (atención vía <strong>UAPO</strong> en APS / oftalmología).</li>
+              <li><strong>Plazos de oportunidad:</strong>
+                <br>• <strong>Presbicia pura:</strong> Entrega de lentes en ≤<span class="cloze">30 días</span> desde indicación (puede prescribir médico capacitado/tecnólogo médico UAPO).
+                <br>• <strong>Otras ametropías / baja AV:</strong> Confirmación diagnóstica oftalmólogo ≤180 días y entrega de lentes ≤<span class="cloze">30 días</span> desde prescripción.</li>
+              <li><strong>Importante:</strong> Siempre descartar catarata (GES 25), DMRE o glaucoma si el adulto mayor NO mejora con estenopeico!</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">GES 30: Estrabismo en Menores de 9 Años</div>
+            <ul>
+              <li><strong>Acceso:</strong> Todo niño <strong>menor de 9 años</strong> con sospecha o confirmación de estrabismo (plazos: confirmación ≤90 días; tratamiento médico/lentes/parche ≤30 días; cirugía si corresponde ≤90 días).</li>
+              <li><strong>Tratamiento según tipo:</strong>
+                <br>• <strong>Endotropía acomodativa</strong> (por hipermetropía alta): se corrige parcial o totalmente con <strong>lentes convergentes (+)</strong>!
+                <br>• <strong>Ambliopía asociada:</strong> Corregir refracción + <span class="cloze">parche oclusivo sobre el ojo SANO</span> (horas/día según edad y severidad) o penalización con atropina 1%.
+                <br>• <strong>Cirugía de músculos extraoculares:</strong> Para alinear ejes visuales cuando persiste desviación tras lentes/manejo de ambliopía (NO reemplaza el tratamiento de la ambliopía!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Seguimiento y Complicaciones (Nivel Seg: Completo)</div>
+        <ul>
+          <li><strong>Seguimiento de ambliopía en APS:</strong> Verificar adherencia al uso permanente de lentes y al horario de parche en el ojo sano en cada control sano; educar a los padres que el éxito cae drásticamente después de los <span class="cloze">7–8 años</span>.</li>
+          <li><strong>Complicación del parche excesivo:</strong> <strong>Ambliopía por deprivación del ojo sano</strong> (por eso los controles oftalmológicos periódicos son obligatorios durante la oclusión!).</li>
+          <li><strong>Lentes de contacto y cirugía refractiva (LASIK/PRK):</strong> En usuarios de lentes de contacto educar higiene estricta (NO dormir ni ducharse con ellos → riesgo de queratitis por <em>Pseudomonas</em> o <em>Acanthamoeba</em>); cirugía refractiva electiva solo en adultos con refracción estable ≥1–2 años y descartando queratocono.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Interactivo: Estenopeico, GES 29, GES 30 y Ambliopía</div>
+        <div class="txt-xs">
+          <label class="fw-semi" for="sCase">Selecciona el caso clínico de APS:</label>
+          <select id="sCase">
+            <option value="est_si">Adulto 68a: dificultad para leer de cerca y ver lejos, AV 20/60 que mejora a 20/20 con agujero estenopeico</option>
+            <option value="est_no">Adulto 71a: baja AV bilateral 20/80 que NO mejora con agujero estenopeico, rojo pupilar apagado</option>
+            <option value="epicanto">Lactante 8 meses: padres creen que desvía ojos hacia adentro; puente nasal ancho, Hirschberg centrado simétrico</option>
+            <option value="tropia_3a">Preescolar 3 años: endotropía fija del ojo izquierdo + Hirschberg descentrado temporal, rojo pupilar normal</option>
+            <option value="av_4a">Preescolar 4 años en control sano: ojos alineados (Hirschberg normal), AV OD 20/25 y OI 20/70</option>
+            <option value="est_adulto">Adulto 59a diabético: debuta con estrabismo agudo y diplopía horizontal hace 2 días</option>
+          </select>
+        </div>
+        <div id="sOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste UC / Oftalmología Pediátrica vs EUNACOM / MINSAL GES</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Escenario</th><th class="only-uc">Criterio UC / Especialidad</th><th class="only-eunacom">Criterio EUNACOM / MINSAL GES 29–30</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Edad de cobertura GES 29 (Lentes)</strong></td><td class="only-uc">La presbicia comienza a los 40–45 años y requiere lentes convergentes (+) a cualquier edad que dificulte lectura.</td><td class="only-eunacom"><strong>GES 29</strong> cubre vicios de refracción exclusivamente desde los <strong>65 años y más</strong> (presbicia lentes ≤30 días vía UAPO).</td></tr>
+              <tr><td><strong>Edad límite GES 30 (Estrabismo)</strong></td><td class="only-uc">La plasticidad cortical se cierra mayoritariamente a los 7–8 años (aunque hay respuesta parcial hasta ~9–10 a con terapia intensiva).</td><td class="only-eunacom"><strong>GES 30</strong> cubre estrabismo en <strong>menores de 9 años</strong>; la ventana clave de prevención de ambliopía es antes de los <strong>7–8 años</strong>.</td></tr>
+              <tr><td><strong>Alternativa al parche en ambliopía</strong></td><td class="only-uc">Estudios PEDIG mostraron eficacia comparable de penalización con <strong>atropina 1%</strong> fin de semana en ambliopía moderada si mala adherencia al parche.</td><td class="only-eunacom">Tratamiento estándar de examen: corregir causa óptica + <strong>oclusión con parche del ojo SANO</strong>.</td></tr>
+              <tr><td><strong>Tamizaje visual preescolar APS</strong></td><td class="only-uc">Fotoscreening (autorrefractómetro pediátrico) detecta precozmente anisometropía desde los 1–3 años.</td><td class="only-eunacom">Control sano MINSAL: <strong>rojo pupilar</strong> desde RN, <strong>Hirschberg/Cover</strong> en lactante, y <strong>AV con Tumbling E a los 4 años</strong> (derivar si &lt;20/40 o diferencia ≥2 líneas).</td></tr>
+              <tr><td><strong>Estrabismo de inicio agudo en adulto</strong></td><td class="only-uc">Siempre produce <strong>diplopía</strong> (el cerebro adulto ya no suprime) → descartar parálisis de III, IV o VI par / miastenia / órbita.</td><td class="only-eunacom">Estrabismo infantil = suprime (sin diplopía, riesgo ambliopía); estrabismo agudo del adulto = <strong>diplopía</strong> → estudio neuro-oftalmológico (NO es GES 30).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (OFT-15 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const SCENARIOS = {
+      est_si: { tone: 'tint-success', title: 'VICIO DE REFRACCIÓN CONFIRMADO — Activar GES 29 (≥65 años)', body: 'La mejoría ≥2 líneas con <strong>agujero estenopeico</strong> confirma ametropía/presbicia. Al tener ≥65 años, activar <strong>GES 29</strong> y derivar a <strong>UAPO / oftalmólogo</strong> para prescripción y entrega garantizada de lentes ópticos (≤30 días en presbicia).' },
+      est_no: { tone: 'tint-warning', title: 'NO MEJORA CON ESTENOPEICO — Descartar Patología Orgánica (Catarata / GES 25)', body: 'La ausencia de mejoría estenopeica descarta vicio de refracción puro como causa única. Con rojo pupilar apagado y AV 20/80 (0,25), sospechar <strong>catarata</strong> y evaluar ingreso a <strong>GES 25</strong> (no basta con cambiar lentes!).' },
+      epicanto: { tone: 'tint-success', title: 'PSEUDOESTRABISMO POR EPICANTO — Tranquilizar y Control Sano Habitual', body: 'El <strong>Test de Hirschberg simétrico centrado</strong> (más cover-uncover negativo y rojo pupilar normal) descarta estrabismo verdadero. Explicar a los padres que el pliegue epicántico ancho simula desviación convergente y mejora al crecer el puente nasal.' },
+      tropia_3a: { tone: 'tint-error', title: 'ESTRABISMO MANIFIESTO EN &lt;9 AÑOS — Activar GES 30 (Prevenir Ambliopía)', body: 'Rojo pupilar normal descarta leucocoria/retinoblastoma. Activar <strong>GES 30</strong> y derivar a oftalmología pediátrica para refracción bajo cicloplejía (descartar endotropía acomodativa hipermetrópica), lentes y eventual <strong>parche en ojo sano</strong>.' },
+      av_4a: { tone: 'tint-error', title: 'SOSPECHA DE AMBLIOPÍA ANISOMETRÓPICA SILENTE — Derivación Oportuna', body: 'Diferencia ≥2 líneas entre ambos ojos (20/25 vs 20/70) a los 4 años pese a ojos alineados es la presentación clásica de <strong>ambliopía refractiva/anisometrópica</strong>. Derivar prioritariamente para lentes + parche del ojo sano (OD) antes de los 7–8 años!' },
+      est_adulto: { tone: 'tint-error', title: 'ESTRABISMO AGUDO CON DIPLOPÍA EN ADULTO — Estudio Neuro-oftalmológico (NO GES 30)', body: 'En el adulto el estrabismo agudo produce diplopía y sugiere <strong>parálisis de par craneano (III, IV o VI)</strong>, miastenia o patología orbitaria. Evaluar pupila y motilidad (ver OFT-16) — NO corresponde a GES 30.' }
+    };
+    function updateScen() {
+      const s = SCENARIOS[document.getElementById('sCase').value];
+      const out = document.getElementById('sOut');
+      out.className = `box-tint ${s.tone} stack-sm txt-xs`;
+      out.innerHTML = `<div class="fw-bold txt-sm">${s.title}</div><div>${s.body}</div>`;
+    }
+    document.getElementById('sCase').addEventListener('change', updateScen);
+    updateScen();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Un hombre de 69 años consulta en CESFAM por visión borrosa lejana y dificultad para leer el diario desde hace un año, sin dolor ni ojo rojo. Su AV sin lentes es 20/70 en ambos ojos, pero al mirar a través del agujero estenopeico mejora a 20/20 bilateral. Rojo pupilar y fondo de ojo normales. ¿Cuál es la conclusión diagnóstica y la conducta en Chile?',
+        options: [
+          'Catarata bilateral; activar GES 25 para cirugía.',
+          'Vicio de refracción (ametropía + presbicia); emitir Constancia GES 29 (≥65 años) y derivar a UAPO/oftalmología para prescripción y entrega de lentes.',
+          'Degeneración macular seca; indicar suplementos AREDS2.',
+          'Glaucoma normotensivo; derivar para campo visual urgente.'
+        ],
+        correct: 1,
+        explain: 'La mejoría completa con agujero estenopeico (de 20/70 a 20/20) confirma que la baja visual se debe a un vicio de refracción. Al tener ≥65 años corresponde activar GES 29 para diagnóstico y entrega garantizada de lentes ópticos.',
+        errEscenario: 'Adulto mayor 69a mejora de 20/70 a 20/20 con agujero estenopeico',
+        errPerla: 'Agujero estenopeico mejora AV >=2 lineas = vicio de refraccion; en >=65 anos activar GES 29'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Una madre lleva a control sano a su lactante de 9 meses preocupada porque "junta los ojos hacia la nariz" en las fotos. Al examen físico destaca un puente nasal plano y pliegues epicánticos prominentes; el rojo pupilar es simétrico normal y el test de Hirschberg muestra el reflejo luminoso exactamente en el centro de ambas pupilas. El cover-uncover es negativo. ¿Cuál es el diagnóstico y conducta?',
+        options: [
+          'Endotropía congénita; activar GES 30 para cirugía inmediata.',
+          'Pseudoestrabismo por epicanto; tranquilizar a los padres y continuar controles sanos habituales.',
+          'Parálisis congénita del VI par; solicitar RM de cerebro.',
+          'Ambliopía estrábica establecida; iniciar parche ocular de inmediato.'
+        ],
+        correct: 1,
+        explain: 'El epicanto y el puente nasal ancho cubren la esclera nasal creando la ilusión óptica de endotropía (pseudoestrabismo). El test de Hirschberg simétrico centrado y el cover-uncover negativo confirman alineamiento ocular normal.',
+        errEscenario: 'Lactante 9 meses con epicanto, Hirschberg centrado simetrico y cover-uncover negativo',
+        errPerla: 'Pseudoestrabismo por epicanto: Hirschberg simetrico centrado + cover-uncover negativo -> tranquilizar y control habitual'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'En el control sano de los 4 años de una niña asintomática con ojos perfectamente alineados (Hirschberg normal y rojo pupilar simétrico), el examen de agudeza visual con tabla de Tumbling E muestra AV 20/20 en ojo derecho y 20/60 en ojo izquierdo. ¿Cuál es la sospecha diagnóstica y la conducta adecuada?',
+        options: [
+          'Variante normal de maduración visual a los 4 años; reevaluar a los 8 años.',
+          'Sospecha de ambliopía refractiva (probable anisometropía); derivar oportunamente a oftalmología pediátrica para refracción ciclopléjica, lentes y eventual oclusión con parche del ojo sano (derecho).',
+          'Indicar parche inmediato sobre el ojo izquierdo (20/60) para protegerlo.',
+          'Solicitar TAC de órbitas antes de derivar.'
+        ],
+        correct: 1,
+        explain: 'Una diferencia ≥2 líneas de AV entre ambos ojos (o AV <20/40 a los 4 años) con ojos alineados es típica de ambliopía anisometrópica. Debe tratarse antes de los 7–8 años corrigiendo la refracción y ocluyendo el ojo SANO (derecho), nunca el ambliope!',
+        errEscenario: 'Nina 4 anos con ojos alineados pero AV 20/20 OD vs 20/60 OI en control sano',
+        errPerla: 'Ambliopia anisometropica es silente (ojos alineados): tamizaje AV a los 4 anos -> derivar -> lentes + parche en ojo SANO antes 7-8a'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Un niño de 3 años presenta una desviación convergente manifiesta (endotropía) del ojo derecho que los padres notan desde hace 2 meses al fijar objetos cercanos. El rojo pupilar es normal bilateral y el test de Hirschberg está desplazado hacia temporal en el ojo derecho. ¿Qué ametropía subyacente causa frecuentemente este cuadro y qué garantía GES aplica?',
+        options: [
+          'Miopía alta (lente divergente) / GES 29.',
+          'Hipermetropía alta (endotropía acomodativa, tratable con lentes convergentes positivos) / GES 30 (Estrabismo en menores de 9 años).',
+          'Presbicia precoz / GES 25.',
+          'Astigmatismo miópico / No tiene GES.'
+        ],
+        correct: 1,
+        explain: 'La hipermetropía alta en preescolares obliga a un esfuerzo acomodativo excesivo que, por el reflejo sincinético acomodación-convergencia, induce una endotropía acomodativa (se corrige con lentes positivos "+"). Todo estrabismo en <9 años ingresa a GES 30.',
+        errEscenario: 'Preescolar 3 anos con endotropia manifiesta de 2 meses y rojo pupilar normal',
+        errPerla: 'Hipermetropia infantil -> endotropia acomodativa (lente convergente positivo +) y cobertura GES 30 (<9 anos)'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: '¿Cuál es la relación CORRECTA entre el tipo de ametropía, la ubicación del foco respecto a la retina y el tipo de lente óptico necesario para su corrección?',
+        options: [
+          'Miopía: foco detrás de la retina → lente convergente (+).',
+          'Hipermetropía: foco delante de la retina → lente divergente (−).',
+          'Miopía: foco delante de la retina → lente divergente/bicóncava (−); Astigmatismo: dos planos focales → lente cilíndrica.',
+          'Presbicia: ojo demasiado largo → lente divergente (−) para visión lejana.'
+        ],
+        correct: 2,
+        explain: 'En la miopía el ojo es largo y los rayos enfocan DELANTE de la retina (se corrige con lente divergente/bicóncava negativa "−"). En la hipermetropía enfocan DETRÁS (lente convergente "+"). El astigmatismo corrige con lente cilíndrica y la presbicia (>40–45 a) con lente positiva (+) de cerca.',
+        errEscenario: 'Relacion anatomo-optica entre miopia, hipermetropia, astigmatismo y tipo de lente',
+        errPerla: 'Miopia = delante retina / divergente (-); Hipermetropia = detras retina / convergente (+); Astigmatismo = cilindrica'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Oftalmologia" --subtema "OFT-15 Ametropias presbicia GES 29 y ambliopia" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio OFT-15" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "OFT-15";
+  var SHEET_TITLE = "Ametropias presbicia GES 29 y ambliopia";
+  var SHEET_IMPACT = 6;
+  var SHEET_EXIG = "Especifico / Derivacion / Completo";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

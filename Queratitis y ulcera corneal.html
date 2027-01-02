@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="OFT-05" />
+  <meta name="eunacom-area" content="Oftalmología" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="Oftalmología" />
+  <meta name="eunacom-subtitle" content="Manual Oftalmología UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>OFT-05 · Queratitis y Úlcera Corneal (Bacteriana, Herpética y Lentes de Contacto) — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">OFT-05 · Imp 5</span>
+            <h1>Queratitis y Úlcera Corneal</h1>
+            <span class="pill pill-round tint-error txt-error">Sospecha · Inicial y Derivar</span>
+          </div>
+          <div class="subtitle">Queratitis Bacteriana (Lentes de Contacto → Pseudomonas) · Herpética (Úlcera Dendrítica VHS · CERO Corticoides) · Micótica · Acanthamoeba · Herpes Zóster Oftálmico</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM/MINSAL</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Queratitis</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Urgencia corneal de alto riesgo visual:</strong> Toda úlcera corneal (defecto epitelial + infiltrado estromal) amenaza la visión por <strong>leucoma o perforación</strong>. Dos reglas de oro inquebrantables en EUNACOM: (1) Usuario de lentes de contacto con ojo rojo doloroso = <span class="cloze">Pseudomonas aeruginosa</span> → retirar LC, iniciar <span class="cloze">fluorquinolona tópica</span>, <strong>PROHIBIDO parchar</strong> y derivar urgente; (2) Tinción fluoresceína con <span class="cloze">úlcera dendrítica</span> + hipoestesia corneal = <strong>VHS</strong> → aciclovir/ganciclovir y <span class="cloze">CONTRAINDICACIÓN ABSOLUTA de corticoides tópicos</span>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Asociaciones y Dosis Clave de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Lentes de Contacto → Germen</div>
+            <div class="stat-val"><span class="cloze">Pseudomonas</span></div>
+            <div class="txt-xs txt-muted">Progresión fulminante 24–48 h</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Patrón Fluoresceína VHS</div>
+            <div class="stat-val"><span class="cloze">Úlcera dendrítica</span></div>
+            <div class="txt-xs txt-muted">+ Hipoestesia corneal · CERO corticoides</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Trauma Vegetal (Rama/Tierra)</div>
+            <div class="stat-val txt-warning"><span class="cloze">Queratitis micótica</span></div>
+            <div class="txt-xs txt-muted">Fusarium/Aspergillus · bordes plumosos</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">LC + Agua + Dolor Extremo</div>
+            <div class="stat-val txt-warning"><span class="cloze">Acanthamoeba</span></div>
+            <div class="txt-xs txt-muted">Dolor desproporcionado · anillo estromal</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">ATB Empírico Bacteriana</div>
+            <div class="stat-val txt-primary"><span class="cloze">Moxifloxacino 0,5%</span></div>
+            <div class="txt-xs txt-muted">o Ciprofloxacino 0,3% · NO parchar!</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Antiviral Queratitis VHS</div>
+            <div class="stat-val txt-primary"><span class="cloze">Aciclovir 3% ung.</span></div>
+            <div class="txt-xs txt-muted">5/día o Ganciclovir 0,15% / Aciclovir VO</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Herpes Zóster (Punta Nasal)</div>
+            <div class="stat-val txt-error"><span class="cloze">Signo de Hutchinson</span></div>
+            <div class="txt-xs txt-muted">Compromiso V1 nasociliar → derivar</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Queratitis Actínica (Soldador)</div>
+            <div class="stat-val txt-success"><span class="cloze">Latencia 6–12 h</span></div>
+            <div class="txt-xs txt-muted">Bilateral punteada · lubricar + analgesia</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">5 Pasos de Manejo Inicial Seguro ante Sospecha de Úlcera Corneal</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Anamnesis dirigida al factor etiológico:</strong> ¿Usa <span class="cloze">lentes de contacto</span>? ¿Trauma con rama/vegetal? ¿Herpes labial/ocular previo? ¿Usó colirios con corticoide? ¿Soldadura UV?</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Examen corneal dirigido:</strong> Medir AV, evaluar <strong>sensibilidad corneal</strong> con algodón fino (disminuida en VHS!), buscar infiltrado blanco/hipopion y teñir con <span class="cloze">fluoresceína + luz azul cobalto</span>.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Si usa lentes de contacto:</strong> Retirarlos inmediatamente (guardar lente y estuche para cultivo), iniciar <span class="cloze">fluorquinolona tópica</span> (moxifloxacino 0,5% o ciprofloxacino 0,3% c/1 h) y <strong>NO colocar parche</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Si ves úlcera dendrítica (VHS):</strong> Iniciar <span class="cloze">aciclovir ungüento 3%</span> 5/día (o ganciclovir gel / aciclovir VO 400 mg 5/día) y asegurar <strong>CERO corticoides tópicos</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Derivación oftalmológica urgente (&lt;24 h / inmediata):</strong> Toda úlcera corneal requiere biomicroscopía, eventual raspado/cultivo corneal y colirios fortificados si es grave o central.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("Las 3 Prohibiciones Absolutas")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. PROHIBIDO corticoides tópicos en úlcera herpética o no diagnosticada:</strong> Disparan replicación viral → <span class="cloze">úlcera geográfica</span>, necrosis estromal y perforación ocular.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. PROHIBIDO parchar/ocluir una úlcera infecciosa o usuario de LC:</strong> El ambiente tibio y húmedo acelera explosivamente la infección por <span class="cloze">Pseudomonas</span> y hongos.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. PROHIBIDO recetar anestésicos tópicos (proparacaína) para domicilio:</strong> Toxicidad epitelial directa → <span class="cloze">queratolisis</span> y perforación corneal indolora.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Signo de Hutchinson positivo en Herpes Zóster facial:</strong> Vesículas en la punta o ala nasal indican rama nasociliar (V1) → altísimo riesgo de queratitis/uveítis → <strong>valaciclovir VO &lt;72 h + derivar urgente</strong>.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología Corneal Accionable</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Barrera Epitelial y Patogenia Infecciosa</div>
+            <ul>
+              <li>El epitelio corneal intacto es una barrera casi impenetrable para la mayoría de bacterias (excepciones que penetran epitelio sano: <span class="cloze">N. gonorrhoeae, Corynebacterium diphtheriae, Haemophilus, Listeria</span>).</li>
+              <li>Los <strong>lentes de contacto</strong> producen hipoxia corneal, microtraumas epiteliales y biofilm en el estuche → puerta de entrada para <em>Pseudomonas aeruginosa</em> (produce colagenasas que destruyen el estroma en 24–48 h!).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Latencia Viral y Neurotropismo (VHS / VVZ)</div>
+            <ul>
+              <li>El <strong>VHS-1</strong> queda latente en el <span class="cloze">ganglio trigeminal</span> y reactiva ante estrés, fiebre, UV o inmunosupresión, migrando por nervios corneales → destruye fibras sensitivas (<span class="cloze">hipoestesia corneal</span>) y epitelio en forma ramificada (<strong>dendrita</strong>).</li>
+              <li>La <strong>queratitis estromal herpética</strong> es mediada por inmunidad (por eso SOLO el oftalmólogo usa corticoide + cobertura antiviral en fase estromal con epitelio íntegro; NUNCA en úlcera epitelial!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo — Mapa Etiológico Instantáneo</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">FR que Dictan Germen y Urgencia</div>
+            <ul>
+              <li><strong>Lentes de contacto (dormir/bañarse con ellos):</strong> <span class="cloze">Pseudomonas aeruginosa</span> (más grave) y <span class="cloze">Acanthamoeba</span> (agua de llave/piscina).</li>
+              <li><strong>Trauma con material vegetal / agrícola / tierra:</strong> <span class="cloze">Hongos filamentosos</span> (<em>Fusarium, Aspergillus</em>).</li>
+              <li><strong>Uso previo de corticoides tópicos o inmunosupresión:</strong> Reactivación severa de VHS, hongos (<em>Candida</em>) y perforación silenciosa.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">FR de Superficie Ocular Predisponentes</div>
+            <ul>
+              <li><strong>Ojo seco severo, lagoftalmos (parálisis facial VII), entropión/triquiasis, blefaritis crónica:</strong> Microerosiones recurrentes → queratitis por <em>S. aureus / S. pneumoniae</em>.</li>
+              <li><strong>Soldadura al arco o nieve sin filtro UV:</strong> Queratitis fotoeléctrica/actínica (epitelial punteada bilateral tras 6–12 h).</li>
+              <li><strong>Queratopatía neurotrófica (diabetes, VHS previo, par V):</strong> Úlceras tórpidas con escaso dolor.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tabla Comparativa de Queratitis Infecciosas (Clínica + Fluoresceína)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tipo de Queratitis</th><th>Antecedente Pivote</th><th>Aspecto Corneal / Fluoresceína</th><th>Signo Distintivo</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Bacteriana (<em>Pseudomonas, S. aureus</em>)</strong></td><td>Lentes de contacto, trauma, ojo seco, blefaritis.</td><td><span class="cloze">Infiltrado blanco/amarillento</span> bien delimitado que tiñe con fluoresceína + secreción purulenta.</td><td>Puede asociar <span class="cloze">hipopion</span> estéril; evolución rápida (24–48 h en <em>Pseudomonas</em>).</td></tr>
+              <tr><td><strong>Herpética epitelial (VHS-1)</strong></td><td>Recurrencias previas, fiebre, estrés, UV, corticoides.</td><td><span class="cloze">Úlcera dendrítica</span> ramificada con bulbos terminales (o <strong>geográfica</strong> si recibió corticoides).</td><td><span class="cloze">Hipoestesia corneal</span> marcada; ojo rojo unilateral doloroso/fotofobia.</td></tr>
+              <tr><td><strong>Micótica (<em>Fusarium, Aspergillus</em>)</strong></td><td><strong>Trauma con rama/hoja/tierra</strong> o corticoides crónicos.</td><td>Infiltrado grisáceo seco con <span class="cloze">bordes plumosos/irregulares</span> y <strong>lesiones satélites</strong>.</td><td>Evolución subaguda/indolente que empeora con antibióticos y corticoides.</td></tr>
+              <tr><td><strong><em>Acanthamoeba</em></strong></td><td>LC expuestos a <strong>agua corriente, piscina o tina</strong>.</td><td>Queratitis epitelial temprana → <span class="cloze">infiltrado estromal en anillo</span> + queratoneuritis radial.</td><td><strong>Dolor severísimo desproporcionado</strong> a los escasos signos iniciales.</td></tr>
+              <tr><td><strong>Herpes Zóster Oftálmico (VVZ)</strong></td><td>Adulto mayor / inmunosuprimido; vesículas V1.</td><td><strong>Pseudodendritas</strong> (sin bulbos terminales, tiñen poco con fluoresceína) + uveítis.</td><td><span class="cloze">Signo de Hutchinson</span> (vesículas en punta/ala nasal).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Estudio Diagnóstico (1ª y 2ª Línea) y Errores Frecuentes</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">En APS / Urgencia (Sospecha)</div>
+            <ul>
+              <li><strong>Agudeza visual + Inspección + Fluoresceína con luz azul cobalto:</strong> Confirma defecto epitelial y su morfología (dendrita vs infiltrado redondeado).</li>
+              <li><strong>Sensibilidad corneal</strong> (tocar suavemente con hebra de algodón limpio <strong>ANTES de cualquier gota anestésica</strong>): hipoestesia orienta fuertemente a VHS/VVZ.</li>
+              <li><strong>Signo de Seidel:</strong> Descartar microperforación corneal (chorro de humor acuoso diluye fluoresceína).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">En Oftalmología (Confirmación)</div>
+            <ul>
+              <li><strong>Biomicroscopía (lámpara de hendidura):</strong> Mide tamaño, profundidad estromal, adelgazamiento y reacción en cámara anterior.</li>
+              <li><strong>Raspado corneal (Gram, Giemsa, KOH, cultivos bacterianos/hongos):</strong> Indicado en úlceras <span class="cloze">centrales, &gt;2 mm, con hipopion, usuarios de LC</span>, sospecha micótica o falla de respuesta.</li>
+              <li><strong>Qué NO sirve:</strong> Un simple frotis conjuntival tiene baja correlación con la úlcera corneal; el diagnóstico definitivo exige raspado corneal por especialista.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Manejo Inicial Urgente por Etiología (Nivel_Tx: Inicial y Derivar)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Úlcera Bacteriana / Usuario de LC</div>
+            <ul>
+              <li><strong>Retirar lentes de contacto</strong> (guardar estuche/lente para cultivo) y prohibir su uso hasta alta oftalmológica.</li>
+              <li><strong>Terapia empírica inicial inmediata:</strong> Fluorquinolona de 4ª o 2ª generación de amplio espectro: <span class="cloze">moxifloxacino 0,5%</span> o <span class="cloze">ciprofloxacino 0,3%</span> 1 gota c/1 h (con carga inicial cada 15 min × 1 h en úlcera severa) mientras deriva.</li>
+              <li><strong>Manejo especialista en úlceras graves (centrales/hipopion/LC):</strong> <span class="cloze">Colirios fortificados</span> preparados en farmacia (<strong>vancomicina + ceftazidima o amikacina</strong> c/1 h) + ciclopléjico (alivia dolor y previene sinequias).</li>
+              <li><strong>PROHIBIDO parchar</strong> el ojo y <strong>PROHIBIDO corticoides iniciales</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Queratitis Herpética (VHS) y Herpes Zóster (VVZ)</div>
+            <ul>
+              <li><strong>Queratitis epitelial VHS (úlcera dendrítica):</strong> <span class="cloze">Aciclovir ungüento oftálmico 3%</span> 5 veces/día × 10–14 d (o <span class="cloze">ganciclovir gel 0,15%</span> 5 veces/día) y/o <strong>aciclovir VO 400 mg 5 veces/día</strong> (o valaciclovir 500 mg c/8–12 h × 7–10 d).</li>
+              <li><strong>CONTRAINDICACIÓN ABSOLUTA:</strong> <span class="cloze">NO corticoides tópicos</span> en úlcera dendrítica activa.</li>
+              <li><strong>Herpes Zóster Oftálmico (V1 / Hutchinson +):</strong> Iniciar precozmente (<span class="cloze">&lt;72 h</span> del rash): <strong>valaciclovir 1 g VO c/8 h × 7 d</strong> (o aciclovir 800 mg 5/día × 7–10 d) + lubricantes + derivación urgente a oftalmología.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Queratitis Micótica, Acanthamoeba y Actínica (Soldador)</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Micótica (Trauma Vegetal)</div>
+            <div>Sospechar y derivar de inmediato para raspado + antifúngicos tópicos (<span class="cloze">natamicina 5%</span> en filamentosos o voriconazol/anfotericina B). Cero corticoides ni parche.</div>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Acanthamoeba</div>
+            <div>Derivación urgente a centro terciario: requiere colirios antiamoebianos prolongados (biguanidas: <span class="cloze">PHMB / clorhexidina 0,02%</span> + propamidina) por meses.</div>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Queratitis Actínica (Soldador)</div>
+            <div>Manejo APS: analgesia oral, lágrimas artificiales frecuentes/ungüento lubricante (± ATB tópico profiláctico) y reposo visual; cicatriza en 24–48 h. <strong>NUNCA proparacaína para casa!</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Prevención y Complicaciones</div>
+        <ul>
+          <li><strong>Prevención:</strong> Educación estricta en usuarios de LC (jamás dormir con ellos, jamás enjuagar con agua de llave ni nadar/ducharse con LC); profilaxis con aciclovir VO 400 mg c/12 h por 1 año en queratitis herpéticas recurrentes (estudio HEDS); uso de careta de soldador.</li>
+          <li><strong>Complicaciones:</strong> <span class="cloze">Leucoma corneal</span> (cicatriz opaca en eje visual → requiere trasplante corneal / queratoplastia), descemetocele y <span class="cloze">perforación corneal</span>, endoftalmitis secundaria, glaucoma secundario y neovascularización corneal.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Etiológico y Manejo Inicial de Queratitis / Úlcera Corneal</div>
+        <div class="grid grid-2 txt-xs">
+          <div>
+            <label class="fw-semi" for="qAnt">1. Antecedente principal:</label>
+            <select id="qAnt">
+              <option value="lc">Usuario de lentes de contacto (duerme con ellos / mala higiene)</option>
+              <option value="lc_agua">Usuario de LC expuesto a agua/piscina + dolor extremo desproporcionado</option>
+              <option value="vhs">Recurrencias previas / estrés / hipoestesia corneal</option>
+              <option value="vegetal">Trauma ocular con rama, hoja o tierra</option>
+              <option value="vvz">Vesículas dolorosas en frente + punta nasal (dermatoma V1)</option>
+              <option value="soldador">Exposición a soldadura al arco sin protección hace 8 horas</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi" for="qFluor">2. Hallazgo a tinción con fluoresceína:</label>
+            <select id="qFluor">
+              <option value="infiltrado">Defecto epitelial + infiltrado blanco-amarillento (± hipopion)</option>
+              <option value="dendrita">Úlcera lineal ramificada con bulbos terminales (dendrita)</option>
+              <option value="plumoso">Infiltrado grisáceo de bordes plumosos con lesiones satélites</option>
+              <option value="punteada">Queratitis punteada superficial bilateral difusa</option>
+            </select>
+          </div>
+        </div>
+        <div id="qOut" class="box-tint tint-error stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Clínico: Manual Oftalmología UC vs Criterio EUNACOM / MINSAL</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Escenario</th><th class="only-uc">Criterio UC / Especialidad</th><th class="only-eunacom">Criterio EUNACOM / APS Chile</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Queratitis bacteriana grave (central / LC / hipopion)</strong></td><td class="only-uc">Tras raspado corneal se indican <strong>colirios fortificados (vancomicina + ceftazidima/amikacina)</strong> o fluorquinolona 4ª gen (moxifloxacino) c/1 h.</td><td class="only-eunacom">Médico general inicia <strong>fluorquinolona tópica (ciprofloxacino/moxifloxacino)</strong>, retira LC, <strong>NO parcha</strong> y deriva urgente (&lt;24 h).</td></tr>
+              <tr><td><strong>Tratamiento de Queratitis Herpética Epitelial</strong></td><td class="only-uc">Ganciclovir gel 0,15% o aciclovir ungüento 3% o <strong>valaciclovir/aciclovir VO</strong> (equivalentes en epitelial; VO evita toxicidad tópica).</td><td class="only-eunacom"><strong>Aciclovir ungüento 3%</strong> (o VO) + <strong>PROHIBICIÓN ABSOLUTA de corticoides tópicos</strong> + derivar a oftalmología.</td></tr>
+              <tr><td><strong>Rol de corticoides en VHS ocular</strong></td><td class="only-uc">Reservados <strong>exclusivamente al oftalmólogo</strong> en queratitis estromal inmune (con epitelio cerrado) y siempre bajo cobertura antiviral oral.</td><td class="only-eunacom">Regla absoluta para médico general: <strong>NUNCA usar corticoides tópicos</strong> en sospecha de herpes corneal (genera úlcera geográfica/perforación).</td></tr>
+              <tr><td><strong>Uso de parche ocular en úlcera corneal</strong></td><td class="only-uc">Contraindicado en toda queratitis infecciosa, usuario de LC y trauma vegetal (empeora infección y oculta progresión).</td><td class="only-eunacom">Pregunta trampa frecuente: <strong>NUNCA ocluir/parchar</strong> a usuario de lentes de contacto ni úlcera corneal sospechada.</td></tr>
+              <tr><td><strong>Herpes Zóster facial con Signo de Hutchinson</strong></td><td class="only-uc">Valaciclovir 1 g c/8 h × 7 d (&lt;72 h) + evaluación oftalmológica urgente (descartar queratitis, uveítis hipertensiva y retinitis).</td><td class="only-eunacom">Vesículas en la <strong>punta nasal</strong> = compromiso rama nasociliar (V1) → antiviral oral precoz + derivación oftalmológica obligatoria.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (OFT-05 · Imp 5)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function updateQDecisor() {
+      const a = document.getElementById('qAnt').value;
+      const f = document.getElementById('qFluor').value;
+      const out = document.getElementById('qOut');
+      if (f === 'dendrita' || a === 'vhs') {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🔴 QUERATITIS HERPÉTICA EPITELIAL (VHS-1)</div><div><strong>Conducta:</strong> Iniciar <strong>aciclovir ungüento oftálmico 3%</strong> 5 veces/día (o ganciclovir gel / aciclovir VO 400 mg 5/día) + derivación oftalmológica urgente. <strong>CONTRAINDICACIÓN ABSOLUTA: CERO corticoides tópicos</strong> (riesgo de úlcera geográfica y perforación corneal).</div>';
+        return;
+      }
+      if (a === 'lc_agua') {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 SOSPECHA QUERATITIS POR ACANTHAMOEBA (y Pseudomonas)</div><div>Dolor extremo desproporcionado + LC + exposición a agua. Retirar LC (guardar estuche), <strong>NO parchar, NO corticoides</strong>, derivación inmediata a centro con oftalmología (requiere raspado + biguanidas tópicas prolongadas).</div>';
+        return;
+      }
+      if (a === 'lc') {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 ÚLCERA CORNEAL BACTERIANA — ALTO RIESGO PSEUDOMONAS AERUGINOSA</div><div>Retirar LC inmediatamente (guardar para cultivo), iniciar <strong>fluorquinolona tópica intensiva</strong> (moxifloxacino 0,5% o ciprofloxacino 0,3% c/1 h), <strong>PROHIBIDO parchar</strong> y derivación oftalmológica urgente (&lt;24 h) para eventuales colirios fortificados.</div>';
+        return;
+      }
+      if (a === 'vegetal' || f === 'plumoso') {
+        out.className = 'box-tint tint-warning stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">⚠️ SOSPECHA QUERATITIS MICÓTICA (Fusarium / Aspergillus)</div><div>Trauma vegetal + infiltrado de bordes plumosos/satélites. <strong>NO parchar, NO corticoides.</strong> Derivación urgente a oftalmología para raspado corneal (KOH/cultivo) e inicio de <strong>natamicina 5%</strong> o voriconazol tópico.</div>';
+        return;
+      }
+      if (a === 'vvz') {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🔴 HERPES ZÓSTER OFTÁLMICO CON SIGNO DE HUTCHINSON (+)</div><div>Vesículas en punta/ala nasal = compromiso rama nasociliar (V1). Iniciar <strong>valaciclovir 1 g VO c/8 h × 7 días</strong> (o aciclovir 800 mg 5/día) idealmente &lt;72 h + lágrimas artificiales + <strong>derivación oftalmológica urgente</strong>.</div>';
+        return;
+      }
+      out.className = 'box-tint tint-success stack-sm txt-xs';
+      out.innerHTML = '<div class="fw-bold txt-sm">🟢 QUERATITIS ACTÍNICA / FOTOELÉCTRICA (Soldador UV)</div><div>Latencia típica 6–12 h con dolor bilateral y queratitis punteada superficial. Manejo APS: analgesia oral, lágrimas artificiales frecuentes/ungüento lubricante (± ATB tópico profiláctico) y control en 24–48 h. <strong>PROHIBIDO recetar proparacaína para la casa!</strong></div>';
+    }
+    document.getElementById('qAnt').addEventListener('change', updateQDecisor);
+    document.getElementById('qFluor').addEventListener('change', updateQDecisor);
+    updateQDecisor();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un hombre de 38 años con antecedente de herpes labial recurrente consulta por ojo rojo derecho de 48 horas, fotofobia, lagrimeo y dolor moderado. Al examen: inyección periquerática, disminución de la sensibilidad corneal al tacto suave con algodón y, al teñir con fluoresceína bajo luz azul cobalto, se observa una lesión lineal ramificada con bulbos terminales en la córnea paracentral. ¿Qué fármaco está ESTRICTAMENTE CONTRAINDICADO?',
+        options: [
+          'Aciclovir ungüento oftálmico al 3%.',
+          'Aciclovir o valaciclovir por vía oral.',
+          'Acetato de prednisolona al 1% (corticoide tópico).',
+          'Lágrimas artificiales sin preservantes.'
+        ],
+        correct: 2,
+        explain: 'La úlcera dendrítica con hipoestesia corneal es patognomónica de queratitis epitelial por VHS. Los corticoides tópicos están absolutamente contraindicados porque inhiben la inmunidad local, transforman la dendrita en una úlcera geográfica extensa y pueden causar perforación corneal.',
+        errEscenario: 'Ulcera dendritica a fluoresceina con hipoestesia corneal: farmaco estrictamente contraindicado',
+        errPerla: 'Queratitis herpetica (ulcera dendritica VHS): CONTRAINDICACION ABSOLUTA de corticoides topicos -> riesgo ulcera geografica y perforacion'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Una estudiante universitaria de 22 años que usa lentes de contacto blandos de uso mensual (refiere haberse quedado dormida con ellos los últimos 3 días) consulta en urgencia por dolor ocular izquierdo severo, secreción mucopurulenta verdosa y visión borrosa rápida en 24 horas. Al examen hay inyección ciliar y un infiltrado corneal blanquecino de 2,5 mm que tiñe con fluoresceína. ¿Cuál es el patógeno más temido y la conducta correcta?',
+        options: [
+          'Staphylococcus epidermidis; indicar cloranfenicol + parche oclusivo por 48 horas.',
+          'Pseudomonas aeruginosa; retirar lentes, iniciar fluorquinolona tópica (moxifloxacino/ciprofloxacino), NO parchar y derivar urgente a oftalmología.',
+          'Adenovirus; solo compresas frías y observación.',
+          'Virus herpes simple; iniciar dexametasona tópica para prevenir cicatriz.'
+        ],
+        correct: 1,
+        explain: 'En usuarios de lentes de contacto con úlcera corneal rápidamente progresiva, Pseudomonas aeruginosa es el agente más agresivo (puede perforar en 24–48 h). Se deben retirar LC, iniciar fluorquinolona tópica de inmediato, JAMÁS parchar y derivar urgente para eventuales colirios fortificados.',
+        errEscenario: 'Usuaria lentes de contacto con ulcera corneal rapida e infiltrado blanquecino',
+        errPerla: 'Lentes de contacto + ulcera corneal = Pseudomonas aeruginosa: retirar LC, fluorquinolona topica, PROHIBIDO parchar y derivar urgente'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Un trabajador agrícola de 52 años sufrió hace 6 días un golpe ocular derecho con una rama de árbol mientras podaba. Recibió colirio antibiótico con corticoide en una farmacia, pero evolucionó con dolor creciente, ojo rojo profundo y baja visual. Al examen presenta un infiltrado corneal grisáceo seco con bordes plumosos y dos pequeñas lesiones satélites adyacentes. ¿Cuál es la etiología más probable?',
+        options: [
+          'Queratitis micótica (ej. Fusarium o Aspergillus).',
+          'Queratitis actínica por radiación solar.',
+          'Conjuntivitis alérgica estacional.',
+          'Queratitis bacteriana por Neisseria gonorrhoeae.'
+        ],
+        correct: 0,
+        explain: 'Trauma corneal con materia vegetal (rama/hoja/tierra) + evolución subaguda que empeora con corticoides + infiltrado seco de bordes plumosos y lesiones satélites es la tríada clásica de queratitis micótica. Requiere derivación urgente para raspado/KOH y natamicina 5%.',
+        errEscenario: 'Trabajador agricola post trauma con rama presenta infiltrado corneal bordes plumosos y satelites',
+        errPerla: 'Trauma vegetal + infiltrado bordes plumosos/satelites = QUERATITIS MICOTICA -> derivar urgente para raspado y natamicina 5%'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'Un adulto de 68 años consulta a las 36 horas de iniciado un cuadro de dolor urente y vesículas agrupadas sobre base eritematosa en hemifrente derecha, párpado superior y en la punta nasal derecha (Signo de Hutchinson positivo). ¿Cuál es la conducta clínica correcta?',
+        options: [
+          'Indicar solo aciclovir en crema dermatológica y control ambulatorio en 1 semana.',
+          'Iniciar valaciclovir 1 g VO c/8 h por 7 días (o aciclovir VO) de inmediato Y derivar de urgencia a oftalmología para descartar queratitis/uveítis por VVZ.',
+          'Iniciar prednisona tópica ocular preventiva en APS sin antivirales.',
+          'Esperar 5 días para ver si desarrolla ojo rojo antes de derivar.'
+        ],
+        correct: 1,
+        explain: 'El Signo de Hutchinson (vesículas en punta/ala nasal) indica compromiso de la rama nasociliar del nervio oftálmico (V1), que inerva también el globo ocular (>75% de riesgo de compromiso ocular). Obliga a iniciar antiviral oral precoz (<72 h) y derivación oftalmológica urgente.',
+        errEscenario: 'Adulto mayor con herpes zoster V1 y vesiculas en la punta nasal (Signo de Hutchinson)',
+        errPerla: 'Signo de Hutchinson (+) en Herpes Zoster V1 = compromiso rama nasociliar -> valaciclovir VO precoz (<72h) + derivacion oftalmologica urgente'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Un soldador de 33 años que trabajó 3 horas sin careta protectora despierta a las 03:00 AM (8 horas después) con intenso dolor urente bilateral, lagrimeo profuso, fotofobia y blefaroespasmo. Tras 1 gota de proparacaína en el box se logra examinar: AV 20/25 bilateral, tinción con fluoresceína muestra punteado epitelial fino difuso bilateral sin infiltrados. ¿Cuál es el manejo de alta correcto?',
+        options: [
+          'Entregarle el frasco de proparacaína para aplicar cada 2 horas cuando duela.',
+          'Analgesia oral, lágrimas artificiales abundantes / ungüento lubricante (y cobertura ATB tópica profiláctica si corresponde), reposo visual y control en 24–48 h; prohibir anestésico domiciliario.',
+          'Iniciar aciclovir EV hospitalizado por 7 días.',
+          'Colocar parche compresivo bilateral durante 5 días.'
+        ],
+        correct: 1,
+        explain: 'Es una queratitis actínica (fotoeléctrica) clásica por exposición UV con latencia de 6–12 horas y queratitis punteada superficial bilateral. Reepiteliza en 24–48 horas con lubricación y analgesia oral; JAMÁS se debe entregar colirio anestésico para la casa.',
+        errEscenario: 'Soldador sin mascara con dolor bilateral a las 8h y queratitis punteada superficial bilateral',
+        errPerla: 'Queratitis actinica (soldador, latencia 6-12h): analgesia oral + lubricacion abundante (cicatriza 24-48h); NUNCA proparacaina para casa'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Oftalmologia" --subtema "OFT-05 Queratitis y Ulcera Corneal" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio OFT-05" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "OFT-05";
+  var SHEET_TITLE = "Queratitis y ulcera corneal";
+  var SHEET_IMPACT = 5;
+  var SHEET_EXIG = "Sospecha / Inicial y derivar / No";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="OFT-11" />
+  <meta name="eunacom-area" content="Oftalmología" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="Oftalmología" />
+  <meta name="eunacom-subtitle" content="Manual Oftalmología UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>OFT-11 · Retinopatía Diabética e Hipertensiva — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">OFT-11 · Imp 6</span>
+            <h1>Retinopatía Diabética e Hipertensiva</h1>
+            <span class="pill pill-round tint-primary txt-primary">GES 6/7 · Sospecha / Inicial / Seg Completo</span>
+          </div>
+          <div class="subtitle">Manual Oftalmología UC · MINSAL GES 6 (DM1) y GES 7 (DM2) · Regla 4-2-1 · Keith-Wagener-Barker I–IV · EUNACOM v3</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clasificación y Tamizaje</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Seg.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor RD / HTA</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Mapa mental de oro:</strong> La <strong>retinopatía diabética (RD)</strong> es la 1ª causa de ceguera prevenible en edad laboral (cubierta en <span class="cloze">GES 6 DM1 y GES 7 DM2</span>). El tamizaje con fondo de ojo es obligatorio: <strong>DM2 al diagnóstico</strong>, <strong>DM1 a los 5 años</strong>, y <strong>embarazo pregestacional en 1er trimestre</strong>. En <strong>retinopatía hipertensiva</strong>, el hallazgo de <span class="cloze">edema de papila (Grado IV)</span> define <strong>emergencia hipertensiva</strong>!
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y cortes de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs txt-primary fw-semi">Tamizaje FO en DM2</div>
+            <div class="stat-val"><span class="cloze">Al diagnóstico</span></div>
+            <div class="txt-xs txt-muted">Luego control <span class="cloze">anual</span> (GES 7)</div>
+          </div>
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs txt-primary fw-semi">Tamizaje FO en DM1</div>
+            <div class="stat-val"><span class="cloze">A los 5 años</span></div>
+            <div class="txt-xs txt-muted">O desde pubertad (GES 6)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Embarazo con DM</div>
+            <div class="stat-val txt-warning"><span class="cloze">1er trimestre</span></div>
+            <div class="txt-xs txt-muted">Solo DM1/DM2 (NO DM gestacional)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Signo Más Precoz RD</div>
+            <div class="stat-val txt-primary"><span class="cloze">Microaneurismas</span></div>
+            <div class="txt-xs txt-muted">Definen RDNP leve</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs txt-warning fw-semi">RDNP Severa (Regla)</div>
+            <div class="stat-val"><span class="cloze">4 – 2 – 1</span></div>
+            <div class="txt-xs txt-muted">&gt;20 hem. 4C · venas 2C · AMIR 1C</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Definición de RDP</div>
+            <div class="stat-val"><span class="cloze">Neovasos</span></div>
+            <div class="txt-xs txt-muted">Tx: <span class="cloze">Panfotocoagulación</span> / anti-VEGF</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">1ª Causa Baja AV en DM2</div>
+            <div class="stat-val txt-warning"><span class="cloze">Edema Macular</span></div>
+            <div class="txt-xs txt-muted">Tx 1ª línea: <span class="cloze">Anti-VEGF</span></div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">KWB Grado IV (HTA)</div>
+            <div class="stat-val"><span class="cloze">Edema papila</span></div>
+            <div class="txt-xs txt-muted">Emergencia HTA · bajar PAM ≤25%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">5 Pasos de Conducta del Médico General (APS y Urgencia)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Aplica el calendario de tamizaje:</strong> Pide fondo de ojo (o retinografía no midriática APS) <strong>al debut en DM2</strong>, a los <strong>5 años en DM1</strong>, y en <strong>1er trimestre si embarazo con DM1/DM2</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Separa RDNP vs RDP y Edema Macular:</strong> Microaneurismas/hemorragias = RDNP. <strong>Neovasos</strong> (papilares o retinianos) o hemorragia vítrea = <strong>RDP</strong> (riesgo inminente de ceguera!).</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Deriva oportunamente vía GES 6/7:</strong> RDNP severa (regla 4-2-1), RDP o edema macular → derivación <strong>prioritaria a oftalmología</strong> para panfotocoagulación láser y/o anti-VEGF intravítreo.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Controla metas sistémicas en APS:</strong> <span class="cloze">HbA1c &lt;7%</span>, <span class="cloze">PA &lt;130/80 mmHg</span>, lípidos y cese tabaco (única forma de evitar aparición y progresión).</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Ante crisis hipertensiva, mira la papila:</strong> Si ves <strong>edema de papila (KWB IV)</strong> + hemorragias/exudados = <strong>emergencia hipertensiva</strong> → hospitalizar e iniciar antihipertensivos EV titulados (reducir PAM máx 20–25% en 1ª hora).</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("Trampas clásicas EUNACOM")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Esperar 5 años para el primer fondo de ojo en DM2:</strong> La regla de 5 años aplica solo a <strong>DM1</strong>; en DM2 la hiperglicemia lleva años silente y hasta 20% ya tiene RD al diagnóstico.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Pedir fondo de ojo de tamizaje RD en Diabetes Gestacional:</strong> La DM gestacional NO requiere tamizaje de RD durante el embarazo; solo las gestantes con <strong>DM1 o DM2 pregestacional</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Bajar bruscamente la PA a 120/80 en KWB Grado IV:</strong> Un descenso precipitado causa hipoperfusión cerebral y neuropatía óptica isquémica; reducir PAM solo un <strong>20–25%</strong> en las primeras horas.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Creer que el edema macular solo ocurre en RDP:</strong> El <strong>edema macular diabético (EMD)</strong> puede aparecer en <strong>cualquier etapa</strong> (incluso RDNP leve) y es la causa #1 de baja visual en DM2.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología Accionable: Microangiopatía Diabética vs Hipertensiva</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Retinopatía Diabética (RD)</div>
+            <ul>
+              <li>Hiperglicemia crónica → pérdida de <span class="cloze">pericitos</span> capilares + engrosamiento membrana basal → debilidad pared capilar (<span class="cloze">microaneurismas</span>) y quiebre barrera hematorretiniana (exudados duros lipídicos y <strong>edema macular</strong>).</li>
+              <li>Oclusión capilar progresiva → <strong>isquemia retiniana</strong> (exudados algodonosos = microinfartos de capa de fibras nerviosas).</li>
+              <li>La hipoxia dispara secreción de <span class="cloze">VEGF</span> → <strong>neovascularización (RDP)</strong> frágil que sangra (HV) y fibrosa (DR traccional).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Retinopatía Hipertensiva</div>
+            <ul>
+              <li><strong>Fase vasoconstrictora:</strong> Autorregulación arteriolar ante HTA → estrechamiento arteriolar.</li>
+              <li><strong>Fase esclerótica (crónica):</strong> Hiperplasia íntima y hialinización → aumento del reflejo luminoso (<span class="cloze">hilo de cobre / plata</span>) y <strong>cruces AV patológicos</strong> (signos de Gunn y Salus).</li>
+              <li><strong>Fase exudativa / maligna (aguda severa):</strong> Necrosis fibrinoide y ruptura barrera → hemorragias en llama, exudados algodonosos, estrella macular y <strong>edema de papila (Grado IV)</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo de Progresión de RD</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">FR que Aceleran Rápidamente la RD (Cambian Frecuencia Control)</div>
+            <ul>
+              <li><strong>Embarazo en DM1/DM2 pregestacional:</strong> Riesgo de empeoramiento rápido; control estricto trimestral.</li>
+              <li><strong>Descenso ultrarrápido de HbA1c:</strong> En RDNP severa/RDP sin láser previo puede causar "empeoramiento precoz" (evaluar fondo de ojo antes de intensificar insulina agresivamente).</li>
+              <li><strong>Nefropatía diabética (albuminuria/ERC)</strong> y <strong>HTA no controlada</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">FR Principales de Aparición (Vigilancia APS)</div>
+            <ul>
+              <li><strong>Tiempo de evolución de la DM:</strong> Principal factor predictor (&gt;20 años: casi 100% DM1 y &gt;60% DM2).</li>
+              <li><strong>Mal control metabólico (HbA1c alta):</strong> Cada 1% de baja de HbA1c reduce ~35–40% el riesgo microvascular.</li>
+              <li><strong>Dislipidemia, tabaquismo y anemia</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Clasificación Internacional de Retinopatía Diabética (ETDRS / MINSAL)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Estadio</th><th>Hallazgos Clave en Fondo de Ojo</th><th>Seguimiento / Conducta</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Sin RD</strong></td><td>Fondo de ojo normal</td><td>Control <span class="cloze">anual</span> (retinografía APS / FO)</td></tr>
+              <tr><td><strong>RDNP Leve</strong></td><td>Solo <span class="cloze">microaneurismas</span></td><td>Control cada <strong>12 meses</strong> + optimizar HbA1c/PA</td></tr>
+              <tr><td><strong>RDNP Moderada</strong></td><td>Microaneurismas + hemorragias intrarretinianas, exudados duros o algodonosos (sin regla 4-2-1)</td><td>Derivar a oftalmólogo (control c/<strong>6 meses</strong>)</td></tr>
+              <tr><td><strong>RDNP Severa</strong></td><td><strong>Regla 4-2-1</strong> (≥1): <span class="cloze">&gt;20 hemorragias en 4 cuadrantes</span> · <span class="cloze">arrosariamiento venoso en ≥2 C</span> · <span class="cloze">AMIR en ≥1 C</span></td><td>Derivación <strong>prioritaria</strong> (riesgo &gt;50% de RDP a 1 año; evaluar PFC)</td></tr>
+              <tr><td><strong>RDP (Proliferativa)</strong></td><td><strong>Neovasos</strong> en papila (NVD) o retina (NVE), hemorragia prerretiniana o <span class="cloze">hemorragia vítrea</span></td><td>Derivación <strong>urgente</strong> → <strong>Panfotocoagulación láser</strong> ± anti-VEGF / vitrectomía</td></tr>
+              <tr><td><strong>Edema Macular (EMD)</strong></td><td>Engrosamiento retinal / exudados duros cerca de fóvea (en <strong>cualquier estadio</strong>; confirma con <span class="cloze">OCT macular</span>)</td><td>Derivación prioritaria → <strong>Anti-VEGF intravítreo</strong> (1ª línea)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Clasificación Retinopatía Hipertensiva (Keith-Wagener-Barker)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Grado KWB</th><th>Hallazgos Oftalmoscópicos</th><th>Significado Clínico</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Grado I</strong></td><td>Estrechamiento arteriolar leve/generalizado (relación A:V &lt; 2:3)</td><td>HTA leve o inicial; seguimiento ambulatorio</td></tr>
+              <tr><td><strong>Grado II</strong></td><td>Estrechamiento focal/marcado + <span class="cloze">cruces AV patológicos</span> (Gunn/Salus) + arteriolas en <strong>hilo de cobre/plata</strong></td><td>HTA crónica establecida (arterioesclerosis)</td></tr>
+              <tr><td><strong>Grado III</strong></td><td>Grado II + <span class="cloze">hemorragias en llama</span> + <strong>exudados algodonosos</strong> + exudados duros (estrella macular)</td><td>HTA severa con daño microvascular agudo/subagudo</td></tr>
+              <tr><td><strong>Grado IV</strong></td><td>Grado III + <span class="cloze">EDEMA DE PAPILA (papiledema)</span></td><td><strong>EMERGENCIA HIPERTENSIVA (HTA maligna)</strong> → hospitalizar + terapia EV</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tratamiento y Seguimiento de la Retinopatía Diabética (GES 6 y 7)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Rol del Médico General (Nivel Seg: Completo)</div>
+            <ul>
+              <li><strong>Tamizaje sistemático APS:</strong> Retinografía digital no midriática (leída por teleoftalmología) o fondo de ojo dilatado anual; notificar <strong>GES 6 (DM1)</strong> o <strong>GES 7 (DM2)</strong>.</li>
+              <li><strong>Metas sistémicas estrictas:</strong> HbA1c <span class="cloze">&lt;7%</span> (individualizada), PA <span class="cloze">&lt;130/80 mmHg</span> (IECA/ARA-II preferidos), estatinas + considerar <strong>fenofibrato</strong> en DM2 con RDNP (reduce progresión).</li>
+              <li><strong>Cese de tabaquismo</strong> y educación: la RD puede ser <strong>100% asintomática</strong> hasta la hemorragia vítrea → ¡nunca esperar síntomas para hacer el fondo de ojo!</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Tratamiento Especializado (Oftalmología)</div>
+            <ul>
+              <li><strong>RDP (neovasos):</strong> <span class="cloze">Panfotocoagulación láser (PFC)</span> (destruye retina periférica isquémica para bajar VEGF; reduce &gt;50% riesgo de ceguera severa) ± <strong>anti-VEGF</strong>.</li>
+              <li><strong>Edema macular diabético con compromiso central:</strong> <span class="cloze">Anti-VEGF intravítreo</span> (bevacizumab, ranibizumab, aflibercept) es 1ª línea; láser focal/en rejilla en casos extrafoveales.</li>
+              <li><strong>Hemorragia vítrea persistente o DR traccional:</strong> <span class="cloze">Vitrectomía pars plana</span> + endoláser.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Manejo de Retinopatía Hipertensiva y Complicaciones</div>
+        <ul>
+          <li><strong>Grados I–II:</strong> Optimizar control crónico de HTA en APS (programa cardiovascular / <strong>GES 21 HTA</strong>) y riesgo cardiovascular global.</li>
+          <li><strong>Grado III–IV (especialmente Grado IV con edema papilar):</strong> <strong>Hospitalizar como emergencia hipertensiva</strong>, descartar otros daños de órgano blanco (renal, cardíaco, neurológico/PRES) y reducir la PAM en no más de <span class="cloze">20–25% en las primeras horas</span> con antihipertensivos EV titulados (labetalol, nicardipino o nitroprusiato según disponibilidad).</li>
+          <li><strong>Complicaciones de la RD no tratada:</strong> Hemorragia vítrea, desprendimiento de retina traccional, edema macular crónico y <strong>glaucoma neovascular</strong>.</li>
+          <li><strong>Complicaciones del tratamiento:</strong> La PFC puede reducir levemente el campo visual periférico y la visión nocturna (sacrificio periférico para salvar la mácula!); las inyecciones intravítreas conllevan bajo riesgo de endoftalmitis (~0,05%).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Interactivo: Tamizaje/Estadio RD (GES 6/7) y Retinopatía HTA</div>
+        <div class="txt-xs">
+          <label class="fw-semi" for="sCase">Selecciona el escenario clínico de APS / Urgencia:</label>
+          <select id="sCase">
+            <option value="dm2_new">Paciente 52a recién diagnosticado con DM tipo 2, asintomático visual</option>
+            <option value="dm1_new">Adolescente 16a debuta hoy con DM tipo 1 (cetoacidosis resuelta)</option>
+            <option value="emb_dm2">Gestante 9 semanas con DM tipo 2 pregestacional vs DM gestacional 26 semanas</option>
+            <option value="rd_421">Retinografía DM2 informa &gt;20 hemorragias en los 4 cuadrantes + arrosariamiento venoso</option>
+            <option value="rdp">Fondo de ojo DM1 muestra neovasos en papila (NVD) sin pérdida de AV</option>
+            <option value="hta_g4">Hombre 48a con PA 220/130 mmHg, cefalea, fondo de ojo con hemorragias en llama y edema papilar bilateral</option>
+          </select>
+        </div>
+        <div id="sOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste UC / Guías Internacionales vs EUNACOM / MINSAL / GES</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tema</th><th class="only-uc">Enfoque UC / ADA / ICO Actual</th><th class="only-eunacom">Estándar EUNACOM / MINSAL GES 6–7</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Frecuencia tamizaje si FO normal</strong></td><td class="only-uc">ADA permite espaciar cada 1–2 años si ≥1 examen normal y glicemia bien controlada.</td><td class="only-eunacom">Regla examen Chile: <strong>DM2 al diagnóstico y luego ANUAL</strong>; <strong>DM1 a los 5 años y luego ANUAL</strong>.</td></tr>
+              <tr><td><strong>Tratamiento de RDP</strong></td><td class="only-uc">Anti-VEGF intravítreo demostró no inferioridad a PFC (Protocol S), pero requiere alta adherencia; en la práctica se combina o elige según acceso.</td><td class="only-eunacom">Tratamiento de elección clásico en <strong>RDP (neovasos) = Panfotocoagulación láser (PFC)</strong> (cubierta en GES 6/7).</td></tr>
+              <tr><td><strong>Tratamiento del Edema Macular (EMD)</strong></td><td class="only-uc"><strong>Anti-VEGF intravítreo</strong> 1ª línea en EMD con compromiso central confirmado por OCT macular.</td><td class="only-eunacom">Recordar que el EMD es la <strong>1ª causa de baja AV en DM2</strong> y puede aparecer en cualquier estadio (RDNP o RDP); requiere derivación para anti-VEGF/láser.</td></tr>
+              <tr><td><strong>Embarazo y tamizaje RD</strong></td><td class="only-uc">Consejería preconcepcional + FO en 1er trimestre y controles trimestrales + postparto en DM1/DM2 pregestacional.</td><td class="only-eunacom">Trampa clásica: <strong>DM pregestacional = FO 1er trimestre obligatorio</strong>; <strong>DM gestacional = NO requiere tamizaje de RD</strong>.</td></tr>
+              <tr><td><strong>Retinopatía HTA Grado IV</strong></td><td class="only-uc">Equivalente a HTA maligna/microangiopatía trombótica; descartar PRES e IRA, bajar PAM 20–25% con labetalol/nicardipino EV.</td><td class="only-eunacom">Keith-Wagener-Barker <strong>Grado IV = edema de papila = emergencia hipertensiva</strong> con hospitalización inmediata y descenso controlado de PA.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (OFT-11 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const SCENARIOS = {
+      dm2_new: { tone: 'tint-primary', title: 'DM TIPO 2 AL DIAGNÓSTICO — Fondo de Ojo INMEDIATO (GES 7)', body: 'Solicitar <strong>fondo de ojo / retinografía al momento del diagnóstico</strong> (hasta 20% ya presenta RD por evolución oculta previa) y repetir de forma <strong>anual</strong>. Activar GES 7 y controlar HbA1c &lt;7% y PA &lt;130/80 mmHg.' },
+      dm1_new: { tone: 'tint-success', title: 'DM TIPO 1 AL DIAGNÓSTICO — Tamizaje a los 5 Años (GES 6)', body: 'No requiere fondo de ojo inmediato al debut (excepcional RD en los primeros años en DM1). Programar primer tamizaje oftalmológico a los <strong>5 años del diagnóstico</strong> y luego <strong>anual</strong> bajo cobertura GES 6.' },
+      emb_dm2: { tone: 'tint-warning', title: 'EMBARAZO: DM Pregestacional SÍ (1er Trimestre) vs DM Gestacional NO', body: 'La embarazada con <strong>DM1 o DM2 pregestacional</strong> requiere fondo de ojo en el <strong>1er trimestre</strong> y vigilancia estrecha porque el embarazo acelera la RD. La <strong>DM gestacional</strong> NO requiere tamizaje de RD durante el embarazo.' },
+      rd_421: { tone: 'tint-warning', title: 'RDNP SEVERA (Regla 4-2-1) — Derivación Prioritaria a Oftalmología', body: 'Cumple criterio de <strong>RDNP severa</strong> (&gt;20 hemorragias en 4 cuadrantes / arrosariamiento venoso ≥2 C / AMIR ≥1 C). Alto riesgo (&gt;50% a 1 año) de progresar a RDP: derivar prioritariamente vía GES 6/7 y evitar descenso ultrarrápido de HbA1c sin control oftalmológico.' },
+      rdp: { tone: 'tint-error', title: 'RD PROLIFERATIVA (Neovasos) — Panfotocoagulación Láser Urgente', body: 'Aunque la AV sea 20/20, la presencia de <strong>neovasos papilares (NVD)</strong> confiere alto riesgo inminente de hemorragia vítrea y DR traccional. Derivación urgente vía GES 6/7 para <strong>panfotocoagulación láser (PFC)</strong> ± anti-VEGF.' },
+      hta_g4: { tone: 'tint-error', title: 'RETINOPATÍA HTA GRADO IV (KWB) — EMERGENCIA HIPERTENSIVA', body: '<strong>Edema de papila bilateral</strong> + hemorragias/exudados con PA 220/130 = hipertensión maligna con daño agudo de órgano blanco. Hospitalizar, evaluar función renal/SNC y iniciar terapia <strong>EV titulada</strong> bajando PAM máximo <strong>20–25%</strong> en las primeras horas.' }
+    };
+    function updateScen() {
+      const s = SCENARIOS[document.getElementById('sCase').value];
+      const out = document.getElementById('sOut');
+      out.className = `box-tint ${s.tone} stack-sm txt-xs`;
+      out.innerHTML = `<div class="fw-bold txt-sm">${s.title}</div><div>${s.body}</div>`;
+    }
+    document.getElementById('sCase').addEventListener('change', updateScen);
+    updateScen();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un hombre de 54 años acude a su CESFAM donde se confirma hoy el diagnóstico de diabetes mellitus tipo 2 (HbA1c 8,1%). Se encuentra asintomático desde el punto de vista visual. Según las guías MINSAL/GES 7 y EUNACOM, ¿cuándo debe solicitarse su primer fondo de ojo de tamizaje?',
+        options: [
+          'A los 5 años del diagnóstico de diabetes.',
+          'Al momento del diagnóstico y luego de forma anual.',
+          'Solo cuando presente disminución de agudeza visual o miodesopsias.',
+          'A los 10 años de evolución si logra HbA1c menor a 7%.'
+        ],
+        correct: 1,
+        explain: 'En DM tipo 2 el tamizaje de retinopatía diabética se realiza AL DIAGNÓSTICO (y luego anualmente) porque el inicio real de la enfermedad suele preceder en varios años al diagnóstico clínico. La regla de los 5 años aplica a DM tipo 1.',
+        errEscenario: 'Debut de DM tipo 2 asintomatico visual: momento del primer fondo de ojo',
+        errPerla: 'Tamizaje RD (GES 6/7): DM2 al diagnostico y anual; DM1 a los 5 anos y anual; embarazo DM pregestacional 1er trimestre'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Una paciente de 60 años con DM tipo 2 de 15 años de evolución acude con informe de fondo de ojo anual que describe: "múltiples microaneurismas, exudados duros, hemorragias intrarretinianas y proliferación de vasos neovasculares en el disco óptico (NVD) en ojo derecho". AV 20/25 bilateral. ¿Cuál es la clasificación y la conducta de elección?',
+        options: [
+          'RDNP moderada; control con nueva retinografía en 6 meses.',
+          'RDNP severa; observación y optimización exclusiva de metformina.',
+          'Retinopatía diabética proliferativa (RDP); derivación urgente a oftalmología (GES 7) para panfotocoagulación láser.',
+          'Edema macular aislado; indicar corticoides tópicos.'
+        ],
+        correct: 2,
+        explain: 'La presencia de neovasos (en papila NVD o fuera NVE) define Retinopatía Diabética Proliferativa (RDP), independiente de que la AV aún sea buena. El tratamiento de elección es la panfotocoagulación láser (PFC) ± anti-VEGF vía GES 7 para evitar hemorragia vítrea y ceguera.',
+        errEscenario: 'Paciente DM2 con neovasos en disco optico (NVD) y buena AV',
+        errPerla: 'Neovasos = RDP -> derivacion urgente GES 6/7 para panfotocoagulacion laser (PFC)'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Un hombre de 49 años con antecedente de HTA sin tratamiento consulta en urgencia por cefalea holocraneana intensa y visión borrosa bilateral. PA 230/135 mmHg. En el fondo de ojo destacan arteriolas muy estrechas, hemorragias en llama, exudados algodonosos y borramiento marcado con elevación de ambas papilas ópticas. ¿A qué grado de Keith-Wagener-Barker corresponde y qué conducta exige?',
+        options: [
+          'Grado II; reiniciar losartán oral y citar en 48 horas a policlínico.',
+          'Grado III; indicar captopril sublingual para normalizar PA a 120/80 en 30 minutos.',
+          'Grado IV (emergencia hipertensiva); hospitalizar e iniciar antihipertensivos EV titulados para bajar la PAM en 20–25% inicialmente.',
+          'Grado I; solicitar resonancia magnética ambulatoria.'
+        ],
+        correct: 2,
+        explain: 'El edema de papila define retinopatía hipertensiva Grado IV de Keith-Wagener-Barker (hipertensión maligna), que es una emergencia hipertensiva con daño agudo de órgano blanco. Requiere hospitalización y descenso controlado de la PAM (≤20–25% inicial) con fármacos EV.',
+        errEscenario: 'PA 230/135 con hemorragias en llama y edema papilar bilateral en fondo de ojo',
+        errPerla: 'Retinopatia HTA KWB Grado IV (edema de papila) = Emergencia hipertensiva -> hospitalizar + EV bajar PAM 20-25%'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Una mujer de 31 años cursa un embarazo de 27 semanas y se le diagnostica diabetes gestacional tras PTGO alterada (basal 94 mg/dL, 2 h 168 mg/dL). Nunca había tenido diabetes previa. Consulta si necesita un fondo de ojo urgente para descartar retinopatía diabética. ¿Cuál es la respuesta correcta?',
+        options: [
+          'Sí, toda diabetes gestacional tiene alto riesgo de RD proliferativa durante el embarazo.',
+          'No requiere tamizaje de retinopatía diabética durante el embarazo; el fondo de ojo del 1er trimestre está indicado en mujeres con DM1 o DM2 pregestacional.',
+          'Sí, pero debe esperar obligatoriamente hasta las 36 semanas.',
+          'Sí, y requiere panfotocoagulación preventiva.'
+        ],
+        correct: 1,
+        explain: 'La diabetes gestacional de inicio en el 2°-3° trimestre no produce retinopatía diabética durante el embarazo y NO requiere fondo de ojo de tamizaje. Por el contrario, las gestantes con DM1 o DM2 pregestacional sí requieren fondo de ojo precoz en 1er trimestre y control estrecho.',
+        errEscenario: 'Embarazada 27 semanas con DM gestacional consulta por tamizaje de RD',
+        errPerla: 'Embarazo y RD: tamizaje obligatorio 1er trimestre en DM1/DM2 pregestacional; NO indicado en DM gestacional'
+      },
+      {
+        id: 5, tag: 'LAGUNA',
+        stem: '¿Cuál de los siguientes hallazgos oftalmoscópicos constituye la manifestación clínica MÁS PRECOZ de la retinopatía diabética y cuál es la causa MÁS FRECUENTE de pérdida de agudeza visual en pacientes con DM tipo 2?',
+        options: [
+          'Neovasos papilares / Hemorragia vítrea.',
+          'Microaneurismas / Edema macular diabético.',
+          'Cruces arteriovenosos / Desprendimiento de retina traccional.',
+          'Exudados algodonosos / Glaucoma neovascular.'
+        ],
+        correct: 1,
+        explain: 'Los microaneurismas (dilataciones saculares capilares por pérdida de pericitos) son el signo oftalmoscópico más precoz (RDNP leve), mientras que el edema macular diabético es la primera causa de deterioro de la agudeza visual en DM2 y puede ocurrir en cualquier estadio.',
+        errEscenario: 'Hallazgo mas precoz de RD y primera causa de perdida de AV en DM2',
+        errPerla: 'RD: signo mas precoz = microaneurismas; 1a causa de perdida de AV en DM2 = edema macular diabetico (Tx: anti-VEGF)'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Oftalmologia" --subtema "OFT-11 Retinopatia diabetica e hipertensiva" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio OFT-11" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "OFT-11";
+  var SHEET_TITLE = "Retinopatia diabetica e hipertensiva";
+  var SHEET_IMPACT = 6;
+  var SHEET_EXIG = "Sospecha / Inicial y derivar / Completo";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

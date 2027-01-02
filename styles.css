@@ -447,3 +447,215 @@ footer.app-foot {
   margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5;
 }
 .visual-list li + li { margin-top: 4px; }
+
+/* Segmented Controls responsivos en iPhone 390px (Simulacro 3 tabs + Ojo/Lab 2 tabs) */
+@media (max-width: 520px) {
+  .seg-sim, .seg-ojo {
+    display: grid; width: 100%;
+  }
+  .seg-sim { grid-template-columns: repeat(3, 1fr); }
+  .seg-ojo { grid-template-columns: repeat(2, 1fr); }
+  .seg-sim button, .seg-ojo button {
+    padding: 6px 4px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+}
+
+/* =========================================================================
+ * MODO TURNO PEDIÁTRICO UC — MONITOR UCI + TEP + ESTABILIDAD
+ * ========================================================================= */
+.turno-case-card { transition: border-color 0.15s ease; }
+.turno-case-card:hover { border-color: var(--primary); }
+
+.turno-monitor {
+  background: linear-gradient(160deg, #0b1222 0%, #111b33 100%);
+  color: #f1f5f9;
+  border: 1px solid #263554;
+  border-radius: 14px;
+  padding: 12px 13px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+}
+.turno-mon-title {
+  font-size: 14px; font-weight: 800; color: #f8fafc; letter-spacing: -0.01em;
+}
+.turno-mon-sub {
+  font-size: 11.5px; color: #94a3b8; margin-top: 2px;
+}
+.turno-exit-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+.turno-exit-btn:hover {
+  border-color: #f87171; color: #fca5a5;
+}
+
+.vital-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+@media (min-width: 560px) {
+  .vital-grid { grid-template-columns: repeat(6, 1fr); }
+}
+.vital-tile {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid #263554;
+  border-radius: 9px;
+  padding: 6px 7px;
+  text-align: center;
+}
+.vital-tile.vital-alert {
+  background: rgba(220, 38, 38, 0.20);
+  border-color: rgba(248, 113, 113, 0.65);
+}
+.vital-lbl {
+  font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.vital-val {
+  font-size: 12.5px; font-weight: 800; color: #34d399; margin-top: 1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.vital-tile.vital-alert .vital-val { color: #fca5a5; }
+
+.tep-wrap {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid #233250;
+  border-radius: 10px;
+  padding: 8px 9px;
+}
+.turno-imp-badge {
+  font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: rgba(59, 130, 246, 0.22); border: 1px solid rgba(96, 165, 250, 0.45); color: #93c5fd;
+}
+.tep-grid {
+  display: grid; grid-template-columns: 1fr; gap: 6px;
+}
+@media (min-width: 520px) {
+  .tep-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.tep-chip {
+  border-radius: 8px; padding: 6px 8px; border: 1px solid;
+}
+.tep-ok { background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.38); }
+.tep-warn { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); }
+.tep-err { background: rgba(239, 68, 68, 0.16); border-color: rgba(248, 113, 113, 0.50); }
+.tep-head {
+  font-size: 11px; font-weight: 800; color: #f8fafc; display: flex; align-items: center; gap: 5px;
+}
+.tep-letter {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 17px; height: 17px; border-radius: 999px; font-size: 10.5px; font-weight: 900;
+  background: rgba(255, 255, 255, 0.14); color: #fff;
+}
+.tep-txt { font-size: 11.5px; color: #e2e8f0; margin-top: 2px; line-height: 1.32; }
+
+.turno-stab-bar {
+  height: 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden;
+}
+.turno-stab-fill { height: 100%; transition: width 0.3s ease; border-radius: 999px; }
+.stab-ok { background: #22c55e; }
+.stab-warn { background: #f59e0b; }
+.stab-err { background: #ef4444; }
+.turno-details {
+  padding-top: 6px; border-top: 1px solid var(--card-border);
+}
+
+/* =========================================================================
+ * LABORATORIO DE FISIOPATOLOGÍA ÁCIDO-BASE, GASES & ELP
+ * ========================================================================= */
+.lab-input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+@media (min-width: 480px) {
+  .lab-input-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 680px) {
+  .lab-input-grid { grid-template-columns: repeat(5, 1fr); }
+}
+.lab-input-grid input {
+  padding: 7px 8px; font-family: var(--font-mono); font-weight: 700; font-size: 13.5px;
+}
+
+/* Escala visual interactiva de pH */
+.ph-scale-wrap { padding: 18px 4px 2px; }
+.ph-scale-bar {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  display: flex;
+  overflow: visible;
+  border: 1px solid var(--border);
+}
+/* 6.90..7.35 = 56.25%, 7.35..7.45 = 12.5%, 7.45..7.70 = 31.25% */
+.ph-zone-acid {
+  width: 56.25%; height: 100%; border-radius: 999px 0 0 999px;
+  background: linear-gradient(90deg, #dc2626 0%, #f59e0b 100%);
+}
+.ph-zone-norm {
+  width: 12.5%; height: 100%;
+  background: #22c55e;
+}
+.ph-zone-alk {
+  width: 31.25%; height: 100%; border-radius: 0 999px 999px 0;
+  background: linear-gradient(90deg, #3b82f6 0%, #7c3aed 100%);
+}
+.ph-needle {
+  position: absolute;
+  top: -5px;
+  width: 4px;
+  height: 24px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--fg);
+  box-shadow: 0 0 0 2px var(--card);
+  transition: left 0.2s ease;
+}
+.ph-needle-lbl {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Panel de laboratorio en entrenador de 20 casos */
+.lab-panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 9px 10px;
+}
+.lab-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+@media (min-width: 520px) {
+  .lab-panel-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.lab-cell {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.lab-cell span { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+.lab-cell strong { font-size: 13px; color: var(--fg); }
+.lab-extras {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  color: var(--primary);
+  font-weight: 700;
+}

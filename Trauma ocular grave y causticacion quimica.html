@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="OFT-07" />
+  <meta name="eunacom-area" content="Oftalmología" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="Oftalmología" />
+  <meta name="eunacom-subtitle" content="Manual Oftalmología UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>OFT-07 · Trauma Ocular Grave (GES 52), Herida Penetrante, Hifema y Causticación Química — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">OFT-07 · Imp 6</span>
+            <h1>Trauma Ocular Grave (GES 52) y Causticación Química</h1>
+            <span class="pill pill-round tint-error txt-error">GES 52 · Inicial y Derivar</span>
+          </div>
+          <div class="subtitle">Clasificación BETT · Herida Penetrante / Globo Abierto (Escudo Rígido · CERO Colirios) · Hifema · Causticación (Álcalis &gt; Ácidos · Lavado ≥30 min) · Blow-out</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM/MINSAL</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 BETT y Fisiología</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Protocolo GES 52</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Trauma Ocular</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM/GES</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Doble emergencia GES N° 52 (Confirmación oftalmólogo ≤12 h):</strong> (1) En <strong>causticación química</strong> (<span class="cloze">álcalis PEOR que ácidos</span> por necrosis licuefactiva), la conducta #1 ANTES de tomar AV o historia es <span class="cloze">lavado profuso inmediato ≥30 min (1–2 L SF/agua)</span> + limpiar fondos de saco hasta pH 7,0–7,4. (2) En sospecha de <strong>globo abierto / herida penetrante</strong> (pupila en gota, prolapso uveal, Seidel +), detener examen, poner <span class="cloze">escudo rígido protector</span>, <strong>NO presionar, NO aplicar colirios ni ungüentos</strong>, dejar en ayuno + ATB EV + antitetánica y derivar inmediato.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y Reglas de Oro de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs txt-primary fw-semi">Garantía GES N° 52</div>
+            <div class="stat-val"><span class="cloze">Confirmación ≤12 h</span></div>
+            <div class="txt-xs txt-muted">Tx inmediato · notificar IPG GES</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Lavado Causticación</div>
+            <div class="stat-val"><span class="cloze">≥30 min · 1–2 L</span></div>
+            <div class="txt-xs txt-muted">SF/RL o agua ANTES de medir AV</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Meta pH Conjuntival</div>
+            <div class="stat-val txt-success"><span class="cloze">pH 7,0–7,4</span></div>
+            <div class="txt-xs txt-muted">Medir 5–10 min post-lavado</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Álcalis vs Ácidos</div>
+            <div class="stat-val"><span class="cloze">Licuefactiva &gt; Coagulativa</span></div>
+            <div class="txt-xs txt-muted">Álcalis (cal/soda) penetran profundo</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Protección Globo Abierto</div>
+            <div class="stat-val txt-error"><span class="cloze">Escudo rígido</span></div>
+            <div class="txt-xs txt-muted">NO parche compresivo · NO colirios</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Imagen CEIO Metálico</div>
+            <div class="stat-val txt-primary"><span class="cloze">TAC órbitas s/c</span></div>
+            <div class="txt-xs txt-muted"><strong>RMN PROHIBIDA</strong> (moviliza metal!)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Hifema: Resangrado</div>
+            <div class="stat-val txt-warning"><span class="cloze">Días 3–5</span></div>
+            <div class="txt-xs txt-muted">Cabecera 30° · EVITAR AINEs/AAS</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Peor Signo Causticación</div>
+            <div class="stat-val txt-error"><span class="cloze">Isquemia límbica</span></div>
+            <div class="txt-xs txt-muted">Limbo blanco pálido (células madre)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">5 Acciones Inmediatas en Urgencia (Trauma Ocular Grave)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>¿Salpicadura química?</strong> Irrigar <strong>AL INSTANTE</strong> ≥30 min (1–2 L SF/RL o agua corriente) ANTES de preguntar nada ni medir AV; evertir párpados y retirar partículas de cal/cemento con tórula húmeda; controlar pH.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>¿Sospecha de globo abierto (Seidel +, pupila en gota, prolapso uveal, herida cortopunzante)?</strong> <strong>DETENER examen</strong>, colocar <span class="cloze">escudo rígido</span> apoyado en reborde óseo, NO gotas ni ungüentos, NO palpar tono.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Medidas sistémicas en Globo Abierto:</strong> Régimen cero (ayuno), cabecera 30°, <strong>antiemético + analgesia EV</strong> (evita Valsalva), <span class="cloze">ATB EV profiláctico</span> (endoftalmitis) y <span class="cloze">vacuna antitetánica</span>.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>¿Antecedente de martilleo metal sobre metal o esmeril sin antiparras?</strong> Sospechar <span class="cloze">cuerpo extraño intraocular (CEIO)</span> aunque el ojo parezca tranquilo → solicitar <strong>TAC de órbitas sin contraste</strong> (JAMÁS RMN).</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Activación legal GES 52:</strong> Llenar <strong>Constancia IPG GES 52</strong> (+ DIAT si accidente laboral Ley 16.744) y trasladar urgente a centro con oftalmólogo (&lt;12 h).</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("Errores iatrogénicos catastróficos")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Medir AV o esperar pH antes de lavar una causticación:</strong> Cada minuto de álcali en contacto destruye el endotelio y las células madre límbicas → <span class="cloze">lavar primero, preguntar después</span>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Intentar neutralizar un álcali con ácido (o viceversa):</strong> Genera <span class="cloze">reacción exotérmica</span> que produce quemadura térmica adicional. Solo irrigar con SF/RL/agua.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Presionar, poner parche compresivo o aplicar ungüento en globo abierto:</strong> Puede expulsar cristalino/retina o introducir ungüento tóxico dentro del ojo.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Indicar AINEs/AAS en hifema o pedir RMN en CEIO metálico:</strong> AINEs/AAS disparan <span class="cloze">resangrado</span> (días 3–5); la RMN moviliza esquirlas ferromagnéticas y destruye el globo.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Clasificación BETT (Birmingham Eye Trauma Terminology)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Trauma a Globo Cerrado (Pared íntegra)</div>
+            <ul>
+              <li><strong>Contusión:</strong> Trauma romo (pelota, puño, elástico) sin herida de espesor total. Puede producir <span class="cloze">hifema</span>, iridodiálisis, catarata traumática, subluxación cristalino, conmoción retiniana (edema de Berlín) o desgarro/DR.</li>
+              <li><strong>Laceración lamelar:</strong> Herida de espesor parcial de córnea o esclera.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">Trauma a Globo Abierto (Espesor total)</div>
+            <ul>
+              <li><strong>Ruptura / Estallido:</strong> Trauma contuso de alta energía → aumento brusco de PIO que abre el globo <strong>de adentro hacia afuera</strong> (sitios más débiles: <span class="cloze">limbo e inserción de rectos</span>).</li>
+              <li><strong>Laceración (cortopunzante, afuera → adentro):</strong>
+                <br>• <strong>Penetrante:</strong> Orificio de entrada único.
+                <br>• <strong>Perforante:</strong> Orificio de entrada + orificio de salida.
+                <br>• <strong>CEIO:</strong> Cuerpo extraño retenido dentro del globo (alto riesgo de endoftalmitis por <em>Bacillus cereus</em> y metalosis/siderosis).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Fisiopatología de Causticación Química: Por Qué los Álcalis Son Más Graves</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">Álcalis (Soda cáustica, Cal/Cemento, Amoníaco, Destapacañerías)</div>
+            <ul>
+              <li>Producen <span class="cloze">necrosis licuefactiva</span> y saponificación de fosfolípidos de membranas celulares.</li>
+              <li>Atraviesan la córnea en <strong>segundos-minutos</strong> dañando estroma, endotelio, iris, cristalino y malla trabecular.</li>
+              <li>Partículas sólidas (cal/cemento) atrapadas en fondos de saco siguen liberando álcali si no se evierten párpados!</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="fw-bold txt-warning">Ácidos (Ácido sulfúrico/batería, Clorhídrico, Acético)</div>
+            <ul>
+              <li>Producen <span class="cloze">necrosis coagulativa</span> que precipita proteínas epiteliales superficiales creando una <strong>barrera física relativa</strong> que frena parcialmente la penetración profunda.</li>
+              <li><strong>Excepción mortal/grave:</strong> <span class="cloze">Ácido fluorhídrico</span> (limpiadores industriales/vidrio) — penetra profundamente igual o peor que un álcali y produce hipocalcemia severa!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Signos Diagnósticos Clave por Cuadro Traumático</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Entidad</th><th>Signos Clínicos Pivote</th><th>Estudio Permitido vs Prohibido</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Herida Penetrante / Estallido (Globo Abierto)</strong></td><td><span class="cloze">Pupila en gota / discoria</span> (apunta a herida), <span class="cloze">prolapso uveal</span> (tejido oscuro), <span class="cloze">Signo de Seidel (+)</span>, cámara anterior plana o muy profunda, quemosis hemorrágica 360°, hipotonía, baja severa AV.</td><td><strong>Permitido:</strong> TAC órbitas sin contraste (cortes finos).<br><strong>PROHIBIDO:</strong> Palpar PIO, evertir párpados, ecografía con presión, RMN.</td></tr>
+              <tr><td><strong>Cuerpo Extraño Intraocular (CEIO)</strong></td><td>Antecedente de <strong>martilleo metal/metal, esmeril o explosión</strong>; a veces herida de entrada puntiforme casi invisible y ojo con escaso dolor inicial!</td><td><strong>TAC de órbitas sin contraste</strong> (gold standard).<br><strong>PROHIBIDA RMN</strong> (moviliza metal ferromagnético!).</td></tr>
+              <tr><td><strong>Hifema Traumático</strong></td><td>Nivel hemático visible en cámara anterior tras trauma contuso; visión borrosa, fotofobia, somnolencia en niños.</td><td>Descartar globo abierto; oftalmólogo mide PIO y evalúa fondo de ojo (y tamizaje drepanocitosis si población de riesgo).</td></tr>
+              <tr><td><strong>Causticación Química</strong></td><td>Ojo rojo o <strong>conjuntiva/limbo blanco pálido (<span class="cloze">isquemia límbica</span> = peor pronóstico Roper-Hall grado IV)</strong>, opacidad corneal ("vidrio esmerilado"), dolor extremo.</td><td><strong>Tira de pH conjuntival</strong> post-lavado (meta 7,0–7,4); fluoresceína post-lavado para cuantificar defecto epitelial.</td></tr>
+              <tr><td><strong>Fractura Piso Órbita (<em>Blow-out</em>)</strong></td><td><span class="cloze">Diplopía vertical</span> (limitación supraducción por atrapamiento recto inferior), enoftalmos, <span class="cloze">hipoestesia infraorbitaria (V2)</span>, enfisema subcutáneo.</td><td><strong>TAC de órbitas sin contraste</strong> (cortes coronales). Niño "white-eyed" con bradicardia/vómitos = urgencia quirúrgica!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Clasificación Pronóstica de Causticación (Roper-Hall — Perla UC)</div>
+        <div class="grid grid-4">
+          <div class="subcard"><div class="fw-bold txt-success">Grado I (Bueno)</div><div>Daño solo epitelial corneal; <strong>0% isquemia límbica</strong>.</div></div>
+          <div class="subcard"><div class="fw-bold txt-primary">Grado II (Bueno)</div><div>Córnea turbia (se ve iris); isquemia límbica <strong>&lt;1/3</strong>.</div></div>
+          <div class="subcard"><div class="fw-bold txt-warning">Grado III (Reservado)</div><div>Pérdida epitelial total, iris borroso; isquemia <strong>1/3 a 1/2</strong>.</div></div>
+          <div class="subcard tint-error" style="border-color:var(--tint-error-bd);"><div class="fw-bold txt-error">Grado IV (Muy Malo)</div><div>Córnea opaca (no se ve iris/pupila); isquemia <strong>&gt;1/2 limbo</strong>.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Garantía GES N° 52 (Trauma Ocular Grave) y Protocolos de Estabilización</div>
+        <div class="box-tint tint-primary" style="margin-bottom:8px;">
+          <strong>Normativa Chile — GES N° 52:</strong> Todo paciente (FONASA/ISAPRE) con sospecha de trauma ocular grave tiene derecho a <strong>confirmación por especialista oftalmólogo dentro de <span class="cloze">12 horas</span></strong> y <strong>tratamiento inmediato</strong> (quirúrgico o médico) tras confirmación. Emitir obligatoriamente <strong>Constancia IPG GES</strong> (+ DIAT Ley 16.744 si accidente laboral!).
+        </div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">Protocolo Globo Abierto / Penetrante / CEIO</div>
+            <ul>
+              <li><strong>Protección mecánica:</strong> <span class="cloze">Escudo rígido</span> (Fox o base de vaso plástico sobre reborde óseo); <strong>PROHIBIDO parche compresivo</strong>.</li>
+              <li><strong>Cero tópicos:</strong> <strong>NO colirios, NO anestésicos, NO ungüentos</strong>. NO retirar objetos empalados ni tejido uveal prolapsado.</li>
+              <li><strong>Control de presión / Valsalva:</strong> Régimen cero (ayuno), cabecera 30°, <strong>ondansetrón EV</strong> + analgesia EV (evitar vómito/tos/llanto).</li>
+              <li><strong>Profilaxis infecciosa:</strong> <span class="cloze">ATB EV amplio espectro</span> (p. ej. <strong>vancomicina + ceftazidima</strong> o ciprofloxacino/clindamicina EV según guía local, cubre <em>Bacillus/S. aureus</em>/Gram-) + <span class="cloze">vacuna antitetánica</span> según esquema.</li>
+              <li><strong>Imagen y traslado:</strong> TAC órbitas sin contraste (si estable y disponible sin retrasar) + traslado urgente GES 52 para cierre quirúrgico (&lt;24 h).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="fw-bold txt-warning">Protocolo Causticación Química y Hifema</div>
+            <ul>
+              <li><strong>Causticación (Paso 1 ABSOLUTO):</strong> <strong>Lavado profuso continuo ≥30 min (1–2 L SF o RL o agua)</strong> ANTES de AV/historia. Usar 1 gota proparacaína para tolerar lavado + <strong>evertir párpados y barrer fondos de saco</strong> con tórula húmeda. Medir pH 5–10 min después; continuar lavando hasta <span class="cloze">pH 7,0–7,4</span>. Derivar urgente GES 52 (especialista usa lágrimas sin preservantes, ATB tópico, ciclopléjico, vitamina C/doxiciclina y corticoide precoz solo primeros 7–10 d).</li>
+              <li><strong>Hifema Traumático:</strong> Descartar globo abierto → <span class="cloze">reposo semisentado 30–45°</span> + escudo rígido + analgesia con <strong>paracetamol</strong> (<strong>PROHIBIDO AINEs y AAS</strong> por riesgo de resangrado días 3–5!) + derivación urgente GES 52.</li>
+              <li><strong>Fractura Blow-out:</strong> <strong>Prohibir sonarse la nariz</strong> (riesgo enfisema orbitario compresivo!), hielo local, analgesia, ATB VO si compromiso sinusal y derivar (urgente si niño con atrapamiento/reflejo oculocardíaco!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Complicaciones Tardías Críticas</div>
+        <ul>
+          <li><strong>Globo abierto / CEIO:</strong> <span class="cloze">Endoftalmitis postraumática</span> (<em>Bacillus cereus</em> fulminante en trauma rural/tierra!), desprendimiento de retina, metalosis (siderosis por hierro / calcosis por cobre) y <span class="cloze">oftalmía simpática</span> (panuveítis autoinmune bilateral que puede afectar el ojo sano semanas-años después!).</li>
+          <li><strong>Hifema:</strong> Resangrado secundario (días 3–5), glaucoma secundario agudo/tardío (recesión angular) e <span class="cloze">impregnación hemática corneal</span> irreversible.</li>
+          <li><strong>Causticación:</strong> Insuficiencia de células madre límbicas, opacidad corneal total, <span class="cloze">simbléfaron</span> (adherencia párpado-globo), ojo seco severo, glaucoma y perforación.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor de Emergencia Traumática Ocular (GES 52)</div>
+        <div class="txt-xs">
+          <label class="fw-semi" for="tType">Selecciona el escenario traumático que llega al box de urgencia:</label>
+          <select id="tType">
+            <option value="alcali">Salpicadura con cal, cemento o soda cáustica (Álcali) hace 10 minutos</option>
+            <option value="penetrante">Herida cortopunzante ocular con pupila en gota y masa oscura en el limbo</option>
+            <option value="martillo">Trabajador golpeando cincel/martillo sin antiparras → molestia ocular leve</option>
+            <option value="hifema">Golpe contuso con pelota de tenis → sangre ocupando 1/3 inferior cámara anterior</option>
+            <option value="blowout_nino">Niño tras pelotazo en órbita con ojo blanco, diplopía al mirar arriba, vómitos y bradicardia</option>
+          </select>
+        </div>
+        <div id="tOut" class="box-tint tint-error stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Clínico: Manual Oftalmología UC vs Normativa GES 52 / EUNACOM</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Escenario</th><th class="only-uc">Enfoque UC / Especialidad</th><th class="only-eunacom">Regla EUNACOM / GES 52 MINSAL</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Garantía GES N° 52 (Trauma Ocular Grave)</strong></td><td class="only-uc">Activar Constancia IPG GES + evaluar si es accidente laboral (Ley 16.744 prevalece en cobertura mutual).</td><td class="only-eunacom"><strong>GES 52</strong> garantiza confirmación por oftalmólogo dentro de <strong>12 horas</strong> y tratamiento inmediato por especialista.</td></tr>
+              <tr><td><strong>Fluido de lavado en Causticación Química</strong></td><td class="only-uc">Ringer Lactato o SF isotónico (idealmente con lente de Morgan) por ≥30 min hasta pH 7,0–7,4; en el lugar del accidente usar agua corriente de inmediato.</td><td class="only-eunacom">Regla de examen: <strong>LAVAR ≥30 min (1–2 L) ANTES de medir AV o historia</strong>, evertir párpados y <strong>NUNCA neutralizar</strong> con ácido/base.</td></tr>
+              <tr><td><strong>Antibiótico EV en Globo Abierto</strong></td><td class="only-uc">Esquema amplio contra <em>S. aureus</em>, Gram(-) y <em>Bacillus</em> (ej. vancomicina + ceftazidima o ciprofloxacino/clindamicina EV) + antitetánica.</td><td class="only-eunacom">Combo obligatorio antes de trasladar: <strong>escudo rígido + NO gotas/ungüentos + ayuno + antiemético/analgesia EV + ATB EV + antitetánica</strong>.</td></tr>
+              <tr><td><strong>Estudio de imagen ante sospecha CEIO</strong></td><td class="only-uc">TAC de órbitas sin contraste cortes finos (1 mm) es el gold standard; ecografía B solo post-cierre por especialista.</td><td class="only-eunacom"><strong>TAC de órbitas sin contraste</strong> siempre ante martilleo metal/metal; <strong>RMN ESTRICTAMENTE PROHIBIDA</strong>.</td></tr>
+              <tr><td><strong>Analgesia en Hifema Traumático</strong></td><td class="only-uc">Paracetamol o analgesia sin efecto antiplaquetario + reposo cabecera 30°; corticoides y ciclopléjicos los indica el oftalmólogo.</td><td class="only-eunacom"><strong>EVITAR AINEs y Aspirina</strong> en todo hifema por riesgo de resangrado masivo en los días 3–5.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (OFT-07 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const T_MAP = {
+      alcali: { tone: 'tint-error', title: '🚨 CAUSTICACIÓN POR ÁLCALI (EMERGENCIA #1 — GES 52)', body: '<strong>1° LAVADO PROFUSO INMEDIATO ≥30 min (1–2 L SF/RL o agua) ANTES de tomar AV o anamnesis.</strong> 2° Anestésico tópico puntual + eversión de párpados y barrido con tórula húmeda de partículas de cal/cemento en fondos de saco. 3° Control pH hasta 7,0–7,4 (NUNCA neutralizar con ácido!). 4° Evaluar AV/isquemia límbica y derivar urgente GES 52.' },
+      penetrante: { tone: 'tint-error', title: '🚨 HERIDA PENETRANTE / GLOBO ABIERTO (GES 52)', body: 'Pupila en gota + prolapso uveal = globo abierto confirmado. <strong>DETENER EXAMEN.</strong> NO tocar prolapso, NO presionar, NO aplicar colirios ni ungüentos. Colocar <strong>escudo rígido protector</strong>, régimen cero, cabecera 30°, antieméticos/analgesia EV, <strong>ATB EV amplio espectro</strong>, vacuna antitetánica, Constancia GES 52 y traslado inmediato (&lt;12 h).' },
+      martillo: { tone: 'tint-warning', title: '⚠️ ALTA SOSPECHA DE CUERPO EXTRAÑO INTRAOCULAR (CEIO — GES 52)', body: 'El golpe metal contra metal proyecta esquirlas de alta velocidad con herida de entrada puntiforme a veces indolora. <strong>Solicitar TAC de órbitas sin contraste</strong> (<strong>PROHIBIDA RMN</strong>!). Si confirma CEIO o duda de globo abierto → escudo rígido, ATB EV, antitetánica y derivación urgente GES 52.' },
+      hifema: { tone: 'tint-warning', title: '🟠 HIFEMA TRAUMÁTICO (GES 52)', body: 'Descartar primero globo abierto. Indicar <strong>reposo semisentado 30–45°</strong>, escudo protector, analgesia con <strong>paracetamol (PROHIBIDO AINEs y AAS</strong> por riesgo de resangrado días 3–5!) y <strong>derivación urgente a oftalmología (GES 52)</strong> para control de PIO y fondo de ojo.' },
+      blowout_nino: { tone: 'tint-error', title: '🚨 FRACTURA BLOW-OUT PEDIÁTRICA ("WHITE-EYED") CON REFLEJO OCULOCARDÍACO', body: 'Atrapamiento del músculo recto inferior en fractura en tallo verde con isquemia muscular y estímulo vagal (bradicardia/náuseas/vómitos). <strong>URGENCIA QUIRÚRGICA (&lt;24–48 h):</strong> TAC órbitas sin contraste, prohibir sonarse la nariz, monitorización cardíaca y derivación inmediata a oftalmología/cirugía orbitaria.' }
+    };
+    function updateTDecisor() {
+      const t = T_MAP[document.getElementById('tType').value];
+      const out = document.getElementById('tOut');
+      out.className = `box-tint ${t.tone} stack-sm txt-xs`;
+      out.innerHTML = `<div class="fw-bold txt-sm">${t.title}</div><div>${t.body}</div>`;
+    }
+    document.getElementById('tType').addEventListener('change', updateTDecisor);
+    updateTDecisor();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un obrero de la construcción de 34 años ingresa corriendo al servicio de urgencia gritando de dolor tras sufrir salpicadura de cemento/cal viva en ambos ojos hace 12 minutos. Presenta intenso blefaroespasmo y lagrimeo. ¿Cuál es la PRIMERA acción médica inmediata?',
+        options: [
+          'Medir primero la agudeza visual en cartilla de Snellen y tomar una anamnesis laboral detallada.',
+          'Aplicar una solución ácida diluida para neutralizar el álcali antes de irrigar.',
+          'Iniciar lavado ocular profuso inmediato con al menos 1–2 litros de SF o Ringer Lactato durante ≥30 minutos, evertiendo párpados para retirar partículas de cal, ANTES de medir AV.',
+          'Colocar parche compresivo bilateral y derivar sin tocar el ojo a un centro terciario.'
+        ],
+        correct: 2,
+        explain: 'La causticación química (especialmente por álcalis como cal/cemento que causan necrosis licuefactiva penetrante) es la ÚNICA emergencia oftalmológica que se trata ANTES de medir agudeza visual o historia. Se irriga ≥30 min, se limpian fondos de saco hasta pH 7,0–7,4 y nunca se neutraliza químicamente.',
+        errEscenario: 'Obrero con salpicadura de cemento/cal en ambos ojos hace 12 minutos: primera conducta',
+        errPerla: 'Causticacion quimica (alcalis = necrosis licuefactiva): LAVADO PROFUSO INMEDIATO >=30 min (1-2 L SF/agua) + limpiar fondos de saco ANTES de AV'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Un hombre de 28 años sufre un corte ocular derecho con un trozo de vidrio. En urgencia presenta visión de cuenta dedos, pupila derecha deformada en forma de gota apuntando hacia las 3 horas y una pequeña masa oscura pigmentada protruyendo en el limbo escleral. ¿Cuál es la conducta inicial CORRECTA?',
+        options: [
+          'Retirar cuidadosamente la masa oscura con pinza pensando que es un cuerpo extraño e instilar cloranfenicol ungüento.',
+          'Evertir el párpado superior, palpar la presión intraocular y aplicar parche compresivo apretado.',
+          'Detener el examen, colocar escudo rígido protector (sin colirios ni ungüentos), dejar en ayuno, dar antiemético/analgesia EV, ATB EV profiláctico, vacuna antitetánica y derivar urgente GES 52.',
+          'Solicitar una resonancia magnética de órbitas urgente para evaluar el nervio óptico.'
+        ],
+        correct: 2,
+        explain: 'La pupila en gota + masa oscura en el limbo (prolapso uveal/iris) confirman herida penetrante (globo abierto). Jamás se toca el prolapso, jamás se aplican gotas/ungüentos ni parche compresivo: escudo rígido + ayuno + antiemético/analgesia EV + ATB EV + antitetánica + derivación urgente GES 52 (<12 h).',
+        errEscenario: 'Herida ocular con vidrio pupila en gota y prolapso uveal en limbo',
+        errPerla: 'Globo abierto (pupila en gota/prolapso uveal/Seidel+): escudo rigido, NO presionar, NO colirios/unguentos, ayuno, ATB EV, antitetanica y derivar GES 52'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Un mecánico de 41 años acude a urgencia porque sintió un leve pinchazo en el ojo izquierdo mientras golpeaba un rodamiento metálico con martillo y cincel sin antiparras. El dolor es mínimo, el ojo tiene una pequeña hemorragia subconjuntival temporal y AV 20/30. ¿Qué examen imagenológico está indicado y cuál está estrictamente prohibido?',
+        options: [
+          'Indicar resonancia magnética de órbitas; prohibir TAC por radiación.',
+          'Indicar TAC de órbitas sin contraste (cortes finos) para descartar cuerpo extraño intraocular (CEIO); la RMN está estrictamente prohibida.',
+          'No requiere imágenes si el dolor es leve y la AV es 20/30.',
+          'Realizar ecografía ocular con compresión directa del globo.'
+        ],
+        correct: 1,
+        explain: 'Todo antecedente de golpe metal sobre metal sin protección obliga a descartar cuerpo extraño intraocular (CEIO) mediante TAC de órbitas sin contraste, aunque los síntomas sean leves. La RMN está absolutamente contraindicada porque el campo magnético desplaza esquirlas ferromagnéticas destruyendo el globo.',
+        errEscenario: 'Mecanico golpeando metal con martillo sin antiparras y molestia leve: imagen indicada vs prohibida',
+        errPerla: 'Sospecha CEIO metalico (martilleo metal/metal): solicitar TAC orbitas sin contraste; RMN ESTRICTAMENTE PROHIBIDA'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Un joven de 19 años recibe un pelotazo directo en el ojo derecho jugando tenis. Se descarta herida penetrante, pero se observa un nivel de sangre ocupando el tercio inferior de la cámara anterior (hifema grado I). Mientras coordina la derivación oftalmológica GES 52, ¿qué indicación es CORRECTA?',
+        options: [
+          'Indicar ibuprofeno 600 mg c/8 h o aspirina para el dolor y reposo en decúbito prono.',
+          'Indicar reposo semisentado con cabecera a 30–45°, escudo protector y analgesia con paracetamol, evitando estrictamente AINEs y aspirina.',
+          'Aplicar pilocarpina 2% cada 15 minutos y drenar la cámara anterior en urgencia.',
+          'Dar el alta a domicilio sin derivación porque se reabsorbe solo en 24 horas.'
+        ],
+        correct: 1,
+        explain: 'En el hifema traumático el mayor riesgo es el resangrado secundario entre los días 3 y 5 (que causa glaucoma severo e impregnación hemática corneal). Por eso se indica cabecera a 30–45°, escudo protector, paracetamol y se prohíben AINEs/AAS por su efecto antiplaquetario, con derivación GES 52.',
+        errEscenario: 'Joven con hifema traumatico grado I post pelotazo: medidas iniciales y analgesico seguro',
+        errPerla: 'Hifema traumatico: cabecera 30-45 grados + escudo + paracetamol (EVITAR AINEs/AAS por resangrado dias 3-5) + derivar GES 52'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Según la normativa chilena vigente del Problema de Salud GES N° 52 (Trauma Ocular Grave), ante un paciente FONASA con sospecha de trauma ocular grave en un servicio de urgencia de baja complejidad, ¿cuál es el plazo máximo garantizado de confirmación diagnóstica por especialista oftalmólogo?',
+        options: [
+          'Dentro de 72 horas.',
+          'Dentro de 7 días corridos.',
+          'Dentro de 12 horas desde la sospecha, con tratamiento inmediato tras la confirmación.',
+          'Dentro de 30 días en policlínico de especialidad.'
+        ],
+        correct: 2,
+        explain: 'El GES N° 52 (Trauma Ocular Grave) garantiza confirmación diagnóstica por médico especialista oftalmólogo dentro de 12 horas desde la sospecha y tratamiento inmediato (médico o quirúrgico) tras la confirmación.',
+        errEscenario: 'Plazo de garantia de oportunidad GES 52 para confirmacion de trauma ocular grave',
+        errPerla: 'GES 52 (Trauma Ocular Grave): confirmacion por especialista oftalmologo <=12 horas y tratamiento inmediato tras confirmacion'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Oftalmologia" --subtema "OFT-07 Trauma Ocular Grave GES 52 y Causticacion" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio OFT-07" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "OFT-07";
+  var SHEET_TITLE = "Trauma ocular grave y causticacion quimica";
+  var SHEET_IMPACT = 6;
+  var SHEET_EXIG = "Especifico / Inicial y derivar / No";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

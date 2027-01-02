@@ -1,4 +1,4 @@
-/* EUNACOM 2027 PWA 2.0 — Motor principal (Biblioteca, Full-Text Search, Simulacro, Flashcards, Progreso) */
+/* EUNACOM 2027 PWA 2.7 — Motor principal (Biblioteca, Full-Text Search, Simulacro, Turno Ped., Ojo Clínico, Lab Gases & Progreso) */
 (function () {
   'use strict';
 
@@ -33,7 +33,15 @@
     'Cirugía': { icon: '🔪', desc: '12% EUNACOM (20 preg.)', subfolders: [] },
     'Urgencias': { icon: '🚑', desc: 'ACLS · ATLS · Toxicología · Shock', subfolders: [] },
     'Psiquiatría': { icon: '🧠', desc: '8% EUNACOM (14 preg.)', subfolders: [] },
-    'Especialidades Menores': { icon: '👁️', desc: 'Oftalmología · ORL · Dermatología (6%)', subfolders: [] },
+    'Especialidades Menores': {
+      icon: '👁️',
+      desc: 'Oftalmología · ORL · Dermatología (6%)',
+      subfolders: [
+        { name: 'Oftalmología', icon: '👁️', desc: 'F3 (22 feb–07 mar) · GES 25/29/30/52/53 · Ojo rojo y urgencias' },
+        { name: 'ORL', icon: '👂', desc: 'F5 (19 abr–02 may) · Vértigo · Hipoacusia · Epistaxis' },
+        { name: 'Dermatología', icon: '🩹', desc: 'F8 (20 sep–03 oct) · Melanoma · Infecciones · RAM' }
+      ]
+    },
     'Salud Pública': { icon: '📊', desc: '5% EUNACOM (9 preg.) · Ley 21.746 · ENO DS N° 7 · MBE', subfolders: [] }
   };
 
@@ -52,8 +60,9 @@
   let currentSubfolder = null;
   let sortMode = 'code'; // code | alpha | impact
 
-  // Estado Simulacro
-  let simSubMode = 'cases'; // cases | flash
+  // Estado Simulacro & Ojo/Lab
+  let simSubMode = 'cases'; // cases | flash | turno
+  let ojoSubMode = 'visual'; // visual | gases
   let quizState = null; // { mode, items, idx, answers, timerSec, timerHandle, finished }
   let flashState = { deck: 'compare', scope: 'all', pool: 'pending', queue: [], idx: 0, flipped: false };
 
@@ -114,10 +123,12 @@
       if (!p.cases) p.cases = {};
       if (!p.flash) p.flash = {};
       if (!p.visual) p.visual = {};
+      if (!p.turno) p.turno = {};
+      if (!p.labGases) p.labGases = {};
       if (!p.activity) p.activity = {};
       return p;
     } catch (e) {
-      return { sheets: {}, cases: {}, flash: {}, visual: {}, activity: {} };
+      return { sheets: {}, cases: {}, flash: {}, visual: {}, turno: {}, labGases: {}, activity: {} };
     }
   }
   function saveProg(p) {
@@ -247,7 +258,9 @@
       return;
     }
     if (raw === 'v=simulacro') { activeView = 'simulacro'; return; }
+    if (raw === 'v=turno') { activeView = 'simulacro'; simSubMode = 'turno'; return; }
     if (raw === 'v=ojo') { activeView = 'ojo'; return; }
+    if (raw === 'v=gases') { activeView = 'ojo'; ojoSubMode = 'gases'; return; }
     if (raw === 'v=bolsillo') { activeView = 'bolsillo'; return; }
     if (raw === 'v=progreso') { activeView = 'progreso'; return; }
     activeView = 'fichas';
@@ -269,7 +282,7 @@
     saveNavHash(push);
     if (view === 'fichas') renderFichas(false);
     else if (view === 'simulacro') renderSimulacro();
-    else if (view === 'ojo' && window.EunacomOjoClinico) window.EunacomOjoClinico.mount(document.getElementById('ojoRoot'), SHEETS);
+    else if (view === 'ojo') renderOjoView();
     else if (view === 'bolsillo' && window.EunacomBolsillo) window.EunacomBolsillo.mount(document.getElementById('bolsilloRoot'), SHEETS);
     else if (view === 'progreso') renderProgreso();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -296,7 +309,12 @@
     const subs = [];
     const seen = new Set();
     if (meta && meta.subfolders) {
-      meta.subfolders.forEach(sf => { subs.push({ ...sf }); seen.add(sf.name); });
+      meta.subfolders.forEach(sf => {
+        if (SHEETS.some(s => s.folder === folderName && s.subfolder === sf.name)) {
+          subs.push({ ...sf });
+          seen.add(sf.name);
+        }
+      });
     }
     SHEETS.filter(s => s.folder === folderName && s.subfolder).forEach(s => {
       if (!seen.has(s.subfolder)) {
@@ -691,19 +709,39 @@
     return Array.from(set.entries());
   }
 
+  function updateSimStatsMini() {
+    const prog = loadProg();
+    const mini = document.getElementById('simStatsMini');
+    if (!mini) return;
+    if (simSubMode === 'turno') {
+      const tVals = Object.values(prog.turno || {});
+      const tTotal = (window.EunacomModoTurno && window.EunacomModoTurno.getTotalCount) ? window.EunacomModoTurno.getTotalCount() : 15;
+      const tPassed = tVals.filter(x => x.passed).length;
+      const tPerfect = tVals.filter(x => x.perfect).length;
+      mini.textContent = `${tPassed}/${tTotal} aprob. · 🏆 ${tPerfect}`;
+      return;
+    }
+    const doneCases = Object.keys(prog.cases || {}).length;
+    const wrongCases = Object.values(prog.cases || {}).filter(x => x.lastCorrect === false).length;
+    mini.textContent = `${doneCases}/${CASES.length} vistos · ${wrongCases} fallados`;
+  }
+
   function renderSimulacro() {
     document.getElementById('simTabCases').classList.toggle('active', simSubMode === 'cases');
     document.getElementById('simTabFlash').classList.toggle('active', simSubMode === 'flash');
-    const prog = loadProg();
-    const doneCases = Object.keys(prog.cases || {}).length;
-    const wrongCases = Object.values(prog.cases || {}).filter(x => x.lastCorrect === false).length;
-    document.getElementById('simStatsMini').textContent = `${doneCases}/${CASES.length} vistos · ${wrongCases} fallados`;
+    const turnoTab = document.getElementById('simTabTurno');
+    if (turnoTab) turnoTab.classList.toggle('active', simSubMode === 'turno');
+    updateSimStatsMini();
 
     if (simSubMode === 'cases') {
       if (quizState) renderQuizRunner();
       else renderQuizSetup();
-    } else {
+    } else if (simSubMode === 'flash') {
       renderFlashcards();
+    } else if (simSubMode === 'turno') {
+      if (window.EunacomModoTurno) {
+        window.EunacomModoTurno.mount(document.getElementById('simRoot'), SHEETS, { onProgressChange: updateSimStatsMini });
+      }
     }
   }
 
@@ -1250,6 +1288,45 @@
 
   document.getElementById('simTabCases').addEventListener('click', () => { simSubMode = 'cases'; renderSimulacro(); });
   document.getElementById('simTabFlash').addEventListener('click', () => { simSubMode = 'flash'; renderSimulacro(); });
+  const simTabTurnoBtn = document.getElementById('simTabTurno');
+  if (simTabTurnoBtn) simTabTurnoBtn.addEventListener('click', () => { simSubMode = 'turno'; renderSimulacro(); });
+
+  // =========================================================================
+  // VISTA 3: OJO CLÍNICO (ECG/RX) & LAB GASES / ELP
+  // =========================================================================
+  function updateOjoStatsMini() {
+    const mini = document.getElementById('ojoStatsMini');
+    if (!mini) return;
+    const prog = loadProg();
+    if (ojoSubMode === 'gases') {
+      const gTotal = (window.EunacomLabGases && window.EunacomLabGases.getTotalCount) ? window.EunacomLabGases.getTotalCount() : 20;
+      const gDone = Object.values(prog.labGases || {}).filter(x => x.completed).length;
+      mini.textContent = `${gDone}/${gTotal} casos dom.`;
+    } else {
+      const vTotal = (window.EunacomOjoClinico && window.EunacomOjoClinico.getTotalCount) ? window.EunacomOjoClinico.getTotalCount() : 32;
+      const vOk = Object.values(prog.visual || {}).filter(x => x.lastCorrect === true).length;
+      mini.textContent = `${vOk}/${vTotal} dominados`;
+    }
+  }
+
+  function renderOjoView() {
+    const tVis = document.getElementById('ojoTabVisual');
+    const tGas = document.getElementById('ojoTabGases');
+    if (tVis) tVis.classList.toggle('active', ojoSubMode === 'visual');
+    if (tGas) tGas.classList.toggle('active', ojoSubMode === 'gases');
+    updateOjoStatsMini();
+    const root = document.getElementById('ojoRoot');
+    if (ojoSubMode === 'gases') {
+      if (window.EunacomLabGases) window.EunacomLabGases.mount(root, SHEETS, { onProgressChange: updateOjoStatsMini });
+    } else {
+      if (window.EunacomOjoClinico) window.EunacomOjoClinico.mount(root, SHEETS);
+    }
+  }
+
+  const ojoTabVisBtn = document.getElementById('ojoTabVisual');
+  if (ojoTabVisBtn) ojoTabVisBtn.addEventListener('click', () => { ojoSubMode = 'visual'; renderOjoView(); });
+  const ojoTabGasBtn = document.getElementById('ojoTabGases');
+  if (ojoTabGasBtn) ojoTabGasBtn.addEventListener('click', () => { ojoSubMode = 'gases'; renderOjoView(); });
 
   // =========================================================================
   // VISTA 4: PROGRESO, REPASO ESPACIADO Y EXPORTADOR A INBOX_HOSPITAL
@@ -1292,10 +1369,21 @@
     const visualOk = visualVals.filter(v => v.lastCorrect === true).length;
     const visualWrong = visualVals.filter(v => v.lastCorrect === false).length;
 
+    const turnoVals = Object.values(prog.turno || {});
+    const turnoTotal = (window.EunacomModoTurno && window.EunacomModoTurno.getTotalCount) ? window.EunacomModoTurno.getTotalCount() : 15;
+    const turnoPassed = turnoVals.filter(v => v.passed).length;
+    const turnoPerfect = turnoVals.filter(v => v.perfect).length;
+
+    const gasesVals = Object.values(prog.labGases || {});
+    const gasesTotal = (window.EunacomLabGases && window.EunacomLabGases.getTotalCount) ? window.EunacomLabGases.getTotalCount() : 20;
+    const gasesDone = gasesVals.filter(v => v.completed).length;
+
     // Generar texto exportable para Inbox_Hospital
     const todayStudied = SHEETS.filter(s => getSheetEntry(prog, s).updatedAt === today);
     const failedToday = CASES.filter(c => prog.cases[c.uid] && prog.cases[c.uid].lastCorrect === false && prog.cases[c.uid].lastAt === today);
     const visualFailedToday = Object.entries(prog.visual || {}).filter(([, v]) => v.lastCorrect === false && v.lastAt === today);
+    const turnoToday = Object.entries(prog.turno || {}).filter(([, v]) => v.lastAt === today);
+    const gasesToday = Object.entries(prog.labGases || {}).filter(([, v]) => v.lastAt === today);
     const inboxLines = [];
     if (todayStudied.length) {
       todayStudied.forEach(s => {
@@ -1313,8 +1401,18 @@
         inboxLines.push(`- Error Ojo Clínico ${vid} (${v.modality === 'ecg' ? 'ECG' : 'Rx'}): ${v.title}`);
       });
     }
+    if (turnoToday.length) {
+      turnoToday.forEach(([tid, v]) => {
+        inboxLines.push(`- Modo Turno ${tid} (${v.title || tid}): ${v.lastScore}/${v.maxSteps || 4} ${v.perfect ? '(Perfecto)' : (v.passed ? '(Aprobado)' : '(Repasar)')}`);
+      });
+    }
+    if (gasesToday.length) {
+      gasesToday.forEach(([gid, v]) => {
+        inboxLines.push(`- Lab Gases ${gid} (${v.title || gid}): ${v.completed ? 'Dominado (2/2)' : 'Repasar'}`);
+      });
+    }
     if (!inboxLines.length) {
-      inboxLines.push(`- Resumen PWA (${today}): ${mastered}/${SHEETS.length} fichas dominadas, ${review} en repaso, ${caseVals.length}/${CASES.length} casos vistos (${accPct}% acierto), Ojo Clínico ${visualOk}/${visualTotal}.`);
+      inboxLines.push(`- Resumen PWA (${today}): ${mastered}/${SHEETS.length} fichas dominadas, ${review} en repaso, ${caseVals.length}/${CASES.length} casos vistos (${accPct}% acierto), Turno Ped ${turnoPassed}/${turnoTotal}, Ojo Clínico ${visualOk}/${visualTotal}, Lab Gases ${gasesDone}/${gasesTotal}.`);
     }
     const inboxText = inboxLines.join('\n');
 
@@ -1340,6 +1438,23 @@
           <div class="stat-val ${dueSheets.length ? 'txt-err' : 'txt-ok'}">${dueSheets.length}</div>
           <div class="txt-xs txt-muted">${review} repaso · ${upcomingSheets.length} próx. 7d</div>
         </div>
+      </div>
+
+      <div class="grid-2">
+        <button type="button" id="btnGoTurno" class="card" style="text-align:left;">
+          <div class="row-between">
+            <span class="fw-bold txt-sm">🏥 Modo Turno Pediátrico UC</span>
+            <span class="badge badge-ok">${turnoPassed}/${turnoTotal}</span>
+          </div>
+          <div class="txt-xs txt-muted" style="margin-top:3px;">🏆 ${turnoPerfect} guardias 4/4 · Simulador clínico ramificado →</div>
+        </button>
+        <button type="button" id="btnGoGases" class="card" style="text-align:left;">
+          <div class="row-between">
+            <span class="fw-bold txt-sm">🧪 Lab Gases &amp; ELP</span>
+            <span class="badge badge-pri">${gasesDone}/${gasesTotal}</span>
+          </div>
+          <div class="txt-xs txt-muted" style="margin-top:3px;">Calculadora viva + 20 casos ácido-base/ELP →</div>
+        </button>
       </div>
 
       <div class="card stack-sm">
@@ -1398,6 +1513,11 @@
         </div>
       </div>
     `;
+
+    const bGoT = document.getElementById('btnGoTurno');
+    if (bGoT) bGoT.addEventListener('click', () => { simSubMode = 'turno'; switchView('simulacro', true); });
+    const bGoG = document.getElementById('btnGoGases');
+    if (bGoG) bGoG.addEventListener('click', () => { ojoSubMode = 'gases'; switchView('ojo', true); });
 
     const qd = document.getElementById('btnQuizDue');
     if (qd) qd.addEventListener('click', () => {

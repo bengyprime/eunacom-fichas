@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="OFT-08" />
+  <meta name="eunacom-area" content="Oftalmología" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="Oftalmología" />
+  <meta name="eunacom-subtitle" content="Manual Oftalmología UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>OFT-08 · Cuerpo Extraño Corneal/Conjuntival y Erosión Corneal — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .chk-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 640px) { .chk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .chk-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); cursor: pointer; font-size: 12.5px; }
+    .chk-item input { margin-top: 2px; accent-color: var(--primary); }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">OFT-08 · Imp 6</span>
+            <h1>Cuerpo Extraño Corneal/Conjuntival y Erosión Corneal</h1>
+            <span class="pill pill-round tint-primary txt-primary">Dx Específico · Tx Completo</span>
+          </div>
+          <div class="subtitle">Eversión párpado superior obligatoria · Fluoresceína + luz azul · Retiro tangencial 25G · ATB tópico · Cuándo NO parchar · CERO proparacaína domiciliaria</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM/MINSAL</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Técnica</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Seg.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor CE / Erosión</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Protocolo esencial APS/Urgencia:</strong> Ante sensación de cuerpo extraño o dolor punzante que empeora al parpadear: (1) descarta primero <span class="cloze">mecanismo de alta velocidad / globo abierto</span>, (2) realiza <span class="cloze">eversión OBLIGATORIA del párpado superior</span> y tinción con <span class="cloze">fluoresceína + luz azul</span>, (3) retira CE superficial bajo 1 gota de proparacaína (tórula húmeda o aguja <span class="cloze">25G tangencial</span>), (4) indica <strong>ATB tópico</strong> (fluorquinolona si LC!), analgesia oral, <strong>NO parches en LC/vegetal</strong>, <strong>NUNCA proparacaína para casa</strong> y recontrola en <span class="cloze">24–48 h</span>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números, Técnicas y Cortes Clave de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs txt-primary fw-semi">Maniobra Obligatoria</div>
+            <div class="stat-val"><span class="cloze">Eversión párpado sup.</span></div>
+            <div class="txt-xs txt-muted">Erosiones verticales = CE subtarsal</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Anestesia en Box</div>
+            <div class="stat-val txt-warning"><span class="cloze">Proparacaína 0,5%</span></div>
+            <div class="txt-xs txt-muted">1 gota puntual · NUNCA para casa</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Retiro CE Adherido</div>
+            <div class="stat-val txt-primary"><span class="cloze">Aguja 25G tangencial</span></div>
+            <div class="txt-xs txt-muted">Bisel arriba · mano en pómulo</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Reepitelización Corneal</div>
+            <div class="stat-val txt-success"><span class="cloze">24–48 horas</span></div>
+            <div class="txt-xs txt-muted">Control obligatorio; derivar si persiste</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Prohibido Parchar</div>
+            <div class="stat-val"><span class="cloze">LC · Vegetal · Pus</span></div>
+            <div class="txt-xs txt-muted">Riesgo Pseudomonas y hongos</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">ATB en Usuario LC</div>
+            <div class="stat-val txt-error"><span class="cloze">Fluorquinolona</span></div>
+            <div class="txt-xs txt-muted">Moxi/Ciprofloxacino + suspender LC</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Anillo de Óxido</div>
+            <div class="stat-val txt-warning"><span class="cloze">Derivar 24–48 h</span></div>
+            <div class="txt-xs txt-muted">Oftalmólogo lo retira con fresa</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Accidente en Faena</div>
+            <div class="stat-val txt-primary"><span class="cloze">Ley 16.744 (DIAT)</span></div>
+            <div class="txt-xs txt-muted">Esmeril/soldadura → Mutualidad</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo Práctico en 5 Pasos (Box APS / Urgencia)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Mecanismo y AV primero:</strong> Pregunta si hubo <span class="cloze">martilleo metal/metal o alta velocidad</span> (descarta CEIO/globo abierto antes de manipular!). Mide AV; aplica 1 gota de proparacaína 0,5% solo si blefaroespasmo impide examinar.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Inspección + Eversión párpado superior + Fluoresceína:</strong> Busca CE corneal, evierte siempre párpado superior (si ves <span class="cloze">erosiones lineales verticales</span> hay un CE subtarsal oculto!) y aplica fluoresceína + luz azul descartando <strong>Signo de Seidel</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Retiro seguro (solo CE superficial periférico):</strong> Primero <strong>irrigación con SF</strong> o <strong>tórula húmeda en SF</strong>; si esquirla corneal adherida superficial → <strong>aguja 25G–27G tangencial bisel arriba</strong> apoyando tu mano en el pómulo. Si está profundo o en <span class="cloze">eje visual</span> → NO manipular y derivar!</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Prescripción al alta:</strong> ATB tópico profiláctico × 5–7 d (<strong>cloranfenicol/tobramicina/eritromicina</strong>; <span class="cloze">ciprofloxacino/moxifloxacino</span> si usuario LC) + lágrimas artificiales + analgesia oral (paracetamol/AINE). NO recetar proparacaína ni corticoides; evitar parche oclusivo (absolutamente prohibido en LC/vegetal!).</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Control obligatorio en 24–48 h:</strong> Reevaluar con fluoresceína. Si persiste erosión, aparece infiltrado blanco, anillo de óxido o dolor creciente → <span class="cloze">derivar a oftalmología</span>.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Erosiones lineales verticales ("rasguño de gato"):</strong> Signo patognomónico de <span class="cloze">cuerpo extraño subtarsal superior</span> → si no eviertes el párpado superior, seguirá raspando la córnea!</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Recetar proparacaína para alivio en casa:</strong> Error grave EUNACOM → inhibe reepitelización y produce <span class="cloze">úlcera neurotrófica/queratolisis y perforación</span>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Parchar una erosión en usuario de LC o trauma con uña/rama vegetal:</strong> Eleva explosivamente riesgo de <span class="cloze">úlcera por Pseudomonas o micótica</span>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Raspar agresivamente un anillo de óxido o un CE en el eje visual:</strong> Riesgo de perforar estroma o dejar <span class="cloze">leucoma cicatricial central</span> → derivar al oftalmólogo en 24–48 h.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología de la Cicatrización Corneal</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Regeneración Epitelial Rápida (Sin Cicatriz)</div>
+            <ul>
+              <li>La córnea posee altísima densidad de terminaciones nerviosas sensitivas (V1) → explica el <strong>dolor punzante intenso y blefaroespasmo</strong> incluso ante erosiones mínimas.</li>
+              <li>Las lesiones limitadas al <strong>epitelio corneal</strong> (por encima de la membrana de Bowman) migran y cicatrizan desde el limbo en <span class="cloze">24–48 horas sin dejar cicatriz</span>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Daño Estromal y Anillo de Óxido</div>
+            <ul>
+              <li>Si el CE o una extracción brusca penetra la <strong>membrana de Bowman y el estroma</strong>, cicatriza con fibrosis opaca (<span class="cloze">leucoma corneal</span>), que compromete permanentemente la AV si está en el <strong>eje visual</strong>.</li>
+              <li>Las esquirlas de hierro se oxidan rápidamente (&lt;6–24 h) formando un halo pardo en el estroma (<span class="cloze">anillo de óxido</span>) que causa inflamación persistente si no lo retira el oftalmólogo con fresa corneal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo — Cambian Conducta y Antibiótico</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">FR que Cambian Conducta Inmediata</div>
+            <ul>
+              <li><strong>Esmeril angular / martillo metal sobre metal sin antiparras:</strong> Obliga descartar <span class="cloze">CEIO / globo abierto</span> (Seidel, pupila, TAC si alta energía) y activar <strong>Ley 16.744</strong> (DIAT).</li>
+              <li><strong>Usuario de lentes de contacto:</strong> Cambia ATB a <span class="cloze">fluorquinolona antipseudomónica</span>, prohíbe parche y obliga a suspender LC hasta curación completa.</li>
+              <li><strong>Trauma con rama/hoja/uña/tierra:</strong> Alto riesgo de sobreinfección fúngica/bacteriana → prohibido parchar y control estricto a las 24 h.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">FR de Complicación Tardía</div>
+            <ul>
+              <li><strong>Trauma previo con uña o papel:</strong> Puede provocar <span class="cloze">síndrome de erosión corneal recurrente</span> (dolor agudo súbito al abrir los ojos al despertar semanas-meses después por mala adherencia epitelial → tratar con ungüento lubricante nocturno prolongado).</li>
+              <li><strong>Diabetes / neuropatía corneal:</strong> Retardo en cicatrización epitelial.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Examen Dirigido y Diferenciación de Hallazgos a Fluoresceína</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Hallazgo con Fluoresceína + Luz Azul</th><th>Interpretación Clínica</th><th>Acción Clave</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Defecto epitelial limpio focal (verde brillante)</strong></td><td>Erosión corneal simple (sin infiltrado blanco).</td><td>Manejo APS completo + control 24–48 h.</td></tr>
+              <tr><td><strong>Múltiples líneas verticales paralelas</strong></td><td><span class="cloze">Cuerpo extraño subtarsal superior</span> ("rasguño de gato").</td><td><strong>Evertir párpado superior</strong> y barrer con tórula húmeda en SF!</td></tr>
+              <tr><td><strong>Chorro verde claro diluyendo la fluoresceína</strong></td><td><span class="cloze">Signo de Seidel positivo</span> (fuga de humor acuoso).</td><td><strong>Globo abierto (GES 52)</strong> → detener examen, escudo rígido y derivar inmediato!</td></tr>
+              <tr><td><strong>Lesión ramificada con bulbos terminales</strong></td><td><span class="cloze">Úlcera dendrítica herpética (VHS)</span>.</td><td>Aciclovir, CERO corticoides, derivar oftalmólogo.</td></tr>
+              <tr><td><strong>Defecto con halo blanco-amarillento estromal</strong></td><td><span class="cloze">Úlcera corneal infecciosa</span> (infiltrado).</td><td>Fluorquinolona tópica, NO parchar, derivar urgente.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Técnica Paso a Paso: Eversión Palpebral y Extracción de CE Superficial</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Eversión del Párpado Superior</div>
+            <ol>
+              <li>Pedir al paciente que <strong>mire hacia abajo</strong> (relaja elevador).</li>
+              <li>Tomar suavemente las pestañas superiores y traccionar hacia abajo/afuera.</li>
+              <li>Apoyar un hisopo/cotonito en el pliegue tarsal superior (borde superior del tarso) como fulcro y rotar el párpado hacia arriba.</li>
+              <li>Inspeccionar toda la conjuntiva tarsal; retirar CE con <strong>tórula húmeda en SF</strong>.</li>
+            </ol>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Extracción de CE Corneal Superficial</div>
+            <ol>
+              <li>Confirmar globo íntegro (Seidel negativo) y aplicar <strong>1 gota proparacaína 0,5%</strong>.</li>
+              <li>Intentar primero <strong>irrigación con SF</strong> a chorro suave o barrido delicado con <strong>tórula húmeda en SF</strong> (nunca seca!).</li>
+              <li>Si sigue adherido (periférico y superficial): usar <strong>aguja 25G–27G</strong> montada en jeringa de 1–3 mL, <strong>bisel hacia arriba</strong>, aproximación <strong>tangencial</strong> (nunca perpendicular!) apoyando el borde cubital de la mano en la mejilla del paciente.</li>
+              <li>Si fracasa al 1°–2° intento suave o está profundo → <strong>detener y derivar</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tratamiento Post-Retiro y de Erosión Corneal Simple (Nivel_Tx: Completo)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Esquema Farmacológico Completo (5–7 días)</div>
+            <ul>
+              <li><strong>Antibiótico tópico profiláctico (sin LC):</strong> <span class="cloze">Cloranfenicol 0,5–1%</span> ungüento/colirio, <span class="cloze">tobramicina 0,3%</span> o eritromicina ungüento c/6–8 h × 5–7 días (ungüento aporta además lubricación y confort nocturno).</li>
+              <li><strong>Antibiótico tópico en USUARIO DE LENTES DE CONTACTO:</strong> Obligatorio cobertura <em>Pseudomonas</em> → <span class="cloze">ciprofloxacino 0,3%</span> o <span class="cloze">moxifloxacino 0,5%</span> colirio c/4–6 h × 5–7 días + suspender LC hasta alta completa + desechar LC contaminado.</li>
+              <li><strong>Analgesia y lubricación:</strong> Analgesia oral (<span class="cloze">paracetamol 1 g c/8 h</span> o AINE oral), lágrimas artificiales sin preservantes frecuentes y lentes de sol si fotofobia leve.</li>
+              <li><strong>Prohibidos al alta:</strong> ❌ Proparacaína/tetracaína para casa · ❌ Corticoides tópicos · ❌ AINEs tópicos sin supervisión especialista (retrasan cicatrización / melting).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="fw-bold txt-warning">Regla del Parche Ocular y Criterios de Derivación</div>
+            <ul>
+              <li><strong>¿Parchar o no parchar?</strong> La evidencia actual (UC / Cochrane / AAO) demuestra que el parche oclusivo <strong>NO acelera la curación ni disminuye el dolor</strong> en erosiones simples; preferir <strong>NO parchar</strong>.</li>
+              <li><strong>CONTRAINDICACIÓN ABSOLUTA de parche:</strong> <span class="cloze">Usuario de lentes de contacto, trauma con materia vegetal/uña/tierra o sospecha de infección</span>.</li>
+              <li><strong>Derivar a oftalmólogo (24–48 h o inmediato si urgencia):</strong>
+                <br>• Sospecha de penetración / Seidel (+) / CEIO → <strong>inmediato GES 52</strong>.
+                <br>• CE corneal profundo/estromal o en <strong>eje visual</strong>.
+                <br>• <strong>Anillo de óxido residual</strong> (para fresa corneal en lámpara de hendidura).
+                <br>• Erosión extensa (&gt;50% superficie), infiltrado blanquecino o <strong>falta de mejoría en 24–48 h</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Seguimiento, Prevención Laboral y Complicaciones (Nivel_Seg: Completo)</div>
+        <ul>
+          <li><strong>Control obligatorio a las 24–48 h</strong> con tinción de fluoresceína para certificar cierre epitelial y descartar progresión a úlcera corneal infecciosa.</li>
+          <li><strong>Prevención laboral (Ley 16.744):</strong> Si ocurrió trabajando (esmeril, carpintería, soldadura, construcción), emitir <strong>DIAT</strong> para cobertura 100% por Mutualidad/ISL y educar uso obligatorio de antiparras selladas.</li>
+          <li><strong>Complicaciones:</strong> Sobreinfección bacteriana/micótica (úlcera corneal), <span class="cloze">leucoma corneal</span> cicatricial si compromete estroma central, <span class="cloze">síndrome de erosión corneal recurrente</span> (post trauma con uña/papel).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Operativo: Cuerpo Extraño Ocular y Erosión Corneal</div>
+        <div class="grid grid-2 txt-xs">
+          <div>
+            <label class="fw-semi" for="ceLoc">1. Ubicación / Hallazgo principal:</label>
+            <select id="ceLoc">
+              <option value="seidel">Signo de Seidel (+), pupila en gota o martilleo alta velocidad</option>
+              <option value="subtarsal">Erosiones lineales verticales ("rasguño de gato")</option>
+              <option value="perif">CE corneal periférico superficial o erosión simple limpia</option>
+              <option value="eje">CE profundo/estromal o localizado en el eje visual (pupilar)</option>
+              <option value="oxido">CE metálico retirado pero queda anillo de óxido pardo residual</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi" for="ceRisk">2. Contexto de riesgo del paciente:</label>
+            <select id="ceRisk">
+              <option value="std">Sin lentes de contacto · trauma limpio no vegetal</option>
+              <option value="lc">Usuario de lentes de contacto</option>
+              <option value="veg">Trauma con materia vegetal (rama/hoja), tierra o uña</option>
+            </select>
+          </div>
+        </div>
+        <div id="ceOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Clínico: Manual Oftalmología UC vs Criterio EUNACOM / APS</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Aspecto</th><th class="only-uc">Enfoque UC / Evidencia Actual</th><th class="only-eunacom">Criterio EUNACOM / APS Chile</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Parche ocular en erosión corneal simple</strong></td><td class="only-uc"><strong>No se recomienda de rutina</strong> (revisión Cochrane: no acelera cicatrización ni reduce dolor y priva de visión binocular).</td><td class="only-eunacom">Preferir NO parchar; lo más preguntado es cuándo está <strong>ABSOLUTAMENTE PROHIBIDO parchar</strong>: <strong>lentes de contacto, trauma vegetal/contaminado e infección</strong>.</td></tr>
+              <tr><td><strong>Elección de antibiótico profiláctico</strong></td><td class="only-uc">Ungüento de eritromicina/tobramicina en erosión simple; <strong>moxifloxacino/ciprofloxacino</strong> obligatorio en usuarios de LC.</td><td class="only-eunacom"><strong>Cloranfenicol 0,5–1%</strong> (o tobramicina) en APS estándar; cambiar siempre a <strong>fluorquinolona</strong> si usa lentes de contacto.</td></tr>
+              <tr><td><strong>Manejo del anillo de óxido corneal</strong></td><td class="only-uc">Retirar esquirla superficial y derivar a oftalmología en 24–48 h para remoción completa del anillo en lámpara de hendidura con fresa (burr).</td><td class="only-eunacom"><strong>NO raspar agresivamente en APS</strong> (riesgo perforación/leucoma); indicar ATB tópico y derivar en 24–48 h.</td></tr>
+              <tr><td><strong>Uso de proparacaína 0,5%</strong></td><td class="only-uc">1 gota única en box para vencer blefaroespasmo y permitir examen/extracción; jamás prescribir frasco al paciente.</td><td class="only-eunacom">Trampa clásica repetida: <strong>NUNCA recetar anestésicos tópicos domiciliarios</strong> (epiteliotóxicos → úlcera y perforación).</td></tr>
+              <tr><td><strong>Trauma ocular laboral (esmeril/carpintería)</strong></td><td class="only-uc">Evaluar lesión, descartar CEIO si alta velocidad y emitir DIAT para manejo y seguimiento por organismo administrador Ley 16.744.</td><td class="only-eunacom">Integrar siempre el marco legal chileno: accidente a causa del trabajo corresponde a <strong>Ley 16.744</strong> (Mutualidad/ISL, cobertura 100%).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (OFT-08 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function updateCeDecisor() {
+      const loc = document.getElementById('ceLoc').value;
+      const risk = document.getElementById('ceRisk').value;
+      const out = document.getElementById('ceOut');
+      if (loc === 'seidel') {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 SOSPECHA GLOBO ABIERTO / CEIO — PROTOCOLO GES 52</div><div><strong>DETENER MANIPULACIÓN.</strong> Colocar <strong>escudo rígido</strong>, NO colirios ni ungüentos, ayuno, antiemético/analgesia EV, ATB EV + antitetánica, TAC órbitas sin contraste (NO RMN!) y derivar urgente GES 52 (&lt;12 h).</div>';
+        return;
+      }
+      const atb = risk === 'lc'
+        ? '<strong>Fluorquinolona obligatoria (moxifloxacino 0,5% o ciprofloxacino 0,3%)</strong> para cubrir <em>Pseudomonas</em> + suspender lentes de contacto.'
+        : '<strong>Cloranfenicol 0,5–1%</strong> o <strong>tobramicina 0,3%</strong> o eritromicina ungüento c/6–8 h × 5–7 días.';
+      const patchNote = (risk === 'lc' || risk === 'veg')
+        ? '<span class="txt-error fw-bold">❌ PARCHE ESTRICTAMENTE PROHIBIDO</span> (alto riesgo de úlcera por <em>Pseudomonas</em> o micótica).'
+        : '<strong>NO parchar de rutina</strong> (evidencia actual muestra que no acelera curación ni reduce dolor).';
+      if (loc === 'eje') {
+        out.className = 'box-tint tint-warning stack-sm txt-xs';
+        out.innerHTML = `<div class="fw-bold txt-sm">⚠️ CE PROFUNDO O EN EJE VISUAL — NO MANIPULAR CON AGUJA EN APS</div><div>Riesgo de perforación o leucoma cicatricial central. Iniciar ${atb} ${patchNote} Analgesia oral y <strong>derivar a oftalmología (&lt;24 h)</strong> para extracción bajo lámpara de hendidura.</div>`;
+        return;
+      }
+      if (loc === 'oxido') {
+        out.className = 'box-tint tint-warning stack-sm txt-xs';
+        out.innerHTML = `<div class="fw-bold txt-sm">🟠 ANILLO DE ÓXIDO RESIDUAL — DERIVAR EN 24–48 H</div><div>NO raspar agresivamente en APS. Indicar ${atb} ${patchNote} Analgesia oral (CERO proparacaína domiciliaria) y <strong>derivar a oftalmología en 24–48 h</strong> para remoción con fresa en lámpara de hendidura.</div>`;
+        return;
+      }
+      if (loc === 'subtarsal') {
+        out.className = 'box-tint tint-success stack-sm txt-xs';
+        out.innerHTML = `<div class="fw-bold txt-sm">🟢 CUERPO EXTRAÑO SUBTARSAL SUPERIOR</div><div><strong>1° Evertir párpado superior</strong> (mirando hacia abajo) y retirar CE con <strong>tórula húmeda en SF</strong>. 2° Indicar ${atb} ${patchNote} 3° Analgesia oral + lubricantes (NUNCA anestésico para casa) + <strong>control en 24–48 h</strong> con fluoresceína.</div>`;
+        return;
+      }
+      out.className = 'box-tint tint-success stack-sm txt-xs';
+      out.innerHTML = `<div class="fw-bold txt-sm">🟢 CE CORNEAL PERIFÉRICO SUPERFICIAL / EROSIÓN SIMPLE</div><div><strong>1° Retiro en box:</strong> 1 gota proparacaína 0,5% + irrigación SF / tórula húmeda o <strong>aguja 25G tangencial bisel arriba</strong> (mano apoyada en pómulo). 2° Alta: ${atb} ${patchNote} 3° Analgesia oral + lubricación (NUNCA proparacaína para casa) + <strong>control obligatorio en 24–48 h</strong> (derivar si no cierra o aparece infiltrado).</div>`;
+    }
+    document.getElementById('ceLoc').addEventListener('change', updateCeDecisor);
+    document.getElementById('ceRisk').addEventListener('change', updateCeDecisor);
+    updateCeDecisor();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CONFUNDI_DX',
+        stem: 'Un ciclista de 30 años consulta en SAPU por intensa sensación de arenilla, dolor punzante que empeora con cada parpadeo y lagrimeo en ojo izquierdo tras sentir que algo entró con el viento hace 4 horas. A la inspección corneal no se observa cuerpo extraño visible, pero al teñir con fluoresceína y luz azul destacan múltiples erosiones lineales verticales paralelas en la córnea superior. ¿Cuál es la acción diagnóstica y terapéutica indispensable?',
+        options: [
+          'Indicar aciclovir ungüento porque las líneas verticales indican queratitis herpética.',
+          'Evertir obligatoriamente el párpado superior para buscar y retirar un cuerpo extraño subtarsal con tórula húmeda en SF, luego indicar ATB tópico y control en 24–48 h.',
+          'Colocar parche compresivo inmediato sin abrir más el párpado para que cicatricen las rayas.',
+          'Indicar proparacaína colirio c/4 h por 3 días.'
+        ],
+        correct: 1,
+        explain: 'Las erosiones corneales lineales verticales ("rasguño de gato") son patognomónicas de un cuerpo extraño atrapado en la conjuntiva tarsal del párpado superior que raspa la córnea con cada parpadeo. Evertir el párpado superior y retirarlo es obligatorio.',
+        errEscenario: 'Ciclista con erosiones corneales lineales verticales a fluoresceina sin CE visible en cornea',
+        errPerla: 'Erosiones corneales lineales verticales = CE subtarsal superior -> EVERSION OBLIGATORIA parpado superior + retiro torula humeda SF'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Una mujer de 25 años, usuaria habitual de lentes de contacto blandos, sufrió una erosión corneal periférica de 2 mm al retirarse el lente izquierdo con la uña. Al examen con fluoresceína no hay infiltrado blanquecino ni signo de Seidel, y no quedan restos de cuerpo extraño. ¿Cuál es la indicación CORRECTA?',
+        options: [
+          'Cloranfenicol ungüento + parche ocular oclusivo por 24 horas y puede volver a ponerse sus lentes mañana.',
+          'Suspender lentes de contacto hasta curación completa, indicar fluorquinolona tópica (ciprofloxacino o moxifloxacino), NO parchar, analgesia oral y control en 24 h.',
+          'Indicar solo lágrimas artificiales sin antibiótico porque no hay pus.',
+          'Indicar tobramicina + dexametasona colirio para acelerar la recuperación.'
+        ],
+        correct: 1,
+        explain: 'En usuarios de lentes de contacto toda erosión corneal exige cobertura antipseudomónica (fluorquinolona tópica), suspensión temporal de LC, PROHIBICIÓN ABSOLUTA de parche ocular y reevaluación precoz en 24 h.',
+        errEscenario: 'Usuaria de lentes de contacto con erosion corneal limpia de 2 mm al sacarse el lente',
+        errPerla: 'Erosion corneal en usuario LC: fluorquinolona (cobertura Pseudomonas) + suspender LC + PROHIBIDO PARCHAR + control 24h'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Un soldador/maestro metálico de 39 años consulta tras sentir una esquirla con un esmeril angular hace 18 horas (accidente laboral). Con 1 gota de proparacaína 0,5% y aguja 25G tangencial usted logra retirar limpiamente la esquirla metálica superficial periférica, pero observa un halo pardusco adherido en el lecho corneal (anillo de óxido). Seidel negativo, AV 20/20. ¿Cuál es la conducta más segura?',
+        options: [
+          'Raspar profundamente con aguja 18G hasta eliminar todo el pigmento café.',
+          'Indicar antibiótico tópico profiláctico, analgesia oral (sin proparacaína domiciliaria), activar DIAT (Ley 16.744) y derivar a oftalmología en 24–48 horas para retiro del anillo de óxido con fresa en lámpara de hendidura.',
+          'Dejar el anillo de óxido sin control porque desaparece siempre sin secuelas.',
+          'Aplicar corticoide tópico para disolver el hierro corneal.'
+        ],
+        correct: 1,
+        explain: 'Nunca se debe raspar agresivamente un anillo de óxido en APS por riesgo de daño estromal/perforación. Se inicia ATB tópico, analgesia oral, cobertura Ley 16.744 (accidente laboral) y se deriva a oftalmología en 24–48 h para remoción con fresa bajo lámpara de hendidura.',
+        errEscenario: 'Esquirla metalica retirada en APS dejando anillo de oxido corneal residual (accidente laboral)',
+        errPerla: 'Anillo de oxido residual: NO raspar agresivamente en APS; ATB topico + DIAT Ley 16.744 + derivar a oftalmologo en 24-48h para fresa'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Un niño de 4 años le rasguñó accidentalmente la córnea derecha a su padre con una uña hace 3 horas. Al examen hay una erosión corneal periférica limpia de 3 mm, Seidel negativo, pupila normal y sin infiltrados. Usted indica cloranfenicol ungüento, lubricantes y paracetamol oral. ¿En cuánto tiempo debe cicatrizar una erosión epitelial corneal normal y cuándo debe controlar o derivar?',
+        options: [
+          'Cicatriza en 10–14 días; control en 2 semanas.',
+          'Cicatriza en 24–48 horas; control obligatorio a las 24–48 h y derivar a oftalmólogo si no ha cerrado, empeora el dolor o aparece infiltrado blanco.',
+          'Cicatriza en 6 horas; no requiere control.',
+          'Requiere siempre parche compresivo durante 5 días para cerrar.'
+        ],
+        correct: 1,
+        explain: 'El epitelio corneal sano reepiteliza en 24–48 horas. El control en 24–48 h es obligatorio para verificar curación y pesquisar sobreinfección precoz; además, en trauma con uña está contraindicado parchar (contaminado) y conviene advertir sobre posible erosión recurrente futura.',
+        errEscenario: 'Erosion corneal limpia por una: tiempo normal de reepitelizacion y plazo de control',
+        errPerla: 'Epitelio corneal normal reepiteliza en 24-48 h -> control obligatorio en 24-48 h (derivar si no cierra o aparece infiltrado)'
+      },
+      {
+        id: 5, tag: 'CONFUNDI_DX',
+        stem: 'Un carpintero de 46 años llega con un cuerpo extraño corneal oscuro incrustado profundamente exactamente en el centro de la pupila (eje visual), acompañado de disminución de AV a 20/80. No hay signos francos de Seidel. ¿Cuál es la conducta apropiada en APS?',
+        options: [
+          'Intentar retirarlo de inmediato con aguja 25G en el box aunque esté profundo y en el centro.',
+          'NO intentar extracción con aguja en APS por alto riesgo de perforación o leucoma central; indicar ATB tópico, protección ocular suave sin comprimir y derivar a oftalmología (<24 h) para extracción bajo lámpara de hendidura.',
+          'Colocar parche compresivo apretado y controlar en 72 horas.',
+          'Indicar proparacaína para casa y esperar que salga solo con las lágrimas.'
+        ],
+        correct: 1,
+        explain: 'Los cuerpos extraños corneales profundos/estromales o ubicados en el eje visual (zona pupilar central) NO deben manipularse con aguja en APS por alto riesgo de perforación o cicatriz opaca (leucoma) con secuela visual permanente. Deben derivarse al oftalmólogo (<24 h).',
+        errEscenario: 'Cuerpo extrano corneal profundo ubicado en el eje visual central con baja AV',
+        errPerla: 'CE corneal profundo/estromal o en EJE VISUAL: NO manipular con aguja en APS -> derivar <24 h a oftalmologo (riesgo perforacion/leucoma)'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Oftalmologia" --subtema "OFT-08 Cuerpo Extrano y Erosion Corneal" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio OFT-08" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "OFT-08";
+  var SHEET_TITLE = "Cuerpo extrano y erosion corneal";
+  var SHEET_IMPACT = 6;
+  var SHEET_EXIG = "Especifico / Completo / Completo";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

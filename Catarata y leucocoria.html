@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="OFT-12" />
+  <meta name="eunacom-area" content="Oftalmología" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="Oftalmología" />
+  <meta name="eunacom-subtitle" content="Manual Oftalmología UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>OFT-12 · Catarata y Leucocoria — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">OFT-12 · Imp 5</span>
+            <h1>Catarata (GES 25) y Leucocoria</h1>
+            <span class="pill pill-round tint-primary txt-primary">GES 25 · Dx Específico / Derivación / Seg Completo</span>
+          </div>
+          <div class="subtitle">Manual Oftalmología UC · MINSAL GES 25 (Cirugía Catarata) · Rojo Pupilar · Leucocoria / Retinoblastoma · EUNACOM v3</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Catarata y Leucocoria</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 GES 25 y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor GES / Niño</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto de oro:</strong> La <strong>catarata</strong> es la 1ª causa de <span class="cloze">ceguera reversible</span> (pérdida visual progresiva indolora, deslumbramiento, miopización y pérdida de rojo pupilar; cubierta por <span class="cloze">GES 25</span> si AV ≤0,3 o interfiere en AVD). En recién nacidos y lactantes, toda <strong>leucocoria / rojo pupilar alterado</strong> es <strong>urgencia de derivación</strong> para descartar <span class="cloze">retinoblastoma</span> (riesgo vital) y catarata congénita ambliopizante!
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y cortes de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs txt-primary fw-semi">Garantía GES Chile</div>
+            <div class="stat-val"><span class="cloze">GES 25</span></div>
+            <div class="txt-xs txt-muted">Tratamiento quirúrgico cataratas</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Corte AV Acceso GES 25</div>
+            <div class="stat-val txt-primary"><span class="cloze">AV ≤ 0,3</span></div>
+            <div class="txt-xs txt-muted">Con mejor corrección o limita AVD</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Plazos Cirugía GES 25</div>
+            <div class="stat-val txt-warning"><span class="cloze">90 d / 180 d</span></div>
+            <div class="txt-xs txt-muted">≤90 d si AV ≤0,1 · ≤180 d si AV ≤0,3</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Cirugía Estándar Oro</div>
+            <div class="stat-val txt-success"><span class="cloze">Faco + LIO</span></div>
+            <div class="txt-xs txt-muted">Facoemulsificación + lente intraocular</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">1° a Descartar en Leucocoria</div>
+            <div class="stat-val"><span class="cloze">Retinoblastoma</span></div>
+            <div class="txt-xs txt-muted">Tumor maligno intraocular infantil</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ventana Catarata Congénita</div>
+            <div class="stat-val txt-warning"><span class="cloze">6–8 semanas</span></div>
+            <div class="txt-xs txt-muted">Cirugía precoz evita ambliopía</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Compl. Tardía Más Frecuente</div>
+            <div class="stat-val txt-primary"><span class="cloze">Opac. cápsula post.</span></div>
+            <div class="txt-xs txt-muted">Tx: <span class="cloze">láser Nd:YAG</span> ambulatorio</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Urgencia Post-Op Día 2–7</div>
+            <div class="stat-val"><span class="cloze">Endoftalmitis</span></div>
+            <div class="txt-xs txt-muted">Dolor + ojo rojo + hipopión + baja AV</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">5 Decisiones Rápidas del Médico General</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Adulto con baja AV progresiva indolora:</strong> Realiza prueba del <strong>agujero estenopeico</strong> (NO normaliza en catarata densa), <strong>rojo pupilar</strong> (atenuado/opaco) y <strong>reflejo fotomotor</strong> (¡si hay DPAR, buscar lesión retiniana/óptica asociada!).</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Activa GES 25:</strong> Si AV corregida <strong>≤ 0,3</strong> (o afecta AVD en anciano) → emitir Constancia <strong>GES 25</strong> y derivar a oftalmología (si AV ≤0,1 o ceguera bilateral, priorización ≤90 días).</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Control sano RN y lactante:</strong> Hacer siempre <strong>Test de Brückner (rojo pupilar)</strong> a 30–50 cm en sala semioscura. Rojo ausente, asimétrico o pupila blanca (<span class="cloze">leucocoria</span>) = <strong>derivación oftalmológica urgente</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Post-op reciente (días 2–7) con dolor + ojo rojo + baja AV:</strong> Sospechar <span class="cloze">endoftalmitis aguda</span> → derivación inmediata de urgencia a oftalmología (nunca dar solo colirio antibiótico ambulatorio!).</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Post-op tardío (meses–años) con visión borrosa indolora:</strong> Sospechar <strong>opacificación de cápsula posterior ("catarata secundaria")</strong> → derivar electivamente para <strong>capsulotomía láser Nd:YAG</strong>.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. "Observar" una leucocoria o rojo pupilar asimétrico en un niño:</strong> ¡PROHIBIDO! Toda leucocoria pediátrica es derivación urgente para descartar <strong>retinoblastoma</strong> (mortal si metastatiza) y evitar <strong>ambliopía irreversible</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Atribuir un DPAR positivo a la catarata:</strong> La catarata <strong>NUNCA produce DPAR</strong> (la luz atraviesa incluso una catarata madura). Un DPAR obliga a buscar daño del nervio óptico o DR subyacente!</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Decir que "la catarata debe madurar" para operarse:</strong> Concepto obsoleto; hoy se opera con facoemulsificación apenas produce impacto funcional o cumple criterio <strong>GES 25 (AV ≤0,3)</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Subestimar dolor y ojo rojo tras cirugía reciente de catarata:</strong> En los primeros 7–14 días es una <strong>endoftalmitis postoperatoria</strong> hasta demostrar lo contrario (emergencia visual con ATB intravítreos).</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología y Tipos Anatómicos de Catarata</div>
+        <p>El cristalino es una lente biconvexa avascular y transparente. El envejecimiento, estrés oxidativo o daño metabólico desnaturalizan sus proteínas (cristalinas) y alteran la bomba osmótica → pérdida progresiva de transparencia.</p>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Nuclear (Senil clásica)</div>
+            <ul>
+              <li>Esclerosis y amarilleamiento del núcleo central.</li>
+              <li>Aumenta índice refractivo → <span class="cloze">miopización del anciano</span> ("segunda vista": mejora lectura sin lentes de cerca transitoriamente!).</li>
+              <li>Progresión lenta; peor visión lejana.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Cortical</div>
+            <ul>
+              <li>Opacidades en cuña/radiadas en la corteza periférica.</li>
+              <li>Síntoma típico: <span class="cloze">deslumbramiento (glare)</span> y halos con luces nocturnas al conducir.</li>
+              <li>Frecuente en edad avanzada y DM.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Subcapsular Posterior</div>
+            <ul>
+              <li>Placa granular justo delante de la cápsula posterior (en el eje visual).</li>
+              <li>Asociación clásica: <span class="cloze">corticoides</span> (sistémicos/tópicos/inhalados) y <strong>DM</strong>.</li>
+              <li>Deterioro precoz con luz brillante y al leer (por miosis).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo: Adulto vs Catarata Congénita</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Catarata del Adulto</div>
+            <ul>
+              <li><strong>Edad avanzada</strong> (principal factor; &gt;60–70 años).</li>
+              <li><strong>Diabetes mellitus:</strong> Acumulación de <span class="cloze">sorbitol</span> (vía aldosa reductasa) → edema osmótico cristalino.</li>
+              <li><strong>Uso crónico de corticoides</strong> (sistémicos, tópicos o altas dosis inhalatorias).</li>
+              <li><strong>Radiación UV-B</strong>, tabaquismo, trauma ocular, uveítis crónica, miopía magna.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Catarata Congénita (Causas a Estudiar en Bilateral)</div>
+            <ul>
+              <li><strong>Idiopática</strong> (más frecuente en unilateral) y <strong>hereditaria AD</strong> (más frecuente en bilateral).</li>
+              <li><strong>Infecciones TORCH:</strong> <span class="cloze">Rubéola congénita</span> (clásica!), CMV, toxoplasmosis, sífilis, VHS.</li>
+              <li><strong>Metabólicas:</strong> <span class="cloze">Galactosemia</span> (catarata en "gota de aceite", ¡puede revertir si se suspende lactosa precozmente!), hipocalcemia, hipoglicemia.</li>
+              <li><strong>Genéticas/cromosomopatías:</strong> Síndrome de Down (trisomía 21), Lowe, Marfan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Diagnóstico Clínico de Catarata en APS (Nivel Dx: Específico)</div>
+        <ul>
+          <li><strong>Anamnesis clásica:</strong> Pérdida visual <strong>progresiva, lenta, indolora</strong> y generalmente bilateral asimétrica; visión como "a través de vidrio empañado", deslumbramiento nocturno, cambio frecuente de graduación hacia miopía.</li>
+          <li><strong>Examen físico dirigido:</strong>
+            <br>• <strong>Agudeza visual con agujero estenopeico:</strong> NO normaliza (descarta vicio de refracción puro).
+            <br>• <strong>Inspección pupilar y rojo pupilar:</strong> Ojo blanco sin hiperemia, pupila grisácea/blanca en catarata madura, <span class="cloze">rojo pupilar disminuido o ausente</span> con oftalmoscopio directo.
+            <br>• <strong>Reflejo fotomotor:</strong> Conservado y <strong>SIN DPAR</strong>!</li>
+          <li><strong>Confirmación especialista:</strong> Biomicroscopía en <strong>lámpara de hendidura bajo midriasis</strong> + fondo de ojo (si catarata muy densa impide ver retina → <strong>ecografía modo B</strong> preoperatoria + biometría ocular para calcular potencia del LIO).</li>
+        </ul>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Leucocoria en Pediatría — Diagnóstico Diferencial Obligatorio</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Causa de Leucocoria</th><th>Clave Clínica / Epidemiológica</th><th>Urgencia y Conducta</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Retinoblastoma</strong></td><td>Tumor maligno intraocular más frecuente en niños (&lt;5 a; mutación gen <span class="cloze">RB1</span>). Debuta con <strong>leucocoria (~60%)</strong> y <strong>estrabismo (~20%)</strong>.</td><td><strong>URGENCIA ONCOLÓGICA (1° a descartar)</strong>; derivación inmediata (ecografía/RM órbitas — evitar TAC por radiación!).</td></tr>
+              <tr><td><strong>Catarata Congénita</strong></td><td>Opacidad cristalino uni o bilateral; buscar TORCH, galactosemia, trisomía 21. Alto riesgo de <span class="cloze">ambliopía por deprivación</span>.</td><td><strong>Derivación urgente</strong>; cirugía idealmente en primeras <strong>6–8 semanas</strong> de vida si es densa.</td></tr>
+              <tr><td><strong>ROP Avanzada (Estadio 5)</strong></td><td>Antecedente de <strong>prematurez extrema</strong> (&lt;32 sem o &lt;1500 g) y oxigenoterapia → DR traccional fibrovascular.</td><td>Prevenible con tamizaje oftalmológico neonatal (<strong>GES 41</strong> Retinopatía del Prematuro).</td></tr>
+              <tr><td><strong>Enfermedad de Coats</strong></td><td>Telangiectasias retinianas exudativas; clásico en <strong>niño varón escolar (4–8 a) unilateral</strong>, exudado amarillento.</td><td>Derivación oftalmológica (fotocoagulación/crioterapia); gran simulador de retinoblastoma!</td></tr>
+              <tr><td><strong>PHPV / Toxocariasis</strong></td><td>PHPV: microftalmia unilateral congénita. Toxocariasis: granuloma retiniano en niño con contacto cachorros.</td><td>Evaluación oftalmológica y descartar retinoblastoma siempre primero.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tratamiento Quirúrgico y Garantías GES 25</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">GES 25 (Tratamiento Quirúrgico de Cataratas)</div>
+            <ul>
+              <li><strong>Acceso garantizado:</strong> Todo beneficiario con sospecha o confirmación de catarata que cumpla criterio funcional/visual (<span class="cloze">AV ≤ 0,3</span> con mejor corrección o limitación importante de AVD) y catarata congénita.</li>
+              <li><strong>Oportunidad (plazos legales):</strong>
+                <br>• Confirmación diagnóstica: ≤<strong>180 días</strong> desde sospecha.
+                <br>• Cirugía: ≤<span class="cloze">180 días</span> si AV ≤0,3; ≤<span class="cloze">90 días</span> si <strong>AV ≤ 0,1</strong> (o ceguera bilateral / catarata congénita prioritaria).</li>
+              <li><strong>Rol médico general:</strong> Sospecha específica, emitir Constancia GES 25, descartar comorbilidades descompensadas (DM/HTA) y derivar. <em>NO existen gotas ni medicamentos que disuelvan cataratas!</em></li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Técnica Quirúrgica y Seguimiento Post-Op</div>
+            <ul>
+              <li><strong>Cirugía de elección:</strong> <span class="cloze">Facoemulsificación</span> ultrasónica + implante de <strong>lente intraocular (LIO)</strong> plegable en saco capsular (ambulatoria, anestesia tópica).</li>
+              <li><strong>Postoperatorio normal:</strong> Colirios antibiótico + corticoide/AINE en pauta descendente por ~3–4 semanas, evitar frotarse el ojo o sumergirse en agua.</li>
+              <li><strong>Educación de alarma al alta:</strong> Consultar de inmediato ante <strong>dolor ocular intenso, ojo rojo en aumento, secreción o caída brusca de visión</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Complicaciones Postquirúrgicas Clave (Agudas vs Tardías)</div>
+        <ul>
+          <li><strong>Endoftalmitis bacteriana aguda (días 2–7 post-op):</strong> Complicación más grave (agente #1: <span class="cloze">Staphylococcus epidermidis</span> / flora palpebral). Clínica: dolor intenso, ojo rojo profundo, baja AV brusca, edema palpebral e <strong>hipopión</strong>. Manejo: urgencia oftalmológica inmediata → toma de muestra vítrea + <span class="cloze">antibióticos intravítreos</span> (vancomicina + ceftazidima) ± vitrectomía.</li>
+          <li><strong>Opacificación de la cápsula posterior ("catarata secundaria"):</strong> Complicación tardía <strong>más frecuente</strong> (meses–años); visión borrosa indolora que remeda la catarata original. Manejo definitivo ambulatorio: <span class="cloze">capsulotomía posterior con láser Nd:YAG</span>.</li>
+          <li><strong>Otras complicaciones:</strong> Edema macular cistoide (síndrome de Irvine-Gass), aumento transitorio de PIO, mayor riesgo basal de desprendimiento de retina (especialmente si hubo rotura de cápsula posterior).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Interactivo: Catarata GES 25, Leucocoria y Complicaciones Post-Op</div>
+        <div class="txt-xs">
+          <label class="fw-semi" for="sCase">Selecciona el paciente en tu consulta:</label>
+          <select id="sCase">
+            <option value="rn_leuco">Lactante 3 meses en control sano: rojo pupilar derecho blanco/ausente (Test Brückner alterado)</option>
+            <option value="ges_025">Adulto mayor 72a: baja AV progresiva indolora, AV corregida 0,25 en OD, rojo pupilar atenuado</option>
+            <option value="ges_008">Adulta mayor 78a: cataratas bilaterales densas, AV corregida 0,08 en ambos ojos, dependiente AVD</option>
+            <option value="postop_d4">Operado de catarata hace 4 días: dolor ocular intenso, ojo rojo profundo, AV cuenta dedos e hipopión</option>
+            <option value="postop_2y">Operada de catarata hace 2 años: nota nuevamente visión nublada progresiva indolora sin ojo rojo</option>
+            <option value="cat_dpar">Adulto 70a con catarata moderada OD que además presenta DPAR positivo marcado en ese ojo</option>
+          </select>
+        </div>
+        <div id="sOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste UC / Práctica Especializada vs EUNACOM / MINSAL GES 25</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Situación</th><th class="only-uc">Criterio UC / Oftalmología</th><th class="only-eunacom">Criterio EUNACOM / MINSAL GES 25</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Indicación de cirugía de catarata</strong></td><td class="only-uc">Criterio eminentemente funcional (cuando dificulta lectura/conducción/calidad de vida), incluso con AV 0,4–0,5 en casos particulares.</td><td class="only-eunacom"><strong>GES 25</strong> exige AV corregida <strong>≤0,3</strong> o interferencia significativa en AVD; plazos: ≤180 d (AV ≤0,3) o <strong>≤90 d si AV ≤0,1</strong>.</td></tr>
+              <tr><td><strong>Leucocoria infantil (estudio de imagen)</strong></td><td class="only-uc">Ecografía ocular modo B + <strong>RM de órbitas y cerebro</strong> (se evita TAC por radiación ionizante en mutación RB1 germinal).</td><td class="only-eunacom">Rol del médico general: detectar rojo pupilar alterado (<strong>Test de Brückner</strong>) y <strong>derivar de urgencia</strong> para descartar <strong>retinoblastoma</strong> y catarata congénita.</td></tr>
+              <tr><td><strong>Catarata y presencia de DPAR</strong></td><td class="only-uc">Solicitar ecografía modo B y descartar neuropatía óptica glaucomatosa/isquémica o DR antes de planificar facoemulsificación.</td><td class="only-eunacom">Perla infalible: <strong>la catarata NO produce DPAR</strong>; un DPAR obliga a buscar daño de nervio óptico o retina extensa concomitante.</td></tr>
+              <tr><td><strong>Catarata inducida por fármacos</strong></td><td class="only-uc">Los corticoides causan típicamente catarata <strong>subcapsular posterior</strong> bilateral y también hipertensión ocular esteroidal.</td><td class="only-eunacom">Asociación clásica de examen: <strong>corticoides → subcapsular posterior</strong>; <strong>catarata nuclear → miopización del anciano ("segunda vista")</strong>.</td></tr>
+              <tr><td><strong>Baja AV tardía post-catarata</strong></td><td class="only-uc">Confirmación en lámpara de hendidura de perlas de Elschnig/fibrosis capsular → capsulotomía láser Nd:YAG en policlínico.</td><td class="only-eunacom">Opacificación de cápsula posterior ("catarata secundaria") = complicación tardía más frecuente; Tx definitivo = <strong>láser Nd:YAG</strong> (NO reoperar).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (OFT-12 · Imp 5)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const SCENARIOS = {
+      rn_leuco: { tone: 'tint-error', title: 'LEUCOCORIA PEDIÁTRICA — DERIVACIÓN URGENTE (Descartar Retinoblastoma)', body: 'Todo rojo pupilar ausente, blanco o asimétrico en un niño exige <strong>derivación oftalmológica urgente</strong>. Primera prioridad: descartar <strong>retinoblastoma</strong> (riesgo vital) y segunda: <strong>catarata congénita</strong> (cirugía precoz para prevenir ambliopía por deprivación irreversible).' },
+      ges_025: { tone: 'tint-primary', title: 'CATARATA DEL ADULTO — Activar GES 25 (Plazo Cirugía ≤180 días)', body: 'Cumple criterio de acceso <strong>GES 25 (AV corregida ≤0,3)</strong>. Emitir Constancia IPG GES 25 y derivar a oftalmología para confirmación diagnóstica y <strong>facoemulsificación + LIO</strong> (plazo legal cirugía ≤180 días desde confirmación).' },
+      ges_008: { tone: 'tint-warning', title: 'CATARATA SEVERA (AV ≤0,1) — Prioridad GES 25 (Plazo Cirugía ≤90 días)', body: 'Al presentar <strong>AV corregida ≤0,1</strong> y ceguera funcional bilateral, el decreto GES 25 garantiza cirugía prioritaria en plazo máximo de <strong>90 días</strong> desde la confirmación diagnóstica.' },
+      postop_d4: { tone: 'tint-error', title: 'SOSPECHA DE ENDOFTALMITIS AGUDA POST-OP — EMERGENCIA OFTALMOLÓGICA', body: 'Dolor intenso + ojo rojo profundo + caída de AV + hipopión en la 1ª semana post-cirugía = <strong>endoftalmitis bacteriana aguda</strong> (<em>S. epidermidis</em> #1). Derivación inmediata a urgencia oftalmológica para punción vítrea y <strong>antibióticos intravítreos</strong>. NO dar solo gotas!' },
+      postop_2y: { tone: 'tint-success', title: 'OPACIFICACIÓN DE CÁPSULA POSTERIOR — Derivación Electiva para Láser Nd:YAG', body: 'Complicación tardía más frecuente ("catarata secundaria"). NO requiere volver a pabellón: derivar de forma electiva al oftalmólogo para <strong>capsulotomía posterior con láser Nd:YAG</strong> ambulatoria.' },
+      cat_dpar: { tone: 'tint-error', title: '¡ALERTA! CATARATA CON DPAR POSITIVO — Buscar Patología Retiniana u Óptica', body: 'Una catarata <strong>NUNCA produce DPAR</strong>. La presencia de DPAR obliga a investigar de inmediato daño del <strong>nervio óptico</strong> (glaucoma avanzado, NOIA, compresión) o <strong>desprendimiento de retina extenso</strong> (ecografía modo B si no se ve fondo).' }
+    };
+    function updateScen() {
+      const s = SCENARIOS[document.getElementById('sCase').value];
+      const out = document.getElementById('sOut');
+      out.className = `box-tint ${s.tone} stack-sm txt-xs`;
+      out.innerHTML = `<div class="fw-bold txt-sm">${s.title}</div><div>${s.body}</div>`;
+    }
+    document.getElementById('sCase').addEventListener('change', updateScen);
+    updateScen();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'En el control sano de un lactante de 4 meses, el médico general realiza el examen de rojo pupilar con oftalmoscopio directo y observa un reflejo rojo brillante en el ojo izquierdo, pero un reflejo blanquecino (leucocoria) en el ojo derecho. El lactante está afebril y sin ojo rojo. ¿Cuál es la conducta más adecuada?',
+        options: [
+          'Citar a control en 2 meses para ver si se resuelve con la maduración visual.',
+          'Indicar colirio de tobramicina por 7 días y reevaluar.',
+          'Derivar de forma URGENTE al oftalmólogo para descartar retinoblastoma y catarata congénita.',
+          'Solicitar TAC de órbitas con contraste desde APS antes de derivar.'
+        ],
+        correct: 2,
+        explain: 'La leucocoria (rojo pupilar blanco o ausente) en niños es una bandera roja absoluta de derivación oftalmológica urgente: obliga a descartar retinoblastoma (riesgo vital) y catarata congénita (riesgo de ambliopía irreversible). Además, se evita la TAC por radiación en sospecha de retinoblastoma.',
+        errEscenario: 'Lactante 4 meses con rojo pupilar blanco unilateral en control sano',
+        errPerla: 'Leucocoria infantil = derivacion oftalmologica URGENTE para descartar retinoblastoma y catarata congenita'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un hombre de 74 años consulta en CESFAM por disminución lenta, progresiva e indolora de la visión bilateral desde hace 2 años, con deslumbramiento al atardecer. Curiosamente refiere que ahora logra leer el diario sin sus lentes de cerca. Al examen: ojos blancos, AV corregida OD 0,25 y OI 0,30 (no mejora con estenopeico), rojo pupilar atenuado bilateral, sin DPAR. ¿Cuál es el diagnóstico y conducta en Chile?',
+        options: [
+          'Degeneración macular húmeda; derivar urgente para anti-VEGF.',
+          'Catarata senil (probable componente nuclear por la miopización); emitir Constancia GES 25 y derivar a oftalmología para cirugía de facoemulsificación + LIO.',
+          'Presbicia descompensada; ingresar a GES 29 para lentes nuevos.',
+          'Glaucoma crónico avanzado; iniciar latanoprost inmediatamente en APS.'
+        ],
+        correct: 1,
+        explain: 'Pérdida visual progresiva indolora + miopización ("segunda vista" típica de catarata nuclear) + rojo pupilar atenuado sin mejoría estenopeica y sin DPAR = catarata. Con AV ≤0,3 cumple acceso a GES 25 (Tratamiento quirúrgico de cataratas).',
+        errEscenario: 'Adulto mayor con baja AV progresiva indolora, miopizacion, AV 0.25 y rojo pupilar atenuado',
+        errPerla: 'Catarata nuclear produce miopizacion del anciano; AV <=0.3 o limita AVD activa GES 25 (facoemulsificacion + LIO)'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Una mujer de 69 años operada de catarata del ojo izquierdo (facoemulsificación + LIO) hace 4 días consulta en urgencia por dolor ocular intenso progresivo, hiperemia conjuntival severa, fotofobia y caída brusca de la visión a movimiento de manos. A la inspección destaca un nivel blanquecino en la parte inferior de la cámara anterior (hipopión). ¿Cuál es el diagnóstico más probable y la conducta?',
+        options: [
+          'Opacificación de la cápsula posterior; citar ambulatoriamente para láser Nd:YAG.',
+          'Conjuntivitis bacteriana postoperatoria; indicar ciprofloxacino colirio cada 4 h y control en 7 días.',
+          'Endoftalmitis bacteriana aguda postquirúrgica; derivación inmediata a urgencia oftalmológica para toma de muestras y antibióticos intravítreos.',
+          'Ojo seco postquirúrgico; aumentar frecuencia de lágrimas artificiales.'
+        ],
+        correct: 2,
+        explain: 'Dolor intenso + ojo rojo profundo + caída brusca de AV + hipopión en la primera semana post-cirugía intraocular = endoftalmitis aguda (emergencia oftalmológica por riesgo de pérdida del ojo; agente #1 S. epidermidis). Requiere antibióticos intravítreos inmediatos.',
+        errEscenario: 'Dia 4 post cirugia catarata con dolor intenso, ojo rojo, baja AV e hipopion',
+        errPerla: 'Endoftalmitis aguda post-catarata (dias 2-7): dolor + ojo rojo + baja AV + hipopion -> urgencia oftalmologica inmediata (ATB intravitreos)'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Una paciente de 71 años operada exitosamente de catarata en el ojo derecho hace 18 meses regresa a control refiriendo que desde hace 3 meses nuevamente ve "nublado y con bruma" por ese ojo, sin dolor ni enrojecimiento ocular. ¿Cuál es la causa más probable y su tratamiento de elección?',
+        options: [
+          'Endoftalmitis aguda; vitrectomía urgente.',
+          'Reaparición del cristalino nativo; segunda facoemulsificación.',
+          'Opacificación de la cápsula posterior ("catarata secundaria"); capsulotomía posterior con láser Nd:YAG.',
+          'Glaucoma agudo de ángulo cerrado; iridotomía láser.'
+        ],
+        correct: 2,
+        explain: 'La opacificación de la cápsula posterior es la complicación tardía más frecuente tras cirugía de catarata (proliferación de células epiteliales en el saco capsular remanente). Se resuelve de forma rápida, indolora y ambulatoria con capsulotomía láser Nd:YAG.',
+        errEscenario: 'Vision nublada indolora 18 meses despues de cirugia exitosa de catarata',
+        errPerla: 'Opacificacion capsula posterior = complicacion tardia mas frecuente post-catarata -> capsulotomia laser Nd:YAG'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un hombre de 66 años en tratamiento crónico con prednisona oral por artritis reumatoide refiere disminución progresiva de visión especialmente al salir al sol y al leer bajo luz intensa. ¿Qué tipo morfológico de catarata se asocia clásicamente al uso de corticoides y qué hallazgo pupilar obligaría a buscar OTRA enfermedad concomitante?',
+        options: [
+          'Catarata nuclear / Ausencia de rojo pupilar.',
+          'Catarata subcapsular posterior / Presencia de defecto pupilar aferente relativo (DPAR).',
+          'Catarata cortical / Miosis bilateral simétrica.',
+          'Catarata en gota de aceite / Hipermetropía leve.'
+        ],
+        correct: 1,
+        explain: 'Los corticoides producen típicamente catarata subcapsular posterior (afecta precozmente la visión con luz brillante/miosis). Además, una catarata por sí sola NUNCA causa DPAR: encontrar DPAR obliga a buscar neuropatía óptica o desprendimiento de retina asociado.',
+        errEscenario: 'Usuario cronico de prednisona con catarata + interpretacion de DPAR',
+        errPerla: 'Corticoides -> catarata subcapsular posterior; catarata NUNCA produce DPAR (buscar nervio optico o retina)'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Oftalmologia" --subtema "OFT-12 Catarata y leucocoria" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio OFT-12" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "OFT-12";
+  var SHEET_TITLE = "Catarata y leucocoria";
+  var SHEET_IMPACT = 5;
+  var SHEET_EXIG = "Especifico / Derivacion / Completo";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

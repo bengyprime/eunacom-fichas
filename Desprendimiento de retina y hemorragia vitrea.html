@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="OFT-09" />
+  <meta name="eunacom-area" content="Oftalmología" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="Oftalmología" />
+  <meta name="eunacom-subtitle" content="Manual Oftalmología UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>OFT-09 · Desprendimiento de Retina y Hemorragia Vítrea — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">OFT-09 · Imp 6</span>
+            <h1>Desprendimiento de Retina y Hemorragia Vítrea</h1>
+            <span class="pill pill-round tint-primary txt-primary">GES 53 · Sospecha / Inicial y derivar</span>
+          </div>
+          <div class="subtitle">Manual Oftalmología UC · MINSAL/GES 53 (DR regmatógeno no traumático) · DVP agudo · Hemorragia vítrea · EUNACOM v3</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y GES 53</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Urgencia</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Concepto de oro:</strong> Todo paciente con <strong>fotopsias</strong> (destellos) + <strong>miodesopsias/entopsias súbitas</strong> (moscas volantes) tiene un <strong>desprendimiento vítreo posterior (DVP) agudo</strong> hasta demostrar que NO hay desgarro retiniano. Si progresa a un <strong>escotoma periférico tipo "telón o cortina negra" indoloro</strong> sin ojo rojo = sospecha de <strong>desprendimiento de retina (DR) regmatógeno (GES 53)</strong> → derivación urgente al oftalmólogo, con máxima prioridad si aún tiene <span class="cloze">mácula-on</span>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y claves de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs txt-primary fw-semi">Garantía GES Chile</div>
+            <div class="stat-val"><span class="cloze">GES 53</span></div>
+            <div class="txt-xs txt-muted">DR regmatógeno NO traumático</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Plazos Legales GES 53</div>
+            <div class="stat-val"><span class="cloze">5 d Dx · 7 d Cx</span></div>
+            <div class="txt-xs txt-muted">Mácula-on ideal operar &lt;<span class="cloze">24–48 h</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Riesgo Desgarro en DVP Agudo</div>
+            <div class="stat-val txt-warning"><span class="cloze">10–15%</span></div>
+            <div class="txt-xs txt-muted">Sube a <span class="cloze">&gt;50%</span> si hay sangre vítrea</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Miopía Magna (Alto Riesgo)</div>
+            <div class="stat-val txt-primary"><span class="cloze">&gt; −6,0 D</span></div>
+            <div class="txt-xs txt-muted">Ojo elongado + degeneración lattice</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">1ª Causa HV Espontánea</div>
+            <div class="stat-val txt-error"><span class="cloze">RD Proliferativa</span></div>
+            <div class="txt-xs txt-muted">2ª: DVP con desgarro · 3ª: trauma</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Examen si NO se ve Fondo</div>
+            <div class="stat-val txt-success"><span class="cloze">Eco modo B</span></div>
+            <div class="txt-xs txt-muted">Descarta DR oculto bajo HV</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">DR Traumático entra a</div>
+            <div class="stat-val txt-warning"><span class="cloze">GES 52</span></div>
+            <div class="txt-xs txt-muted">Trauma ocular grave (NO GES 53)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Dolor y Ojo Rojo en DR / HV</div>
+            <div class="stat-val txt-success"><span class="cloze">Ausentes</span></div>
+            <div class="txt-xs txt-muted">Pérdida visual aguda indolora</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (APS / Urgencia)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Reconoce el pródromo vs el DR:</strong> Fotopsias + miodesopsias de inicio agudo = <strong>DVP agudo</strong>. Si aparece <strong>cortina/telón periférico</strong> o caída de AV = sospecha de <strong>DR</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Evalúa 4 signos en box:</strong> Agudeza visual (con estenopeico), <strong>campimetría por confrontación</strong>, reflejo fotomotor/<strong>DPAR</strong> y <strong>rojo pupilar</strong> bilateral (ausente en HV, atenuado/grisáceo en DR extenso).</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Diferencia Mácula-ON vs Mácula-OFF:</strong> Si conserva buena AV central con telón periférico = <span class="cloze">mácula-on</span> (prioridad quirúrgica urgente para salvar visión central antes que se desprenda la fóvea).</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Activa garantía correcta:</strong> DR no traumático = emitir Constancia <span class="cloze">GES 53</span> y derivar a oftalmología (evaluación con oftalmoscopía indirecta bajo midriasis). Si hubo trauma grave = <span class="cloze">GES 52</span>.</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Medidas mientras trasladas:</strong> Reposo relativo, evitar esfuerzos/Valsalva; en <strong>hemorragia vítrea</strong> mantener cabecera elevada <span class="cloze">30–45°</span> para sedimentar sangre. NO prescribir corticoides ni colirios innecesarios.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Tranquilizar un DVP agudo sin oftalmoscopía indirecta:</strong> Hasta un 10–15% tiene un desgarro periférico tratable con láser profiláctico; ignorarlo permite que progrese a DR completo.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Asumir que HV en diabético es "solo sangrado":</strong> Siempre descartar DR traccional o regmatógeno oculto mediante <strong>ecografía ocular modo B</strong> cuando no se visualiza la retina.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Demorar derivación en DR mácula-on:</strong> Aunque el plazo legal GES 53 da hasta 5 d para confirmación y 7 d para cirugía, un DR mácula-on puede desprender la mácula en horas y perder definitivamente AV 20/20.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Confundir el GES del DR traumático:</strong> El GES 53 cubre exclusivamente el DR regmatógeno <strong>NO traumático</strong>; el DR secundario a contusión/herida ocular corresponde a <strong>GES 52 (Trauma Ocular Grave)</strong>.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología Accionable: DVP → Desgarro → DR y Tipos de DR</div>
+        <p>El desprendimiento de retina consiste en la separación de la <span class="cloze">retina neurosensorial</span> (fotorreceptores) del <span class="cloze">epitelio pigmentario retiniano (EPR)</span>, privando a los fotorreceptores de nutrición coroidea.</p>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">1. Regmatógeno (Más frecuente · GES 53)</div>
+            <ul>
+              <li>Con la edad o miopía, el vítreo se licua (sinéresis) y se separa de la retina (<span class="cloze">DVP</span>).</li>
+              <li>Si existe adherencia firme, tracciona y produce una <strong>rotura/desgarro</strong> (en herradura).</li>
+              <li>El vítreo licuado pasa por el desgarro al espacio subretiniano y despega la retina.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">2. Traccional (Sin rotura)</div>
+            <ul>
+              <li>Bandas fibrovasculares vítreas contraen y traccionan la retina hacia adelante.</li>
+              <li>Causas: <span class="cloze">RD proliferativa</span>, retinopatía del prematuro (ROP), OVCR isquémica, trauma penetrante.</li>
+              <li>Superficie retiniana cóncava, progresión más lenta; no entra en GES 53 (entra a GES 6/7 si DM).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">3. Exudativo / Seroso (Sin rotura)</div>
+            <ul>
+              <li>Acumulación de líquido subretiniano por daño vascular o del EPR.</li>
+              <li>Causas: tumores coroideos (melanoma/metástasis), <span class="cloze">Vogt-Koyanagi-Harada</span>, preeclampsia/HTA maligna.</li>
+              <li>Signo típico: <strong>líquido desplazable</strong> con cambios posturales; manejo médico de la causa.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo: ¿Cuáles Elevan la Sospecha de Inmediato?</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">FR de Alto Riesgo (Cambian Umbral de Derivación Urgente)</div>
+            <ul>
+              <li><strong>Miopía magna (&gt; −6 D):</strong> Globo ocular elongado, retina periférica delgada y <span class="cloze">degeneración en empalizada (lattice)</span>.</li>
+              <li><strong>Cirugía intraocular previa:</strong> Pseudofaquia/afaquia post-catarata (mayor riesgo si hubo <span class="cloze">rotura de cápsula posterior</span> o pérdida vítrea).</li>
+              <li><strong>Trauma ocular contuso o penetrante:</strong> Desgarros por diálisis retiniana (cobertura <strong>GES 52</strong>).</li>
+              <li><strong>Antecedente de DR en el ojo contralateral:</strong> Riesgo ~10% de DR bilateral.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">FR de Hemorragia Vítrea (HV) y Vigilancia Estrecha</div>
+            <ul>
+              <li><strong>Retinopatía diabética proliferativa (RDP):</strong> Neovasos frágiles sangran al traccionarse el vítreo (1ª causa espontánea).</li>
+              <li><strong>DVP agudo hemorrágico:</strong> Desgarro que secciona un vaso puente retiniano (riesgo de desgarro &gt;50%!).</li>
+              <li><strong>Oclusión venosa retiniana isquémica</strong> (neovasos) o ruptura de macroaneurisma arterial.</li>
+              <li><strong>Anticoagulación/antiagregación:</strong> No causa HV por sí sola, pero magnifica el sangrado de lesiones previas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Clínica Clásica y Diferenciación de Cuadros Vítreo-Retinianos</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Entidad</th><th>Síntoma Cardinal</th><th>AV y Campo Visual</th><th>Rojo Pupilar / Fondo de Ojo</th><th>DPAR</th></tr></thead>
+            <tbody>
+              <tr><td><strong>DVP Agudo simple</strong></td><td><span class="cloze">Miodesopsias + fotopsias</span> súbitas (luz tenue)</td><td>AV y CV <strong>normales</strong></td><td>Rojo normal; anillo de Weiss frente a papila; sin sangre</td><td>Negativo</td></tr>
+              <tr><td><strong>DR Mácula-ON</strong></td><td>Pródromo DVP → <span class="cloze">telón/cortina negra periférica</span></td><td><strong>AV central conservada</strong>; defecto campimétrico opuesto</td><td>Rojo parcialmente atenuado; bolsa retiniana pálida con pliegues</td><td>Ausente o leve</td></tr>
+              <tr><td><strong>DR Mácula-OFF</strong></td><td>Telón progresa al centro + metamorfopsias</td><td><strong>Caída marcada de AV central</strong> + escotoma extenso</td><td>Rojo grisáceo/apagado; bolsa bullosa compromete fóvea</td><td><span class="cloze">Positivo</span> si extenso</td></tr>
+              <tr><td><strong>Hemorragia Vítrea (HV)</strong></td><td>Pérdida visual <strong>súbita indolora</strong> o nube rojo-oscura</td><td>Caída severa de AV (cuenta dedos / movimiento manos)</td><td><strong>Rojo pupilar ausente o muy atenuado</strong>; impide ver retina</td><td>Negativo (salvo DR oculto!)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Diagnósticos Diferenciales Trampa (Pérdida Visual Indolora / Destellos)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Aura Migrañosa Visual vs Fotopsias por DVP</div>
+            <ul>
+              <li><strong>Migraña:</strong> Bilateral (homónima), zig-zag/espectro de fortificación, progresa en <strong>15–30 min</strong> y cede por completo.</li>
+              <li><strong>DVP/DR:</strong> <strong>Monocular</strong>, flashes breves de segundos (más visibles en oscuridad al mover los ojos), persisten días.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Otras Causas de Pérdida Visual Aguda Indolora</div>
+            <ul>
+              <li><strong>OACR:</strong> Súbita en segundos, DPAR+, mancha rojo cereza.</li>
+              <li><strong>OVCR:</strong> Subaguda, hemorragias en llama en 4 cuadrantes ("pizza").</li>
+              <li><strong>Neuritis óptica:</strong> Dolor con movimientos oculares + discromatopsia al rojo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Estudio Diagnóstico: Qué Sirve y Qué NO Sirve</div>
+        <ul>
+          <li><strong>Examen confirmatorio de elección (Especialista):</strong> <span class="cloze">Oftalmoscopía binocular indirecta</span> con indentación escleral bajo <strong>midriasis farmacológica</strong> (permite revisar los 360° de la retina periférica donde nacen los desgarros).</li>
+          <li><strong>¿Qué NO sirve en APS?</strong> Un <strong>fondo de ojo directo sin dilatación normal NO descarta desgarro ni DR periférico</strong> porque el oftalmoscopio directo solo explora el polo posterior (~10–15°).</li>
+          <li><strong>Signo de Shafer (lámpara de hendidura):</strong> Presencia de gránulos de pigmento en el vítreo anterior (<span class="cloze">"polvo de tabaco"</span>) → especificidad &gt;90% para rotura retiniana!</li>
+          <li><strong>Cuando hay opacidad de medios (HV densa o catarata madura):</strong> Solicitar <span class="cloze">Ecografía ocular modo B</span> de inmediato para detectar DR subyacente o desgarro gigante.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Conducta Inicial del Médico General (Nivel Tx: Inicial y Derivar)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">En Sospecha de DR o DVP Agudo</div>
+            <ul>
+              <li><strong>Confirmar red flags y AV:</strong> Registrar AV con/sin estenopeico, rojo pupilar y cuadrante del escotoma.</li>
+              <li><strong>Notificar GES 53:</strong> Emitir Constancia IPG en todo DR regmatógeno no traumático (o <strong>GES 52</strong> si trauma).</li>
+              <li><strong>Derivar a oftalmólogo:</strong>
+                <br>• DR mácula-on → <strong>derivación inmediata (mismo día)</strong>.
+                <br>• DR mácula-off → <strong>urgencia diferida (24–72 h; plazo GES Dx ≤5 d)</strong>.
+                <br>• DVP agudo sin cortina → evaluación preferente <strong>≤24–72 h</strong> (inmediata si "lluvia de moscas" o miope alto).</li>
+              <li><strong>Indicaciones previas:</strong> Reposo relativo, evitar actividad física vigorosa o maniobras de Valsalva; ayuno solo si cirugía inminente coordinada.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">En Hemorragia Vítrea (HV)</div>
+            <ul>
+              <li><strong>Derivación oftalmológica urgente</strong> para <strong>ecografía modo B</strong> (descartar DR oculto).</li>
+              <li><strong>Posición:</strong> Reposo semisentado con cabecera elevada <span class="cloze">30–45°</span> (favorece sedimentación inferior de la sangre y permite evaluar retina superior).</li>
+              <li><strong>NO suspender anticoagulantes</strong> unilateralmente sin balance de riesgo trombótico (coordinar con especialista); evitar AINEs/aspirina innecesarios y controlar glicemia/PA.</li>
+              <li><strong>Prohibido en APS:</strong> Instilar midriáticos si sospechas cámara anterior estrecha o trauma penetrante; prohibido prescribir corticoides tópicos o dar alta con "lágrimas artificiales".</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Tratamiento Especializado y Complicaciones</div>
+        <ul>
+          <li><strong>Desgarro retiniano sin DR:</strong> <span class="cloze">Fotocoagulación láser argón</span> (o crioterapia) alrededor de la rotura para sellar el EPR y prevenir el DR (~95% éxito).</li>
+          <li><strong>DR Regmatógeno confirmado (GES 53 — plazo cirugía ≤7 días):</strong>
+            <br>• <span class="cloze">Vitrectomía pars plana (VPP)</span> + endoláser + taponamiento con gas intraocular (SF6/C3F8) o aceite de silicona (técnica más usada en adultos/pseudofáquicos).
+            <br>• <span class="cloze">Cerclaje / banda escleral</span> (preferida en jóvenes fáquicos con desgarros periféricos) o retinopexia neumática en casos seleccionados superiores.</li>
+          <li><strong>Cuidado post-gas intraocular (PERLA DE EXAMEN):</strong> Paciente operado de DR con gas intraocular tiene <strong>PROHIBIDO viajar en avión, subir a gran altura (&gt;1000 m) o recibir óxido nitroso (N₂O)</strong> en anestesia hasta reabsorción total (riesgo de expansión del gas → hipertensión ocular aguda y <span class="cloze">OACR / ceguera</span>!).</li>
+          <li><strong>Hemorragia vítrea:</strong> Si hay DR en eco B → vitrectomía urgente; si no hay DR (ej. RDP) → reposo + anti-VEGF/panfotocoagulación al aclarar, o vitrectomía si no aclara en 4–8 semanas (más precoz en DM1 o HV bilateral).</li>
+          <li><strong>Complicación principal del DR:</strong> <span class="cloze">Vitreorretinopatía proliferativa (PVR)</span> (cicatrización/tracción que causa redesprendimiento) y pérdida permanente de AV central si se demora cirugía tras compromiso macular.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Interactivo: Urgencia Vítreo-Retiniana y Garantía GES</div>
+        <div class="txt-xs">
+          <label class="fw-semi" for="sCase">Selecciona la presentación clínica del paciente en APS / Urgencia:</label>
+          <select id="sCase">
+            <option value="dvp">Miope de 58 años: fotopsias + miodesopsias de inicio ayer, AV 20/20, sin telón</option>
+            <option value="mac_on">Pseudofáquico de 64 años: telón oscuro temporal inferior desde hoy, AV central aún 20/25</option>
+            <option value="mac_off">Adulto de 68 años: telón progresivo hace 5 días que hoy tapó el centro (AV cuenta dedos)</option>
+            <option value="hv_dm">Diabético tipo 2 de 55 años: pérdida visual súbita indolora + rojo pupilar ausente</option>
+            <option value="dr_trauma">Joven de 26 años: pelotazo directo al ojo hace 2 días, hoy refiere telón superior</option>
+            <option value="gas_vuelo">Operado de DR con gas intraocular hace 10 días consulta si puede viajar en avión mañana</option>
+          </select>
+        </div>
+        <div id="sOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste UC / Hospital vs EUNACOM / MINSAL / GES</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tema Clínico</th><th class="only-uc">Enfoque UC / Especialista</th><th class="only-eunacom">Criterio EUNACOM / MINSAL / GES</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Plazo de cirugía en DR mácula-on</strong></td><td class="only-uc">Urgencia quirúrgica real idealmente en &lt;24–48 h para impedir que el líquido alcance la fóvea y arruine la AV final.</td><td class="only-eunacom"><strong>GES 53</strong> fija techo legal: confirmación especialista ≤5 días y cirugía ≤7 días desde confirmación; en examen marcar derivación urgente inmediata.</td></tr>
+              <tr><td><strong>DR secundario a trauma ocular</strong></td><td class="only-uc">Abordaje quirúrgico vitreorretiniano según anatomía (diálisis retiniana, cuerpo extraño, vitrectomía/cerclaje).</td><td class="only-eunacom"><strong>NO entra a GES 53</strong> (que exige ser "no traumático"); corresponde notificar y activar <strong>GES 52 (Trauma Ocular Grave)</strong>.</td></tr>
+              <tr><td><strong>Fondo de ojo directo en APS ante DVP</strong></td><td class="only-uc">Se requiere oftalmoscopía binocular indirecta con indentación escleral y lámpara de hendidura (signo de Shafer).</td><td class="only-eunacom">Un fondo de ojo directo normal en APS <strong>NO descarta desgarro periférico</strong>: todo DVP agudo debe derivarse a oftalmólogo.</td></tr>
+              <tr><td><strong>Hemorragia vítrea en diabético</strong></td><td class="only-uc">Eco modo B inmediata para descartar DR traccional/regmatógeno; luego anti-VEGF + PFC o vitrectomía precoz.</td><td class="only-eunacom">En APS sospechar HV ante <strong>pérdida súbita indolora + pérdida de rojo pupilar</strong>; indicar reposo semisentado 30–45° y derivar para <strong>ecografía modo B</strong>.</td></tr>
+              <tr><td><strong>Viaje en avión post-cirugía de DR</strong></td><td class="only-uc">Restricción depende del tipo de taponamiento (gas SF6 ~2–3 sem, C3F8 ~6–8 sem; aceite de silicona sí puede volar).</td><td class="only-eunacom">Pregunta clásica: con <strong>gas intraocular</strong> está <strong>estrictamente prohibido volar</strong> o recibir óxido nitroso por expansión del gas y ceguera por OACR.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (OFT-09 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const SCENARIOS = {
+      dvp: { tone: 'tint-warning', title: 'DVP AGUDO — Derivación Oftalmológica Preferente (≤24–72 h)', body: 'Un fondo de ojo directo normal en APS <strong>NO descarta un desgarro periférico</strong> (10–15% de riesgo, mayor en miope). Derivar para <strong>oftalmoscopía binocular indirecta bajo midriasis</strong>; si hay rotura se sella con láser argón profiláctico. Educar signos de alarma (cortina negra = urgencia inmediata).' },
+      mac_on: { tone: 'tint-error', title: 'DR REGMATÓGENO MÁCULA-ON — URGENCIA INMEDIATA (GES 53)', body: '<strong>Máxima prioridad quirúrgica:</strong> la fóvea aún está adherida y puede preservarse AV 20/20 si se opera antes de progresar (&lt;24–48 h). Emitir <strong>Constancia GES 53</strong>, reposo relativo sin Valsalva y derivar el mismo día a centro con cirugía vitreorretiniana.' },
+      mac_off: { tone: 'tint-primary', title: 'DR REGMATÓGENO MÁCULA-OFF — Urgencia Diferida (GES 53)', body: 'Emitir <strong>Constancia GES 53</strong> y derivar a oftalmología para confirmación diagnóstica (plazo legal ≤5 días) y cirugía (vitrectomía o cerclaje ≤7 días desde confirmación). Aunque la mácula ya está desprendida, operar precozmente mejora recuperación visual.' },
+      hv_dm: { tone: 'tint-error', title: 'HEMORRAGIA VÍTREA (PROBABLE RDP) — Derivación Urgente + Eco Modo B', body: 'Pérdida súbita indolora + ausencia de rojo pupilar en DM2 = <strong>hemorragia vítrea</strong>. Indicar reposo semisentado con <strong>cabecera a 30–45°</strong>, NO usar corticoides y derivar urgente para <strong>ecografía ocular modo B</strong> (descartar DR traccional o regmatógeno oculto). Cobertura vía <strong>GES 6/7</strong> (DM).' },
+      dr_trauma: { tone: 'tint-warning', title: 'DR SECUNDARIO A TRAUMA OCULAR — Activar GES 52 (NO GES 53)', body: 'El GES 53 excluye el DR traumático. Ante contusión ocular con sospecha de desprendimiento de retina corresponde activar <strong>GES 52 (Trauma Ocular Grave)</strong> y derivar de urgencia a oftalmología evitando cualquier presión sobre el globo ocular.' },
+      gas_vuelo: { tone: 'tint-error', title: 'CONTRAINDICACIÓN ABSOLUTA DE VIAJAR EN AVIÓN CON GAS INTRAOCULAR', body: 'La caída de presión de cabina expande la burbuja de gas intraocular (SF6/C3F8), desencadenando <strong>hipertensión ocular aguda fulminante y oclusión de arteria central de la retina (ceguera irreversible)</strong>. También está contraindicada la anestesia con <strong>óxido nitroso (N₂O)</strong> hasta reabsorción completa confirmada por oftalmólogo.' }
+    };
+    function updateScen() {
+      const s = SCENARIOS[document.getElementById('sCase').value];
+      const out = document.getElementById('sOut');
+      out.className = `box-tint ${s.tone} stack-sm txt-xs`;
+      out.innerHTML = `<div class="fw-bold txt-sm">${s.title}</div><div>${s.body}</div>`;
+    }
+    document.getElementById('sCase').addEventListener('change', updateScen);
+    updateScen();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Un hombre de 61 años, miope de −7,5 D y operado de catarata hace 2 años, consulta en SAPU por percibir hace 24 horas destellos luminosos en el campo temporal izquierdo seguidos de aparición de una "cortina negra" en la parte nasal inferior que avanza progresivamente. No tiene dolor ni ojo rojo. AV OI 20/30, rojo pupilar parcialmente atenuado. ¿Cuál es la conducta más adecuada?',
+        options: [
+          'Indicar reposo en domicilio y controlar en 2 semanas con oftalmólogo ambulatorio.',
+          'Realizar fondo de ojo directo sin dilatación; si la papila es normal, dar de alta con diagnóstico de migraña ocular.',
+          'Sospechar desprendimiento de retina regmatógeno mácula-on, emitir constancia GES 53 y derivar de urgencia inmediata a oftalmología.',
+          'Iniciar acetazolamida 500 mg VO y pilocarpina tópica antes de derivar.'
+        ],
+        correct: 2,
+        explain: 'Miope alto pseudofáquico con fotopsias + cortina negra progresiva indolora y AV central aún conservada (20/30) = DR regmatógeno mácula-on. Requiere notificación GES 53 y derivación urgente inmediata para operar antes de que se desprenda la mácula.',
+        errEscenario: 'Miope alto pseudofaquico con fotopsias y cortina negra indolora con AV central conservada',
+        errPerla: 'DR regmatogeno macula-on = GES 53 y derivacion oftalmologica urgente inmediata (<24-48 h ideal)'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Una mujer de 57 años con diabetes mellitus tipo 2 de 14 años de evolución consulta por pérdida visual súbita e indolora del ojo derecho hace 3 horas, describiendo una "mancha roja oscura" que le impide ver. Al examen: sin hiperemia conjuntival, AV cuenta dedos OD, rojo pupilar ausente en OD y conservado en OI. ¿Cuál es el diagnóstico más probable y el examen clave que requerirá en oftalmología?',
+        options: [
+          'Oclusión de arteria central de la retina; angiografía fluoresceínica.',
+          'Hemorragia vítrea probablemente por retinopatía diabética proliferativa; ecografía ocular modo B para descartar desprendimiento de retina oculto.',
+          'Catarata metabólica aguda; biometría óptica.',
+          'Glaucoma agudo de ángulo cerrado; tonometría de Goldmann.'
+        ],
+        correct: 1,
+        explain: 'Pérdida visual súbita indolora + pérdida del rojo pupilar en diabético de larga data = hemorragia vítrea (1ª causa espontánea: RD proliferativa). Al impedir ver el fondo de ojo, el examen fundamental es la ecografía ocular modo B para descartar un DR asociado.',
+        errEscenario: 'Diabetica tipo 2 con perdida visual subita indolora y perdida del rojo pupilar',
+        errPerla: 'Hemorragia vitrea: perdida subita indolora + ausencia rojo pupilar -> cabecera 30-45 grados + ecografia modo B'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un varón de 54 años consulta en CESFAM por aparición súbita hace 12 horas de múltiples "moscas volantes" y relámpagos en el ojo derecho. Niega escotomas en cortina. Su AV es 20/20 bilateral y el médico general realiza un fondo de ojo directo sin dilatación observando papila y mácula normales. ¿Qué conducta corresponde?',
+        options: [
+          'Dar de alta definitiva con lágrimas artificiales porque el fondo de ojo directo descartó desprendimiento de retina.',
+          'Derivar de forma preferente (≤24–72 h) a oftalmología para oftalmoscopía indirecta bajo midriasis, ya que el fondo directo no descarta un desgarro periférico.',
+          'Iniciar prednisona oral 1 mg/kg/día por 5 días para disminuir la tracción vítrea.',
+          'Solicitar TAC de cerebro con contraste para descartar hemianopsia occipital.'
+        ],
+        correct: 1,
+        explain: 'El cuadro corresponde a un DVP agudo (10–15% asocia desgarro retiniano periférico). El oftalmoscopio directo solo ve el polo posterior y NO descarta roturas periféricas; requiere evaluación oftalmológica con oftalmoscopía indirecta midriática para eventual fotocoagulación láser profiláctica.',
+        errEscenario: 'DVP agudo con fotopsias y miodesopsias con fondo de ojo directo normal en APS',
+        errPerla: 'Fondo de ojo directo normal NO descarta desgarro periferico -> todo DVP agudo requiere oftalmoscopia indirecta midriatica'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un paciente de 32 años recibe un pelotazo de tenis directo en el ojo izquierdo. Cuarenta y ocho horas después presenta disminución progresiva del campo visual inferior izquierdo y en oftalmología se confirma un desprendimiento de retina regmatógeno por diálisis retiniana traumática. ¿Bajo qué problema de salud GES debe ingresar?',
+        options: [
+          'GES 53 (Desprendimiento de retina regmatógeno no traumático).',
+          'GES 52 (Trauma ocular grave).',
+          'GES 25 (Tratamiento quirúrgico de cataratas).',
+          'No tiene cobertura GES por tratarse de accidente deportivo.'
+        ],
+        correct: 1,
+        explain: 'El GES 53 cubre exclusivamente el desprendimiento de retina regmatógeno NO traumático. Cuando el DR es consecuencia de un traumatismo ocular contuso o penetrante, la garantía exigible es el GES 52 (Trauma Ocular Grave).',
+        errEscenario: 'DR regmatogeno secundario a pelotazo ocular directo: eleccion de problema GES',
+        errPerla: 'GES 53 = DR regmatogeno NO traumatico; DR post trauma ocular ingresa a GES 52 (Trauma Ocular Grave)'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Un paciente de 63 años fue sometido hace 9 días a una vitrectomía pars plana con taponamiento de gas intraocular (C3F8) por un desprendimiento de retina derecho. Evoluciona estable y pregunta en control general si puede viajar en avión en 48 horas por motivos laborales. ¿Cuál es la indicación correcta?',
+        options: [
+          'Puede volar sin restricciones porque ya pasaron más de 7 días de la cirugía.',
+          'Puede volar si utiliza colirio lubricante cada 2 horas durante el trayecto.',
+          'Tiene contraindicación absoluta de viajar en avión (y de recibir óxido nitroso) hasta que el oftalmólogo confirme la reabsorción completa de la burbuja de gas.',
+          'Solo debe evitar vuelos nocturnos por el riesgo de fotopsias.'
+        ],
+        correct: 2,
+        explain: 'Mientras exista gas intraocular (SF6 o C3F8), la disminución de la presión barométrica en vuelo expande la burbuja, generando un alza extrema de la PIO que puede ocluir la arteria central de la retina y provocar ceguera irreversible.',
+        errEscenario: 'Paciente operado de DR con gas intraocular C3F8 consulta por viaje en avion',
+        errPerla: 'Gas intraocular post-vitrectomia: PROHIBIDO volar en avion, subir altura o anestesia con oxido nitroso hasta reabsorcion total'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "Oftalmologia" --subtema "OFT-09 Desprendimiento de retina y hemorragia vitrea" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio OFT-09" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "OFT-09";
+  var SHEET_TITLE = "Desprendimiento de retina y hemorragia vitrea";
+  var SHEET_IMPACT = 6;
+  var SHEET_EXIG = "Sospecha / Inicial y derivar / No";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
