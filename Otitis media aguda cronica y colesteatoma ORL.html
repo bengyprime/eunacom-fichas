@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="ORL-02" />
+  <meta name="eunacom-area" content="ORL" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="ORL" />
+  <meta name="eunacom-subtitle" content="Manual ORL UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>ORL-02 · Otitis Media Aguda, OME, OMC, Colesteatoma y Mastoiditis — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .chk-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 640px) { .chk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .chk-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); cursor: pointer; font-size: 12.5px; }
+    .chk-item input { margin-top: 2px; accent-color: var(--primary); }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">ORL-02 · Imp 6</span>
+            <h1>Otitis Media Aguda del Adulto, OME, OMC, Colesteatoma y Mastoiditis</h1>
+            <span class="pill pill-round tint-primary txt-primary">Dx Específico · Tx Completo</span>
+          </div>
+          <div class="subtitle">OMA amoxicilina · OME unilateral adulto = descartar cáncer rinofaringe · OMC simple vs colesteatoma (quirúrgico) · Mastoiditis aguda</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM/MINSAL</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor OM</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Regla de oro ORL-02:</strong> Cuatro axiomas infaltables en EUNACOM: 1) OMA del adulto = <span class="cloze">abombamiento timpánico</span> → <span class="cloze">amoxicilina</span> 1ª línea. 2) <strong>OME unilateral persistente en adulto</strong> = <span class="cloze">nasofibroscopía para descartar cáncer de rinofaringe</span>. 3) <strong>OMC colesteatomatosa</strong> (perforación atical/marginal + escamas nacaradas + otorrea fétida) = <span class="cloze">cirugía obligatoria</span>. 4) <strong>Despegamiento del pabellón auricular</strong> + edema retroauricular = <span class="cloze">mastoiditis aguda</span> (hospitalizar + ATB EV + drenaje).
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y Cortes Clave de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Signo Más Específico OMA</div>
+            <div class="stat-val txt-primary"><span class="cloze">Abombamiento MT</span></div>
+            <div class="txt-xs txt-muted">Supera al eritema aislado en especificidad</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs txt-success fw-semi">ATB 1ª Línea OMA Adulto</div>
+            <div class="stat-val"><span class="cloze">Amoxicilina</span></div>
+            <div class="txt-xs txt-muted">500–875 mg c/8–12 h × 7–10 d</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">OME Unilateral Adulto</div>
+            <div class="stat-val"><span class="cloze">Ca. Rinofaringe</span></div>
+            <div class="txt-xs txt-muted">Pedir nasofibroscopía si persiste &gt;4–6 sem</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Curva Timpanometría OME</div>
+            <div class="stat-val txt-primary"><span class="cloze">Curva B (plana)</span></div>
+            <div class="txt-xs txt-muted">Efusión en oído medio sin inflamación aguda</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Perforación OMC Simple</div>
+            <div class="stat-val txt-success"><span class="cloze">Central</span></div>
+            <div class="txt-xs txt-muted">Respeta annulus · otorrea indolora no fétida</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Perforación Colesteatoma</div>
+            <div class="stat-val"><span class="cloze">Atical / Marginal</span></div>
+            <div class="txt-xs txt-muted">Escamas nacaradas + otorrea fétida → Qx</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Criterio Temporal OMC</div>
+            <div class="stat-val txt-warning"><span class="cloze">&gt;3 meses</span></div>
+            <div class="txt-xs txt-muted">Perforación timpánica persistente</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Signo Pivote Mastoiditis</div>
+            <div class="stat-val"><span class="cloze">Despegamiento pabellón</span></div>
+            <div class="txt-xs txt-muted">Edema/eritema retroauricular + TAC contraste</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (APS / Urgencia)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Descarta complicación intratemporal/intracraneal:</strong> Busca eritema/edema retroauricular, despegamiento del pabellón (<span class="cloze">mastoiditis</span>), vértigo/nistagmo (laberintitis), parálisis VII o signos meníngeos → hospitalizar + TAC contraste + ATB EV.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Separa proceso agudo vs efusión sin inflamación:</strong> Otalgia aguda + fiebre + MT abombada = OMA → <span class="cloze">amoxicilina VO</span>. Hipoacusia/plenitud + niveles hidroaéreos SIN otalgia ni fiebre = OME (NO dar ATB).</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Ante OME unilateral en adulto:</strong> Si no resuelve en 4–6 semanas (o hay epistaxis/obstrucción nasal/adenopatía cervical), derivar a ORL para <span class="cloze">nasofibroscopía</span> (descartar tumor de rinofaringe).</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Ante perforación crónica (&gt;3 m), ubica la perforación:</strong> <span class="cloze">Central</span> con otorrea no fétida = OMC simple (oído seco + ciprofloxacino tópico si húmeda + timpanoplastía). <span class="cloze">Atical/marginal</span> con escamas/fetidez = colesteatoma (TAC peñasco + cirugía ORL).</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Reevalúa OMA a las 48–72 h:</strong> Si no cede fiebre/otalgia, escalar a <span class="cloze">amoxicilina-ácido clavulánico</span> y re-examinar mastoides.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar en EUNACOM")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. OME unilateral persistente en adulto:</strong> Obstrucción unilateral de la trompa de Eustaquio = <span class="cloze">cáncer de rinofaringe</span> hasta demostrar lo contrario con nasofibroscopía.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Otorrea crónica fétida + escamas nacaradas + perforación atical/marginal:</strong> Es <span class="cloze">colesteatoma</span> (erosión ósea activa). Nunca tranquilizar solo con gotas; manejo definitivo es quirúrgico.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Edema retroauricular + despegamiento anteroinferior del pabellón:</strong> <span class="cloze">Mastoiditis aguda</span> → urgencia hospitalaria (ATB EV + TAC contraste + drenaje/miringotomía).</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Vértigo o parálisis facial en paciente con OMC:</strong> Sospechar <span class="cloze">fístula laberíntica o erosión del canal facial</span> por colesteatoma → derivación quirúrgica de urgencia.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología del Oído Medio y Génesis del Colesteatoma</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Disfunción de la Trompa de Eustaquio (Eje de OMA y OME)</div>
+            <ul>
+              <li>Una IRA viral o inflamación rinofaríngea produce edema tubario → <span class="cloze">presión negativa</span> en la caja timpánica → trasudado estéril (OME).</li>
+              <li>La colonización bacteriana ascendente desde la nasofaringe (<em>S. pneumoniae</em>, <em>H. influenzae</em>, <em>M. catarrhalis</em>) transforma la efusión en supuración aguda bajo presión (OMA).</li>
+              <li>En adultos, una masa en la <span class="cloze">fosa de Rosenmüller</span> (rinofaringe) comprime extrínsecamente el orificio tubario generando OME unilateral persistente.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Patogenia Osteolítica del Colesteatoma</div>
+            <ul>
+              <li>No es un tumor verdadero sino un <span class="cloze">saco de epitelio escamoso queratinizado</span> atrapado en el oído medio/mastoides (usualmente desde un bolsillo de retracción de la <em>pars fláccida</em> por presión negativa crónica).</li>
+              <li>La queratina descamada se acumula, se sobreinfecta (anaerobios, <em>Pseudomonas</em> → fetidez) y libera enzimas colagenasas/citoquinas que causan <span class="cloze">resorción ósea progresiva</span>.</li>
+              <li>Erosiona la cadena osicular (hipoacusia), el conducto semicircular lateral (fístula/vértigo), el canal de Falopio (parálisis VII) y el <em>tegmen tympani</em> (absceso cerebral/meningitis).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo — Separación Operativa</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">FR que Cambian Conducta Inmediata</div>
+            <ul>
+              <li><strong>Adulto fumador / ascendencia asiática / VEB con OME unilateral:</strong> Alto riesgo de <span class="cloze">carcinoma nasofaríngeo</span> → nasofibroscopía obligatoria.</li>
+              <li><strong>Uso de ATB en últimos 30 días o otorrea purulenta en OMA:</strong> Obliga a iniciar directamente <span class="cloze">amoxicilina-ácido clavulánico</span> (cobertura productores de betalactamasa).</li>
+              <li><strong>OMC con historia de retracción atical / fisura palatina:</strong> Alto riesgo de desarrollo de <span class="cloze">colesteatoma</span>.</li>
+              <li><strong>Inmunosupresión o mastoiditis parcialmente tratada:</strong> Mayor riesgo de complicaciones intracraneales silentes.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">FR que Orientan Etiología / Vigilancia</div>
+            <ul>
+              <li><strong>IRA viral reciente, rinitis alérgica, tabaquismo activo/pasivo:</strong> Desencadenan disfunción tubaria y OMA/OME.</li>
+              <li><strong>Barotrauma (vuelos, buceo) con congestión nasal:</strong> Origina OME o hemotímpano agudo.</li>
+              <li><strong>Entrada de agua en oído con perforación crónica:</strong> Principal gatillante de reagudizaciones supurativas en OMC simple.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tabla Comparativa: OMA, OME, OMC Simple, Colesteatoma y Mastoiditis</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Entidad</th><th>Clínica Pivote</th><th>Otoscopía Clave</th><th>Estudio 1ª Línea</th></tr></thead>
+            <tbody>
+              <tr><td><strong>OMA Adulto</strong></td><td>Otalgia pulsátil aguda, fiebre, hipoacusia; si perfora sale otorrea y alivia dolor.</td><td><span class="cloze">MT abombada</span>, opaca, eritematosa, hipomóvil, sin triángulo luminoso.</td><td>Clínico (sin imágenes ni cultivo).</td></tr>
+              <tr><td><strong>OME (Efusión)</strong></td><td>Plenitud ótica, autofonía, hipoacusia de conducción; <strong>SIN otalgia ni fiebre</strong>.</td><td>MT retraída, opaca/ámbar, <span class="cloze">burbujas o nivel hidroaéreo</span>.</td><td>Impedanciometría (<span class="cloze">Curva B</span>) + <strong>nasofibroscopía si adulto unilateral</strong>.</td></tr>
+              <tr><td><strong>OMC Simple</strong></td><td>Otorrea mucosa/mucopurulenta recurrente <strong>indolora y NO fétida</strong> + HAC leve.</td><td>Perforación <span class="cloze">central</span> (respeta borde/annulus), mucosa caja visible.</td><td>Audiometría tonal (gap aéreo-óseo) + evaluación ORL.</td></tr>
+              <tr><td><strong>OMC Colesteatomatosa</strong></td><td>Otorrea crónica <span class="cloze">fétida</span> persistente, hipoacusia progresiva; alarma si vértigo/VII.</td><td>Perforación <span class="cloze">atical (pars fláccida) o marginal</span> + <span class="cloze">escamas nacaradas</span>/pólipo.</td><td><strong>TAC de peñasco sin contraste</strong> (erosión espolón/osículos) + audiometría.</td></tr>
+              <tr><td><strong>Mastoiditis Aguda</strong></td><td>Rebote fiebre/otalgia post OMA, dolor retroauricular intenso.</td><td>MT abombada/otorrea + <span class="cloze">edema retroauricular y despegamiento pabellón</span>.</td><td><strong>TAC de peñasco con contraste</strong> (velamiento + erosión septos/absceso).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Complicaciones Intratemporales e Intracraneales (Claves Diagnósticas)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Complicaciones Intratemporales</div>
+            <ul>
+              <li><strong>Mastoiditis aguda:</strong> La más frecuente; puede formar absceso subperióstico (retroauricular) o de <span class="cloze">Bezold</span> (en punta mastoides hacia músculo ECM).</li>
+              <li><strong>Laberintitis / Fístula laberíntica:</strong> Vértigo intenso + nistagmo + hipoacusia sensorioneural; <strong>signo de la fístula (+)</strong> (vértigo/nistagmo al comprimir trago).</li>
+              <li><strong>Parálisis facial periférica (VII):</strong> Por dehiscencia/erosión del canal de Falopio.</li>
+              <li><strong>Petrositis (Síndrome de Gradenigo):</strong> Tríada de <span class="cloze">otorrea + dolor retroocular (V par) + diplopía por parálisis VI par</span>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Complicaciones Intracraneales (Mortalidad Alta)</div>
+            <ul>
+              <li><strong>Meningitis bacteriana:</strong> La complicación intracraneal más frecuente de OMA (cefalea, fiebre, rigidez nuca).</li>
+              <li><strong>Absceso cerebral (lóbulo temporal o cerebelo) y absceso epidural/subdural:</strong> Más asociados a <span class="cloze">OMC colesteatomatosa</span>.</li>
+              <li><strong>Trombosis del seno lateral / sigmoideo:</strong> Fiebre séptica en agujas, cefalea, edema mastoideo posterior (signo de Griesinger).</li>
+              <li><strong>Qué NO sirve:</strong> La radiografía de Schüller/mastoides está obsoleta; siempre usar <span class="cloze">TAC con contraste</span> (y RM si sospecha complicación intracraneal).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Manejo Completo por Entidad (Nivel_Tx: Completo en OMA/OME/OMC simple · Derivación Quirúrgica en Colesteatoma/Mastoiditis)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">OMA Adulto y OME</div>
+            <ul>
+              <li><strong>OMA 1ª línea:</strong> <span class="cloze">Amoxicilina 500 mg c/8 h</span> o 875 mg c/12 h VO × 7–10 días + analgesia (paracetamol/ibuprofeno).</li>
+              <li><strong>OMA 2ª línea / falla 48–72 h / ATB previo &lt;30 d / otorrea:</strong> <span class="cloze">Amoxicilina-ácido clavulánico 875/125 mg c/12 h</span> × 7–10 días.</li>
+              <li><strong>Alergia penicilina:</strong> No grave → cefuroxima 500 mg c/12 h; grave IgE → claritromicina/azitromicina o levofloxacino (adultos).</li>
+              <li><strong>OME benigna post-viral:</strong> <span class="cloze">Observación 3 meses</span> (resuelve espontáneamente en &gt;80%); NO indicar ATB, antihistamínicos ni corticoides orales de rutina. Si persiste &gt;3 m con hipoacusia significativa → ORL (tubos de ventilación).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">OMC Simple, Colesteatoma y Mastoiditis</div>
+            <ul>
+              <li><strong>OMC Simple:</strong> Medidas estrictas de <span class="cloze">oído seco</span> (tapón silicona en ducha, prohibido sumergir). En episodio de otorrea activa: <span class="cloze">ciprofloxacino 0,3% gotas</span> c/12 h × 7–10 d (NUNCA aminoglucósidos!). Derivar electivo para <strong>timpanoplastía</strong> con oído seco.</li>
+              <li><strong>OMC Colesteatomatosa:</strong> Derivación prioritaria a ORL para <span class="cloze">tratamiento quirúrgico obligatorio</span> (mastoidectomía + timpanoplastía). Las gotas solo controlan temporalmente la supuración, NO curan el colesteatoma.</li>
+              <li><strong>Mastoiditis Aguda:</strong> Hospitalización inmediata + <span class="cloze">ATB EV</span> (<span class="cloze">ceftriaxona</span> o ampicilina-sulbactam; añadir cobertura antipseudomónica si OMC o vancomicina si gravedad/SARM) + <span class="cloze">miringotomía/drenaje</span>; mastoidectomía si absceso subperióstico, complicación IC o sin mejoría en 48 h.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Fármacos y Medidas Prohibidas</div>
+        <div class="grid grid-3">
+          <div class="box-tint tint-error">
+            <div class="fw-bold txt-error">❌ Aminoglucósidos Tópicos en OMC</div>
+            <div>Neomicina/gentamicina pasan por la perforación hacia ventana redonda → <span class="cloze">ototoxicidad irreversible</span>.</div>
+          </div>
+          <div class="box-tint tint-error">
+            <div class="fw-bold txt-error">❌ Lavado Ótico en OMC / OMA</div>
+            <div>Introduce bacterias a la caja timpánica y puede agrandar perforación o causar laberintitis.</div>
+          </div>
+          <div class="box-tint tint-warning">
+            <div class="fw-bold txt-warning">⚠️ Tratar OME Adulto Unilateral con ATB sin Estudiar</div>
+            <div>Retrasa meses el diagnóstico de <span class="cloze">cáncer de rinofaringe</span>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Seguimiento y Prevención (Nivel_Seg: Completo)</div>
+        <ul>
+          <li><strong>Control OMA:</strong> Reevaluación clínica si persiste fiebre/dolor a las <span class="cloze">48–72 h</span>; la efusión residual puede tardar 4–8 semanas en aclararse (en adulto unilateral confirmar resolución total a las 6–8 sem!).</li>
+          <li><strong>Seguimiento Colesteatoma post-Qx:</strong> Control ORL prolongado + <strong>RM con secuencia difusión (DWI no-EPI)</strong> para vigilar recidiva.</li>
+          <li><strong>Prevención:</strong> Manejo de rinitis alérgica, cese tabáquico, vacunación antineumocócica/influenza en grupos de riesgo y cuidados de oído seco en toda perforación timpánica.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Clínico de Otitis Media y Complicaciones</div>
+        <div class="txt-xs txt-muted">Marca las banderas rojas presentes o selecciona el cuadro de oído medio para desplegar conducta exacta:</div>
+        <div class="chk-grid" id="omChecks">
+          <label class="chk-item"><input type="checkbox" value="mast" /><span><strong>Edema/eritema retroauricular</strong> o <strong>despegamiento anteroinferior del pabellón</strong></span></label>
+          <label class="chk-item"><input type="checkbox" value="ic" /><span><strong>Signos meníngeos, cefalea severa, focalidad neurológica</strong> o fiebre en agujas</span></label>
+          <label class="chk-item"><input type="checkbox" value="labvii" /><span><strong>Vértigo agudo / signo fístula (+)</strong> o <strong>parálisis facial (VII)</strong> o diplopía (VI)</span></label>
+          <label class="chk-item"><input type="checkbox" value="colest" /><span><strong>Perforación atical o marginal</strong> con <strong>escamas nacaradas</strong> u <strong>otorrea crónica fétida</strong></span></label>
+          <label class="chk-item"><input type="checkbox" value="rinof" /><span><strong>OME unilateral persistente (&gt;4–6 sem) en adulto</strong> (o con epistaxis/adenopatía cervical)</span></label>
+        </div>
+        <div class="txt-xs">
+          <label class="fw-semi" for="omPattern">Si no hay banderas rojas arriba, selecciona el patrón clínico:</label>
+          <select id="omPattern">
+            <option value="oma_1">OMA del adulto (MT abombada + otalgia/fiebre), sin ATB en últimos 30 días</option>
+            <option value="oma_2">OMA del adulto con falla a 48–72 h, otorrea purulenta o uso previo de ATB</option>
+            <option value="ome_rec">OME reciente (&lt;4 sem) post-resfrío sin signos inflamatorios agudos</option>
+            <option value="omc_hum">OMC simple (perforación central) con episodio de otorrea activa no fétida</option>
+            <option value="omc_seca">OMC simple (perforación central) actualmente seca</option>
+          </select>
+        </div>
+        <div id="decisorOut" class="box-tint tint-success stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Clínico: Manual ORL UC vs Criterio EUNACOM / MINSAL</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Escenario Clínico</th><th class="only-uc">Enfoque Manual ORL UC</th><th class="only-eunacom">Regla EUNACOM / APS MINSAL</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Antibiótico en OMA del adulto</strong></td><td class="only-uc">A diferencia de pediatría (&gt;2 años leve), en adultos se indica antibiótico desde el diagnóstico por menor resolución espontánea y mayor riesgo relativo de complicaciones (amoxicilina o amoxi-clavulánico).</td><td class="only-eunacom"><strong>1ª línea: Amoxicilina VO</strong> × 7–10 d; escalar a <strong>amoxicilina-ácido clavulánico</strong> si falla 48–72 h, ATB previo &lt;30 d u otorrea.</td></tr>
+              <tr><td><strong>OME unilateral persistente en adulto</strong></td><td class="only-uc">La rinofaringe debe visualizarse endoscópicamente (nasofibroscopía) antes de atribuirla a disfunción tubaria benigna o poner tubos de ventilación.</td><td class="only-eunacom"><strong>Pregunta clásica de examen:</strong> adulto con OME unilateral persistente = <strong>descartar cáncer de rinofaringe con nasofibroscopía</strong>.</td></tr>
+              <tr><td><strong>Tratamiento médico en OME benigna</strong></td><td class="only-uc">No usar corticoides sistémicos, antibióticos ni descongestionantes (sin beneficio en resolución sostenida).</td><td class="only-eunacom"><strong>Observación y control</strong> por 3 meses; derivar a ORL si persiste &gt;3 meses con hipoacusia significativa (o de inmediato si es unilateral en adulto).</td></tr>
+              <tr><td><strong>Gotas óticas en OMC simple supurada</strong></td><td class="only-uc">Ciprofloxacino 0,3% gotas (+ aseo suave en ORL) es superior a ATB orales para controlar la otorrea por <em>Pseudomonas/S. aureus</em> sin ototoxicidad.</td><td class="only-eunacom"><strong>Ciprofloxacino tópico</strong> + cuidados de oído seco (prohibir aminoglucósidos tópicos y prohibir lavado ótico).</td></tr>
+              <tr><td><strong>Manejo definitivo del colesteatoma</strong></td><td class="only-uc">Cirugía (mastoidectomía/timpanoplastía) previa evaluación con TAC de peñasco sin contraste y audiometría.</td><td class="only-eunacom">Siempre <strong>quirúrgico (derivar a ORL)</strong>; el tratamiento médico jamás erradica la matriz queratinizante ni frena la erosión ósea.</td></tr>
+              <tr><td><strong>Mastoiditis aguda no complicada inicialmente</strong></td><td class="only-uc">Hospitalizar, ATB EV + TAC de peñasco con contraste + miringotomía con tubo; mastoidectomía si absceso subperióstico o mala evolución a 48 h.</td><td class="only-eunacom"><strong>Urgencia hospitalaria:</strong> nunca manejar ambulatoriamente con ATB orales; requiere <strong>ATB EV + imagen + drenaje ORL</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (ORL-02 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const OM_MAP = {
+      oma_1: { cls: 'tint-success', title: '🟢 OMA DEL ADULTO NO COMPLICADA — 1ª Línea APS', body: 'Indicar amoxicilina 500 mg c/8 h (o 875 mg c/12 h) VO por 7–10 días + paracetamol/AINE horario. Control si persiste fiebre o dolor a las 48–72 h.' },
+      oma_2: { cls: 'tint-warning', title: '🟡 OMA CON FALLA TERAPÉUTICA / OTORREA / ATB PREVIO', body: 'Escalar a amoxicilina-ácido clavulánico 875/125 mg c/12 h VO × 7–10 días. Re-examinar siempre región retroauricular para descartar mastoiditis incipiente.' },
+      ome_rec: { cls: 'tint-primary', title: '🔵 OME RECIENTE POST-VIRAL — Observación sin Antibióticos', body: 'Tranquilizar y observar (NO dar antibióticos, corticoides orales ni antihistamínicos). Citar a recontrol en 4–6 semanas: si persiste UNILATERAL en adulto, derivar a nasofibroscopía.' },
+      omc_hum: { cls: 'tint-warning', title: '🟡 OMC SIMPLE CON OTORREA ACTIVA — Terapia Tópica Segura', body: 'Indicar ciprofloxacino 0,3% gotas óticas (3–4 gotas c/12 h × 7–10 d) + medidas estrictas de oído seco. Prohibido aminoglucósidos tópicos y lavado ótico. Derivar electivo a ORL para timpanoplastía una vez seco.' },
+      omc_seca: { cls: 'tint-success', title: '🟢 OMC SIMPLE SECA — Cuidados y Derivación Electiva', body: 'Mantener cuidados estrictos de oído seco (evitar ingreso de agua). Solicitar audiometría tonal y derivar electivamente a ORL para evaluación de timpanoplastía.' }
+    };
+
+    function updateDecisor() {
+      const checked = Array.from(document.querySelectorAll('#omChecks input:checked')).map(i => i.value);
+      const out = document.getElementById('decisorOut');
+      if (checked.includes('ic') || checked.includes('labvii') || checked.includes('mast')) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 URGENCIA HOSPITALARIA: COMPLICACIÓN DE OTITIS MEDIA (MASTOIDITIS / INTRATEMPORAL / INTRACRANEAL)</div><div><strong>Conducta inmediata:</strong> Hospitalizar + iniciar <strong>ATB EV de amplio espectro</strong> (ceftriaxona o ampicilina-sulbactam; ampliar si OMC/meningitis) + solicitar <strong>TAC de peñasco y cerebro con contraste</strong> urgente + evaluación ORL inmediata para drenaje (miringotomía/mastoidectomía).</div>';
+        return;
+      }
+      if (checked.includes('colest')) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🔴 SOSPECHA OMC COLESTEATOMATOSA — DERIVACIÓN QUIRÚRGICA ORL</div><div>Lesión osteolítica progresiva que requiere <strong>tratamiento quirúrgico definitivo</strong> (mastoidectomía/timpanoplastía). Solicitar audiometría y derivar prioritariamente a ORL (TAC de peñasco sin contraste). Solo usar ciprofloxacino tópico transitorio si supuración activa; educar alarma de vértigo/parálisis facial.</div>';
+        return;
+      }
+      if (checked.includes('rinof')) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🔴 BANDERA ROJA ONCOLÓGICA: OME UNILATERAL PERSISTENTE EN ADULTO</div><div><strong>Obligatorio descartar CÁNCER DE RINOFARINGE</strong> (obstrucción de la trompa de Eustaquio en fosa de Rosenmüller). Derivar de forma prioritaria a ORL para <strong>nasofibroscopía</strong> y eventual biopsia/imágenes. NO perder tiempo indicando ciclos repetidos de antibióticos.</div>';
+        return;
+      }
+      const s = OM_MAP[document.getElementById('omPattern').value];
+      out.className = `box-tint ${s.cls} stack-sm txt-xs`;
+      out.innerHTML = `<div class="fw-bold txt-sm">${s.title}</div><div>${s.body}</div>`;
+    }
+    document.querySelectorAll('#omChecks input').forEach(cb => cb.addEventListener('change', updateDecisor));
+    document.getElementById('omPattern').addEventListener('change', updateDecisor);
+    updateDecisor();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Un hombre de 58 años, fumador de 25 paquetes-año, consulta por sensación de oído tapado e hipoacusia en el oído izquierdo de 8 semanas de evolución, sin otalgia ni fiebre. A la otoscopía derecha es normal; a izquierda se observa membrana timpánica retraída, de tono ambarino con niveles hidroaéreos. Impedanciometría muestra curva B izquierda. ¿Cuál es la conducta prioritaria?',
+        options: [
+          'Indicar amoxicilina-ácido clavulánico por 10 días y descongestionante oral.',
+          'Indicar prednisona 60 mg/día por 7 días por sospecha de hipoacusia súbita.',
+          'Derivar prioritariamente a ORL para realizar una nasofibroscopía y descartar cáncer de rinofaringe.',
+          'Tranquilizar y citar a control en 6 meses porque la OME se resuelve espontáneamente.'
+        ],
+        correct: 2,
+        explain: 'Una otitis media con efusión (OME) unilateral persistente (>4–6 semanas) en un adulto es una bandera roja oncológica clásica: obliga a realizar nasofibroscopía para descartar un tumor de rinofaringe que obstruya el orificio de la trompa de Eustaquio.',
+        errEscenario: 'Adulto 58a fumador con OME unilateral izquierda de 8 semanas curva B',
+        errPerla: 'OME unilateral persistente en adulto = NASOFIBROSCOPIA obligatoria para descartar cancer de rinofaringe'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Una mujer de 34 años consulta por otorrea crónica intermitente del oído derecho de 2 años de evolución, de olor intensamente fétido, asociada a hipoacusia progresiva. A la otoscopía se observa una perforación en la pars fláccida (atical) con material blanquecino descamativo de aspecto nacarado. ¿Cuál es el diagnóstico más probable y la conducta definitiva?',
+        options: [
+          'Otitis media crónica simple; cuidados de oído seco y observación.',
+          'Otomicosis por Candida; aseo y clotrimazol gotas por 21 días.',
+          'Otitis media crónica colesteatomatosa; derivar a ORL para estudio con TAC de peñasco y tratamiento quirúrgico.',
+          'Otitis externa maligna; iniciar piperacilina-tazobactam EV por 6 semanas.'
+        ],
+        correct: 2,
+        explain: 'La tríada de otorrea crónica fétida + perforación atical/marginal + escamas blanquecinas nacaradas define la OMC colesteatomatosa. Al ser destructiva/osteolítica con riesgo de complicaciones laberínticas, faciales e intracraneales, el manejo definitivo es siempre quirúrgico (ORL) con TAC de peñasco previa.',
+        errEscenario: 'Mujer 34a con otorrea cronica fetida perforacion atical y escamas nacaradas',
+        errPerla: 'Perforacion atical/marginal + escamas nacaradas + otorrea fetida = COLESTEATOMA -> TAC penasco + cirugia ORL obligatoria'
+      },
+      {
+        id: 3, tag: 'LECTURA',
+        stem: 'Un hombre de 29 años fue diagnosticado de OMA izquierda hace 6 días y suspendió la amoxicilina al 3° día. Reconsulta en urgencia con fiebre de 39,2 °C, otalgia intensa pulsátil y aumento de volumen eritematoso y doloroso detrás de la oreja izquierda, con borramiento del surco retroauricular y desplazamiento anteroinferior del pabellón auricular. ¿Cuál es la conducta inmediata?',
+        options: [
+          'Reiniciar amoxicilina-ácido clavulánico oral en domicilio y controlar en 48 horas.',
+          'Hospitalizar de inmediato, iniciar antibióticos endovenosos, solicitar TAC de peñasco con contraste y evaluación ORL urgente para drenaje.',
+          'Indicar gotas de ciprofloxacino con dexametasona y analgesia oral.',
+          'Solicitar radiografía de mastoides y citar a policlínico de ORL en 1 semana.'
+        ],
+        correct: 1,
+        explain: 'Edema/eritema retroauricular + borramiento del surco + despegamiento anteroinferior del pabellón tras una OMA es diagnóstico clínico de mastoiditis aguda. Requiere hospitalización urgente, ATB EV, TAC de peñasco con contraste (descartar absceso subperióstico o complicación intracraneal) y drenaje ORL.',
+        errEscenario: 'Adulto post OMA mal tratada con fiebre edema retroauricular y despegamiento pabellon',
+        errPerla: 'Mastoiditis aguda (despegamiento pabellon + edema retroauricular) = hospitalizar + ATB EV + TAC contraste + drenaje ORL'
+      },
+      {
+        id: 4, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un paciente de 46 años con antecedente de OMC simple (perforación timpánica central antigua) consulta por otorrea mucopurulenta indolora y no fétida en el oído derecho iniciada 2 días después de entrarle agua en la ducha. Está afebril, sin dolor retroauricular ni vértigo. ¿Qué tratamiento ambulatorio debe indicar?',
+        options: [
+          'Gotas óticas de neomicina + polimixina B + hidrocortisona por 7 días.',
+          'Lavado ótico con suero fisiológico tibio seguido de amoxicilina oral.',
+          'Gotas óticas de ciprofloxacino 0,3% c/12 horas por 7–10 días + medidas estrictas de oído seco + derivación electiva a ORL para timpanoplastía.',
+          'Hospitalización inmediata para mastoidectomía de urgencia.'
+        ],
+        correct: 2,
+        explain: 'En una reagudización supurativa de OMC simple (perforación central no fétida sin signos de alarma), el manejo de elección es ciprofloxacino tópico (efectivo y NO ototóxico) más medidas de oído seco, evitando aminoglucósidos tópicos y lavado ótico, y derivando electivamente para timpanoplastía.',
+        errEscenario: 'OMC simple perforacion central con otorrea indolora no fetida tras entrada de agua',
+        errPerla: 'OMC simple supurada = ciprofloxacino topico + oido seco + derivar a timpanoplastia (NUNCA aminoglucosidos ni lavado)'
+      },
+      {
+        id: 5, tag: 'CONFUNDI_DX',
+        stem: 'Un adulto de 32 años, sin alergias ni uso reciente de antibióticos, consulta por otalgia derecha aguda pulsátil de 24 horas y fiebre de 38,3 °C tras un resfrío de 4 días. Al examen el signo del trago es negativo, el CAE está sano y la membrana timpánica derecha está marcadamente abombada, opaca y eritematosa. ¿Cuál es el manejo de primera línea?',
+        options: [
+          'Solo gotas óticas de ciprofloxacino por 7 días y observación.',
+          'Amoxicilina 500 mg cada 8 horas (u 875 mg cada 12 horas) vía oral por 7–10 días más analgesia.',
+          'Observación sin antibióticos por 72 horas y corticoides nasales.',
+          'Azitromicina 500 mg/día por 3 días como primera elección.'
+        ],
+        correct: 1,
+        explain: 'El abombamiento timpánico con otalgia aguda y fiebre confirma OMA del adulto (signo del trago negativo descarta OEA). En adultos el tratamiento de 1ª línea es amoxicilina VO por 7–10 días más analgesia; los macrólidos se evitan por alta resistencia de S. pneumoniae.',
+        errEscenario: 'Adulto 32a con OMA confirmada por abombamiento timpanico sin ATB previo',
+        errPerla: 'OMA adulto (abombamiento MT + signo trago negativo) = amoxicilina 1a linea VO 7-10d + analgesia'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "ORL" --subtema "ORL-02 Otitis Media y Colesteatoma" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio ORL-02" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "ORL-02";
+  var SHEET_TITLE = "Otitis media aguda cronica y colesteatoma ORL";
+  var SHEET_IMPACT = 6;
+  var SHEET_EXIG = "Especifico / Completo / Completo";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

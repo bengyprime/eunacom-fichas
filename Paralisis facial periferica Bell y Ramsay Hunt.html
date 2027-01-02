@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="ORL-05" />
+  <meta name="eunacom-area" content="ORL" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="ORL" />
+  <meta name="eunacom-subtitle" content="Manual ORL UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>ORL-05 · Parálisis Facial Periférica (Bell y Ramsay Hunt) vs Central — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .chk-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 640px) { .chk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .chk-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); cursor: pointer; font-size: 12.5px; }
+    .chk-item input { margin-top: 2px; accent-color: var(--primary); }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">ORL-05 · Imp 6</span>
+            <h1>Parálisis Facial Periférica (Bell y Ramsay Hunt) vs Central</h1>
+            <span class="pill pill-round tint-primary txt-primary">Dx Específico · Tx Completo</span>
+          </div>
+          <div class="subtitle">Compromiso frente (periférica) vs respeta frente (central) · House-Brackmann · Prednisona &lt;72 h + protección ocular · Ramsay Hunt</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM/MINSAL</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor VII Par</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Regla de oro ORL-05:</strong> Lo primero ante toda asimetría facial es mirar la <strong>frente y cierre palpebral</strong>: si está <span class="cloze">comprometida toda la hemicara (frente lisa + lagoftalmo)</span> es <strong>periférica</strong>; si <span class="cloze">respeta la frente</span> es <strong>central (ACV!)</strong>. En toda parálisis facial periférica examina <strong>siempre el CAE/concha</strong> (vesículas = <span class="cloze">Ramsay Hunt</span>) y palpa la <strong>parótida</strong>. En Bell típica inicia <span class="cloze">prednisona 60 mg/d &lt;72 h</span> + <span class="cloze">protección ocular obligatoria</span>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y Cortes Clave de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Frecuencia Parálisis de Bell</div>
+            <div class="stat-val txt-primary"><span class="cloze">60–75%</span> de PFP</div>
+            <div class="txt-xs txt-muted">Idiopática / reactivación VHS-1</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs txt-success fw-semi">Ventana Corticoide Bell</div>
+            <div class="stat-val"><span class="cloze">&lt;72 horas</span></div>
+            <div class="txt-xs txt-muted">Prednisona 1 mg/kg (60 mg) × 5–7 d + descenso</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">House-Brackmann Crítico</div>
+            <div class="stat-val txt-warning"><span class="cloze">Grado IV–VI</span></div>
+            <div class="txt-xs txt-muted">Cierre ocular INCOMPLETO → riesgo úlcera</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Tx Ramsay Hunt (VVZ)</div>
+            <div class="stat-val"><span class="cloze">Prednisona + Valaciclovir</span></div>
+            <div class="txt-xs txt-muted">Valaciclovir 1 g c/8 h × 7–10 d (siempre doble)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Recuperación Bell con Tx</div>
+            <div class="stat-val txt-success"><span class="cloze">&gt;85–90%</span></div>
+            <div class="txt-xs txt-muted">Ramsay Hunt peor pronóstico (~50–70%)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Alarma Instalación Lenta</div>
+            <div class="stat-val"><span class="cloze">&gt;3 semanas</span></div>
+            <div class="txt-xs txt-muted">Descartar tumor parotídeo / schwannoma</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Alarma Sin Recuperación</div>
+            <div class="stat-val"><span class="cloze">&gt;3 meses</span></div>
+            <div class="txt-xs txt-muted">Obliga RM con gadolinio + derivación ORL</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Antivirales Solos en Bell</div>
+            <div class="stat-val txt-error"><span class="cloze">INEFICACES</span></div>
+            <div class="txt-xs txt-muted">Nunca monoterapia; opcional + esteroide en HB IV–VI</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (APS / Urgencia)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Separa Periférica vs Central:</strong> Pide arrugar la frente y cerrar fuerte los ojos. Si <span class="cloze">respeta tercio superior</span> → <strong>Central (activar Código ACV / neuroimagen)</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Examen físico dirigido obligatorio en toda PFP:</strong> 1) <span class="cloze">Otoscopía + concha auricular</span> (vesículas = Ramsay Hunt; otorrea/granulación = OEM/colesteatoma); 2) <span class="cloze">Palpación parotídea</span> (masa = cáncer parótida); 3) Otros pares craneales y motor/sensitivo.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Clasifica severidad (House-Brackmann I–VI):</strong> Verifica si el cierre palpebral es completo (II–III) o <span class="cloze">incompleto (IV–VI)</span> para calibrar intensidad de protección ocular y eventual antiviral.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Inicia terapia precoz (&lt;72 h):</strong> Bell → <span class="cloze">prednisona 60 mg/d × 5–7 d + descenso</span> (± valaciclovir si HB IV–VI) + <span class="cloze">lágrimas + ungüento + sello ocular nocturno</span>. Ramsay Hunt → <strong>prednisona + valaciclovir 1 g c/8 h × 7–10 d</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Detecta banderas rojas de imagen (RM c/gadolinio):</strong> Instalación &gt;3 semanas, bilateral, masa parotídea, otros pares craneales, trauma, recurrencia ipsilateral o <span class="cloze">sin mejoría a los 3 meses</span>.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar en EUNACOM")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Olvidar la protección ocular:</strong> El lagoftalmo provoca rápidamente <span class="cloze">queratitis por exposición y úlcera corneal perforada</span>. Todo paciente con cierre incompleto exige lubricación diurna + ungüento + oclusión nocturna.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. No mirar el pabellón/CAE y pasar por alto Ramsay Hunt:</strong> Vesículas en concha/CAE + otalgia intensa exigen <span class="cloze">valaciclovir/aciclovir + prednisona</span> precoces por alto riesgo de secuelas faciales y compromiso VIII par.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Parálisis facial lenta progresiva (&gt;3 sem) o con masa parotídea:</strong> NO es parálisis de Bell → sospechar <span class="cloze">carcinoma de parótida o schwannoma facial</span> y solicitar RM/derivación inmediata.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Parálisis facial BILATERAL (diplejía facial):</strong> Nunca asumir Bell → descartar <span class="cloze">Síndrome de Guillain-Barré</span>, neuroborreliosis (Lyme), sarcoidosis (síndrome de Heerfordt), VIH o meningitis carcinomatosa.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Neuroanatomía Aplicada del VII Par (Por qué la Clínica Localiza la Lesión)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Por qué la Central Respeta la Frente</div>
+            <ul>
+              <li>El núcleo motor del VII par en la protuberancia tiene dos porciones: la <strong>superior</strong> (frente/orbicular ojos) recibe <span class="cloze">inervación cortical BILATERAL</span>; la <strong>inferior</strong> (comisura bucal) solo recibe fibras <strong>contralaterales</strong>.</li>
+              <li>Por eso una lesión cortical/subcortical (ACV) mantiene funcionante la frente contralateral gracias al hemisferio sano, paralizando solo la mitad inferior facial contralateral.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Ramas del VII Par en el Hueso Temporal (Topodiagnóstico)</div>
+            <ul>
+              <li><strong>Ganglio geniculado → Nervio petroso superficial mayor:</strong> Lagrimeo (lesión proximal causa <span class="cloze">ojo seco</span>; regeneración aberrante causa "lágrimas de cocodrilo").</li>
+              <li><strong>Nervio del músculo del estribo:</strong> Atenúa ruidos fuertes → su lesión produce <span class="cloze">hiperacusia dolorosa</span>.</li>
+              <li><strong>Cuerda del tímpano:</strong> Gusto de los <span class="cloze">2/3 anteriores de la lengua</span> + salivación submandibular/sublingual → su lesión da hipogeusia/disgeusia.</li>
+              <li><strong>Foramen estilomastoideo → Glándula parótida:</strong> 5 ramas motoras faciales (solo motor; sin alteración gusto ni lagrimeo).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo — Separación Operativa</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">FR que Cambian Conducta o Alerta Etiológica</div>
+            <ul>
+              <li><strong>Edad avanzada / inmunosupresión / DM:</strong> Mayor riesgo de <span class="cloze">Ramsay Hunt (VVZ)</span> y de <span class="cloze">otitis externa maligna</span> (si otorrea/granulación).</li>
+              <li><strong>Antecedente de cáncer de piel facial o parótida:</strong> Invasión perineural del VII par.</li>
+              <li><strong>Trauma craneoencefálico con fractura de peñasco:</strong> Fractura transversa (50% PFP inmediata, severa) vs longitudinal (15–20%, diferida).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">FR de Parálisis de Bell (Idiopática)</div>
+            <ul>
+              <li><strong>Embarazo (especialmente 3° trimestre y puerperio inmediato):</strong> Riesgo ~3 veces mayor; requiere igual <span class="cloze">prednisona precoz</span> (beneficio supera ampliamente riesgo en 3° trimestre!).</li>
+              <li><strong>Diabetes mellitus e hipertensión arterial:</strong> Mayor incidencia y recuperación algo más lenta.</li>
+              <li><strong>Infección respiratoria viral reciente:</strong> Asociada a reactivación de VHS-1 en el ganglio geniculado.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Diferenciación Clave: Bell vs Ramsay Hunt vs Parálisis Facial Central</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Parámetro</th><th class="txt-success">Parálisis de Bell</th><th class="txt-warning">Síndrome de Ramsay Hunt</th><th class="txt-error">Parálisis Facial Central</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Tercio superior (frente/ojo)</strong></td><td><span class="cloze">Comprometido</span> (frente lisa + lagoftalmo + signo Bell).</td><td><span class="cloze">Comprometido</span> (frecuentemente HB IV–VI).</td><td><span class="cloze">RESPETADO</span> (arruga frente y cierra ojo).</td></tr>
+              <tr><td><strong>Etiología</strong></td><td>Idiopática (reactivación <strong>VHS-1</strong>).</td><td>Reactivación <span class="cloze">VVZ en ganglio geniculado</span>.</td><td>ACV, tumor o lesión hemisférica contralateral.</td></tr>
+              <tr><td><strong>Otoscopía / Pabellón</strong></td><td><strong>Completamente normal</strong>.</td><td><span class="cloze">Vesículas eritematosas</span> en concha, CAE o MT (ojo: 15% <em>zoster sine herpete</em>).</td><td>Normal.</td></tr>
+              <tr><td><strong>Dolor / VIII par</strong></td><td>Dolor retroauricular leve; audición normal (puede haber hiperacusia).</td><td><span class="cloze">Otalgia intensa urente</span> + posible <strong>HASN / vértigo / tinnitus</strong> (VIII par).</td><td>Sin otalgia; asocia <strong>hemiparesia, afasia o disartria</strong>.</td></tr>
+              <tr><td><strong>Imágenes iniciales</strong></td><td><span class="cloze">NO requeridas</span> si presentación típica.</td><td>NO de rutina salvo compromiso SNC o atipia.</td><td><strong>TAC/RM cerebral urgente</strong> (Código ACV).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Escala de House-Brackmann (Graduación Obligatoria al Diagnóstico y Control)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Grado</th><th>Categoría</th><th>En Reposo</th><th>Frente</th><th>Cierre Ocular (Clave!)</th><th>Comisura Bucal</th></tr></thead>
+            <tbody>
+              <tr><td><strong>I</strong></td><td>Normal</td><td>Simétrica</td><td>Normal</td><td>Completo</td><td>Normal</td></tr>
+              <tr><td><strong>II</strong></td><td>Disfunción leve</td><td>Simétrica</td><td>Moderada–buena</td><td>Completo con mínimo esfuerzo</td><td>Leve asimetría</td></tr>
+              <tr><td><strong>III</strong></td><td>Disfunción moderada</td><td>Simétrica</td><td>Leve–moderada</td><td><span class="cloze">Completo CON esfuerzo</span></td><td>Levemente débil al esfuerzo</td></tr>
+              <tr><td><strong>IV</strong></td><td>Moderada-severa</td><td>Simétrica</td><td><strong>Ninguno</strong></td><td><span class="cloze">INCOMPLETO</span> (riesgo córnea!)</td><td>Asimétrica al esfuerzo</td></tr>
+              <tr><td><strong>V</strong></td><td>Disfunción severa</td><td><strong>Asimétrica</strong></td><td>Ninguno</td><td><strong>Incompleto</strong></td><td>Mínimo movimiento</td></tr>
+              <tr><td><strong>VI</strong></td><td>Parálisis total</td><td>Asimétrica</td><td>Ninguno</td><td><strong>Ninguno</strong></td><td>Ninguno</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Estudio Diagnóstico (1ª y 2ª Línea) y Banderas Rojas de RM</div>
+        <ul>
+          <li><strong>Parálisis de Bell típica (aguda &lt;72 h, unilateral, otoscopía/parótida normales):</strong> Diagnóstico <strong>clínico de exclusión</strong>. <span class="cloze">NO pedir TAC, RM ni serologías de rutina</span>.</li>
+          <li><strong>Cuándo solicitar RM cerebral/peñasco/parótida con gadolinio:</strong> Instalación <span class="cloze">lenta progresiva &gt;3 semanas</span>, <span class="cloze">parálisis bilateral</span>, compromiso de otros pares craneales, masa parotídea palpable, recurrencia ipsilateral, historia de cáncer o <span class="cloze">ausencia de recuperación a los 3 meses</span>.</li>
+          <li><strong>Electrodiagnóstico (ENoG — Electroneuronografía):</strong> Útil solo en casos completos (HB VI) entre días 3 y 14 (ORL) para pronóstico (&gt;90% degeneración axonal = mal pronóstico). No sirve antes del día 3 (aún no ocurre degeneración walleriana).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tratamiento Calibrado (Nivel_Tx: Completo en Bell y Ramsay Hunt no Complicado)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="fw-bold txt-success">Parálisis de Bell (Inicio Obligatorio &lt;72 h)</div>
+            <ul>
+              <li><strong>1° Corticoide oral (pilar fundamental, NNT ~10):</strong> <span class="cloze">Prednisona 1 mg/kg/día (máx 60 mg/d)</span> VO por <strong>5–7 días</strong> seguido de descenso gradual en 5 días (ej. 60 mg × 5 d → 50-40-30-20-10 mg; alternativa 50 mg/d × 10 d sin descenso).</li>
+              <li><strong>2° Protección ocular obligatoria (HB ≥III–IV):</strong> <span class="cloze">Lágrimas artificiales sin preservantes</span> c/1–2 h de día + <span class="cloze">ungüento lubricante nocturno</span> + <span class="cloze">oclusión palpebral nocturna</span> (cinta micropore horizontal / cámara húmeda) + anteojos UV.</li>
+              <li><strong>3° Antivirales:</strong> <strong>NUNCA solos</strong>. En Bell leve-moderada (HB II–III) NO se agregan; en <span class="cloze">Bell severa (HB IV–VI)</span> puede asociarse <span class="cloze">valaciclovir 1 g c/8 h × 7 d</span> junto a prednisona (&lt;72 h).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="fw-bold txt-warning">Síndrome de Ramsay Hunt (VVZ)</div>
+            <ul>
+              <li><strong>SIEMPRE terapia combinada precoz (&lt;72 h):</strong> <span class="cloze">Prednisona 1 mg/kg/d (60 mg) × 5–7 d + descenso</span> <strong>MÁS</strong> <span class="cloze">Valaciclovir 1 g c/8 h × 7–10 d</span> (o Aciclovir 800 mg 5 veces/d × 7–10 d; aciclovir EV si inmunosuprimido o compromiso SNC).</li>
+              <li><strong>Analgesia multimodal:</strong> Paracetamol/AINE + pregabalina/gabapentina o tramadol si dolor neuropático severo.</li>
+              <li><strong>Protección ocular intensiva</strong> + derivación ORL (audiometría si compromiso VIII par) y oftalmo si ojo rojo/dolor corneal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Rehabilitación, Seguimiento y Complicaciones (Nivel_Seg: Completo)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Seguimiento y Derivación</div>
+            <ul>
+              <li><strong>Control precoz (7–14 días):</strong> Evaluar superficie corneal (fluoresceína si ojo rojo/dolor → derivar oftalmo urgente), evolución HB y glicemia en diabéticos con prednisona.</li>
+              <li><strong>Control a los 3 meses:</strong> Si no hay signos de recuperación o empeora → <span class="cloze">RM con gadolinio + derivación ORL/Neurología</span>.</li>
+              <li><strong>Kinesiología facial:</strong> Ejercicios suaves de reeducación neuromuscular frente al espejo; evitar <span class="cloze">electroestimulación precoz intensa</span> (favorece sincinesias).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Complicaciones (Enfermedad y Secuelas)</div>
+            <ul>
+              <li><strong>Oculares (agudas):</strong> <span class="cloze">Queratitis por exposición y úlcera corneal</span> (prevenible con lubricación/sello; si lagoftalmo crónico &gt;6–12 m → pesa de oro palpebral).</li>
+              <li><strong>Regeneración aberrante (crónicas):</strong> <span class="cloze">Sincinesias</span> (cierre ocular involuntario al sonreír; tx toxina botulínica) y <span class="cloze">lágrimas de cocodrilo</span> (lagrimeo al comer).</li>
+              <li><strong>Secuela estética/funcional:</strong> Contractura hemifacial o parálisis residual (más frecuente en Ramsay Hunt y HB V–VI).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Clínico de Parálisis Facial (Central vs Periférica, HB y Conducta)</div>
+        <div class="grid grid-3 txt-xs">
+          <div>
+            <label class="fw-semi" for="pfFront">1. Tercio superior (frente y cierre ocular):</label>
+            <select id="pfFront">
+              <option value="perif">Comprometido (frente lisa / lagoftalmo — PERIFÉRICA)</option>
+              <option value="cent">Respetado (arruga frente y cierra ojo — CENTRAL)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi" for="pfHB">2. Severidad (House-Brackmann):</label>
+            <select id="pfHB">
+              <option value="mild">HB II–III (cierre ocular completo con/sin esfuerzo)</option>
+              <option value="sev">HB IV–VI (cierre ocular INCOMPLETO / parálisis severa)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi" for="pfTime">3. Tiempo desde inicio:</label>
+            <select id="pfTime">
+              <option value="lt72">&lt;72 horas (ventana óptima)</option>
+              <option value="gt72">&gt;72 horas (hasta 1–2 semanas)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="pfFlagsWrap" class="stack-sm">
+          <div class="txt-xs fw-semi txt-error">4. Marca si existe alguna bandera roja etiológica:</div>
+          <div class="chk-grid" id="pfChecks">
+            <label class="chk-item"><input type="checkbox" value="vesic" /><span><strong>Vesículas en concha auricular / CAE</strong> u otalgia intensa urente (Ramsay Hunt)</span></label>
+            <label class="chk-item"><input type="checkbox" value="slow" /><span><strong>Instalación lenta progresiva &gt;3 semanas</strong> o sin mejoría &gt;3 meses</span></label>
+            <label class="chk-item"><input type="checkbox" value="parot" /><span><strong>Masa parotídea palpable</strong> o historia de cáncer de piel/cabeza-cuello</span></label>
+            <label class="chk-item"><input type="checkbox" value="bilat" /><span><strong>Parálisis facial BILATERAL</strong> o compromiso de otros pares craneales</span></label>
+            <label class="chk-item"><input type="checkbox" value="otit" /><span><strong>Otorrea / colesteatoma / granulación CAE en DM</strong> o trauma craneal</span></label>
+            <label class="chk-item"><input type="checkbox" value="eye" /><span><strong>Ojo rojo doloroso o visión borrosa</strong> (sospecha úlcera corneal por exposición)</span></label>
+          </div>
+        </div>
+
+        <div id="decisorOut" class="box-tint tint-success stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Clínico: Manual ORL UC vs Criterio EUNACOM / MINSAL</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Escenario Clínico</th><th class="only-uc">Enfoque Manual ORL UC / AAO-HNS</th><th class="only-eunacom">Regla EUNACOM / APS Chile</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Antivirales en Parálisis de Bell</strong></td><td class="only-uc">NUNCA como monoterapia. En HB II–III basta prednisona sola; en Bell severa (HB IV–VI) &lt;72 h se ofrece asociar valaciclovir 1 g c/8 h × 7 d por modesto beneficio adicional.</td><td class="only-eunacom"><strong>1ª línea obligatoria: Prednisona &lt;72 h + protección ocular</strong>. Si hay vesículas en CAE/concha (Ramsay Hunt) → <strong>siempre prednisona + valaciclovir/aciclovir</strong>.</td></tr>
+              <tr><td><strong>Imágenes (TAC/RM) en Parálisis de Bell típica</strong></td><td class="only-uc">Guía AAO-HNS recomienda EN CONTRA de imágenes de rutina en Bell típica; pedir RM c/gadolinio solo ante banderas rojas o falta de recuperación a los 3 meses.</td><td class="only-eunacom"><strong>NO pedir TAC ni RM en Bell típica aguda</strong>; derivar/estudiar si es central (respeta frente), progresiva &gt;3 sem, bilateral, masa parotídea o sin mejoría &gt;3 m.</td></tr>
+              <tr><td><strong>Parálisis de Bell en embarazada (3° trimestre)</strong></td><td class="only-uc">Indicar igual prednisona oral precoz (&lt;72 h) en 3° trimestre/puerperio (bajo paso placentario y mínimo riesgo fetal tardío vs alto beneficio de evitar secuela permanente).</td><td class="only-eunacom">El embarazo es FR clásico de Bell y <strong>NO contraindica la prednisona</strong> en 3° trimestre/puerperio (vigilar glicemia y PA).</td></tr>
+              <tr><td><strong>Esquema exacto de corticoide oral</strong></td><td class="only-uc">Prednisona 60 mg/d (1 mg/kg) × 5 d con descenso en 5 d (10 d totales) o 50 mg/d × 10 d (ensayo escocés Sullivan).</td><td class="only-eunacom">Recordar regla práctica: <strong>Prednisona 1 mg/kg/d (60 mg) × 5–7 días + descenso, iniciada &lt;72 h</strong>.</td></tr>
+              <tr><td><strong>Uso de electroestimulación facial precoz</strong></td><td class="only-uc">Evitar electroestimulación en fase aguda porque puede aumentar regeneración aberrante y sincinesias; preferir masaje suave y reeducación neuromuscular.</td><td class="only-eunacom">El pilar no farmacológico prioritario en APS es la <strong>protección ocular (lágrimas + ungüento + oclusión nocturna)</strong> para prevenir úlcera corneal.</td></tr>
+              <tr><td><strong>Zoster sine herpete (Ramsay Hunt sin vesículas)</strong></td><td class="only-uc">Hasta 15–20% de Ramsay Hunt debutan con otalgia severa y PFP antes de brotar vesículas (o sin brotar); re-examinar el oído al control y sospechar ante dolor urente severo o hipoacusia.</td><td class="only-eunacom">En EUNACOM el diagnóstico de Ramsay Hunt se marca por la tríada clásica: <strong>PFP + otalgia intensa + vesículas en pabellón/CAE</strong> (eventualmente vértigo/hipoacusia).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (ORL-05 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function updateDecisor() {
+      const front = document.getElementById('pfFront').value;
+      const hb = document.getElementById('pfHB').value;
+      const time = document.getElementById('pfTime').value;
+      const flagsWrap = document.getElementById('pfFlagsWrap');
+      const out = document.getElementById('decisorOut');
+      flagsWrap.classList.toggle('hidden', front === 'cent');
+
+      if (front === 'cent') {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 PARÁLISIS FACIAL CENTRAL (RESPETA FRENTE) — ACTIVAR CÓDIGO ACV</div><div>El compromiso aislado del tercio inferior facial con indemnidad frontal traduce lesión supranuclear (corteza/vía corticobulbar contralateral). <strong>Conducta inmediata:</strong> Evaluación neurológica de urgencia + <strong>TAC/RM cerebral inmediata</strong> (descartar ACV agudo en ventana de reperfusión). NO manejar como Parálisis de Bell.</div>';
+        return;
+      }
+
+      const flags = Array.from(document.querySelectorAll('#pfChecks input:checked')).map(i => i.value);
+      if (flags.includes('eye')) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 ALERTA OFTALMOLÓGICA: SOSPECHA QUERATITIS / ÚLCERA CORNEAL POR EXPOSICIÓN</div><div>Realizar tinción con fluoresceína si disponible, lubricación intensiva (sin corticoides tópicos!) y <strong>derivación urgente a oftalmología</strong> además del tratamiento específico de la parálisis facial.</div>';
+        return;
+      }
+      if (flags.includes('slow') || flags.includes('parot') || flags.includes('bilat') || flags.includes('otit')) {
+        const list = [];
+        if (flags.includes('slow')) list.push('Instalación >3 sem / sin recuperación >3 m → descartar tumor');
+        if (flags.includes('parot')) list.push('Masa parotídea → descartar cáncer parotídeo');
+        if (flags.includes('bilat')) list.push('Bilateral / otros PC → descartar Guillain-Barré, Lyme, sarcoidosis, lesión base cráneo');
+        if (flags.includes('otit')) list.push('Otorrea/OEM/colesteatoma/trauma → causa otológica/traumática');
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="fw-bold txt-sm">🔴 BANDERA ROJA DE PFP SECUNDARIA — ESTUDIO DE IMAGEN Y DERIVACIÓN</div><div><strong>Motivo(s):</strong> ${list.join(' · ')}.</div><div><strong>Conducta:</strong> NO asumir Parálisis de Bell. Solicitar <strong>RM cerebral/peñasco/parótida con gadolinio</strong> (o TAC de peñasco si trauma/colesteatoma/OEM) y derivar de forma urgente/prioritaria a ORL o Neurología. Asegurar protección ocular inmediata.</div>`;
+        return;
+      }
+      if (flags.includes('vesic')) {
+        out.className = 'box-tint tint-warning stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🟠 SÍNDROME DE RAMSAY HUNT (HERPES ZÓSTER ÓTICO — VVZ)</div><div><strong>Conducta obligatoria (&lt;72 h):</strong> <strong>Prednisona 1 mg/kg/d (60 mg) × 5–7 d + descenso</strong> <strong>MÁS</strong> <strong>Valaciclovir 1 g c/8 h × 7–10 d</strong> (o Aciclovir 800 mg 5×/d) + analgesia + <strong>protección ocular intensiva</strong> (lágrimas + ungüento + sello nocturno) + derivación ORL si compromiso VIII par (hipoacusia/vértigo).</div>';
+        return;
+      }
+
+      const eyeTxt = hb === 'sev'
+        ? '<strong>Protección ocular INTENSIVA obligatoria (HB IV–VI):</strong> lágrimas sin preservantes c/1–2 h de día + ungüento lubricante + oclusión palpebral nocturna + lentes UV.'
+        : '<strong>Protección ocular preventiva (HB II–III):</strong> lágrimas artificiales frecuentes y ungüento nocturno si sensación de sequedad.';
+      const antiTxt = hb === 'sev' && time === 'lt72'
+        ? 'En HB IV–VI &lt;72 h puede asociarse <strong>valaciclovir 1 g c/8 h × 7 d</strong> (nunca solo).'
+        : 'NO requiere antivirales de rutina.';
+      const txTxt = time === 'lt72'
+        ? '<strong>Prednisona 1 mg/kg/día (60 mg) VO × 5–7 días + descenso en 5 días</strong> (iniciada en ventana óptima &lt;72 h).'
+        : 'Pasadas 72 h el beneficio de prednisona disminuye, pero puede evaluarse aún si lleva &lt;7 días y progresa; priorizar protección ocular y control estrecho.';
+
+      out.className = 'box-tint tint-success stack-sm txt-xs';
+      out.innerHTML = `<div class="fw-bold txt-sm">🟢 PARÁLISIS DE BELL TÍPICA — MANEJO COMPLETO EN APS</div><div>1) ${txTxt} ${antiTxt}</div><div>2) ${eyeTxt}</div><div>3) <strong>NO solicitar TAC ni RM inicial.</strong> Recontrol en 7–14 días (córnea) y a los 3 meses (derivar + RM si no recupera).</div>`;
+    }
+
+    ['pfFront', 'pfHB', 'pfTime'].forEach(id => document.getElementById(id).addEventListener('change', updateDecisor));
+    document.querySelectorAll('#pfChecks input').forEach(cb => cb.addEventListener('change', updateDecisor));
+    updateDecisor();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Una mujer de 31 años, sana, consulta en urgencia por asimetría facial derecha iniciada hace 20 horas con leve dolor retroauricular. Al examen no logra arrugar la hemifrente derecha, presenta cierre ocular incompleto (House-Brackmann IV) con giro ocular hacia arriba (signo de Bell) y desviación de la comisura bucal hacia izquierda. La otoscopía, el pabellón auricular, la palpación parotídea y el resto del examen neurológico son normales. ¿Cuál es la conducta más adecuada?',
+        options: [
+          'Solicitar TAC cerebral de urgencia antes de indicar medicamentos.',
+          'Indicar aciclovir 800 mg cinco veces al día como monoterapia por 7 días.',
+          'Iniciar prednisona 1 mg/kg/día (60 mg) × 5–7 días con descenso + protección ocular intensiva (lágrimas, ungüento y oclusión nocturna) y considerar asociar valaciclovir por ser HB IV.',
+          'Derivar de inmediato a trombólisis endovenosa por sospecha de ACV hemisférico izquierdo.'
+        ],
+        correct: 2,
+        explain: 'Compromiso de frente y cierre ocular con otoscopía/parótida normales y evolución <72 h confirma Parálisis de Bell (HB IV). El tratamiento de 1ª línea es prednisona precoz (<72 h) + protección ocular obligatoria; por ser severa (HB IV) se puede asociar valaciclovir (nunca solo), y no requiere imágenes iniciales.',
+        errEscenario: 'Mujer 31a con PFP aguda 20h HB IV otoscopia y parotida normales (Bell)',
+        errPerla: 'Paralisis de Bell <72h = prednisona 60 mg/d x 5-7d + descenso + proteccion ocular (valaciclovir opcional solo junto a prednisona en HB IV-VI)'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Un hombre de 63 años consulta por parálisis facial periférica izquierda severa (HB V) de 36 horas de evolución, precedida por 2 días de otalgia urente muy intensa en oído izquierdo y leve inestabilidad al caminar. Al examinar cuidadosamente la oreja izquierda se observan múltiples vesículas agrupadas sobre base eritematosa en la concha auricular y entrada del CAE. ¿Cuál es el diagnóstico y tratamiento de elección?',
+        options: [
+          'Parálisis de Bell complicada con OEA; prednisona más gotas de ciprofloxacino.',
+          'Síndrome de Ramsay Hunt (VVZ); iniciar de inmediato prednisona 1 mg/kg/día + valaciclovir 1 g c/8 horas por 7–10 días + analgesia y protección ocular.',
+          'Otitis externa maligna; hospitalizar para piperacilina-tazobactam EV.',
+          'Parálisis facial central; solicitar TAC cerebral y aspirina.'
+        ],
+        correct: 1,
+        explain: 'PFP severa + otalgia intensa urente + vesículas en concha/CAE (+ posible compromiso VIII par) es diagnóstico de síndrome de Ramsay Hunt por reactivación del VVZ en el ganglio geniculado. Exige SIEMPRE terapia combinada precoz (<72 h) con prednisona + valaciclovir (o aciclovir en dosis de zóster) + protección ocular.',
+        errEscenario: 'Hombre 63a PFP severa otalgia urente y vesiculas en concha auricular y CAE',
+        errPerla: 'Ramsay Hunt (PFP + otalgia intensa + vesiculas CAE/concha) = SIEMPRE prednisona + valaciclovir 1g c/8h (o aciclovir 800mg 5x/d) + cuidado ocular'
+      },
+      {
+        id: 3, tag: 'LECTURA',
+        stem: 'Un hombre de 69 años hipertenso consulta en urgencia porque hace 2 horas su esposa notó desviación súbita de la boca hacia la izquierda y dificultad leve para articular palabras. Al examen neurológico existe borramiento del surco nasogeniano derecho y caída de la comisura bucal derecha, pero el paciente arruga simétricamente ambas hemifrentes y cierra con fuerza ambos ojos. ¿Cuál es la interpretación y conducta inmediata?',
+        options: [
+          'Parálisis de Bell leve (HB II); iniciar prednisona 60 mg/día y alta a domicilio.',
+          'Parálisis facial central derecha (lesión supranuclear hemisférica izquierda); activar Código ACV y solicitar TAC cerebral de urgencia.',
+          'Síndrome de Ramsay Hunt en fase prodrómica; indicar valaciclovir oral.',
+          'Espasmo hemifacial benigno; derivar electivamente a neurología.'
+        ],
+        correct: 1,
+        explain: 'La indemnidad del tercio superior (frente y cierre ocular conservados) con parálisis facial inferior derecha + disartria súbita corresponde a una parálisis facial CENTRAL por lesión supranuclear izquierda (ACV en ventana terapéutica!). Requiere Código ACV y neuroimagen inmediata.',
+        errEscenario: 'Hombre 69a asimetria bucal derecha y disartria pero arruga frente y cierra bien ojos',
+        errPerla: 'Respeta tercio superior (frente y cierre ocular conservados) = PARALISIS FACIAL CENTRAL -> activar Codigo ACV urgente'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'Un hombre de 57 años consulta por asimetría facial derecha que compromete frente, ojo y boca, pero refiere que ha ido empeorando lentamente a lo largo de las últimas 6 semanas. Al examen físico se palpa un nódulo indurado de 2,5 cm en la región preauricular derecha, adherido a planos profundos. ¿Cuál es la conducta prioritaria?',
+        options: [
+          'Diagnosticar Parálisis de Bell de evolución prolongada e iniciar prednisona por 14 días.',
+          'Descartar tumor maligno de glándula parótida con invasión del VII par; solicitar RM de cuello/parótida con contraste y derivar de forma prioritaria a ORL/Cirugía de Cabeza y Cuello.',
+          'Indicar kinesiología facial y reevaluar en 3 meses.',
+          'Realizar biopsia incisional en el consultorio bajo anestesia local.'
+        ],
+        correct: 1,
+        explain: 'Instalación lenta progresiva (>3 semanas) + masa parotídea dura adherida + parálisis facial periférica son banderas rojas cardinales de carcinoma maligno de parótida con compromiso del nervio facial. Exige imagen (RM con contraste) + estudio citológico (PAAF) y derivación urgente a especialista.',
+        errEscenario: 'Hombre 57a PFP progresiva de 6 semanas con masa indurada en region parotidea',
+        errPerla: 'PFP progresiva >3 semanas o con masa parotidea = bandera roja tumoral (cancer parotida) -> RM contraste + derivacion ORL'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Una mujer de 42 años fue diagnosticada hace 4 meses de "Parálisis de Bell izquierda" en otro centro, recibió prednisona precoz y hoy consulta porque no ha presentado ninguna mejoría motora (persiste en House-Brackmann V). No tiene vesículas ni masa parotídea palpable. ¿Cuál es la conducta obligatoria en este control?',
+        options: [
+          'Tranquilizar y explicar que la Parálisis de Bell demora hasta 2 años en empezar a mejorar.',
+          'Repetir un segundo ciclo completo de prednisona 60 mg/día más valaciclovir.',
+          'Solicitar RM de cerebro/peñasco/parótida con gadolinio y derivar a ORL/Neurología para descartar lesión estructural oculta (ej. schwannoma facial/vestibular).',
+          'Indicar electroestimulación facial diaria intensiva de inmediato.'
+        ],
+        correct: 2,
+        explain: 'En la Parálisis de Bell verdadera, los primeros signos de recuperación aparecen casi siempre dentro de las primeras 3–6 semanas y siempre antes de los 3 meses. La ausencia total de recuperación a los >3 meses obliga a solicitar RM con gadolinio de todo el trayecto del VII par para descartar neoplasia oculta.',
+        errEscenario: 'Mujer 42a con diagnostico de Bell hace 4 meses sin ningun signo de recuperacion HB V',
+        errPerla: 'PFP sin signos de recuperacion a los >3 meses = bandera roja -> RM con gadolinio de todo el trayecto del VII par + derivar ORL'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "ORL" --subtema "ORL-05 Paralisis Facial Bell y Ramsay Hunt" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio ORL-05" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "ORL-05";
+  var SHEET_TITLE = "Paralisis facial periferica Bell y Ramsay Hunt";
+  var SHEET_IMPACT = 6;
+  var SHEET_EXIG = "Especifico / Completo / Completo";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

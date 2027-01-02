@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="ORL-07" />
+  <meta name="eunacom-area" content="ORL" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="ORL" />
+  <meta name="eunacom-subtitle" content="Manual ORL UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>ORL-07 · Epistaxis Anterior y Posterior, Fractura Nasal y Hematoma Septal — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .chk-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 640px) { .chk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .chk-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); cursor: pointer; font-size: 12.5px; }
+    .chk-item input { margin-top: 2px; accent-color: var(--primary); }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">ORL-07 · Imp 6</span>
+            <h1>Epistaxis Anterior y Posterior, Fractura Nasal y Hematoma Septal</h1>
+            <span class="pill pill-round tint-primary txt-primary">Dx Específico · Tx Completo</span>
+          </div>
+          <div class="subtitle">Plexo Kiesselbach vs arteria esfenopalatina · Escala de hemostasia · Fractura nasal (clínica, 7–14 d) · Hematoma septal = drenaje URGENTE</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM/MINSAL</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Nasal</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Regla de oro ORL-07:</strong> El <span class="cloze">90%</span> de las epistaxis son anteriores (<span class="cloze">plexo de Kiesselbach</span>): inclinar <strong>hacia adelante</strong> + compresión digital firme <span class="cloze">10–15 min</span> + vasoconstrictor → cauterización (solo un lado!) o taponamiento anterior 48–72 h. Si persiste sangrado posterior (<span class="cloze">arteria esfenopalatina</span>) = taponamiento posterior (Foley) + <strong>hospitalizar</strong>. En TODO trauma nasal realiza rinoscopía para descartar <span class="cloze">hematoma septal</span> → <strong>drenaje urgente inmediato</strong>!
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y Cortes Clave de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Epistaxis Anterior (~90%)</div>
+            <div class="stat-val txt-success"><span class="cloze">Plexo Kiesselbach</span></div>
+            <div class="txt-xs txt-muted">Área de Little · tabique anteroinferior</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Epistaxis Posterior (~10%)</div>
+            <div class="stat-val"><span class="cloze">Art. Esfenopalatina</span></div>
+            <div class="txt-xs txt-muted">Adulto mayor/HTA/ACO · hospitalizar</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Compresión Digital Inicial</div>
+            <div class="stat-val txt-primary"><span class="cloze">10–15 minutos</span></div>
+            <div class="txt-xs txt-muted">Porción blanda + cabeza hacia ADELANTE</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Duración Taponamiento Ant.</div>
+            <div class="stat-val txt-warning"><span class="cloze">48–72 horas</span></div>
+            <div class="txt-xs txt-muted">Merocel / Rapid Rhino / gasa vaselinada</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Sonda Taponamiento Post.</div>
+            <div class="stat-val txt-error"><span class="cloze">Foley 12–14 Fr</span></div>
+            <div class="txt-xs txt-muted">Inflar 7–10 mL en nasofaringe + proteger ala</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ventana Reducción Fractura</div>
+            <div class="stat-val txt-primary"><span class="cloze">7–14 días</span> (adulto)</div>
+            <div class="txt-xs txt-muted">Ideal día 5–7 al bajar edema (&lt;7 d niños)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Emergencia Trauma Nasal</div>
+            <div class="stat-val"><span class="cloze">Hematoma Septal</span></div>
+            <div class="txt-xs txt-muted">Drenaje urgente (&lt;24–48 h) → evita silla montar</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Adolescente Varón Epistaxis</div>
+            <div class="stat-val"><span class="cloze">Angiofibroma Juvenil</span></div>
+            <div class="txt-xs txt-muted">PROHIBIDO biopsiar en box (hemorragia)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (APS / Urgencia)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>ABC hemodinámico y posición correcta:</strong> Controla PA/FC/ortostatismo (VVP si inestable). Sienta al paciente <span class="cloze">inclinado hacia adelante</span> (jamás cabeza atrás), pídele sonarse suave y escupir sangre.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Compresión digital + vasoconstrictor (10–15 min):</strong> Comprimir alas nasales (cartílago blando) sin soltar. Si persiste, aplicar algodón con <span class="cloze">oximetazolina 0,05%</span> + lidocaína × 10 min.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Rinoscopía anterior dirigida:</strong> Si ves vaso sangrante único anterior → <span class="cloze">cauterización con nitrato de plata</span> (NUNCA ambos lados del tabique!). Si es difuso/no visible → <span class="cloze">taponamiento anterior 48–72 h</span>.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Revisa siempre la orofaringe tras taponar:</strong> Si sigue cayendo sangre roja viva por pared faríngea posterior = <span class="cloze">epistaxis posterior</span> → taponamiento posterior (Foley/doble balón) + <strong>hospitalizar + ORL urgente</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>En todo trauma nasal (sin pedir Rx de rutina!):</strong> Haz rinoscopía obligatoria: si ves masa blanda violácea bilateral en tabique = <span class="cloze">hematoma septal → drenaje urgente inmediato</span>; si solo fractura nasal desplazada → analgesia/hielo y derivar para reducción en <strong>7–14 días</strong>.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar en EUNACOM")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Hematoma septal no drenado:</strong> La sangre separa el pericondrio del cartílago → <span class="cloze">necrosis avascular en 24–48 h</span>, absceso septal, perforación y <strong>nariz en silla de montar</strong>. Drenaje quirúrgico INMEDIATO!</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Cauterización bilateral simultánea del tabique:</strong> Destruye la irrigación bilateral del cartílago cuadrangular → <span class="cloze">perforación septal iatrogénica</span>. Cauterizar SOLO un lado por sesión.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Biopsiar masa nasofaríngea en adolescente varón con epistaxis unilateral:</strong> Es un <span class="cloze">angiofibroma nasofaríngeo juvenil</span> (hipervascular) → riesgo de hemorragia exanguinante. Estudiar primero con TAC/RM c/contraste.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Trauma nasal con salida de líquido claro (rinorraquia / signo del halo):</strong> Fractura de lámina cribosa/base de cráneo → <span class="cloze">PROHIBIDO taponamiento nasal ciego o sonda nasogástrica</span> (riesgo paso intracraneal y meningitis!).</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Anatomía Vascular Nasal y Nutrición del Cartílago Septal</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Irrigación Dual (Carótida Interna + Externa)</div>
+            <ul>
+              <li><strong>Plexo de Kiesselbach (área de Little — anterior, 90%):</strong> Anastomosis en el tabique anteroinferior de arterias <span class="cloze">etmoidal anterior</span> (carótida interna), <span class="cloze">esfenopalatina, palatina mayor y labial superior</span> (carótida externa).</li>
+              <li><strong>Plexo de Woodruff / Arteria Esfenopalatina (posterior, 10%):</strong> Rama terminal de la arteria maxilar interna (carótida externa); vasos de mayor calibre y presión → sangrado masivo difícil de comprimir.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Por qué el Hematoma Septal Destruye el Tabique en Horas</div>
+            <ul>
+              <li>El cartílago cuadrangular del tabique nasal es <span class="cloze">avascular</span>: se nutre exclusivamente por difusión desde el <strong>mucopericondrio</strong> adherido a ambas caras.</li>
+              <li>El trauma rompe vasos subpericóndricos → la sangre despega el pericondrio → isquemia y <span class="cloze">necrosis cartilaginosa en 24–48 h</span> + caldo de cultivo para <em>S. aureus</em> (absceso septal) → colapso del dorso nasal ("nariz en silla de montar").</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo — Separación Operativa</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">FR que Cambian Conducta (Riesgo Posterior / Refractaria)</div>
+            <ul>
+              <li><strong>Adulto mayor + HTA + aterosclerosis:</strong> Perfil clásico de <span class="cloze">epistaxis posterior</span> (arteria esfenopalatina).</li>
+              <li><strong>Anticoagulantes (warfarina/ACOD), antiagregantes o hepatopatía/trombocitopenia:</strong> Sangrado prolongado; verificar INR/hemograma si severo.</li>
+              <li><strong>Síndrome de Rendu-Osler-Weber (Telangiectasia Hemorrágica Hereditaria — THH):</strong> Epistaxis recurrentes graves + telangiectasias labios/lengua + MAV pulmonares/cerebrales; <strong>evitar cauterización agresiva repetida</strong> (usar esponjas reabsorbibles).</li>
+              <li><strong>Varón adolescente con epistaxis unilateral + obstrucción nasal:</strong> <span class="cloze">Angiofibroma nasofaríngeo juvenil</span>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">FR Locales Frecuentes (Epistaxis Anterior)</div>
+            <ul>
+              <li><strong>Trauma digital (niños), aire seco/calefacción, rinitis alérgica o corticoides nasales mal dirigidos:</strong> (El spray debe apuntar hacia la <strong>pared lateral/ojo ipsilateral</strong>, nunca hacia el tabique!).</li>
+              <li><strong>Consumo de cocaína inhalada o vasculitis (GPA):</strong> Erosión septal severa y perforación del tabique.</li>
+              <li><strong>Trauma deportivo, riñas y caídas:</strong> Fractura nasal (hueso facial más fracturado) y hematoma septal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tabla Comparativa: Epistaxis Anterior vs Posterior</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Característica</th><th class="txt-success">Epistaxis Anterior (~90%)</th><th class="txt-error">Epistaxis Posterior (~10%)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Origen anatómico</strong></td><td><span class="cloze">Plexo de Kiesselbach</span> (área de Little).</td><td><span class="cloze">Arteria esfenopalatina</span> / plexo de Woodruff.</td></tr>
+              <tr><td><strong>Perfil típico</strong></td><td>Niños, jóvenes, trauma local, sequedad nasal.</td><td><strong>Adulto mayor, HTA, anticoagulados</strong>.</td></tr>
+              <tr><td><strong>Patrón de sangrado</strong></td><td>Unilateral, flujo leve-moderado hacia adelante.</td><td><strong>Abundante, frecuentemente bilateral</strong>, caída profusa a faringe (náuseas/hematemesis falsa).</td></tr>
+              <tr><td><strong>Respuesta a compresión / tapón ant.</strong></td><td>Cede habitualmente en 10–15 min o con tapón anterior.</td><td><span class="cloze">Persiste sangrado activo en orofaringe</span> pese a taponamiento anterior bien puesto.</td></tr>
+              <tr><td><strong>Destino clínico</strong></td><td>Manejo ambulatorio APS/Urgencia.</td><td><strong>Hospitalización obligatoria</strong> + monitorización + ORL urgente.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Trauma Nasal: Fractura Nasal vs Hematoma Septal vs Absceso Septal</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Entidad</th><th>Clínica y Rinoscopía Anterior (Obligatoria!)</th><th>Estudio de Imagen</th><th>Urgencia</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Fractura Nasal Simple</strong></td><td>Epistaxis, edema, equimosis periorbitaria, desviación/escalón óseo, crepitación; <strong>tabique fino sin masa</strong>.</td><td><strong>Diagnóstico CLÍNICO</strong> (<span class="cloze">NO pedir Rx huesos propios</span>; solo TAC facial si sospecha fractura orbitaria/Le Fort).</td><td>Reducción diferida en <span class="cloze">7–14 días</span> (adulto).</td></tr>
+              <tr><td><strong>Hematoma Septal</strong></td><td>Obstrucción nasal bilateral progresiva + dolor tras trauma; <span class="cloze">masa blanda, fluctuante, rojo-violácea bilateral</span> en tabique que <strong>NO retrae con vasoconstrictor</strong>.</td><td>Clínico (no retrasar drenaje por imágenes).</td><td><strong>EMERGENCIA: Drenaje inmediato (&lt;24–48 h)</strong>.</td></tr>
+              <tr><td><strong>Absceso Septal</strong></td><td>Evolución de hematoma no drenado (&gt;48–72 h): dolor severo pulsátil, fiebre, eritema punta nasal, masa fluctuante purulenta.</td><td>Clínico (TAC contraste solo si sospecha trombosis seno cavernoso).</td><td><strong>EMERGENCIA: Drenaje + ATB EV anti-<em>S. aureus</em></strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Estudio de Laboratorio e Imágenes — Qué Pedir y Qué NO Pedir</div>
+        <ul>
+          <li><strong>Epistaxis anterior leve en paciente sano:</strong> <span class="cloze">NO requiere exámenes de laboratorio</span> ni imágenes.</li>
+          <li><strong>Epistaxis severa, posterior, recurrente o anticoagulado:</strong> Hemograma (Hb/plaquetas), grupo y Rh, TP/INR y TTPa.</li>
+          <li><strong>Trauma nasal aislado:</strong> <span class="cloze">NO solicitar radiografía de huesos propios nasales</span> (alta tasa falsos positivos/negativos por suturas y fracturas antiguas; la decisión de reducir es estética/funcional y clínica).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Manejo Escalonado de Epistaxis (Nivel_Tx: Completo en Anterior · Inicial + Hospitalizar en Posterior)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="fw-bold txt-success">Epistaxis Anterior (Escalera de Hemostasia)</div>
+            <ol>
+              <li><strong>Posición + Compresión:</strong> Sentado inclinado <strong>hacia adelante</strong> + compresión digital continua de alas nasales <span class="cloze">10–15 min</span>.</li>
+              <li><strong>Vasoconstrictor tópico:</strong> Algodón embebido en <span class="cloze">oximetazolina 0,05%</span> (+ lidocaína 2%) por 10 min (precaución con adrenalina en HTA/cardiopatía).</li>
+              <li><strong>Cauterización (si vaso visible único):</strong> <span class="cloze">Nitrato de plata</span> sobre el punto sangrante (máx 5–10 s, <strong>NUNCA ambos lados del tabique</strong>).</li>
+              <li><strong>Taponamiento anterior (si difuso o persiste):</strong> <span class="cloze">Merocel®</span> (humedecer con SF), <span class="cloze">Rapid Rhino®</span> o gasa vaselinada en acordeón (atrás → adelante, piso → techo). Retiro en <span class="cloze">48–72 h</span>.</li>
+              <li><strong>Cuidados post-hemostasia:</strong> Vaselina/lubricación nasal, evitar sonarse fuerte, esfuerzo físico o calor por 1 semana.</li>
+            </ol>
+          </div>
+          <div class="subcard stack-sm tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">Epistaxis Posterior (Hospitalización Obligatoria)</div>
+            <ul>
+              <li><strong>Estabilización ABC:</strong> VVP gruesas, cristaloides/hemoderivados si shock, analgesia suave y manejo cauteloso de PA (no bajar bruscamente salvo emergencia hipertensiva).</li>
+              <li><strong>Taponamiento posterior de urgencia:</strong> Pasar <span class="cloze">sonda Foley 12–14 Fr</span> por fosa sangrante hasta ver punta en orofaringe → inflar balón con <strong>7–10 mL de agua/SF</strong> → traccionar suavemente hasta impactar en coana → completar con <strong>taponamiento anterior</strong> y fijar protegiendo el ala nasal con gasa (evita necrosis alar!). Alternativa: sonda doble balón (Epistat®).</li>
+              <li><strong>Hospitalización + O2 / saturación:</strong> Riesgo de hipoxemia por <span class="cloze">reflejo nasopulmonar</span>, arritmias y resangrado + <strong>ATB profiláctico</strong> (amoxi-clavulánico o cefadroxilo).</li>
+              <li><strong>Manejo definitivo ORL:</strong> <span class="cloze">Ligadura endoscópica de arteria esfenopalatina</span> (gold standard) o embolización angiográfica.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Manejo del Trauma Nasal y Emergencia del Hematoma Septal</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Fractura Nasal (Sin Hematoma Septal)</div>
+            <ul>
+              <li><strong>Fase aguda:</strong> Analgesia, frío local intermitente 48 h, cabeza elevada, control epistaxis, descartar rinorraquia y confirmar ausencia de hematoma septal.</li>
+              <li><strong>Fractura no desplazada:</strong> Solo manejo sintomático (no requiere reducción).</li>
+              <li><strong>Fractura desplazada / obstrucción nasal:</strong> Derivar a ORL para <strong>reducción cerrada dentro de <span class="cloze">7–14 días</span></strong> (ideal día 5–7 al bajar edema; <span class="cloze">&lt;7 días</span> en niños). Pasado ese plazo → rinoseptoplastía diferida (&gt;3–6 m).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">Hematoma / Absceso Septal (Drenaje Inmediato)</div>
+            <ul>
+              <li><strong>1° Drenaje quirúrgico URGENTE:</strong> Incisión mucopericondrial en zona más declive + aspiración/evacuación completa del coágulo o pus (bajo anestesia local o general en niños).</li>
+              <li><strong>2° Taponamiento anterior bilateral (48–72 h):</strong> Readosa el pericondrio al cartílago y evita reacumulación del hematoma.</li>
+              <li><strong>3° Antibiótico anti-<em>S. aureus</em>:</strong> <span class="cloze">Amoxicilina-ácido clavulánico</span> o cefadroxilo (EV si absceso/fiebre) + control en 24–48 h.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Seguimiento y Complicaciones (Nivel_Seg: Completo)</div>
+        <ul>
+          <li><strong>Retiro taponamiento anterior:</strong> Control a las <strong>48–72 h</strong> (humedecer antes de retirar suavemente); educar alarma de fiebre/rash/hipotensión (<span class="cloze">síndrome de shock tóxico estafilocócico</span>).</li>
+          <li><strong>Complicaciones taponamiento:</strong> Sinusitis, sinequias, necrosis alar/columelar, hipoxemia (posterior) y SSTE.</li>
+          <li><strong>Complicaciones hematoma septal no tratado:</strong> <span class="cloze">Necrosis cartilaginosa, absceso septal, perforación septal, nariz en silla de montar</span> y trombosis del seno cavernoso.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Clínico de Epistaxis y Trauma Nasal (Triaje de Emergencia)</div>
+        <div class="txt-xs fw-semi txt-error">1. Marca si está presente alguna emergencia o bandera roja:</div>
+        <div class="chk-grid" id="nasChecks">
+          <label class="chk-item"><input type="checkbox" value="shock" /><span><strong>Inestabilidad hemodinámica</strong> (hipotensión, taquicardia, síncope o compromiso vía aérea)</span></label>
+          <label class="chk-item"><input type="checkbox" value="hematoma" /><span><strong>Masa blanda violácea en tabique nasal post-trauma</strong> con obstrucción bilateral (Hematoma septal)</span></label>
+          <label class="chk-item"><input type="checkbox" value="lcr" /><span><strong>Rinorraquia / signo del halo</strong> tras trauma (sospecha fractura base de cráneo)</span></label>
+          <label class="chk-item"><input type="checkbox" value="post" /><span><strong>Sangrado activo abundante en orofaringe</strong> que NO cede tras taponamiento anterior (Posterior)</span></label>
+          <label class="chk-item"><input type="checkbox" value="angio" /><span><strong>Adolescente varón</strong> con epistaxis unilateral recurrente + obstrucción nasal progresiva</span></label>
+        </div>
+
+        <div class="txt-xs fw-semi txt-primary" style="margin-top:6px;">2. Si no hay emergencias arriba, selecciona el escenario actual:</div>
+        <div class="txt-xs">
+          <select id="nasScenario">
+            <option value="ant_ini">Epistaxis anterior activa recién llegada (aún sin compresión adecuada)</option>
+            <option value="ant_vaso">Epistaxis anterior persiste tras compresión + vasoconstrictor, CON vaso sangrante único visible</option>
+            <option value="ant_dif">Epistaxis anterior persiste tras compresión + vasoconstrictor, SIN punto único identificable</option>
+            <option value="fx_desp">Trauma nasal con deformidad/desviación ósea evidente, SIN hematoma septal ni rinorraquia</option>
+            <option value="fx_no">Trauma nasal con dolor/equimosis leve, SIN desviación ni hematoma septal</option>
+          </select>
+        </div>
+        <div id="decisorOut" class="box-tint tint-success stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Clínico: Manual ORL UC vs Criterio EUNACOM / MINSAL</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Escenario Clínico</th><th class="only-uc">Enfoque Manual ORL UC / AAO-HNS 2020</th><th class="only-eunacom">Regla EUNACOM / Urgencia Chile</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Antibiótico profiláctico en taponamiento anterior</strong></td><td class="only-uc">Guía AAO-HNS 2020 <strong>NO recomienda ATB profiláctico de rutina</strong> en taponamiento anterior simple unilateral (&lt;48–72 h) en inmunocompetentes (riesgo SSTE es &lt;1:100.000).</td><td class="only-eunacom">En Chile/EUNACOM persiste su indicación selectiva (amoxi-clavulánico o cefadroxilo) ante <strong>taponamiento bilateral, &gt;48 h, inmunocompromiso o SIEMPRE en taponamiento posterior</strong>.</td></tr>
+              <tr><td><strong>Radiografía de huesos propios nasales en trauma</strong></td><td class="only-uc">Totalmente innecesaria en fractura nasal aislada: no cambia la indicación de reducción (que es clínica) y genera radiación y falsos positivos.</td><td class="only-eunacom"><strong>Clásico distractor EUNACOM:</strong> el diagnóstico de fractura nasal es <strong>clínico</strong>; lo obligatorio en el box es la <strong>rinoscopía para descartar hematoma septal</strong>.</td></tr>
+              <tr><td><strong>Manejo de la HTA durante una epistaxis activa</strong></td><td class="only-uc">La HTA suele ser secundaria al estrés/ansiedad del sangrado; priorizar hemostasia local y analgesia antes de antihipertensivos agresivos.</td><td class="only-eunacom"><strong>NO administrar nifedipino sublingual ni bajar PA bruscamente</strong> (riesgo isquemia cerebral); tratar solo si emergencia hipertensiva real con daño de órgano blanco.</td></tr>
+              <tr><td><strong>Anticoagulantes (warfarina/ACOD) en epistaxis</strong></td><td class="only-uc">AAO-HNS 2020: si la epistaxis anterior se controla localmente, <strong>NO suspender ni revertir</strong> la anticoagulación (alto riesgo tromboembólico); usar materiales reabsorbibles.</td><td class="only-eunacom">Reversión/suspensión reservada solo para <strong>hemorragia severa no controlada, inestabilidad hemodinámica o INR supraterapéutico</strong>.</td></tr>
+              <tr><td><strong>Ácido tranexámico tópico en epistaxis anterior</strong></td><td class="only-uc">Algodón embebido en ácido tranexámico tópico reduce resangrado y necesidad de taponamiento (especialmente en antiagregados/anticoagulados).</td><td class="only-eunacom">La secuencia estándar evaluada en examen sigue siendo: <strong>cabeza adelante → compresión 10–15 min → vasoconstrictor → cauterización / taponamiento anterior</strong>.</td></tr>
+              <tr><td><strong>Plazo óptimo de reducción de fractura nasal</strong></td><td class="only-uc">Esperar 4–7 días a que disminuya el edema para evaluar simetría real y reducir antes del día 14 en adultos (&lt;7 d en niños).</td><td class="only-eunacom">Ventana clásica de examen: <strong>dentro de 7–14 días en adultos</strong> (y &lt;7 días en niños); nunca intentar reducir un hematoma septal sin drenarlo antes!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (ORL-07 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const NAS_MAP = {
+      ant_ini: { cls: 'tint-success', title: '🟢 EPISTAXIS ANTERIOR INICIAL — Paso 1 y 2', body: 'Sentar inclinado HACIA ADELANTE, sonarse suavemente y aplicar compresión digital firme de las alas nasales (porción blanda) por 10–15 minutos continuos. Si persiste, colocar algodón con oximetazolina 0,05% + lidocaína × 10 min.' },
+      ant_vaso: { cls: 'tint-primary', title: '🔵 EPISTAXIS ANTERIOR CON VASO VISIBLE — Cauterización', body: 'Cauterizar con nitrato de plata exclusivamente sobre el vaso sangrante del plexo de Kiesselbach (5–10 s). NUNCA cauterizar ambos lados del tabique en la misma sesión (riesgo de perforación septal). Indicar vaselina nasal y evitar esfuerzos.' },
+      ant_dif: { cls: 'tint-warning', title: '🟡 EPISTAXIS ANTERIOR DIFUSA — Taponamiento Anterior', body: 'Colocar Merocel®, Rapid Rhino® o gasa vaselinada en acordeón. Revisar SIEMPRE la orofaringe tras taponar para descartar sangrado posterior. Mantener 48–72 horas; evaluar cobertura ATB según FR/bilateralidad y citar a retiro controlado.' },
+      fx_desp: { cls: 'tint-primary', title: '🔵 FRACTURA NASAL DESPLAZADA (SIN HEMATOMA SEPTAL)', body: 'Diagnóstico clínico (NO pedir Rx de huesos propios). Indicar analgesia, frío local 48 h y derivar a ORL para reducción cerrada dentro de 7–14 días en adultos (ideal día 5–7 al bajar edema; <7 días en niños).' },
+      fx_no: { cls: 'tint-success', title: '🟢 TRAUMA NASAL LEVE SIN DESPLAZAMIENTO NI HEMATOMA', body: 'Confirmada la ausencia de hematoma septal en rinoscopía, indicar solo analgesia, frío local intermitente y signos de alarma (obstrucción progresiva, fiebre o rinorraquia). No requiere radiografía ni reducción.' }
+    };
+
+    function updateDecisor() {
+      const flags = Array.from(document.querySelectorAll('#nasChecks input:checked')).map(i => i.value);
+      const out = document.getElementById('decisorOut');
+      if (flags.includes('shock')) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 EMERGENCIA VITAL: EPISTAXIS CON INESTABILIDAD HEMODINÁMICA</div><div>Prioridad absoluta <strong>ABC</strong>: proteger vía aérea, 2 VVP gruesas, reanimación con cristaloides, hemograma/coagulación/grupo y Rh + taponamiento inmediato (anterior y/o posterior) + evaluación ORL urgente.</div>';
+        return;
+      }
+      if (flags.includes('hematoma')) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 EMERGENCIA ORL: HEMATOMA SEPTAL — DRENAJE QUIRÚRGICO INMEDIATO</div><div><strong>NO observar ni esperar que baje el edema.</strong> Realizar <strong>drenaje quirúrgico urgente (&lt;24–48 h)</strong> (incisión mucopericondrial + evacuación) + <strong>taponamiento anterior bilateral 48–72 h</strong> + <strong>ATB anti-<em>S. aureus</em></strong> (amoxi-clavulánico/cefadroxilo) para evitar necrosis del cartílago, absceso septal y nariz en silla de montar.</div>';
+        return;
+      }
+      if (flags.includes('lcr')) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 ALERTA TRAUMA BASE DE CRÁNEO (RINORRAQUIA)</div><div><strong>PROHIBIDO taponamiento nasal ciego y sonda nasogástrica</strong> (riesgo penetración intracraneal y meningitis). Solicitar TAC de cerebro y macizo facial urgente y evaluación por Neurocirugía / ORL.</div>';
+        return;
+      }
+      if (flags.includes('post')) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🔴 EPISTAXIS POSTERIOR (ARTERIA ESFENOPALATINA) — HOSPITALIZACIÓN URGENTE</div><div>Colocar <strong>taponamiento posterior</strong> (sonda Foley 12–14 Fr inflada 7–10 mL en nasofaringe + taponamiento anterior, protegiendo el ala nasal; o doble balón). <strong>Hospitalizar obligatoriamente</strong> con oximetría (riesgo hipoxemia/reflejo nasopulmonar) + ATB profiláctico + evaluación ORL para ligadura endoscópica de arteria esfenopalatina.</div>';
+        return;
+      }
+      if (flags.includes('angio')) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🔴 SOSPECHA ANGIOFIBROMA NASOFARÍNGEO JUVENIL</div><div><strong>PROHIBIDO biopsiar en el box</strong> (tumor hipervascular con riesgo de hemorragia masiva). Solicitar TAC/RM de cavidades perinasales y nasofaringe con contraste y derivar de forma prioritaria a ORL.</div>';
+        return;
+      }
+      const s = NAS_MAP[document.getElementById('nasScenario').value];
+      out.className = `box-tint ${s.cls} stack-sm txt-xs`;
+      out.innerHTML = `<div class="fw-bold txt-sm">${s.title}</div><div>${s.body}</div>`;
+    }
+
+    document.querySelectorAll('#nasChecks input').forEach(cb => cb.addEventListener('change', updateDecisor));
+    document.getElementById('nasScenario').addEventListener('change', updateDecisor);
+    updateDecisor();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LECTURA',
+        stem: 'Un joven de 22 años consulta en urgencia 12 horas después de recibir un cabezazo directo en la nariz jugando fútbol. Refiere obstrucción nasal bilateral completa progresiva y dolor nasal intenso. No tiene fiebre ni rinorraquia. Al realizar rinoscopía anterior se observa un abombamiento blando, fluctuante y de color rojo-violáceo en ambos lados del tabique nasal que obstruye casi totalmente ambas fosas y no se retrae al aplicar oximetazolina. ¿Cuál es el diagnóstico y la conducta inmediata?',
+        options: [
+          'Fractura nasal con edema de cornetes; solicitar radiografía de huesos propios y citar en 7 días.',
+          'Hematoma septal bilateral; drenaje quirúrgico urgente inmediato, taponamiento anterior bilateral y cobertura antibiótica antiestafilocócica.',
+          'Epistaxis coagulada simple; realizar lavado nasal con suero fisiológico y alta.',
+          'Rinitis traumática aguda; indicar mometasona nasal y antihistamínicos por 10 días.'
+        ],
+        correct: 1,
+        explain: 'Una masa blanda, fluctuante y violácea bilateral dependiente del tabique tras trauma que no se retrae con vasoconstrictor es un hematoma septal. Es una emergencia ORL: debe drenarse de inmediato para evitar necrosis avascular del cartílago en 24–48 h, absceso septal y deformidad en nariz en silla de montar.',
+        errEscenario: 'Joven 22a post trauma nasal con obstruccion bilateral y masa blanda violacea bilateral septal',
+        errPerla: 'Hematoma septal (masa blanda violacea septal post-trauma) = DRENAJE URGENTE INMEDIATO + tapón bilateral + ATB (evita necrosis y silla de montar)'
+      },
+      {
+        id: 2, tag: 'CONFUNDI_DX',
+        stem: 'Un hombre de 76 años, hipertenso y anticoagulado con warfarina por fibrilación auricular, ingresa a urgencia con sangrado nasal abundante bilateral desde hace 45 minutos. Se le coloca un taponamiento anterior bilateral firme con esponjas expansibles; sin embargo, al inspeccionar la orofaringe continúa descendiendo sangre roja rutilante de forma abundante por la pared posterior y el paciente refiere náuseas. PA 156/88 mmHg, FC 104 lpm. ¿Cuál es el paso correcto a seguir?',
+        options: [
+          'Retirar el taponamiento y dar de alta con oximetazolina en spray cada 8 horas.',
+          'Cauterizar ambos lados del plexo de Kiesselbach con nitrato de plata.',
+          'Sospechar epistaxis posterior (arteria esfenopalatina); realizar taponamiento posterior (sonda Foley 12–14 Fr o doble balón) + taponamiento anterior, hospitalizar con monitorización, controlar INR y derivar urgente a ORL.',
+          'Administrar nifedipino sublingual 10 mg inmediatamente para bajar la presión arterial a 110/70 mmHg.'
+        ],
+        correct: 2,
+        explain: 'Sangrado profuso en adulto mayor hipertenso/anticoagulado que persiste cayendo activamente por la faringe posterior pese a taponamiento anterior confirma epistaxis posterior (arteria esfenopalatina). Requiere taponamiento posterior (Foley/doble balón), hospitalización obligatoria con control de oxigenación/INR y evaluación ORL (ligadura endoscópica).',
+        errEscenario: 'Adulto 76a HTA anticoagulado con sangrado faringeo activo pese a taponamiento anterior',
+        errPerla: 'Epistaxis posterior (arteria esfenopalatina, persiste en faringe tras tapon ant) = taponamiento posterior Foley + hospitalizar + ORL'
+      },
+      {
+        id: 3, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Una mujer de 34 años sufrió un golpe nasal hace 6 horas. Presenta desviación lateral evidente de la pirámide nasal, equimosis periorbitaria y leve epistaxis ya cedida. La rinoscopía anterior descarta hematoma septal y no hay rinorraquia ni compromiso orbitario o maloclusión. ¿Cuál es la conducta diagnóstica y terapéutica adecuada?',
+        options: [
+          'Solicitar radiografía de huesos propios nasales obligatoria para decidir si requiere reducción.',
+          'No solicitar radiografía de rutina (el diagnóstico es clínico); indicar analgesia, frío local y derivar a ORL para reducción cerrada dentro de los próximos 7–14 días (idealmente día 5–7 al ceder el edema).',
+          'Indicar que espere 2 meses a que consolide antes de evaluar la reducción cerrada.',
+          'Colocar taponamiento anterior bilateral profiláctico por 5 días.'
+        ],
+        correct: 1,
+        explain: 'El diagnóstico de fractura nasal aislada es clínico y NO requiere radiografía de huesos propios. Descartado hematoma septal y trauma complejo, se indica analgesia, frío local y derivación a ORL para reducción cerrada dentro de la ventana de 7–14 días (ideal día 5–7 cuando baja el edema; <7 d en niños).',
+        errEscenario: 'Mujer 34a trauma nasal con desviacion piramide sin hematoma septal ni rinorraquia',
+        errPerla: 'Fractura nasal aislada = diagnostico CLINICO (NO Rx de rutina) + descartar hematoma septal + reduccion cerrada en 7-14 dias'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'Un varón de 15 años consulta por 5 episodios en los últimos 4 meses de epistaxis unilateral derecha abundante y obstrucción nasal derecha progresiva. En la rinoscopía y nasofibroscopía se visualiza una masa lobulada rojiza-violácea que ocupa la coana y nasofaringe derecha. ¿Cuál es la sospecha diagnóstica y la medida estrictamente PROHIBIDA en el box?',
+        options: [
+          'Pólipo antrocoanal; prohibido indicar corticoides intranasales.',
+          'Angiofibroma nasofaríngeo juvenil; está estrictamente PROHIBIDO tomar biopsia en el box por riesgo de hemorragia masiva (estudiar primero con TAC/RM con contraste y derivar a ORL).',
+          'Cuerpo extraño nasal crónico; prohibido realizar lavado nasal.',
+          'Carcinoma escamoso nasal; biopsiar de inmediato con anestesia tópica.'
+        ],
+        correct: 1,
+        explain: 'Adolescente varón + epistaxis unilateral recurrente abundante + obstrucción nasal progresiva + masa nasofaríngea rojiza es clásico de angiofibroma nasofaríngeo juvenil (tumor benigno localmente agresivo e hipervascular). NUNCA se biopsia en consultorio por riesgo de hemorragia exanguinante; se estudia con TAC/RM contrastada.',
+        errEscenario: 'Adolescente varon 15a epistaxis unilateral recurrente obstruccion nasal y masa nasofaringea rojiza',
+        errPerla: 'Adolescente varon + epistaxis unilateral + masa nasofaringea = ANGIOFIBROMA JUVENIL -> PROHIBIDO biopsiar en box (TAC/RM contraste)'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un hombre de 29 años consulta en SAPU por epistaxis anterior izquierda activa moderada de 15 minutos tras sonarse fuerte. Está hemodinámicamente estable (PA 124/76 mmHg, FC 78 lpm). Al examen tras sonarse suavemente y aplicar oximetazolina se identifica un vaso sangrante único en el área de Little izquierda, además de vasos prominentes no sangrantes en el lado derecho del tabique. ¿Cuál es la conducta correcta?',
+        options: [
+          'Inclinar la cabeza hacia atrás y colocar algodón seco sin comprimir.',
+          'Cauterizar con nitrato de plata ambos lados del tabique en la misma sesión para prevenir sangrado futuro del lado derecho.',
+          'Cauterizar con nitrato de plata exclusivamente el punto sangrante del lado izquierdo (NUNCA cauterizar ambos lados del tabique simultáneamente) e indicar lubricación nasal.',
+          'Colocar sonda Foley posterior y hospitalizar por 48 horas.'
+        ],
+        correct: 2,
+        explain: 'En epistaxis anterior con vaso único visible en Kiesselbach, el tratamiento es cauterización química con nitrato de plata SOLO en el lado sangrante. Cauterizar ambos lados del tabique en la misma sesión compromete la irrigación pericóndrica bilateral y causa perforación septal.',
+        errEscenario: 'Epistaxis anterior con vaso visible izquierdo y vasos prominentes derechos',
+        errPerla: 'Cauterizacion con nitrato de plata SOLO unilateral por sesion; cauterizacion bilateral simultanea causa PERFORACION SEPTAL'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "ORL" --subtema "ORL-07 Epistaxis y Trauma Nasal" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio ORL-07" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "ORL-07";
+  var SHEET_TITLE = "Epistaxis anterior posterior y trauma nasal ORL";
+  var SHEET_IMPACT = 6;
+  var SHEET_EXIG = "Especifico / Completo / Completo";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="ORL-11" />
+  <meta name="eunacom-area" content="ORL" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="ORL" />
+  <meta name="eunacom-subtitle" content="Manual ORL UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>ORL-11 · Cuerpos Extraños Ótico, Nasal y Faringoesofágico — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">ORL-11 · Imp 6</span>
+            <h1>Cuerpos Extraños Ótico, Nasal y Faringoesofágico (ORL)</h1>
+            <span class="pill pill-round tint-primary txt-primary">Dx Específico · Inicial y derivar</span>
+          </div>
+          <div class="subtitle">Manual ORL UC · Pila de botón (urgencia máxima) · Insecto vivo en CAE · Rinorrea fétida unilateral · Espina y esófago · EUNACOM v3</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Extracción / Urgencia</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Concepto de oro:</strong> Una <strong>pila de botón</strong> en nariz, CAE o esófago es una <strong>EMERGENCIA MÁXIMA</strong> por <span class="cloze">necrosis licuefactiva alcalina</span> en horas (EDA <span class="cloze">&lt;2 h</span> en esófago; extracción en seco inmediata en nariz/CAE). En un niño, <strong>rinorrea purulenta fétida unilateral</strong> = <span class="cloze">cuerpo extraño nasal</span> hasta demostrar lo contrario. En CAE: <strong>matar insecto vivo primero</strong> y <strong>NUNCA irrigar</strong> semillas higroscópicas, pilas ni tímpano perforado.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y claves de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Pila Botón Esofágica</div>
+            <div class="stat-val"><span class="cloze">EDA &lt;2 horas</span></div>
+            <div class="txt-xs txt-muted">Signo Rx: <span class="cloze">doble halo / escalón</span></div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Perforación Septal Pila</div>
+            <div class="stat-val"><span class="cloze">3–6 horas</span></div>
+            <div class="txt-xs txt-muted">NUNCA usar gotas salinas antes</div>
+          </div>
+          <div class="stat-tile tint-warning" style="border-color:var(--tint-warning-bd);">
+            <div class="txt-xs txt-warning fw-semi">Clínica CE Nasal Niño</div>
+            <div class="stat-val"><span class="cloze">Rinorrea fétida unilat.</span></div>
+            <div class="txt-xs txt-muted">Purulenta/sanguinolenta en 2–5a</div>
+          </div>
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs txt-primary fw-semi">Insecto Vivo en CAE</div>
+            <div class="stat-val"><span class="cloze">Inmovilizar primero</span></div>
+            <div class="txt-xs txt-muted"><span class="cloze">Aceite mineral</span> o lidocaína 2%</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">PROHIBIDO Irrigar CAE</div>
+            <div class="stat-val txt-error"><span class="cloze">Semilla · Pila · Perf. MT</span></div>
+            <div class="txt-xs txt-muted">Semilla se hincha; pila acelera daño</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">1ª Estrechez Esofágica</div>
+            <div class="stat-val txt-primary"><span class="cloze">Cricofaríngeo (C6)</span></div>
+            <div class="txt-xs txt-muted">~70–80% de impactaciones</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Espina de Pescado</div>
+            <div class="stat-val txt-warning"><span class="cloze">Amígdala / Base lengua</span></div>
+            <div class="txt-xs txt-muted">Polo sup. amígdala y valécula</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Sialorrea + No Traga</div>
+            <div class="stat-val txt-error"><span class="cloze">Obstrucción completa</span></div>
+            <div class="txt-xs txt-muted">Endoscopía urgente &lt;2–6 h</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (Urgencia / APS)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Descarta emergencia inmediata (vía aérea o pila de botón):</strong> Estridor/disnea → vía aérea; sospecha de <strong>pila de botón o imanes emparejados</strong> → extracción inmediata en seco (CAE/nariz) o <strong>EDA &lt;2 h</strong> (esófago).</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Define naturaleza del CE antes de tocarlo:</strong> En CAE: si es <strong>insecto vivo</strong> → ahogar con aceite mineral o lidocaína 2% primero; si es <strong>semilla/vegetal</strong> → extracción mecánica en seco (NUNCA agua).</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Usa el instrumental correcto (solo 1–2 intentos bajo visión directa):</strong> Objetos esféricos/lisos en CAE o nariz → <span class="cloze">gancho romo / asa / cureta</span> pasando por detrás (<strong>NO pinza lisa</strong> que los empuja hacia MT o coana/vía aérea!).</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>En CE faringoesofágico:</strong> Inspecciona orofaringe (amígdalas/base lengua) por espinas; si disfagia/sialorrea/moneda/pila → <span class="cloze">Rx cervical y tórax AP + lateral</span> (<span class="cloze">NUNCA trago baritado</span>).</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Revisa cavidades contralaterales y deriva sin traumatizar:</strong> Tras extraer, inspecciona MT/mucosa y <strong>ambas fosas nasales y oídos</strong>. Derivar a ORL si fracasa intento, niño poco colaborador o CE medial al istmo del CAE.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Irrigar con agua una semilla vegetal o una pila de botón en el CAE:</strong> La semilla absorbe agua, se hincha y queda enclavada en el istmo óseo; el agua con una pila dispara la necrosis alcalina y perfora la MT.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Usar pinza lisa (bayoneta/cocodrilo) en cuentas/bolitas redondas en nariz o CAE:</strong> Resbala y empuja el objeto hacia el tímpano (perforación) o hacia la coana/rinofaringe (<strong>aspiración bronquial letal</strong>).</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Confundir pila de botón con moneda en Rx o diferir EDA a "mañana":</strong> La pila botón produce necrosis transmural esofágica en &lt;2 h con riesgo de <strong>fístula aorto-esofágica mortal</strong>; buscar siempre el <strong>signo del doble halo</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Solicitar esofagograma con bario en CE esofágico:</strong> Recubre la mucosa impidiendo la visualización endoscópica y provoca <strong>mediastinitis química</strong> o neumonitis grave si hay perforación/aspiración.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología del Daño Tisular y Anatomía de Impactación</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Mecanismo de la Pila de Botón</div>
+            <ul>
+              <li>Al contactar mucosa húmeda (nariz, esófago, CAE con secreción), genera <span class="cloze">corriente eléctrica externa</span>.</li>
+              <li>La electrólisis del agua en el polo negativo produce <strong>iones hidróxido (OH⁻ / pH &gt;12)</strong> → <span class="cloze">necrosis licuefactiva</span> profunda (¡incluso pilas "gastadas" conservan voltaje suficiente!).</li>
+              <li>En esófago puede ulcerar a aorta o tráquea; en nariz perfora el <span class="cloze">cartílago septal</span> en 3–6 h (nariz en silla de montar).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Anatomía del CAE y Fosa Nasal</div>
+            <ul>
+              <li><strong>CAE:</strong> 1/3 externo cartilaginoso y 2/3 internos óseos separados por el <span class="cloze">istmo</span> (punto más estrecho y doloroso, piel delgada adherida al periostio).</li>
+              <li><strong>Fosa nasal:</strong> CE suele alojarse en el piso de la fosa (bajo cornete inferior) o anterior al cornete medio; la obstrucción prolongada produce edema, rinolito y sobreinfección fétida.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Estrecheces Fisiológicas Esofágicas</div>
+            <ul>
+              <li><strong>1ª (Más frecuente ~70–80%):</strong> <span class="cloze">Músculo cricofaríngeo / EES (C6)</span>.</li>
+              <li><strong>2ª:</strong> Impronta del <span class="cloze">arco aórtico</span> y bronquio fuente izquierdo (T4) (riesgo de <span class="cloze">fístula aorto-esofágica</span> con pilas/huesos!).</li>
+              <li><strong>3ª:</strong> <strong>Esfínter esofágico inferior / hiato (T10–11)</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Población de Riesgo y Factores que Modifican Conducta</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Población Pediátrica (Pico 2–5 años)</div>
+            <ul>
+              <li>Introducción autoinfligida de cuentas, legumbres, esponjas, juguetes, pilas de controles remotos y monedas.</li>
+              <li><strong>Regla clínica:</strong> Si encuentras 1 CE en nariz u oído, revisa SIEMPRE <span class="cloze">ambas fosas nasales y ambos oídos</span>.</li>
+              <li>En sospecha de maltrato o recurrencia en niños mayores, indagar trastorno conductual o entorno de riesgo.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Adultos (CE Esofágico y Ótico)</div>
+            <ul>
+              <li><strong>Impactación de bolo alimenticio (carne) en adulto:</strong> Obliga a descartar patología esofágica subyacente (<strong>esofagitis eosinofílica</strong> en jóvenes, estenosis péptica, anillo de Schatzki o <strong>cáncer esofágico</strong> en mayores).</li>
+              <li><strong>Prótesis dentales:</strong> Disminuyen sensibilidad palatina → deglución accidental de huesos/espinas o la propia prótesis.</li>
+              <li><strong>Insectos en CAE:</strong> Frecuente en adultos durmiendo al aire libre o zonas cálidas; cotonitos rotos al limpiarse oídos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Clínica y Estudio Diagnóstico por Localización</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sitio</th><th>Clínica Cardinal</th><th>Examen Clave</th><th>Hallazgo / Trampa Diagnóstica</th></tr></thead>
+            <tbody>
+              <tr><td><strong>CAE (Ótico)</strong></td><td>Plenitud, hipoacusia conducción, otalgia; zumbido/aleteo agudo si insecto vivo</td><td>Otoscopía directa (evaluar tipo de objeto, profundidad e integridad MT)</td><td>Si lleva días puede simular otitis externa con otorrea purulenta; jamás irrigar sin ver qué es</td></tr>
+              <tr><td><strong>Nasal</strong></td><td><strong>Rinorrea purulenta FÉTIDA UNILATERAL</strong> (± sangre), obstrucción unilateral</td><td>Rinoscopía anterior con buena luz (y vasoconstrictor tópico si no es pila)</td><td>Sinusitis unilateral en preescolar es rarísima: siempre asumir <strong>CE nasal</strong> primero; si pila → necrosis negra</td></tr>
+              <tr><td><strong>Orofaringe (Espina)</strong></td><td>Dolor punzante agudo <strong>unilateral bien localizado</strong> al tragar</td><td>Inspección con depresor + luz (polo sup. amígdala, pilar, base lengua) → <span class="cloze">nasofibroscopía</span></td><td>Las espinas de pescado son frecuentemente <strong>radiolúcidas</strong> (Rx normal NO las descarta!)</td></tr>
+              <tr><td><strong>Esófago</strong></td><td>Disfagia aguda, dolor retroesternal, <strong>sialorrea / incapacidad de tragar saliva</strong></td><td><strong>Rx cervical + tórax AP y lateral</strong> (radiopacos) → <strong>EDA</strong></td><td>Moneda esófago = <strong>de frente ("en face") en AP</strong> vs tráquea de perfil; pila = <span class="cloze">doble halo AP / escalón lateral</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Claves Radiológicas y Diagnósticos Diferenciales Trampa</div>
+        <ul>
+          <li><strong>Moneda vs Pila de botón en Rx:</strong> La pila de botón muestra un <span class="cloze">doble anillo concéntrico ("doble halo")</span> en proyección AP y un contorno con <span class="cloze">escalón ("step-off")</span> en la proyección lateral (el polo negativo más estrecho indica hacia dónde progresará la quemadura más grave!).</li>
+          <li><strong>Esófago vs Tráquea (moneda en Rx AP):</strong> Por la anatomía coronal del esófago y sagital de las cuerdas vocales, en esófago la moneda se ve <span class="cloze">redonda de frente en AP</span> (de perfil en lateral); en tráquea se ve <span class="cloze">de canto/perfil en AP</span>.</li>
+          <li><strong>Signos de perforación esofágica (emergencia quirúrgica):</strong> Fiebre, taquicardia, dolor torácico/cervical severo, <span class="cloze">enfisema subcutáneo cervical</span>, neumomediastino o derrame pleural → solicitar <strong>TAC de cuello y tórax con contraste</strong> (o contraste hidrosoluble, NUNCA bario).</li>
+          <li><strong>Diagnóstico diferencial en niño con descarga nasal fétida unilateral:</strong> Rinosinusitis unilateral, pólipo antrocoanal, atresia de coana unilateral o tumor/rabdomiosarcoma (descartar tras limpiar secreción).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Técnicas de Extracción Segura y Contraindicaciones Absolutas</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">CE Ótico (CAE)</div>
+            <ul>
+              <li><strong>Insecto vivo:</strong> Instilar primero <span class="cloze">aceite mineral o lidocaína 2%</span> (sin epinefrina) por 5–10 min para inmovilizar/matar (solo si MT intacta) → luego extraer.</li>
+              <li><strong>Inerte no higroscópico con MT intacta:</strong> Se puede irrigar con agua tibia a 37 °C O extraer con cureta/asa/gancho romo.</li>
+              <li><strong>Semillas / pilas / bordes cortantes / perf. MT:</strong> <strong>PROHIBIDO IRRIGAR</strong> → extracción mecánica en seco (pilas = urgencia inmediata!).</li>
+              <li><strong>Cuándo derivar a ORL (microscopio/sedación):</strong> Fracaso en 1–2 intentos, objeto medial al istmo/junto a MT, niño agitado, laceración/sangrado CAE o pila enclavada.</li>
+              <li><strong>Post-extracción:</strong> Si hubo erosión del CAE o edema → gotas óticas antibióticas (ciprofloxacino).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">CE Nasal</div>
+            <ul>
+              <li><strong>Pila de botón o imanes bilaterales:</strong> <strong>URGENCIA MÁXIMA</strong> → extracción inmediata en seco (<strong>NO usar gotas salinas</strong> porque aceleran hidrólisis alcalina!).</li>
+              <li><strong>Preparación (objetos NO pilas):</strong> Sentar erguido, buena inmovilización pediátrica y aplicar vasoconstrictor tópico (oximetazolina) para reducir edema.</li>
+              <li><strong>Técnica segura:</strong> Pasar <span class="cloze">gancho romo / asa / sonda Foley-Fogarty</span> por detrás del CE y traccionar hacia adelante; o <span class="cloze">"beso materno" (Mother's kiss)</span> en objetos lisos oclusivos no pilas.</li>
+              <li><strong>PROHIBIDO:</strong> Pinza lisa en objetos esféricos/duros (riesgo de empujar a rinofaringe → <strong>aspiración traqueobronquial</strong>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Tiempos Críticos en CE Faringoesofágico (Nivel Tx: Inicial y Derivar)</div>
+        <ul>
+          <li><strong>Espina de pescado visible en orofaringe:</strong> Extracción directa con pinza bajo buena luz; si no se ve y el paciente persiste con dolor punzante o odinofagia importante → derivar a ORL para <strong>nasofibroscopía</strong> (jamás indicar "tragar miga de pan", que puede enclavar más la espina y perforar!).</li>
+          <li><strong>Endoscopía Digestiva Alta (EDA) de EXTREMA URGENCIA (<span class="cloze">&lt;2 horas</span>):</strong>
+            <br>• <strong>Pila de botón en esófago</strong> (perla NASPGHAN/UC: en niño <strong>&gt;1 año</strong> con ingesta &lt;12 h, dar <span class="cloze">10 mL de miel c/10 min</span> hasta 6 dosis camino a urgencias neutraliza pH sin retrasar jamás la EDA; prohibida en &lt;1 año por botulismo!).
+            <br>• <strong>Obstrucción esofágica completa</strong> (sialorrea / no traga saliva → riesgo aspiración).
+            <br>• <strong>Objetos cortopunzantes</strong> (agujas, vidrios, prótesis con ganchos, huesos grandes) o múltiples imanes.</li>
+          <li><strong>EDA URGENTE (<span class="cloze">&lt;24 horas</span>):</strong> Monedas u objetos romos impactados en esófago sin sialorrea ni compromiso respiratorio; o bolo de carne sin obstrucción completa (si sialorrea → &lt;2–6 h).</li>
+          <li><strong>Objetos romos pequeños (&lt;2,5 cm) que ya pasaron al estómago:</strong> Observación ambulatoria y vigilar eliminación fecal en 1–2 semanas (salvo pila botón en niño &lt;5a o ≥2 cm o sintomática, o imanes múltiples → evaluación urgente).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Interactivo: Conducta y Contraindicaciones por Tipo de Cuerpo Extraño</div>
+        <div class="grid grid-2 txt-xs">
+          <div>
+            <label class="fw-semi" for="ceLoc">1. Localización anatómica:</label>
+            <select id="ceLoc">
+              <option value="cae">Conducto Auditivo Externo (Ótico)</option>
+              <option value="nasal">Fosa Nasal</option>
+              <option value="faringe">Orofaringe / Esófago</option>
+            </select>
+          </div>
+          <div>
+            <label class="fw-semi" for="ceObj">2. Tipo de cuerpo extraño / cuadro:</label>
+            <select id="ceObj">
+              <option value="pila">Pila de botón (o imanes emparejados)</option>
+              <option value="insecto">Insecto vivo</option>
+              <option value="semilla">Semilla / vegetal higroscópico (poroto, maíz)</option>
+              <option value="cuenta">Bolita / cuenta plástica lisa / moneda</option>
+              <option value="espina">Espina de pescado / objeto cortopunzante</option>
+            </select>
+          </div>
+        </div>
+        <div id="ceOut" class="box-tint tint-error stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste UC / NASPGHAN vs EUNACOM / Urgencia MINSAL</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tema Clínico</th><th class="only-uc">Enfoque Manual ORL UC / NASPGHAN</th><th class="only-eunacom">Criterio EUNACOM / Urgencia Chile</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Pila de botón en esófago</strong></td><td class="only-uc">EDA emergente <strong>&lt;2 horas</strong>; si &gt;1 año e ingesta &lt;12 h, 10 mL de miel c/10 min en traslado (o sucralfato) sin demorar pabellón; reevaluar necrosis vascular posterior.</td><td class="only-eunacom">Clave obligatoria: identificar <strong>doble halo</strong> en Rx y derivar para <strong>extracción endoscópica de extrema urgencia (&lt;2 h)</strong>; nunca esperar ni dar bario.</td></tr>
+              <tr><td><strong>Insecto vivo en CAE</strong></td><td class="only-uc">Inmovilizar primero con lidocaína 2% sin epinefrina (alivia además el dolor) o aceite mineral por 5–10 min (confirmando MT intacta), luego extraer bajo microscopio/otoscopio.</td><td class="only-eunacom">Paso 1 obligado en examen: <strong>matar/inmovilizar el insecto primero</strong> con aceite o lidocaína antes de intentar retirarlo (nunca intentar atraparlo vivo con pinzas).</td></tr>
+              <tr><td><strong>Irrigación ótica en CE vegetal</strong></td><td class="only-uc">Contraindicación absoluta en semillas, vegetales, pilas, espuma y perforación timpánica; derivación precoz a ORL si supera el istmo.</td><td class="only-eunacom">Trampa frecuente: ante poroto/lenteja/maíz en el oído, <strong>NUNCA lavar con agua</strong> (se hincha y enclava); extraer en seco con gancho romo o derivar.</td></tr>
+              <tr><td><strong>Técnica del "beso materno" en CE nasal</strong></td><td class="only-uc">Eficaz (~60% éxito) y segura como primer intento no invasivo en preescolares colaboradores con objeto liso oclusivo (NO pilas).</td><td class="only-eunacom">En EUNACOM priorizar diagnóstico ante <strong>rinorrea purulenta fétida unilateral</strong> y extracción con <strong>gancho romo/asa</strong> (evitar pinza lisa por riesgo de aspiración).</td></tr>
+              <tr><td><strong>Espina de pescado en faringe con Rx normal</strong></td><td class="only-uc">La Rx cervical tiene baja sensibilidad para espinas finas; ante dolor persistente el estándar es la <strong>nasofibroscopía ORL</strong> (o TAC si sospecha perforación).</td><td class="only-eunacom">Examinar primero amígdalas y base de lengua; si no se ve y sigue sintomático, <strong>derivar a ORL</strong> (prohibido indicar tragar miga de pan).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (ORL-11 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function updateCe() {
+      const loc = document.getElementById('ceLoc').value;
+      const obj = document.getElementById('ceObj').value;
+      const out = document.getElementById('ceOut');
+      let tone = 'tint-primary', title = '', body = '';
+
+      if (obj === 'pila') {
+        tone = 'tint-error';
+        if (loc === 'faringe') {
+          title = '🚨 PILA DE BOTÓN EN ESÓFAGO — EXTREMA URGENCIA (EDA <2 HORAS)';
+          body = 'Confirmar con Rx AP/lateral (<strong>doble halo / escalón</strong>). <strong>NO dar bario</strong> ni esperar ayuno. Derivar de inmediato a <strong>endoscopía &lt;2 h</strong> por riesgo de necrosis transmural y fístula aorto-esofágica mortal. En &gt;1 año con ingesta &lt;12 h puede darse 10 mL de miel c/10 min camino al pabellón sin retrasar jamás la EDA.';
+        } else if (loc === 'nasal') {
+          title = '🚨 PILA DE BOTÓN EN FOSA NASAL — EXTRACCIÓN INMEDIATA EN SECO';
+          body = 'Produce necrosis licuefactiva y <strong>perforación del tabique nasal en 3–6 horas</strong>. <strong>PROHIBIDO instilar gotas salinas o descongestionantes</strong> antes de extraer (aceleran electrólisis). Retirar de inmediato con gancho romo o derivar urgente a ORL; revisar integridad septal post-extracción.';
+        } else {
+          title = '🚨 PILA DE BOTÓN EN CAE — URGENCIA INMEDIATA EN SECO';
+          body = '<strong>PROHIBIDO irrigar o aplicar gotas óticas</strong> (el líquido acelera la quemadura alcalina → perforación timpánica, erosión osicular y parálisis facial). Extracción mecánica inmediata en seco o derivación urgente a ORL bajo microscopio.';
+        }
+      } else if (loc === 'cae') {
+        if (obj === 'insecto') {
+          tone = 'tint-warning';
+          title = '🪲 INSECTO VIVO EN CAE — Paso 1: Inmovilizar / Matar Primero';
+          body = 'Instilar <strong>aceite mineral (vaselina líquida) o lidocaína al 2% sin epinefrina</strong> (verificando MT sin perforación previa) por 5–10 min para matar e inmovilizar el insecto antes de extraerlo con pinza/irrigación suave. Nunca atrapar un insecto vivo en movimiento.';
+        } else if (obj === 'semilla') {
+          tone = 'tint-error';
+          title = '🌱 SEMILLA / VEGETAL EN CAE — PROHIBIDO IRRIGAR CON AGUA';
+          body = 'Los vegetales son higroscópicos: <strong>al contacto con agua se hinchan</strong> y quedan enclavados en el istmo óseo. Extraer <strong>en seco</strong> con gancho romo/cureta en 1–2 intentos bajo visión directa; si está profundo o el niño no coopera, derivar a ORL (microscopio).';
+        } else {
+          tone = 'tint-primary';
+          title = '👂 CUERPO EXTRAÑO INERTE EN CAE — Extracción Bajo Visión Directa';
+          body = 'En cuentas/bolitas lisas usar <strong>cureta/gancho romo</strong> sobrepasando el objeto (<strong>NO pinza lisa</strong> que lo empuje contra la MT); si es no higroscópico con MT íntegra puede irrigarse suavemente. Si es cortante (vidrio) o falla 1–2 intentos o está medial al istmo → derivar a ORL.';
+        }
+      } else if (loc === 'nasal') {
+        tone = 'tint-warning';
+        title = '👃 CUERPO EXTRAÑO NASAL — Gancho Romo / Beso Materno (NO Pinza Lisa)';
+        body = 'Aplicar vasoconstrictor tópico (oximetazolina), buena luz e inmovilización. Extraer pasando <strong>gancho romo, asa o sonda Fogarty</strong> por detrás del objeto (o técnica del <em>Mother&apos;s kiss</em> en objetos lisos oclusivos). <strong>NO usar pinza lisa</strong> (empuja hacia coana → riesgo de aspiración). Revisar ambas fosas y oídos.';
+      } else {
+        if (obj === 'espina') {
+          tone = 'tint-warning';
+          title = '🐟 ESPINA DE PESCADO / CORTOPUNZANTE — Visión Directa / Nasofibro / EDA';
+          body = 'Revisar <strong>polo superior de amígdala, base de lengua y valécula</strong>; si visible, retirar con pinza. Si no se ve y persiste dolor punzante → <strong>nasofibroscopía ORL</strong> (Rx normal no descarta espina). Si objeto cortopunzante en esófago o sialorrea → <strong>EDA extrema urgencia &lt;2 h</strong>. Prohibido tragar pan o usar bario.';
+        } else {
+          tone = 'tint-primary';
+          title = '🪙 CE ROMO / MONEDA EN ESÓFAGO — Rx AP/Lateral y Definir Plazo de EDA';
+          body = 'Realizar <strong>Rx cervical y tórax AP + lateral</strong> (en esófago la moneda se ve de frente en AP; confirmar que NO tenga doble halo de pila!). Si hay <strong>sialorrea / incapacidad de tragar saliva</strong> → EDA urgente (&lt;2–6 h). Sin obstrucción completa en esófago → EDA <strong>&lt;24 h</strong>. Si ya está en estómago y asintomático → observación.';
+        }
+      }
+      out.className = `box-tint ${tone} stack-sm txt-xs`;
+      out.innerHTML = `<div class="fw-bold txt-sm">${title}</div><div>${body}</div>`;
+    }
+    ['ceLoc', 'ceObj'].forEach(id => document.getElementById(id).addEventListener('change', updateCe));
+    updateCe();
+
+    const CASES = [
+      {
+        id: 1, tag: 'LAGUNA',
+        stem: 'Un niño de 3 años es traído a CESFAM por rinorrea purulenta espesa, verdosa y muy maloliente exclusivamente por la fosa nasal derecha desde hace 10 días, sin fiebre ni compromiso del estado general. Ha recibido amoxicilina por 7 días sin respuesta. ¿Cuál es el diagnóstico más probable y la conducta adecuada?',
+        options: [
+          'Sinusitis frontal derecha refractaria; cambiar a amoxicilina-ácido clavulánico por 14 días.',
+          'Rinitis alérgica asimétrica; iniciar mometasona intranasal y cetirizina.',
+          'Cuerpo extraño nasal derecho; realizar rinoscopía anterior para extracción con gancho romo/asa (o derivar a ORL) y examinar la otra fosa y ambos oídos.',
+          'Atresia de coana bilateral; solicitar TAC de urgencia.'
+        ],
+        correct: 2,
+        explain: 'Preescolar con rinorrea purulenta FÉTIDA UNILATERAL sin respuesta a antibióticos = cuerpo extraño nasal hasta demostrar lo contrario. Debe examinarse la fosa nasal con buena luz y retirar pasando un gancho romo/asa por detrás (evitando pinzas lisas que lo empujen a la vía aérea) y revisar la otra fosa y oídos.',
+        errEscenario: 'Preescolar de 3 anos con rinorrea purulenta fetida unilateral derecha de 10 dias refractaria a ATB',
+        errPerla: 'Nino con rinorrea purulenta fetida unilateral = cuerpo extrano nasal hasta demostrar lo contrario -> extraer con gancho romo/asa'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un hombre de 32 años llega a Urgencia muy angustiado tras sentir que un insecto entró en su oído derecho mientras acampaba hace 20 minutos; refiere intenso zumbido, dolor y sensación de movimiento en el conducto auditivo. A la otoscopía se observa un insecto vivo moviéndose cerca de la membrana timpánica aparentemente íntegra. ¿Cuál es la primera medida correcta?',
+        options: [
+          'Intentar atraparlo inmediatamente vivo con una pinza de cocodrilo.',
+          'Instilar primero aceite mineral (vaselina líquida) o lidocaína al 2% sin epinefrina en el CAE para inmovilizar/matar al insecto antes de extraerlo.',
+          'Indicar ciprofloxacino tópico y citar a policlínico de ORL en 48 horas.',
+          'Realizar un lavado de oídos a alta presión con agua helada.'
+        ],
+        correct: 1,
+        explain: 'Ante un insecto vivo en el CAE, el paso #1 obligatorio es inmovilizarlo/matarlo con aceite mineral o lidocaína 2% sin epinefrina antes de intentar retirarlo. Intentar tomarlo vivo con pinzas provoca dolor extremo y laceración del CAE o perforación timpánica.',
+        errEscenario: 'Adulto con insecto vivo moviendose en el conducto auditivo externo',
+        errPerla: 'Insecto vivo en CAE: 1o inmovilizar/matar con aceite mineral o lidocaina 2% (si MT intacta) antes de extraer'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Un niño de 4 años consulta porque hace 2 horas se introdujo un poroto seco (semilla vegetal) en el conducto auditivo externo izquierdo. A la otoscopía se visualiza la semilla impactada en el tercio medio del CAE, sin sangrado. ¿Qué procedimiento está ESTRICTAMENTE CONTRAINDICADO?',
+        options: [
+          'Extracción en seco con gancho romo o cureta bajo visión directa.',
+          'Derivación a ORL para extracción bajo microscopio si el niño no coopera.',
+          'Lavado de oídos / irrigación con agua tibia para expulsar la semilla.',
+          'Revisión del oído contralateral y ambas fosas nasales tras la extracción.'
+        ],
+        correct: 2,
+        explain: 'Las semillas y vegetales son materiales higroscópicos: al irrigar con agua absorben líquido, aumentan de volumen y se enclavan herméticamente en el istmo óseo del CAE, dificultando la extracción y favoreciendo otitis externa severa. También está prohibido irrigar pilas de botón o ante perforación timpánica.',
+        errEscenario: 'Nino con poroto seco (semilla vegetal) en conducto auditivo externo',
+        errPerla: 'PROHIBIDO irrigar con agua el CAE ante semillas/vegetales higroscopicos, pilas de boton o perforacion timpanica'
+      },
+      {
+        id: 4, tag: 'LAGUNA',
+        stem: 'Un lactante de 18 meses es traído a Urgencia por sialorrea profusa, rechazo alimentario súbito y llanto tras jugar cerca de un control remoto al que le falta la batería. La radiografía de cuello y tórax AP muestra un objeto metálico circular a nivel del esófago superior (C6) con un característico "doble halo concéntrico" (y signo del escalón en la lateral). ¿Cuál es la conducta prioritaria?',
+        options: [
+          'Solicitar un esofagograma con bario para confirmar si existe perforación antes de actuar.',
+          'Observar durante 24 horas y repetir la radiografía para ver si desciende espontáneamente al estómago.',
+          'Derivar de extrema urgencia para extracción endoscópica en menos de 2 horas (pila de botón esofágica).',
+          'Inducir el vómito con jarabe de ipecacuana en el box de urgencia.'
+        ],
+        correct: 2,
+        explain: 'El signo del doble halo en AP y escalón en lateral identifica una pila de botón impactada en la estrechez cricofaríngea. Genera necrosis licuefactiva alcalina transmural en menos de 2 horas con riesgo de fístula aorto-esofágica mortal: exige EDA de extrema urgencia <2 h (NUNCA bario ni inducción de vómito).',
+        errEscenario: 'Lactante con sialorrea y objeto en esofago superior con signo del doble halo en radiografia',
+        errPerla: 'Pila de boton en esofago (signo doble halo/escalon) -> endoscopia de EXTREMA URGENCIA <2 horas; prohibido bario'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Una niña de 3 años llega a Urgencia porque hace 45 minutos se introdujo una pila de botón pequeña en la fosa nasal izquierda. Se observa la pila metálica en el piso anterior de la fosa nasal con leve exudado oscuro. ¿Cuál es la indicación inmediata correcta?',
+        options: [
+          'Aplicar lavados nasales abundantes con suero fisiológico para arrastrar la pila hacia afuera.',
+          'Extraer la pila de inmediato en seco (sin gotas salinas) o derivar de urgencia inmediata a ORL por riesgo de perforación septal en horas.',
+          'Indicar amoxicilina oral y citar al policlínico de ORL al día siguiente en ayunas.',
+          'Intentar empujarla suavemente hacia la rinofaringe para que la degluta.'
+        ],
+        correct: 1,
+        explain: 'Una pila de botón en la fosa nasal produce quemadura eléctrica/alcalina y perforación del tabique nasal en 3 a 6 horas. Debe extraerse DE INMEDIATO en seco; está prohibido aplicar gotas salinas antes de retirarla porque el líquido acelera la electrólisis y la necrosis tisular.',
+        errEscenario: 'Nina con pila de boton en fosa nasal izquierda hace 45 minutos',
+        errPerla: 'Pila de boton nasal = urgencia maxima (perforacion septal en 3-6 h) -> extraccion inmediata EN SECO (NO gotas salinas)'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "ORL" --subtema "ORL-11 Cuerpos extranos otico nasal y faringoesofagico ORL" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio ORL-11" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "ORL-11";
+  var SHEET_TITLE = "Cuerpos extranos otico nasal y faringoesofagico ORL";
+  var SHEET_IMPACT = 6;
+  var SHEET_EXIG = "Especifico / Inicial y derivar / No";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

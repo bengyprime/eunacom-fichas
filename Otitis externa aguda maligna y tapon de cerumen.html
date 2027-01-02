@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="ORL-01" />
+  <meta name="eunacom-area" content="ORL" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="ORL" />
+  <meta name="eunacom-subtitle" content="Manual ORL UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>ORL-01 · Otitis Externa Aguda, Maligna, Otomicosis y Tapón de Cerumen — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .chk-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 640px) { .chk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .chk-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); cursor: pointer; font-size: 12.5px; }
+    .chk-item input { margin-top: 2px; accent-color: var(--primary); }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-error txt-error mono">ORL-01 · Imp 6</span>
+            <h1>Otitis Externa Aguda, Maligna, Otomicosis y Tapón de Cerumen</h1>
+            <span class="pill pill-round tint-primary txt-primary">Dx Específico · Tx Completo</span>
+          </div>
+          <div class="subtitle">OEA tópica (ciprofloxacino vs aminoglucósidos) · Otomicosis · Otitis externa necrotizante en diabético · Contraindicaciones de lavado ótico</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM/MINSAL</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor CAE</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-primary txt-xs">
+        <strong>Regla de oro ORL-01:</strong> La otitis externa aguda (OEA) no complicada se trata con <span class="cloze">gotas óticas tópicas</span> (NO antibióticos orales), eligiendo <span class="cloze">ciprofloxacino</span> ante cualquier duda de integridad timpánica. Si el paciente es un <span class="cloze">adulto mayor diabético</span> con otalgia nocturna desproporcionada y tejido de granulación en el piso del CAE, piensa de inmediato en <span class="cloze">otitis externa maligna (necrotizante)</span> por <em>Pseudomonas</em> y hospitaliza.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y Cortes Clave de Alto Rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Patógeno Principal OEA/OEM</div>
+            <div class="stat-val txt-primary"><span class="cloze">Pseudomonas</span></div>
+            <div class="txt-xs txt-muted">40–60% OEA; &gt;95% OEM (2° <em>S. aureus</em>)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Signo Pivote de OEA</div>
+            <div class="stat-val txt-warning"><span class="cloze">Signo del trago (+)</span></div>
+            <div class="txt-xs txt-muted">Dolor a presión del trago o tracción pabellón</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs txt-success fw-semi">Gotas Seguras si Perforación</div>
+            <div class="stat-val"><span class="cloze">Ciprofloxacino 0,3%</span></div>
+            <div class="txt-xs txt-muted">NO ototóxico (prohibir aminoglucósidos)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Duración ATB Tópico OEA</div>
+            <div class="stat-val txt-primary"><span class="cloze">7–10 días</span></div>
+            <div class="txt-xs txt-muted">3–4 gotas c/8–12 h + analgesia + oído seco</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Síntoma Pivote Otomicosis</div>
+            <div class="stat-val txt-warning"><span class="cloze">Prurito intenso</span></div>
+            <div class="txt-xs txt-muted"><em>Aspergillus</em> (negro) / <em>Candida</em> (blanco)</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Par Craneal más Afectado OEM</div>
+            <div class="stat-val"><span class="cloze">VII par (Facial)</span></div>
+            <div class="txt-xs txt-muted">Luego IX, X, XI (foramen yugular) y XII</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Duración ATB EV en OEM</div>
+            <div class="stat-val"><span class="cloze">6–8 semanas</span></div>
+            <div class="txt-xs txt-muted">Antipseudomónico + TAC/RM + biopsia</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Temperatura Lavado Ótico</div>
+            <div class="stat-val txt-success"><span class="cloze">37 °C (tibia)</span></div>
+            <div class="txt-xs txt-muted">Evita reflejo calórico (vértigo/náuseas)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (APS / Urgencia)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Filtra riesgo de OEM primero:</strong> ¿Adulto mayor diabético/inmunosuprimido con otalgia nocturna severa, granulación en piso CAE o parálisis facial? → <span class="cloze">Hospitalizar + ATB EV antipseudomónico + TAC/RM</span>.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Evalúa trago, pabellón y otoscopía bilateral:</strong> Signo del trago (+) + edema CAE = OEA. Prurito dominante + hifas/esporas = <span class="cloze">otomicosis</span>. Masa pardo-amarillenta indolora con hipoacusia = tapón de cerumen.</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Verifica integridad de la membrana timpánica:</strong> Si no ves el tímpano o existe perforación/tubo de ventilación, usa SOLO <span class="cloze">quinolonas tópicas</span> (ciprofloxacino) y descarta totalmente aminoglucósidos y lavado ótico.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Trata localmente según etiología:</strong> OEA → gotas ATB ± corticoide + analgesia (sin ATB oral). Otomicosis → <span class="cloze">aseo bajo visión + clotrimazol 1%</span>. Cerumen sin CI → ablandar 3–5 d + lavado tibio 37 °C.</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Recontrola a las 48–72 h:</strong> Si no mejora en OEA, sospecha edema obstructivo (requiere <span class="cloze">mecha ótica</span>), sobreinfección micótica, OEM incipiente o cuerpo extraño retenido.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar en EUNACOM")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Otalgia nocturna en diabético + tejido de granulación piso CAE:</strong> Es <span class="cloze">otitis externa maligna (osteomielitis base de cráneo)</span> hasta demostrar lo contrario. Nunca manejar solo con gotas ambulatorias.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Gotas con neomicina/gentamicina/polimixina ante perforación timpánica:</strong> <span class="cloze">Ototoxicidad cocleovestibular</span> irreversible. Si el tímpano no es visible o está perforado, usar ciprofloxacino 0,3%.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Contraindicaciones absolutas de lavado ótico:</strong> <span class="cloze">Perforación timpánica</span>, cirugía otológica previa, colesteatoma, tubo de ventilación, otitis activa o cuerpo extraño higroscópico/pila botón.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Toda lesión granulomatosa crónica del CAE requiere biopsia:</strong> El <span class="cloze">carcinoma escamoso del CAE</span> simula exactamente una OEM refractaria.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Fisiopatología del Conducto Auditivo Externo (CAE)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Barrera Protectora Normal y Mecanismo de OEA</div>
+            <ul>
+              <li>El CAE mide ~2,5 cm (1/3 externo cartilaginoso con pelos y glándulas ceruminosas/sebáceas; 2/3 internos óseos sin anexos).</li>
+              <li>El cerumen mantiene un <span class="cloze">pH ácido (4–5)</span> con lisozima y ácidos grasos bactericidas, y se elimina solo por <span class="cloze">migración epitelial lateral</span>.</li>
+              <li>La humedad persistente (piscinas) y el microtrauma por cotonitos alcalinizan el pH y rompen la barrera cutánea → proliferación de <em>Pseudomonas</em> y <em>S. aureus</em>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Invasión en Otitis Externa Maligna (OEM)</div>
+            <ul>
+              <li>La infección atraviesa las <span class="cloze">fisuras de Santorini</span> (en el piso cartilaginoso) y la unión osteocartilaginosa hacia tejidos blandos profundos.</li>
+              <li>La microangiopatía diabética y la disfunción neutrofílica impiden contener la necrosis → progresa a <span class="cloze">osteomielitis del hueso temporal</span> y base de cráneo.</li>
+              <li>Al alcanzar el foramen estilomastoideo comprime el <span class="cloze">nervio facial (VII)</span>; luego compromete foramen yugular (IX–XI) y seno sigmoideo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo — Separación Operativa</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="fw-bold txt-error">FR que Cambian Conducta Inmediata (Umbral de Urgencia)</div>
+            <ul>
+              <li><strong>Diabetes mellitus mal controlada (especialmente &gt;65 años):</strong> Eleva drásticamente riesgo de <span class="cloze">otitis externa maligna</span>; exige otoscopía minuciosa, control estricto y umbral bajo de hospitalización.</li>
+              <li><strong>Inmunosupresión (VIH avanzado, quimioterapia, corticoides crónicos):</strong> Riesgo de OEM bacteriana o micótica invasiva (<em>Aspergillus</em>).</li>
+              <li><strong>Perforación timpánica / collera / cirugía otológica previa:</strong> Prohibe aminoglucósidos tópicos y <span class="cloze">prohibe el lavado ótico</span>.</li>
+              <li><strong>Radioterapia previa de cabeza y cuello:</strong> Predispone a osteorradionecrosis del CAE e infección necrotizante.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">FR que Orientan Etiología / Vigilancia</div>
+            <ul>
+              <li><strong>Natación frecuente / clima cálido-húmedo:</strong> "Oído del nadador" por <em>Pseudomonas aeruginosa</em>.</li>
+              <li><strong>Uso de cotonitos, horquillas o audífonos/tapones oclusivos:</strong> Microtrauma epitelial e impactación de tapón de cerumen.</li>
+              <li><strong>Uso prolongado de gotas antibióticas o corticoides óticos:</strong> Destruye flora protectora y gatilla <span class="cloze">otomicosis secundaria</span>.</li>
+              <li><strong>Dermatitis seborreica, eccema o psoriasis del CAE:</strong> Prurito crónico y OEA recurrente.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tabla Maestra de Diferenciación de Patología del CAE</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Entidad</th><th>Agente / Mecanismo</th><th>Clínica Pivote</th><th>Hallazgo Otoscópico Clave</th></tr></thead>
+            <tbody>
+              <tr><td><strong>OEA Difusa</strong></td><td><em>P. aeruginosa</em> (1°), <em>S. aureus</em></td><td>Otalgia intensa rápida, <span class="cloze">signo del trago (+)</span>, plenitud, hipoacusia leve.</td><td>CAE edematoso, eritematoso, detritus/otorrea escasa; MT normal si se logra ver.</td></tr>
+              <tr><td><strong>OEA Localizada (Forúnculo)</strong></td><td><em>S. aureus</em> (folículo piloso 1/3 externo)</td><td>Otalgia localizada muy intensa, empeora al masticar o mover pabellón.</td><td>Nódulo eritematoso/pustuloso fluctuante en <strong>tercio externo</strong> del CAE; resto normal.</td></tr>
+              <tr><td><strong>Otomicosis</strong></td><td><em>Aspergillus niger</em>, <em>Candida albicans</em></td><td><span class="cloze">Prurito ótico intenso</span> (&gt;dolor), sensación de oído tapado, no cede con gotas ATB.</td><td>Hifas/masas algodonosas blancas (<em>Candida</em>) o puntos <span class="cloze">negros/grises</span> ("papel mojado", <em>Aspergillus</em>).</td></tr>
+              <tr><td><strong>Otitis Externa Maligna</strong></td><td><em>P. aeruginosa</em> (&gt;95%) en adulto mayor DM</td><td><span class="cloze">Otalgia nocturna desproporcionada</span>, refractaria a gotas, parálisis VII par.</td><td><span class="cloze">Tejido de granulación en piso CAE</span> (unión osteocartilaginosa) + otorrea purulenta.</td></tr>
+              <tr><td><strong>Tapón de Cerumen</strong></td><td>Impactación por cotonitos o CAE estrecho</td><td><span class="cloze">Hipoacusia de conducción</span> súbita tras ducha, plenitud, autofonía; sin dolor.</td><td>Masa café-amarillenta o negra que ocluye lumen; Weber al lado enfermo, Rinne (-).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Diagnóstico Diferencial Crítico y Presentaciones Trampa</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Diferenciales Clave en EUNACOM</div>
+            <ul>
+              <li><strong>OEA vs Otitis Media Aguda (OMA):</strong> En OEA el <span class="cloze">signo del trago es (+)</span> y el CAE está edematoso; en OMA el CAE es normal y la MT está <span class="cloze">abombada e inmóvil</span>.</li>
+              <li><strong>OEM vs Carcinoma Escamoso del CAE:</strong> Clínica e imagen idénticas (dolor, granulación, erosión ósea) → <strong>biopsia obligatoria</strong> en toda OEM.</li>
+              <li><strong>Herpes Zóster Ótico (Ramsay Hunt):</strong> Otalgia intensa + <span class="cloze">vesículas en concha/CAE</span> + parálisis facial (buscar siempre vesículas antes de diagnosticar OEA!).</li>
+              <li><strong>Pericondritis auricular:</strong> Pabellón rojo, edematoso y doloroso que <strong>respeta el lóbulo</strong> (sin cartílago); cubrir <em>Pseudomonas</em> (ciprofloxacino).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Estudio Diagnóstico (1ª y 2ª Línea)</div>
+            <ul>
+              <li><strong>OEA no complicada y tapón cerumen:</strong> Diagnóstico <strong>100% clínico</strong>. <span class="cloze">NO tomar cultivo ótico</span> ni imágenes de rutina.</li>
+              <li><strong>Sospecha OEM (hospitalizado):</strong> Hemograma, glicemia/HbA1c, función renal, <span class="cloze">VHS y PCR</span> (muy útiles para seguimiento de respuesta), cultivo profundo antes de ATB y <strong>biopsia del tejido de granulación</strong>.</li>
+              <li><strong>Imágenes en OEM:</strong> <span class="cloze">TAC de peñasco con contraste</span> (evalúa erosión cortical ósea) + <span class="cloze">RM cerebral/base cráneo</span> (extensión medular, partes blandas y pares craneales).</li>
+              <li><strong>Qué NO sirve:</strong> La radiografía simple de mastoides NO descarta OEM ni osteomielitis.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Tratamiento Calibrado (Nivel_Tx: Completo en OEA/Otomicosis/Cerumen · Inicial + Hospitalizar en OEM)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">OEA No Complicada y Otomicosis (APS)</div>
+            <ul>
+              <li><strong>OEA 1ª línea (tímpano íntegro):</strong> <span class="cloze">Ciprofloxacino 0,3% ± dexametasona</span> (3–4 gotas c/12 h × 7–10 d) o neomicina-polimixina B-hidrocortisona (3–4 gotas c/8 h × 7–10 d).</li>
+              <li><strong>OEA con perforación o MT no visible:</strong> EXCLUSIVAMENTE <span class="cloze">ciprofloxacino 0,3%</span> (o ofloxacino).</li>
+              <li><strong>Edema severo que impide paso de gotas:</strong> Colocar <span class="cloze">mecha ótica</span> (gasa/Pope) por 48–72 h para vehiculizar el colirio.</li>
+              <li><strong>Analgesia + cuidados:</strong> Paracetamol/AINE horario (el dolor es intenso primeras 48 h) + evitar agua/piscina/cotonitos. <span class="cloze">NO dar ATB orales</span> salvo celulitis de pabellón, DM/inmunosupresión o extensión extraconducto.</li>
+              <li><strong>Otomicosis:</strong> 1° <span class="cloze">aseo/aspiración mecánica</span> del detritus micótico; 2° <span class="cloze">clotrimazol 1% gotas</span> (3–4 gotas c/12 h × 14–21 d) + acidificación/oído seco.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Otitis Externa Maligna (Urgencia Hospitalaria)</div>
+            <ul>
+              <li><strong>Hospitalización inmediata</strong> + interconsulta urgente ORL e Infectología.</li>
+              <li><strong>ATB EV antipseudomónico precoz (6–8 sem):</strong> <span class="cloze">Ciprofloxacino 400 mg c/8–12 h EV</span> (o 750 mg c/12 h VO tras estabilización si sensible) o <span class="cloze">piperacilina-tazobactam / cefepime / ceftazidima</span> EV (preferir betalactámico EV inicial si alta resistencia a quinolonas o gravedad).</li>
+              <li><strong>Control metabólico estricto:</strong> Insulina/manejo de hiperglicemia (factor clave de curación).</li>
+              <li><strong>Aseo local + biopsia:</strong> Desbridamiento conservador de granulación; cirugía extensa solo si secuestro óseo o absceso.</li>
+              <li><strong>Seguimiento respuesta:</strong> Descenso de <span class="cloze">VHS/PCR</span> y resolución del dolor (la erosión en TAC tarda meses en remineralizar).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Protocolo Seguro de Lavado Ótico (Tapón de Cerumen)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Técnica Correcta Paso a Paso</div>
+            <ol>
+              <li>Confirmar ausencia de contraindicaciones en anamnesis y otoscopía previa.</li>
+              <li>Si tapón duro/impactado: ablandar 3–5 días con <span class="cloze">glicerina o peróxido de carbamida</span> (3 gotas c/8–12 h).</li>
+              <li>Usar agua o SF tibio a <span class="cloze">37 °C</span> (evita vértigo calórico).</li>
+              <li>Traccionar pabellón hacia <span class="cloze">arriba y atrás</span> (adulto) y dirigir chorro suavemente hacia pared <strong>posterosuperior</strong> del CAE (nunca directo al tímpano).</li>
+              <li>Re-inspeccionar MT tras lavado para confirmar indemnidad y retirar restos.</li>
+            </ol>
+          </div>
+          <div class="box-tint tint-error stack-sm">
+            <div class="fw-bold txt-error">❌ Contraindicaciones Absolutas de Lavado Ótico</div>
+            <ul>
+              <li><span class="cloze">Perforación timpánica</span> actual o antecedente conocido.</li>
+              <li><span class="cloze">Tubo de ventilación (collera)</span> o cirugía otológica previa / colesteatoma.</li>
+              <li><strong>Otitis externa o media aguda activa</strong> (riesgo perforación/diseminación).</li>
+              <li><strong>Cuerpo extraño higroscópico</strong> (semilla/poroto se hincha) o <strong>pila de botón</strong> (acelera necrosis).</li>
+              <li>Paciente con <strong>oído único funcionante</strong> o vértigo severo en lavado previo → derivar a extracción instrumental/aspiración ORL.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">3. Seguimiento, Prevención y Complicaciones (Nivel_Seg: Completo)</div>
+        <ul>
+          <li><strong>Control OEA:</strong> Mejoría clínica esperable en <span class="cloze">48–72 h</span>; si persiste dolor intenso o fiebre → reevaluar (mecha ótica, otomicosis, OEM o OMA oculta).</li>
+          <li><strong>Prevención:</strong> Secar suavemente entrada del oído tras ducha/piscina, prohibir cotonitos/objetos en CAE; en nadadores con OEA recurrente usar gotas acidificantes (<span class="cloze">alcohol boricado / ácido acético 2%</span>) post-inmersión si tímpano íntegro.</li>
+          <li><strong>Complicaciones:</strong> Estenosis del CAE, pericondritis, celulitis periauricular, ototoxicidad iatrogénica, perforación timpánica por lavado, y en OEM: <span class="cloze">parálisis facial permanente, meningitis, absceso cerebral y trombosis del seno sigmoideo</span> (mortalidad histórica 10–20%).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Clínico de Patología del CAE (Triaje OEM, Gotas y Lavado Ótico)</div>
+        <div class="txt-xs txt-muted">Marca las banderas rojas o contraindicaciones presentes para recibir la conducta terapéutica segura:</div>
+        <div class="chk-grid" id="caeChecks">
+          <label class="chk-item"><input type="checkbox" value="oem_dm" /><span><strong>Adulto mayor diabético o inmunosuprimido</strong> con otalgia nocturna desproporcionada</span></label>
+          <label class="chk-item"><input type="checkbox" value="oem_gran" /><span><strong>Tejido de granulación en piso del CAE</strong> (unión osteocartilaginosa)</span></label>
+          <label class="chk-item"><input type="checkbox" value="oem_vii" /><span><strong>Parálisis facial (VII)</strong> u otro compromiso de pares craneales (IX–XII)</span></label>
+          <label class="chk-item"><input type="checkbox" value="perf" /><span><strong>Perforación timpánica</strong> (confirmada o tímpano no visible por edema), collera o cirugía otológica</span></label>
+          <label class="chk-item"><input type="checkbox" value="vesic" /><span><strong>Vesículas en concha auricular o CAE</strong> (sospecha Ramsay Hunt)</span></label>
+          <label class="chk-item"><input type="checkbox" value="ce_pila" /><span><strong>Cuerpo extraño vegetal (semilla) o pila de botón</strong> en CAE</span></label>
+        </div>
+        <div class="txt-xs">
+          <label class="fw-semi" for="caePattern">Escenario clínico principal (si no hay alarma de OEM/Ramsay Hunt):</label>
+          <select id="caePattern">
+            <option value="oea_intact">OEA aguda con signo del trago (+) y membrana timpánica íntegra</option>
+            <option value="oea_edema">OEA aguda con edema severo del CAE (no se ve el tímpano)</option>
+            <option value="otomicosis">Prurito ótico intenso + detritus algodonoso blanco o puntos negros</option>
+            <option value="cerumen">Tapón de cerumen obstructivo indoloro con hipoacusia de conducción</option>
+            <option value="forunculo">Forúnculo localizado fluctuante en tercio externo del CAE</option>
+          </select>
+        </div>
+        <div id="decisorOut" class="box-tint tint-success stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste Clínico: Manual ORL UC vs Criterio EUNACOM / MINSAL</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Escenario Clínico</th><th class="only-uc">Enfoque Manual ORL UC</th><th class="only-eunacom">Regla EUNACOM / APS MINSAL</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Elección de gotas en OEA sin ver el tímpano</strong></td><td class="only-uc">Preferir siempre fluoroquinolona tópica (ciprofloxacino 0,3% ± dexametasona) por ausencia de ototoxicidad y espectro antipseudomónico.</td><td class="only-eunacom"><strong>Trampa clásica:</strong> si hay perforación timpánica o no se logra ver la MT, está <strong>prohibido</strong> indicar neomicina/gentamicina/polimixina; usar ciprofloxacino tópico.</td></tr>
+              <tr><td><strong>Antibióticos orales en OEA simple</strong></td><td class="only-uc">No aportan beneficio frente al tratamiento tópico (la concentración local de gotas supera &gt;100× la CIM) y aumentan resistencia.</td><td class="only-eunacom"><strong>NO indicar amoxicilina ni ciprofloxacino VO</strong> en OEA no complicada. Reservar ATB sistémico para celulitis de pabellón, DM/inmunosupresión o OEM.</td></tr>
+              <tr><td><strong>Otitis externa maligna: estudio de imagen y biopsia</strong></td><td class="only-uc">Complementar TAC de peñasco (hueso) con RM (partes blandas/base cráneo) y realizar biopsia de granulación en todos los casos.</td><td class="only-eunacom">Conducta prioritaria en examen: <strong>hospitalizar + ATB EV antipseudomónico + TAC/RM + biopsia</strong> para descartar carcinoma escamoso del CAE.</td></tr>
+              <tr><td><strong>Tratamiento de otomicosis</strong></td><td class="only-uc">El paso más determinante es el aseo/aspiración bajo microscopio antes de instilar antifúngico tópico (clotrimazol 1% × 2–3 sem).</td><td class="only-eunacom">Frente a prurito refractario a gotas ATB con esporas negras/algodonosas: <strong>suspender ATB, realizar aseo suave e indicar clotrimazol tópico</strong>.</td></tr>
+              <tr><td><strong>Lavado ótico en tapón de cerumen</strong></td><td class="only-uc">Ideal ablandar 3–5 días con glicerina/peróxido y lavar a 37 °C hacia techo/pared posterior; derivar a aspiración microscópica ante cualquier CI.</td><td class="only-eunacom">Pregunta infaltable: <strong>NUNCA irrigar</strong> si perforación timpánica, collera, cirugía previa, otitis activa o semilla/pila botón.</td></tr>
+              <tr><td><strong>Otitis externa en diabético bien controlado sin granulación</strong></td><td class="only-uc">Manejo tópico intensivo + control precoz en 48 h; si no mejora o aparece dolor nocturno/granulación, escalar a estudio de OEM.</td><td class="only-eunacom">Alta vigilancia: todo diabético con OEA requiere seguimiento estricto y <strong>derivación inmediata ante dolor nocturno, granulación o falla a 48–72 h</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (ORL-01 · Imp 6)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    const CAE_MAP = {
+      oea_intact: { cls: 'tint-success', title: '🟢 OEA NO COMPLICADA (MT íntegra) — Manejo Completo APS', body: 'Indicar gotas tópicas de ciprofloxacino 0,3% ± dexametasona (o neomicina-polimixina-hidrocortisona) 3–4 gotas c/8–12 h × 7–10 días + analgesia VO + oídos secos. NO dar antibióticos orales. Control en 48–72 h si no mejora.' },
+      oea_edema: { cls: 'tint-warning', title: '🟡 OEA CON EDEMA SEVERO DEL CAE (MT no visible)', body: 'Asumir posible perforación oculta: usar SOLO ciprofloxacino 0,3% ± dexametasona (PROHIBIDOS aminoglucósidos). Colocar mecha ótica por 48–72 h para facilitar llegada de gotas + analgesia VO + control precoz.' },
+      otomicosis: { cls: 'tint-primary', title: '🔵 OTOMICOSIS — Aseo + Antifúngico Tópico', body: 'Suspender gotas antibióticas. Realizar aseo/aspiración mecánica suave bajo visión directa e iniciar clotrimazol 1% solución ótica 3–4 gotas c/12 h × 14–21 días. Mantener oído estrictamente seco.' },
+      cerumen: { cls: 'tint-success', title: '🟢 TAPÓN DE CERUMEN SIN CONTRAINDICACIONES — Lavado Ótico Seguro', body: 'Si tapón firme, ablandar 3–5 días con glicerina o peróxido de carbamida. Realizar lavado con agua tibia a 37 °C traccionando pabellón hacia arriba y atrás, chorro hacia pared posterosuperior. Verificar MT íntegra al finalizar.' },
+      forunculo: { cls: 'tint-warning', title: '🟡 OEA LOCALIZADA (FORÚNCULO) — Manejo Anti-Estafilocócico', body: 'Calor local húmedo + analgesia VO. Si celulitis extensa o fiebre: cloxacilina o cefadroxilo VO. Drenaje suave solo si existe punto fluctuante evidente.' }
+    };
+
+    function updateDecisor() {
+      const checked = Array.from(document.querySelectorAll('#caeChecks input:checked')).map(i => i.value);
+      const out = document.getElementById('decisorOut');
+      const pat = document.getElementById('caePattern').value;
+      if (checked.includes('oem_dm') || checked.includes('oem_gran') || checked.includes('oem_vii')) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 URGENCIA HOSPITALARIA: SOSPECHA OTITIS EXTERNA MALIGNA (NECROTIZANTE)</div><div><strong>Conducta inmediata:</strong> Hospitalizar + cultivo profundo y <strong>biopsia de tejido de granulación</strong> (descartar carcinoma escamoso) + iniciar <strong>ATB EV antipseudomónico</strong> (ciprofloxacino EV o piperacilina-tazobactam/cefepime) por 6–8 semanas + <strong>TAC de peñasco con contraste y RM</strong> + control metabólico estricto + VHS/PCR seriadas.</div>';
+        return;
+      }
+      if (checked.includes('vesic')) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🔴 ALERTA: SOSPECHA HERPES ZÓSTER ÓTICO / SÍNDROME DE RAMSAY HUNT</div><div>Evaluar función de VII y VIII par. Iniciar <strong>valaciclovir 1 g c/8 h</strong> (o aciclovir 800 mg 5×/d) × 7–10 d + <strong>prednisona 1 mg/kg/d</strong> si hay parálisis facial, analgesia y protección ocular (ver ficha ORL-05).</div>';
+        return;
+      }
+      if (checked.includes('ce_pila')) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 PROHIBIDO IRRIGAR: CUERPO EXTRAÑO HIGROSCÓPICO O PILA DE BOTÓN</div><div><strong>NO realizar lavado ótico.</strong> Si es pila de botón = <strong>emergencia ORL inmediata</strong> por necrosis licuefactiva y perforación timpánica/facial. Derivar urgente para extracción instrumental bajo microscopio.</div>';
+        return;
+      }
+      if (checked.includes('perf')) {
+        const extra = pat === 'cerumen'
+          ? '<strong>PROHIBIDO realizar lavado ótico.</strong> Derivar a ORL para extracción instrumental o aspiración bajo microscopio.'
+          : '<strong>PROHIBIDOS aminoglucósidos (neomicina/gentamicina/polimixina) y lavado ótico.</strong> Si es OEA, usar exclusivamente <strong>ciprofloxacino 0,3% gotas</strong> (no ototóxico).';
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = `<div class="fw-bold txt-sm">🔴 CONTRAINDICACIÓN DE LAVADO Y AMINOGLUCÓSIDOS (MT perforada / collera / Qx previa)</div><div>${extra}</div>`;
+        return;
+      }
+      const s = CAE_MAP[pat];
+      out.className = `box-tint ${s.cls} stack-sm txt-xs`;
+      out.innerHTML = `<div class="fw-bold txt-sm">${s.title}</div><div>${s.body}</div>`;
+    }
+    document.querySelectorAll('#caeChecks input').forEach(cb => cb.addEventListener('change', updateDecisor));
+    document.getElementById('caePattern').addEventListener('change', updateDecisor);
+    updateDecisor();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CONFUNDI_DX',
+        stem: 'Un hombre de 74 años con diabetes mellitus tipo 2 mal controlada (HbA1c 10,4%) consulta en urgencia por otalgia derecha intensa de predominio nocturno de 3 semanas de evolución, refractaria a gotas óticas de neomicina. En las últimas 48 horas nota asimetría facial derecha con imposibilidad de cerrar el ojo. A la otoscopía destaca otorrea purulenta y tejido de granulación rojo en el piso del conducto auditivo externo. ¿Cuál es el diagnóstico más probable y la conducta inmediata?',
+        options: [
+          'Otitis externa difusa refractaria; cambiar a clotrimazol tópico y controlar en 7 días.',
+          'Otitis media aguda supurada; iniciar amoxicilina-ácido clavulánico vía oral ambulatoria.',
+          'Otitis externa maligna (necrotizante) por Pseudomonas aeruginosa; hospitalizar, tomar biopsia/cultivo, solicitar TAC/RM de peñasco e iniciar antibióticos EV antipseudomónicos.',
+          'Parálisis de Bell asociada a tapón de cerumen; indicar prednisona oral y lavado ótico.'
+        ],
+        correct: 2,
+        explain: 'Adulto mayor diabético + otalgia nocturna desproporcionada refractaria + tejido de granulación en el piso del CAE + parálisis facial VII es el cuadro patognomónico de otitis externa maligna (osteomielitis de base de cráneo) por Pseudomonas aeruginosa. Exige hospitalización, ATB EV antipseudomónico prolongado (6–8 sem), TAC/RM y biopsia para descartar carcinoma escamoso.',
+        errEscenario: 'Adulto mayor DM con otalgia nocturna tejido granulacion piso CAE y paralisis VII',
+        errPerla: 'OEM en diabetico = hospitalizar + ATB EV antipseudomonico (6-8 sem) + TAC/RM + biopsia (descartar ca CAE)'
+      },
+      {
+        id: 2, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Una mujer de 28 años, nadadora habitual, consulta en CESFAM por otalgia izquierda intensa de 24 horas y sensación de oído tapado. Refiere antecedente de perforación timpánica crónica seca conocida desde la infancia. Al examen presenta signo del trago marcadamente positivo, edema del CAE y escasa secreción seropurulenta. ¿Cuál es el tratamiento más seguro y adecuado?',
+        options: [
+          'Gotas óticas de neomicina + polimixina B + hidrocortisona c/8 horas por 7 días.',
+          'Amoxicilina 500 mg cada 8 horas vía oral por 7 días sin gotas óticas.',
+          'Gotas óticas de ciprofloxacino 0,3% (± dexametasona) c/12 horas por 7–10 días, analgesia oral y mantener oído seco.',
+          'Lavado ótico con agua tibia a 37 °C seguido de alcohol boricado.'
+        ],
+        correct: 2,
+        explain: 'Es una otitis externa aguda en una paciente con perforación timpánica conocida. Los aminoglucósidos tópicos (neomicina, gentamicina) y el alcohol están contraindicados por ototoxicidad a través de la perforación, y el lavado está prohibido. El tratamiento de elección es ciprofloxacino tópico (no ototóxico y activo frente a Pseudomonas).',
+        errEscenario: 'Nadadora con OEA signo trago positivo y perforacion timpanica cronica conocida',
+        errPerla: 'OEA con perforacion timpanica o MT no visible = usar ciprofloxacino topico; PROHIBIDOS aminoglucosidos por ototoxicidad'
+      },
+      {
+        id: 3, tag: 'LAGUNA',
+        stem: 'Un hombre de 41 años recibió gotas de ciprofloxacino-hidrocortisona durante 15 días por una otitis externa. Reconsulta porque el dolor cedió casi por completo, pero ahora presenta prurito ótico muy intenso, plenitud auditiva y secreción espesa. A la otoscopía se observan masas blanquecinas húmedas con abundantes puntos negruzcos en la pared del conducto. ¿Cuál es el diagnóstico y manejo de elección?',
+        options: [
+          'Persistencia de Pseudomonas resistente; iniciar piperacilina-tazobactam EV.',
+          'Otomicosis por Aspergillus niger; suspender antibióticos tópicos, realizar aseo mecánico bajo visión directa e iniciar clotrimazol 1% gotas óticas.',
+          'Colesteatoma atical; derivar de urgencia a mastoidectomía.',
+          'Tapón de cerumen blando; indicar glicerina y lavado ótico en 5 días.'
+        ],
+        correct: 1,
+        explain: 'El antecedente de gotas antibióticas/corticoides prolongadas + prurito ótico dominante + detritus húmedo con esporas negras ("papel de diario mojado") es clásico de otomicosis por Aspergillus niger. Requiere suspender ATB, aseo/aspiración bajo visión directa y clotrimazol tópico por 14–21 días.',
+        errEscenario: 'Prurito intenso post gotas ATB prolongadas con masas humedas y puntos negros en CAE',
+        errPerla: 'Otomicosis (Aspergillus puntos negros / Candida blanco) = aseo bajo vision + clotrimazol topico y suspender ATB'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Un paciente de 55 años consulta por hipoacusia unilateral derecha indolora que empeoró tras ducharse. Al examen se observa un tapón de cerumen compacto obstruyendo el conducto auditivo derecho. En la anamnesis dirigida menciona haber sido sometido a una timpanoplastía derecha hace 4 años por perforación timpánica crónica. ¿Cuál es la conducta correcta?',
+        options: [
+          'Indicar glicerina por 3 días y citar a lavado ótico con agua tibia a 37 °C en enfermería.',
+          'Realizar lavado ótico inmediato con jeringa de baja presión dirigiendo el chorro al techo del CAE.',
+          'NO realizar lavado ótico por antecedente de cirugía otológica/perforación; derivar a ORL para extracción instrumental o aspiración bajo microscopio.',
+          'Indicar gotas de ácido acético al 2% por 10 días y reevaluar.'
+        ],
+        correct: 2,
+        explain: 'El antecedente de cirugía otológica previa (timpanoplastía) o perforación timpánica es una contraindicación absoluta para el lavado ótico por alto riesgo de reperforación, dolor, vértigo e infección del oído medio. Debe derivarse para extracción instrumental/aspiración bajo visión microscópica.',
+        errEscenario: 'Tapon de cerumen en paciente con antecedente de timpanoplastia hace 4 anos',
+        errPerla: 'Cirugia otologica previa, perforacion timpanica, collera, colesteatoma u otitis activa = CONTRAINDICACION ABSOLUTA de lavado otico'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un joven de 21 años sano consulta en verano por otalgia derecha de 36 horas tras nadar en lago. Al examen: afebril, signo del trago positivo, CAE eritematoso con edema leve que permite visualizar una membrana timpánica normal y brillante. Sin celulitis del pabellón ni adenopatías. ¿Qué esquema antimicrobiano corresponde indicar?',
+        options: [
+          'Amoxicilina 500 mg cada 8 horas vía oral por 7 días.',
+          'Ciprofloxacino 500 mg cada 12 horas vía oral por 7 días más gotas óticas.',
+          'Solo tratamiento tópico con gotas óticas antipseudomónicas (± corticoide) por 7–10 días más analgesia oral y oído seco.',
+          'Cloxacilina 500 mg cada 6 horas vía oral por 7 días.'
+        ],
+        correct: 2,
+        explain: 'En la otitis externa aguda no complicada del paciente inmunocompetente, el tratamiento de elección es exclusivamente tópico (gotas óticas alcanzan concentraciones locales muy superiores a la vía oral) más analgesia. Los antibióticos orales NO están indicados salvo extensión extraconducto, DM/inmunocompromiso o OEM.',
+        errEscenario: 'Joven sano con OEA no complicada post piscina sin celulitis de pabellon',
+        errPerla: 'OEA no complicada = SOLO gotas topicas + analgesia + oido seco (NO dar antibioticos orales de rutina)'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "ORL" --subtema "ORL-01 Otitis Externa y Cerumen" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio ORL-01" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "ORL-01";
+  var SHEET_TITLE = "Otitis externa aguda maligna y tapon de cerumen";
+  var SHEET_IMPACT = 6;
+  var SHEET_EXIG = "Especifico / Completo / Completo";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

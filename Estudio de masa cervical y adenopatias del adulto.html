@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="ORL-12" />
+  <meta name="eunacom-area" content="ORL" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="ORL" />
+  <meta name="eunacom-subtitle" content="Manual ORL UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>ORL-12 · Estudio de Masa Cervical y Adenopatías del Adulto — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .check-row { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); cursor: pointer; font-size: 12.5px; }
+    .check-row input { accent-color: var(--primary); }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">ORL-12 · Imp 5</span>
+            <h1>Estudio de Masa Cervical y Adenopatías del Adulto</h1>
+            <span class="pill pill-round tint-primary txt-primary">Dx Sospecha · Derivación</span>
+          </div>
+          <div class="subtitle">Manual ORL UC · Regla del 80% (&gt;40 años) · Quiste tirogloso vs branquial · PAAF vs biopsia excisional · EUNACOM v3</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Conducta y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Masa Cervical</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Concepto de oro:</strong> Toda masa cervical lateral persistente <strong>&gt;2–4 semanas</strong> en un <strong>adulto &gt;40 años</strong> sigue la <span class="cloze">Regla del 80%</span> (80% neoplásica → 80% maligna → 80% metástasis de carcinoma escamoso de cabeza y cuello). Estudio escalonado obligatorio: <strong>examen ORL completo (nasofibroscopía) + Eco/TAC c/c + <span class="cloze">PAAF</span></strong>. <strong>NUNCA realizar biopsia excisional abierta</strong> antes de descartar metástasis escamosa por PAAF/ORL.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y claves de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Regla del 80% (&gt;40 años)</div>
+            <div class="stat-val"><span class="cloze">80% Neoplásica</span></div>
+            <div class="txt-xs txt-muted">80% maligna · <span class="cloze">80% metástasis</span></div>
+          </div>
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs txt-primary fw-semi">Plazo de Alarma</div>
+            <div class="stat-val"><span class="cloze">&gt;2–4 semanas</span></div>
+            <div class="txt-xs txt-muted">NO repetir ATB sin signos inflamat.</div>
+          </div>
+          <div class="stat-tile tint-success" style="border-color:var(--tint-success-bd);">
+            <div class="txt-xs txt-success fw-semi">Estudio Citológico 1ª Línea</div>
+            <div class="stat-val"><span class="cloze">Eco + PAAF</span></div>
+            <div class="txt-xs txt-muted">+ TAC cuello c/c en alto riesgo</div>
+          </div>
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">PROHIBIDO de Entrada</div>
+            <div class="stat-val"><span class="cloze">Biopsia excisional</span></div>
+            <div class="txt-xs txt-muted">Siembra tumoral (salvo linfoma)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Quiste Tirogloso</div>
+            <div class="stat-val txt-primary"><span class="cloze">Línea media + lengua</span></div>
+            <div class="txt-xs txt-muted">Asciende al <span class="cloze">protruir lengua</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Quiste Branquial (2º arco)</div>
+            <div class="stat-val txt-warning"><span class="cloze">Borde anterior ECM</span></div>
+            <div class="txt-xs txt-muted">En &gt;40a descartar metást. quística</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Ganglio de Virchow</div>
+            <div class="stat-val txt-error"><span class="cloze">Supraclavicular izq.</span></div>
+            <div class="txt-xs txt-muted">Primario infraclavicular (GI/pulmón)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Paraganglioma Carotídeo</div>
+            <div class="stat-val txt-error"><span class="cloze">NO puncionar</span></div>
+            <div class="txt-xs txt-muted">Pulsátil · signo de Fontaine</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (APS / Policlínico)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Clasifica por edad, tiempo y localización:</strong> &gt;40 años + masa indolora persistente <span class="cloze">&gt;2–4 sem</span> = <strong>alta sospecha oncológica</strong> hasta demostrar lo contrario. Línea media que sube al sacar la lengua = <span class="cloze">quiste tirogloso</span>.</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Busca síntomas del tumor primario oculto:</strong> Disfonía, disfagia, odinofagia, <span class="cloze">otalgia refleja unilateral</span>, obstrucción nasal/epistaxis unilateral, hipoacusia unilateral (<span class="cloze">OME = cavum</span>!), úlcera oral, baja de peso o síntomas B (linfoma).</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Evita el error más frecuente de APS:</strong> Si NO hay fiebre, dolor agudo, eritema ni foco infeccioso evidente → <strong>NO prescribir ciclos repetidos de antibióticos empíricos</strong> (solo retrasan el diagnóstico del cáncer).</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Solicita el estudio inicial correcto:</strong> <strong>Ecografía cervical</strong> (tiroides, sólido vs quístico) + derivación prioritaria a ORL para <strong>nasofibroscopía</strong>, <span class="cloze">TAC de cuello con contraste</span> y <span class="cloze">PAAF guiada</span>.</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Protege la anatomía oncológica:</strong> <strong>NUNCA derivar para biopsia excisional abierta</strong> antes de examen ORL + imagen + PAAF. Solo si PAAF sugiere <strong>linfoma</strong> (y sin primario mucoso) se realiza biopsia ganglionar excisional para arquitectura.</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Biopsia excisional prematura de adenopatía metastásica escamosa:</strong> Viola los planos fasciales, produce <strong>siembra tumoral cervical</strong>, altera el drenaje linfático y empeora la sobrevida global.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Diagnosticar "quiste branquial benigno" en un adulto &gt;40 años:</strong> Las metástasis ganglionares de <strong>carcinoma escamoso orofaríngeo VPH+</strong> suelen ser <strong>quísticas</strong> y en el borde anterior del ECM; requieren PAAF + nasofibroscopía + TAC obligatorios.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Puncionar una masa cervical pulsátil en la bifurcación carotídea:</strong> El <strong>paraganglioma (tumor del cuerpo carotídeo)</strong> tiene alto riesgo de hemorragia masiva o ACV si se punciona; estudio con <strong>angioTAC / RMN</strong>.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Adenopatía nivel V (triángulo posterior) + OME unilateral en adulto:</strong> Es la presentación clásica del <strong>cáncer de rinofaringe (cavum)</strong> → nasofibroscopía prioritaria.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Embriología Clínica, Niveles Ganglionares y Reglas Clásicas</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Regla del 80% y Regla del 7</div>
+            <ul>
+              <li><strong>Regla del 80% (&gt;40 años, lateral no tiroidea):</strong> 80% neoplásica → 80% maligna → 80% metástasis → <span class="cloze">80% primario sobre clavículas</span> (vía aerodigestiva superior o tiroides).</li>
+              <li><strong>Regla del 7 (orientación temporal):</strong> <span class="cloze">7 días</span> = inflamatoria · <span class="cloze">7 meses</span> = neoplásica · <span class="cloze">7 años</span> = congénita.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Embriología de Masas Congénitas</div>
+            <ul>
+              <li><strong>Quiste tirogloso:</strong> Remanente del descenso tiroideo desde el <span class="cloze">foramen ciego</span> (base de lengua) a través del <strong>hueso hioides</strong> → explica que ascienda al protruir la lengua!</li>
+              <li><strong>Quiste branquial (2º arco &gt;90%):</strong> Falla de obliteración del seno cervical → borde anterior del ECM, profundo al platisma.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Mapa de Niveles Cervicales → Primario</div>
+            <ul>
+              <li><strong>Nivel I (submentoniano/submandibular):</strong> Labio, piso de boca, cavidad oral anterior.</li>
+              <li><strong>Niveles II–IV (cadena yugular):</strong> <span class="cloze">Orofaringe, laringe, hipofaringe, tiroides</span>.</li>
+              <li><strong>Nivel V (triángulo posterior):</strong> <span class="cloze">Rinofaringe (cavum)</span>, cuero cabelludo.</li>
+              <li><strong>Supraclavicular izq (Virchow):</strong> Estómago, pulmón, esófago, linfoma.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo Oncológicos (Cambian la Urgencia del Estudio)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">FR de Carcinoma Escamoso de Cabeza y Cuello</div>
+            <ul>
+              <li><strong>Tabaco + alcohol crónico</strong> (efecto sinérgico para cavidad oral, laringe e hipofaringe).</li>
+              <li><strong>Infección por <span class="cloze">VPH-16</span>:</strong> Causa creciente de carcinoma de <strong>orofaringe (amígdala / base de lengua)</strong> en adultos de 40–60 años <strong>NO fumadores</strong> (<span class="cloze">metástasis quísticas</span> precoces!).</li>
+              <li><strong>Virus Epstein-Barr (VEB):</strong> Carcinoma indiferenciado de <strong>rinofaringe</strong>.</li>
+              <li><strong>Radioterapia cervical previa:</strong> Cáncer diferenciado de <strong>tiroides</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Características Físicas de Alto Riesgo (AAO-HNS)</div>
+            <ul>
+              <li>Tamaño <span class="cloze">&gt;1,5 cm</span>, consistencia <strong>pétrea/firme</strong>, <strong>fija</strong> a planos profundos o piel, indolora y persistente <strong>&gt;2 semanas</strong> sin causa infecciosa.</li>
+              <li><strong>Linfoma:</strong> Múltiples adenopatías <strong>elásticas/gomosas</strong> bilaterales + <span class="cloze">síntomas B</span> (fiebre &gt;38 °C, sudoración nocturna empapante, baja de peso <span class="cloze">&gt;10%</span> en 6 meses).</li>
+              <li><strong>Escrófula (TBC ganglionar):</strong> Masas frías, indoloras, que pueden fistulizar a piel (inmigrantes, VIH, contactos TBC).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Diagnóstico Diferencial Estructurado por Localización</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Entidad</th><th>Localización Típica</th><th>Signo Exploratorio Clave</th><th>Estudio de Elección</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Quiste conducto tirogloso</strong></td><td><strong>Línea media</strong> (infra o perihioideo)</td><td><strong>Asciende al deglutir Y al protruir la lengua</strong></td><td><strong>Eco cervical</strong> (confirmar tiroides ortotópico normal!)</td></tr>
+              <tr><td><strong>Nódulo tiroideo</strong></td><td>Línea media / paramediana baja</td><td>Asciende al deglutir, <strong>NO</strong> al protruir la lengua</td><td>TSH + <strong>Eco tiroidea (TI-RADS)</strong> + PAAF si criterios</td></tr>
+              <tr><td><strong>Quiste branquial (2º arco)</strong></td><td>Lateral, <span class="cloze">borde anterior del ECM</span></td><td>Blando, fluctuante, indoloro; debuta en joven tras IRA</td><td>Eco + PAAF + TAC c/c (en &gt;40a descartar ca VPH+!)</td></tr>
+              <tr><td><strong>Metástasis escamosa</strong></td><td>Lateral (niveles II–IV o V)</td><td><strong>Pétrea, fija, indolora</strong> (&gt;2 sem en &gt;40a); puede ser quística</td><td><strong>Nasofibroscopía + TAC cuello c/c + PAAF</strong></td></tr>
+              <tr><td><strong>Linfoma</strong></td><td>Múltiples cadenas / supraclavicular</td><td>Elásticas/gomosas, móviles + <strong>síntomas B</strong></td><td>PAAF inicial → <strong>biopsia excisional ganglionar</strong> (arquitectura)</td></tr>
+              <tr><td><strong>Paraganglioma carotídeo</strong></td><td>Bifurcación carotídea (nivel II–III)</td><td><strong>Pulsátil</strong>, soplo, móvil horizontal pero NO vertical (<span class="cloze">Fontaine</span>)</td><td><strong>AngioTAC / AngioRMN</strong> (<strong>PROHIBIDO PAAF/biopsia!</strong>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Estudio Diagnóstico Escalonado: Qué Sirve y Qué NO Sirve</div>
+        <ul>
+          <li><strong>Paso 1 — Examen ORL completo:</strong> Inspección y palpación de cavidad oral, amígdalas y base de lengua, otoscopía (descartar OME unilateral) y <span class="cloze">nasofibroscopía</span> (rinofaringe, orofaringe, hipofaringe y laringe).</li>
+          <li><strong>Paso 2 — Imágenes:</strong> <strong>Ecografía cervical</strong> (1ª línea accesible en APS; guía PAAF, evalúa tiroides y parótida) y <span class="cloze">TAC de cuello con contraste</span> (estándar AAO-HNS en adulto con masa de riesgo de malignidad; RMN si sospecha paraganglioma o compromiso base de cráneo/perineural).</li>
+          <li><strong>Paso 3 — Citología:</strong> <span class="cloze">PAAF guiada por ecografía</span> (sensibilidad &gt;90% para carcinoma escamoso y tiroides; mínimamente invasiva y sin siembra tumoral). En metástasis quística, puncionar la pared sólida y solicitar <strong>p16 (VPH)</strong> o tiroglobulina en lavado según sospecha.</li>
+          <li><strong>¿Cuándo NO sirve la PAAF sola?</strong> En sospecha de <strong>linfoma</strong> (no evalúa arquitectura folicular) → requiere biopsia excisional o core-biopsy gruesa una vez descartado carcinoma escamoso.</li>
+          <li><strong>¿Qué hacer si primario sigue oculto tras ORL + TAC + PAAF escamosa?</strong> Solicitar <strong>PET-CT</strong> + panendoscopía bajo AG con biopsias dirigidas/amigdalectomía diagnóstica en especialidad.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Conducta Calibrada a Nivel Tx (Derivación Prioritaria)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Qué SÍ Hacer en APS / Consulta General</div>
+            <ul>
+              <li><strong>Masa inflamatoria clara (&lt;2 sem, dolorosa, móvil, foco dental/faríngeo):</strong> Tratar el foco infeccioso y <strong>recontrolar obligatoriamente en 2 semanas</strong>; si no regresa → estudiar como masa persistente!</li>
+              <li><strong>Masa persistente (&gt;2 sem) o sospechosa (&gt;1,5 cm, pétrea, fija, &gt;40a):</strong> Solicitar <strong>ecografía cervical</strong> (sin retrasar derivación) y <strong>derivar prioritariamente a ORL / Cirugía Cabeza y Cuello</strong> para nasofibroscopía, TAC c/c y PAAF.</li>
+              <li><strong>Sospecha de ganglio de Virchow o síntomas B:</strong> Agregar laboratorio general (hemograma, LDH, VHS, perfil hepático) y estudio de tórax/abdomen según sospecha.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Qué NO Hacer (Errores Críticos)</div>
+            <ul>
+              <li><strong>NO indicar antibióticos empíricos</strong> (ni repetir tandas) en masa cervical indolora sin signos de infección.</li>
+              <li><strong>NO solicitar ni realizar biopsia excisional abierta</strong> antes de examen ORL completo + imagen + PAAF.</li>
+              <li><strong>NO puncionar ni biopsiar</strong> una masa pulsátil / sospecha de paraganglioma carotídeo.</li>
+              <li><strong>NO operar un quiste tirogloso sin <span class="cloze">ecografía tiroidea</span> previa</strong> (en ~1–2% es el único tejido tiroideo ectópico del paciente → hipotiroidismo permanente!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Tratamiento Especializado y Complicaciones</div>
+        <ul>
+          <li><strong>Quiste del conducto tirogloso:</strong> <span class="cloze">Cirugía de Sistrunk</span> (resección en bloque del quiste + trayecto fistuloso + <strong>porción central del hueso hioides</strong> hasta base de lengua → reduce recidiva de &gt;50% a &lt;5%).</li>
+          <li><strong>Quiste branquial confirmado (joven):</strong> Resección quirúrgica completa (tras resolver infección aguda si la hubo) para prevenir infecciones recurrentes.</li>
+          <li><strong>Metástasis de carcinoma escamoso:</strong> Comité oncológico cabeza y cuello (cirugía primario + <strong>disección cervical</strong> y/o quimiorradioterapia según estadio y estatus VPH).</li>
+          <li><strong>Linfoma confirmado por biopsia excisional:</strong> Derivación a hematología (<span class="cloze">GES 13</span> Linfomas en ≥15 años!).</li>
+          <li><strong>Paraganglioma carotídeo:</strong> Embolización preoperatoria + resección quirúrgica especializada o radioterapia/observación en adultos mayores.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Interactivo: Enfoque Diagnóstico de Masa Cervical del Adulto</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="stack-sm">
+            <div>
+              <label class="fw-semi" for="mEdad">Edad y evolución:</label>
+              <select id="mEdad">
+                <option value="gt40">Adulto &gt;40 años con masa &gt;2–4 semanas</option>
+                <option value="lt40">Adulto joven &lt;40 años con masa &gt;2–4 semanas</option>
+                <option value="aguda">Masa dolorosa aguda &lt;2 semanas con foco infeccioso claro</option>
+              </select>
+            </div>
+            <div>
+              <label class="fw-semi" for="mLoc">Localización anatómica:</label>
+              <select id="mLoc">
+                <option value="lat">Lateral (niveles II–IV / borde anterior ECM)</option>
+                <option value="mid">Línea media cervical (perihioidea)</option>
+                <option value="supra">Supraclavicular izquierda (Virchow) o nivel V</option>
+              </select>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <div class="fw-bold txt-error">Signos Semiológicos Específicos</div>
+            <label class="check-row"><input type="checkbox" id="mLengua" /> Asciende al deglutir <strong>Y al protruir la lengua</strong></label>
+            <label class="check-row"><input type="checkbox" id="mPulsatil" /> Pulsátil / soplo / signo de Fontaine (bifurcación carotídea)</label>
+            <label class="check-row"><input type="checkbox" id="mB" /> Múltiples adenopatías gomosas + síntomas B (fiebre/sudoración/baja peso)</label>
+          </div>
+        </div>
+        <div id="masaOut" class="box-tint tint-error stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste UC / AAO-HNS vs EUNACOM / APS Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tema Clínico</th><th class="only-uc">Enfoque Manual ORL UC / AAO-HNS</th><th class="only-eunacom">Criterio EUNACOM / APS Chile</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Imagen de elección en masa de alto riesgo</strong></td><td class="only-uc">AAO-HNS recomienda <strong>TAC de cuello con contraste</strong> como estándar en todo adulto con masa de riesgo oncológico, junto con nasofibroscopía y PAAF.</td><td class="only-eunacom">En APS puede iniciarse con <strong>ecografía cervical</strong> por disponibilidad, pero siempre derivar a ORL para <strong>PAAF + nasofibroscopía/TAC c/c</strong> (nunca dar de alta).</td></tr>
+              <tr><td><strong>Masa quística lateral en adulto &gt;40 años</strong></td><td class="only-uc">Alta sospecha de <strong>metástasis quística de cáncer orofaríngeo VPH+</strong> (incluso en no fumadores!) → PAAF de pared sólida + p16 + TAC + examen ORL.</td><td class="only-eunacom">Trampa clásica: en &gt;40 años <strong>NO asumir quiste branquial benigno</strong> ni operar sin estudio oncológico y PAAF previa.</td></tr>
+              <tr><td><strong>Biopsia excisional abierta de adenopatía</strong></td><td class="only-uc">Contraindicada hasta descartar carcinoma escamoso por examen ORL + PAAF; se reserva para sospecha de <strong>linfoma</strong> (requiere arquitectura ganglionar).</td><td class="only-eunacom">Respuesta fija en examen: el estudio histológico inicial es <strong>PAAF</strong> (NO biopsia excisional ni incisional abierta de entrada).</td></tr>
+              <tr><td><strong>Prueba terapéutica con antibióticos</strong></td><td class="only-uc">AAO-HNS la desaconseja explícitamente si no hay signos claros de infección bacteriana (dolor, eritema, fiebre, foco evidente).</td><td class="only-eunacom">En adulto &gt;40 años con masa indolora &gt;2–4 sem, <strong>NO dar antibióticos empíricos</strong>; iniciar estudio oncológico inmediato.</td></tr>
+              <tr><td><strong>Estudio previo a cirugía de quiste tirogloso</strong></td><td class="only-uc">Exige <strong>ecografía cervical</strong> para confirmar tiroides en posición normal y cirugía de <strong>Sistrunk</strong> (resección del cuerpo del hioides).</td><td class="only-eunacom">Clave semiológica evaluada: línea media que <strong>asciende al protruir la lengua</strong> = quiste tirogloso → eco + cirugía de Sistrunk.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (ORL-12 · Imp 5)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function updateMasa() {
+      const edad = document.getElementById('mEdad').value;
+      const loc = document.getElementById('mLoc').value;
+      const lengua = document.getElementById('mLengua').checked;
+      const pulsatil = document.getElementById('mPulsatil').checked;
+      const symB = document.getElementById('mB').checked;
+      const out = document.getElementById('masaOut');
+
+      if (pulsatil) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 SOSPECHA DE PARAGANGLIOMA (TUMOR CUERPO CAROTÍDEO) — PROHIBIDO PUNCIONAR</div><div>Masa pulsátil en bifurcación carotídea con movilidad lateral pero no vertical (Fontaine). <strong>NO realizar PAAF ni biopsia abierta</strong> por riesgo hemorrágico/vascular. Derivar a especialista para <strong>AngioTAC / AngioRMN</strong>.</div>';
+        return;
+      }
+      if (lengua && loc === 'mid') {
+        out.className = 'box-tint tint-primary stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🔵 QUISTE DEL CONDUCTO TIROGLOSO</div><div>Signo patognomónico: masa de línea media que asciende al deglutir <strong>Y al protruir la lengua</strong>. Solicitar <strong>ecografía cervical</strong> (obligatorio confirmar glándula tiroides ortotópica normal antes de operar) y derivar para <strong>cirugía de Sistrunk</strong> (incluye cuerpo central del hioides).</div>';
+        return;
+      }
+      if (symB) {
+        out.className = 'box-tint tint-warning stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🩸 ALTA SOSPECHA DE LINFOMA — Estudio Sistémico + Eventual Biopsia Excisional</div><div>Múltiples adenopatías elásticas con síntomas B. Realizar examen ORL completo + hemograma/LDH/VHS + imagen + PAAF inicial; tras descartar carcinoma escamoso, el <strong>linfoma es la gran excepción donde SÍ se indica biopsia excisional ganglionar</strong> (requiere arquitectura completa · GES 13).</div>';
+        return;
+      }
+      if (edad === 'aguda') {
+        out.className = 'box-tint tint-success stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🦠 Probable Adenopatía Reactiva / Infecciosa Aguda (&lt;2 Semanas)</div><div>Tratar el foco infeccioso identificable (faríngeo/odontogénico/cutáneo) y <strong>controlar obligatoriamente en 2 semanas</strong>. Si la masa persiste &gt;2–4 semanas o crece, activar estudio oncológico completo (Eco + PAAF + ORL).</div>';
+        return;
+      }
+      if (loc === 'supra') {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 ALTA SOSPECHA ONCOLÓGICA (VIRCHOW / NIVEL V)</div><div>Supraclavicular izquierda (<strong>Virchow</strong>) orienta a primario infraclavicular (estómago, pulmón, esófago, linfoma); nivel V + OME unilateral orienta a <strong>cáncer de rinofaringe</strong>. Indicar <strong>examen ORL + Eco/PAAF + TAC cuello-tórax-abdomen</strong> según localización. NO dar antibióticos empíricos.</div>';
+        return;
+      }
+      if (edad === 'gt40') {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 REGLA DEL 80% (&gt;40 AÑOS) — METÁSTASIS HASTA DEMOSTRAR LO CONTRARIO</div><div>Conducta escalonada obligatoria: <strong>1)</strong> Examen ORL completo con <strong>nasofibroscopía</strong>; <strong>2)</strong> <strong>Eco cervical + PAAF guiada</strong> y <strong>TAC de cuello con contraste</strong>; <strong>3)</strong> <strong>PROHIBIDO</strong> hacer biopsia excisional abierta inicial ni ciclos repetidos de antibióticos. (Incluso si es quística, descartar cáncer orofaríngeo VPH+!).</div>';
+        return;
+      }
+      out.className = 'box-tint tint-warning stack-sm txt-xs';
+      out.innerHTML = '<div class="fw-bold txt-sm">🔍 Masa Persistente en Adulto Joven (&lt;40 Años) — Estudio Dirigido</div><div>Si está en el borde anterior del ECM, considerar <strong>quiste branquial (2º arco)</strong>, adenopatía reactiva persistente, TBC, linfoma o cáncer de tiroides/VPH+. Solicitar <strong>ecografía cervical + PAAF</strong> y evaluación ORL (evitar biopsia abierta prematura).</div>';
+    }
+    ['mEdad', 'mLoc', 'mLengua', 'mPulsatil', 'mB'].forEach(id => {
+      document.getElementById(id).addEventListener('change', updateMasa);
+    });
+    updateMasa();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un hombre de 59 años, fumador de 30 paquetes-año y bebedor habitual, consulta por un aumento de volumen indoloro en la región yugulodigástrica derecha (nivel II) de 2,5 cm, consistencia pétrea y poco móvil, de 6 semanas de evolución. Niega fiebre. ¿Cuál es la conducta diagnóstica inicial más adecuada?',
+        options: [
+          'Indicar amoxicilina-ácido clavulánico por 14 días y controlar en 1 mes.',
+          'Derivar a cirugía general para biopsia excisional abierta inmediata de la adenopatía.',
+          'Derivar prioritariamente a ORL para examen aerodigestivo completo con nasofibroscopía, TAC de cuello con contraste y PAAF guiada por ecografía.',
+          'Solicitar únicamente anticuerpos contra virus Epstein-Barr y Bartonella henselae.'
+        ],
+        correct: 2,
+        explain: 'Por la Regla del 80% en >40 años, una masa cervical lateral dura e indolora >2–4 semanas es una metástasis de carcinoma escamoso hasta demostrar lo contrario. El estudio escalonado exige examen ORL/nasofibroscopía + imagen (Eco/TAC c/c) + PAAF. Están contraindicados tanto los antibióticos empíricos como la biopsia excisional abierta prematura (siembra tumoral).',
+        errEscenario: 'Hombre fumador de 59 anos con adenopatia nivel II petrea indolora de 6 semanas',
+        errPerla: 'Masa cervical >40a (Regla del 80%) -> examen ORL/nasofibroscopia + Eco/TAC c/c + PAAF; NUNCA biopsia excisional inicial ni ATB empiricos'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Una mujer de 24 años consulta por un aumento de volumen redondeado de 2 cm en la línea media anterior del cuello, inmediatamente bajo el hueso hioides, indoloro y de varios meses de evolución. Al examen físico la masa asciende claramente al deglutir Y también al protruir la lengua. ¿Cuál es el diagnóstico más probable y qué examen es imprescindible antes de la cirugía?',
+        options: [
+          'Quiste de la segunda hendidura branquial; angiografía carotídea.',
+          'Quiste del conducto tirogloso; ecografía cervical para confirmar la presencia de glándula tiroides en posición normal antes de la cirugía de Sistrunk.',
+          'Nódulo tiroideo benigno; cintigrama con yodo-131.',
+          'Quiste dermoide submentoniano; biopsia incisional.'
+        ],
+        correct: 1,
+        explain: 'Una masa de línea media que asciende al deglutir Y al protruir la lengua es patognomónica del quiste del conducto tirogloso (inserto en hioides/foramen ciego). Antes de realizar la cirugía de Sistrunk es indispensable una ecografía cervical para verificar que exista tiroides ortotópico normal (evitar resecar un tiroides ectópico único).',
+        errEscenario: 'Mujer joven con masa de linea media que asciende al deglutir y al protruir la lengua',
+        errPerla: 'Quiste tirogloso: linea media + asciende al protruir lengua -> eco previa (confirmar tiroides normal) + cirugia de Sistrunk'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Un hombre de 51 años, no fumador, consulta por una masa cervical lateral derecha blanda y aparentemente quística de 3 cm ubicada en el borde anterior del músculo esternocleidomastoideo hace 2 meses. En una ecografía extrainstitucional se informó "lesión quística compatible con quiste branquial". ¿Cuál es la conducta más prudente?',
+        options: [
+          'Programar directamente una resección quirúrgica simple bajo diagnóstico de quiste branquial benigno.',
+          'Tranquilizar al paciente y realizar seguimiento clínico anual sin nuevos exámenes.',
+          'Descartar una metástasis quística de carcinoma escamoso orofaríngeo (asociado a VPH) mediante examen ORL/nasofibroscopía, TAC con contraste y PAAF de la pared sólida.',
+          'Realizar drenaje percutáneo con aguja gruesa e inyectar alcohol esclerosante.'
+        ],
+        correct: 2,
+        explain: 'Trampa clásica: en mayores de 40 años (incluso no fumadores!), una lesión lateral quística en el borde anterior del ECM suele ser una metástasis quística de carcinoma escamoso de amígdala/base de lengua VPH+, imitando un quiste branquial. Nunca operar como "branquial" sin estudio ORL + TAC + PAAF.',
+        errEscenario: 'Hombre de 51 anos no fumador con lesion quistica lateral en borde anterior del ECM',
+        errPerla: 'Masa quistica lateral en >40 anos: descartar metastasis quistica de ca orofaringeo VPH+ (PAAF pared solida + ORL + TAC) antes de asumir quiste branquial'
+      },
+      {
+        id: 4, tag: 'CONFUNDI_DX',
+        stem: 'Una mujer de 48 años consulta por una masa cervical lateral izquierda indolora de crecimiento muy lento en la zona de la bifurcación carotídea. Al examen físico la masa es discretamente pulsátil, presenta un soplo suave a la auscultación y puede desplazarse en sentido horizontal (lateral), pero NO en sentido vertical (signo de Fontaine positivo). ¿Qué examen está CONTRAINDICADO y cuál es el estudio indicado?',
+        options: [
+          'Contraindicada la ecografía Doppler; indicada la biopsia excisional directa.',
+          'Contraindicada la PAAF / biopsia por riesgo hemorrágico y vascular; indicado estudio vascular con angioTAC o angioRMN (sospecha de paraganglioma carotídeo).',
+          'Contraindicada la nasofibroscopía; indicado tratamiento antibiótico de prueba.',
+          'Contraindicada la resonancia magnética; indicada punción aspirativa gruesa.'
+        ],
+        correct: 1,
+        explain: 'Masa pulsátil en la bifurcación carotídea con soplo y signo de Fontaine positivo (móvil lateral, fija vertical) = paraganglioma (tumor del cuerpo carotídeo). Está estrictamente contraindicado puncionarlo o biopsiarlo por riesgo de hemorragia catastrófica; se diagnostica con angioTAC/angioRMN.',
+        errEscenario: 'Masa pulsatil en bifurcacion carotidea con soplo y signo de Fontaine positivo',
+        errPerla: 'Paraganglioma (glomus) carotideo: pulsatil + signo Fontaine -> PROHIBIDO PAAF/biopsia; diagnostico con angioTAC/angioRMN'
+      },
+      {
+        id: 5, tag: 'LECTURA',
+        stem: 'Un hombre de 33 años consulta por múltiples adenopatías cervicales laterales y supraclaviculares de 2 meses, indoloras y de consistencia elástica/gomosa, asociadas a fiebre vespertina, sudoración nocturna profusa y baja de peso de 8 kg. El examen ORL y la nasofibroscopía son normales, y una PAAF ganglionar muestra abundantes linfocitos atípicos sospechosos de linfoma pero no concluyentes. ¿Cuál es el paso diagnóstico siguiente?',
+        options: [
+          'Repetir la PAAF cada mes hasta que sea diagnóstica sin realizar nunca biopsia abierta.',
+          'Realizar biopsia excisional completa de un ganglio linfático (excepción válida para evaluar arquitectura ganglionar e inmunohistoquímica en sospecha de linfoma).',
+          'Iniciar quimioterapia empírica inmediata sin confirmación histológica.',
+          'Realizar una disección cervical radical bilateral.'
+        ],
+        correct: 1,
+        explain: 'Aunque la biopsia excisional abierta está contraindicada de entrada en sospecha de carcinoma escamoso metastásico, la gran EXCEPCIÓN es la sospecha de linfoma (adenopatías gomosas + síntomas B + examen ORL normal + PAAF sugerente/no concluyente), donde el hematopatólogo necesita la arquitectura ganglionar íntegra para tipificarlo.',
+        errEscenario: 'Joven con adenopatias elasticas, sintomas B, ORL normal y PAAF sospechosa de linfoma no concluyente',
+        errPerla: 'Excepcion a la regla anti-biopsia abierta: sospecha de LINFOMA tras descartar primario ORL y con PAAF sugerente/no concluyente -> biopsia excisional'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "ORL" --subtema "ORL-12 Estudio de masa cervical y adenopatias del adulto" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio ORL-12" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "ORL-12";
+  var SHEET_TITLE = "Estudio de masa cervical y adenopatias del adulto";
+  var SHEET_IMPACT = 5;
+  var SHEET_EXIG = "Sospecha / Derivacion / No";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

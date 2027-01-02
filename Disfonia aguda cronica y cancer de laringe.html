@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="eunacom-id" content="ORL-10" />
+  <meta name="eunacom-area" content="ORL" />
+  <meta name="eunacom-folder" content="Especialidades Menores" />
+  <meta name="eunacom-subfolder" content="ORL" />
+  <meta name="eunacom-subtitle" content="Manual ORL UC · MINSAL/GES · EUNACOM v3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>ORL-10 · Disfonía Aguda, Crónica y Cáncer de Laringe — Ficha Interactiva EUNACOM v3</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --card-border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --primary: #2563eb; --primary-fg: #ffffff;
+      --success: #15803d; --warning: #b45309; --error: #dc2626;
+      --tint-primary-bg: rgba(37, 99, 235, 0.08); --tint-primary-bd: rgba(37, 99, 235, 0.32);
+      --tint-success-bg: rgba(21, 128, 61, 0.08); --tint-success-bd: rgba(21, 128, 61, 0.32);
+      --tint-warning-bg: rgba(180, 83, 9, 0.09); --tint-warning-bd: rgba(180, 83, 9, 0.35);
+      --tint-error-bg: rgba(220, 38, 38, 0.08); --tint-error-bd: rgba(220, 38, 38, 0.32);
+      --cloze-bg: rgba(37, 99, 235, 0.22); --cloze-bd: rgba(37, 99, 235, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+        --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+        --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+        --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+        --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+        --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+        --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+        --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --border: #334155; --card-border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --error: #f87171;
+      --tint-primary-bg: rgba(59, 130, 246, 0.14); --tint-primary-bd: rgba(59, 130, 246, 0.42);
+      --tint-success-bg: rgba(34, 197, 94, 0.13); --tint-success-bd: rgba(34, 197, 94, 0.4);
+      --tint-warning-bg: rgba(245, 158, 11, 0.13); --tint-warning-bd: rgba(245, 158, 11, 0.42);
+      --tint-error-bg: rgba(248, 113, 113, 0.13); --tint-error-bd: rgba(248, 113, 113, 0.42);
+      --cloze-bg: rgba(59, 130, 246, 0.30); --cloze-bd: rgba(96, 165, 250, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin-bottom: 0.25rem; }
+    code, pre, .mono { font-family: var(--font-mono); }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 14px; }
+    .sticky-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .title-row h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .pill-round { border-radius: 999px; }
+    .tint-primary { background: var(--tint-primary-bg); border-color: var(--tint-primary-bd); }
+    .tint-success { background: var(--tint-success-bg); border-color: var(--tint-success-bd); }
+    .tint-warning { background: var(--tint-warning-bg); border-color: var(--tint-warning-bd); }
+    .tint-error { background: var(--tint-error-bg); border-color: var(--tint-error-bd); }
+    .txt-primary { color: var(--primary); } .txt-success { color: var(--success); } .txt-warning { color: var(--warning); } .txt-error { color: var(--error); } .txt-muted { color: var(--muted); }
+    .txt-xs { font-size: 12px; } .txt-sm { font-size: 13.5px; } .fw-bold { font-weight: 700; } .fw-semi { font-weight: 600; }
+    button { font-family: inherit; font-size: 12px; cursor: pointer; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; transition: all 0.15s ease; }
+    button:hover { border-color: var(--primary); }
+    button.btn-active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+    .seg-group { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+    .seg-group button { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; color: var(--muted); font-weight: 600; }
+    .seg-group button.btn-active { background: var(--primary); color: var(--primary-fg); }
+    .tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: -7px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; background: transparent; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; padding: 7px 11px; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .tab-btn:hover { color: var(--fg); border-color: transparent; }
+    .tab-btn.tab-active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { padding: 16px 0 36px; }
+    .stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 10px 12px; }
+    .box-tint { border: 1px solid; border-radius: 10px; padding: 11px 13px; }
+    .sec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hidden { display: none !important; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; border-bottom-color: var(--border); }
+    .cloze { display: inline; font-weight: 600; border-radius: 4px; padding: 0 4px; transition: all 0.15s ease; }
+    body.recall-mode .cloze:not(.revealed) { background: var(--cloze-bg); color: transparent; user-select: none; cursor: pointer; border: 1px dashed var(--cloze-bd); }
+    body.recall-mode .cloze.revealed { background: var(--tint-success-bg); color: var(--fg); border: 1px solid var(--tint-success-bd); cursor: pointer; }
+    body.focus-uc .only-eunacom { opacity: 0.34; } body.focus-eunacom .only-uc { opacity: 0.34; }
+    .recall-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
+    .link-btn { background: none; border: none; padding: 0; text-decoration: underline; font-weight: 600; color: var(--primary); }
+    select { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 12.5px; width: 100%; }
+    .check-row { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); cursor: pointer; font-size: 12.5px; }
+    .check-row input { accent-color: var(--primary); }
+    .quiz-opt { width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); font-size: 12.5px; }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.opt-correct { background: var(--tint-success-bg); border-color: var(--tint-success-bd); font-weight: 600; }
+    .quiz-opt.opt-wrong { background: var(--tint-error-bg); border-color: var(--tint-error-bd); font-weight: 600; }
+    .quiz-opt.opt-dim { opacity: 0.55; }
+    pre.cli-box { margin: 0; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--card-border); overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+    .stat-tile { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); }
+    .stat-val { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  </style>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta name="theme-color" content="#0f2d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style id="eunacom-pwa-v2-style">
+    mark.eunacom-hit { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 4px; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    #pwa-mastery-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap; }
+    #pwa-method-btn { display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--tint-primary-bg,rgba(37,99,235,0.09));border-color:var(--tint-primary-bd,rgba(37,99,235,0.34));color:var(--primary,#2563eb); }
+    #pwa-fav-btn { display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:3px 7px;border-radius:999px;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <span class="pill tint-warning txt-warning mono">ORL-10 · Imp 5</span>
+            <h1>Disfonía Aguda, Crónica, Parálisis Cordal y Cáncer de Laringe</h1>
+            <span class="pill pill-round tint-primary txt-primary">Dx Sospecha · Derivación</span>
+          </div>
+          <div class="subtitle">Manual ORL UC · Regla &gt;2–4 semanas · Lesiones benignas · Parálisis nervio laríngeo recurrente · Ca de laringe · EUNACOM v3</div>
+        </div>
+        <div class="controls">
+          <button id="btnRecall" type="button">👁️ Modo Repaso Activo</button>
+          <div class="seg-group" role="group" aria-label="Filtro de enfoque">
+            <button type="button" data-focus="both" class="focus-btn btn-active">Ambos</button>
+            <button type="button" data-focus="uc" class="focus-btn">UC</button>
+            <button type="button" data-focus="eunacom" class="focus-btn">EUNACOM</button>
+          </div>
+          <button id="btnTheme" type="button" title="Tema claro/oscuro">🌓</button>
+        </div>
+      </div>
+
+      <div id="recallBanner" class="recall-banner tint-primary box-tint hidden">
+        <span>Clic en cada recuadro oculto para recordar · <strong id="recallStats">0 / 0</strong> destapados</span>
+        <div style="display:flex;gap:12px;">
+          <button id="btnRevealAll" type="button" class="link-btn">Destapar todo</button>
+          <button id="btnHideAll" type="button" class="link-btn">Ocultar todo</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="tab-1min" class="tab-btn tab-active" role="tab">⚡ 1-Minuto</button>
+        <button type="button" data-tab="tab-fisio" class="tab-btn" role="tab">🧬 Fisiología y FR</button>
+        <button type="button" data-tab="tab-dx" class="tab-btn" role="tab">🔍 Clínica y Dx</button>
+        <button type="button" data-tab="tab-tx" class="tab-btn" role="tab">💊 Tratamiento y Compl.</button>
+        <button type="button" data-tab="tab-decisor" class="tab-btn" role="tab">🧭 Decisor Disfonía</button>
+        <button type="button" data-tab="tab-compare" class="tab-btn" role="tab">⚖️ UC vs EUNACOM</button>
+        <button type="button" data-tab="tab-cases" class="tab-btn" role="tab">🎯 Casos (<span id="quizScoreBadge">0/5</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-1min" class="tab-panel stack">
+      <div class="box-tint tint-error txt-xs">
+        <strong>Regla de oro de la disfonía:</strong> Toda <strong>disfonía persistente &gt;2–4 semanas</strong> (especialmente en fumador/bebedor &gt;40 años) requiere <span class="cloze">nasofibroscopía / laringoscopía</span> obligatoria para descartar <span class="cloze">cáncer de laringe</span>. <strong>PROHIBIDO</strong> indicar antibióticos o corticoides empíricos repetidos sin visualizar las cuerdas vocales. En <strong>laringitis aguda viral</strong>: reposo vocal relativo (sin susurrar) y <span class="cloze">NO antibióticos</span>.
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Números y claves de alto rendimiento</div>
+        <div class="grid grid-4">
+          <div class="stat-tile tint-error" style="border-color:var(--tint-error-bd);">
+            <div class="txt-xs txt-error fw-semi">Corte Derivación ORL</div>
+            <div class="stat-val"><span class="cloze">&gt;2–4 semanas</span></div>
+            <div class="txt-xs txt-muted">&gt;<span class="cloze">2 sem</span> si fumador/FR (UC)</div>
+          </div>
+          <div class="stat-tile tint-primary" style="border-color:var(--tint-primary-bd);">
+            <div class="txt-xs txt-primary fw-semi">Examen Inicial Clave</div>
+            <div class="stat-val"><span class="cloze">Nasofibroscopía</span></div>
+            <div class="txt-xs txt-muted">Visualiza glotis y movilidad cordal</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Histología Ca Laringe</div>
+            <div class="stat-val txt-error"><span class="cloze">Escamoso (&gt;90%)</span></div>
+            <div class="txt-xs txt-muted">FR sinérgico: <span class="cloze">tabaco + alcohol</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Mejor Pronóstico Ca Lar.</div>
+            <div class="stat-val txt-success"><span class="cloze">Glótico (~60%)</span></div>
+            <div class="txt-xs txt-muted">Disfonía precoz + pocos ganglios</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Nódulos Vocales</div>
+            <div class="stat-val txt-primary"><span class="cloze">Bilaterales 1/3 ant-med</span></div>
+            <div class="txt-xs txt-muted">1ª línea: <span class="cloze">fonoaudiología</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Edema de Reinke</div>
+            <div class="stat-val txt-warning"><span class="cloze">Mujeres fumadoras</span></div>
+            <div class="txt-xs txt-muted">Voz grave + cese absoluto tabaco</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Parálisis NLR Izquierdo</div>
+            <div class="stat-val txt-error"><span class="cloze">TAC cuello + tórax</span></div>
+            <div class="txt-xs txt-muted">Descartar ca pulmón / mediastino</div>
+          </div>
+          <div class="stat-tile">
+            <div class="txt-xs txt-muted">Laringitis Aguda (&lt;2 sem)</div>
+            <div class="stat-val txt-success"><span class="cloze">Viral (&gt;90%) · NO ATB</span></div>
+            <div class="txt-xs txt-muted">Reposo vocal sin susurrar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Algoritmo de Bolsillo en 5 Pasos (APS / Urgencia)</div>
+        <div class="stack-sm txt-sm">
+          <div class="subcard step-item"><span class="step-num">1</span><div><strong>Evalúa vía aérea de inmediato:</strong> ¿Disnea, <strong>estridor inspiratorio</strong> o tiraje? → Urgencia inmediata (descartar tumor obstructivo, parálisis cordal bilateral en aducción o epiglotitis).</div></div>
+          <div class="subcard step-item"><span class="step-num">2</span><div><strong>Determina duración y factores de riesgo:</strong> ¿Dura <strong>&lt;2 semanas</strong> tras resfrío/abuso vocal sin red flags? → Laringitis aguda viral (reposo vocal relativo + hidratación, NO ATB).</div></div>
+          <div class="subcard step-item"><span class="step-num">3</span><div><strong>Aplica la regla de las 2–4 semanas:</strong> Si persiste <span class="cloze">&gt;2 sem</span> (con FR: tabaco/OH/&gt;40a/cirugía cervical) o <span class="cloze">&gt;4 sem</span> (en cualquier paciente) → derivar a ORL para <strong>nasofibroscopía obligatoria</strong>.</div></div>
+          <div class="subcard step-item"><span class="step-num">4</span><div><strong>Busca síntomas acompañantes clave:</strong> Disfagia/otalgia refleja/adenopatía cervical → sospechar <strong>ca supraglótico</strong>; voz soplada + aspiración de líquidos → sospechar <strong>parálisis cordal</strong> (pedir TAC cuello y tórax c/c).</div></div>
+          <div class="subcard step-item"><span class="step-num">5</span><div><strong>Evita conductas que retrasan el cáncer:</strong> Nunca indicar antibióticos ni corticoides orales empíricos "para probar" en disfonía crónica, ni solicitar Rx de cuello (no reemplaza la laringoscopía).</div></div>
+        </div>
+      </div>
+
+      <div class="box-tint tint-error stack-sm">
+        <div class="sec-title txt-error" style="margin-bottom:4px;">🚨 Banderas Rojas ("No te puedes equivocar")</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="subcard" style="background:var(--card);"><strong>1. Disfonía &gt;2 semanas en fumador &gt;40 años:</strong> Es cáncer de laringe hasta demostrar lo contrario con <strong>nasofibroscopía</strong>; dar IBP o antibióticos sin mirar la laringe es error grave.</div>
+          <div class="subcard" style="background:var(--card);"><strong>2. Estridor inspiratorio o disnea progresiva:</strong> Indica obstrucción glótica/subglótica crítica o <strong>parálisis bilateral en aducción</strong> → derivación inmediata a Urgencia para protección de vía aérea.</div>
+          <div class="subcard" style="background:var(--card);"><strong>3. Parálisis de cuerda vocal izquierda "idiopática" sin imagen torácica:</strong> El NLR izquierdo rodea el cayado aórtico; omitir un <strong>TAC de cuello y tórax con contraste</strong> pasa por alto cáncer pulmonar o mediastínico.</div>
+          <div class="subcard" style="background:var(--card);"><strong>4. Otalgia unilateral persistente con otoscopía normal en fumador:</strong> Es <strong>otalgia refleja</strong> (vía IX–X par) típica de neoplasia supraglótica, hipofaríngea o amigdalina → examen ORL urgente.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fisio" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Anatomía Funcional Laríngea e Inervación (Clave de Examen)</div>
+        <div class="grid grid-3">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">Capas de la Cuerda Vocal</div>
+            <ul>
+              <li>Epitelio escamoso sobre la <span class="cloze">lámina propia superficial (espacio de Reinke)</span>, fundamental para la onda mucosa vibratoria.</li>
+              <li><strong>Fonotrauma crónico</strong> → fibrosis/engrosamiento bilateral en punto de máximo impacto (<span class="cloze">unión 1/3 anterior con 2/3 posteriores</span> = nódulos).</li>
+              <li><strong>Tabaco crónico</strong> → edema mixoide difuso del espacio de Reinke o displasia/carcinoma.</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-warning">Inervación Motora Laríngea</div>
+            <ul>
+              <li>Todos los músculos intrínsecos los inerva el <span class="cloze">nervio laríngeo recurrente (NLR)</span> EXCEPTO el <span class="cloze">cricotiroideo</span> (rama externa del nervio laríngeo superior → tensa cuerda para agudos).</li>
+              <li>El <strong>único músculo abductor</strong> (abre la glotis) es el <span class="cloze">cricoaritenoideo posterior</span>.</li>
+              <li>El <strong>NLR izquierdo</strong> desciende al mediastino rodeando el <span class="cloze">cayado aórtico</span> (más largo → más vulnerable a tumores torácicos).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Subsitios del Cáncer de Laringe</div>
+            <ul>
+              <li><strong>Glotis (~60%):</strong> Escasos linfáticos → metástasis cervicales raras (<span class="cloze">&lt;5–10%</span> en T1–T2) + síntoma precoz (disfonía) = <strong>mejor pronóstico</strong>.</li>
+              <li><strong>Supraglotis (~30–35%):</strong> Rico drenaje linfático bilateral → <span class="cloze">adenopatías cervicales precoces</span>, disfagia y otalgia refleja.</li>
+              <li><strong>Subglotis (&lt;5%):</strong> Silente hasta obstruir vía aérea (<strong>estridor/disnea</strong>) → peor pronóstico.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Factores de Riesgo: Oncológicos vs Funcionales</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">FR Mayores (Exigen Nasofibroscopía Precoz ≤2 sem)</div>
+            <ul>
+              <li><strong>Tabaquismo + consumo crónico de alcohol:</strong> Efecto <span class="cloze">sinérgico multiplicativo</span> (principal causa de carcinoma escamoso laríngeo, especialmente supraglótico).</li>
+              <li><strong>Cirugía previa de cuello/tórax o intubación reciente:</strong> Tiroidectomía, cirugía carotídea/cardíaca/esofágica (riesgo de lesión NLR o granuloma post-intubación).</li>
+              <li><strong>Exposición a radioterapia cervical previa o inmunosupresión.</strong></li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-primary">FR de Patología Benigna / Vigilancia</div>
+            <ul>
+              <li><strong>Profesionales de la voz:</strong> Profesores, cantantes, locutores, teleoperadores (alta incidencia de nódulos y pólipos).</li>
+              <li><strong>Reflujo faringolaríngeo (RFL):</strong> Carraspeo crónico, globo faríngeo, disfonía matinal, granuloma posterior (ojo: nunca atribuir disfonía &gt;4 sem a RFL sin mirar la glotis!).</li>
+              <li><strong>Infección por VPH 6 y 11:</strong> Papilomatosis laríngea recurrente.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-dx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Diagnóstico Diferencial Estructurado de la Disfonía</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Entidad</th><th>Perfil Clínico Clásico</th><th>Hallazgo en Nasofibroscopía</th><th>Conducta Principal</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Laringitis aguda</strong></td><td>Inicio súbito &lt;2 sem junto a cuadro viral respiratorio o grito</td><td>Eritema y edema difuso bilateral de cuerdas (no requiere nasofibro si &lt;2 sem)</td><td>Reposo vocal relativo (sin susurrar) + hidratación; <strong>NO ATB</strong></td></tr>
+              <tr><td><strong>Nódulos vocales</strong></td><td>Mujeres/profesores/niños con abuso vocal crónico; fatiga vocal</td><td>Lesiones <span class="cloze">bilaterales y simétricas</span> en unión 1/3 anterior–medio</td><td><strong>Fonoaudiología</strong> (terapia vocal) + higiene vocal</td></tr>
+              <tr><td><strong>Pólipo vocal</strong></td><td>Fonotrauma agudo + tabaco; disfonía persistente</td><td>Lesión <span class="cloze">unilateral</span> pediculada o sésil en borde libre</td><td><strong>Microcirugía laríngea</strong> + fonoaudiología</td></tr>
+              <tr><td><strong>Edema de Reinke</strong></td><td><strong>Mujer fumadora</strong> crónica; voz grave/ronca masculinizada</td><td>Edema gelatinoso difuso <strong>bilateral</strong> de cuerdas ("bolsas")</td><td><strong>Cese absoluto del tabaco</strong> + control RFL ± microcirugía</td></tr>
+              <tr><td><strong>Parálisis cordal unilateral</strong></td><td><strong>Voz soplada/bitonal</strong>, tos/aspiración al beber líquidos</td><td>Cuerda inmóvil en posición paramediana/lateral; hiato glótico</td><td><strong>TAC cuello y tórax c/c</strong> (descartar tumor NLR) + fono/tiroplastía</td></tr>
+              <tr><td><strong>Parálisis bilateral</strong></td><td>Post-tiroidectomía; <strong>estridor inspiratorio + disnea</strong> (voz casi normal!)</td><td>Ambas cuerdas fijas en <span class="cloze">aducción (línea media)</span></td><td><strong>Urgencia vía aérea</strong> (traqueostomía / cordotomía láser)</td></tr>
+              <tr><td><strong>Cáncer de laringe</strong></td><td>Hombre &gt;40a fumador/OH; disfonía progresiva &gt;2–4 sem ± otalgia/masa</td><td>Lesión exofítica, ulcerada o leucoplasia; <span class="cloze">fijación cordal = T3</span></td><td><strong>Laringoscopía directa + biopsia bajo AG</strong> + TAC etapificación</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Estudio Diagnóstico: Qué Sirve y Qué NO Sirve</div>
+        <ul>
+          <li><strong>Examen inicial obligatorio en disfonía persistente (&gt;2–4 sem):</strong> <span class="cloze">Nasofibroscopía flexible</span> (o telelaringoscopía rígida/estroboscopía en ORL) para ver anatomía glótica, supraglotis y <strong>movilidad de cuerdas vocales</strong>.</li>
+          <li><strong>Confirmación histológica de cáncer de laringe:</strong> <span class="cloze">Laringoscopía directa en pabellón con biopsia</span> bajo anestesia general (evalúa extensión exacta a comisura anterior y subglotis) + <strong>TAC de cuello y tórax con contraste</strong> (etapificación TNM y descarte de segundo primario pulmonar!).</li>
+          <li><strong>Estudio de parálisis cordal sin causa quirúrgica evidente:</strong> <strong>TAC cuello y tórax con contraste</strong> desde base de cráneo hasta ventana aortopulmonar (sigue todo el trayecto del vago y NLR).</li>
+          <li><strong>¿Qué NO sirve en APS?</strong> La <strong>radiografía de cuello</strong> y la prueba terapéutica empírica con IBP o antibióticos <strong>NO descartan cáncer</strong> y solo retrasan el diagnóstico.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-tx" class="tab-panel stack hidden txt-xs">
+      <div class="card stack-sm">
+        <div class="sec-title">1. Manejo en APS vs Derivación Especializada (Nivel Tx: Derivación)</div>
+        <div class="grid grid-2">
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-success">Laringitis Aguda Viral (&lt;2 sem, sin Red Flags)</div>
+            <ul>
+              <li><strong>Reposo vocal relativo:</strong> Hablar suave y breve; <strong>PROHIBIDO susurrar</strong> (el susurro hiperaduce bandas ventriculares y fatiga más la laringe).</li>
+              <li><strong>Hidratación abundante</strong>, humidificación ambiental y <strong>cese de tabaco/alcohol</strong>.</li>
+              <li><strong>NO indicar antibióticos</strong> (revisión Cochrane sin beneficio; salvo sobreinfección o difteria/laringitis membranosa excepcional).</li>
+              <li><strong>NO indicar corticoides sistémicos de rutina</strong> en APS (reservados a edema severo o profesionales de voz tras visualización laríngea).</li>
+            </ul>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="fw-bold txt-error">Criterios de Derivación a ORL / Urgencia</div>
+            <ul>
+              <li><strong>Urgencia inmediata (SU):</strong> Estridor inspiratorio, disnea, tiraje, hemoptisis activa o sospecha de parálisis bilateral post-tiroidectomía.</li>
+              <li><strong>Derivación prioritaria ORL (nasofibroscopía):</strong>
+                <br>• Disfonía <strong>&gt;2 semanas</strong> en paciente con FR (tabaco, OH, &gt;40 años, cirugía previa, masa cervical, otalgia refleja, disfagia).
+                <br>• Disfonía <strong>&gt;4 semanas</strong> en cualquier paciente sin causa resuelta.
+                <br>• Sospecha de parálisis cordal (voz soplada + aspiración).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="sec-title">2. Tratamiento Especializado y Complicaciones</div>
+        <ul>
+          <li><strong>Nódulos vocales:</strong> 1ª línea <span class="cloze">rehabilitación fonoaudiológica</span> (resolución &gt;80–90% sin cirugía); microcirugía solo si refractarios.</li>
+          <li><strong>Pólipos, quistes intracordales y papilomatosis (VPH 6/11):</strong> Resección por <strong>microcirugía laríngea</strong> (en papilomatosis, alta recidiva; vacuna VPH adyuvante).</li>
+          <li><strong>Parálisis unilateral sintomática:</strong> Fonoaudiología inicial (si etiología idiopática/iatrogénica reciente esperar recuperación 6–12 meses); si persiste disfonía severa o aspiración → <strong>laringoplastía de inyección</strong> o <span class="cloze">tiroplastía tipo I</span> (medialización).</li>
+          <li><strong>Cáncer de laringe (Comité Oncológico):</strong>
+            <br>• <strong>Estadios precoces (T1–T2 N0):</strong> <span class="cloze">Microcirugía láser transoral</span> o <strong>radioterapia</strong> (curación &gt;80–90% con preservación de la voz).
+            <br>• <strong>Estadios avanzados (T3–T4):</strong> <strong>Quimiorradioterapia</strong> (protocolo preservación de órgano) o <strong>laringectomía total</strong> (si destrucción de cartílago tiroides T4a o rescate) ± disección cervical.</li>
+          <li><strong>Complicaciones clave:</strong> Obstrucción de vía aérea (traqueostomía), neumonía aspirativa (parálisis cordal), metástasis cervicales/pulmonares y segundos tumores primarios de vía aerodigestiva (cáncer de pulmón/esófago por "cancerización de campo").</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-decisor" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">🧭 Decisor Interactivo: Evaluación de Disfonía y Riesgo de Cáncer Laríngeo</div>
+        <div class="grid grid-2 txt-xs">
+          <div class="stack-sm">
+            <div class="fw-bold txt-error">1. Signos de Alarma y Síntomas Asociados</div>
+            <label class="check-row"><input type="checkbox" id="dEstridor" /> Estridor inspiratorio / disnea / tiraje</label>
+            <label class="check-row"><input type="checkbox" id="dSoplada" /> Voz soplada + tos/aspiración al beber líquidos (o post-tiroidectomía)</label>
+            <label class="check-row"><input type="checkbox" id="dRedFlag" /> Disfagia, otalgia refleja, hemoptisis o masa cervical</label>
+          </div>
+          <div class="stack-sm">
+            <div class="fw-bold txt-primary">2. Tiempo de Evolución y Perfil</div>
+            <div>
+              <label class="fw-semi" for="dTiempo">Duración de la disfonía:</label>
+              <select id="dTiempo">
+                <option value="aguda">&lt;2 semanas (tras resfrío / abuso vocal)</option>
+                <option value="2a4">2 a 4 semanas persistente</option>
+                <option value="mas4">&gt;4 semanas (crónica)</option>
+              </select>
+            </div>
+            <label class="check-row"><input type="checkbox" id="dFuma" /> Fumador / bebedor / edad &gt;40 años</label>
+            <label class="check-row"><input type="checkbox" id="dAbuso" /> Profesional de la voz (profesor/cantante) sin tabaco</label>
+          </div>
+        </div>
+        <div id="disfOut" class="box-tint tint-primary stack-sm txt-xs"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel stack hidden">
+      <div class="card stack-sm">
+        <div class="sec-title">⚖️ Contraste UC / AAO-HNS vs EUNACOM / APS Chile</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tema Clínico</th><th class="only-uc">Enfoque Manual ORL UC / AAO-HNS</th><th class="only-eunacom">Criterio EUNACOM / APS Chile</th></tr></thead>
+            <tbody class="txt-xs">
+              <tr><td><strong>Plazo máximo para pedir nasofibroscopía</strong></td><td class="only-uc">Manual ORL UC indica derivar a nasofibroscopía toda disfonía <strong>&gt;2 semanas</strong> (en especial en fumadores); guía AAO-HNS fija tope absoluto en <strong>4 semanas</strong>.</td><td class="only-eunacom">Pregunta fija: disfonía persistente <strong>&gt;2–4 semanas</strong> (especialmente fumador &gt;40a) = <strong>nasofibroscopía obligatoria</strong> para descartar cáncer laríngeo.</td></tr>
+              <tr><td><strong>Corticoides / ATB empíricos en disfonía</strong></td><td class="only-uc">AAO-HNS recomienda explícitamente <strong>NO prescribir</strong> antibióticos, corticoides ni IBP empíricos antes de visualizar la laringe en disfonía persistente.</td><td class="only-eunacom">Laringitis aguda viral = reposo vocal sin susurrar + hidratación (<strong>NO antibióticos</strong>); si persiste &gt;2–4 sem derivar sin "probar" corticoides.</td></tr>
+              <tr><td><strong>Manejo inicial de nódulos vs pólipo vocal</strong></td><td class="only-uc">Nódulos bilaterales responden &gt;80% a terapia vocal fonoaudiológica; pólipos unilaterales requieren resección microquirúrgica + terapia vocal.</td><td class="only-eunacom">Diferenciación clásica: <strong>nódulos = bilaterales (1/3 ant-med) → fonoaudiología</strong>; pólipo = unilateral → cirugía.</td></tr>
+              <tr><td><strong>Estudio de parálisis cordal unilateral</strong></td><td class="only-uc">Exige <strong>TAC con contraste desde base de cráneo hasta ventana aortopulmonar</strong> (cuello y tórax) para recorrer todo el X par y NLR izquierdo.</td><td class="only-eunacom">Ante parálisis cordal izquierda sin cirugía previa, siempre descartar <strong>cáncer pulmonar/mediastínico/tiroideo</strong> con imagen toracocervical.</td></tr>
+              <tr><td><strong>Otalgia unilateral con otoscopía normal</strong></td><td class="only-uc">Sospechar otalgia refleja vía IX/X par por neoplasia de supraglotis, hipofaringe o base de lengua → nasofibroscopía prioritaria.</td><td class="only-eunacom">En adulto fumador con otalgia persistente y oído normal, NO tratar como otitis; derivar a ORL para descartar tumor aerodigestivo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cases" class="tab-panel stack hidden">
+      <div class="card row-between">
+        <div>
+          <div class="sec-title" style="margin-bottom:2px;">🎯 5 Casos Clínicos Calibrados (ORL-10 · Imp 5)</div>
+          <div class="txt-xs txt-muted">Puntaje actual: <strong id="quizScoreText">0 / 5</strong></div>
+        </div>
+        <button id="btnResetQuiz" type="button">Reiniciar casos</button>
+      </div>
+      <div id="quizContainer" class="stack"></div>
+      <div id="errorExportBox" class="card stack-sm hidden">
+        <div class="row-between">
+          <strong class="txt-error txt-sm">📋 Comandos para Bitácora (`eunacom_tools.py`)</strong>
+          <button id="btnCopyCli" type="button">Copiar comandos</button>
+        </div>
+        <pre id="cliOutput" class="cli-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('ficha-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ficha-theme', next);
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('tab-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('btn-active'));
+        btn.classList.add('btn-active');
+        document.body.classList.remove('focus-uc', 'focus-eunacom');
+        if (btn.dataset.focus === 'uc') document.body.classList.add('focus-uc');
+        if (btn.dataset.focus === 'eunacom') document.body.classList.add('focus-eunacom');
+      });
+    });
+    let recallOn = false;
+    const clozes = Array.from(document.querySelectorAll('.cloze'));
+    const recallBanner = document.getElementById('recallBanner');
+    const recallStats = document.getElementById('recallStats');
+    const btnRecall = document.getElementById('btnRecall');
+    function updateRecall() { recallStats.textContent = `${clozes.filter(c => c.classList.contains('revealed')).length} / ${clozes.length}`; }
+    clozes.forEach(c => c.addEventListener('click', () => { if (!recallOn) return; c.classList.toggle('revealed'); updateRecall(); }));
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      recallBanner.classList.toggle('hidden', !recallOn);
+      btnRecall.classList.toggle('btn-active', recallOn);
+      btnRecall.textContent = recallOn ? '👁️ Repaso Activo: ON' : '👁️ Modo Repaso Activo';
+      if (recallOn) { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); }
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => { clozes.forEach(c => c.classList.add('revealed')); updateRecall(); });
+    document.getElementById('btnHideAll').addEventListener('click', () => { clozes.forEach(c => c.classList.remove('revealed')); updateRecall(); });
+
+    function updateDisf() {
+      const estridor = document.getElementById('dEstridor').checked;
+      const soplada = document.getElementById('dSoplada').checked;
+      const red = document.getElementById('dRedFlag').checked;
+      const tiempo = document.getElementById('dTiempo').value;
+      const fuma = document.getElementById('dFuma').checked;
+      const abuso = document.getElementById('dAbuso').checked;
+      const out = document.getElementById('disfOut');
+
+      if (estridor) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 URGENCIA DE VÍA AÉREA — Derivación Inmediata a Servicio de Urgencia</div><div>Estridor inspiratorio o disnea indican obstrucción laríngea crítica (tumor glótico/subglótico avanzado, edema severo o parálisis bilateral en aducción). Evaluar protección de vía aérea y evaluación ORL inmediata.</div>';
+        return;
+      }
+      if (soplada) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">⚠️ SOSPECHA DE PARÁLISIS DE CUERDA VOCAL — Nasofibroscopía + TAC Cuello y Tórax c/c</div><div>Voz soplada/bitonal con tos al beber líquidos orienta a incompetencia glótica por parálisis del nervio laríngeo recurrente. Confirmar con <strong>nasofibroscopía</strong> y, si no hay causa quirúrgica obvia, solicitar <strong>TAC cuello y tórax con contraste</strong> (descartar neoplasia pulmonar, mediastínica, esofágica o tiroidea).</div>';
+        return;
+      }
+      if (red || tiempo === 'mas4' || (tiempo === '2a4' && fuma)) {
+        out.className = 'box-tint tint-error stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🚨 DERIVACIÓN PRIORITARIA A ORL PARA NASOFIBROSCOPÍA OBLIGATORIA</div><div>Disfonía persistente (&gt;2 sem en fumador/FR o &gt;4 sem en cualquier adulto) o banderas rojas (disfagia, otalgia refleja, masa cervical) exigen descartar <strong>cáncer de laringe</strong>. <strong>NO</strong> dar antibióticos ni corticoides empíricos antes de visualizar las cuerdas vocales.</div>';
+        return;
+      }
+      if (tiempo === '2a4' && abuso) {
+        out.className = 'box-tint tint-warning stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">🎤 Disfonía Subaguda en Profesional de la Voz — Nasofibroscopía Preferente</div><div>Sospechar lesión benigna por fonotrauma (<strong>nódulos bilaterales</strong> o <strong>pólipo unilateral</strong>). Derivar a ORL para visualizar cuerdas vocales (idealmente &lt;4 sem) e iniciar higiene vocal y eventual <strong>fonoaudiología</strong>.</div>';
+        return;
+      }
+      if (tiempo === '2a4') {
+        out.className = 'box-tint tint-warning stack-sm txt-xs';
+        out.innerHTML = '<div class="fw-bold txt-sm">⏳ Disfonía de 2 a 4 Semanas sin FR Mayores — Seguimiento Estrecho / Derivación</div><div>Criterio UC recomienda ya programar <strong>nasofibroscopía</strong> si supera 2 semanas sin mejoría clara; nunca exceder 4 semanas sin visualizar cuerdas vocales. Mantener hidratación, cese de irritantes y evitar susurros.</div>';
+        return;
+      }
+      out.className = 'box-tint tint-success stack-sm txt-xs';
+      out.innerHTML = '<div class="fw-bold txt-sm">✅ LARINGITIS AGUDA VIRAL / POR ABUSO VOCAL (&lt;2 Semanas)</div><div>Conducta: <strong>reposo vocal relativo (NO susurrar)</strong>, hidratación abundante, humidificación y evitar tabaco. <strong>NO indicar antibióticos ni corticoides sistémicos.</strong> Indicar control obligatorio si persiste más de 2 semanas.</div>';
+    }
+    ['dEstridor', 'dSoplada', 'dRedFlag', 'dTiempo', 'dFuma', 'dAbuso'].forEach(id => {
+      document.getElementById(id).addEventListener('change', updateDisf);
+    });
+    updateDisf();
+
+    const CASES = [
+      {
+        id: 1, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Un hombre de 58 años, fumador de 35 paquetes-año y bebedor habitual, consulta en APS por disfonía progresiva de 5 semanas de evolución, sin fiebre ni síntomas respiratorios altos. En otro centro recibió azitromicina y prednisona oral por 5 días sin mejoría. Al examen físico cervical no se palpan masas. ¿Cuál es la conducta más adecuada?',
+        options: [
+          'Iniciar omeprazol 40 mg/día por 8 semanas como prueba terapéutica para reflujo faringolaríngeo.',
+          'Derivar prioritariamente a ORL para realizar nasofibroscopía diagnóstica y descartar cáncer de laringe.',
+          'Solicitar radiografía de cuello anteroposterior y lateral para evaluar las cuerdas vocales.',
+          'Indicar amoxicilina-ácido clavulánico por 10 días y reposo vocal absoluto.'
+        ],
+        correct: 1,
+        explain: 'Toda disfonía persistente >2–4 semanas, y en especial en un hombre >40 años fumador/bebedor, exige nasofibroscopía obligatoria para descartar cáncer de laringe. Ni la radiografía de cuello ni los ensayos empíricos con IBP o antibióticos reemplazan la visualización directa laríngea.',
+        errEscenario: 'Hombre fumador de 58 anos con disfonia progresiva de 5 semanas sin respuesta a ATB',
+        errPerla: 'Disfonia >2-4 semanas (especialmente fumador/bebedor >40a) -> nasofibroscopia obligatoria para descartar ca laringe'
+      },
+      {
+        id: 2, tag: 'LAGUNA',
+        stem: 'Una profesora de enseñanza básica de 31 años, no fumadora, consulta por disfonía fluctuante que empeora al final de la jornada escolar desde hace 3 meses. La nasofibroscopía demuestra dos lesiones pequeñas, blanquecinas, simétricas y bilaterales ubicadas en la unión del tercio anterior con los dos tercios posteriores de ambas cuerdas vocales, con movilidad conservada. ¿Cuál es el diagnóstico y el tratamiento de primera línea?',
+        options: [
+          'Pólipos vocales bilaterales; microcirugía laríngea inmediata.',
+          'Edema de Reinke; corticoides inhalados y omeprazol.',
+          'Nódulos vocales; rehabilitación fonoaudiológica (terapia vocal) e higiene vocal.',
+          'Papilomatosis laríngea; quimioterapia sistémica.'
+        ],
+        correct: 2,
+        explain: 'Mujer profesional de la voz con lesiones bilaterales y simétricas en la unión del tercio anterior y medio/dos tercios posteriores = nódulos vocales ("del cantante"). Su tratamiento de 1ª línea es fonoaudiología + higiene vocal (la mayoría revierte sin cirugía).',
+        errEscenario: 'Profesora no fumadora con lesiones bilaterales simetricas en union 1/3 anterior-medio de cuerdas vocales',
+        errPerla: 'Nodulos vocales: bilaterales simetricos en union 1/3 ant-medio por abuso vocal -> 1a linea fonoaudiologia'
+      },
+      {
+        id: 3, tag: 'CONFUNDI_DX',
+        stem: 'Un hombre de 64 años, fumador de 40 paquetes-año, consulta por disfonía de 6 semanas caracterizada por voz débil y "soplada", asociada a tos frecuente cada vez que bebe líquidos y baja de peso de 5 kg. Niega cirugías previas de cuello. La nasofibroscopía muestra la cuerda vocal izquierda fija en posición paramediana, sin lesiones mucosas laríngeas visibles. ¿Cuál es el estudio prioritario a solicitar?',
+        options: [
+          'Electromiografía laríngea ambulatoria en 3 meses.',
+          'TAC de cuello y tórax con contraste para estudiar todo el trayecto del nervio vago y laríngeo recurrente izquierdo.',
+          'Endoscopía digestiva alta solamente.',
+          'Resonancia magnética de oído interno.'
+        ],
+        correct: 1,
+        explain: 'Parálisis de cuerda vocal izquierda (voz soplada + aspiración de líquidos) en fumador sin cirugía cervical previa obliga a descartar compresión/infiltración del NLR izquierdo a lo largo de su largo recorrido intratorácico (cayado aórtico / ventana aortopulmonar: cáncer pulmonar, mediastino, esófago o tiroides) mediante TAC de cuello y tórax con contraste.',
+        errEscenario: 'Fumador de 64 anos con voz soplada, aspiracion de liquidos y paralisis de cuerda vocal izquierda',
+        errPerla: 'Paralisis cuerda vocal izquierda sin causa quirurgica -> TAC cuello y torax c/c (descartar ca pulmon/mediastino/tiroides)'
+      },
+      {
+        id: 4, tag: 'LECTURA',
+        stem: 'Respecto a la localización anatómica del carcinoma escamoso de laringe, ¿qué afirmación es correcta?',
+        options: [
+          'El cáncer supraglótico produce disfonía muy precoz y casi nunca da metástasis ganglionares cervicales.',
+          'El cáncer glótico es el más frecuente, consulta precozmente por disfonía, tiene escaso drenaje linfático y presenta el mejor pronóstico.',
+          'El cáncer subglótico es el más frecuente y se diagnostica habitualmente en etapa T1 por otalgia refleja.',
+          'El alcohol es un factor protector frente al efecto carcinogénico del tabaco en la supraglotis.'
+        ],
+        correct: 1,
+        explain: 'El cáncer glótico representa ~60% de los tumores laríngeos; altera precozmente la vibración cordal (disfonía temprana) y posee muy escaso drenaje linfático, logrando las mejores tasas de curación. En cambio, el supraglótico suele debutar tardíamente con disfagia, otalgia refleja y adenopatías cervicales precoces.',
+        errEscenario: 'Diferenciacion pronostica y clinica entre cancer laringeo glotico, supraglotico y subglotico',
+        errPerla: 'Ca laringe glotico: mas frecuente (~60%), disfonia precoz, pocos ganglios, MEJOR pronostico; supraglotico da adenopatias precoces'
+      },
+      {
+        id: 5, tag: 'CRITERIO_UC_EUNACOM',
+        stem: 'Una mujer de 28 años sin antecedentes relevantes consulta en APS por disfonía de 3 días de evolución iniciada durante un resfrío común con coriza y tos leve. Está afebril, sin disnea ni estridor. ¿Cuál es la indicación más adecuada?',
+        options: [
+          'Amoxicilina 500 mg cada 8 horas por 7 días para evitar sobreinfección laríngea.',
+          'Prednisona 40 mg/día por 5 días y reposo hablando solo en susurros.',
+          'Reposo vocal relativo (evitando gritar y evitando susurrar), hidratación abundante, evitar irritantes y reconsultar si persiste más de 2 semanas.',
+          'Derivación inmediata a Urgencia para laringoscopía directa bajo anestesia general.'
+        ],
+        correct: 2,
+        explain: 'Laringitis aguda viral (<2 sem, sin red flags): manejo sintomático con reposo vocal relativo (explicar NO susurrar, pues genera hiperaducción y mayor trauma glótico), hidratación y educación de alarma (>2 semanas requiere nasofibroscopía). No requiere antibióticos ni corticoides sistémicos.',
+        errEscenario: 'Mujer joven con disfonia de 3 dias asociada a resfrio comun sin signos de alarma',
+        errPerla: 'Laringitis aguda viral (<2 sem): reposo vocal relativo SIN susurrar + hidratacion; NO antibioticos ni corticoides de rutina'
+      }
+    ];
+
+    const answers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const errorExportBox = document.getElementById('errorExportBox');
+    const cliOutput = document.getElementById('cliOutput');
+
+    function renderQuiz() {
+      let score = 0; const wrongs = [];
+      quizContainer.innerHTML = CASES.map(c => {
+        const chosen = answers[c.id];
+        const done = chosen !== undefined;
+        if (done && chosen === c.correct) score++;
+        if (done && chosen !== c.correct) wrongs.push(c);
+        const optsHtml = c.options.map((o, i) => {
+          let cls = 'quiz-opt';
+          if (done) {
+            if (i === c.correct) cls += ' opt-correct';
+            else if (i === chosen) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          return `<button type="button" class="${cls}" data-cid="${c.id}" data-oi="${i}"><strong>${String.fromCharCode(65 + i)})</strong> ${o}</button>`;
+        }).join('');
+        const fb = done ? `<div class="box-tint ${chosen === c.correct ? 'tint-success' : 'tint-error'} txt-xs" style="margin-top:8px;"><strong>${chosen === c.correct ? '✓ Correcto' : '✗ Ojo aquí'} (${c.tag}):</strong> ${c.explain}</div>` : '';
+        return `<div class="card stack-sm"><div class="row-between"><span class="fw-bold txt-sm">Caso ${c.id}</span><span class="pill mono">${c.tag}</span></div><p class="txt-sm">${c.stem}</p><div class="stack-sm">${optsHtml}</div>${fb}</div>`;
+      }).join('');
+      quizScoreText.textContent = `${score} / ${CASES.length}`;
+      quizScoreBadge.textContent = `${score}/${CASES.length}`;
+      quizContainer.querySelectorAll('.quiz-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          const cid = Number(b.dataset.cid);
+          if (answers[cid] !== undefined) return;
+          answers[cid] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      if (wrongs.length) {
+        errorExportBox.classList.remove('hidden');
+        cliOutput.textContent = wrongs.map(w => `uv run python .agents/skills/tutor-eunacom/scripts/eunacom_tools.py log-error --area "ORL" --subtema "ORL-10 Disfonia aguda cronica y cancer de laringe" --plataforma "Ficha Interactiva" --tipo ${w.tag} --escenario "${w.errEscenario}" --por-que "Revisar criterio ORL-10" --perla "${w.errPerla}" --sync`).join('\n');
+      } else {
+        errorExportBox.classList.add('hidden');
+      }
+    }
+    document.getElementById('btnResetQuiz').addEventListener('click', () => { Object.keys(answers).forEach(k => delete answers[k]); renderQuiz(); });
+    document.getElementById('btnCopyCli').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(cliOutput.textContent));
+    renderQuiz();
+  </script>
+
+<script src="./metodo.js"></script>
+<script id="eunacom-pwa-bridge">
+(function () {
+  var SHEET_KEY = "ORL-10";
+  var SHEET_TITLE = "Disfonia aguda cronica y cancer de laringe";
+  var SHEET_IMPACT = 5;
+  var SHEET_EXIG = "Sospecha / Derivacion / No";
+  var PROG_STORAGE = 'eunacom-progress-v2';
+
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_STORAGE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProg(obj) {
+    try { localStorage.setItem(PROG_STORAGE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  // 1. Sincronizar tema claro/oscuro con el índice PWA
+  try {
+    var savedTheme = localStorage.getItem('eunacom-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    var tBtn = document.getElementById('btnTheme');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          var t = document.documentElement.getAttribute('data-theme');
+          if (t) localStorage.setItem('eunacom-theme', t);
+        }, 0);
+      });
+    }
+  } catch (e) {}
+
+  // 2. Registrar última apertura para historial de estudio
+  try {
+    var p0 = loadProg();
+    if (!p0.sheets) p0.sheets = {};
+    if (!p0.sheets[SHEET_KEY]) p0.sheets[SHEET_KEY] = { status: 'pending', fav: false, reviews: 0 };
+    p0.sheets[SHEET_KEY].lastOpened = todayIso();
+    p0.sheets[SHEET_KEY].title = SHEET_TITLE;
+    saveProg(p0);
+  } catch (e) {}
+
+  // 3. Inyectar botón "← App", Semáforo de dominio y Favorito
+  if (!document.getElementById('pwa-back-home')) {
+    var back = document.createElement('a');
+    back.id = 'pwa-back-home';
+    var lastHash = '';
+    try { lastHash = sessionStorage.getItem('eunacom-last-path') || ''; } catch (e) {}
+    back.href = './index.html' + lastHash;
+    back.textContent = '← App';
+    back.style.cssText =
+      'display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;' +
+      'text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#cbd5e1);' +
+      'background:var(--card,#fff);color:var(--primary,#2563eb);white-space:nowrap;';
+
+    var mBtn = document.createElement('button');
+    mBtn.id = 'pwa-mastery-btn';
+    mBtn.type = 'button';
+    mBtn.title = 'Toca para cambiar estado de estudio (Pendiente → Repasar → Dominada)';
+
+    var favBtn = document.createElement('button');
+    favBtn.id = 'pwa-fav-btn';
+    favBtn.type = 'button';
+    favBtn.title = 'Marcar ficha favorita';
+
+    var methodBtn = document.createElement('button');
+    methodBtn.id = 'pwa-method-btn';
+    methodBtn.type = 'button';
+    methodBtn.title = 'Ver cómo estudiar esta ficha según su Impacto y qué hacer después';
+    methodBtn.textContent = (SHEET_IMPACT >= 3 && SHEET_IMPACT <= 6)
+      ? ('📖 Método · Imp ' + SHEET_IMPACT)
+      : '📖 Método · Proc';
+    methodBtn.addEventListener('click', function () {
+      if (window.EunacomMetodo) {
+        window.EunacomMetodo.open({
+          code: SHEET_KEY,
+          title: SHEET_TITLE,
+          impact: SHEET_IMPACT,
+          exigencia: SHEET_EXIG,
+          insideSheet: true
+        });
+      }
+    });
+
+    function renderMastery() {
+      var p = loadProg();
+      var entry = (p.sheets && p.sheets[SHEET_KEY]) || { status: 'pending', fav: false, reviews: 0 };
+      var st = entry.status || 'pending';
+      if (st === 'mastered') {
+        mBtn.textContent = '🟢 Dominada' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-success-bg, rgba(21,128,61,0.12))';
+        mBtn.style.borderColor = 'var(--tint-success-bd, rgba(21,128,61,0.4))';
+        mBtn.style.color = 'var(--success, #15803d)';
+      } else if (st === 'review') {
+        mBtn.textContent = '🟡 Repasar' + (entry.nextReview ? ' · ' + entry.nextReview.slice(5) : '');
+        mBtn.style.background = 'var(--tint-warning-bg, rgba(180,83,9,0.12))';
+        mBtn.style.borderColor = 'var(--tint-warning-bd, rgba(180,83,9,0.4))';
+        mBtn.style.color = 'var(--warning, #b45309)';
+      } else {
+        mBtn.textContent = '⚪ Pendiente';
+        mBtn.style.background = 'var(--card, #fff)';
+        mBtn.style.borderColor = 'var(--border, #cbd5e1)';
+        mBtn.style.color = 'var(--muted, #475569)';
+      }
+      favBtn.textContent = entry.fav ? '⭐' : '☆';
+      favBtn.style.borderColor = entry.fav ? 'var(--warning, #b45309)' : 'var(--border, #cbd5e1)';
+    }
+
+    mBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      var order = ['pending', 'review', 'mastered'];
+      var next = order[(order.indexOf(e.status || 'pending') + 1) % order.length];
+      e.status = next;
+      e.title = SHEET_TITLE;
+      e.updatedAt = todayIso();
+      if (next === 'review') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(3);
+      } else if (next === 'mastered') {
+        e.reviews = (e.reviews || 0) + 1;
+        e.nextReview = addDaysIso(e.reviews >= 3 ? 30 : 10);
+      } else {
+        e.nextReview = '';
+      }
+      p.sheets[SHEET_KEY] = e;
+      if (!p.activity) p.activity = {};
+      p.activity[todayIso()] = (p.activity[todayIso()] || 0) + 1;
+      saveProg(p);
+      renderMastery();
+    });
+
+    favBtn.addEventListener('click', function () {
+      var p = loadProg();
+      if (!p.sheets) p.sheets = {};
+      var e = p.sheets[SHEET_KEY] || { status: 'pending', fav: false, reviews: 0 };
+      e.fav = !e.fav;
+      e.title = SHEET_TITLE;
+      p.sheets[SHEET_KEY] = e;
+      saveProg(p);
+      renderMastery();
+    });
+
+    renderMastery();
+
+    var row = document.querySelector('.title-row');
+    if (row) {
+      row.insertBefore(back, row.firstChild);
+      row.appendChild(mBtn);
+      row.appendChild(methodBtn);
+      row.appendChild(favBtn);
+    } else {
+      var bar = document.createElement('div');
+      bar.style.cssText =
+        'position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;' +
+        'background:var(--bg,#f8fafc);border-bottom:1px solid var(--border,#cbd5e1);';
+      bar.appendChild(back);
+      bar.appendChild(mBtn);
+      bar.appendChild(methodBtn);
+      bar.appendChild(favBtn);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
+  // 4. Deep-link desde buscador Full-Text: #tab=tab-tx&q=Parkland
+  function normStr(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function applyDeepLink() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw || raw.indexOf('=') === -1) return;
+    var params = new URLSearchParams(raw);
+    var tabId = params.get('tab');
+    var q = (params.get('q') || '').trim();
+    if (tabId) {
+      var tBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (tBtn) tBtn.click();
+    }
+    if (q && q.length >= 2) {
+      var container = (tabId && document.getElementById(tabId)) || document.querySelector('main') || document.body;
+      var qNorm = normStr(q);
+      var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue || '';
+        if (!val.trim()) continue;
+        var idx = normStr(val).indexOf(qNorm);
+        if (idx !== -1) {
+          try {
+            var before = val.slice(0, idx);
+            var match = val.slice(idx, idx + q.length);
+            var after = val.slice(idx + q.length);
+            var frag = document.createDocumentFragment();
+            if (before) frag.appendChild(document.createTextNode(before));
+            var mark = document.createElement('mark');
+            mark.className = 'eunacom-hit';
+            mark.textContent = match;
+            frag.appendChild(mark);
+            if (after) frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag, node);
+            setTimeout(function () {
+              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          } catch (e) {}
+          break;
+        }
+      }
+    }
+  }
+  setTimeout(applyDeepLink, 60);
+  window.addEventListener('hashchange', applyDeepLink);
+
+  // 5. Service Worker offline
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>

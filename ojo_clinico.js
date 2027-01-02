@@ -1,5 +1,5 @@
-/* Módulo Entrenador Visual "Ojo Clínico" — ECG (18) + Rx de Tórax Pediátrica/Urgencias (14)
- * 100% Offline · Motor vectorial SVG calibrado + Overlays interactivos + Contraste UC vs EUNACOM/MINSAL
+/* Módulo Entrenador Visual "Ojo Clínico 2.0" — ECG Avanzado (42) + Rx Tórax/Abdomen/ORL (28) = 70 casos
+ * 100% Offline · Motor vectorial SVG calibrado + Caliper Interactivo (mm/ms/lpm/QTc Bazett) + Overlays + Contraste UC vs EUNACOM/MINSAL
  * Uso académico / entrenamiento diagnóstico — verificar siempre contexto clínico real y trazados originales.
  */
 (function () {
@@ -14,7 +14,7 @@
     mode: 'train', // train | atlas | guia
     // Filtros
     modFilter: 'all', // all | ecg | rx
-    catFilter: 'all', // all | pediatria | urgencias | disionias | trampa
+    catFilter: 'all', // all | cardio_avanzado | rx_torax_mi | rx_abdomen | via_aerea_orl | pediatria | urgencias | disionias | trampa
     poolFilter: 'all', // all | unseen | wrong | ok
     // Sesión Modo Ciego
     session: null, // { items, idx, answers, revealed, showOverlay, showChecklist, ecgTheme, rxInvert, showRuler }
@@ -24,9 +24,54 @@
     atlasEcgTheme: 'paper', // paper | monitor
     atlasRxInvert: false,
     atlasRuler: false,
+    // Caliper interactivo ECG
+    caliper: {
+      caseId: null,
+      x1: null,
+      x2: null,
+      savedRR: null,
+      savedQT: null
+    },
     // Guía
     guiaTab: 'ecg' // ecg | rx
   };
+
+  function getExt() {
+    return window.EunacomOjoClinicoExt || null;
+  }
+
+  function ensureCaliperCase(caseId) {
+    if (state.caliper.caseId !== caseId) {
+      state.caliper.caseId = caseId;
+      state.caliper.x1 = null;
+      state.caliper.x2 = null;
+      state.caliper.savedRR = null;
+      state.caliper.savedQT = null;
+    }
+    return state.caliper;
+  }
+
+  function caliperMeasure(x1, x2) {
+    const ext = getExt();
+    if (ext && ext.caliper && ext.caliper.measure) {
+      return ext.caliper.measure(x1, x2);
+    }
+    const dxPx = Math.abs((Number(x2) || 0) - (Number(x1) || 0));
+    const mm = Number((dxPx / 5).toFixed(1));
+    const ms = Math.round(mm * 40);
+    const hr = (ms >= 120 && ms <= 3000) ? Math.round(60000 / ms) : null;
+    return { dxPx, mm, ms, hr, interp: { text: ms + ' ms', tone: 'pri' } };
+  }
+
+  function caliperCalcQTc(qtMs, rrMs) {
+    const ext = getExt();
+    if (ext && ext.caliper && ext.caliper.calcQTcBazett) {
+      return ext.caliper.calcQTcBazett(qtMs, rrMs);
+    }
+    if (!qtMs || !rrMs) return null;
+    const qtc = Math.round(qtMs / Math.sqrt(rrMs / 1000));
+    return { qtc, qt: Math.round(qtMs), rr: Math.round(rrMs), hr: Math.round(60000 / rrMs), label: 'QTc Bazett', tone: qtc >= 500 ? 'err' : (qtc > 450 || qtc < 350 ? 'warn' : 'ok') };
+  }
 
   let mountContainer = null;
   let sheetLookup = new Map();
@@ -161,12 +206,19 @@
     const rMu = qrsT0 + 0.036 * qrsScale;
     const sMu = qrsT0 + 0.064 * qrsScale;
     const r2Mu = qrsT0 + 0.092 * qrsScale;
-    const jPt = qrsT0 + (r2Amp ? 0.115 : 0.082) * qrsScale;
+    const jPt = qrsT0 + (r2Amp ? 0.115 : (cfg.lbbbBroadR ? 0.095 : 0.082)) * qrsScale;
 
     if (qAmp !== 0) v += qAmp * gauss(dt, qMu, 0.0075 * qrsScale);
-    if (rAmp !== 0) v += rAmp * gauss(dt, rMu, 0.0115 * qrsScale);
+    if (cfg.lbbbBroadR && rAmp !== 0) {
+      // R ancha mellada en meseta "en M" (BCRI V5–V6)
+      v += rAmp * (0.88 * gauss(dt, qrsT0 + 0.034 * qrsScale, 0.017 * qrsScale) + 0.84 * gauss(dt, qrsT0 + 0.066 * qrsScale, 0.017 * qrsScale));
+    } else if (rAmp !== 0) {
+      v += rAmp * gauss(dt, rMu, 0.0115 * qrsScale);
+    }
     if (sAmp !== 0) v += sAmp * gauss(dt, sMu, 0.011 * qrsScale);
+    if (cfg.slurredS) v += cfg.slurredS * gauss(dt, qrsT0 + 0.086 * qrsScale, 0.022 * qrsScale);
     if (r2Amp !== 0) v += r2Amp * gauss(dt, r2Mu, 0.016 * qrsScale);
+    if (cfg.jWave) v += cfg.jWave * gauss(dt, jPt + 0.014, 0.016);
 
     // Segmento ST + Onda T
     const tMu = jPt + stDur + tSigma * 1.45;
@@ -185,18 +237,32 @@
           v += stElev * decay * (dt < jPt ? gauss(dt, jPt, 0.008) : 1);
         }
       } else if (stShape === 'concave') {
-        // Silla de montar cóncava (Pericarditis)
+        // Silla de montar cóncava (Pericarditis / Repolarización precoz)
         const sEnv = dt < jPt ? gauss(dt, jPt, 0.01) : (1 - 0.35 * Math.sin(u * Math.PI)) * (1 - 0.6 * u);
         v += stElev * sEnv;
+      } else if (stShape === 'dewinter') {
+        // Patrón De Winter: infradesnivel del punto J ascendente hacia T picuda simétrica
+        const rise = dt < jPt ? gauss(dt, jPt, 0.008) : Math.pow(1 - u, 1.35);
+        v += stElev * rise;
+      } else if (stShape === 'strain') {
+        // Sobrecarga sistólica / strain (HVI / BCRI)
+        const stEnv = dt < jPt ? gauss(dt, jPt, 0.01) : Math.sin(u * Math.PI * 0.85);
+        v += stElev * stEnv;
       } else {
         const flatEnv = dt < jPt ? gauss(dt, jPt, 0.01) : Math.cos(u * Math.PI * 0.5);
         v += stElev * flatEnv;
       }
     }
 
-    // Onda T fisiológica asimétrica
-    if (tAmp !== 0) {
-      v += tAmp * asymWave(dt, tMu, tSigma * 1.18, tSigma * 0.80);
+    // Onda T (bifásica para Wellens A, simétrica o fisiológica asimétrica)
+    if (cfg.tBiphasic) {
+      const posAmp = cfg.tBiphasic.pos || 0;
+      const negAmp = cfg.tBiphasic.neg || 0;
+      v += posAmp * gauss(dt, tMu - 0.032, 0.026) + negAmp * gauss(dt, tMu + 0.034, 0.032);
+    } else if (tAmp !== 0) {
+      v += cfg.tSym
+        ? tAmp * gauss(dt, tMu, tSigma)
+        : tAmp * asymWave(dt, tMu, tSigma * 1.18, tSigma * 0.80);
     }
 
     // Onda U (Hipokalemia)
@@ -372,15 +438,210 @@
       return pts;
     }
 
-    // Default: Ritmo regular (sinusal, TSV, WPW, QT largo, HiperK, HypoK, HypoCa, STEMI, Pericarditis, Brugada, ADT)
+    if (kind === 'mobitz2') {
+      // Bloqueo AV 2º grado Mobitz II: PR estrictamente constante (0.16 s) + P bloqueada súbita + QRS ligeramente ancho
+      const pPeriod = 0.78;
+      const pStarts = [];
+      for (let i = 0; i < 9; i++) {
+        const t0 = 0.10 + i * pPeriod;
+        if (t0 > durationSec + 0.2) break;
+        const dropped = (i === 3 || i === 7);
+        pStarts.push({ t0, dropped });
+      }
+      for (let t = 0; t <= durationSec; t += step) {
+        let y = 0;
+        for (let i = 0; i < pStarts.length; i++) {
+          const dt = t - pStarts[i].t0;
+          if (dt >= -0.04 && dt <= 0.80) {
+            y += evalSingleComplex(dt, {
+              pr: 0.16,
+              droppedQrs: pStarts[i].dropped,
+              pAmp: 0.16,
+              rAmp: 1.08,
+              sAmp: -0.34,
+              qrsScale: 1.28,
+              tAmp: 0.24
+            });
+          }
+        }
+        pts.push([t, y]);
+      }
+      return pts;
+    }
+
+    if (kind === 'paced') {
+      // Marcapasos ventricular normofuncionante: espiga vertical + QRS ancho tipo BCRI 1:1
+      const rr = leadSpec.rr || 0.85;
+      const spikes = [];
+      for (let ts = 0.14; ts < durationSec + 0.3; ts += rr) spikes.push(ts);
+      for (let t = 0; t <= durationSec; t += step) {
+        let y = 0;
+        for (let i = 0; i < spikes.length; i++) {
+          const dt = t - spikes[i];
+          if (dt >= -0.02 && dt <= 0.02) {
+            y += 1.55 * gauss(dt, 0, 0.0042) - 0.30 * gauss(dt, 0.007, 0.0035);
+          }
+          if (dt >= -0.01 && dt <= 0.72) {
+            y += evalSingleComplex(dt - 0.012, Object.assign({ noP: true, pr: 0.0 }, leadSpec));
+          }
+        }
+        pts.push([t, y]);
+      }
+      return pts;
+    }
+
+    if (kind === 'paced_fail') {
+      // Falla de captura de marcapasos: 1ª espiga captura, siguientes 4 espigas huérfanas sin QRS + escape ventricular lento
+      const spikes = [0.24, 1.09, 1.94, 2.79, 3.64, 4.49, 5.34];
+      const escapes = [2.36, 4.10];
+      for (let t = 0; t <= durationSec; t += step) {
+        let y = 0;
+        for (let i = 0; i < spikes.length; i++) {
+          const dt = t - spikes[i];
+          if (dt >= -0.02 && dt <= 0.02) {
+            y += 1.55 * gauss(dt, 0, 0.0042) - 0.30 * gauss(dt, 0.007, 0.0035);
+          }
+          if (i === 0 && dt >= -0.01 && dt <= 0.72) {
+            y += evalSingleComplex(dt - 0.012, {
+              noP: true, pr: 0.0, qAmp: 0, rAmp: 0.14, sAmp: -1.10, qrsScale: 1.62, stElev: 0.14, stShape: 'concave', tAmp: 0.30
+            });
+          }
+        }
+        for (let i = 0; i < escapes.length; i++) {
+          const dt = t - escapes[i];
+          if (dt >= -0.04 && dt <= 0.72) {
+            y += evalSingleComplex(dt, {
+              noP: true, pr: 0.0, qAmp: -0.10, rAmp: 0.92, sAmp: -0.58, qrsScale: 1.75, stDur: 0.11, tAmp: -0.32
+            });
+          }
+        }
+        pts.push([t, y]);
+      }
+      return pts;
+    }
+
+    if (kind === 'wpw_afib') {
+      // FA preexcitada (WPW): FBI (Fast, Broad, Irregular) con QRS ancho de morfología cambiante latido a latido
+      const rrs = [0.28, 0.34, 0.24, 0.40, 0.26, 0.32, 0.23, 0.38, 0.27, 0.24, 0.36, 0.25, 0.31, 0.24, 0.35, 0.27, 0.29, 0.25];
+      const scales = [1.85, 1.45, 2.05, 1.35, 1.95, 1.60, 2.10, 1.50, 1.90, 1.70, 1.40, 2.00, 1.65, 1.95, 1.45, 1.85, 1.55, 1.90];
+      const amps = [1.32, 1.05, 1.46, 0.95, 1.38, 1.15, 1.48, 1.08, 1.34, 1.24, 0.98, 1.42, 1.18, 1.36, 1.04, 1.30, 1.12, 1.38];
+      const beats = [];
+      let cur = 0.14;
+      for (let i = 0; i < rrs.length && cur < durationSec + 0.3; i++) {
+        beats.push({ t0: cur, qrsScale: scales[i % scales.length], rAmp: amps[i % amps.length] });
+        cur += rrs[i];
+      }
+      for (let t = 0; t <= durationSec; t += step) {
+        let y = 0.04 * Math.sin(2 * Math.PI * 7.2 * t);
+        for (let i = 0; i < beats.length; i++) {
+          const dt = t - beats[i].t0;
+          if (dt >= -0.04 && dt <= 0.36) {
+            y += evalSingleComplex(dt, {
+              noP: true, pr: 0.0, delta: 0.45, qAmp: 0, rAmp: beats[i].rAmp, sAmp: -0.35,
+              qrsScale: beats[i].qrsScale, stDur: 0.03, tAmp: -0.34, tSigma: 0.028
+            });
+          }
+        }
+        pts.push([t, y]);
+      }
+      return pts;
+    }
+
+    if (kind === 'mat') {
+      // Taquicardia Auricular Multifocal (TAM): irregular >100 lpm con >=3 morfologías de onda P y línea isoeléctrica
+      const spec = [
+        { rr: 0.48, pAmp: 0.28, pDur: 0.07, pr: 0.12 }, // P1 alta picuda
+        { rr: 0.58, pAmp: 0.12, pDur: 0.12, pr: 0.20 }, // P2 plana ancha
+        { rr: 0.45, pAmp: -0.16, pDur: 0.08, pr: 0.14 }, // P3 negativa
+        { rr: 0.54, pAmp: 0.26, pDur: 0.07, pr: 0.12 },
+        { rr: 0.62, pAmp: 0.11, pDur: 0.12, pr: 0.21 },
+        { rr: 0.46, pAmp: -0.15, pDur: 0.08, pr: 0.14 },
+        { rr: 0.52, pAmp: 0.27, pDur: 0.07, pr: 0.12 },
+        { rr: 0.56, pAmp: -0.16, pDur: 0.08, pr: 0.15 },
+        { rr: 0.47, pAmp: 0.12, pDur: 0.11, pr: 0.19 },
+        { rr: 0.55, pAmp: 0.28, pDur: 0.07, pr: 0.12 },
+        { rr: 0.50, pAmp: -0.15, pDur: 0.08, pr: 0.14 }
+      ];
+      const beats = [];
+      let cur = 0.14;
+      for (let i = 0; i < spec.length && cur < durationSec + 0.3; i++) {
+        beats.push(Object.assign({ t0: cur }, spec[i]));
+        cur += spec[i].rr;
+      }
+      for (let t = 0; t <= durationSec; t += step) {
+        let y = 0;
+        for (let i = 0; i < beats.length; i++) {
+          const dt = t - beats[i].t0;
+          if (dt >= -0.04 && dt <= 0.60) {
+            y += evalSingleComplex(dt, {
+              pAmp: beats[i].pAmp, pDur: beats[i].pDur, pr: beats[i].pr,
+              rAmp: 1.08, sAmp: -0.22, stDur: 0.07, tAmp: 0.24, tSigma: 0.036
+            });
+          }
+        }
+        pts.push([t, y]);
+      }
+      return pts;
+    }
+
+    if (kind === 'bigeminy') {
+      // Bigeminismo ventricular: 1 sinusal + 1 ESV prematura ancha + pausa compensatoria completa (ciclo total = 1.50 s)
+      const pairs = [0.10, 1.60, 3.10, 4.60];
+      for (let t = 0; t <= durationSec; t += step) {
+        let y = 0;
+        for (let i = 0; i < pairs.length; i++) {
+          const dtS = t - pairs[i];
+          if (dtS >= -0.04 && dtS <= 0.62) {
+            y += evalSingleComplex(dtS, { pAmp: 0.15, pr: 0.15, rAmp: 1.12, sAmp: -0.20, stDur: 0.09, tAmp: 0.28 });
+          }
+          const dtV = t - (pairs[i] + 0.56); // ESV prematura
+          if (dtV >= -0.04 && dtV <= 0.68) {
+            y += evalSingleComplex(dtV, {
+              noP: true, pr: 0.0, qAmp: 0.18, rAmp: -1.18, sAmp: 0.22, qrsScale: 1.80, stElev: 0.16, stShape: 'concave', stDur: 0.08, tAmp: 0.44
+            });
+          }
+        }
+        pts.push([t, y]);
+      }
+      return pts;
+    }
+
+    if (kind === 'aivr') {
+      // Ritmo Idioventricular Acelerado (RIVA): regular QRS ancho ~78 lpm (RR 0.77 s) con disociación AV benigna
+      const rr = 0.77;
+      const beats = [];
+      for (let tb = 0.16; tb < durationSec + 0.3; tb += rr) beats.push(tb);
+      const pTimes = [];
+      for (let tp = 0.28; tp < durationSec + 0.3; tp += 0.84) pTimes.push(tp);
+      for (let t = 0; t <= durationSec; t += step) {
+        let y = 0;
+        for (let i = 0; i < pTimes.length; i++) {
+          const dt = t - pTimes[i];
+          if (dt >= -0.02 && dt <= 0.14) y += 0.12 * gauss(dt, 0.045, 0.020);
+        }
+        for (let i = 0; i < beats.length; i++) {
+          const dt = t - beats[i];
+          if (dt >= -0.04 && dt <= 0.72) {
+            y += evalSingleComplex(dt, {
+              noP: true, pr: 0.0, qAmp: -0.10, rAmp: 1.15, sAmp: -0.45, qrsScale: 1.78, stElev: -0.10, stDur: 0.09, tAmp: -0.34
+            });
+          }
+        }
+        pts.push([t, y]);
+      }
+      return pts;
+    }
+
+    // Default: Ritmo regular (sinusal, TSV, WPW, QT largo, HiperK, HypoK, HypoCa, STEMI, Pericarditis, Brugada, ADT, Wellens, De Winter, BCRI, BCRD, HVI, HiperCa, Hipotermia, Repol. Precoz)
     const rr = leadSpec.rr || 0.80;
     const startOffset = leadSpec.startOffset !== undefined ? leadSpec.startOffset : 0.10;
+    const noiseAmp = leadSpec.noiseAmp || 0;
     const beats = [];
     for (let tb = startOffset; tb < durationSec + 0.4; tb += rr) {
       beats.push(tb);
     }
     for (let t = 0; t <= durationSec; t += step) {
-      let y = 0;
+      let y = noiseAmp ? noiseAmp * (Math.sin(2 * Math.PI * 19.5 * t) + 0.6 * Math.cos(2 * Math.PI * 31.0 * t)) : 0;
       for (let i = 0; i < beats.length; i++) {
         const dt = t - beats[i];
         if (dt >= -0.08 && dt <= Math.max(0.85, rr + 0.15)) {
@@ -418,7 +679,8 @@
       : { bg: '#fff6f6', minor: '#f8d0d6', major: '#e595a3', trace: '#0f172a', label: '#9f1239', cal: '#0f172a', accent: '#dc2626' };
 
     const gridId = `ecgGrid_${caseObj.id}_${theme}`;
-    let svg = `<svg class="visual-svg ecg-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trazado electrocardiográfico">
+    const stripTotalH = stripH * leads.length;
+    let svg = `<svg class="visual-svg ecg-svg ${showRuler ? 'caliper-active' : ''}" viewBox="0 0 ${W} ${H}" data-ecg-caliper="${showRuler ? '1' : '0'}" data-strip-h="${stripTotalH}" data-ecg-theme="${theme}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trazado electrocardiográfico">
       <defs>
         <pattern id="${gridId}_sm" width="${pxPerMm}" height="${pxPerMm}" patternUnits="userSpaceOnUse">
           <path d="M ${pxPerMm} 0 L 0 0 0 ${pxPerMm}" fill="none" stroke="${palette.minor}" stroke-width="0.65" />
@@ -526,17 +788,148 @@
       });
     }
 
+    // Capa interactiva del Caliper ECG (líneas A/B + etiqueta flotante mm/ms/lpm)
+    if (showRuler) {
+      const cal = opts.caliper || ensureCaliperCase(caseObj.id);
+      svg += `<g id="ecgCaliperLayer" class="ecg-caliper-layer">${renderCaliperSvgMarkup(cal, stripTotalH, W, theme)}</g>`;
+    }
+
     svg += `</svg>`;
     return svg;
   }
 
+  function renderCaliperSvgMarkup(cal, stripTotalH, W, theme) {
+    if (!cal) return '';
+    const fillBg = theme === 'monitor' ? 'rgba(6,21,16,0.92)' : 'rgba(15,23,42,0.92)';
+    const x1 = cal.x1;
+    const x2 = cal.x2;
+    let out = '';
+
+    if (x1 == null && x2 == null) {
+      const hint = '👆 Toca 2 puntos en el trazado para medir (mm · ms · lpm)';
+      const hw = 326;
+      const hx = Math.round((W - hw) / 2);
+      out += `<rect x="${hx}" y="8" width="${hw}" height="21" rx="6" fill="${fillBg}" stroke="#38bdf8" stroke-width="1.2" />`;
+      out += `<text x="${W / 2}" y="22" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#e0f2fe">${hint}</text>`;
+      return out;
+    }
+
+    if (x1 != null && x2 != null) {
+      const minX = Math.min(x1, x2);
+      const maxX = Math.max(x1, x2);
+      const spanW = Math.max(1, maxX - minX);
+      const m = caliperMeasure(x1, x2);
+      out += `<rect x="${minX}" y="0" width="${spanW}" height="${stripTotalH}" fill="#38bdf8" fill-opacity="0.16" />`;
+      out += `<line x1="${minX}" y1="30" x2="${maxX}" y2="30" stroke="#fbbf24" stroke-width="2" />`;
+      out += `<circle cx="${minX}" cy="30" r="3" fill="#38bdf8" /><circle cx="${maxX}" cy="30" r="3" fill="#f97316" />`;
+      const lbl = `${m.mm.toFixed(1)} mm · ${m.ms} ms${m.hr ? ' · ' + m.hr + ' lpm' : ''}`;
+      const lw = Math.max(130, lbl.length * 6.7 + 16);
+      const lx = Math.max(52, Math.min(W - lw - 6, Math.round((minX + maxX) / 2 - lw / 2)));
+      out += `<rect x="${lx}" y="6" width="${lw}" height="20" rx="5" fill="${fillBg}" stroke="#fbbf24" stroke-width="1.3" />`;
+      out += `<text x="${lx + lw / 2}" y="20" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="800" fill="#fef08a">${esc(lbl)}</text>`;
+    }
+
+    if (x1 != null) {
+      out += `<line x1="${x1}" y1="0" x2="${x1}" y2="${stripTotalH}" stroke="#0ea5e9" stroke-width="2.1" stroke-dasharray="4 2" />`;
+      out += `<circle cx="${x1}" cy="${stripTotalH - 12}" r="9" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.4" />`;
+      out += `<text x="${x1}" y="${stripTotalH - 8.5}" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="800" fill="#ffffff">A</text>`;
+    }
+    if (x2 != null) {
+      out += `<line x1="${x2}" y1="0" x2="${x2}" y2="${stripTotalH}" stroke="#f97316" stroke-width="2.1" stroke-dasharray="4 2" />`;
+      out += `<circle cx="${x2}" cy="${stripTotalH - 12}" r="9" fill="#f97316" stroke="#ffffff" stroke-width="1.4" />`;
+      out += `<text x="${x2}" y="${stripTotalH - 8.5}" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="800" fill="#ffffff">B</text>`;
+    }
+    return out;
+  }
+
+  function renderCaliperPanel(cal) {
+    const hasPair = cal && cal.x1 != null && cal.x2 != null;
+    const m = hasPair ? caliperMeasure(cal.x1, cal.x2) : null;
+    const qtcRes = (cal && cal.savedRR && cal.savedQT) ? caliperCalcQTc(cal.savedQT, cal.savedRR) : null;
+    const interpTone = m ? m.interp.tone : 'muted';
+    const badgeCls = interpTone === 'err' ? 'badge-err' : (interpTone === 'warn' ? 'badge-warn' : (interpTone === 'ok' ? 'badge-ok' : (interpTone === 'pri' ? 'badge-pri' : 'badge-muted')));
+
+    return `
+      <div id="caliperPanelRoot" class="caliper-bar stack-sm">
+        <div class="row-between">
+          <div class="txt-xs fw-bold txt-pri">📏 Caliper Interactivo ECG <span class="txt-muted" style="font-weight:500;">(toca o arrastra A y B)</span></div>
+          <button type="button" class="btn-sm" data-cal-act="clear">↺ Limpiar</button>
+        </div>
+
+        <div class="caliper-metrics">
+          <div class="caliper-tile">
+            <span>Distancia (Δx)</span>
+            <strong class="mono">${m ? m.mm.toFixed(1) + ' mm' : '—'}</strong>
+          </div>
+          <div class="caliper-tile">
+            <span>Tiempo (Δt)</span>
+            <strong class="mono">${m ? m.ms + ' ms' : '—'}</strong>
+          </div>
+          <div class="caliper-tile">
+            <span>FC (si RR)</span>
+            <strong class="mono">${m && m.hr ? m.hr + ' lpm' : '—'}</strong>
+          </div>
+        </div>
+
+        <div class="caliper-interp">
+          <span class="badge ${badgeCls}" style="white-space:normal;text-align:left;line-height:1.3;">${m ? esc(m.interp.text) : (cal && cal.x1 != null ? 'Punto A marcado · toca un 2° punto (B) para medir intervalo' : 'Toca 2 puntos sobre el papel ECG (ej. inicio Q → fin S, o R → R)')}</span>
+        </div>
+
+        ${(cal && (cal.x1 != null || cal.x2 != null)) ? `
+          <div class="caliper-nudge-row">
+            <div class="caliper-nudge-grp">
+              <span class="txt-xs fw-bold" style="color:#0ea5e9;">Pin A</span>
+              <button type="button" class="btn-sm" data-cal-nudge="a:-1" title="-8 ms (-0,2 mm)">◀</button>
+              <button type="button" class="btn-sm" data-cal-nudge="a:1" title="+8 ms (+0,2 mm)">▶</button>
+            </div>
+            ${cal.x2 != null ? `
+              <div class="caliper-nudge-grp">
+                <span class="txt-xs fw-bold" style="color:#f97316;">Pin B</span>
+                <button type="button" class="btn-sm" data-cal-nudge="b:-1" title="-8 ms (-0,2 mm)">◀</button>
+                <button type="button" class="btn-sm" data-cal-nudge="b:1" title="+8 ms (+0,2 mm)">▶</button>
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+
+        <div class="caliper-qtc-row">
+          <button type="button" class="btn-sm ${cal && cal.savedRR ? 'btn-success' : ''}" data-cal-act="saveRR" ${hasPair ? '' : 'disabled'}>
+            📌 ${cal && cal.savedRR ? 'RR: ' + cal.savedRR + ' ms' : 'Guardar RR'}
+          </button>
+          <button type="button" class="btn-sm ${cal && cal.savedQT ? 'btn-success' : ''}" data-cal-act="saveQT" ${hasPair ? '' : 'disabled'}>
+            📌 ${cal && cal.savedQT ? 'QT: ' + cal.savedQT + ' ms' : 'Guardar QT'}
+          </button>
+          <button type="button" class="btn-sm btn-primary" data-cal-act="qtcHint">⚡ Medir QTc Bazett</button>
+        </div>
+
+        ${qtcRes ? `
+          <div class="box-tint ${qtcRes.tone === 'err' ? 'tint-err' : (qtcRes.tone === 'warn' ? 'tint-warn' : 'tint-ok')} txt-xs">
+            <div class="row-between">
+              <strong>QTc Bazett = <span class="mono" style="font-size:13.5px;">${qtcRes.qtc} ms</span></strong>
+              <span class="mono">QT ${qtcRes.qt} / √(${(qtcRes.rr / 1000).toFixed(2)}s)</span>
+            </div>
+            <div style="margin-top:2px;">${esc(qtcRes.label)}</div>
+          </div>
+        ` : (cal && cal.showQtcGuide ? `
+          <div class="box-tint tint-pri txt-xs">
+            <strong>Cómo medir QTc Bazett:</strong> 1) Mide un intervalo <strong>R–R</strong> y pulsa <em>Guardar RR</em> (${cal.savedRR ? '✓ ' + cal.savedRR + ' ms' : 'pendiente'}). 2) Mide inicio <strong>Q → fin T</strong> y pulsa <em>Guardar QT</em> (${cal.savedQT ? '✓ ' + cal.savedQT + ' ms' : 'pendiente'}). El QTc se calcula automáticamente al instante.
+          </div>
+        ` : '')}
+      </div>
+    `;
+  }
+
   // =========================================================================
-  // 3. MOTOR RADIOLÓGICO VECTORIAL DE RX DE TÓRAX / VÍA AÉREA (NEGATOSCOPIO)
+  // 3. MOTOR RADIOLÓGICO VECTORIAL DE RX DE TÓRAX / ABDOMEN / VÍA AÉREA (NEGATOSCOPIO)
   // =========================================================================
   function renderRxSvg(caseObj, opts) {
     const showOverlay = !!opts.showOverlay;
     const invert = !!opts.rxInvert;
     const rx = caseObj.rx;
+    const ext = getExt();
+    if (ext && ext.canRenderRx && ext.canRenderRx(rx)) {
+      return ext.renderRxSvg(caseObj, opts);
+    }
     const W = 440;
     const H = 350;
     const uid = caseObj.id;
@@ -2046,13 +2439,46 @@
     }
   ];
 
+  // Etiquetado cruzado suave en casos clásicos sin alterar su categoría primaria
+  const EXTRA_CAT_MAP = {
+    'RX-03': ['rx_torax_mi'],
+    'RX-04': ['rx_torax_mi'],
+    'RX-08': ['rx_torax_mi'],
+    'RX-07': ['via_aerea_orl'],
+    'RX-14': ['via_aerea_orl']
+  };
+  VISUAL_CASES.forEach(c => {
+    if (EXTRA_CAT_MAP[c.id]) c.extraCats = EXTRA_CAT_MAP[c.id];
+  });
+
+  // Incorporar los +24 ECG avanzados y +14 Rx nuevas desde ojo_clinico_ext.js (Total 42 ECG + 28 Rx = 70)
+  (function mergeExtCases() {
+    const ext = getExt();
+    if (ext && Array.isArray(ext.CASES)) {
+      const seenIds = new Set(VISUAL_CASES.map(c => c.id));
+      ext.CASES.forEach(c => {
+        if (c && c.id && !seenIds.has(c.id)) {
+          VISUAL_CASES.push(c);
+          seenIds.add(c.id);
+        }
+      });
+    }
+  })();
+
   // =========================================================================
   // 5. FILTROS Y ESTADÍSTICAS
   // =========================================================================
+  function caseMatchesCat(c, cat) {
+    if (cat === 'all') return true;
+    if (c.category === cat) return true;
+    if (Array.isArray(c.extraCats) && c.extraCats.indexOf(cat) !== -1) return true;
+    return false;
+  }
+
   function getFilteredCases(prog) {
     return VISUAL_CASES.filter(c => {
       if (state.modFilter !== 'all' && c.modality !== state.modFilter) return false;
-      if (state.catFilter !== 'all' && c.category !== state.catFilter) return false;
+      if (!caseMatchesCat(c, state.catFilter)) return false;
       const st = prog.visual[c.id];
       if (state.poolFilter === 'unseen' && st) return false;
       if (state.poolFilter === 'wrong' && (!st || st.lastCorrect !== false)) return false;
@@ -2075,6 +2501,14 @@
     return { total: VISUAL_CASES.length, ecgCount: ecgAll.length, rxCount: rxAll.length, seen, ok, wrong };
   }
 
+  function rxModalityLabel(item) {
+    if (item.modality === 'ecg') return '📈 ECG';
+    if (item.category === 'rx_abdomen') return '🩹 Rx Abdomen';
+    if (item.category === 'via_aerea_orl') return '🗣️ Vía Aérea / ORL';
+    if (item.category === 'rx_torax_mi') return '🫁 Rx Tórax MI';
+    return '🩻 Rx Tórax';
+  }
+
   // =========================================================================
   // 6. RENDERIZADORES DE SUBVISTAS
   // =========================================================================
@@ -2085,17 +2519,17 @@
         <div class="stat-tile">
           <div class="txt-xs txt-muted">📈 ECG</div>
           <div class="stat-val txt-pri">${st.ecgCount} casos</div>
-          <div class="txt-xs txt-muted">Ped · Urg · Disionías</div>
+          <div class="txt-xs txt-muted">OMI · Bloq · Arritm · Caliper</div>
         </div>
         <div class="stat-tile">
-          <div class="txt-xs txt-muted">🩻 Rx Tórax</div>
+          <div class="txt-xs txt-muted">🩻 Rx / Imágenes</div>
           <div class="stat-val txt-pri">${st.rxCount} casos</div>
-          <div class="txt-xs txt-muted">Hosp · Neo · Trampas</div>
+          <div class="txt-xs txt-muted">Tórax · Abd · Vía Aérea</div>
         </div>
         <div class="stat-tile">
           <div class="txt-xs txt-muted">✅ Dominados</div>
           <div class="stat-val txt-ok">${st.ok} / ${st.total}</div>
-          <div class="txt-xs txt-muted">${Math.round((st.ok / st.total) * 100)}% ojo clínico</div>
+          <div class="txt-xs txt-muted">${Math.round((st.ok / Math.max(1, st.total)) * 100)}% ojo clínico</div>
         </div>
         <div class="stat-tile">
           <div class="txt-xs txt-muted">❌ Pend. Corregir</div>
@@ -2106,8 +2540,8 @@
 
       <div class="card stack-sm">
         <div>
-          <div class="sec-title" style="margin:0;">🎯 Entrenador Ciego de Ojo Clínico</div>
-          <div class="txt-xs txt-muted" style="margin-top:3px;">Observa el trazado o radiografía sin spoilers, usa el checklist sistemático y decide diagnóstico o conducta. Al responder se iluminan los <strong>overlays anatómicos</strong>.</div>
+          <div class="sec-title" style="margin:0;">🎯 Entrenador Ciego de Ojo Clínico 2.0</div>
+          <div class="txt-xs txt-muted" style="margin-top:3px;">Observa el trazado o radiografía sin spoilers, usa el <strong>Caliper interactivo ECG</strong> (mm/ms/lpm/QTc Bazett) o el checklist sistemático y decide diagnóstico o conducta. Al responder se iluminan los <strong>overlays anatómicos</strong>.</div>
         </div>
 
         <div class="grid-3">
@@ -2116,13 +2550,17 @@
             <select id="vcMod">
               <option value="all" ${state.modFilter === 'all' ? 'selected' : ''}>🔀 Mixto ECG + Rx (${st.total})</option>
               <option value="ecg" ${state.modFilter === 'ecg' ? 'selected' : ''}>📈 Solo ECG (${st.ecgCount})</option>
-              <option value="rx" ${state.modFilter === 'rx' ? 'selected' : ''}>🩻 Solo Rx Tórax (${st.rxCount})</option>
+              <option value="rx" ${state.modFilter === 'rx' ? 'selected' : ''}>🩻 Solo Rx / Imágenes (${st.rxCount})</option>
             </select>
           </div>
           <div>
             <label class="field-lbl" for="vcCat">Enfoque Clínico</label>
             <select id="vcCat">
-              <option value="all" ${state.catFilter === 'all' ? 'selected' : ''}>Todos los enfoques</option>
+              <option value="all" ${state.catFilter === 'all' ? 'selected' : ''}>Todos los enfoques (${st.total})</option>
+              <option value="cardio_avanzado" ${state.catFilter === 'cardio_avanzado' ? 'selected' : ''}>🫀 Cardiología / ECG Avanzado</option>
+              <option value="rx_torax_mi" ${state.catFilter === 'rx_torax_mi' ? 'selected' : ''}>🫁 Rx Tórax Adulto / MI</option>
+              <option value="rx_abdomen" ${state.catFilter === 'rx_abdomen' ? 'selected' : ''}>🩹 Rx Abdomen</option>
+              <option value="via_aerea_orl" ${state.catFilter === 'via_aerea_orl' ? 'selected' : ''}>🗣️ Vía Aérea / ORL</option>
               <option value="pediatria" ${state.catFilter === 'pediatria' ? 'selected' : ''}>🧒 Pediatría &amp; Neo</option>
               <option value="urgencias" ${state.catFilter === 'urgencias' ? 'selected' : ''}>🚨 Urgencias &amp; PCR</option>
               <option value="disionias" ${state.catFilter === 'disionias' ? 'selected' : ''}>⚡ Disionías &amp; Tóxico</option>
@@ -2150,21 +2588,29 @@
       </div>
 
       <div class="grid-2">
+        <button type="button" class="card" id="quickVisAdvEcg" style="text-align:left;border-color:var(--tint-warning-bd);background:var(--tint-warning-bg);">
+          <div class="fw-bold txt-warn">🫀 Curso ECG Avanzado UC (12 trazados)</div>
+          <div class="txt-xs txt-muted" style="margin-top:2px;">Wellens A/B, De Winter, Sgarbossa Smith, aVR, BCRI/BCRD, MCP, FA-WPW, S1Q3T3</div>
+        </button>
+        <button type="button" class="card" id="quickVisAbdOrl" style="text-align:left;border-color:var(--tint-success-bd);background:var(--tint-success-bg);">
+          <div class="fw-bold txt-ok">🩹 Rx Abdomen, Tórax MI &amp; ORL (12 placas)</div>
+          <div class="txt-xs txt-muted" style="margin-top:2px;">Obstrucción, Neumoperitoneo, Vólvulo, Doble Burbuja, ECN, TB, S Golden, Pulgar</div>
+        </button>
         <button type="button" class="card" id="quickVisPed" style="text-align:left;border-color:var(--tint-primary-bd);background:var(--tint-primary-bg);">
           <div class="fw-bold txt-pri">🏥 Calentamiento Pediatría Hospitalario (10)</div>
           <div class="txt-xs txt-muted" style="margin-top:2px;">Mix ECG pediátrico + Rx Neo/Hosp + trampas (Timo, Crup, Pila botón)</div>
         </button>
         <button type="button" class="card" id="quickVisUrg" style="text-align:left;">
           <div class="fw-bold txt-err">🚨 Turno Urgencias: Ritmos &amp; Tórax Crítico (10)</div>
-          <div class="txt-xs txt-muted" style="margin-top:2px;">FV, TV, Torsades, HiperK, ADT, Neumotórax, Masa Mediastínica</div>
+          <div class="txt-xs txt-muted" style="margin-top:2px;">FV, TV, Torsades, HiperK, ADT, Neumotórax, Disección Aórtica, Boerhaave</div>
         </button>
         <button type="button" class="card" id="quickVisEcg" style="text-align:left;">
           <div class="fw-bold txt-warn">📈 Maratón ECG Completo (${st.ecgCount} trazados)</div>
-          <div class="txt-xs txt-muted" style="margin-top:2px;">Arritmias, bloqueos AV, disionías, QT largo, WPW, Brugada e IAM</div>
+          <div class="txt-xs txt-muted" style="margin-top:2px;">Todos los trazados: OMI, arritmias, bloqueos AV/ramas, MCP, disionías y trampas</div>
         </button>
         <button type="button" class="card" id="quickVisRx" style="text-align:left;">
-          <div class="fw-bold txt-ok">🩻 Maratón Rx Tórax (${st.rxCount} placas)</div>
-          <div class="txt-xs txt-muted" style="margin-top:2px;">Neumonía, Derrame, EMH, TTRN, HDC, Fallot, Cuerpo extraño y Timo</div>
+          <div class="fw-bold txt-ok">🩻 Maratón Rx / Imágenes (${st.rxCount} placas)</div>
+          <div class="txt-xs txt-muted" style="margin-top:2px;">Tórax Pediátrico/Neo + Tórax Adulto/MI + Abdomen + Vía Aérea/ORL</div>
         </button>
       </div>
     `;
@@ -2200,13 +2646,13 @@
     return `
       <div class="visual-toolbar">
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <span class="badge ${isEcg ? 'badge-warn' : 'badge-pri'}">${isEcg ? '📈 ECG' : '🩻 Rx Tórax'}</span>
+          <span class="badge ${isEcg ? 'badge-warn' : 'badge-pri'}">${rxModalityLabel(item)}</span>
           <span class="txt-xs txt-muted fw-bold">${esc(item.ageTag)}</span>
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
           ${isEcg ? `
             <button type="button" class="btn-sm" data-vtool="ecgTheme">${cfg.ecgTheme === 'paper' ? '🖥️ Monitor UCI' : '📄 Papel ECG'}</button>
-            <button type="button" class="btn-sm ${cfg.showRuler ? 'btn-primary' : ''}" data-vtool="ruler">📏 Regla FC</button>
+            <button type="button" class="btn-sm ${cfg.showRuler ? 'btn-primary' : ''}" data-vtool="ruler">📏 Caliper</button>
           ` : `
             <button type="button" class="btn-sm ${cfg.rxInvert ? 'btn-primary' : ''}" data-vtool="rxInvert">🌗 Invertir</button>
           `}
@@ -2219,9 +2665,16 @@
   }
 
   function renderSystematicChecklist(item, isRevealed) {
-    const steps = item.modality === 'ecg'
-      ? ['1. Ritmo (¿P antes de cada QRS? ¿RR regular?)', '2. Frecuencia cardíaca (300 / cuadros gr.)', '3. Intervalo PR y eje (¿corto/largo/disociado?)', '4. Complejo QRS (¿estrecho vs ancho? ¿Delta? ¿aVR?)', '5. Segmento ST, Onda T y QTc (¿T picuda/U/QT >½ RR?)']
-      : ['1. Técnica y volumen (¿hiperinsuflación vs hipovolumen?)', '2. Vía aérea / Tráquea (¿central o desviada/comprimida?)', '3. Mediastino y Silueta cardíaca (¿ICT? ¿Timo? ¿Bota?)', '4. Campos pulmonares (¿broncograma? ¿vidrio esmerilado? ¿asimetría?)', '5. Pleura, Diafragma y Extra (¿menisco? ¿línea pleural? ¿cuerpo extraño?)'];
+    let steps;
+    if (item.modality === 'ecg') {
+      steps = ['1. Ritmo (¿P antes de cada QRS? ¿RR regular o irregular?)', '2. Frecuencia cardíaca (usa 📏 Caliper o 300 / cuadros gr.)', '3. Intervalo PR y eje (¿corto/largo/disociado? ¿DI+ / DII−?)', '4. Complejo QRS (¿<120 ms vs ancho? ¿BCRI/BCRD? ¿Delta? ¿espiga?)', '5. ST, Onda T y QTc (¿equivalentes OMI: Wellens/De Winter/posterior/aVR? ¿QTc Bazett?)'];
+    } else if (item.category === 'rx_abdomen') {
+      steps = ['1. Proyección (¿bipedestación vs supino? ¿aire libre subdiafragmático?)', '2. Patrón gaseoso (¿central pila de monedas >3 cm vs periférico >6 cm?)', '3. Niveles hidroaéreos y signos clásicos (grano de café, doble burbuja)', '4. Pared intestinal y vasos (¿neumatosis intramural? ¿gas venoso portal?)', '5. Gas distal y extras (¿ampolla rectal vacía? ¿sondas/cuerpos extraños?)'];
+    } else if (item.category === 'via_aerea_orl') {
+      steps = ['1. Proyección (¿cervical AP vs Lateral de partes blandas?)', '2. Supraglotis y epiglotis (¿signo del pulgar? ¿repliegues engrosados?)', '3. Subglotis y tráquea (¿signo del campanario? ¿desviación?)', '4. Cuerpos extraños metálicos (¿plano coronal=esófago vs sagital=tráquea? ¿doble halo?)', '5. Seguridad clínica (¿requiere pabellón/endoscopía <2 h sin retrasar vía aérea?)'];
+    } else {
+      steps = ['1. Técnica y volumen (¿hiperinsuflación vs hipovolumen? ¿RIPE?)', '2. Vía aérea / Tráquea (¿central, traccionada ipsilateral o empujada contralateral?)', '3. Mediastino y Silueta cardíaca (¿ICT? ¿>8 cm? ¿Timo? ¿Bota?)', '4. Campos pulmonares (¿broncograma? ¿caverna? ¿S de Golden? ¿bula vs neumotórax?)', '5. Pleura, Diafragma y Extra (¿menisco? ¿diafragma continuo? ¿línea pleural?)'];
+    }
 
     if (isRevealed) {
       return `
@@ -2252,9 +2705,10 @@
     const chosen = ses.answers[item.id];
     const revealed = chosen !== undefined;
     const pct = Math.round(((ses.idx + 1) / total) * 100);
+    const cal = item.modality === 'ecg' ? ensureCaliperCase(item.id) : null;
 
     const visualHtml = item.modality === 'ecg'
-      ? renderEcgSvg(item, { showOverlay: revealed && ses.showOverlay, ecgTheme: ses.ecgTheme, showRuler: ses.showRuler })
+      ? renderEcgSvg(item, { showOverlay: revealed && ses.showOverlay, ecgTheme: ses.ecgTheme, showRuler: ses.showRuler, caliper: cal })
       : renderRxSvg(item, { showOverlay: revealed && ses.showOverlay, rxInvert: ses.rxInvert });
 
     const optsHtml = item.options.map((o, oi) => {
@@ -2302,6 +2756,7 @@
         <div class="visual-frame ${item.modality === 'rx' ? 'visual-frame-rx' : ''}">
           ${visualHtml}
         </div>
+        ${item.modality === 'ecg' && ses.showRuler ? renderCaliperPanel(cal) : ''}
         ${!revealed && ses.showChecklist ? renderSystematicChecklist(item, false) : ''}
         <div class="subcard txt-sm" style="line-height:1.48;">
           <strong>Viñeta:</strong> ${esc(item.vignette)}
@@ -2364,13 +2819,15 @@
 
   function renderAtlas(prog) {
     const filtered = getFilteredCases(prog);
+    const stAll = visualStats(prog);
     const selected = state.atlasSelectedId
       ? VISUAL_CASES.find(c => c.id === state.atlasSelectedId)
       : null;
 
     if (selected) {
+      const cal = selected.modality === 'ecg' ? ensureCaliperCase(selected.id) : null;
       const visualHtml = selected.modality === 'ecg'
-        ? renderEcgSvg(selected, { showOverlay: state.atlasOverlay, ecgTheme: state.atlasEcgTheme, showRuler: state.atlasRuler })
+        ? renderEcgSvg(selected, { showOverlay: state.atlasOverlay, ecgTheme: state.atlasEcgTheme, showRuler: state.atlasRuler, caliper: cal })
         : renderRxSvg(selected, { showOverlay: state.atlasOverlay, rxInvert: state.atlasRxInvert });
       const idx = filtered.findIndex(x => x.id === selected.id);
       const prevItem = idx > 0 ? filtered[idx - 1] : null;
@@ -2403,6 +2860,7 @@
           <div class="visual-frame ${selected.modality === 'rx' ? 'visual-frame-rx' : ''}">
             ${visualHtml}
           </div>
+          ${selected.modality === 'ecg' && state.atlasRuler ? renderCaliperPanel(cal) : ''}
 
           <div class="subcard txt-xs"><strong>Escenario clínico típico:</strong> ${esc(selected.vignette)}</div>
           ${renderSystematicChecklist(selected, true)}
@@ -2418,12 +2876,17 @@
 
     return `
       <div class="chip-strip" style="margin-bottom:2px;">
-        <button type="button" class="chip ${state.modFilter === 'all' ? 'active' : ''}" data-amod="all">📚 Todo (${VISUAL_CASES.length})</button>
-        <button type="button" class="chip ${state.modFilter === 'ecg' ? 'active' : ''}" data-amod="ecg">📈 ECG (18)</button>
-        <button type="button" class="chip ${state.modFilter === 'rx' ? 'active' : ''}" data-amod="rx">🩻 Rx Tórax (14)</button>
-        <button type="button" class="chip ${state.catFilter === 'trampa' ? 'active' : ''}" data-acat="trampa">🎭 Trampas Normales</button>
+        <button type="button" class="chip ${state.modFilter === 'all' && state.catFilter === 'all' ? 'active' : ''}" data-amod="all">📚 Todo (${stAll.total})</button>
+        <button type="button" class="chip ${state.modFilter === 'ecg' ? 'active' : ''}" data-amod="ecg">📈 ECG (${stAll.ecgCount})</button>
+        <button type="button" class="chip ${state.modFilter === 'rx' ? 'active' : ''}" data-amod="rx">🩻 Rx (${stAll.rxCount})</button>
+        <button type="button" class="chip ${state.catFilter === 'cardio_avanzado' ? 'active' : ''}" data-acat="cardio_avanzado">🫀 ECG Avanzado</button>
+        <button type="button" class="chip ${state.catFilter === 'rx_torax_mi' ? 'active' : ''}" data-acat="rx_torax_mi">🫁 Rx Tórax MI</button>
+        <button type="button" class="chip ${state.catFilter === 'rx_abdomen' ? 'active' : ''}" data-acat="rx_abdomen">🩹 Rx Abdomen</button>
+        <button type="button" class="chip ${state.catFilter === 'via_aerea_orl' ? 'active' : ''}" data-acat="via_aerea_orl">🗣️ Vía Aérea/ORL</button>
+        <button type="button" class="chip ${state.catFilter === 'trampa' ? 'active' : ''}" data-acat="trampa">🎭 Trampas</button>
         <button type="button" class="chip ${state.catFilter === 'pediatria' ? 'active' : ''}" data-acat="pediatria">🧒 Pediatría/Neo</button>
         <button type="button" class="chip ${state.catFilter === 'urgencias' ? 'active' : ''}" data-acat="urgencias">🚨 Urgencias</button>
+        <button type="button" class="chip ${state.catFilter === 'disionias' ? 'active' : ''}" data-acat="disionias">⚡ Disionías</button>
       </div>
 
       <div class="grid-2">
@@ -2436,7 +2899,7 @@
               <div class="row-between" style="width:100%;">
                 <div style="display:flex;gap:5px;align-items:center;">
                   <span class="code-tag">${esc(c.id)}</span>
-                  <span class="badge ${c.modality === 'ecg' ? 'badge-warn' : 'badge-pri'}">${c.modality === 'ecg' ? 'ECG' : 'Rx'}</span>
+                  <span class="badge ${c.modality === 'ecg' ? 'badge-warn' : 'badge-pri'}">${rxModalityLabel(c)}</span>
                 </div>
                 ${badge}
               </div>
@@ -2452,20 +2915,20 @@
   function renderGuiaSistematica() {
     return `
       <div class="seg" role="group">
-        <button type="button" data-gtab="ecg" class="${state.guiaTab === 'ecg' ? 'active' : ''}">📈 Lectura ECG + Valores Pediátricos</button>
-        <button type="button" data-gtab="rx" class="${state.guiaTab === 'rx' ? 'active' : ''}">🩻 Lectura Rx Tórax (RIPE + ABCDE)</button>
+        <button type="button" data-gtab="ecg" class="${state.guiaTab === 'ecg' ? 'active' : ''}">📈 Lectura ECG + OMI + Caliper</button>
+        <button type="button" data-gtab="rx" class="${state.guiaTab === 'rx' ? 'active' : ''}">🩻 Rx Tórax, Abdomen &amp; ORL</button>
       </div>
 
       ${state.guiaTab === 'ecg' ? `
         <div class="card stack-sm">
-          <div class="sec-title" style="margin:0;">📈 Método Rápido en 6 Pasos (F-R-E-P-Q-S-T)</div>
+          <div class="sec-title" style="margin:0;">📈 Método Rápido en 6 Pasos + Caliper Interactivo</div>
           <div class="stack-sm txt-xs">
-            <div class="subcard"><strong>1. Calibración &amp; Ritmo:</strong> 25 mm/s, 10 mm/mV (1 cuadrito = 0,04 s / 1 mm; 1 grande = 0,20 s / 5 mm). Sinusal = P (+) en II y (−) en aVR antes de cada QRS.</div>
-            <div class="subcard"><strong>2. Frecuencia:</strong> Regular = <code>300 / cuadros grandes</code> (<strong>300 · 150 · 100 · 75 · 60 · 50</strong>). Irregular = QRS en 6 s (30 cuadros grandes) × 10.</div>
-            <div class="subcard"><strong>3. PR y Conducción AV:</strong> Adulto 0,12–0,20 s (niño 0,09–0,16 s). Corto + Delta = WPW; Alarga progresivo = Wenckebach; Disociado = BAV 3°.</div>
-            <div class="subcard"><strong>4. QRS:</strong> Niño &lt;0,09 s · Adulto &lt;0,12 s. Taquicardia QRS ancho = <strong>TV hasta demostrar lo contrario</strong>. Revisar siempre <strong>R &gt;3 mm en aVR</strong> en intoxicaciones (ADT).</div>
-            <div class="subcard"><strong>5. ST y Onda T:</strong> ↑ST convexo territorial + espejo = IAM SDST (GES 5); ↑ST cóncavo difuso + ↓PR = Pericarditis; T picudas = HiperK; U prominente = HipoK; V1–V2 "coved" = Brugada I.</div>
-            <div class="subcard"><strong>6. QTc (Bazett):</strong> <code>QT / √RR</code>. Regla visual rápida: <strong>si el final de la T supera la mitad del RR → QTc prolongado</strong> (riesgo Torsades si &gt;460–500 ms).</div>
+            <div class="subcard"><strong>1. Calibración &amp; Ritmo:</strong> 25 mm/s, 10 mm/mV (1 cuadrito = 0,04 s / 40 ms; 1 grande = 0,20 s / 200 ms). Sinusal = P (+) en II y (−) en aVR antes de cada QRS.</div>
+            <div class="subcard"><strong>2. Frecuencia:</strong> Regular = <code>300 / cuadros grandes</code> (<strong>300 · 150 · 100 · 75 · 60 · 50</strong>) o usa el <strong>📏 Caliper</strong> tocando 2 ondas R (<code>60.000 / ms</code>).</div>
+            <div class="subcard"><strong>3. PR y Conducción AV:</strong> Adulto 120–200 ms (niño 90–160 ms). Corto + Delta = WPW; PR &gt;200 ms fijo = BAV 1°; Alarga progresivo = Mobitz I; PR fijo + P bloqueada = <strong>Mobitz II (MCP GES 22)</strong>; Disociado = BAV 3°.</div>
+            <div class="subcard"><strong>4. QRS y Ramas:</strong> Estrecho &lt;120 ms (niño &lt;90 ms). <strong>BCRI (WiLLiaM)</strong> = W en V1, M en V6; <strong>BCRD (MaRRoW)</strong> = rSR' en V1, S empastada V6. Taquicardia QRS ancho = <strong>TV hasta demostrar lo contrario</strong> (si FBI irregular + ancho = FA preexcitada WPW: ¡NO frenar nodo AV!).</div>
+            <div class="subcard"><strong>5. Equivalentes STEMI / OMI (Alta Prioridad UC):</strong> <strong>IAM Posterior</strong> (↓ST V1–V3 + R alta → V7–V9), <strong>Wellens A</strong> (T bifásica V2–V3 sin dolor) y <strong>Wellens B</strong> (T invertida profunda simétrica → ¡NO test de esfuerzo!), <strong>De Winter</strong> (↓J ascendente + T gigante simétrica = DA proximal), <strong>Sgarbossa-Smith en BCRI</strong> (↑ST concordante ≥1 mm o ST/S ≤ −0,25), <strong>↑ST aVR + ↓ST difuso</strong> (Tronco/3V).</div>
+            <div class="subcard"><strong>6. QTc (Bazett):</strong> <code>QT / √(RR en seg)</code>. En el Caliper guarda primero <strong>RR</strong> y luego <strong>QT</strong>: normal 350–450 ms · corto &lt;350 ms (HiperCa) · crítico ≥500 ms (riesgo Torsades).</div>
           </div>
         </div>
 
@@ -2489,26 +2952,28 @@
         </div>
       ` : `
         <div class="card stack-sm">
-          <div class="sec-title" style="margin:0;">🩻 Lectura Sistemática Rx Tórax Pediátrica (RIPE + ABCDE)</div>
+          <div class="sec-title" style="margin:0;">🩻 Lectura Sistemática Rx Tórax (RIPE + ABCDE)</div>
           <div class="stack-sm txt-xs">
-            <div class="subcard"><strong>0. Técnica (RIPE):</strong> <strong>R</strong>otación (clavículas equidistantes a apófisis espinosas), <strong>I</strong>nspiración (8–9 costillas posteriores visibles; espiración simula cardiomegalia e infiltrados!), <strong>P</strong>royección (AP en lactantes magnifica ligeramente el corazón), <strong>E</strong>xposición (ver columna detrás del corazón).</div>
-            <div class="subcard"><strong>A — Airway (Vía Aérea):</strong> Tráquea central, carina, bronquios principales. ¿Desviada (neumotórax/derrame/cuerpo extraño) o comprimida (masa mediastínica anterior)?</div>
-            <div class="subcard"><strong>B — Breathing (Campos Pulmonares &amp; Pleura):</strong> Comparar lado a lado: hiperclaridad asimétrica, broncograma aéreo, vidrio esmerilado, cisuritis, línea pleural visceral, senos costofrénicos (signo del menisco).</div>
-            <div class="subcard"><strong>C — Cardiac &amp; Mediastino:</strong> ICT normal (&lt;0,50 adulto · &lt;0,55 niño · &lt;0,60 RN). Identificar <strong>Timo normal</strong> ("vela de barco" sin efecto de masa) vs Fallot ("bota") vs Masa mediastínica.</div>
-            <div class="subcard"><strong>D — Diaphragm (Diafragmas):</strong> Derecho más alto que izquierdo (~1–2 cm), cámara gástrica bajo izquierdo, descartar aire libre subdiafragmático o asas en tórax (HDC).</div>
-            <div class="subcard"><strong>E — Everything Else:</strong> Costillas (¿fracturas posteriores = maltrato TNA?), clavículas, partes blandas, sondas/TET (punta TET en T2–T3 sobre carina) y cuerpos extraños metálicos (<strong>doble halo</strong> = pila botón).</div>
+            <div class="subcard"><strong>0. Técnica (RIPE):</strong> <strong>R</strong>otación (clavículas equidistantes), <strong>I</strong>nspiración (8–9 costillas posteriores; &gt;10 = hiperinsuflación/EPOC), <strong>P</strong>royección (AP magnifica corazón), <strong>E</strong>xposición.</div>
+            <div class="subcard"><strong>A — Airway:</strong> Tráquea central. <strong>Empujada contralateral</strong> = derrame masivo/neumotórax tensión; <strong>traccionada ipsilateral</strong> = atelectasia (ej. S de Golden); <strong>comprimida</strong> = masa mediastínica anterior.</div>
+            <div class="subcard"><strong>B — Breathing &amp; Pleura:</strong> Broncograma aéreo (NAC/EMH/SDRA), caverna apical (TB → aislamiento aéreo + Xpert), bula gigante (pared curva fina ≠ neumotórax!), signo del menisco / hemitórax blanco (drenaje máx 1–1,5 L).</div>
+            <div class="subcard"><strong>C — Cardiac &amp; Mediastino:</strong> ICT (&lt;0,50 adulto · &lt;0,55 niño). Mediastino &gt;8 cm + casquete apical = <strong>Disección aórtica</strong> (BB primero + AngioTAC). Aire bordeando corazón + <strong>diafragma continuo</strong> = Neumomediastino (descartar Boerhaave).</div>
+            <div class="subcard"><strong>D — Abdomen (Regla 3-6-9 &amp; Signos Clásicos):</strong> Delgado &gt;3 cm central en <strong>pila de monedas</strong> + niveles escalonados (bridas); aire libre subdiafragmático = <strong>Neumoperitoneo</strong>; asa gigante en U a CSD = <strong>Grano de café</strong> (vólvulo sigmoides); RN sin gas distal = <strong>Doble burbuja</strong> (atresia duodenal); RNPT con aire intramural + portal = <strong>ECN Bell II</strong>.</div>
+            <div class="subcard"><strong>E — Vía Aérea / ORL:</strong> Rx AP = <strong>Campanario</strong> (Crup, dx clínico); Rx Lateral = <strong>Signo del Pulgar</strong> (Epiglotitis: ¡NO acostar ni bajalenguas!); Cuerpo extraño AP: <strong>de frente (coronal) = Esófago</strong> (buscar <strong>doble halo</strong> = pila botón &lt;2 h!) vs <strong>de canto (sagital) = Tráquea</strong>.</div>
           </div>
         </div>
 
         <div class="card stack-sm">
-          <div class="sec-title" style="margin:0;">🎭 Top 6 Trampas Radiológicas de Internado y EUNACOM</div>
+          <div class="sec-title" style="margin:0;">🎭 Top 8 Trampas Radiológicas de Internado y EUNACOM</div>
           <div class="stack-sm txt-xs">
             <div class="box-tint tint-err"><strong>1. Neumotórax a tensión inestable:</strong> Diagnóstico CLÍNICO — jamás retrasar descompresión por tomar Rx.</div>
-            <div class="box-tint tint-err"><strong>2. Masa mediastínica anterior + ortopnea:</strong> NO sedar, NO acostar, NO corticoides previos.</div>
+            <div class="box-tint tint-err"><strong>2. Masa mediastínica anterior / Epiglotitis:</strong> NO sedar, NO acostar, NO bajalenguas ni corticoides previos a biopsia tumoral.</div>
             <div class="box-tint tint-err"><strong>3. Pila de botón ("doble halo"):</strong> Endoscopía emergente &lt;2 h sin esperar ayuno + miel si ≥1 a y ≤12 h.</div>
-            <div class="box-tint tint-warn"><strong>4. Timo normal ("vela de barco"):</strong> Variante fisiológica &lt;2–3 a — no tratar como NAC ni pedir TAC.</div>
-            <div class="box-tint tint-warn"><strong>5. Laringitis/Crup &amp; Bronquiolitis:</strong> Diagnósticos CLÍNICOS — no pedir Rx de rutina.</div>
-            <div class="box-tint tint-pri"><strong>6. Cuerpo extraño aspirado:</strong> 80–90% radiolúcidos (maní) — una Rx normal NO lo descarta si hubo crisis sofocante.</div>
+            <div class="box-tint tint-err"><strong>4. Bula gigante EPOC vs Neumotórax:</strong> Confirmar con TAC si estable — nunca puncionar una bula!</div>
+            <div class="box-tint tint-warn"><strong>5. Timo normal ("vela de barco"):</strong> Variante fisiológica &lt;2–3 a — no tratar como NAC ni pedir TAC.</div>
+            <div class="box-tint tint-warn"><strong>6. Laringitis/Crup &amp; Bronquiolitis:</strong> Diagnósticos CLÍNICOS — no pedir Rx de rutina.</div>
+            <div class="box-tint tint-pri"><strong>7. Derrame masivo:</strong> Drenaje máximo 1,0–1,5 L por sesión para prevenir Edema Pulmonar Ex-Vacuo.</div>
+            <div class="box-tint tint-pri"><strong>8. Cuerpo extraño aspirado:</strong> 80–90% radiolúcidos (maní) — una Rx normal NO lo descarta si hubo crisis sofocante.</div>
           </div>
         </div>
       `}
@@ -2516,7 +2981,159 @@
   }
 
   // =========================================================================
-  // 7. MONTAJE PRINCIPAL Y EVENTOS
+  // 7. CALIPER INTERACTIVO EN VIVO (MOUSE + TOUCH SAFARI iOS)
+  // =========================================================================
+  function setSvgGroupContent(gEl, markup) {
+    if (!gEl) return;
+    try {
+      const doc = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">' + markup + '</svg>', 'image/svg+xml');
+      const root = doc.documentElement;
+      while (gEl.firstChild) gEl.removeChild(gEl.firstChild);
+      while (root && root.firstChild) {
+        gEl.appendChild(document.importNode(root.firstChild, true));
+      }
+    } catch (e) {
+      gEl.innerHTML = markup;
+    }
+  }
+
+  function refreshCaliperLive(svgEl) {
+    if (!svgEl) return;
+    const cal = state.caliper;
+    const stripH = parseInt(svgEl.dataset.stripH, 10) || 210;
+    const theme = svgEl.dataset.ecgTheme || 'paper';
+    const layer = svgEl.querySelector('#ecgCaliperLayer');
+    if (layer) {
+      setSvgGroupContent(layer, renderCaliperSvgMarkup(cal, stripH, 740, theme));
+    }
+    const panelEl = document.getElementById('caliperPanelRoot');
+    if (panelEl) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = renderCaliperPanel(cal);
+      const nextPanel = wrap.firstElementChild;
+      if (nextPanel && panelEl.parentNode) {
+        panelEl.parentNode.replaceChild(nextPanel, panelEl);
+        bindCaliperPanelButtons(svgEl);
+      }
+    }
+  }
+
+  function clientXToSvgX(svgEl, clientX) {
+    const rect = svgEl.getBoundingClientRect();
+    if (!rect || rect.width <= 0) return 48;
+    const raw = ((clientX - rect.left) / rect.width) * 740;
+    return Math.max(48, Math.min(732, Math.round(raw)));
+  }
+
+  function bindCaliperPanelButtons(svgEl) {
+    const panel = document.getElementById('caliperPanelRoot');
+    if (!panel) return;
+    const cal = state.caliper;
+
+    panel.querySelectorAll('[data-cal-act]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.calAct;
+        if (act === 'clear') {
+          cal.x1 = null;
+          cal.x2 = null;
+          cal.savedRR = null;
+          cal.savedQT = null;
+          cal.showQtcGuide = false;
+        } else if (act === 'saveRR' && cal.x1 != null && cal.x2 != null) {
+          cal.savedRR = caliperMeasure(cal.x1, cal.x2).ms;
+          cal.showQtcGuide = true;
+        } else if (act === 'saveQT' && cal.x1 != null && cal.x2 != null) {
+          cal.savedQT = caliperMeasure(cal.x1, cal.x2).ms;
+          cal.showQtcGuide = true;
+        } else if (act === 'qtcHint') {
+          cal.showQtcGuide = !cal.showQtcGuide;
+        }
+        refreshCaliperLive(svgEl);
+      });
+    });
+
+    panel.querySelectorAll('[data-cal-nudge]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const parts = btn.dataset.calNudge.split(':');
+        const which = parts[0];
+        const delta = parseInt(parts[1], 10) || 0;
+        if (which === 'a' && cal.x1 != null) {
+          cal.x1 = Math.max(48, Math.min(732, cal.x1 + delta));
+        } else if (which === 'b' && cal.x2 != null) {
+          cal.x2 = Math.max(48, Math.min(732, cal.x2 + delta));
+        }
+        refreshCaliperLive(svgEl);
+      });
+    });
+  }
+
+  function bindCaliperEvents() {
+    if (!mountContainer) return;
+    const svgEl = mountContainer.querySelector('svg[data-ecg-caliper="1"]');
+    if (!svgEl) return;
+    const cal = state.caliper;
+    let dragPin = null; // 'a' | 'b' | null
+
+    function handlePress(clientX, isTouch) {
+      const x = clientXToSvgX(svgEl, clientX);
+      const tol = isTouch ? 18 : 11;
+      if (cal.x1 != null && Math.abs(x - cal.x1) <= tol) {
+        dragPin = 'a';
+        cal.x1 = x;
+      } else if (cal.x2 != null && Math.abs(x - cal.x2) <= tol) {
+        dragPin = 'b';
+        cal.x2 = x;
+      } else if (cal.x1 == null || cal.x2 != null) {
+        cal.x1 = x;
+        cal.x2 = null;
+        dragPin = 'a';
+      } else {
+        cal.x2 = x;
+        dragPin = 'b';
+      }
+      refreshCaliperLive(svgEl);
+    }
+
+    function handleMove(clientX) {
+      if (!dragPin) return;
+      const x = clientXToSvgX(svgEl, clientX);
+      if (dragPin === 'a') cal.x1 = x;
+      else if (dragPin === 'b') cal.x2 = x;
+      refreshCaliperLive(svgEl);
+    }
+
+    function handleRelease() {
+      dragPin = null;
+    }
+
+    if (window.PointerEvent) {
+      svgEl.addEventListener('pointerdown', e => {
+        if (e.button && e.button !== 0) return;
+        handlePress(e.clientX, e.pointerType === 'touch');
+        try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      svgEl.addEventListener('pointermove', e => {
+        if (!dragPin) return;
+        handleMove(e.clientX);
+      });
+      svgEl.addEventListener('pointerup', handleRelease);
+      svgEl.addEventListener('pointercancel', handleRelease);
+    } else {
+      svgEl.addEventListener('click', e => handlePress(e.clientX, false));
+      svgEl.addEventListener('touchstart', e => {
+        if (e.touches && e.touches.length) handlePress(e.touches[0].clientX, true);
+      }, { passive: true });
+      svgEl.addEventListener('touchmove', e => {
+        if (dragPin && e.touches && e.touches.length) handleMove(e.touches[0].clientX);
+      }, { passive: true });
+      svgEl.addEventListener('touchend', handleRelease);
+    }
+
+    bindCaliperPanelButtons(svgEl);
+  }
+
+  // =========================================================================
+  // 8. MONTAJE PRINCIPAL Y EVENTOS
   // =========================================================================
   function render() {
     if (!mountContainer) return;
@@ -2559,25 +3176,36 @@
     // Setup Entrenamiento
     const vcMod = document.getElementById('vcMod');
     if (vcMod) {
+      const stAll = visualStats(prog);
       vcMod.addEventListener('change', () => { state.modFilter = vcMod.value; render(); });
       document.getElementById('vcCat').addEventListener('change', e => { state.catFilter = e.target.value; render(); });
       document.getElementById('vcPool').addEventListener('change', e => { state.poolFilter = e.target.value; render(); });
       document.getElementById('btnStartVisual5').addEventListener('click', () => startVisualSession(getFilteredCases(prog), 5, 'Bloque Rápido (5)'));
       document.getElementById('btnStartVisualAll').addEventListener('click', () => startVisualSession(getFilteredCases(prog), 10, 'Entrenamiento Ojo Clínico'));
 
+      const bAdv = document.getElementById('quickVisAdvEcg');
+      if (bAdv) bAdv.addEventListener('click', () => {
+        const pool = VISUAL_CASES.filter(c => caseMatchesCat(c, 'cardio_avanzado'));
+        startVisualSession(pool, 12, 'Curso ECG Avanzado UC (12)');
+      });
+      const bAbd = document.getElementById('quickVisAbdOrl');
+      if (bAbd) bAbd.addEventListener('click', () => {
+        const pool = VISUAL_CASES.filter(c => caseMatchesCat(c, 'rx_abdomen') || caseMatchesCat(c, 'rx_torax_mi') || caseMatchesCat(c, 'via_aerea_orl'));
+        startVisualSession(pool, 12, 'Rx Abdomen, Tórax MI & ORL (12)');
+      });
       document.getElementById('quickVisPed').addEventListener('click', () => {
         const pool = VISUAL_CASES.filter(c => c.category === 'pediatria' || c.category === 'trampa' || c.id === 'RX-14');
         startVisualSession(pool, 10, 'Calentamiento Pediatría Hosp');
       });
       document.getElementById('quickVisUrg').addEventListener('click', () => {
-        const pool = VISUAL_CASES.filter(c => c.category === 'urgencias' || c.category === 'disionias');
+        const pool = VISUAL_CASES.filter(c => caseMatchesCat(c, 'urgencias') || c.category === 'disionias');
         startVisualSession(pool, 10, 'Turno Urgencias Crítico');
       });
       document.getElementById('quickVisEcg').addEventListener('click', () => {
-        startVisualSession(VISUAL_CASES.filter(c => c.modality === 'ecg'), 18, 'Maratón ECG (18)');
+        startVisualSession(VISUAL_CASES.filter(c => c.modality === 'ecg'), stAll.ecgCount, `Maratón ECG (${stAll.ecgCount})`);
       });
       document.getElementById('quickVisRx').addEventListener('click', () => {
-        startVisualSession(VISUAL_CASES.filter(c => c.modality === 'rx'), 14, 'Maratón Rx Tórax (14)');
+        startVisualSession(VISUAL_CASES.filter(c => c.modality === 'rx'), stAll.rxCount, `Maratón Rx / Imágenes (${stAll.rxCount})`);
       });
     }
 
@@ -2636,6 +3264,8 @@
           render();
         });
       });
+
+      bindCaliperEvents();
     }
 
     // Atlas
@@ -2682,6 +3312,8 @@
           render();
         });
       });
+
+      bindCaliperEvents();
     }
 
     // Guía
@@ -2699,6 +3331,20 @@
     },
     getTotalCount: function () {
       return VISUAL_CASES.length;
+    },
+    getCases: function () {
+      return VISUAL_CASES.slice();
+    },
+    renderCaseSvg: function (id, opts) {
+      const item = VISUAL_CASES.find(c => c.id === id);
+      if (!item) return '';
+      return item.modality === 'ecg'
+        ? renderEcgSvg(item, opts || {})
+        : renderRxSvg(item, opts || {});
+    },
+    caliper: {
+      measure: caliperMeasure,
+      calcQTcBazett: caliperCalcQTc
     }
   };
 })();
